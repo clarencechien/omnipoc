@@ -1,0 +1,15 @@
+# 乾杯クエスト（Kanpai Quest）MV：腳本與工具
+
+這個 MV 做了兩輪，經驗整理在 [docs/kanpai-mv-lessons.md](../docs/kanpai-mv-lessons.md)。影片、圖片等大型素材不放 repo。
+
+| 資料夾 | 內容 |
+|---|---|
+| `v1/` | 第一輪（12/16，被退件）：歌詞對齊、生圖、生影片、剪接、字幕 |
+| `v2/` | 第二輪（12/17）：Nano Banana 3 分鏡（`nb3.py`、`shot_prompts*.py`）、Omni 生影片（`gen_v2.py`、`jobs.py`）、剪接與字幕（`edit_v2*.py`）、Colab 升頻（`esr.py`、`worker.py`、`runbatch.sh`） |
+| `3d-pilot/` | three.js 灰模試做：道具庫、灰模上色、深度圖、2.5D 視差 |
+| `blender/` | Blender 灰模：`lib.py`（人物、IK、自動檢查）、`scenes.py`（#11、#17、#19、#20a）、[README](blender/README.md)（工具清單、自動檢查、**灰模精度規格**） |
+| `greybox-omni/` | 灰模 → Omni 的 A／B 測試：上色首幀（`paint.py`）、兩種送法（`omni.py`） |
+| `checks/` | Gemini Decision 2 檢查：灰模動作（`decision_check.py`）、抽卡關卡（`gate2.py`、`gate3.py` 逐人／主角在不在畫面、`gate3s.py` 用 5 格靜態圖比對臉） |
+| `data/` | 逐句時間軸 `timeline_v2.json`、分鏡表 `shots_v2.json`、Suno 風格字串 |
+
+所有腳本的 Gemini 金鑰都從環境變數 `gemini_key` 讀取。路徑大多寫死成當時容器裡的位置（`/home/user/mv`、`/home/user/bl`），重用時要改。

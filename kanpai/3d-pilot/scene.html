@@ -1,0 +1,59 @@
+<!doctype html><html><body style="margin:0"><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from "three";
+const W=1280,H=720, R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); R.setSize(W,H); document.body.appendChild(R.domElement);
+const S=new T.Scene(); S.background=new T.Color(0xdfe6ee);
+S.add(new T.HemisphereLight(0xffffff,0x667788,1.6)); const sun=new T.DirectionalLight(0xffffff,1.4); sun.position.set(8,6,2); S.add(sun);
+const M=c=>new T.MeshLambertMaterial({color:c});
+const box=(w,h,d,x,y,z,c,p=S)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),M(c));m.position.set(x,y+h/2,z);p.add(m);return m};
+const person=(x,z,shirt,rot=0,sit=true,hair=0x222222,skin=0xf0c8a0,grey=false)=>{const g=new T.Group();
+  const by=sit?0.45:0; box(0.42,0.62,0.26,0,by+0.45,0,shirt,g); // torso
+  if(!sit){box(0.16,0.85,0.16,-0.1,0,0,0x334,g);box(0.16,0.85,0.16,0.1,0,0,0x334,g);} else {box(0.4,0.14,0.45,0,0.45,0.15,0x334,g);}
+  const hd=new T.Mesh(new T.SphereGeometry(0.15,20,16),M(skin));hd.position.set(0,by+1.25,0);g.add(hd);
+  const hr=new T.Mesh(new T.SphereGeometry(0.155,20,16,0,Math.PI*2,0,Math.PI/2),M(grey?0xbbbbbb:hair));hr.position.set(0,by+1.27,-0.01);g.add(hr);
+  g.position.set(x,0,z); g.rotation.y=rot; S.add(g); return g};
+const scene=new URLSearchParams(location.search).get("s");
+const cam=new T.PerspectiveCamera(50,W/H,0.1,100);
+if(scene.startsWith("office")){
+  box(10,0.02,8,0,-0.02,0,0x6f8191); // carpet blue-grey
+  box(10,2.8,0.1,0,0,-4.05,0xe8e2d4); box(0.1,2.8,8,-5.05,0,0,0xe8e2d4); box(10,0.1,8,0,2.8,0,0xf2f2f2);
+  // right window wall: frame + glass
+  box(0.1,0.9,8,5.05,0,0,0xe8e2d4); box(0.05,1.5,7.6,5.05,0.9,0,0xbfe3ff); box(0.1,0.4,8,5.05,2.4,0,0xe8e2d4);
+  box(1,2.1,0.06,-4,0,-3.98,0x8a5a3a); // door back-left
+  const wb=box(2.2,1.2,0.05,-1.6,0.9,-3.97,0xffffff); // whiteboard
+  if(scene==="office20a"){for(let i=0;i<120;i++){box(0.12,0.12,0.01,-2.6+Math.random()*2,0.95+Math.random()*1.1,-3.94,0xe0403a)}}
+  box(0.9,1.9,0.5,0.8,0,-3.7,0xb8bcbc); box(0.35,1.2,0.35,2.6,0,-3.7,0x9fd0ff); // cabinet, cooler
+  for(const z of [-2.6,-1.1,0.4,1.9]){box(0.8,0.72,1.3,-4.55,0,z,0xd9d6cc);box(0.05,0.35,0.5,-4.8,0.72,z,0x222222);}
+  box(1.1,0.74,3.6,-0.5,0,0.3,0xa86b3c); // long table front-back
+  for(const z of [-0.8,0.3,1.4]){box(0.45,0.45,0.45,-1.35,0,z,0x6b5a4a);box(0.45,0.45,0.45,0.35,0,z,0x6b5a4a);}
+  box(1.5,0.72,0.8,3.8,0,0,0xd9d6cc); box(1.5,0.72,0.8,3.8,0,0.8,0xd9d6cc); box(0.5,0.4,0.05,3.8,0.72,-0.2,0x222222);
+  const lamp=new T.Mesh(new T.SphereGeometry(0.14,20,16),new T.MeshBasicMaterial({color:0xfff2c8}));lamp.position.set(4.4,0.95,-0.2);S.add(lamp);
+  box(0.4,1.0,0.9,4.75,0,3.2,0x8a5a3a); // coffee shelf
+  const navy=0x24324f, white=0xf4f4f4, beige=0xd8c3a5, vest=0x7a7a7a, mustard=0xd6a336;
+  if(scene==="office17"){ person(-1.9,-3.2,white,0,false,0x6b4a2a); person(-0.6,-3.1,mustard,-0.4,false); person(0.2,-2.4,navy,-0.6,false,0x222222,0xf0c8a0,true);
+    cam.position.set(-0.5,1.6,3.5); cam.lookAt(-1,1.2,-4);}
+  if(scene==="office19"){ person(-1.35,-0.8,beige,Math.PI/2); person(-1.35,0.3,white,Math.PI/2,true,0x6b4a2a); person(0.35,-0.8,vest,-Math.PI/2,true,0,0xf0c8a0,true); person(0.35,0.3,mustard,-Math.PI/2); person(0.35,1.4,navy,-Math.PI/2,true,0x222222,0xf0c8a0,true);
+    const lan=new T.Mesh(new T.SphereGeometry(0.25,24,18),new T.MeshLambertMaterial({color:0xf5f0e6,emissive:0x332a10}));lan.position.set(-0.5,1.7,-1.2);S.add(lan);
+    cam.position.set(-0.5,2.6,4.6); cam.lookAt(-0.5,0.7,-0.6);}
+  if(scene==="office20a"){ person(-2.3,-2.6,white,0,false,0x6b4a2a); person(-1.5,-2.3,navy,0,false,0x222222,0xf0c8a0,true); person(-0.6,-2.6,mustard,0,false);
+    cam.position.set(-1.2,1.5,2.6); cam.lookAt(-1.5,1.3,-4);}
+}
+if(scene==="izakaya11"){
+  S.background=new T.Color(0x2a2a3a);
+  box(8,0.02,7,0,-0.02,0,0x7a5a3a); box(8,2.6,0.1,0,0,-3.5,0xd8c49a); box(0.1,2.6,7,-4,0,0,0xd8c49a); box(0.1,2.6,7,4,0,0,0xd8c49a);
+  box(2.4,1.4,0.05,1.6,0.9,-3.43,0x283a5a); // window behind man to his left (viewer right)
+  box(3,1.0,0.6,-2.4,0,-2.6,0x8a5a3a); // counter back-left
+  const lan=new T.Mesh(new T.SphereGeometry(0.3,20,16),new T.MeshBasicMaterial({color:0xff5533}));lan.position.set(-0.4,2.2,-2.6);S.add(lan);
+  box(2.4,0.72,1.1,0,0,-0.6,0x9a6a3a); // table
+  const navy=0x24324f, white=0xf4f4f4, beige=0xd8c3a5, vest=0x7a7a7a, mustard=0xd6a336;
+  person(0,-1.5,navy,0,true,0x222222,0xf0c8a0,true); person(-0.85,-1.5,white,0,true,0x6b4a2a); person(0.85,-1.5,vest,0,true,0,0xf0c8a0,true);
+  person(-1.0,0.2,beige,Math.PI*0.85); person(1.0,0.2,mustard,-Math.PI*0.85);
+  person(-2.4,-3.1,0x2b3a66,0,false);
+  for(const [x,z] of [[-0.85,-0.8],[0,-0.8],[0.85,-0.8],[-0.6,-0.3],[0.6,-0.3]]){box(0.12,0.22,0.12,x,0.72,z,0xf2b632)}
+  cam.position.set(0,2.3,2.6); cam.lookAt(0,1.0,-1.5);
+}
+if(new URLSearchParams(location.search).get("d")){S.background=new T.Color(0);S.overrideMaterial=new T.MeshDepthMaterial();cam.near=0.5;cam.far=12;cam.updateProjectionMatrix();}
+const q=new URLSearchParams(location.search); const f=+(q.get("f")||-1);
+if(f>=0 && scene==="izakaya11"){const t=f/124; cam.position.set(0,2.3-0.5*t,2.6-1.2*t); cam.lookAt(0,1.0+0.05*t,-1.5);}
+R.render(S,cam); window.DONE=true;
+</script></body></html>

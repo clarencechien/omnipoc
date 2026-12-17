@@ -6,6 +6,7 @@ Google 影片生成 API 實測與婚禮微 MV。總花費 **$31.61**（Gemini $2
 
 ## 文件
 - `docs/wedding-mv-lessons.md` — 婚禮微 MV 的完整製作過程與 lessons learned（先讀這份）
+- `docs/kanpai-mv-lessons.md` — 生日 MV「乾杯クエスト」兩輪製作的 lessons learned：分鏡先對齊、場景總圖、Blender 灰模、Decision 2 檢查、抽卡關卡；腳本在 `kanpai/`
 - `docs/storyboard-wedding.md` — 5 分鐘愛情故事短片的完整分鏡（由 `prompts/wedding/storyboard.yaml` 經 `src/storyboard.py` 產生）
 - `REPORT.md` — 總結、第一部分（Omni 1.2 vs Grok 1.5 盲測）、第二部分（Omni 尋寶開場 S0–S4）
 - `docs/decisions.md` — 決策紀錄與踩坑規則

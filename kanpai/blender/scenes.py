@@ -163,6 +163,6 @@ if __name__=="__main__":
             first=int(sys.argv[sys.argv.index("--")+5]) if len(sys.argv)>sys.argv.index("--")+5 else 1
             last=int(sys.argv[sys.argv.index("--")+6]) if len(sys.argv)>sys.argv.index("--")+6 else 120
             s2=bpy.context.scene; s2.render.resolution_x,s2.render.resolution_y=w,h; s2.cycles.samples=samples
-            os.makedirs(f"{BL}/out/vid_{which}",exist_ok=True)
-            s2.render.filepath=f"{BL}/out/vid_{which}/f_####"; s2.frame_start=first; s2.frame_end=last
+            VD=os.environ.get("VIDDIR",f"{BL}/out/vid_{which}"); os.makedirs(VD,exist_ok=True)
+            s2.render.filepath=VD+"/f_####"; s2.frame_start=first; s2.frame_end=last
             bpy.ops.render.render(animation=True)

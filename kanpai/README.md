@@ -10,6 +10,7 @@
 | `blender/` | Blender 灰模：`lib.py`（人物、IK、自動檢查）、`scenes.py`（#11、#17、#19、#20a）、[README](blender/README.md)（工具清單、自動檢查、**灰模精度規格**） |
 | `greybox-omni/` | 灰模 → Omni 的 A／B 測試：上色首幀（`paint.py`）、兩種送法（`omni.py`） |
 | `checks/` | Gemini Decision 2 檢查：灰模動作（`decision_check.py`）、抽卡關卡（`gate2.py`、`gate3.py` 逐人／主角在不在畫面、`gate3s.py` 用 5 格靜態圖比對臉） |
+| `results/` | 所有實驗的結果總表 [EXPERIMENTS.md](results/EXPERIMENTS.md) 和對照圖 |
 | `data/` | 逐句時間軸 `timeline_v2.json`、分鏡表 `shots_v2.json`、Suno 風格字串 |
 
 所有腳本的 Gemini 金鑰都從環境變數 `gemini_key` 讀取。路徑大多寫死成當時容器裡的位置（`/home/user/mv`、`/home/user/bl`），重用時要改。

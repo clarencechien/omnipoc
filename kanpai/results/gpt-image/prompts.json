@@ -1,0 +1,351 @@
+{
+  "method": "各鏡取一張 Blender 參考圖。以下為分鏡提示和參考關係，28d 是合照與後續角色參考。guide 指專案內的 kanpai/results/3d_vs_v2.jpg。圖檔如經修正，first 目錄保留首版。",
+  "style": "Make ONE full bleed 16:9 widescreen finished film still. Image 1 is the actual blocking for THIS cut. Redraw it from scratch as a 2D hand-drawn cinematic Japanese slice-of-life animation cel. Respect camera angle, lens, crop, scale, left/right screen positions, pose, gaze direction, all story props and number of people in image 1. Replace the blocky miniatures with naturally proportioned Japanese adults and authentic lived-in architecture. No figurines, CG, oversized heads or toy limbs. Fine expressive ink lines, soft cel shadows, delicately layered hand-painted gouache scenery, restrained pigment texture, atmospheric depth, subtle reflected light and film grain. Specific, believable human expressions, convincing hands and sleeves. No titles, labels, legible text, watermarks, borders, panels or collage. ",
+  "cast": "Image 2 supplies faces and clothing ONLY. Match the drawing style and individual faces precisely. Its cast from left to right: Bob (black bob, oatmeal cardigan), Junior (chestnut hair, white shirt), Lead (44, short tousled black hair with grey temples, rectangular black glasses, faint chin stubble, navy suit, loose burgundy tie), Senior (silver hair, glasses and grey vest), Pony (high brown ponytail, mustard sweater), Chef (indigo with white head towel). Include ONLY the people specified for this cut. Ignore the group-photo poses. ",
+  "shots": [
+    {
+      "cut": "01",
+      "frame": 119,
+      "description": "Winter dusk, camera looking diagonally down a narrow Japanese yokocho. Absolutely deserted. Vanishing point at lower left third. Right-hand foreground features our old wooden izakaya with a large ribbed vermilion lantern just lit, three split indigo noren flaps each with a white ring crest, golden light spilling on wet stone pavers. Rich midnight indigo and violet in the sky, overhead cables, grilles, steam, lit shops, a distant apartment block. Painterly observational detail. No people or readable signage.",
+      "references": [],
+      "reference_note": ""
+    },
+    {
+      "cut": "02",
+      "frame": 75,
+      "description": "Rear three-quarter view of Lead lifting the split indigo noren with three small white circle crests up with his right hand as he steps through the warm bright entrance of this izakaya at dusk. Big glowing ribbed red lantern top right and lattice windows. Just one man, no one visible inside.",
+      "references": [
+        "28d",
+        "01"
+      ],
+      "reference_note": "Image 3 is the same shop exterior."
+    },
+    {
+      "cut": "03",
+      "frame": 34,
+      "description": "Wide elevated entrance POV. Exactly four seated coworkers turn to wave a warm welcome directly to camera, plain open hands, no mugs in their hands. Near left Bob and near right Pony swivel around toward us on wooden stools. Far side Junior on left and Senior on right. Crucial: leave the place BETWEEN the two men visibly EMPTY, a single waiting beer on the tabletop in front of an empty stool. Lead is absent. One additional chef only, behind his counter in far left background. Red lamps, worn timber walls and blue night window far right. No birthday cake.",
+      "references": [
+        "28d"
+      ],
+      "reference_note": "",
+      "revision": "Edit the wooden table and stools only in this exact animated film still. Keep everyone, the empty space between the two men, their waving smiles, the framing and all lighting intact. Remove the unused stool at bottom center, leaving floor visible there. Place the empty seat BEHIND the table in the gap between the young man and the older man, so a little of its wooden backrest is visible behind the single central waiting beer. Add a few small Japanese ceramic plates with edamame, skewers, and sashimi distributed on both sides of the table. Keep the central beer glass clearly isolated. No new people, text or other changes."
+    },
+    {
+      "cut": "04",
+      "frame": 58,
+      "description": "Lead alone seen from behind in three quarter view, standing at a wooden work desk after switching off his computer. Black unlit desktop monitor just to his right, keyboard and papers. Mullioned office windows full of deep blue evening and lit apartment windows; soft blue rim light, tired shoulders.",
+      "references": [
+        "28d",
+        "19"
+      ],
+      "reference_note": "Image 3 is the office design only, now at night.",
+      "revision": "Edit this exact illustration with one surgical fix. Remove the anomalous disembodied peach fingers poking over the top of the man's right shoulder between his white collar and monitor. There must be just navy wool shoulder seams and dark blue city window there. His TWO arms remain behind his lower back, hands completely hidden below bottom edge. Keep the original face, navy suit, lamp, desk, computer, window, crop, light, colors and animation style identical. No added people or objects."
+    },
+    {
+      "cut": "05",
+      "frame": 79,
+      "description": "Extreme close insert behind the izakaya bar. Only the hand and indigo sleeve of the chef enter from upper left to pull a lever. Polished silver L beer tap at center streaming golden draft into a clear heavy beer mug on the drip tray. Lively froth, condensation, bubbles in the light, colorful sake bottles on shelves softly defocused behind. No faces or people.",
+      "references": [
+        "11"
+      ],
+      "reference_note": "Image 2 for room, style and mug design only."
+    },
+    {
+      "cut": "06",
+      "frame": 16,
+      "description": "Sepia flashback at night. Only one exhausted young salaryman, the 26-year-old Lead from image 3, black hair, rectangular glasses, no stubble, grey suit. Struggling to carry a precarious tall stack of overstuffed paper files to nose height in both hands. Dark office windows, distant city and wooden desk with paper lantern lamp. Keep the comically heavy tilted stack and his worried expression.",
+      "references": [
+        "28d",
+        "23"
+      ],
+      "reference_note": "Image 3 is the young Lead and sepia palette."
+    },
+    {
+      "cut": "07",
+      "frame": 59,
+      "description": "One adult Lead on left offering a small yellow paper task card to the floating miniature lantern AI on right. Their hands nearly meet. Give the little ivory paper lantern two stubby articulated hands, black faceplate with two cyan eyes, red tassel underneath as in reference. Desk, mullioned windows in office. Warm, curious moment.",
+      "references": [
+        "28d",
+        "19"
+      ],
+      "reference_note": "Image 3 supplies the office and AI design."
+    },
+    {
+      "cut": "08",
+      "frame": 109,
+      "description": "Late evening at the izakaya. Emphasise a round analog wall clock high center over a table crowded with numerous EMPTY transparent glass beer mugs with suds residue. Junior on left, Senior on right, chef back left behind counter, only these three men. Deep blue night outside.",
+      "references": [
+        "28d",
+        "11"
+      ],
+      "reference_note": "Image 3 for tavern details only."
+    },
+    {
+      "cut": "09",
+      "frame": 79,
+      "description": "Playful party trick. Lead stands at center turned left holding a round white uchiwa fan with red disk aloft above Junior's head, gesturing toward chef on left. Junior left and Senior right seated clapping. Backs of heads of the women frame lower corners, Bob left, Pony right. Chef laughing behind counter rear left. Exactly six adults.",
+      "references": [
+        "28d",
+        "11"
+      ],
+      "reference_note": "Image 3 is the tavern and seating."
+    },
+    {
+      "cut": "10",
+      "frame": 106,
+      "description": "Birthday surprise. Front and center a round white Japanese strawberry shortcake with a red band, strawberries and many thin burning candles. Behind it, Lead in center laughs sheepishly waving an open right palm on screen left as if to say don't count the candles. Junior left and Senior right applaud. Just a sliver of chef at far left behind. No women or other people. Deep blue night window on right. Candlelight under faces.",
+      "references": [
+        "28d",
+        "11"
+      ],
+      "reference_note": "Image 3 for tavern design only."
+    },
+    {
+      "cut": "11",
+      "frame": 62,
+      "description": "Warm izakaya at night. High-angle medium wide from behind the two women. Exactly five coworkers around ONE rectangular wooden table, five raised mugs touching in a compact cluster at its center. Near left foreground is the back of Bob's black bob head, near right is the back of Pony's head and high ponytail. Far side faces us: Junior, Lead in the very center, Senior at right. Joyful, faces clearly visible above mugs. One beer per person, transparent amber, tiny drops of foam catching the lantern light. Natural wrists. Chef behind counter far left background observing empty-handed, window right.",
+      "references": [
+        "28d",
+        "guide"
+      ],
+      "reference_note": "Image 3 bottom left provides tavern details only, match camera of image 1."
+    },
+    {
+      "cut": "12",
+      "frame": 110,
+      "description": "Tight portrait. Smiling Lead turned slightly left raises just ONE index finger of his right hand on screen left, ordering another round. Absolutely clear silhouetted index finger and one curled fist below it. The grinning Junior and Senior barely cropped at left and right. No other people. No glass in frame.",
+      "references": [
+        "28d",
+        "13"
+      ],
+      "reference_note": "Image 3 shows this exact lens, tavern and faces but different action."
+    },
+    {
+      "cut": "13",
+      "frame": 73,
+      "description": "Tight chest-up view at a wooden izakaya table. Only three people, lead centered facing us, eyes gently closed taking a slow, quiet sip of golden beer. His RIGHT hand (screen left) grips a single heavy glass mug by its handle and tilts the rim exactly against his lips, no straw. His glasses remain visible. Junior barely cropped at far left, Senior partially visible at right, softened in background. Gridded window glowing midnight blue and distant city lights on right behind him. Warm amber side light, intimate mood.",
+      "references": [
+        "28d"
+      ],
+      "reference_note": ""
+    },
+    {
+      "cut": "14",
+      "frame": 54,
+      "description": "Empty narrow Tokyo yokocho at midnight, first sparse snowflakes drifting in dark sky. Dead center one point perspective with wood lattice facades, alternating glowing red and white lanterns and long reflections across damp stone paving, apartment windows straight ahead. Wintry quiet. No people.",
+      "references": [
+        "01"
+      ],
+      "reference_note": "Image 2 shows this alley at dusk, use its architecture and pigment texture from the new viewpoint in image 1."
+    },
+    {
+      "cut": "15",
+      "frame": 84,
+      "description": "A light, comical medical consultation. Exactly two seated men, left a friendly younger brown-haired doctor with glasses in white coat and stethoscope facing right, offering the test report marked with two red warning boxes at center, opposite at right the middle aged Lead reels backward in surprise, hands up near his collar. Cool white sunlit clinic, cabinets, medical supplies, a red cross on the wall. No bar details. ",
+      "references": [
+        "28d"
+      ],
+      "reference_note": "",
+      "revision": "Edit this exact illustration. Keep the patient, his shocked face, the test report, the two red warnings, the framing and background and the same beautiful anime painting style exactly as-is. ONLY change the head of the doctor at left. He must have a distinct face from the patient's coworkers: an experienced 50-year-old Japanese physician with neat side-parted dark brown hair, higher forehead, thin round rimmed eyeglasses, narrower eyes OPEN and a small reassuring professional smile with closed mouth. Retain the lab coat, stethoscope and the natural hands. No other adjustments."
+    },
+    {
+      "cut": "16",
+      "frame": 36,
+      "description": "Morning commuter train. Frontal medium close-up of Lead alone, left hand high on screen right gripping one of the row of white triangular commuter straps suspended on brown belts. Right hand pushes up the bridge of his glasses. Tired, contemplative expression. Draping sleeves, very clear hands. Peach sunrise above passing rooftops seen out long train window behind him. No restaurant props.",
+      "references": [
+        "28d"
+      ],
+      "reference_note": ""
+    },
+    {
+      "cut": "17",
+      "frame": 15,
+      "description": "Daylight office. Exactly three people in front of a blank mobile whiteboard. Junior left and Pony center in profile talking to each other animatedly, arms gesturing. Mature Lead stands apart facing camera screen right, detaching a small teal and white company ID badge from his chest, a look of quiet relief.",
+      "references": [
+        "28d",
+        "19"
+      ],
+      "reference_note": "Image 3 is office design, use daylight, no lantern."
+    },
+    {
+      "cut": "18",
+      "frame": 41,
+      "description": "Two men. Adult Lead in profile from behind just left of center, facing right calmly pouring a thin trickle from a small dark gooseneck kettle into a paper coffee dripper on a cream mug on wood counter under office windows, city skyline in morning. At extreme right foreground Junior rushes past hugging a big stack of files, his face almost entirely cropped out and a touch blurred.",
+      "references": [
+        "28d",
+        "19"
+      ],
+      "reference_note": "Image 3 supplies daytime office design."
+    },
+    {
+      "cut": "19",
+      "frame": 19,
+      "description": "Daylight office, EXACTLY five people around the shared long wood worktable. Preserve the steep high front oblique angle from the near end. On viewer RIGHT bottom foreground Lead in navy suit typing with both hands looking down toward his laptop, middle right Pony gesturing, back right Senior typing. Back left Bob talking, middle left Junior typing. Nearest left rolling chair empty. One laptop each and coffee cups. Floating little white ribbed paper lantern AI companion, black oval face with two cyan eyes and a tiny red tassel at head level above the far end. Blank whiteboard, water cooler, blue-grey carpet, sun from windows right.",
+      "references": [
+        "28d",
+        "guide"
+      ],
+      "reference_note": "Image 3 office examples are room reference only. No chef, no beer, no bar scenery."
+    },
+    {
+      "cut": "20",
+      "frame": 5,
+      "description": "Exactly five colleagues seen entirely from behind standing in one line facing a large whiteboard densely covered with a grid of red sticky notes. Left to right Bob in beige, Junior in white, Lead in navy, Pony in mustard, Senior in grey. Back of heads only. At far right one floating ivory paper lantern AI with a black oval visor, two cyan eyes and little red tassel. Office daylight.",
+      "references": [
+        "28d",
+        "19"
+      ],
+      "reference_note": "Image 3 shows this office and AI companion."
+    },
+    {
+      "cut": "21",
+      "frame": 110,
+      "description": "Energetic leap of celebration with red and gold paper confetti. Five colleagues jump up and cheer, each raising one golden beer mug very high, visibly apart in air over wooden table with plates. Bob and Pony seen from behind framing the foreground. Junior left, Lead center, Senior right behind the table facing us. Chef behind bar on far left. Exactly six adults and five distinct beers, dizzy happiness.",
+      "references": [
+        "28d",
+        "11"
+      ],
+      "reference_note": "Image 3 supplies this tavern, costume and seating only, change the poses."
+    },
+    {
+      "cut": "22",
+      "frame": 54,
+      "description": "Sepia flashback. Wide shot of the young Lead age 26, black hair glasses clean shaven, dark gray suit with brown briefcase flying behind, sprinting to the right along commuter rail platform reaching toward an almost closed pair of sliding doors of a long silver train with a narrow stripe. Side view with full body in right third. Yellow safety strip. Empty except for him.",
+      "references": [
+        "28d",
+        "23"
+      ],
+      "reference_note": "Image 3 supplies the young Lead and nostalgic sepia palette."
+    },
+    {
+      "cut": "23",
+      "frame": 74,
+      "description": "A faded SEPIA monochrome memory. Just the younger lead age 26, short completely black hair, same black glasses, smooth clean-shaven face, modest charcoal suit and tie. Side profile on the right third walking toward screen right on an embankment at night, slowing and turning a small grateful smile to the skyline. A railing runs straight across, thin streetlight pole at left, luminous city windows reflected in dark rippling river. Wide negative space at left. Nostalgic grain, silvery moonlight and honey lights, no snow, no bar, no other people.",
+      "references": [
+        "28d"
+      ],
+      "reference_note": ""
+    },
+    {
+      "cut": "24",
+      "frame": 78,
+      "description": "Small domestic moment in morning light. Only Lead, wearing a white cotton undershirt and rectangular glasses, in the reflection of his bathroom mirror. He pinches a single gleaming white hair between thumb and index finger by his temple on screen right and smiles wryly. Blue square ceramic tiles behind him, slim mirror edges on both sides. No suit, no bar props.",
+      "references": [
+        "28d"
+      ],
+      "reference_note": ""
+    },
+    {
+      "cut": "25",
+      "frame": 56,
+      "description": "Tight macro still life. Off-white ceramic sake cup on the wooden counter, conspicuous branching golden kintsugi seams across its front. From the top right one hand in a dark sleeve tilts a cream ceramic tokkuri with blue band at the lip and pours a slender stream of clear sake into that cup. Amber bokeh on the bottle-lined shelves behind. No people visible except the one hand.",
+      "references": [
+        "11"
+      ],
+      "reference_note": "Image 2 supplies painting style and tavern mood only."
+    },
+    {
+      "cut": "26",
+      "frame": 48,
+      "description": "Birthday wish just before blowing. Lead dead center eyes closed, head lowered with both hands clasped under chin. In front of him the same white strawberry red band cake with MANY LIT colored candles as in image 3. Junior left and Senior right smiling quietly facing him, only a sliver of Chef far left. Keep beer glasses and dishes. Delicate golden candlelight.",
+      "references": [
+        "28d",
+        "10"
+      ],
+      "reference_note": "Image 3 is this very same shot moments earlier. Match faces, cake, set, framing, change gesture and expression."
+    },
+    {
+      "cut": "27",
+      "frame": 33,
+      "description": "The moment AFTER blowing out all candles, candle tips black, NO flame anywhere on the cake. A few clearly visible silver curls of smoke spiral up against Lead's dark suit. Keep thin colorful candle sticks, berries and cream with red band. Lead beaming, hands low, Junior left and Senior right applaud. Cropped backs of Bob and Pony at foreground edges with clapping hands; chef far left background. Slightly wider than image 3.",
+      "references": [
+        "28d",
+        "10"
+      ],
+      "reference_note": "Image 3 is the same venue and cake before the candles were extinguished."
+    },
+    {
+      "cut": "28a",
+      "frame": 28,
+      "description": "Wider and higher view pitched down as in image 1. Exactly five friends seated, each holding just one golden foaming beer mug over the table an instant BEFORE contact. Five distinct mugs with visible air gaps, no touching. Foreground backs of Bob left, Pony right, facing Junior, Lead and Senior left to right at other side of table. Small plates. Chef at counter far left with no beer.",
+      "references": [
+        "28d",
+        "11"
+      ],
+      "reference_note": "Image 3 is what happens later, match set and faces but pull the glasses and hands APART."
+    },
+    {
+      "cut": "28b",
+      "frame": 41,
+      "description": "Very tight on Lead between cropped Junior left and Senior right, three adults. Lead glances DOWN with a wry half smile at the analog silver wristwatch with a dark band on his LEFT wrist lifted below his chin screen right, his other hand low in frame starting to raise one finger for another round. The watch must be distinct.",
+      "references": [
+        "28d",
+        "12"
+      ],
+      "reference_note": "Image 3 is this exact close-up moments later, match facial design, costumes, background, framing, but show him looking at his wristwatch now."
+    },
+    {
+      "cut": "28c",
+      "frame": 94,
+      "description": "A quiet beat. Lead in center has turned head to look away to his right toward the blue night through the lattice window behind him. We see BACK and right side of his head, grey temple, glasses arm, ear. Torso still facing camera. Senior smiling on right partially cropped and barely a sliver of Junior at left. No mugs visible.",
+      "references": [
+        "28d",
+        "13"
+      ],
+      "reference_note": "Image 3 is this very close-up a few seconds earlier, keep the characters and setting."
+    },
+    {
+      "cut": "28d",
+      "frame": 107,
+      "description": "Commemorative toast, six friends shoulder to shoulder in the honey-gold lamplit wooden tavern facing the photographer directly, warmly laughing. Exactly SIX people in a single row, each holding one raised handled glass mug of golden beer with foam toward the camera. From viewer's left to right: Bob, Junior, Lead, Senior, Pony, chef. Night-blue window on right, crimson ribbed paper lanterns above. Keep hands distinct and faces unobscured. Capture one joyful unposed instant before the flash."
+    },
+    {
+      "cut": "29a",
+      "frame": 138,
+      "description": "Check-out joke at the wooden cash desk. Left Chef in white head cloth standing behind register offers a comically long single white receipt hanging straight down almost to the floor with tiny lines of print. Facing him in profile on right Lead laughs leaning back pointing at his own chest. Behind him Junior, Bob and Pony laugh and applaud on the right. Five adults total. Keep the full length of the absurd bill visible.",
+      "references": [
+        "28d",
+        "11"
+      ],
+      "reference_note": "Image 3 is the same tavern seen from a different spot."
+    },
+    {
+      "cut": "29b",
+      "frame": 30,
+      "description": "Snow falling at the entrance on a late winter night. Empty Japanese lantern alley, looking down the street with perspective vanishing slightly left of center, strong large red paper lantern on right and our indigo three-crest noren at right edge. Wet paving, dark overhead wires and yellow windows ahead, quiet. No people.",
+      "references": [
+        "01"
+      ],
+      "reference_note": "Image 2 supplies the original tavern and alley appearance at dusk."
+    },
+    {
+      "cut": "30a",
+      "frame": 51,
+      "description": "Snowy night yokocho. Exactly five friends walking from RIGHT to LEFT across the alley after emerging from indigo noren with three white rings at right, red lantern above. Junior in white crossing foreground left, Pony mustard behind left, Lead in navy in profile center right, Senior behind him, Bob in oatmeal at far right just stepping out the door. Match full figure distances and strides. No chef, no beer or other figures. Warm breath, snow in light.",
+      "references": [
+        "28d",
+        "01"
+      ],
+      "reference_note": "Image 3 is this same entrance at dusk."
+    },
+    {
+      "cut": "30b",
+      "frame": 75,
+      "description": "Winter deep cobalt night. One mature Lead walking away in rear three quarter view, navy suit and a vivid scarlet scarf trailing in the wind. Snow falling and settling on pavement. He walks alone to the right under glowing lamps by a black railing along the river with the illuminated city skyline and reflections on the left. Melancholy but hopeful. Full color rich blue and gold, no sepia.",
+      "references": [
+        "28d",
+        "23"
+      ],
+      "reference_note": "Image 3 shows this riverside years ago. Now follow the older man from behind."
+    },
+    {
+      "cut": "30c",
+      "frame": 79,
+      "description": "Final shot, wide slightly elevated pullback looking down the length of the now empty yokocho under overhead wires. Snow has almost stopped, a thin dusting remains on eaves and edges of paving. Lanterns diminishing into distance, faint reflected orange embers in a deep midnight indigo street, dark apartment towers at far end. Large areas of quiet shadow. No one in sight. Match the centered perspective and distinct sizes in image 1.",
+      "references": [
+        "01"
+      ],
+      "reference_note": "Image 2 is the same alley at dusk from a different angle."
+    }
+  ]
+}

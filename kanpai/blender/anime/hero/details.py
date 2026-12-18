@@ -2,7 +2,7 @@
 
 from math import pi
 import numpy as np
-from anatomy import Pose, front, gauss
+from anatomy import Pose, front, gauss, lower_face
 from forms import ball, colors, fibers, material, obj, patch, pigment, spline, tube
 
 
@@ -13,23 +13,23 @@ def eyeball(parent, s, white):
     pigment(eye)
     n = 152
     a = np.linspace(0, pi, n)
-    a = np.unique(np.r_[a, np.arcsin(np.array([7.6, 8, 8.3, 9.8, 13.1, 14.1, 14.45, 15.3]) / 43)])
+    a = np.unique(np.r_[a, np.arcsin(np.array([11, 11.65, 12.1, 14, 18, 19, 19.9, 21.2]) / 43)])
     u, t = np.meshgrid(np.arange(n) * 2 * pi / n, a)
     r = 43 * np.sin(t)
     z = np.sin(u) * r
-    cover = gauss((r / 15) ** 3) * (t < 1)
+    cover = gauss((r / 20) ** 3) * (t < 1)
     xyz = np.stack([np.cos(u) * r, -43 * np.cos(t) - 0.23 * cover, z], axis=-1)
     ob = patch("Globe", root, xyz, eye, 0, True, True)
     rays = np.sin(u * 48 + r * 0.53 + np.cos(19 * u)) + 0.74 * np.sin(111 * u + r)
-    band = gauss((r - 10.9) / 2.1)
-    iris = (0.66 + 0.15 * rays + 0.50 * band - 0.036 * z)[..., None] * [0.157, 0.062, 0.018]
-    iris *= np.clip((14.1 - r) / 2, 0.12, 1)[..., None]
-    iris = np.where((r < 8.1)[..., None], [0.009, 0.003, 0.001], iris)
-    col = np.where(((r < 14.4) & (t < 1))[..., None], iris, [0.65, 0.546, 0.434])
+    band = gauss((r - 15.1) / 3.6)
+    iris = (0.66 + 0.15 * rays + 0.50 * band - 0.023 * z)[..., None] * [0.192, 0.079, 0.024]
+    iris *= np.clip((19.65 - r) / 2, 0.12, 1)[..., None]
+    iris = np.where((r < 11.8)[..., None], [0.009, 0.003, 0.001], iris)
+    col = np.where(((r < 20.2) & (t < 1))[..., None], iris, [0.8, 0.746, 0.663])
     col *= 1 - 0.31 * np.clip((z[:, :, None] - 4) / 11, 0, 1)
     colors(ob.data, col.reshape(-1, 3))
     # Two small reflected soft boxes, fixed relative to the head.
-    for x, z, r in [(-4.2, 6.3, 1.71), (-0.38, 7.8, 0.62)]:
+    for x, z, r in [(-6.1, 8.4, 2.63), (-0.3, 10.1, 1.07)]:
         ball(
             "Eye light",
             parent,
@@ -65,11 +65,11 @@ def smile(parent, mats):
                 (64, 12, -126),
             ]
         ):
-            ob = ball("Incisor", parent, (0, 0, 0), (w * 0.525, 4, 13.6), ivory, 24, 0.36)
-            ob.location = (x * s, -158 + 0.006 * x * x, tip + 2)
+            ob = ball("Incisor", parent, (0, 0, 0), (w * 0.525, 4, 10.6), ivory, 24, 0.36)
+            ob.location = (x * s, -158 + 0.006 * x * x, lower_face(tip + 2))
             ob.rotation_euler.z = s * np.arctan(0.0116 * x)
             ob.rotation_euler.y = 0.019 * (k - 1) * s
-    return ball("Tongue", parent, (0, -128, -167), (42, 25, 12), mats["Tongue"], 42)
+    return ball("Tongue", parent, (0, -128, lower_face(-167)), (40, 24, 10), mats["Tongue"], 42)
 
 
 def eye_frame(h, s, mats):
@@ -77,7 +77,7 @@ def eye_frame(h, s, mats):
     u = np.arange(88) * 2 * pi / 88
     cs, sn = np.cos(u), np.sin(u)
     x = 72.3 + 60 * np.sign(cs) * abs(cs) ** 0.81 * (1 + 0.083 * sn)
-    z = 2 + 46 * np.sign(sn) * abs(sn) ** 0.875 + 0.053 * (x - 72) + 1.6 * cs**2
+    z = 2 + 49 * np.sign(sn) * abs(sn) ** 0.875 + 0.053 * (x - 72) + 1.6 * cs**2
     y = -192 + 0.0022 * x * x
     thick = 3.35 + 1.47 * sn + 2.6 * gauss((u - 0.64) / 0.35)
     tube("Acetate", h, np.stack([s * x, y, z], axis=-1), thick, frame, True, 12)
@@ -167,9 +167,9 @@ def brow(h, s, mats):
         a = rng.random()
         f = rng.normal(0, 3.35) * (1 - 0.55 * a)
         u = np.minimum(1.1, a + t * (0.13 + 0.14 * rng.random()))
-        x = 17 + 96 * u
+        x = 22 + 90 * u
         z = (
-            69
+            73
             - 22 * u**1.55
             + 7 * gauss((u - 0.61) / 0.27)
             + f
@@ -179,7 +179,7 @@ def brow(h, s, mats):
         )
         y = front(s * x, z, Pose()) - 2.8 - 4.3 * np.sin(t * pi) + rng.normal(0, 1.5)
         paths.append(np.stack([x * s, y, z], axis=1))
-    fibers("Eyebrow", root, paths, 0.59 * (1 - t**2) + 0.06, mats["Brow"])
+    fibers("Eyebrow", root, paths, 0.49 * (1 - t**2) + 0.06, mats["Brow"])
     return root
 
 
@@ -207,8 +207,8 @@ def features(h, mats):
         tube(
             "Nostril",
             h,
-            np.stack([s * x, y, z], axis=1),
-            1.92 * np.sin(np.arange(20) * pi / 19) + 0.06,
+            np.stack([s * x, y, lower_face(z)], axis=1),
+            1.54 * np.sin(np.arange(20) * pi / 19) + 0.06,
             mats["Shadow"],
             False,
             8,

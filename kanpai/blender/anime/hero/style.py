@@ -25,7 +25,7 @@ def complexion(ob, xyz):
     cheeks = field(92, -62, 53, 35) + 0.46 * field(0, -75, 66, 29) + 0.17 * field(0, 89, 133, 55)
     src = color.outputs[0]
     for tag, mask, scale, threshold, amount in [
-        ("Stubble", beard, 135, 0.245, 0.79),
+        ("Stubble", beard, 135, 0.22, 0.21),
         ("Freckles", cheeks, 37, 0.175, 0.69),
     ]:
         attr = m.attributes.new(tag, "FLOAT", "POINT")

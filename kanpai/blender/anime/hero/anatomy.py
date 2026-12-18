@@ -24,14 +24,14 @@ class Pose:
 profile = np.array(
     [
         (-263, 3, -124, -118),
-        (-259, 36, -143, -96),
-        (-247, 63, -160, -49),
-        (-225, 93, -166, 15),
-        (-194, 120, -165, 61),
-        (-160, 143, -161, 99),
-        (-123, 155, -161, 128),
-        (-76, 162, -163, 152),
-        (-34, 165, -163, 170),
+        (-259, 40, -143, -96),
+        (-247, 71, -160, -49),
+        (-225, 99, -166, 15),
+        (-194, 130, -165, 61),
+        (-160, 151, -161, 99),
+        (-123, 165, -161, 128),
+        (-76, 170, -163, 152),
+        (-34, 169, -163, 170),
         (4, 164, -163, 185),
         (55, 166, -174, 192),
         (108, 164, -167, 184),
@@ -56,13 +56,13 @@ def planes(x, z, p):
         return gauss((a - cx) / rx) * gauss((z - cz) / rz)
 
     # Nose, alar groove, nostril and columella
-    y = -22 * g(0, -32, 19, 75) - 45 * g(0, -83, 33, 28) - 31 * g(30, -89, 15, 17)
-    y += 10 * g(19, -99, 10, 6) + 4 * g(45, -94, 7, 14) - 7 * g(0, -104, 8, 10)
+    y = -13 * g(0, -32, 22, 72) - 33 * g(0, -83, 37, 32) - 21 * g(30, -89, 15, 17)
+    y += 6 * g(19, -99, 10, 6) + 4 * g(45, -94, 7, 14) - 7 * g(0, -104, 8, 10)
     y += 10 * g(66, 0, 46, 32) - 9 * g(67, 42, 54, 22)
-    y -= (14 + 11 * p.smile) * g(99, -68 + 21 * p.smile, 53, 45)
-    y -= 7 * g(26, -138, 55, 35) + 9 * g(0, -217, 51, 33)
+    y -= (16 + 11 * p.smile) * g(99, -68 + 21 * p.smile, 53, 45)
+    y -= 7 * g(26, -138, 55, 35) + 5 * g(0, -217, 51, 33)
     y += 5 * g(0, -178, 41, 13) + 2 * g(0, -121, 6, 13)
-    y += (1.4 + 4.9 * p.smile) * g(57 - 0.58 * (z + 110), -114, 8, 27)
+    y += (0.7 + 3.1 * p.smile) * g(57 - 0.58 * (z + 110), -114, 8, 27)
     y += (2 + 6 * p.smile) * g(77, -128 + 12 * p.smile, 10, 13)
     y -= (1 + 1.9 * p.brow) * g(16, 53, 9, 25)
     y += 2.6 * p.smile * g(109, -26 + (0.19 * (a - 94)), 20, 2.4)
@@ -114,16 +114,16 @@ def eyeborder(p, s, t):
     v = np.sin(t)
     # Inner and outer canthi stay fixed. The lid margins meet over the globe.
     a = u * s
-    top = 20 * (1 - 0.23 * p.smile) * (1 - 0.106 * p.skew * s)
-    low = 12.8 - 15.4 * p.smile
+    top = 28 * (1 - 0.19 * p.smile) * (1 - 0.106 * p.skew * s)
+    low = 18.3 - 15.6 * p.smile
     z = (
-        2.3 * a
+        1.2 * a
         - 2
         + p.smile * 1.75
         + (1 - p.blink) * np.where(v > 0, top, low) * v * abs(v) ** 0.25
     )
     z += p.blink * (11 * p.smile - 5) * (1 - u * u)
-    x = s * 66 + u * 32.5
+    x = s * 66 + u * 36.8
     return x, z
 
 
@@ -131,14 +131,19 @@ def lipborder(p, t):
     u = np.cos(t)
     v = np.sin(t)
     a = abs(u)
-    w = 55 + 16 * p.smile + 6 * p.wide - 20 * p.purse
+    w = 49 + 18 * p.smile + 6 * p.wide - 20 * p.purse
     x = u * w
-    z = -146 + (1.5 + 15 * p.smile - 6 * p.purse) * a**2.65 + 4.3 * p.skew * u
+    z = -146 + (1.8 + 18 * p.smile - 6 * p.purse) * a**2.65 + 4.3 * p.skew * u
     z += 1.5 * gauss((a - 0.30) / 0.21) * abs(v)
     z += np.where(v > 0, (p.upper * 13 + 5 * p.jaw) * v, 41 * p.jaw * v) * abs(v) ** (
         0.32 - 0.21 * p.purse
     )
     return x, z
+
+
+def lower_face(z):
+    # Move the mouth, teeth and chin closer to the eye line together.
+    return z + 0.20 * np.maximum(-z - 39, 0)
 
 
 def shell(p, layout=False):
@@ -248,7 +253,10 @@ def shell(p, layout=False):
         seams[s] = pts
     if layout:
         facets.extend(np.array(grid(h, n))[keep.ravel()].tolist())
-    return np.concatenate(verts), facets, np.concatenate(tags), seams
+    mesh = np.concatenate(verts)
+    mesh[:, 2] = lower_face(mesh[:, 2])
+    seams[0][:, 2] = lower_face(seams[0][:, 2])
+    return mesh, facets, np.concatenate(tags), seams
 
 
 def makeup(xyz, tags):
@@ -257,19 +265,19 @@ def makeup(xyz, tags):
     def spot(cx, cz, sx, sz):
         return gauss((abs(x) - cx) / sx) * gauss((z - cz) / sz) * np.clip(-y / 110, 0, 1)
 
-    rgb = np.ones_like(xyz) * [0.634, 0.301, 0.152]
+    rgb = np.ones_like(xyz) * [0.68, 0.334, 0.19]
 
     def tint(mask, c):
         rgb[:] *= 1 - mask[:, None] * (1 - np.array(c))
 
-    tint(spot(95, -62, 62, 48), [1.1, 0.63, 0.68])
+    tint(spot(103, -53, 56, 38), [1.16, 0.61, 0.72])
     tint(spot(0, -80, 44, 43), [1.05, 0.7, 0.72])
-    tint(spot(66, 8, 55, 37), [0.71, 0.54, 0.47])
-    tint(spot(88, -26, 50, 13), [0.89, 0.74, 0.70])
-    tint(spot(24, -99, 15, 7), [0.28, 0.15, 0.12])
-    tint(spot(0, -223, 112, 53), [0.69, 0.73, 0.82])
-    tint(spot(0, -125, 69, 14), [0.78, 0.77, 0.85])
+    tint(spot(66, 8, 55, 37), [0.84, 0.71, 0.67])
+    tint(spot(88, -26, 50, 13), [0.95, 0.85, 0.84])
+    tint(spot(24, -85, 15, 7), [0.28, 0.15, 0.12])
+    tint(spot(0, -223, 112, 53), [0.88, 0.83, 0.84])
+    tint(spot(0, -125, 69, 14), [0.94, 0.88, 0.89])
     tint(tags[:, 1], [0.99, 0.65, 0.68])
     tint(tags[:, 0], [0.83, 0.436, 0.48])
-    tint(spot(72, -126, 11, 15), [0.75, 0.63, 0.62])
+    tint(spot(72, -107, 11, 15), [0.75, 0.63, 0.62])
     return rgb

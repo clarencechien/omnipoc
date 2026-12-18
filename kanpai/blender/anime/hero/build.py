@@ -46,6 +46,7 @@ def make(p):
     root = obj("Portrait")
     root.scale = (S,) * 3
     head = obj("Head turn", None, root)
+    head.scale = (1.085, 1.025, 1.018)
     mats = palette()
     pts, faces, tags, seams = shell(p, True)
     skin = mesh("Face", head, pts, faces, mats["Face"], 1)

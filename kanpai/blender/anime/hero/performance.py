@@ -148,7 +148,7 @@ def parts(p):
     return {k: v.reshape(-1, 3) for k, v in result.items()}
 
 
-def animate(sc, h):
+def animate(sc, h, actor=acting, cut=CUT, count=COUNT, start=-12):
     # Editable primary controls plus a residual corrective for the exact lid and lip
     # contacts at each pose. The lash and mouth rings use the same controls.
     neutral = Pose(smile=0, brow=0, skew=0, up=0)
@@ -166,14 +166,14 @@ def animate(sc, h):
             b.slider_min = -1
             b.data.foreach_set("co", test[n].astype("f").ravel())
     sc.frame_start = 1
-    sc.frame_end = COUNT
+    sc.frame_end = count
     sc.render.fps = FPS
     sc.render.fps_base = 1
     prev = None
-    for f in range(1, COUNT + 1):
-        p, turn = acting(f)
-        t = elapsed(f)
-        cue = "breath" if t < 0 else transition(CUT, t)[3]
+    for f in range(1, count + 1):
+        p, turn = actor(f)
+        t = (f - 1 + start) / FPS
+        cue = "breath" if t < 0 else transition(cut, t)[3]
         if cue != prev:
             sc.timeline_markers.new(cue, frame=f)
         prev = cue
@@ -218,7 +218,7 @@ def animate(sc, h):
             )
             key(brow, "rotation_euler", (0, s * 0.065 * p.brow, 0))
         key(sc.objects["Tongue"], "location", (0, 0, -9 * p.jaw))
-        lag = acting(max(1, f - 3))[1] - turn
+        lag = actor(max(1, f - 3))[1] - turn
         key(sc.objects["Loose ends"], "rotation_euler", 0.15 * lag)
         key(sc.camera.data, "lens", 59 + 3.1 * smooth(f, 1, 59))
         key(sc.camera, "location", Vector((-36 + 72 * smooth(f, 1, 72), -1660, 26)) * S)
@@ -234,7 +234,7 @@ def animate(sc, h):
     sc.frame_set(1)
 
 
-def pack_track(sc, audio):
+def pack_track(sc, audio, audio_filter=AUDIO_FILTER):
     """Store just this take so timeline playback also has the sung consonants."""
     import subprocess, tempfile
 
@@ -254,7 +254,7 @@ def pack_track(sc, audio):
                 "-map",
                 "0:a:0",
                 "-af",
-                AUDIO_FILTER,
+                audio_filter,
                 "-ar",
                 "48000",
                 "-c:a",
@@ -264,7 +264,7 @@ def pack_track(sc, audio):
             check=True,
         )
         strip = editor.sequences.new_sound("Toast", str(clip), 1, 1)
-        assert strip.frame_final_duration == COUNT, strip.frame_final_duration
+        assert strip.frame_final_duration == sc.frame_end, strip.frame_final_duration
         bpy.ops.file.pack_all()
         assert strip.sound.packed_file
         strip.sound.filepath = "//kanpai-toast.wav"
@@ -272,11 +272,11 @@ def pack_track(sc, audio):
         sc.use_audio_scrub = True
 
 
-def save_take(sc, filename):
+def save_take(sc, filename, size=(960, 1080)):
     sc.frame_set(15)
     sc.render.filepath = "//take/"
-    sc.render.resolution_x = 960
-    sc.render.resolution_y = 1080
+    sc.render.resolution_x = size[0]
+    sc.render.resolution_y = size[1]
     sc.cycles.samples = 64
     face = sc.objects["Face"]
     bpy.context.view_layer.objects.active = face

@@ -1,6 +1,6 @@
 # 乾杯クエスト（Kanpai Quest）MV：腳本與工具
 
-這個 MV 做了兩輪，經驗整理在 [docs/kanpai-mv-lessons.md](../docs/kanpai-mv-lessons.md)。影片、圖片等大型素材不放 repo。
+這個 MV 做了兩輪，經驗整理在 [docs/kanpai-mv-lessons.md](../docs/kanpai-mv-lessons.md)。這個分支的 [GPT Image 動態分鏡 MV](results/gpt-image/mv/) 以 Git LFS 保存。
 
 | 資料夾 | 內容 |
 |---|---|

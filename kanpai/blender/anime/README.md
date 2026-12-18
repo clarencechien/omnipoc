@@ -1,5 +1,7 @@
 # 乾杯クエスト｜四鏡角色表演與光影試作
 
+[新版主角頭模與表情測試](hero/)　[原速演唱 · 2.88 秒](hero/portrait.mp4)　[髮型與西裝調整前後](hero/fitting.mp4)　[新舊近拍半速對照](hero/review.mp4)　[含音軌的 Blender 工程](hero/portrait.blend)
+
 [主角改臉測試 · 5.56 秒](faces.mp4)　[四鏡短片 · 20.92 秒](kanpai-anime.mp4)　[同步對照 · 左為前版](compare.mp4)　[半速對嘴檢片](review.mp4)　[全曲試剪 · 3 分 17.6 秒](kanpai-anime-context.mp4)　[四個 Blender 場景](shots/)　[前後版劇照](compare.jpg)
 
 ### 主角改臉測試

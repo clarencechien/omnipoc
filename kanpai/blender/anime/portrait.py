@@ -1,5 +1,6 @@
 """Curved facial drawings, articulated expressions, and layered hair in head space."""
 
+from performance import phrase, ease
 from math import pi, sin, cos, sqrt, exp, copysign
 from random import Random
 from model import obj, ball, rotate, move, turn, key, ZERO
@@ -73,7 +74,7 @@ def eye(h, i, a, scene):
     who = a.who
     cute = who in ("Bob", "Pony")
     senior = who == "Senior"
-    joyful = scene.name in ("11", "28d")
+    tracks = a.expression
     x0 = 0.071
     z0 = -0.026 if cute else -0.02
     w = 0.045 if cute else 0.041
@@ -103,6 +104,7 @@ def eye(h, i, a, scene):
     over = lambda t: slant * t + ht * (1 - t * t) ** 0.72
     under = lambda t: slant * t - 0.68 * ht * (1 - t * t) ** 0.84
     ribbon(pivot, 0xFFFAE9, "Sclera", lambda t, f: coord(t, (over if f else under)(t)))
+    gaze = obj("Gaze", ZERO, pivot)
     iris = 0x5D3531 if who != "Lead" else 0x254158
     # Layered limbal ring, pupil, honey crescent and paired catchlights.
     for j, (radius, hgt, z, c) in enumerate(
@@ -117,15 +119,15 @@ def eye(h, i, a, scene):
         def layer(t, f):
             u = radius * t - 0.09
             v = (z + (1 if f else -1) * hgt * sqrt(1 - t * t)) * ht
-            return coord(u, max(under(u), min(over(u), v)), 0.006 + j * 0.001)
+            return coord(u, max(under(u), min(over(u), v)), 0.0057 + j * 0.001)
 
-        ribbon(pivot, c, "Iris", layer)
+        ribbon(gaze, c, "Iris", layer)
     for k in [1, -1]:
         t = -0.1 - i * 0.276 * k
         ball(
-            pivot,
+            gaze,
             coord(t, ht * (0.46 if k == 1 else -0.31), 0.011),
-            (0.014, 0.005, 0.014) if k == 1 else (0.006, 0.004, 0.006),
+            (0.012, 0.005, 0.012) if k == 1 else (0.006, 0.004, 0.006),
             0xFFFCF5,
             "Glimmer",
         )
@@ -197,35 +199,39 @@ def eye(h, i, a, scene):
                 ],
             )
     brow = obj("Brow", ZERO, h)
-    for k in range(9):
-        move(brow, k / 8, (0, 0, 0.006 * sin(k * 1.6 + a.index) + 0.011 * sin(k * pi / 8) * joyful))
-    tilt = 0.006 if who in ("Lead", "Pony") else -0.003
+    tilt = -0.005 if who in ("Lead", "Pony") else -0.003
     line(
         brow,
         0x897166 if senior else CAST[who][1],
         [
             (*pt(i * x, z + tilt * (x - 0.079) * 25, 0.006), r * (0.74 if cute else 1))
             for x, z, r in [
-                (0.028, 0.028, 0.003),
-                (0.047, 0.032, 0.007),
-                (0.09, 0.044, 0.006),
+                (0.028, 0.037, 0.002),
+                (0.047, 0.041, 0.006),
+                (0.09, 0.045, 0.005),
                 (0.115, 0.042, 0.004),
                 (0.131, 0.032, 0.0004),
             ]
         ],
     )
-    blink = 0.12 + 0.044 * a.index
-    close = 0.35 + 0.019 * a.index if scene.name == "11" else 0.46 + 0.023 * a.index
-    poses = [(0, 1), (blink - 0.024, 1), (blink, 0), (blink + 0.025, 1)]
-    if joyful:
-        end = 0.74 + 0.031 * a.index
-        poses.extend([(close - 0.053, 1), (close, 0), (end, 0), (end + 0.047, 1)])
-    else:
-        b = 0.72 + 0.027 * a.index
-        poses.extend([(b - 0.022, 1), (b, 0), (b + 0.024, 1)])
-    for t, f in poses + [(1, 1)]:
-        key(pivot, t, "scale", (1, 1 if f else 0.91, 1 if f else 0.001))
-        key(shut, t, "scale", (1, 0.9 if f else 1, 0.001 if f else 1))
+    # The eyes acquire a target just before the head moves. Translate on the facial
+    # tangent so the catchlights do not vanish into the cheek in a side view.
+    for f, (smile, jaw, dx, dy, raise_brow, aperture) in enumerate(tracks, 1):
+        t = (f - 1) / (scene.frame_end - 1)
+        drift = 0.0021 * sin(13 * t + 1.8 * a.index) + i * 0.0011 * sin(6 * t)
+        x = dx * w + drift
+        move(gaze, t, (x, 0.435 * x * i - 0.001, dy * ht))
+        open_eye = ease(aperture, 0.025, 0.23)
+        key(pivot, t, "scale", (1, 0.88 + 0.12 * open_eye, max(0.002, aperture)))
+        move(pivot, t, (0, 0, z0 + (0.014 * smile - 0.01) * (1 - aperture)))
+        move(shut, t, (0, 0, z0 - 0.015 * (1 - smile)))
+        key(shut, t, "scale", (1, 0.89 + 0.11 * (1 - open_eye), 0.09 + 0.92 * smile))
+        lift = 0.012 * raise_brow + 0.004 * smile + 0.0024 * sin(13 * t + a.index)
+        asym = i * (0.006 * dx + 0.002 * sin(6.1 * t + a.index))
+        move(brow, t, (0, -0.002, lift + asym))
+        key(
+            brow, t, "rotation_euler", (0, i * (0.091 * raise_brow + 0.041 * smile) + dx * 0.092, 0)
+        )
     if who in ("Lead", "Senior"):
         frame = 0x835640 if senior else 0x211E32
 
@@ -234,7 +240,7 @@ def eye(h, i, a, scene):
                 return v if senior else copysign(abs(v) ** 0.51, v)
 
             x = 0.077 + 0.064 * curve(cos(t))
-            return (i * x, -0.212 + 0.21 * (x - 0.077) - offset, z0 + 0.049 * curve(sin(t)))
+            return (i * x, -0.205 + 0.19 * (x - 0.077) - offset, z0 + 0.049 * curve(sin(t)))
 
         strip(
             h,
@@ -253,68 +259,83 @@ def eye(h, i, a, scene):
         line(
             h,
             frame,
-            [(i * 0.141, -0.199, -0.012), (i * 0.162, -0.15, -0.004), (i * 0.175, -0.002, 0.003)],
+            [(i * 0.141, -0.194, -0.012), (i * 0.162, -0.15, -0.004), (i * 0.175, -0.002, 0.003)],
             "Rim",
             0.0048,
         )
         ball(h, (i * 0.148, -0.194, -0.01), (0.012, 0.014, 0.012), 0xFBC578, "Stud")
 
 
-def smile(h, a, joyful):
-    # Shape keys keep each painted layer on the jaw as the smile opens.
-    who = a.who
+def smile(h, a):
+    # Coordinate the corners, jaw and interior artwork. A closed lip is a line.
     wide = {
         "Lead": 0.060,
-        "Junior": 0.062,
-        "Senior": 0.059,
-        "Pony": 0.049,
+        "Junior": 0.063,
+        "Senior": 0.061,
+        "Pony": 0.054,
         "Bob": 0.051,
-        "Host": 0.065,
-    }[who]
+        "Host": 0.066,
+    }[a.who]
     for part, c, offset in [
-        ("Mouth", 0x65202E, 0.003),
-        ("Teeth", 0xFFF4DA, 0.005),
-        ("Tongue", 0xD85A59, 0.006),
+        ("Mouth", 0x5C1D2E, 0.004),
+        ("Teeth", 0xFFF6DE, 0.0057),
+        ("Tongue", 0xDB676A, 0.0067),
     ]:
 
-        def shape(t, f, k):
-            u = t * {"Mouth": 1, "Teeth": 0.91, "Tongue": 0.665}[part]
-            x = wide * (0.79 + 0.25 * k) * u
-            top = -0.125 + 0.014 * u * u + 0.017 * k
-            bot = top - (1 - u * u) ** 1.18 * (0.004 + 0.054 * k)
+        def shape(t, f, spread=0, jaw=0, asym=0):
+            u = t * {"Mouth": 1, "Teeth": 0.912, "Tongue": 0.677}[part]
+            x = wide * (0.66 + 0.38 * spread) * u
+            top = -0.127 + (0.002 + 0.018 * spread) * u * u + 0.014 * jaw + 0.005 * asym * u
+            bot = top - (1 - u * u) ** 1.16 * (0.0046 + 0.054 * jaw)
             z = top if f else bot
             if part == "Teeth":
-                z = top - 0.001 - 0.014 * k * (1 - t * t) ** 0.65 * (1 - f)
+                z = top - 0.0015 - 0.014 * jaw * (1 - t * t) ** 0.68 * (1 - f)
             if part == "Tongue":
-                z = bot + 0.001 + 0.015 * k * (1 - t * t) * f
+                z = bot + 0.001 + 0.017 * jaw * (1 - t * t) * f
             return pt(x, z, offset)
 
-        m = ribbon(h, c, part, lambda t, f: shape(t, f, 0), 28)
+        m = ribbon(h, c, part, lambda t, f: shape(t, f), 28)
         m.shape_key_add(name="Rest")
-        laugh = m.shape_key_add(name="Laugh")
-        for k, v in enumerate(laugh.data):
-            v.co = shape((k // 2) / 14 - 1, k % 2, 1)
-        for j in range(23):
-            t = j / 22
-            v = 0.1 + 0.06 * sin(j * 1.7 + a.index)
-            if joyful:
-                v += 0.78 * max(0, sin((t - 0.085 + 0.023 * a.index) * pi)) ** 0.82 + 0.09 * sin(
-                    j * 1.9 + a.index
-                )
-            elif who in ("Pony", "Bob"):
-                v += 0.22 + 0.17 * sin(j * 0.93)
-            laugh.value = max(0.03, min(v, 1))
-            laugh.keyframe_insert(
-                "value", frame=1 + round(t * (a.rig.users_scene[0].frame_end - 1))
-            )
+        keys = []
+        for name, params in [("Smile", (1, 0, 0)), ("Laugh", (0, 1, 0)), ("Corner", (0, 0, 1))]:
+            b = m.shape_key_add(name=name, from_mix=False)
+            b.slider_min = -1
+            for k, v in enumerate(b.data):
+                v.co = shape((k // 2) / 14 - 1, k % 2, *params)
+            keys.append(b)
+        for f, (s, j, x, y, brow, lids) in enumerate(a.expression, 1):
+            for b, value in zip(keys, (s, j, 0.39 * sin(0.047 * f + a.index) + x)):
+                b.value = value
+                b.keyframe_insert("value", frame=f)
     line(
         h,
-        0xCC7356,
+        0xC8795C,
         [
-            (*pt(x, -0.179 - abs(x) * 0.04), r)
-            for x, r in [(-0.018, 0.0002), (0, 0.0017), (0.018, 0.0002)]
+            (*pt(x, -0.18 + 0.001 * abs(x) / 0.018), r)
+            for x, r in [(-0.018, 0.0002), (0, 0.0016), (0.018, 0.0002)]
         ],
     )
+
+
+def jaw_and_cheeks(face, a):
+    face.shape_key_add(name="Basis")
+    jaw = face.shape_key_add(name="Jaw drop", from_mix=False)
+    cheeks = face.shape_key_add(name="Cheeks", from_mix=False)
+    for v in jaw.data:
+        w = ease(-v.co.z, 0.14, 0.21)
+        v.co.z -= 0.009 * w
+        v.co.y += 0.004 * w
+    for v in cheeks.data:
+        x, y, z = v.co
+        weight = exp(-(((abs(x) - 0.109) / 0.041) ** 2) - ((z + 0.081) / 0.033) ** 2) * ease(
+            -y, 0.045, 0.101
+        )
+        v.co.z += 0.005 * weight
+        v.co.y -= 0.004 * weight
+    for f, (smile, j, *_) in enumerate(a.expression, 1):
+        for block, value in ((jaw, j), (cheeks, smile)):
+            block.value = value
+            block.keyframe_insert("value", frame=f)
 
 
 def portrait(a, scene):
@@ -338,7 +359,8 @@ def portrait(a, scene):
             x = w * sin(u)
             row.append((x, front(x, z) if cos(u) > 0 else y - d * cos(u), z))
         rows.append(row)
-    surface(h, "Face", rows, skin)
+    a.expression = [phrase(a, scene, k / (scene.frame_end - 1)) for k in range(scene.frame_end)]
+    jaw_and_cheeks(surface(h, "Face", rows, skin), a)
     for i in (-1, 1):
         eye(h, i, a, scene)
         ball(
@@ -364,7 +386,10 @@ def portrait(a, scene):
             line(
                 h,
                 0xE88772,
-                [pt(i * x, -0.082 + k * 0.002), pt(i * (x + 0.006), -0.073 + k * 0.002)],
+                [
+                    pt(i * x, -0.082 + k * 0.002, 0.006),
+                    pt(i * (x + 0.006), -0.073 + k * 0.002, 0.006),
+                ],
                 r=0.0011,
             )
         line(
@@ -383,7 +408,7 @@ def portrait(a, scene):
         line(
             h,
             0x322335,
-            [(-0.016, -0.226, -0.021), (0, -0.228, -0.016), (0.016, -0.226, -0.021)],
+            [(-0.016, -0.218, -0.021), (0, -0.220, -0.016), (0.016, -0.218, -0.021)],
             "Rim",
             0.004,
         )
@@ -392,8 +417,33 @@ def portrait(a, scene):
             x = j * 0.009
             z = -0.196 + 0.015 * (x / 0.055) ** 2 + 0.006 * (j % 2)
             line(h, 0x93534B, [pt(x, z), pt(x + 0.002, z + 0.005)], r=0.0013)
-    smile(h, a, scene.name in ("11", "28d"))
-    hair(h, who)
+    smile(h, a)
+    hair_root = obj("Hair follow", ZERO, h)
+    hair(hair_root, who)
+    if who == "Lead":
+        # Delicate flyaways at the temple and a loose lock across the part.
+        for i in (-1, 1):
+            for k in range(3):
+                y = -0.097 + 0.017 * k
+                line(
+                    hair_root,
+                    0xABA29C,
+                    [
+                        (i * 0.146, y, 0.107, 0.0006),
+                        (i * 0.177, y - 0.005, 0.069, 0.0022),
+                        (i * 0.18, y + 0.013, 0.009, 0.0003),
+                    ],
+                    "Strand",
+                )
+    for j in range(0, scene.frame_end, 2):
+        current = a.motion[j]["Head"].to_euler()
+        prev = a.motion[max(0, j - 4)]["Head"].to_euler()
+        key(
+            hair_root,
+            j / (scene.frame_end - 1),
+            "rotation_euler",
+            tuple((b - c) * 0.22 for b, c in zip(prev, current)),
+        )
 
 
 def hair(h, who):

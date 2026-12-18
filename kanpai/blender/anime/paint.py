@@ -180,6 +180,9 @@ class Film:
             pts = np.empty((len(m.vertices), 3), "f")
             m.vertices.foreach_get("co", pts.ravel())
             v[:, :3] = pts[ids]
+            smooth = np.empty((len(m.loops), 3), "f")
+            m.corner_normals.foreach_get("vector", smooth.ravel())
+            v[:, 3:6] = smooth
             self.vbo.write(v, offset=offset * v.strides[0])
         self.attr[:, :4, :] = np.array([o.matrix_world for o in self.objects], dtype="f").transpose(
             0, 2, 1

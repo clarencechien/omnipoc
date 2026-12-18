@@ -3,51 +3,9 @@ from random import Random
 
 from mathutils import Vector
 from model import obj, ball, box, cyl, rod, rotate, key, move, INK
-from craft import strip, disc, hoop, surface
-from cast import CAST, limb
+from craft import strip, disc, hoop
+from cast import CAST
 from sets import tint
-
-
-def sleeves(a, name, c, r, cuff=None):
-    if name.startswith(("Shin", "Thigh")):
-        return limb(a, name, c, r, cuff)
-    p = a.mount[name]
-    L = a.lengths[name]
-    n = 28
-    rings = []
-    lower = name.startswith("Cuff")
-    for t, w in [
-        (-0.13, 0.24),
-        (-0.09, 0.73),
-        (0, 1),
-        (0.26, 0.97),
-        (0.54, 0.94),
-        (0.66, 0.856),
-        (0.71, 0.94),
-        (0.75, 0.96),
-        (0.79, 0.81),
-        (0.84, 0.91),
-        (0.92, 0.94),
-        (0.96, 0.81),
-        (1, 0.76),
-        (1.04, 0.38),
-    ]:
-        row = []
-        for j in range(n):
-            u = 2 * pi * j / n
-            crease = sin(3 * u + t * 6) + 0.64 * sin(5 * u - t * 4)
-            rad = r * w * (1 + 0.037 * crease) * (1.03 if not lower else 0.92)
-            row.append((rad * cos(u), rad * sin(u), L * t + 0.005 * crease))
-        rings.append(row)
-    surface(p, "Wool", rings, c)
-    if lower:
-        disc(
-            p,
-            "Cufflinks",
-            cuff,
-            [(L - 0.045, 0.87 * r), (L - 0.006, 0.82 * r), (L + 0.005, 0.68 * r)],
-        )
-        ball(p, (0.79 * r, 0, L - 0.023), (0.009, 0.019, 0.019), 0xE6BB75, "Stud")
 
 
 def dolly(scene, first, last, lens):
@@ -145,8 +103,6 @@ def details(a, scene):
             hoop(p, (0, 0, 0.457 + j * 0.01), 0.116 - j * 0.007, 0.01, 0xE47E1D, "Knit").scale.y = (
                 0.84
             )
-    for i in (-1, 1):
-        ball(p, (i * 0.182, 0, 0.398), (0.15, 0.146, 0.149), fabric, "Wool")
 
 
 def interior(s):
@@ -437,75 +393,48 @@ def embankment(s):
     )
 
 
-def acting(original):
-    from mathutils import Matrix, Euler
-
-    def sample(a, s):
-        pose = original(a, s)
-        t = (s.frame_current - 1) / (s.frame_end - 1)
-        i = a.index
-        if s.name == "28d":
-            laugh = sin(pi * t)
-            lean = [0.087, 0.079, 0.078, -0.071, -0.064, -0.104][i]
-            body = pose["Spine"]
-            delta = (
-                Euler((0.093 * laugh, 0.51 * lean * (0.55 + laugh), 0.081 * sin(3 * t + i)))
-                .to_matrix()
-                .to_4x4()
-            )
-            pose["Spine"] = body @ delta
-            pose["Head"] @= (
-                Euler(
-                    (
-                        -0.105 * laugh + 0.061 * sin(11 * t + i),
-                        lean * 0.55 + 0.04 * cos(9 * t + i),
-                        -0.22 * lean,
-                    )
-                )
-                .to_matrix()
-                .to_4x4()
-            )
-            side = 1 if i < 3 else -1
-            free = "Hand" + (".L" if side == 1 else ".R")
-            elbow = "Elbow" + free[-2:]
-            anchor = "Hand" + (".R" if side == 1 else ".L")
-            # Relax the free arm behind a neighbour, or tuck a hand in a pocket.
-            if i in (0, 2, 4):
-                pose[free].translation = (side * 0.392, 0.225, 0.37 + 0.037 * laugh)
-                pose[elbow].translation = (side * 0.209, 0.249, 0.314)
-            else:
-                pose[free].translation = (side * 0.134, -0.172, 0.018)
-                pose[elbow].translation = (side * 0.225, 0.041, 0.188)
-            wrist = pose[anchor]
-            wrist.translation.z += [0.047, 0.098, 0.063, 0.012, 0.111, 0.055][i] * laugh
-            wrist.translation.x += side * 0.035
-            wrist.translation.y -= 0.066 * laugh
-            wrist = delta.inverted() @ wrist
-            wrist.translation.x -= side * 0.04 * laugh
-            # Compose the raised mugs in the gaps between faces.
-            view_x = [-0.418, -0.26, -0.144, 0.137, 0.267, 0.411][i]
-            world = a.root.matrix_world @ pose["Spine"]
-            mug = world @ wrist @ Vector((0, -0.118, 0))
-            mug.x = 0.066 + view_x * (mug.y + 3.44) * 0.928
-            wrist.translation = world.inverted() @ mug - wrist.to_3x3() @ Vector((0, -0.118, 0))
-            # Show fingers on the handle, keeping the wrist aligned with the mug.
-            center = wrist @ Vector((0, -0.118, 0))
-            wrist @= Matrix.Rotation(-side * 0.48, 4, "Z")
-            wrist.translation = center - wrist.to_3x3() @ Vector((0, -0.118, 0))
-            pose[anchor] = wrist
-        elif s.name == "19":
-            pose["Head"] @= Matrix.Rotation(-0.27 if i < 2 else 0.24, 4, "Z")
-        elif s.name == "11":
-            pose["Head"] @= Matrix.Rotation(-0.13 * sin(pi * t), 4, "X")
-            who = a.who
-            offset = {"Pony": -0.169, "Bob": 0.169, "Junior": 0.084, "Senior": -0.084}.get(who, 0)
-            if offset:
-                body = pose["Spine"]
-                delta = Matrix.Rotation(offset, 4, "Y")
-                pose["Spine"] = body @ delta
-                for k in ("Hand.L", "Hand.R"):
-                    pose[k] = delta.inverted() @ pose[k]
-                pose["Head"] @= Matrix.Rotation(-offset * 0.67, 4, "Y")
-        return pose
-
-    return sample
+def coverage(s):
+    """Cut on the gesture. Keep the two single-frame transitions constant."""
+    marks = {
+        "11": [
+            (1, (0.079, -1.08, 1.36), (0, 0.69, 1.191), 42),
+            (32, (-0.056, -1.135, 1.36), (0, 0.57, 1.181), 41),
+            (33, (-0.059, -3.05, 2.017), (0, 0.30, 1.135), 34),
+            (64, (0, -2.743, 1.974), (0, 0.35, 1.106), 35.7),
+            (127, (0.061, -3.144, 2.019), (0, 0.376, 1.12), 34),
+        ],
+        "19": [
+            (1, (-0.205, -4.31, 2.17), (0, -0.15, 1.05), 34),
+            (47, (0.038, -4.134, 2.066), (0, -0.14, 1.083), 34),
+            (48, (-1.13, -1.82, 1.53), (0.788, -1.37, 1.183), 53),
+            (85, (-1.14, -2.092, 1.556), (0.802, -1.39, 1.213), 56),
+            (86, (0.072, -4.026, 2.103), (0, -0.106, 1.06), 34),
+            (118, (0.155, -4.107, 2.153), (0, -0.106, 1.06), 34),
+        ],
+        "30b": [
+            (1, (-6.039, -2.353, 1.15), (-2.155, 0.178, 1.116), 30),
+            (70, (-2.301, -3.697, 1.219), (0.779, 0.168, 1.13), 32),
+            (150, (-0.51, -3.257, 1.357), (4.16, 0.188, 1.16), 32),
+        ],
+    }
+    if s.name not in marks:
+        return
+    cam = s.camera
+    cam.animation_data_clear()
+    cam.data.animation_data_clear()
+    cam.rotation_mode = "QUATERNION"
+    points = marks[s.name]
+    for f, at, aim, lens in points:
+        cam.location = at
+        cam.rotation_quaternion = (Vector(aim) - Vector(at)).to_track_quat("-Z", "Y")
+        cam.data.lens = lens
+        cam.keyframe_insert("location", frame=f)
+        cam.keyframe_insert("rotation_quaternion", frame=f)
+        cam.data.keyframe_insert("lens", frame=f)
+    for owner in (cam, cam.data):
+        for fc in owner.animation_data.action.fcurves:
+            for j, k in enumerate(fc.keyframe_points[:-1]):
+                if points[j + 1][0] == points[j][0] + 1:
+                    k.interpolation = "CONSTANT"
+                elif s.name != "30b":
+                    k.interpolation = "LINEAR"

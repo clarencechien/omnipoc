@@ -95,7 +95,7 @@ void main(){
     }
     if(m==1){
         float blush=exp(-sq((abs(L.x)-.105)/.043)-sq((L.z+.076)/.029));
-        c=mix(c,vec3(1.,.41,.34),blush*.53);
+        c=mix(c,vec3(1.,.41,.34),blush*.416);
         c=mix(c,vec3(.90,.465,.34),.3*pool(L.z,-.074,.019)*pool(L.x,0.,.03));
         c*=1.-.13*pool(L.z,.066,.052)*sat(-L.y*10.);
     }
@@ -103,14 +103,14 @@ void main(){
     vec3 b=c*(fill+key*sunlit)+bounce;
     b+=line*rim*.44;
     if(m==1 || m==2) {
-        vec3 skinTint=scene==3?vec3(.57,.55,.77):vec3(.76,.515,.556);
+        vec3 skinTint=scene==3?vec3(.57,.55,.77):vec3(.81,.566,.578);
         float k=shade*(.46+.54*light);
         b=c*mix(skinTint,vec3(1.00,.97,.95),.11+.86*k)+line*rim*.39;
         if(m==1)b+=vec3(.096,.092,.073)*spec;
     }
     if(m==3){
         float shine=pool(n.z,.56,.106)*sat(dot(n,normalize(vec3(-.2,-1.,.55))));
-        b=c*(fill*.93+key*sunlit)+line*(.16*shine+.052*spec+.58*rim);
+        b=c*(fill*.93+key*sunlit)+line*(.125*shine+.036*spec+.58*rim);
         b+=vec3(.05,.045,.091)*sat(-n.x);
     }
     if(m==4)b=c*(scene==3?.69:1.);
@@ -138,7 +138,11 @@ void main(){
     }
     if(m==12)b=vec3(.89,.94,1.1);
     if(m==13)b=vec3(1.3,1.1,.98);
-    if(m==14)b+=.024*(noise((L.xy+L.z)*160.)-.5)+line*.12*rim;
+    if(m==14){
+        vec2 cloth=(L.xy+L.z)*160.;
+        b+=.019*(noise(cloth)-.5)+line*.16*rim;
+        b*=.93+.09*smoothstep(.18,.22,shade)+.034*noise(cloth*.084);
+    }
     if(m==15)b+=vec3(1.,.82,.45)*(.78*spec+.17*rim);
     if(m==16)b=c*(.74+.23*noise(P.xz*5.));
     if(m==18)b=c*(.9+.36*light)+vec3(.16,.05,.0);

@@ -8,8 +8,10 @@ void main(){
     vec4 p=textureLod(image,uv,0.);
     float d=abs(p.w-focus);
     float f=scene==0?1.5:scene==1?.65:scene==2?2.65:3.;
-    float blur=smoothstep(f,f+(scene==1?1.25:2.5),d);
-    vec3 c=mix(textureLod(image,uv,.21).rgb,textureLod(image,uv,2.26).rgb,blur*.91);
+    bool closeup=focus<2.56;
+    if(closeup)f=.235;
+    float blur=smoothstep(f,f+(closeup?.96:(scene==1?1.25:2.5)),d);
+    vec3 c=mix(textureLod(image,uv,.21).rgb,textureLod(image,uv,closeup?3.5:2.26).rgb,blur*.91);
     vec3 b=textureLod(image,uv,3.6).rgb;
     vec3 wide=textureLod(image,uv,5.65).rgb;
     c+=max(vec3(0.),b-.71)*.24+max(vec3(0.),wide-.49)*.33;
@@ -27,5 +29,5 @@ void main(){
     c=(c-.41)*1.064+.41;
     c+=vec3(.02,.014,.043)*max(0.,1.-c.r);
     float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
-    frag=vec4(c+(grain-.5)*.027,1.);
+    frag=vec4(c+(grain-.5)*.018,1.);
 }

@@ -11,6 +11,7 @@
 | `blender/` | Blender 灰模：`lib.py`（人物、IK、自動檢查）、`scenes.py`（#11、#17、#19、#20a）、[README](blender/README.md)（工具清單、自動檢查、**灰模精度規格**） |
 | `greybox-omni/` | 灰模 → Omni 的 A／B 測試：上色首幀（`paint.py`）、兩種送法（`omni.py`） |
 | `checks/` | Gemini Decision 2 檢查：灰模動作（`decision_check.py`）、抽卡關卡（`gate2.py`、`gate3.py` 逐人／主角在不在畫面、`gate3s.py` 用 5 格靜態圖比對臉） |
+| `results/gpt-image/` | [36 張原圖](results/gpt-image/frames/) · [MV 與重剪說明](results/gpt-image/mv/) · [剪輯程式](results/gpt-image/mv/src/) |
 | `results/` | 所有實驗的結果總表 [EXPERIMENTS.md](results/EXPERIMENTS.md)、[GPT Image 全片 36 鏡試色](results/gpt-image/) 和對照圖 |
 | `data/` | 逐句時間軸 `timeline_v2.json`、分鏡表 `shots_v2.json`、Suno 風格字串 |
 

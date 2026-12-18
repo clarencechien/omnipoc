@@ -1,6 +1,6 @@
 # 乾杯クエスト｜36 鏡 GPT Image 試色
 
-[36 張 GPT Image 原圖](frames/) · [觀看成片與下載雙語字幕](mv/)
+[36 張 GPT Image 原圖](frames/) · [觀看成片與下載雙語字幕](mv/) · [剪輯程式](mv/src/)
 
 [灰模總覽](../../blender/full/board.jpg) · [逐鏡提示與取樣格](prompts.json) · [可編輯場景](../../blender/full/shots/)
 

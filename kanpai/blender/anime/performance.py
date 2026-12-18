@@ -108,12 +108,29 @@ def phrase(a, s, t):
 
 def arms(p, side, target, hint, height=0):
     suf = SIDES[side]
-    s = V((side * 0.192, 0, 0.412 + height))
+    # Scapulohumeral rhythm. Reach moves the shoulder blade around the rib
+    # cage. The clavicle elevates and shortens its lateral projection.
+    palm = target.translation
+    reach = ease(-palm.y, 0.14, 0.66)
+    raise_arm = ease(palm.z, 0.28, 0.76)
+    retract = ease(palm.y, -0.04, 0.24)
+    s = V(
+        (
+            side * (0.187 - 0.011 * reach - 0.012 * raise_arm),
+            0.024 * retract - 0.047 * reach,
+            0.397 + 0.58 * height + 0.030 * raise_arm + 0.011 * reach,
+        )
+    )
+    p["ClavicleTip" + suf] = Matrix.Translation(s)
     d = target.translation - s
     pole = V(hint)
     across = (pole - pole.project(d)).normalized()
-    bend = max(0.0009, 0.30**2 - 0.25 * d.length_squared) ** 0.5
-    elbow = s + 0.5 * d + bend * across
+    length = max(0.02, d.length)
+    upper = 0.305
+    lower = 0.282
+    along = (length * length + upper * upper - lower * lower) / (2 * length)
+    bend = max(0.00036, upper**2 - along**2) ** 0.5
+    elbow = s + min(along / length, 0.62) * d + bend * across
     p["Hand" + suf] = target
     p["Elbow" + suf] = Matrix.Translation(elbow)
     p["Socket" + suf] = s
@@ -136,15 +153,19 @@ def group(a, p, t):
     h = 0.916 + 0.018 * reach - 0.022 * take + 0.016 * laugh - 0.009 * ease(t, 0.897, 1.0)
     turn = [0.123, 0.20, -0.16, 0.16, -0.15, -0.146][j] * (1 - ease(u, 0.16, 0.35))
     p["Spine"] = body = pose(
-        (0.022 * sin(4 * t + j), -0.033 * reach, h),
+        (
+            0.036 * sin(4 * t + j) + 0.012 * lean * reach,
+            -0.033 * reach,
+            h + [-0.018, 0.019, 0.004, 0.01, -0.031, 0.021][j],
+        ),
         0.029 + 0.106 * reach - 0.064 * laugh,
-        lean * (0.47 + 0.30 * reach),
-        0.44 * turn,
+        lean * (0.59 + 0.31 * reach) + 0.018 * sin(9 * u + j),
+        0.59 * turn + 0.055 * sin(4 * u + 2 * j),
     )
     p["Head"] = pose(
         (0, -0.016, 0.703),
         0.04 - 0.108 * reach - 0.11 * laugh + 0.10 * take,
-        0.47 * lean + 0.062 * sin(8 * u + j),
+        0.51 * lean + 0.074 * sin(8 * u + j),
         turn,
     )
     side = -1 if j < 3 else 1
@@ -168,7 +189,16 @@ def group(a, p, t):
         arms(
             p,
             -side,
-            pose((-side * 0.14, -0.173, 0.023 + 0.04 * take), -0.06, side * 0.12, side * 0.33),
+            pose(
+                (
+                    -side * (0.176 + 0.025 * sin(8 * u + j)),
+                    -0.183 - 0.053 * reach - 0.025 * laugh,
+                    0.103 + 0.054 * take + 0.042 * reach + 0.014 * laugh,
+                ),
+                -0.25 - 0.16 * reach,
+                side * 0.28,
+                side * (0.6 + 0.29 * reach),
+            ),
             (-side * 0.6, 0.77, -0.27),
         )
 
@@ -372,6 +402,28 @@ def animate(original):
                 delta = floor - point.z
                 point.z += 0.5 * (delta + (delta**2 + 0.00016) ** 0.5)
                 elbow.translation = spine.inverted() @ point
+        # Neck pivot under the skull. Transfer tilt to translation so the
+        # chin follows an arc, and offset the recoveries of neck and trunk.
+        h = p["Head"]
+        pivot = V((0, -0.009, 0.117))
+        h.translation += h.to_3x3() @ pivot - pivot
+        h.translation.z -= 0.018
+        h.translation.y -= 0.005
+        if s.name == "28d":
+            for side, suf in SIDES.items():
+                foot = p["Foot" + suf]
+                step = side * (0.028 + 0.037 * sin(2.2 * a.index))
+                foot.translation = V((side * (0.128 - 0.009 * cos(a.index)), step, 0.09))
+                foot @= rot(0, 0, side * 0.158)
+                hip = p["Spine"] @ V((0.102 * side, 0, 0))
+                limb = foot.translation - hip
+                pole = V((0.15 * side, -1, 0))
+                p["Knee" + suf].translation = (
+                    hip
+                    + 0.507 * limb
+                    + (pole - pole.project(limb)).normalized()
+                    * max(0.001, 0.433**2 - limb.length_squared * 0.25) ** 0.5
+                )
         if f == 1:
             a.motion = []
         a.motion.append(p)

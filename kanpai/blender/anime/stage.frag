@@ -5,14 +5,22 @@ uniform mat4 lightvp;
 uniform sampler2DShadow shadow;
 uniform vec3 eye,sun;
 uniform sampler3D ambient,east,north,upward;
-uniform vec3 boxLow,boxHigh;
+uniform vec3 boxLow,boxHigh,bounceLow,bounceHigh;
+uniform sampler3D indirectPower,indirectVector;
 
 vec3 indirect(vec3 pos,vec3 norm){
     vec3 dim=vec3(textureSize(ambient,0));
     vec3 p=((pos-boxLow)/(boxHigh-boxLow)*(dim-1.)+.5)/dim;
     vec3 f=texture(ambient,p).rgb+texture(east,p).rgb*norm.x+
            texture(north,p).rgb*norm.y+texture(upward,p).rgb*norm.z;
-    return sqrt(clamp(f,vec3(.002),vec3(1.45)));
+    vec3 dim2=vec3(textureSize(indirectPower,0));
+    vec3 q=(pos+.027*norm-bounceLow)/(bounceHigh-bounceLow);
+    float mask=1.-smoothstep(.44,.55,max(max(abs(q.x-.5),abs(q.y-.5)),abs(q.z-.5)));
+    q=(q*(dim2-1.)+.5)/dim2;
+    vec3 energy=texture(indirectPower,q).rgb;
+    vec3 dir=texture(indirectVector,q).rgb;
+    float gain=.37+.58*dot(norm,dir/max(.001,length(dir)));
+    return sqrt(clamp(f*.86+mask*max(.06,gain)*energy,vec3(.002),vec3(1.45)));
 }
 uniform int scene;
 uniform float tick;
@@ -47,24 +55,28 @@ float pool(float x,float x0,float r){return exp(-sq((x-x0)/r));}
 vec3 cornea(){
     float i=sign(optics.x), h=optics.z;
     vec2 xy=vec2(L.x-optics.x,L.z*gaze.z);
-    vec2 uv=(xy-gaze.xy+vec2(.0036*i,-.004))/vec2(.020,h*.905);
+    vec2 uv=(xy-gaze.xy+vec2(.0029*i,-.001))/mix(vec2(.019,.020),vec2(.0159,.0163),sat(optics.w));
+    if(optics.w>1.1)uv*=.835;
     float r=length(uv);
     float phi=atan(uv.y,uv.x);
     float ring=sin(49.*phi+sin(17.*phi)*1.7)+cos(82.*phi+3.*r);
-    vec3 iris=mix(vec3(.56,.268,.113),vec3(.079,.395,.467),optics.w);
-    vec3 dark=vec3(.075,.037,.077);
+    vec3 iris=mix(vec3(.56,.268,.113),vec3(.351,.179,.062),sat(optics.w));
+    vec3 dark=vec3(.049,.025,.020);
     vec3 c=mix(dark,iris, (.56-.39*uv.y+.064*ring)*smoothstep(.35,.86,r));
     c+=iris*.64*pool(r,.72,.12)*sat(-uv.y*1.6);
     c=mix(c,dark, smoothstep(.799,.99,r));
-    c=mix(c,dark*.69,1.-smoothstep(.385,.495,r));
+    c=mix(c,dark*.69,1.-smoothstep(.53,.61,r));
     float lid=smoothstep(-.03,.86,L.z/h);
-    vec3 white=mix(vec3(1.,.96,.894),vec3(.60,.424,.413),.58*lid+.3*pow(sat(abs(xy.x)/optics.y),3.));
-    c=mix(c,white,smoothstep(.99,1.032,r));
+    vec3 white=mix(vec3(.92,.865,.764),vec3(.60,.424,.413),.58*lid+.3*pow(sat(abs(xy.x)/optics.y),3.));
+    c=mix(c,white,smoothstep(.984,1.042,r));
     c+=vec3(.23,.26,.39)*pool(uv.y,.38,.22)*sat(1.-r*r);
-    float spark=1.-smoothstep(.199,.244,length(uv-vec2(-.315,.415)));
-    spark+=1.-smoothstep(.062,.094,length(uv-vec2(.39,-.424)));
+    float spark=1.-smoothstep(.115,.148,length(uv-vec2(-.315,.415)));
+    spark+=1.-smoothstep(.041,.059,length(uv-vec2(.39,-.424)));
     spark+=.76*(1.-smoothstep(.036,.075,length(uv-vec2(-.035,.535))));
-    return c+vec3(1.13,1.07,1.16)*spark;
+    float top=sat(1.-.54*lid-.25*sq(xy.x/optics.y));
+    vec2 hv=uv+vec2(.45,-.29);
+    float pane=pool(hv.x,0.,.11)*pool(hv.y,0.,.37);
+    return c*top+vec3(1.13,1.07,1.16)*(spark+.24*pane)+vec3(.09,.12,.16)*pool(uv.y,.44,.37)*pool(uv.x,0.,.85);
 }
 
 void main(){
@@ -129,9 +141,9 @@ void main(){
         if(m==17)c*=.79+.21*smoothstep(.005,.032,abs(fract(p.y*.13)-.5));
     }
     if(m==1){
-        c=mix(c,vec3(.78,.249,.243),flow.x*.49);
+        c=mix(c,vec3(.78,.249,.243),flow.x*.42);
         float blush=exp(-sq((abs(L.x)-.105)/.043)-sq((L.z+.076)/.029));
-        c=mix(c,vec3(1.,.41,.34),blush*.52);
+        c=mix(c,vec3(1.,.41,.34),blush*.41);
         c=mix(c,vec3(.90,.465,.34),.3*pool(L.z,-.074,.019)*pool(L.x,0.,.03));
         c*=1.-.13*pool(L.z,.066,.052)*sat(-L.y*10.);
     }
@@ -141,39 +153,63 @@ void main(){
     key*=1.06;
     vec3 b=c*(fill+key*sunlit)+bounce;
     b+=line*rim*.255;
-    vec3 edgeLight=scene==2?vec3(1.,.857,.61):scene==3?vec3(.25,.63,1.09):vec3(1.16,.506,.172);
+    vec3 edgeLight=scene==2?vec3(1.,.857,.61):scene==3?vec3(.38,.58,.96):vec3(1.16,.506,.172);
     vec3 behind=normalize(vec3(.68,.61,.79));
     float contour=pow(sat(dot(n,behind)+.09),2.)*pow(1.-side,1.35);
     if(m==1 || m==2) {
         // Warm terminator and broad reflected light under the chin.
-        vec3 sky=scene==3?vec3(.426,.536,.814):scene==2?vec3(.724,.663,.72):vec3(.737,.564,.566);
+        vec3 sky=scene==3?vec3(.426,.536,.814):scene==2?vec3(.66,.60,.66):vec3(.737,.564,.566);
         vec3 soft=scene==3?vec3(.87,.86,.954):vec3(1.06,1.,.934);
-        sky=sky*.61+.424*gi;
+        sky=sky*.40+.38*gi;
         vec3 portraitLight=normalize(vec3(-.86,-.41,.74));
-        if(scene==2)portraitLight=normalize(vec3(-.47,.85,.64));
+        if(scene==2)portraitLight=normalize(vec3(-.48,-.64,.75));
         if(scene==3)portraitLight=normalize(vec3(.71,.18,.64));
         float keySide=dot(n,portraitLight);
-        float wrap=sat((keySide+.29)/1.29)*(.67+.33*light);
+        float wrap=sat((keySide+.19)/1.19)*(.69+.31*light);
         wrap+=.075*sat(-n.x)*sat(n.z+.55);
         b=c*mix(sky,soft,wrap)+vec3(.035,.012,.014)*sat(.38-n.z);
-        b+=vec3(.049,.026,.019)*pool(wrap,.42,.28);
-        b+=edgeLight*contour*.72+line*rim*.17;
+        b+=vec3(.035,.021,.016)*pool(wrap,.42,.28);
+        b+=edgeLight*contour*.83+line*rim*.099;
         float halfLambert=dot(normalize(portraitLight+v),n);
-        b+=vec3(.127,.096,.076)*pow(sat(halfLambert),19.);
+        b+=vec3(.143,.11,.087)*pow(sat(halfLambert),19.);
         b+=vec3(.061,.029,.025)*pool(keySide,-.12,.38)*(.58+.42*light);
         b+=vec3(.17,.132,.11)*pow(sat(halfLambert),64.)*flow.x*.42;
-        b+=vec3(.121,.108,.096)*spec*(.36+.64*light);
+        b+=vec3(.065,.058,.052)*spec*(.36+.64*light);
         if(m==1){
             float front=sat(-L.y*13.);
-            float socket=pool(abs(L.x),.071,.056)*pool(L.z,-.005,.035);
+            float socket=pool(abs(L.x),.065,.05)*pool(L.z,.001,.034);
             float blush=pool(abs(L.x),.1,.041)*pool(L.z,-.076,.038);
             float temple=pool(abs(L.x),.152,.028)*pool(L.z,.024,.115);
             b*=1.-front*(.16*socket+.084*temple+.12*smoothstep(.02,.118,L.z));
             b+=front*vec3(.064,.055,.043)*pool(L.x,0.,.024)*pool(L.z,-.073,.014);
             b+=blush*front*vec3(.046,.029,.028);
+            float wing=pool(abs(L.x),.022,.014)*pool(L.z,-.087,.008);
+            float crease=pool(abs(L.x),.052,.009)*pool(L.z,-.118,.012);
+            float malar=pool(abs(L.x),.066,.049)*pool(L.z,-.05,.014);
+            float philtrum=pool(L.x,0.,.009)*pool(L.z,-.105,.012);
+            b*=1.-front*(.16*wing+.082*crease+.075*malar+.105*philtrum);
+            b+=vec3(.046,.018,.015)*front*(1.-light)*sat(.9-side);
+            vec2 st=L.xz+vec2(.32,.23)*L.y;
+            float follicle=noise(1000.*st);
+            float pores=noise(st*454.);
+            float spot=pow(sat(noise(st*183.)*1.08),13.);
+            float beard=front*smoothstep(.122,.194,-L.z+.45*abs(L.x))*(1.-smoothstep(.126,.169,abs(L.x)));
+            beard+=front*pool(L.z,-.109,.012)*pool(L.x,0.,.054);
+            float freckle=pool(L.z,-.061,.038)*pool(abs(L.x),.077,.068);
+            float dimple=pool(abs(L.x),.073,.009)*pool(L.z,-.112,.015);
+            float mustache=flow.y;
+            b*=1.-.17*spot*freckle-.077*dimple;
+            b*=1.-mustache*(.167*beard+.12*beard*smoothstep(.62,.96,follicle));
+            b+=vec3(.045,.058,.073)*beard*mustache;
+            b+=(.056*(follicle-.5)+.033*(pores-.5))*front;
+            b+=front*vec3(.093,-.022,-.009)*pool(L.z,-.071,.023)*pool(L.x,.0,.045);
+            b*=1.-.143*front*pool(abs(L.x),.066,.05)*pool(L.z,.014,.023);
+            b*=1.-.045*front*pool(abs(L.x),.064,.061)*pool(L.z,-.033,.005);
+            b+=front*.085*vec3(1.,.68,.49)*pool(L.z,-.057,.013)*pool(L.x,0.,.015);
+            b*=1.-.055*flow.x;
             b-=vec3(.034,.062,.039)*pool(L.z,-.152,.012)*pool(L.x,0.,.04)*front;
         }
-        if(scene==2)b+=vec3(.09,.079,.062)*pow(sat(.6*n.x-.64*n.y+.5*n.z),2.);
+        if(scene==2)b+=vec3(.084,.067,.048)*pow(sat(.6*n.x-.64*n.y+.5*n.z),2.);
         if(scene==3)b+=warmth*vec3(.21,.107,.05);
     }
     if(m==3 || m==20){
@@ -189,10 +225,35 @@ void main(){
         float fiber=brush*aa*(streak+.45*sin(phase*44.+flow.z*2.));
         float top=sat(n.z*.74+.36);
         vec3 hue=mix(vec3(.31,.34,.52),vec3(1.,.63,.418),sat(c.r*2.1-c.b));
-        b=c*(fill*.9+key*sunlit+vec3(.19,.16,.18)*top)*(1.+fiber*.088);
-        b+=hue*(.048*top+.29*stripe*(1.+.49*fiber)*brush+.07*spec);
+        b=c*(fill*.81+key*sunlit+vec3(.19,.16,.18)*top)*(1.+fiber*.088);
+        b+=hue*(.048*top+.25*stripe*(1.+.66*fiber)*brush+.07*spec);
         b+=vec3(.04,.061,.116)*sat(-n.x)*(.65+.35*top);
-        b+=gi*c*.125+edgeLight*(1.09*contour+.223*rim)+line*.033*pool(n.z,.54,.109);
+        b+=gi*c*.125+edgeLight*(.78*contour+.15*rim)+line*.033*pool(n.z,.54,.109);
+    }
+    if(m==25 || m==26){
+        // Combed anisotropic fibres over the unified silhouette.
+        vec3 tang=normalize(T-n*dot(T,n)+vec3(.00001));
+        vec3 h=normalize(v+vec3(-.33,-.59,.99));
+        float along=dot(tang,h);
+        float angle=atan(L.x,-L.y+.014);
+        float sweep=smoothstep(-.04,.15,-L.y);
+        float strand=mix(angle*.19,L.z-.27*L.x+1.4*L.x*L.x,sweep);
+        float seed=strand*910.+1.9*sin(98.*strand+19.*L.y)+sin(72.*L.x+12.*L.z);
+        float aa=1.-smoothstep(.5,3.5,fwidth(seed));
+        float variation=.079*sin(seed)*aa+.039*cos(seed*1.73)*aa+.035*sin(142.*strand);
+        float shine=pool(along,.14,.23)*pow(sat(dot(n,h)),3.);
+        float sheen=pool(along,-.18,.32)*pow(sat(dot(n,h)),1.6);
+        b=(c*(fill*.92+key*sunlit)+vec3(.22,.175,.15)*shine+vec3(.082,.057,.036)*sheen)*(1.+variation);
+        b+=edgeLight*(.76*contour+.091*rim)+gi*c*.18+line*.052*pool(n.z,.61,.18);
+    }
+    if(m==26){
+        b*=.94+.38*flow.x;
+        b+=vec3(.24,.173,.124)*pool(abs(dot(normalize(T),normalize(v+sun))),.11,.24)*(.51+.49*flow.x);
+        b+=.21*edgeLight*pow(sat(dot(n,behind)),3.);
+    }
+    if(m==24){
+        float occlusion=smoothstep(-.19,-.14,L.y);
+        b=c*(.96-.4*occlusion)*(.86+.19*light);
     }
     if(m==19)b=cornea()*(scene==3?.89:1.);
     if(m==22)b=c*(.73+.32*shade)+line*(spec*.68+rim*.14)+edgeLight*contour*.36;

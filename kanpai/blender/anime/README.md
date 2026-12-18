@@ -1,10 +1,18 @@
 # 乾杯クエスト｜四鏡角色表演與光影試作
 
-[四鏡短片 · 20.92 秒](kanpai-anime.mp4)　[同步對照 · 左為前版](compare.mp4)　[半速對嘴檢片](review.mp4)　[全曲試剪 · 3 分 17.6 秒](kanpai-anime-context.mp4)　[四個 Blender 場景](shots/)　[前後版劇照](compare.jpg)
+[主角改臉測試 · 5.56 秒](faces.mp4)　[四鏡短片 · 20.92 秒](kanpai-anime.mp4)　[同步對照 · 左為前版](compare.mp4)　[半速對嘴檢片](review.mp4)　[全曲試剪 · 3 分 17.6 秒](kanpai-anime-context.mp4)　[四個 Blender 場景](shots/)　[前後版劇照](compare.jpg)
+
+### 主角改臉測試
+
+[近拍版](faces.mp4) 另用較開的眼瞼和不對稱的嘴角，從四鏡各選一小段重拍。下圖直接取自這段動畫的渲染格。
+
+![主角近拍的四個姿勢](faces.jpg)
+
+### 四鏡正片
 
 ![居酒屋、辦公室、合照、雪夜](board.jpg)
 
-四鏡共 557 格 Blender 動畫。剪輯時依 [MV 切點](../../results/gpt-image/mv/camera.txt) 對齊原曲，短片與全曲版使用相同的 523 格，均為 1920×1080、25 fps。全曲版沿用原 MV 音軌與其餘 32 鏡的動態分鏡圖，四段插入畫面依全曲時間重繪日文與繁中歌詞。對照影片左側取自 `codex/kanpai-cinema` 的原始渲染格，兩側採用相同的音樂和剪輯節奏。
+四鏡共 557 格 Blender 動畫。剪輯時依 [MV 切點](../../results/gpt-image/mv/camera.txt) 對齊原曲，短片與全曲版使用相同的 523 格，均為 1920×1080、25 fps。全曲版沿用原 MV 音軌與其餘 32 鏡的動態分鏡圖，四段插入畫面依全曲時間重繪日文與繁中歌詞。對照影片左側取自 `codex/kanpai-feature` 的短片，兩側採用相同的音樂和剪輯節奏。
 
 | 場景 | 短片起點 | 全曲起點 | 觀察重點，格號按 Blender 原時間軸 |
 | --- | --- | --- | --- |
@@ -19,29 +27,32 @@
 
 在 Blender 4.3.2 開啟任一場景，空白鍵播放，數字鍵盤 0 切到相機。模型、道具、骨架、相機、形態鍵與對嘴標記已存入場景。音樂在剪輯時加入。重建會覆寫輸出目錄的同名檔，請把手動修改另存副本。
 
-- 選取 `Rig.Lead` 等骨架，進入 Pose Mode 調整肘、手、脊椎和頭部。打字指節由 `Knuckle` 和 `Finger joint` 控制。身體節奏、眼神及笑容見 [performance.py](performance.py)，相機切換見 [design.py](design.py)。
+- 選取 `Rig.Lead` 等骨架，進入 Pose Mode 調整鎖骨、肘、手、脊椎和頭部。這四鏡每人有 22 根骨骼。抬杯時鎖骨會前伸上提，手肘以雙骨反解跟隨，手指分時收攏，手腕依抓握方向轉動。打字指節由 `Knuckle` 和 `Finger joint` 控制。身體節奏、眼神及笑容見 [performance.py](performance.py)，相機切換見 [design.py](design.py)。
 - [portrait.py](portrait.py) 塑造下顎、顴骨、眼窩、鼻樑、耳廓和髮束。`Gaze` 控制視線，`Lid pivot` 控制眼皮開合。成片在曲面眼球上繪製虹膜、瞳孔與高光。
-- 選取 `Face` 檢視 24 個表情形態鍵。[expression.py](expression.py) 在臉部網格開出嘴洞，接上唇緣和口腔。調整 `AU12 Zygomaticus.L` 可單側提起嘴角，`AU06` 抬頰，`AU18` 噘嘴，`AU24` 壓唇，`AU26` 張顎。口腔、牙齒與舌頭透過驅動器跟隨表情。這套控制以局部形變近似肌肉收縮，未解算皮下組織。
+- 選取 `Face` 檢視 24 個表情形態鍵。[expression.py](expression.py) 在臉部網格開出嘴洞，接上唇緣和口腔。調整 `AU12 Zygomaticus.L` 可單側提起嘴角，`AU06` 抬頰，`AU18` 噘嘴，`AU24` 壓唇，`AU26` 張顎。口腔、牙齒與舌頭透過驅動器跟隨表情。
+- [tissue.py](tissue.py) 在雙頰以 96 個節點、216 個四面體模擬三層軟組織。深層固定，顴肌、頰肌和下眼輪匝肌的收縮帶配合頭部慣性，每格分四步解算長度和體積約束。八組形態鍵將形變烘焙至臉部和隱藏的 `Malar tissue` 網格。這是雙頰局部模型，眼皮、嘴唇、頸部仍靠造型控制。修改表情後需重新生成，才能更新組織反應。
 - [voice.py](voice.py) 依本曲混音人工標記 109 個音節、子音與休止時間點。時間以各鏡切入為零秒。主角唱全段，居酒屋朋友與合照同伴在副歌加入，每人略有時間與幅度差。10 種口形用相鄰音素提前過渡。更換錄音需重新對時。改動 `SCORE` 後重建即可更新 Blender 標記和表情曲線。
 
 ## 布料與髮束
 
 [wardrobe.py](wardrobe.py)、[dynamics.py](dynamics.py) 和 [contact.py](contact.py) 在生成時求解，烘焙後可跳格播放。修改動作、碰撞體或風力後需重新生成場景。
 
-- 每位角色有 17 個隨骨架移動的膠囊碰撞體，涵蓋頭頸、胸腹、手臂、手掌、腿和腳。上衣、袖管、褲管和雪夜圍巾在姿勢空間進行四次位置修正，單點修正上限 24 mm。袖口與接縫有固定區。雙層圍巾另計算拉伸、剪切、彎曲和層間距離。
-- 每束頭髮沿導引線取 15 點，用空間格搜尋相鄰髮束，最多五次修正交疊。髮根固定，`Flex X/Y/Z` 控制髮尾，`Bend X/Y/Z` 控制中段。
-- 下表比較求解器首次與最後一次檢測的累計穿入深度。數值反映取樣點的修正量，仍可能看見穿插。貼身領片、裝飾、跨角色衣料以及每根細髮的外層沒有完整的連續碰撞。肩袖接合、分件手指及髮束輪廓仍需修形。
+- 每位角色有 17 個隨骨架移動的膠囊碰撞體，涵蓋頭頸、胸腹、手臂、手掌、腿和腳。上衣、袖管、褲管和圍巾的可動點遇到多個碰撞體時反覆修正。每個袖窿移除原本覆蓋手臂的面，並讓 18 個邊界點逐格跟隨衣身。
+- 髮束導引線各取 15 點，以空間格搜尋相鄰髮束、修正穿入。[groom.py](groom.py) 將主角及多數配角的髮束平滑合併，重建連續表面。主角的細髮沿曲面生長，與髮型一起由六組形態鍵帶動。
+- 下表列出四鏡各自的最大值，單位為毫米。前兩欄來自烘焙前的可動衣料點與髮束核心取樣，最後一欄在重開 Blender 檔後逐格量測。取樣間隙、烘焙近似、細髮外層、裝飾和跨角色接觸仍可能穿插。
 
-| 場景 | 衣料對人體穿入深度降低 | 髮束間穿入深度降低 |
-| --- | ---: | ---: |
-| 11 | 78.7% | 61.1% |
-| 19 | 78.6% | 62.1% |
-| 28d | 79.6% | 60.9% |
-| 30b | 80.1% | 42.5% |
+| 場景 | 衣料穿入人體 | 髮束互相穿入 | 袖窿接縫間距 |
+| --- | ---: | ---: | ---: |
+| 11 | < 0.001 | 0.0119 | 0.000331 |
+| 19 | < 0.001 | 0.0349 | 0.000366 |
+| 28d | 0.2042 | 0.0540 | 0.000483 |
+| 30b | 0.2379 | 0 | 0.000358 |
 
 ## 全域光照與檢查
 
-[輻射度取樣](radiance.py) 在每個靜態場景建立 BVH，於 14×11×8 個位置各追蹤 96 條初始光線，計算最多兩次漫反射。將天空、發光面與直射光的結果存為方向性光照探針。移動中的角色逐格按位置與法線取樣。角色之間的動態反射只做螢幕空間近似，沒有逐格全場景路徑追蹤。
+[輻射度取樣](radiance.py) 在每個靜態場景建立 BVH，於 14×11×8 個位置各追蹤 96 條初始光線，計算最多兩次漫反射。將天空、發光面與直射光的結果存為方向性光照探針。移動中的角色逐格按位置與法線取樣。
+
+每格另由 [bounce.frag](bounce.frag) 從主光視角記錄動態物件與場景的反射通量、深度和法線。[transfer.frag](transfer.frag) 在 40×32×24 個空間位置各收集 72 個樣本，更新反射光的強度與方向。主相機外、主光可見的表面也能參與反射。這層只估算一次反彈，遮蔽近似可能漏光，影片沒有逐格做完整路徑追蹤。
 
 Blender 內建 Workbench 與 F12 供造型、動作預覽。要重現成片請用 [paint.py](paint.py)，它讀取逐格變形與相機，再由 [stage.frag](stage.frag)、[lines.frag](lines.frag) 和 [finish.frag](finish.frag) 處理光影、皮膚、髮絲、織物、接觸陰影、描線和景深。自訂渲染器依物件名稱和色票識別材質，髮束每圈十個頂點。改動命名或拓撲時需同步更新渲染器。
 
@@ -61,9 +72,9 @@ blender -b --python-expr "import sys;print(sys.version)"
 python3 -m pip install --target .deps --python-version 3.13 --only-binary=:all: -r requirements.txt
 
 # 先試算雪夜側面近景，然後檢查並輸出完整四鏡
-blender -b --python-exit-code 1 -P paint.py -- --out out --only 30b --frames 64 96 --width 1920 --ss 1.25
+blender -b --python-exit-code 1 -P paint.py -- --out out --only 30b --frames 64 96 --width 1920 --ss 1.16
 blender -b --python-exit-code 1 -P check_acting.py -- shots
-blender -b --python-exit-code 1 -P paint.py -- --out out --width 1920 --ss 1.25
+blender -b --python-exit-code 1 -P paint.py -- --out out --width 1920 --ss 1.16
 
 # 短片只截取四段對應音樂，省略 --audio 時取用 720p 動態分鏡 MV 的音軌
 python3 ../cast/assemble.py out --match-mv --output out/kanpai-anime.mp4 --audio "/path/to/乾杯クエスト (Kanpai Quest).mp3"
@@ -87,12 +98,51 @@ blender -b --python-exit-code 1 -P paint.py -- --out out/stills --only 11 --fram
 ```sh
 blender -b --python-exit-code 1 -P build_anime.py -- --out out/models --width 1920
 blender -b --python-exit-code 1 -P check_acting.py -- out/models
-blender -b --python-exit-code 1 -P paint.py -- --shots out/models --out out --width 1920 --ss 1.25
+blender -b --python-exit-code 1 -P paint.py -- --shots out/models --out out --width 1920 --ss 1.16
 ```
 
-重製同步對照時，在前版分支 `codex/kanpai-cinema` 用當時的 `paint.py` 輸出原始影格到另一目錄。回到本版後，將兩組影格都用 `--match-mv` 剪成 20.92 秒。舊版現成短片有 22.28 秒，直接並排會失去同步。對照影片需要支援 drawtext 的 FFmpeg 和 Noto Sans CJK 字型，可用 FONT 指定字型路徑。
+重製同步對照時，從前版分支 `codex/kanpai-feature` 取出已下載 LFS 的 `kanpai-anime.mp4`，兩版切點相同。需要支援 drawtext 的 FFmpeg 和 Noto Sans CJK 字型，可用 `FONT` 指定字型路徑。
 
 ```sh
-python3 ../cast/assemble.py /path/to/previous-render --match-mv --audio "/path/to/乾杯クエスト (Kanpai Quest).mp3" --output out/previous.mp4
 sh compare.sh out/previous.mp4 out/kanpai-anime.mp4 out/compare.mp4
 ```
+
+## 主角近拍
+
+**第二版臉型試拍**　[近拍動畫](faces.mp4) 使用 [closeup.py](closeup.py) 逐一修整主角的基礎網格、表情形態鍵和口腔，調整眉眼、嘴角與下顎。雪夜另放低圍巾前緣，讓下巴在轉頭時有空間。[faces.py](faces.py) 沿攝影機原本的移動路徑，重新對準主角並調整焦距，輸出 139 格表演測試。為保留每格動作，四小段歌聲依剪輯比例略放慢並保持音高。依序取 11 第 1–32 格、19 第 48–85 格、28d 第 81–111 格、30b 第 74–111 格。這版保留全部表情曲線，沒有替換四鏡正片或全曲試剪。
+
+![近拍版主角，另用 Cycles 棚燈，補上依髮流生成的細髮](variant.jpg)
+
+```sh
+# 另存第二版造型，保留四鏡完整時間軸
+blender -b --python-exit-code 1 -P closeup.py -- --out out/closeups
+# 預覽可加 --preview，只算每鏡首、中、末三格
+blender -b --python-exit-code 1 -P faces.py -- --shots out/closeups --out out/singles --audio "/path/to/乾杯クエスト (Kanpai Quest).mp3"
+```
+
+**正片造型**　[GPT Image 設計參考](lead-design.png) 用來研究主角的輪廓、眼神和髮流，未貼在角色上。下圖用 [studio.py](studio.py) 單獨取出四鏡裡的主角，另設 85 mm 相機、棚燈和 Cycles 材質，檢查造型與皮膚散射。影片裡的光影請看頁首劇照。近拍仍可看見髮型大塊面、眼瞼邊緣和笑容過於規整的問題。
+
+![居酒屋、辦公室、合照、雪夜的主角造型檢查](studio.jpg)
+
+在 Linux 上使用系統 Python 安裝選用的 Open Image Denoise，透過 [denoise.py](denoise.py) 處理線性 EXR，再套用 AgX。省略 `--oidn` 可直接輸出未降噪的結果。
+
+```sh
+python3 -m pip install --target /tmp/kanpai-oidn oidn==0.2.1 numpy
+for shot in '11 25 6 -3' '19 64 -24 0' '28d 96 28 6' '30b 109 -69 0'
+do
+  set -- $shot
+  PYTHONPATH=/tmp/kanpai-oidn blender -b --python-exit-code 1 -P studio.py -- --oidn \
+    --cut "$1" --frame "$2" --angle "$3" --elevation "$4" --width 832 --samples 36 --output "lead-$1.png"
+done
+```
+
+若要重做第二版棚拍，在上方指令加入 `--shots out/closeups`，寬度改為 640、取樣數改為 18。雪夜改用 `30b 109 -52 8`。這組 Cycles 靜幀額外沿每條可見髮絲生成九條細髮，動畫仍以原本的髮絲網格渲染。
+
+## 技術參考
+
+- [Epic Games 的 MetaHuman DNA 文件](https://github.com/EpicGames/MetaHuman-DNA-Calibration/blob/main/docs/dna.md#layers) 區分表情行為、修正表情和網格形狀。這裡用相同的演出曲線測試兩種臉型，便於分辨問題出在造型還是動作。
+- [Pixar OpenSubdiv](https://github.com/PixarAnimationStudios/OpenSubdiv) 說明如何讓固定拓撲的曲面反覆變形。本版使用固定的臉部環線和袖窿頂點對應，方便逐格檢查接合。
+- [PositionBasedDynamics](https://github.com/InteractiveComputerGraphics/PositionBasedDynamics) 提供位置約束、體積保持及接觸解算的參考。臉頰四面體與衣料接觸採用分開的解算器。
+- [RTXGI-DDGI](https://github.com/NVIDIAGameWorks/RTXGI-DDGI) 用空間探針表示隨場景變化的間接光。本版使用反射陰影圖更新探針，未使用 RTX 硬體光追。
+
+上述專案僅供方法參考，重建四鏡無須安裝這些程式庫。

@@ -14,7 +14,7 @@ def sculpt(a, s, h, rows, skin, front):
     lo, hi = [np.argmin(abs(grid[:, 0, 2] - z)) for z in (-0.18, -0.093)]
     if (hi - lo) % 2:
         hi += 1
-    side = 14
+    side = 16
 
     def idx(i, j):
         return i * n + j % n
@@ -31,7 +31,7 @@ def sculpt(a, s, h, rows, skin, front):
     v = np.sin(u)
     upper = v >= 0
     lip_x = {
-        "Lead": 0.038,
+        "Lead": 0.057,
         "Bob": 0.033,
         "Junior": 0.039,
         "Pony": 0.034,
@@ -65,7 +65,7 @@ def sculpt(a, s, h, rows, skin, front):
     base = face[used]
     outer = base[border]
     rim_z = (
-        -0.129 + 0.003 * x * x + 0.00086 * v + 0.0011 * np.exp(-(((abs(x) - 0.31) / 0.2) ** 2)) * v
+        -0.125 - 0.001 * x * x + 0.00086 * v + 0.0011 * np.exp(-(((abs(x) - 0.31) / 0.2) ** 2)) * v
     )
     rim_x = lip_x * x
     rim = np.column_stack((rim_x, [front(i, j) - 0.002 for i, j in zip(rim_x, rim_z)], rim_z))
@@ -78,7 +78,7 @@ def sculpt(a, s, h, rows, skin, front):
         points = (1 - t) * outer + t * rim
         for q in points:
             q[1] = front(q[0], q[2])
-        projection = 0.0015 * t + 0.0036 * np.exp(-(((t - 0.93) / 0.074) ** 2))
+        projection = 0.0015 * t + 0.0054 * np.exp(-(((t - 0.93) / 0.074) ** 2))
         points[:, 1] -= projection * (0.38 + 0.62 * abs(v))
         loops.append(points)
         color = np.r_[
@@ -142,7 +142,7 @@ def sculpt(a, s, h, rows, skin, front):
         lip = np.zeros_like(rim)
         dx, dy, dz = lip.T
         if au == "AU26":
-            dz[:] = np.minimum(v, 0) * 0.035 - 0.002 * abs(v)
+            dz[:] = np.minimum(v, 0) * 0.036 - 0.002 * abs(v)
             dy[:] = -0.51 * dz
         if au == "AU20":
             dx[:] = 0.014 * x
@@ -153,15 +153,15 @@ def sculpt(a, s, h, rows, skin, front):
         if au == "AU24":
             dz[:] = -0.00086 * v - 0.0011 * np.exp(-(((abs(x) - 0.31) / 0.2) ** 2)) * v
         if au == "AU10":
-            dz[:] = 0.0105 * np.maximum(v, 0)
+            dz[:] = 0.008 * np.maximum(v, 0)
         if au == "AU16":
             dz[:] = 0.005 * np.minimum(v, 0)
         if au in ("AU12", "AU15", "AU14"):
             hemi = np.maximum(side * x, 0)
             if au == "AU12":
-                dx[:] = 0.014 * side * hemi
-                dz[:] = 0.021 * hemi**1.65
-                dy[:] = 0.003 * hemi
+                dx[:] = 0.016 * side * hemi
+                dz[:] = 0.019 * hemi**2.45
+                dy[:] = 0.006 * hemi
             if au == "AU14":
                 dy[:] = 0.003 * hemi**3
             if au == "AU15":
@@ -176,7 +176,7 @@ def sculpt(a, s, h, rows, skin, front):
         bottom = ring[np.arange(count // 2 + 1) * -1]
         levels = {
             "Mouth": [0, 0.22, 0.48, 0.78, 1],
-            "Teeth": [0.011, 0.16, 0.279],
+            "Teeth": [0.001, 0.15, 0.326],
             "Tongue": [0.681, 0.836, 1],
         }[part]
         rows = []
@@ -187,8 +187,10 @@ def sculpt(a, s, h, rows, skin, front):
             if part == "Mouth":
                 pts[:, 1] += 0.0002 + 0.015 * arch * np.sin(t * np.pi)
             elif part == "Teeth":
-                pts[:, 1] += 0.0017 + 0.0023 * arch
-                pts[:, 2] += 0.002 * np.cos(4 * u) * arch * t
+                pts[:, 1] += 0.001 + 0.0027 * arch
+                pts[:, 2] += (
+                    0.011 * (1 - arch) ** 2 + 0.003 * np.cos(16 * u) ** 8
+                ) * t + 0.002 * np.cos(4 * u) * arch * t
             else:
                 pts[:, 1] += 0.0023 + 0.0021 * arch
             rows.append(pts)
@@ -223,6 +225,9 @@ def sculpt(a, s, h, rows, skin, front):
             var.targets[0].id_type = "KEY"
             var.targets[0].id = head.data.shape_keys
             var.targets[0].data_path = block.path_from_id("value")
+    import tissue
+
+    tissue.bake(a, h, head, skin_pts, track, front)
     if a.who == "Lead":
         start, end = BOUNDS[s.name]
         for t, word, vis in SCORE[s.name]:

@@ -25,11 +25,12 @@ def check(folder, cut):
     spans = []
     for rig in rigs:
         bones = rig.pose.bones
-        assert len(bones) == 18 and rig.animation_data.action
+        shoulders = "Clavicle.L" in bones
+        assert len(bones) == (22 if shoulders else 18) and rig.animation_data.action
         links = [
             (b, bones[c.subtarget]) for b in bones for c in b.constraints if c.type == "STRETCH_TO"
         ]
-        assert len(links) == 8
+        assert len(links) == (10 if shoulders else 8)
         spans.extend(links)
     lead = s.objects["Rig.Lead"]
     issues = {}

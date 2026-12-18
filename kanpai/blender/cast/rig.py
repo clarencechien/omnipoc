@@ -133,7 +133,12 @@ class Player(Actor):
             control("Elbow" + s, (i * 0.24, -0.02, h + 0.17), "Spine")
             control("Knee" + s, (i * 0.12, -0.39 if self.seated else -0.05, 0.5))
             control("Foot" + s, (i * 0.12, -0.395 if self.seated else 0, 0.09))
-            span("Sleeve" + s, (i * 0.192, 0, 0.412), "Spine", "Elbow" + s)
+            if "ClavicleTip" + s in samples[0][1]:
+                control("ClavicleTip" + s, (i * 0.192, 0, h + 0.412), "Spine", 0.034)
+                span("Clavicle" + s, (i * 0.037, 0, 0.45), "Spine", "ClavicleTip" + s)
+                span("Sleeve" + s, ZERO, "ClavicleTip" + s, "Elbow" + s)
+            else:
+                span("Sleeve" + s, (i * 0.192, 0, 0.412), "Spine", "Elbow" + s)
             span("Cuff" + s, ZERO, "Elbow" + s, "Hand" + s)
             span("Thigh" + s, (i * 0.102, 0, 0), "Spine", "Knee" + s)
             span("Shin" + s, ZERO, "Knee" + s, "Foot" + s)
@@ -187,7 +192,9 @@ def transfer(scene):
     actors = Player.instances
     for a in actors:
         a.grip = {
-            i for i, hand in a.hands.items() if any(o.name.startswith("Mug") for o in hand.children)
+            i
+            for i, hand in a.hands.items()
+            if any(o.name.startswith("Mug") for o in hand.children)
         }
     if scene.name == "30b":
         for f in actors[0].root.animation_data.action.fcurves:

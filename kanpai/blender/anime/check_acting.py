@@ -120,6 +120,28 @@ class CheckDynamics:
         assert set(owner(o) for o in self.guides) == set(owner(o) for o in faces)
         rigs = [o for o in scene.objects if o.type == "ARMATURE"]
         assert all(o["capsules"] == 17 for o in rigs)
+        assert all(len(o.pose.bones) == 22 and o["cheek_tets"] == 216 for o in rigs)
+        assert all(
+            0 < o["cheek_min_volume_ratio"] <= o["cheek_max_volume_ratio"] < 1.55 for o in rigs
+        )
+        cages = [o for o in scene.objects if o.name.startswith("Malar tissue")]
+        assert len(cages) == len(rigs) and all(o.hide_render for o in cages)
+        assert any(o.get("filaments", 0) > 500 for o in scene.objects)
+        assert all(o["retained_energy"] > 0.6 for o in scene.objects if "retained_energy" in o)
+        print("Malar excursion mm", [round(o["cheek_excursion_mm"], 3) for o in rigs], flush=True)
+        print(
+            "Maximum residual cloth contact mm",
+            max(o["cloth_peak"] for o in rigs) * 1000,
+            flush=True,
+        )
+        assert max(o["cloth_peak"] for o in rigs) < 0.0003
+        assert max(o["hair_peak"] for o in rigs) < 0.0001
+        print(
+            "Maximum residual hair sample mm", max(o["hair_peak"] for o in rigs) * 1000, flush=True
+        )
+        for o in scene.objects:
+            if o.name.startswith("Grip joint"):
+                assert o.animation_data and o.animation_data.action
         print(
             "Body projection hits",
             sum(o["cloth_contacts"] for o in rigs),
@@ -142,7 +164,7 @@ class CheckDynamics:
         self.face = next(o for o in faces if owner(o) == "Rig.Lead")
         self.openings = []
         for face in faces:
-            assert len(face.data.shape_keys.key_blocks) == 25
+            assert len(face.data.shape_keys.key_blocks) == 33
             assert "Vermilion" in face.data.attributes
         for o, ks in zip(self.guides, self.blocks):
             assert len(ks) == 7
@@ -236,6 +258,9 @@ def check_shot(folder, c):
         assert len(tips) == 24
     faces = [o for o in s.objects if o.name.split(".")[0] == "Face"]
     assert len(faces) == COUNTS[name][0]
+    coats = {owner(o): o for o in s.objects if o.name.startswith("Tailoring")}
+    assert len(coats) == len(faces)
+    seam = 0
     physics = CheckDynamics(s, faces)
     blink = [o for o in s.objects if o.name.startswith("Lid pivot")]
     assert len(blink) == len(faces) * 2
@@ -254,6 +279,13 @@ def check_shot(folder, c):
             xyz = np.empty((len(m.vertices), 3), "f")
             m.vertices.foreach_get("co", xyz.ravel())
             assert np.isfinite(xyz).all(), (o.name, f)
+            if o.name.startswith("Wool"):
+                # Measure every sewn pair after both meshes have been evaluated.
+                coat = coats[o.parent.name].evaluated_get(dg)
+                cloth = coat.data.vertices
+                transform = o.matrix_world.inverted() @ coat.matrix_world
+                edge = np.asarray([transform @ cloth[i].co for i in o["seam_indices"]])
+                seam = max(seam, float(np.linalg.norm(xyz[:18] - edge, axis=1).max()))
             # Last ring ends just inside the wrist/ankle. Check it tracks the joint.
             dist = (o.parent.pose.bones[bone].head - Vector(xyz[-18:].mean(0))).length
             gap = max(gap, dist)
@@ -278,6 +310,8 @@ def check_shot(folder, c):
             v = a.matrix_world.translation - b.matrix_world.translation
             if abs(v.z) < 0.19:
                 near = min(near, v.xy.length)
+    print(name, "largest armhole separation mm", round(1000 * seam, 6), flush=True)
+    assert seam < 0.0001
     physics.report()
     print(name, "max cuff offset mm", round(gap * 1000, 2), "eyelids", len(shut), flush=True)
     assert len(shut) == len(blink)
@@ -300,5 +334,8 @@ def check_shot(folder, c):
 if __name__ == "__main__":
     folder = Path(sys.argv[sys.argv.index("--") + 1]).resolve()
     for c in cuts():
-        if c["cut"] in COUNTS:
+        if c["cut"] in COUNTS and (
+            not sys.argv[sys.argv.index("--") + 2 :]
+            or c["cut"] in sys.argv[sys.argv.index("--") + 2 :]
+        ):
             check_shot(folder, c)

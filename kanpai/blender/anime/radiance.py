@@ -121,3 +121,75 @@ def install(ctx, program, objects, materials, stage):
         program[name] = 2 + i
         textures.append(tex)
     return textures
+
+
+class DynamicBounce:
+    """Rebuild a directional 3D field from the current light-visible surfaces."""
+
+    def __init__(self, ctx, film, screen, shader):
+        import moderngl as gl
+
+        self.grid = (40, 32, 24)
+        self.ctx = ctx
+        self.flux = ctx.texture(film.depth.size, 4)
+        self.planes = ctx.texture(film.depth.size, 4, dtype="f2")
+        for tex in (self.flux, self.planes):
+            tex.filter = (gl.NEAREST, gl.NEAREST)
+        film.shadow = ctx.framebuffer([self.flux, self.planes], film.depth)
+        self.program = ctx.program(vertex_shader=screen, fragment_shader=shader("transfer.frag"))
+        self.plane = ctx.vertex_array(self.program, [])
+        gx, gy, gz = self.grid
+        self.textures = []
+        self.out = ctx.framebuffer([ctx.texture((gx * gz, gy), 4, dtype="f2") for _ in range(2)])
+        self.program["grid"] = self.grid
+        self.program["flux"] = 6
+        self.program["planes"] = 7
+        self.program["lamp"] = [
+            (2.64, 1.38, 0.52),
+            (2.64, 1.38, 0.52),
+            (1.95, 1.77, 1.38),
+            (0.48, 0.65, 1.1),
+        ][film.stage]
+        for i, name in enumerate(["indirectPower", "indirectVector"]):
+            tex = ctx.texture3d(self.grid, 4, dtype="f2")
+            tex.repeat_x = tex.repeat_y = tex.repeat_z = False
+            self.textures.append(tex)
+            film.ink[name] = i + 6
+        self.low = film.ink["boxLow"].value
+        self.high = film.ink["boxHigh"].value
+        self.ink = film.ink
+        self.walk = film.stage == 3
+        self.previous = None
+
+    def update(self, lightvp, centre):
+        import moderngl as gl
+
+        self.ctx.disable(gl.DEPTH_TEST)
+        self.out.use()
+        self.flux.use(6)
+        self.planes.use(7)
+        low, high = self.low, self.high
+        if self.walk:
+            low = (centre.x - 1, low[1], low[2])
+            high = (centre.x + 1, high[1], high[2])
+        self.ink["bounceLow"] = self.program["low"] = low
+        self.ink["bounceHigh"] = self.program["high"] = high
+        self.program["vp"].write(np.asarray(lightvp, "f").T.tobytes())
+        self.program["inverseVP"].write(np.asarray(lightvp.inverted(), "f").T.tobytes())
+        self.plane.render(vertices=3)
+        nx, ny, nz = self.grid
+        for i, tex in enumerate(self.textures):
+            samples = np.frombuffer(
+                self.out.read(attachment=i, components=4, dtype="f2"), np.float16
+            ).reshape(ny, nz, nx, 4)
+            tex.write(np.ascontiguousarray(samples.transpose(1, 0, 2, 3)))
+            tex.use(i + 6)
+            if i == 0:
+                current = samples[..., :3].astype("f")
+                assert np.isfinite(current).all() and current.max() > 0
+                if self.previous is not None and not hasattr(self, "measured"):
+                    change = float(np.mean(abs(current - self.previous)))
+                    print("Dynamic GI, mean RGB change", change, flush=True)
+                    self.measured = True
+                self.previous = current
+        self.ctx.enable(gl.DEPTH_TEST)

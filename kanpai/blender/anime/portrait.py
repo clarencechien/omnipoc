@@ -11,11 +11,11 @@ from cast import CAST, CREAM, RUST
 
 INK = 0x271829
 SKIN = dict(
-    Lead=0xFFBC93, Senior=0xF9BD96, Bob=0xFFD1AC, Junior=0xFFC39C, Pony=0xFFD0AA, Host=0xE89F72
+    Lead=0xF3B48A, Senior=0xF9BD96, Bob=0xFFD1AC, Junior=0xFFC39C, Pony=0xFFD0AA, Host=0xE89F72
 )
 for who, skin in SKIN.items():
     CAST[who] = (*CAST[who][:3], skin)
-CAST["Lead"] = (0x283552, 0x201F32, 0x505068, SKIN["Lead"])
+CAST["Lead"] = (0x283552, 0x32201B, 0x64403A, SKIN["Lead"])
 CAST["Bob"] = (0xC99374, 0x292035, 0x574058, SKIN["Bob"])
 CAST["Pony"] = (0xF3A02D, 0x62272A, 0xA95637, SKIN["Pony"])
 CAST["Junior"] = (0xFFF1D9, 0x632A20, 0xAE5832, SKIN["Junior"])
@@ -33,12 +33,12 @@ def ribbon(p, c, name, fn, n=22):
 
 # Facial planes change at the cheek, jaw and chin. The nose is part of the face.
 PROFILE = [
-    (-0.212, 0.018, 0.023, -0.094),
-    (-0.205, 0.055, 0.059, -0.075),
-    (-0.190, 0.083, 0.086, -0.061),
-    (-0.163, 0.111, 0.117, -0.041),
-    (-0.125, 0.139, 0.144, -0.024),
-    (-0.083, 0.158, 0.163, -0.01),
+    (-0.219, 0.015, 0.021, -0.104),
+    (-0.214, 0.056, 0.051, -0.088),
+    (-0.198, 0.089, 0.094, -0.055),
+    (-0.163, 0.126, 0.127, -0.032),
+    (-0.125, 0.144, 0.146, -0.021),
+    (-0.083, 0.156, 0.162, -0.007),
     (-0.048, 0.164, 0.177, 0.002),
     (0.015, 0.163, 0.181, 0.007),
     (0.065, 0.164, 0.179, 0.009),
@@ -68,8 +68,16 @@ def profile(z):
 
 
 def nose(x, z):
-    return 0.026 * exp(-((x / 0.019) ** 2) - ((z + 0.075) / 0.026) ** 2) + 0.012 * exp(
-        -((x / 0.016) ** 2) - ((z + 0.045) / 0.056) ** 2
+    # Bridge, lobule, lateral cartilages and paired alar sulci.
+    def lobe(cx, cz, wx, wz):
+        return exp(-(((abs(x) - cx) / wx) ** 2) - ((z - cz) / wz) ** 2)
+
+    return (
+        0.021 * lobe(0, -0.028, 0.023, 0.061)
+        + 0.046 * lobe(0, -0.069, 0.030, 0.026)
+        + 0.027 * lobe(0.029, -0.076, 0.014, 0.016)
+        - 0.006 * lobe(0.044, -0.079, 0.008, 0.012)
+        + 0.006 * lobe(0, -0.089, 0.009, 0.009)
     )
 
 
@@ -79,9 +87,14 @@ def front(x, z):
     def bump(at, h, dx, dz):
         return exp(-(((abs(x) - at) / dx) ** 2) - ((z - h) / dz) ** 2)
 
-    bone = 0.009 * bump(0.1, -0.084, 0.046, 0.041) + 0.005 * bump(0.069, 0.032, 0.054, 0.022)
-    socket = 0.007 * bump(0.068, -0.019, 0.047, 0.026)
-    lips = 0.004 * bump(0.017, -0.128, 0.029, 0.022) + 0.005 * bump(0, -0.18, 0.048, 0.018)
+    bone = 0.014 * bump(0.094, -0.065, 0.055, 0.047) + 0.010 * bump(0.069, 0.032, 0.054, 0.022)
+    socket = 0.014 * bump(0.065, -0.007, 0.047, 0.032)
+    lips = (
+        0.009 * bump(0.017, -0.124, 0.039, 0.029)
+        + 0.016 * bump(0, -0.192, 0.047, 0.023)
+        + 0.003 * bump(0.008, -0.106, 0.005, 0.009)
+        - 0.005 * bump(0.060, -0.108, 0.009, 0.022)
+    )
     return y - d * max(0, 1 - (x / w) ** 2) ** 0.413 - nose(x, z) - bone + socket - lips
 
 
@@ -94,34 +107,34 @@ def eye(h, i, a, scene):
     cute = who in ("Bob", "Pony")
     senior = who == "Senior"
     tracks = a.expression
-    x0 = 0.071
-    z0 = -0.026 if cute else -0.02
-    w = 0.044 if cute else 0.040
+    x0 = 0.064 if who != "Host" else 0.070
+    z0 = -0.010 if who == "Lead" else (-0.016 if cute else -0.012)
+    w = 0.035 if who == "Lead" else (0.041 if cute else 0.036)
     ht = {
-        "Bob": 0.032,
-        "Pony": 0.029,
+        "Bob": 0.024,
+        "Pony": 0.024,
         "Senior": 0.018,
-        "Lead": 0.023,
-        "Junior": 0.025,
+        "Lead": 0.018,
+        "Junior": 0.021,
         "Host": 0.018,
     }[who]
     slant = {
         "Bob": -0.003,
         "Pony": 0.005,
         "Junior": 0.002,
-        "Lead": 0.004,
+        "Lead": 0.002,
         "Host": 0.002,
         "Senior": -0.005,
     }[who]
 
     def coord(t, z, d=0.004):
         x = i * (x0 + w * t)
-        return (x, front(x, z0) - d - 0.007 * (1 - t * t), z)
+        return (x, front(x, z0) - d - 0.0115 * (1 - t * t) + 5.1 * z * z, z)
 
     pivot = obj("Lid pivot", (0, 0, z0), h)
     shut = obj("Smile crease", (0, 0, z0), h)
     over = lambda t: slant * t + ht * (1 - t * t) ** 0.72
-    under = lambda t: slant * t - 0.68 * ht * (1 - t * t) ** 0.84
+    under = lambda t: slant * t - 0.74 * ht * (1 - t * t) ** 0.84
     # A curved eye surface bounds the iris optically. The eyelids travel over
     # the cornea, while the iris stays round in portrait space during blinks.
     points = []
@@ -173,57 +186,87 @@ def eye(h, i, a, scene):
     # shades the limbus, pupil and two catchlights on the cornea instead.
     for child in gaze.children:
         child["preview_only"] = True
+    # Blend a full lid from the mobile wet edge into the orbital rim.
+    # The corneal margin tracks the animation while the outer loop stays put.
+    for upper, arc in [(True, over), (False, under)]:
+
+        def lid(opening, grin):
+            pts = []
+            for col in range(37):
+                t = col / 18 - 1
+                zz = arc(t) * opening + (1 - opening) * (0.014 * grin - 0.01)
+                x, y, _ = coord(t, arc(t), 0.0065)
+                for j in range(6):
+                    q = j / 5
+                    span = (1 - t * t) ** 0.55
+                    ex = x + i * 0.007 * t * q
+                    ez = (
+                        z0
+                        + zz
+                        + (1 if upper else -1)
+                        * q
+                        * (0.005 + span * ((0.036 if upper else 0.026) - opening * 0.010))
+                    )
+                    ey = (
+                        (1 - q) * y
+                        + q * (front(ex, ez) + 0.004)
+                        - (0.002 + 0.0042 * span) * sin(q * pi)
+                    )
+                    pts.append((ex, ey, ez))
+            return np.asarray(pts)
+
+        quads = [(k, k + 6, k + 7, k + 1) for k in range(216) if k % 6 < 5]
+        base = lid(1, 0)
+        ob = mesh(h, "Eyelid", base, quads, SKIN[who])
+        ob.shape_key_add(name="Open")
+        keys = []
+        for label, grin in [("Blink", 0), ("Cheek lift", 1)]:
+            keyblock = ob.shape_key_add(name=label, from_mix=False)
+            keyblock.data.foreach_set("co", lid(0, grin).astype("f").ravel())
+            keys.append(keyblock)
+        for f, (smile, _, dx, dy, raise_brow, aperture) in enumerate(tracks, 1):
+            t = (f - 1) / (scene.frame_end - 1)
+            shutness = 1 - aperture * (1 - 0.065 * smile * (1 + i * sin(t * 9 + a.index)))
+            for block, amount in zip(keys, (1 - smile, smile)):
+                block.value = shutness * amount
+                block.keyframe_insert("value", frame=f)
     line(
         pivot,
-        INK,
+        0x422429,
         [
             (
-                *coord(t, over(t), 0.011),
-                (0.002 + 0.003 * (t + 1) / 2) * (0.85 if not cute else 1.12),
+                *coord(t, over(t), 0.008),
+                (0.001 + 0.0028 * (t + 1) / 2) * (0.8 if not cute else 1.24),
             )
-            for t in (-1, -0.7, -0.3, 0.15, 0.57, 0.85, 1)
+            for t in (-1, -0.82, -0.56, -0.22, 0.08, 0.39, 0.64, 0.84, 0.96, 1)
         ]
-        + [(*coord(1.13, 0.007 + slant, 0.009), 0.0002)],
+        + [(*coord(1.07, slant + 0.003, 0.007), 0.0002)],
     )
     line(
         pivot,
-        0x603234,
+        0xCE8572,
         [
-            (*coord(t, under(t), 0.011), 0.0019 if t > 0.25 else 0.0011)
-            for t in (-0.9, -0.4, 0, 0.45, 0.8, 1)
+            (*coord(t, under(t), 0.007), 0.0012 if abs(t) < 0.8 else 0.0005)
+            for t in (-1, -0.81, -0.5, 0, 0.45, 0.8, 1)
         ],
     )
     if cute:
-        for t in (0.74, 0.94):
+        for t in (0.74, 0.86, 0.94):
             line(
                 pivot,
                 INK,
                 [
-                    (*coord(t, over(t), 0.01), 0.003),
-                    (*coord(t + 0.28, over(t) + 0.014, 0.01), 0.0002),
+                    (*coord(t, over(t), 0.009), 0.0017),
+                    (*coord(t + 0.19, over(t) + 0.009, 0.008), 0.00016),
                 ],
             )
+    color = 0xBE735D
     line(
         shut,
-        INK,
+        0x67312D,
         [
-            (
-                *coord(t, slant * t + 0.014 - 0.021 * t * t, 0.006),
-                0.001 + (0.0048 if cute else 0.004) * (1 - t * t),
-            )
-            for t in (-1, -0.72, -0.39, 0.1, 0.53, 0.86, 1)
-        ],
-    )
-    color = 0x95553F if senior or who == "Host" else 0xB86E59
-    line(
-        h,
-        color,
-        [
-            (
-                *pt(i * (x0 + w * t), z0 + 0.015 + ht * (1 - t * t) * 0.9),
-                0.0014 if abs(t) < 0.6 else 0.0004,
-            )
-            for t in (-0.9, -0.5, 0, 0.5, 0.94)
+            (*coord(t, slant * t + 0.003 - 0.005 * t * t, 0.009), 0.00035 + 0.0021 * (1 - t * t))
+            for t in (-1, -0.72, -0.39, 0, 0.53, 0.86, 1)
         ],
     )
     if senior or who == "Host":
@@ -241,34 +284,57 @@ def eye(h, i, a, scene):
                 ],
             )
     brow = obj("Brow", ZERO, h)
-    tilt = -0.005 if who in ("Lead", "Pony") else -0.003
+    tilt = -0.010 if who == "Lead" else -0.004
     line(
         brow,
         0x897166 if senior else CAST[who][1],
         [
-            (*pt(i * x, z + tilt * (x - 0.079) * 25, 0.006), r * (0.74 if cute else 1))
+            (
+                *pt(i * x, z + tilt * (x - 0.079) * 25, 0.006),
+                r * (0.81 if cute else (1.43 if who == "Lead" else 1.3)),
+            )
             for x, z, r in [
-                (0.028, 0.037, 0.002),
-                (0.047, 0.041, 0.006),
-                (0.09, 0.045, 0.005),
-                (0.115, 0.042, 0.004),
+                (0.019, 0.037, 0.002),
+                (0.032, 0.043, 0.006),
+                (0.083, 0.048, 0.0055),
+                (0.111, 0.042, 0.003),
                 (0.131, 0.032, 0.0004),
             ]
         ],
     )
+    if who == "Lead":
+        follicles = Random(i + 44)
+        for k in range(22):
+            x = follicles.uniform(0.023, 0.094)
+            z = (
+                0.046
+                + 0.005 * sin(x * 54 - 2.47)
+                + tilt * (x - 0.079) * 25
+                + follicles.uniform(-0.005, 0.002)
+            )
+            line(
+                brow,
+                0x38211D,
+                [
+                    (*pt(i * x, z - 0.004, 0.009), 0.0009),
+                    (*pt(i * (x + 0.007), z + 0.004, 0.011), 0.0008),
+                    (*pt(i * (x + 0.013), z + 0.003, 0.006), 0.00015),
+                ],
+                "Brow hair",
+            )
     # The eyes acquire a target just before the head moves. Translate on the facial
     # tangent so the catchlights do not vanish into the cheek in a side view.
     for f, (smile, jaw, dx, dy, raise_brow, aperture) in enumerate(tracks, 1):
         t = (f - 1) / (scene.frame_end - 1)
         drift = 0.0021 * sin(13 * t + 1.8 * a.index) + i * 0.0011 * sin(6 * t)
-        x = dx * w + drift
+        x = dx * w * 0.72 + drift * 0.58
         x += 0.0016 * ease(t, 0.488, 0.508) - 0.0017 * ease(t, 0.622, 0.654)
         move(gaze, t, (x, 0.435 * x * i - 0.001, dy * ht))
         aperture *= 1 - 0.065 * smile * (1 + i * sin(t * 9 + a.index))
-        open_eye = ease(aperture, 0.025, 0.23)
-        key(pivot, t, "scale", (1, 0.78 + 0.22 * open_eye, max(0.002, aperture)))
+        open_eye = ease(aperture, 0.001, 0.06)
+        key(pivot, t, "scale", (1, 0.976 + 0.024 * open_eye, max(0.002, aperture)))
         move(pivot, t, (0, 0, z0 + (0.014 * smile - 0.01) * (1 - aperture)))
-        move(shut, t, (0, 0, z0 - 0.015 * (1 - smile)))
+        move(shut, t, (0, 0, z0 + 0.014 * smile - 0.01))
         key(shut, t, "scale", (1, 0.75 + 0.25 * (1 - open_eye), 0.23 + 0.81 * smile))
         lift = 0.012 * raise_brow + 0.004 * smile + 0.0024 * sin(13 * t + a.index)
         asym = i * (0.006 * dx + 0.002 * sin(6.1 * t + a.index))
@@ -280,20 +346,24 @@ def eye(h, i, a, scene):
             (0, i * (0.091 * raise_brow + 0.041 * smile) + dx * 0.092, 0),
         )
     if who in ("Lead", "Senior"):
-        frame = 0x835640 if senior else 0x211E32
+        frame = 0x835640 if senior else 0x4A3031
 
         def rim(t, offset=0):
             def curve(v):
-                return v if senior else copysign(abs(v) ** 0.635, v)
+                return v if senior else copysign(abs(v) ** 0.77, v)
 
-            x = 0.074 + 0.061 * curve(cos(t))
-            return (i * x, -0.197 + 0.31 * (x - 0.077) - offset, z0 + 0.049 * curve(sin(t)))
+            x = 0.071 + 0.059 * curve(cos(t))
+            return (
+                i * x,
+                -0.190 + 0.31 * (x - 0.068) - offset,
+                z0 - 0.001 + (0.041 if sin(t) > 0 else 0.044) * curve(sin(t)) + 0.06 * (x - 0.071),
+            )
 
         strip(
             h,
             frame,
             [rim(pi * k / 24) for k in range(49)],
-            0.00235 if senior else 0.0037,
+            0.0019 if senior else 0.0039,
             "Rim",
             steps=1,
         )
@@ -306,7 +376,7 @@ def eye(h, i, a, scene):
         line(
             h,
             frame,
-            [(i * 0.141, -0.179, -0.012), (i * 0.161, -0.137, -0.004), (i * 0.175, -0.002, 0.003)],
+            [(i * 0.129, -0.172, 0.016), (i * 0.161, -0.137, 0.015), (i * 0.175, -0.002, 0.014)],
             "Rim",
             0.0036,
         )
@@ -320,18 +390,23 @@ def eye(h, i, a, scene):
                 0.0012,
             )
         ball(h, (i * 0.014, -0.195, -0.041), (0.005, 0.011, 0.015), 0x805447, "Rim")
-        ball(h, (i * 0.137, -0.179, -0.01), (0.012, 0.014, 0.012), 0xFBC578, "Stud")
+        ball(h, (i * 0.128, -0.172, 0.016), (0.012, 0.014, 0.012), 0xFBC578, "Stud")
 
 
 def portrait(a, scene):
     who = a.who
     h = obj("Portrait", (0, -0.016, -0.014), a.mount["Head"])
     h.scale = (
-        {"Lead": 0.872, "Junior": 0.845, "Pony": 0.81, "Bob": 0.82, "Senior": 0.878, "Host": 0.95}[
-            who
-        ],
-        0.87,
-        0.87,
+        {
+            "Lead": 0.765,
+            "Junior": 0.745,
+            "Pony": 0.717,
+            "Bob": 0.768,
+            "Senior": 0.794,
+            "Host": 0.853,
+        }[who],
+        0.778,
+        0.768 if who == "Lead" else (0.744 if who != "Host" else 0.79),
     )
     skin = SKIN[who]
     zs = sorted(set([q[0] for q in PROFILE] + [j * 0.005 for j in range(-42, 45)]))
@@ -345,6 +420,11 @@ def portrait(a, scene):
             row.append((x, front(x, z) if cos(u) > 0 else y - d * cos(u), z))
         rows.append(row)
     a.expression = [phrase(a, scene, k / (scene.frame_end - 1)) for k in range(scene.frame_end)]
+    if who == "Lead":
+        a.expression = [
+            (smile, jaw, dx, dy, raise_brow, aperture * (1 - 0.37 * smile - 0.08 * jaw))
+            for smile, jaw, dx, dy, raise_brow, aperture in a.expression
+        ]
     from expression import sculpt
 
     sculpt(a, scene, h, rows, skin, front)
@@ -387,33 +467,34 @@ def portrait(a, scene):
                 rotate(hoop(h, (i * 0.171, -0.018, -0.124), 0.019, 0.0027, 0xFCD072, "Stud"), x=90)
         line(
             h,
-            0xBF6751,
+            0x73362A,
             [
                 (*pt(i * x, z), r)
                 for x, z, r in [
-                    (0.006, -0.094, 0.0003),
-                    (0.012, -0.091, 0.0018),
-                    (0.019, -0.092, 0.0002),
+                    (0.008, -0.088, 0.0012),
+                    (0.018, -0.084, 0.0027),
+                    (0.026, -0.087, 0.0008),
                 ]
             ],
         )
-    if who in ("Bob", "Pony", "Junior"):
+    if who in ("Bob", "Pony", "Junior", "Lead"):
         spots = Random(who + " freckles")
-        for k in range(21):
+        for k in range(60):
             x = spots.uniform(-0.117, 0.117)
             z = -0.067 - 0.014 * spots.random() - 0.009 * abs(x) / 0.117
-            r = spots.uniform(0.0011, 0.0037)
+            r = spots.uniform(0.0011, 0.0027)
             ball(h, pt(x, z, 0.0014), (r, r, r), 0xDF8C6A, "Freckle")
     if who in ("Lead", "Senior"):
         line(
             h,
             0x322335,
-            [(-0.016, -0.216, -0.021), (0, -0.215, -0.016), (0.016, -0.216, -0.021)],
+            [(-0.017, -0.207, 0.006), (0, -0.209, 0.012), (0.017, -0.207, 0.006)],
             "Rim",
-            0.004,
+            0.005,
         )
     hair_root = obj("Hair follow", ZERO, h)
     locks = []
+    hair_root.scale = (0.965, 0.978, 0.9)
     hair(hair_root, who, locks)
     dynamics.hair(a, locks, scene.name == "30b")
     if who == "Lead":
@@ -475,7 +556,7 @@ def hair(h, who, locks):
         normal -= (normal * tangent).sum(2, keepdims=True) * tangent
         normal /= np.maximum(1.0e-8, np.linalg.norm(normal, axis=2, keepdims=True))
         across = (strands * normal).sum(2, keepdims=True) * normal
-        comb = axis + 1.28 * (strands - across) + 0.67 * across
+        comb = axis + 1.16 * (strands - across) + 0.49 * across
         o.data.vertices.foreach_set("co", comb.astype("f").ravel())
         o.data.update()
         if softness is None:
@@ -563,7 +644,7 @@ def hair(h, who, locks):
             z = rng.uniform(-0.27, -0.212) if bob else rng.uniform(-0.114, -0.046)
             if who == "Pony" and j == 0:
                 z = -0.221
-            side = 0x494A5F if who == "Lead" and j == 2 else c
+            side = 0x543633 if who == "Lead" and j == 2 else c
             if who in ("Lead", "Senior", "Junior"):
                 z += 0.049 if j > 1 else 0.014
             path = [
@@ -575,7 +656,7 @@ def hair(h, who, locks):
             ]
             lock(path, side, j % 2 == 0)
     split = {"Lead": 0.043, "Junior": -0.054, "Pony": -0.043, "Senior": -0.082, "Bob": 0.016}[who]
-    for j in range(13):
+    for j in range(0 if who == "Lead" else 13):
         x = (j - 6) * 0.026 + rng.uniform(-0.006, 0.006)
         u = x / 0.16
         side = 1 if x > split else -1
@@ -600,37 +681,36 @@ def hair(h, who, locks):
             j % 3 != 2,
         )
     if who == "Lead":
-        # A wide, asymmetrical waved fringe sweeps over the finer underlayer.
-        flip = 1 if who == "Lead" else -1
-        for j in range(9):
-            t = j / 8
-            edge = 0.019 * sin(5 * t)
+        # Sculpt the crest over the part, with a shorter upsweep at the right temple.
+        for j in range(13):
+            t = j / 12
             lock(
                 [
-                    (flip * (0.105 - 0.074 * t), 0.039, 0.174, 0.038),
-                    (flip * (0.102 - 0.026 * t), -0.106, 0.225 - 0.039 * t, 0.041),
-                    (flip * (0.033 - 0.064 * t), -0.164, 0.221 - 0.08 * t, 0.035 - 0.009 * t),
-                    (-flip * (0.087 + 0.032 * t), -0.17, 0.185 - 0.104 * t + edge, 0.026),
-                    (-flip * (0.161 - 0.034 * t), -0.104 - 0.049 * t, 0.148 - 0.118 * t, 0.010),
-                    (-flip * (0.177 - 0.046 * t), -0.047 - 0.102 * t, 0.078 - 0.052 * t, 0.00045),
+                    (0.084 - 0.035 * t, -0.041, 0.175, 0.038),
+                    (0.065 - 0.059 * t, -0.114, 0.183 + 0.034 * t, 0.046),
+                    (0.027 - 0.049 * t, -0.163, 0.21 + 0.031 * t, 0.043),
+                    (-0.054 - 0.032 * t, -0.174 + 0.056 * t, 0.198 + 0.011 * t, 0.044),
+                    (-0.102 - 0.028 * t, -0.151 + 0.043 * t, 0.12 + 0.061 * t, 0.046),
+                    (-0.14 - 0.032 * t, -0.118 + 0.064 * t, 0.077 + 0.057 * t, 0.035),
+                    (-0.142 - 0.046 * t, -0.119 + 0.073 * t, 0.032 + 0.118 * t, 0.002),
                 ],
                 c,
                 False,
-                softness=0.68 + t * 0.22,
+                softness=0.81,
             )
-        for j in range(11):
-            t = j / 10
+        for j in range(8):
+            t = j / 7
             lock(
                 [
-                    (flip * 0.088, -0.067, 0.234, 0.004),
-                    (flip * 0.064, -0.145, 0.231 - 0.02 * t, 0.0023),
-                    (-flip * 0.051, -0.202, 0.218 - 0.074 * t, 0.002),
-                    (-flip * (0.167 - 0.059 * t), -0.121 - 0.066 * t, 0.162 - 0.11 * t, 0.0013),
-                    (-flip * (0.19 - 0.067 * t), -0.063 - 0.116 * t, 0.078 - 0.063 * t, 0.00018),
-                ],
-                lit if j % 4 == 1 else c,
-                softness=0.88,
+                    (0.052, 0.03, 0.178, 0.043),
+                    (0.07, -0.093, 0.174, 0.048),
+                    (0.098 + 0.028 * t, -0.124 + 0.059 * t, 0.162 + 0.021 * t, 0.043),
+                    (0.145 + 0.035 * t, -0.10 + 0.064 * t, 0.109 + 0.011 * t, 0.039),
+                    (0.161 + 0.01 * t, -0.061 + 0.053 * t, 0.058 + 0.011 * t, 0.016),
+                    (0.16 + 0.019 * t, -0.02 + 0.059 * t, 0.012 + 0.061 * t, 0.001),
+                ]
             )
+        return
     if who == "Senior":
         for k in range(9):
             w = k / 8
@@ -651,7 +731,7 @@ def hair(h, who, locks):
         x = rng.uniform(-0.163, 0.161)
         side = 1 if x > split else -1
         z = 0.258 - 0.036 * (x / 0.16) ** 2
-        dz = rng.uniform(0.012, 0.05) if who in ("Junior", "Lead") else 0.008
+        dz = rng.uniform(0.004, 0.018) if who in ("Junior", "Lead") else 0.008
         lock(
             [
                 (x * 0.43, -0.017, 0.19, 0.033),
@@ -664,7 +744,7 @@ def hair(h, who, locks):
     for j in range(16):
         x = rng.uniform(-0.148, 0.148)
         side = 1 if x > split else -1
-        z = rng.uniform(0.032, 0.088) + (0.04 if who == "Senior" else 0.0)
+        z = rng.uniform(0.064, 0.097) + (0.04 if who == "Senior" else 0.0)
         lock(
             [
                 (split * 0.66, -0.073, 0.218, 0.005),

@@ -8,7 +8,7 @@ import numpy as np
 from mathutils import Vector
 from model import obj, ball, key, ZERO
 from craft import strip, surface, mesh, lathe, hoop
-from cast import CAST, CREAM, RUST, PANTS, hand_model as holding
+from cast import CAST, CREAM, RUST, PANTS, beer
 from rig import SIDES, RX
 from performance import rot, typing, answer, TAU
 
@@ -40,9 +40,77 @@ def keystroke(a, i, j, t, frame, length, radius, base):
     return -angle
 
 
+def grip(a, t):
+    from performance import beat
+
+    return 0.22 + 0.67 * beat(t, 0.04, 0.24, 0.68, 0.95) + 0.088 * sin(15 * t + a.index)
+
+
 def hands(a, i, s, skin):
     if i in a.grip:
-        holding(a, i, s, skin)
+        # Counter-rotate the fingers around the handle, without tilting
+        # the glass. Knuckles tighten progressively on the lift.
+        wrist = a.mount["Hand" + SIDES[i]]
+        beer(wrist)
+        palm = obj("Grip roll", ZERO, wrist)
+        ball(palm, (i * 0.024, 0.009, 0.002), (0.055, 0.059, 0.103), skin, "Palm")
+        ball(palm, (i * 0.026, -0.005, 0.025), (0.043, 0.043, 0.049), skin, "Thenar")
+        for j in range(5):
+            z = 0.035 - 0.022 * j
+            if j < 4:
+                path = [
+                    (0.027, 0.005, 0.015),
+                    (0.021, -0.014, 0.013),
+                    (0.008, -0.023, 0.012),
+                    (-0.009, -0.021, 0.0115),
+                    (-0.02, -0.011, 0.011),
+                    (-0.021, 0.002, 0.01),
+                    (-0.016, 0.012, 0.006),
+                ]
+                pts = [
+                    (x * i, y, z + 0.002 * sin(0.8 * k + j), r * (1 - 0.045 * j))
+                    for k, (x, y, r) in enumerate(path)
+                ]
+            else:
+                pts = [
+                    (0.029 * i, 0.013, 0.015, 0.019),
+                    (0.023 * i, -0.009, 0.041, 0.017),
+                    (0.002 * i, -0.025, 0.052, 0.014),
+                    (-0.017 * i, -0.023, 0.045, 0.011),
+                    (-0.024 * i, -0.018, 0.041, 0.005),
+                ]
+            digit = obj("Grip joint", ZERO, palm)
+            strip(digit, skin, pts, name="Thumb" if j == 4 else "Grip", n=10, steps=4)
+            for frame in range(1, s.frame_end + 1, 2):
+                t = (frame - 1) / (s.frame_end - 1)
+                drive = grip(a, t - 0.013 * j)
+                key(
+                    digit,
+                    t,
+                    "rotation_euler",
+                    (
+                        0.036 * sin(10 * t + j),
+                        i * (0.055 if j == 4 else 0.023) * (1 - drive),
+                        i * (0.21 if j == 4 else -0.119) * (1 - drive),
+                    ),
+                )
+                key(
+                    digit,
+                    t,
+                    "location",
+                    (
+                        0,
+                        -(0.0039 if j == 4 else 0.0026) * (1 - drive),
+                        0.0035 * (1 - drive) * (1.5 - j),
+                    ),
+                )
+                if j == 0:
+                    key(
+                        palm,
+                        t,
+                        "rotation_euler",
+                        (0, 0, 0.16 * i * (1 - drive) + 0.036 * sin(11 * t + a.index)),
+                    )
         return
     wrist = a.mount["Hand" + SIDES[i]]
     palm = obj("Palm roll", ZERO, wrist)
@@ -59,9 +127,21 @@ def hands(a, i, s, skin):
         if free:
             angle = (-0.21, -i * 1.42, 0)
         elif down:
-            angle = (3.0 + 0.08 * sin(10 * t), -0.13 * i, -i * 0.49)
+            angle = (
+                (
+                    2.85 + 0.23 * i * cos(12 * pi * t - 0.7)
+                    if s.name == "30b"
+                    else 2.56 + 0.16 * sin(7 * t + a.index)
+                ),
+                -0.31 * i + 0.11 * sin(11 * t + a.index),
+                -i * 0.75,
+            )
         else:
-            angle = (1.77 - 0.81 * wave, 0.068 * i, -i * 0.114)
+            angle = (
+                1.77 - 0.81 * wave,
+                0.068 * i + 0.29 * wave * sin(26 * t - 0.35),
+                -i * 0.114 + 0.21 * wave,
+            )
         key(palm, t, "rotation_euler", angle)
     strip(
         palm,
@@ -92,7 +172,7 @@ def hands(a, i, s, skin):
             if desk and not greeting:
                 curl = keystroke(a, i, j, t, f, length, r / 0.904, phalanges[0].location)
             elif greeting and i == 1:
-                curl = 0.25 - 0.214 * answer(a, t) + 0.028 * cos(27 * t - j * 0.7)
+                curl = 0.32 - 0.24 * answer(a, t - 0.016 * j) + 0.09 * cos(27 * t - j * 0.87)
             elif down:
                 curl = (
                     0.25
@@ -100,7 +180,7 @@ def hands(a, i, s, skin):
                     + 0.08 * sin((12 * pi if s.name == "30b" else 7) * t - 0.32 * j)
                 )
             else:
-                curl = 0.111 + 0.035 * j
+                curl = 0.154 + 0.047 * j + 0.068 * sin(11 * t - 0.58 * j + a.index)
             for k, b in enumerate(phalanges):
                 key(
                     b,
@@ -260,8 +340,30 @@ def tube(a, side, s, leg=False):
     # driven by the regular editable hand, elbow and spine controls.
     bind = np.linalg.inv(skin)
     local = np.einsum("frij,frnj->frni", bind[:, :, :3, :3], pts) + bind[:, :, None, :3, 3]
-    o = surface(a.rig, "Trouser" if leg else "Wool", local[0], PANTS if leg else shirt)
-    every = 2 if s.name == "30b" else 3
+    if not leg:
+        # The 18 vertices at the armhole are exactly the same coordinates
+        # as the coat perimeter. Place intermediate rings over the deltoid.
+        collar = a.armholes[side]
+        world = np.einsum("fij,fnj->fni", body[:, :3, :3], collar) + body[:, None, :3, 3]
+        outer = pts[:, 5]
+        ids = np.arange(18)
+        match = min(
+            [np.roll(ids[::sign], k) for k in range(18) for sign in (1, -1)],
+            key=lambda m: np.mean((world[:, m] - outer) ** 2),
+        )
+        edge = world[:, match]
+        radial = unit(edge - edge.mean(1, keepdims=True) + outer - outer.mean(1, keepdims=True))
+        cap = unit(body[:, :3, 0] * side + body[:, :3, 2] * 0.66)
+        for j in range(5):
+            u = j / 5
+            pts[:, j] = (
+                edge * (1 - u) + outer * u + sin(pi * u) * (0.015 * radial + 0.016 * cap[:, None])
+            )
+        local = np.einsum("frij,frnj->frni", bind[:, :, :3, :3], pts) + bind[:, :, None, :3, 3]
+    o = surface(a.rig, "Trouser" if leg else "Wool", local[0], PANTS if leg else shirt, caps=leg)
+    if not leg:
+        o["seam_indices"] = [int(v) for v in a.edge_ids[side][match]]
+    every = 1
     samples = sample_frames(s, every)
     cache(o, samples, local[np.array(samples) - 1])
     for k, name in enumerate(names):
@@ -299,7 +401,10 @@ def tailored(a, p, s):
     lead = a.who == "Lead"
     for o in list(p.children):
         if o.name.startswith("Fold"):
-            if min(v.co.x for v in o.data.vertices) > 0.08:
+            if (
+                min(v.co.x for v in o.data.vertices) > 0.08
+                and max(v.co.z for v in o.data.vertices) < 0.38
+            ):
                 continue
             bpy.data.objects.remove(o, do_unlink=True)
         elif o.name.startswith("Oval") and abs(o.location.z - 0.41) < 0.001:
@@ -337,7 +442,7 @@ def tailored(a, p, s):
     for side in (-1, 1):
         i = side
         rev = [
-            (0.077 * i, -0.121, 0.463, 0.103 * i, -0.109, 0.46),
+            (0.083 * i, -0.085, 0.465, 0.124 * i, -0.082, 0.451),
             (0.066 * i, -0.15, 0.417, 0.16 * i, -0.117, 0.401),
             (0.061 * i, -0.159, 0.389, 0.118 * i, -0.143, 0.38),
             (0.054 * i, -0.161, 0.373, 0.146 * i, -0.133, 0.363),
@@ -345,17 +450,17 @@ def tailored(a, p, s):
             (0.001 * i, -0.169, 0.176, 0.004 * i, -0.167, 0.181),
         ]
         panel("Lapel", jacket, rev, 0.009)
-        strip(p, thread, [(q[0], q[1] - 0.002, q[2]) for q in rev], 0.00165, "Seam")
+        strip(p, thread, [(q[0], q[1] - 0.002, q[2]) for q in rev[1:]], 0.00165, "Seam")
         strip(p, thread, [(q[3], q[4] - 0.001, q[5]) for q in rev[3:]], 0.0014, "Seam")
         if not winter:
             panel(
                 "Shirt collar",
                 CREAM,
                 [
-                    (0.001 * i, -0.124, 0.484, 0.067 * i, -0.117, 0.477),
-                    (0.008 * i, -0.168, 0.443, 0.081 * i, -0.164, 0.438),
-                    (0.022 * i, -0.18, 0.421, 0.071 * i, -0.183, 0.408),
-                    (0.049 * i, -0.177, 0.385, 0.05 * i, -0.178, 0.385),
+                    (0.038 * i, -0.089, 0.502, 0.087 * i, -0.078, 0.489),
+                    (0.027 * i, -0.161, 0.447, 0.098 * i, -0.149, 0.438),
+                    (0.029 * i, -0.176, 0.428, 0.079 * i, -0.165, 0.407),
+                    (0.046 * i, -0.174, 0.363, 0.047 * i, -0.175, 0.363),
                 ],
                 0.006,
             )
@@ -379,8 +484,8 @@ def tailored(a, p, s):
         [
             (0.382, 0.013, 0.011, -0.165),
             (0.397, 0.018, 0.017, -0.165),
-            (0.423, 0.026, 0.019, -0.165),
-            (0.43, 0.022, 0.014, -0.164),
+            (0.436, 0.03, 0.024, -0.164),
+            (0.45, 0.029, 0.016, -0.15),
         ],
     )
     panel(
@@ -418,7 +523,7 @@ def coat(a, s):
             "Shirt collar",
             CREAM,
             [
-                (0.463, 0.112, 0.096, -0.006),
+                (0.463, 0.107, 0.096, -0.006),
                 (0.483, 0.093, 0.09, -0.006),
                 (0.506, 0.081, 0.079, -0.003),
                 (0.505, 0.071, 0.071, -0.002),
@@ -442,10 +547,10 @@ def coat(a, s):
                 p,
                 0x414D70,
                 [
-                    (i * 0.107, -0.121, 0.462, 0.001),
-                    (i * 0.154, -0.115, 0.453, 0.003),
-                    (i * 0.19, -0.104, 0.422, 0.003),
-                    (i * 0.215, -0.08, 0.387, 0.001),
+                    (i * 0.103, -0.096, 0.457, 0.001),
+                    (i * 0.154, -0.076, 0.442, 0.003),
+                    (i * 0.188, -0.061, 0.416, 0.003),
+                    (i * 0.203, -0.047, 0.39, 0.001),
                 ],
                 name="Seam",
             )
@@ -464,8 +569,8 @@ def coat(a, s):
     base = np.array([v.co[:] for v in torso.data.vertices])
     x, y, z = base.T
     shoulder = np.exp(-(((z - 0.415) / 0.051) ** 2)) * (abs(x) / 0.22) ** 1.68
-    x *= 1 + 0.076 * shoulder
-    z += 0.014 * shoulder
+    x *= 1 + 0.017 * shoulder
+    z += 0.002 * shoulder
     frames = sample_frames(s, 1)
     shapes = []
     for f in frames:
@@ -498,8 +603,32 @@ def coat(a, s):
     base = np.array(shapes).reshape(len(frames), -1, 28, 3)
     free = np.clip((0.395 - base[0, :, 0, 2]) / 0.42, 0, 1)
     cloth = dynamics.drape(a, base, free, s.name == "30b", True)
-    samples = sample_frames(s, 2)
+    samples = sample_frames(s, 1)
     cloth = contact.cloth(a, cloth, local=True)
+    a.armholes = {}
+    a.edge_ids = {}
+    faces = [list(f.vertices) for f in torso.data.polygons]
+    drop = set()
+    for side, center in [(1, 0), (-1, 14)]:
+
+        def index(j, k):
+            return j * 28 + (center + k) % 28
+
+        boundary = (
+            [index(4, k) for k in range(-3, 3)]
+            + [index(j, 3) for j in range(4, 7)]
+            + [index(7, k) for k in range(3, -3, -1)]
+            + [index(j, -3) for j in range(7, 4, -1)]
+        )
+        a.edge_ids[side] = np.asarray(boundary)
+        a.armholes[side] = cloth.reshape(len(frames), -1, 3)[:, boundary]
+        drop.update(index(j, k) for j in range(4, 7) for k in range(-3, 3))
+    torso.data.clear_geometry()
+    torso.data.from_pydata(
+        base[0].reshape(-1, 3), [], [f for j, f in enumerate(faces) if j not in drop]
+    )
+    torso.data.polygons.foreach_set("use_smooth", [True] * len(torso.data.polygons))
+    torso.data.update()
     cache(torso, samples, cloth[np.array(samples) - 1])
 
 
@@ -567,6 +696,7 @@ def scarf(a):
 
 def fit(s, actors):
     for a in actors:
+        coat(a, s)
         # Remove the old ball-joint proxies at the elbows.
         for side, suffix in SIDES.items():
             for o in list(a.mount["Elbow" + suffix].children):
@@ -574,4 +704,3 @@ def fit(s, actors):
                     bpy.data.objects.remove(o, do_unlink=True)
             tube(a, side, s)
             tube(a, side, s, leg=True)
-        coat(a, s)

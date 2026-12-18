@@ -51,8 +51,14 @@ def family(o, stage):
         kind = 21
     elif name in ("Stud", "Rim"):
         kind = 22
+    elif name == "Hair fibres":
+        kind = 26
+    elif name == "Coiffure":
+        kind = 25
     elif name in ("Hair", "Tress", "Strand"):
         kind = 3
+    elif name in ("Teeth", "Tongue", "Mouth"):
+        kind = 24
     elif name in ("Sclera", "Ink", "Iris", "Mouth", "Teeth", "Tongue", "Glimmer", "Rim", "Stud"):
         kind = 4
     elif name in ("Lager", "Glass foot", "Handle"):
@@ -167,6 +173,8 @@ class Film:
             flow = np.zeros((len(v), 3), "f")
             direction = np.zeros_like(flow)
             if "Vermilion" in m.attributes:
+                if o.parent.parent.name == "Lead.Head":
+                    flow[:, 1] = 1.0
                 pigment = np.empty(len(v), "f")
                 m.attributes["Vermilion"].data.foreach_get("value", pigment)
                 flow[:, 0] = pigment
@@ -178,6 +186,12 @@ class Film:
                 flow[:, 0] = np.cos(angle)
                 flow[:, 1] = np.sin(angle)
                 flow[:, 2] = (ring // 10) / (len(v) // 10 - 1)
+            if "Tint" in m.attributes:
+                tint = np.empty(len(v), "f")
+                m.attributes["Tint"].data.foreach_get("value", tint)
+                flow[:, 0] = tint
+            if "Comb" in m.attributes:
+                m.attributes["Comb"].data.foreach_get("vector", direction.ravel())
             if "optics" in o:
                 self.attr[i, 5] = o["optics"]
                 gaze = next(q for q in o.parent.children if q.name.startswith("Gaze"))
@@ -196,7 +210,6 @@ class Film:
         print(s.name, len(self.objects), "models,", count, "vertices", flush=True)
         self.depth = ctx.depth_texture((2048, 2048))
         self.depth.repeat_x = self.depth.repeat_y = False
-        self.shadow = ctx.framebuffer(depth_attachment=self.depth)
         self.albedo = ctx.texture(self.internal, 4, dtype="f2")
         self.image = ctx.framebuffer([self.albedo], ctx.depth_renderbuffer(self.internal))
         self.tone = ctx.texture(self.internal, 4, dtype="f2")
@@ -206,20 +219,21 @@ class Film:
             tex.repeat_x = tex.repeat_y = False
         vert = shader("stage.vert")
         self.ink = ctx.program(vertex_shader=vert, fragment_shader=shader("stage.frag"))
-        self.mask = ctx.program(vertex_shader=vert, fragment_shader="#version 330\nvoid main(){}")
+        self.mask = ctx.program(vertex_shader=vert, fragment_shader=shader("bounce.frag"))
         self.geom = ctx.vertex_array(
             self.ink,
             [(self.vbo, "3f 3f f 3f 3f", "vertex", "normal", "index", "strand", "tangent")],
             self.ibo,
         )
         self.caster = ctx.vertex_array(
-            self.mask, [(self.vbo, "3f 12x f 24x", "vertex", "index")], self.ibo
+            self.mask, [(self.vbo, "3f 3f f 24x", "vertex", "normal", "index")], self.ibo
         )
         self.passes = []
         for name in ["lines.frag", "finish.frag"]:
             program = ctx.program(vertex_shader=FULL, fragment_shader=shader(name))
             self.passes.append((program, ctx.vertex_array(program, [])))
         self.probes = radiance.install(ctx, self.ink, self.objects, self.attr[:, 4], self.stage)
+        self.bounce = radiance.DynamicBounce(ctx, self, FULL, shader)
         self.ink["shadow"] = 1
         self.ink["scene"] = self.stage
         self.ink["models"] = self.mask["models"] = 0
@@ -235,7 +249,8 @@ class Film:
             @ cam.matrix_world.inverted()
         )
         for i, pivot, gaze in self.eyes:
-            self.attr[i, 6] = (gaze.location.x, gaze.location.z, pivot.scale.z, pivot.location.z)
+            aim = gaze.location + gaze.delta_location
+            self.attr[i, 6] = (aim.x, aim.z, pivot.scale.z * pivot.delta_scale.z, pivot.location.z)
         for o, offset, v in self.living:
             m = o.evaluated_get(dg).data
             pts = np.empty((len(m.vertices), 3), "f")
@@ -265,7 +280,9 @@ class Film:
         self.shadow.use()
         self.shadow.clear()
         self.mask["vp"].write(matrix(lvp))
+        self.mask["sun"] = tuple(sun)
         self.caster.render()
+        self.bounce.update(lvp, center)
         self.depth.use(1)
         self.image.use()
         self.image.clear(0.065, 0.124, 0.28, 60)

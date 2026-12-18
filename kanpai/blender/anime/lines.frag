@@ -31,6 +31,6 @@ void main(){
         }
     }
     vec3 color=c.rgb*exp(-vec3(.034,.048,.054)*ao)+.012*c.rgb*bounce;
-    float outline=.395*edge*(1.-smoothstep(5.7,12.,c.a))*(1.-smoothstep(.91,1.42,c.r));
+    float outline=.148*edge*(1.-smoothstep(5.7,12.,c.a))*(1.-smoothstep(.91,1.42,c.r));
     frag=vec4(mix(color,vec3(.092,.044,.101),outline),c.a);
 }

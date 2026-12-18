@@ -1,6 +1,6 @@
 #version 330
-in vec3 P,N,L;
-flat in vec4 mat;
+in vec3 P,N,L,flow,T;
+flat in vec4 mat,optics,gaze;
 uniform mat4 lightvp;
 uniform sampler2DShadow shadow;
 uniform vec3 eye,sun;
@@ -22,16 +22,41 @@ float noise(vec2 p){
 float shadowing(vec3 p,float angle){
     vec3 q=(lightvp*vec4(p,1.)).xyz*.5+.5;
     if(max(abs(q.x-.5),abs(q.y-.5))>.497)return .8;
-    q.z-=.00055+.00043*(1.-angle);
-    vec2 r=vec2(.00043,0.);
+    q.z-=.00049+.0005*(1.-angle);
+    vec2 r=vec2(.00034,0.);
     float sum=0.;
-    for(int j=0;j<9;j++){
+    for(int j=0;j<13;j++){
         sum+=texture(shadow,q+vec3(r,0.));
-        r=mat2(-.84,.77,-.77,-.84)*r;
+        r=mat2(-.844,.774,-.774,-.844)*r;
     }
-    return sum/9.;
+    return sum/13.;
 }
 float pool(float x,float x0,float r){return exp(-sq((x-x0)/r));}
+// Optical coordinates are in portrait space. Preserve the size of the
+// pupil as the animated upper and lower lid narrow the visible aperture.
+vec3 cornea(){
+    float i=sign(optics.x), h=optics.z;
+    vec2 xy=vec2(L.x-optics.x,L.z*gaze.z);
+    vec2 uv=(xy-gaze.xy+vec2(.0036*i,-.004))/vec2(.020,h*.905);
+    float r=length(uv);
+    float phi=atan(uv.y,uv.x);
+    float ring=sin(49.*phi+sin(17.*phi)*1.7)+cos(82.*phi+3.*r);
+    vec3 iris=mix(vec3(.56,.268,.113),vec3(.079,.395,.467),optics.w);
+    vec3 dark=vec3(.075,.037,.077);
+    vec3 c=mix(dark,iris, (.56-.39*uv.y+.064*ring)*smoothstep(.35,.86,r));
+    c+=iris*.64*pool(r,.72,.12)*sat(-uv.y*1.6);
+    c=mix(c,dark, smoothstep(.799,.99,r));
+    c=mix(c,dark*.69,1.-smoothstep(.385,.495,r));
+    float lid=smoothstep(-.03,.86,L.z/h);
+    vec3 white=mix(vec3(1.,.96,.894),vec3(.60,.424,.413),.58*lid+.3*pow(sat(abs(xy.x)/optics.y),3.));
+    c=mix(c,white,smoothstep(.99,1.032,r));
+    c+=vec3(.23,.26,.39)*pool(uv.y,.38,.22)*sat(1.-r*r);
+    float spark=1.-smoothstep(.199,.244,length(uv-vec2(-.315,.415)));
+    spark+=1.-smoothstep(.062,.094,length(uv-vec2(.39,-.424)));
+    spark+=.76*(1.-smoothstep(.036,.075,length(uv-vec2(-.035,.535))));
+    return c+vec3(1.13,1.07,1.16)*spark;
+}
+
 void main(){
     int m=int(mat.w);
     vec3 c=mat.rgb;
@@ -42,11 +67,11 @@ void main(){
     float d=1./z;
     float a=dot(sun,n);
     float light=shadowing(P,a);
-    float shade=.15+.48*smoothstep(-.2,.10,a)+.37*max(0.,a);
+    float shade=.09+.49*smoothstep(-.38,.39,a)+.42*max(0.,a);
     float rim=pow(1.-side,2.3)*sat(.65+.45*n.z+.4*n.x);
     float spec=pow(sat(dot(n,normalize(sun+v))),42.);
     vec3 amber=vec3(1.,.58,.235);
-    vec3 fill=vec3(.53,.325,.44),key=vec3(.68,.60,.40);
+    vec3 fill=vec3(.455,.325,.42),key=vec3(.79,.594,.36);
     vec3 line=vec3(1.,.65,.36);
     vec3 bounce=vec3(.11,.046,.024)*sat(.43-n.z);
     float warmth=0.;
@@ -101,23 +126,62 @@ void main(){
     }
     float sunlit=shade*(.14+.74*light);
     vec3 b=c*(fill+key*sunlit)+bounce;
-    b+=line*rim*.44;
+    b+=line*rim*.255;
+    vec3 edgeLight=scene==2?vec3(1.,.857,.61):scene==3?vec3(.25,.63,1.09):vec3(1.16,.506,.172);
+    vec3 behind=normalize(vec3(.68,.61,.79));
+    float contour=pow(sat(dot(n,behind)+.09),2.)*pow(1.-side,1.35);
     if(m==1 || m==2) {
-        vec3 skinTint=scene==3?vec3(.57,.55,.77):vec3(.81,.566,.578);
-        float k=shade*(.46+.54*light);
-        b=c*mix(skinTint,vec3(1.00,.97,.95),.11+.86*k)+line*rim*.39;
-        if(m==1)b+=vec3(.096,.092,.073)*spec;
+        // Warm terminator and broad reflected light under the chin.
+        vec3 sky=scene==3?vec3(.426,.536,.814):scene==2?vec3(.724,.663,.72):vec3(.737,.564,.566);
+        vec3 soft=scene==3?vec3(.87,.86,.954):vec3(1.06,1.,.934);
+        float wrap=sat((a+.48)/1.48)*(.37+.63*light);
+        wrap+=.155*sat(-n.x)*sat(n.z+.55);
+        b=c*mix(sky,soft,wrap)+vec3(.035,.012,.014)*sat(.38-n.z);
+        b+=vec3(.083,.021,.017)*pool(wrap,.42,.28);
+        b+=edgeLight*contour*.56+line*rim*.16;
+        b+=vec3(.121,.108,.096)*spec*(.36+.64*light);
+        if(m==1){
+            float front=sat(-L.y*13.);
+            float socket=pool(abs(L.x),.071,.056)*pool(L.z,-.005,.035);
+            float blush=pool(abs(L.x),.1,.041)*pool(L.z,-.076,.038);
+            float temple=pool(abs(L.x),.152,.028)*pool(L.z,.024,.115);
+            b*=1.-front*(.16*socket+.084*temple+.12*smoothstep(.02,.118,L.z));
+            b+=front*vec3(.064,.055,.043)*pool(L.x,0.,.024)*pool(L.z,-.073,.014);
+            b+=blush*front*vec3(.046,.029,.028);
+            b-=vec3(.034,.062,.039)*pool(L.z,-.152,.012)*pool(L.x,0.,.04)*front;
+        }
+        if(scene==2)b+=vec3(.17,.134,.094)*pow(sat(.6*n.x-.64*n.y+.5*n.z),2.);
+        if(scene==3)b+=warmth*vec3(.21,.107,.05);
     }
-    if(m==3){
-        float shine=pool(n.z,.56,.106)*sat(dot(n,normalize(vec3(-.2,-1.,.55))));
-        b=c*(fill*.93+key*sunlit)+line*(.125*shine+.036*spec+.58*rim);
-        b+=vec3(.05,.045,.091)*sat(-n.x);
+    if(m==3 || m==20){
+        // Longitudinal anisotropic highlight and smaller, coloured secondary lobe.
+        float phase=atan(flow.y,flow.x+.00001);
+        float streak=sin(phase*19.+.7*sin(phase*13.)+flow.z*3.);
+        vec3 h=normalize(v+vec3(-.3,-.47,1.3));
+        vec3 tangent=T/max(length(T),.000001);
+        float along=abs(dot(tangent,h));
+        float stripe=pool(along,.125,.19)*pow(sat(dot(n,h)),3.);
+        float brush=smoothstep(.005,.22,flow.z);
+        float aa=1.-smoothstep(.049,.34,fwidth(phase));
+        float fiber=brush*aa*(streak+.45*sin(phase*44.+flow.z*2.));
+        float top=sat(n.z*.74+.36);
+        vec3 hue=mix(vec3(.31,.34,.52),vec3(1.,.63,.418),sat(c.r*2.1-c.b));
+        b=c*(fill*.9+key*sunlit+vec3(.19,.16,.18)*top)*(1.+fiber*.067);
+        b+=hue*(.048*top+.29*stripe*(1.+.35*fiber)*brush+.07*spec);
+        b+=vec3(.04,.061,.116)*sat(-n.x)*(.65+.35*top);
+        b+=edgeLight*(.68*contour+.17*rim)+line*.033*pool(n.z,.54,.109);
+    }
+    if(m==19)b=cornea()*(scene==3?.89:1.);
+    if(m==22)b=c*(.73+.32*shade)+line*(spec*.68+rim*.14)+edgeLight*contour*.36;
+    if(m==21){
+        float bubble=noise((L.xy+L.z)*460.);
+        b=vec3(1.,.932,.763)*(.77+.23*shade+.054*bubble+.052*light)+line*.11*rim;
     }
     if(m==4)b=c*(scene==3?.69:1.);
     if(m==5){
         float band=pow(abs(sin(7.*atan(n.x,n.y))),18.);
-        b=c*vec3(1.05,.92,.56)*(.76+.31*sat(.6+L.z*11.))+
-          vec3(1.35,1.13,.82)*(spec+rim*.88+band*.14)+vec3(.11,.035,.01);
+        b=c*vec3(.93,.825,.60)*(.72+.33*sat(.6+L.z*11.))+
+          vec3(1.35,1.13,.82)*(spec+rim*.69+band*.11)+vec3(.11,.035,.01);
     }
     if(m==6)b=vec3(1.38,.22,.052)+vec3(.43,.62,.22)*pow(side,3.);
     if(m==7)b=vec3(1.92,1.33,.664);
@@ -139,8 +203,13 @@ void main(){
     if(m==12)b=vec3(.89,.94,1.1);
     if(m==13)b=vec3(1.3,1.1,.98);
     if(m==14){
-        vec2 cloth=(L.xy+L.z)*160.;
-        b+=.019*(noise(cloth)-.5)+line*.16*rim;
+        vec2 cloth=(L.xy+L.z)*181.;
+        vec2 thread=vec2(cloth.x+.36*cloth.y,cloth.y-.36*cloth.x);
+        vec2 freq=fwidth(thread);
+        vec2 warp=sin(thread*6.28)*(1.-smoothstep(vec2(.15),vec2(.7),freq));
+        b+=.009*(warp.x+warp.y)+.015*noise(cloth*2.);
+        b+=edgeLight*.31*contour+vec3(.052,.058,.082)*pow(1.-side,1.66);
+        b+=.019*(noise(cloth)-.5)+line*.041*rim;
         b*=.93+.09*smoothstep(.18,.22,shade)+.034*noise(cloth*.084);
     }
     if(m==15)b+=vec3(1.,.82,.45)*(.78*spec+.17*rim);

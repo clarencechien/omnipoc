@@ -67,42 +67,11 @@ def details(a, scene):
         a.root.location.x = (a.index - 2.5) * 0.488 + 0.065
         a.root.location.y = [0.338, 0.363, 0.375, 0.319, 0.342, 0.356][a.index]
         a.root.rotation_euler.z = radians([11, 6, 4, -4, -7, -10][a.index])
-    if who in ("Junior", "Bob", "Pony"):
-        for i in (-1, 1):
-            for j in range(3):
-                z = 0.066 * j + 0.053
-                strip(
-                    p,
-                    fabric,
-                    [
-                        (i * 0.177, -0.049, z - 0.027, 0.002),
-                        (i * 0.129, -0.103, z - 0.015, 0.008),
-                        (i * 0.079, -0.127, z - 0.033, 0.006),
-                        (i * 0.037, -0.13, z - 0.029, 0.001),
-                    ],
-                    name="Knit",
-                )
-    if who in ("Senior", "Lead"):
-        for i in (-1, 1):
-            strip(
-                p,
-                0x4B4961 if who == "Lead" else 0xA58A76,
-                [(i * 0.143, -0.133, 0.363), (i * 0.068, -0.152, 0.274), (0.001, -0.163, 0.183)],
-                0.002,
-            )
-        for j in range(5):
-            z = 0.246 + 0.028 * j
-            strip(
-                p,
-                0xDA7A51 if who == "Lead" else 0x67A69B,
-                [(-0.02, -0.168, z - 0.005), (0.02, -0.168, z + 0.013)],
-                0.002,
-            )
     if who == "Pony":
         for j in range(5):
-            hoop(p, (0, 0, 0.457 + j * 0.01), 0.116 - j * 0.007, 0.01, 0xE47E1D, "Knit").scale.y = (
-                0.84
-            )
+            hoop(
+                p, (0, 0, 0.457 + j * 0.01), 0.116 - j * 0.007, 0.01, 0xE47E1D, "Knit"
+            ).scale.y = 0.84
 
 
 def interior(s):
@@ -326,7 +295,7 @@ def embankment(s):
             o.name = "Skyline"
         elif o.name.startswith("Snow"):
             o.scale *= 0.65
-    for j in range(18):
+    for j in range(-12, 18):
         x = -6.0 + j * 1.56
         y = 12.6
         h = rng.uniform(0.68, 1.95)
@@ -413,7 +382,10 @@ def coverage(s):
         ],
         "30b": [
             (1, (-6.039, -2.353, 1.15), (-2.155, 0.178, 1.116), 30),
-            (70, (-2.301, -3.697, 1.219), (0.779, 0.168, 1.13), 32),
+            (55, (-2.75, -3.697, 1.219), (0.12, 0.168, 1.13), 32),
+            (56, (1.299, -0.718, 1.62), (-0.226, 0, 1.57), 48),
+            (111, (3.83, -0.556, 1.51), (2.116, 0, 1.563), 51),
+            (112, (-1.51, -3.67, 1.395), (2.645, 0.186, 1.143), 33),
             (150, (-0.51, -3.257, 1.357), (4.16, 0.188, 1.16), 32),
         ],
     }
@@ -436,5 +408,5 @@ def coverage(s):
             for j, k in enumerate(fc.keyframe_points[:-1]):
                 if points[j + 1][0] == points[j][0] + 1:
                     k.interpolation = "CONSTANT"
-                elif s.name != "30b":
+                else:
                     k.interpolation = "LINEAR"

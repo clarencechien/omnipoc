@@ -40,6 +40,14 @@ def family(o, stage):
         kind = 1
     elif c in SKIN.values():
         kind = 2
+    elif name == "Sclera" and "optics" in o:
+        kind = 19
+    elif name == "Tress" and "guide_limit" in o:
+        kind = 20
+    elif name == "Foam" or (parent == "Mug" and name == "Oval" and c == 0xFFF7CA):
+        kind = 21
+    elif name in ("Stud", "Rim"):
+        kind = 22
     elif name in ("Hair", "Tress", "Strand"):
         kind = 3
     elif name in ("Sclera", "Ink", "Iris", "Mouth", "Teeth", "Tongue", "Glimmer", "Rim", "Stud"):
@@ -67,7 +75,19 @@ def family(o, stage):
         kind = 12
     elif name == "Flash":
         kind = 13
-    elif name in ("Wool", "Tailoring", "Noren", "Fold", "Knit", "Cashmere"):
+    elif name in (
+        "Wool",
+        "Tailoring",
+        "Noren",
+        "Fold",
+        "Knit",
+        "Cashmere",
+        "Trouser",
+        "Lapel",
+        "Shirt collar",
+        "Shirt cuff",
+        "Silk",
+    ):
         kind = 14
     elif name == "Bottle":
         kind = 15
@@ -84,13 +104,21 @@ def geometry(m):
     # Store split normals once. Transforms are sampled from Blender on every frame.
     pts = np.empty((len(m.vertices), 3), "f")
     m.vertices.foreach_get("co", pts.ravel())
+    if m.shape_keys:
+        # Deforming surfaces in this rig are smooth. Index by vertex instead
+        # of loop, avoiding duplicate uploads and split-normal evaluation.
+        normals = np.empty_like(pts)
+        m.vertex_normals.foreach_get("vector", normals.ravel())
+        tris = np.empty(len(m.loop_triangles) * 3, "i")
+        m.loop_triangles.foreach_get("vertices", tris)
+        return np.column_stack((pts, normals)), tris
     normals = np.empty((len(m.loops), 3), "f")
     m.corner_normals.foreach_get("vector", normals.ravel())
     ids = np.empty(len(m.loops), "i")
     m.loops.foreach_get("vertex_index", ids)
     tris = np.empty(len(m.loop_triangles) * 3, "i")
     m.loop_triangles.foreach_get("loops", tris)
-    return np.column_stack((pts[ids], normals)), tris, ids
+    return np.column_stack((pts[ids], normals)), tris
 
 
 FULL = """#version 330
@@ -113,7 +141,11 @@ class Film:
     def __init__(self, ctx, s, w, ss):
         self.scene = s
         self.stage = {"11": 0, "28d": 1, "19": 2, "30b": 3}[s.name]
-        self.objects = [o for o in s.objects if o.type == "MESH" and not o.hide_render]
+        self.objects = [
+            o
+            for o in s.objects
+            if o.type == "MESH" and not o.hide_render and not o.get("preview_only")
+        ]
         self.ctx = ctx
         self.size = (w, w * 9 // 16)
         self.internal = tuple(round(n * ss) for n in self.size)
@@ -122,21 +154,37 @@ class Film:
         data = []
         ix = []
         count = 0
-        self.attr = np.zeros((len(self.objects), 5, 4), "f")
+        self.attr = np.zeros((len(self.objects), 7, 4), "f")
+        self.eyes = []
         for i, o in enumerate(self.objects):
             m = o.data
             if m not in cache:
                 cache[m] = geometry(m)
-            v, index, ids = cache[m]
+            v, index = cache[m]
+            flow = np.zeros((len(v), 3), "f")
+            direction = np.zeros_like(flow)
+            if "guide_limit" in o:
+                ring = np.arange(len(v))
+                guide = v[:, :3].reshape(-1, 10, 3).mean(axis=1)
+                direction[:] = np.repeat(np.gradient(guide, axis=0), 10, axis=0)
+                angle = ring % 10 * (np.pi / 5)
+                flow[:, 0] = np.cos(angle)
+                flow[:, 1] = np.sin(angle)
+                flow[:, 2] = (ring // 10) / (len(v) // 10 - 1)
+            if "optics" in o:
+                self.attr[i, 5] = o["optics"]
+                gaze = next(q for q in o.parent.children if q.name.startswith("Gaze"))
+                self.eyes.append((i, o.parent, gaze))
+            packed = np.column_stack((v, np.full(len(v), i, "f"), flow, direction))
             if m.shape_keys:
-                self.living.append((o, count, ids, np.column_stack((v, np.full(len(v), i, "f")))))
+                self.living.append((o, count, packed))
             self.attr[i, 4] = family(o, self.stage)
-            data.append(np.column_stack((v, np.full(len(v), i, "f"))))
+            data.append(packed)
             ix.append(index + count)
             count += len(v)
         self.vbo = ctx.buffer(np.vstack(data))
         self.ibo = ctx.buffer(np.concatenate(ix))
-        self.attrs = ctx.texture((5, len(self.objects)), 4, dtype="f4")
+        self.attrs = ctx.texture((7, len(self.objects)), 4, dtype="f4")
         self.attrs.filter = (gl.NEAREST, gl.NEAREST)
         print(s.name, len(self.objects), "models,", count, "vertices", flush=True)
         self.depth = ctx.depth_texture((2048, 2048))
@@ -153,10 +201,12 @@ class Film:
         self.ink = ctx.program(vertex_shader=vert, fragment_shader=shader("stage.frag"))
         self.mask = ctx.program(vertex_shader=vert, fragment_shader="#version 330\nvoid main(){}")
         self.geom = ctx.vertex_array(
-            self.ink, [(self.vbo, "3f 3f f", "vertex", "normal", "index")], self.ibo
+            self.ink,
+            [(self.vbo, "3f 3f f 3f 3f", "vertex", "normal", "index", "strand", "tangent")],
+            self.ibo,
         )
         self.caster = ctx.vertex_array(
-            self.mask, [(self.vbo, "3f 12x f", "vertex", "index")], self.ibo
+            self.mask, [(self.vbo, "3f 12x f 24x", "vertex", "index")], self.ibo
         )
         self.passes = []
         for name in ["lines.frag", "finish.frag"]:
@@ -173,20 +223,23 @@ class Film:
         dg = bpy.context.evaluated_depsgraph_get()
         cam = s.camera
         vp = (
-            cam.calc_matrix_camera(dg, x=self.size[0], y=self.size[1]) @ cam.matrix_world.inverted()
+            cam.calc_matrix_camera(dg, x=self.size[0], y=self.size[1])
+            @ cam.matrix_world.inverted()
         )
-        for o, offset, ids, v in self.living:
+        for i, pivot, gaze in self.eyes:
+            self.attr[i, 6] = (gaze.location.x, gaze.location.z, pivot.scale.z, pivot.location.z)
+        for o, offset, v in self.living:
             m = o.evaluated_get(dg).data
             pts = np.empty((len(m.vertices), 3), "f")
             m.vertices.foreach_get("co", pts.ravel())
-            v[:, :3] = pts[ids]
-            smooth = np.empty((len(m.loops), 3), "f")
-            m.corner_normals.foreach_get("vector", smooth.ravel())
+            v[:, :3] = pts
+            smooth = np.empty_like(pts)
+            m.vertex_normals.foreach_get("vector", smooth.ravel())
             v[:, 3:6] = smooth
             self.vbo.write(v, offset=offset * v.strides[0])
-        self.attr[:, :4, :] = np.array([o.matrix_world for o in self.objects], dtype="f").transpose(
-            0, 2, 1
-        )
+        self.attr[:, :4, :] = np.array(
+            [o.matrix_world for o in self.objects], dtype="f"
+        ).transpose(0, 2, 1)
         self.attrs.write(self.attr)
         self.attrs.use(0)
         d = [(-0.52, -0.69, 0.91), (-0.42, -0.74, 0.79), (1, 0.33, 0.68), (0.55, 0.86, 1.1)][

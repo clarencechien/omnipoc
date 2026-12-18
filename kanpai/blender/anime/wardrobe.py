@@ -2,13 +2,14 @@
 
 from math import sin, cos, pi
 import bpy
+import dynamics
 import numpy as np
 from mathutils import Vector
 from model import obj, ball, key, ZERO
 from craft import strip, surface, mesh, lathe, hoop
 from cast import CAST, CREAM, RUST, PANTS, limb as trousers, hand_model as holding
 from rig import SIDES, RX
-from performance import rot, typing, answer, beat, TAU
+from performance import rot, typing, answer, TAU
 
 
 def limb(a, name, c, r, cuff=None):
@@ -101,7 +102,10 @@ def hands(a, i, s, skin):
                 curl = 0.111 + 0.035 * j
             for k, b in enumerate(phalanges):
                 key(
-                    b, t, "rotation_euler", (-curl * [0.59, 1, 0.68][k], x * 3.6 if not k else 0, 0)
+                    b,
+                    t,
+                    "rotation_euler",
+                    (-curl * [0.59, 1, 0.68][k], x * 3.6 if not k else 0, 0),
                 )
 
 
@@ -132,7 +136,7 @@ def tube(a, side, s, leg=False):
     suf = SIDES[side]
     names = ["Spine", ("Knee" if leg else "Elbow") + suf, ("Foot" if leg else "Hand") + suf]
     shirt = CREAM if a.who == "Senior" else CAST[a.who][0]
-    frames = sample_frames(s, 2 if s.name == "30b" else 3)
+    frames = sample_frames(s, 1)
     # One tube for both segments. A rounded corner keeps the crook soft.
     t = np.array(
         [
@@ -243,14 +247,20 @@ def tube(a, side, s, leg=False):
     radius *= 1 + 0.041 * np.cos(z * 124 + np.sin(u) * 1.92 + drive) * wrist
     pts = centers[:, :, None, :] + radius[..., None] * radial
     if not leg:
+        # Blend the rounded shoulder into the jacket yoke.
+        pts[..., 0] -= side * 0.033 * np.maximum(0, 1 - (t[None, :, None] + 0.095) / 0.245) ** 2
         body = np.array([p["Spine"] for p in poses])
         pts = np.einsum("fij,frnj->frni", body[:, :3, :3], pts) + body[:, None, None, :3, 3]
+    free = np.clip(np.sin(pi * np.clip(t, 0, 1)) ** 0.68, 0, 1)
+    pts = dynamics.drape(a, pts, free, s.name == "30b")
     # Back-solve rest coordinates per ring, so the resulting mesh remains
     # driven by the regular editable hand, elbow and spine controls.
     bind = np.linalg.inv(skin)
     local = np.einsum("frij,frnj->frni", bind[:, :, :3, :3], pts) + bind[:, :, None, :3, 3]
     o = surface(a.rig, "Trouser" if leg else "Wool", local[0], PANTS if leg else shirt)
-    cache(o, frames, local)
+    every = 2 if s.name == "30b" else 3
+    samples = sample_frames(s, every)
+    cache(o, samples, local[np.array(samples) - 1])
     for k, name in enumerate(names):
         group = o.vertex_groups.new(name=name)
         for j, w in enumerate(weights[:, k]):
@@ -280,6 +290,120 @@ def tube(a, side, s, leg=False):
         ball(q, (0.052, 0, length * 0.965), (0.009, 0.017, 0.017), 0xD8B274, "Stud")
 
 
+def tailored(a, p, s):
+    # Replace flat jacket cutouts with shaped revers, piping, a silk knot
+    # and an inset pocket welt. Keep the folded pocket square.
+    lead = a.who == "Lead"
+    for o in list(p.children):
+        if o.name.startswith("Fold"):
+            if min(v.co.x for v in o.data.vertices) > 0.08:
+                continue
+            bpy.data.objects.remove(o, do_unlink=True)
+        elif o.name.startswith("Oval") and abs(o.location.z - 0.41) < 0.001:
+            bpy.data.objects.remove(o, do_unlink=True)
+
+    def panel(name, c, rows, depth):
+        coords = []
+        faces = []
+        for j, (x, y, z, u, v, w) in enumerate(rows):
+            for k in range(9):
+                f = k / 8
+                coords.append(
+                    (x + (u - x) * f, y + (v - y) * f - depth * sin(pi * f), z + (w - z) * f)
+                )
+                if j and k:
+                    i = len(coords) - 1
+                    faces.append((i - 10, i - 1, i, i - 9))
+        return mesh(p, name, coords, faces, c)
+
+    winter = s.name == "30b"
+    jacket = 0x37476B if lead else 0x82717A
+    thread = 0x617396 if lead else 0xB5A090
+    silk = 0x932C42 if lead else 0x165856
+    panel(
+        "Shirt collar",
+        0xF7EEE3,
+        [
+            (-0.077, -0.112, 0.47, 0.077, -0.112, 0.47),
+            (-0.074, -0.139, 0.413, 0.074, -0.139, 0.413),
+            (-0.046, -0.152, 0.304, 0.046, -0.152, 0.304),
+            (-0.002, -0.154, 0.206, 0.002, -0.154, 0.206),
+        ],
+        0.004,
+    )
+    for side in (-1, 1):
+        i = side
+        rev = [
+            (0.077 * i, -0.121, 0.463, 0.103 * i, -0.109, 0.46),
+            (0.066 * i, -0.15, 0.417, 0.16 * i, -0.117, 0.401),
+            (0.061 * i, -0.159, 0.389, 0.118 * i, -0.143, 0.38),
+            (0.054 * i, -0.161, 0.373, 0.146 * i, -0.133, 0.363),
+            (0.025 * i, -0.164, 0.281, 0.086 * i, -0.155, 0.284),
+            (0.001 * i, -0.169, 0.176, 0.004 * i, -0.167, 0.181),
+        ]
+        panel("Lapel", jacket, rev, 0.009)
+        strip(p, thread, [(q[0], q[1] - 0.002, q[2]) for q in rev], 0.00165, "Seam")
+        strip(p, thread, [(q[3], q[4] - 0.001, q[5]) for q in rev[3:]], 0.0014, "Seam")
+        if not winter:
+            panel(
+                "Shirt collar",
+                CREAM,
+                [
+                    (0.001 * i, -0.124, 0.484, 0.067 * i, -0.117, 0.477),
+                    (0.008 * i, -0.168, 0.443, 0.081 * i, -0.164, 0.438),
+                    (0.022 * i, -0.18, 0.421, 0.071 * i, -0.183, 0.408),
+                    (0.049 * i, -0.177, 0.385, 0.05 * i, -0.178, 0.385),
+                ],
+                0.006,
+            )
+    panel(
+        "Lapel",
+        jacket,
+        [(0.081, -0.157, 0.326, 0.153, -0.136, 0.328), (0.082, -0.16, 0.31, 0.152, -0.135, 0.313)],
+        0.004,
+    )
+    strip(
+        p,
+        thread,
+        [(0.081, -0.158, 0.327), (0.116, -0.15, 0.327), (0.154, -0.136, 0.328)],
+        0.0016,
+        "Seam",
+    )
+    lathe(
+        p,
+        "Silk",
+        silk,
+        [
+            (0.382, 0.013, 0.011, -0.165),
+            (0.397, 0.018, 0.017, -0.165),
+            (0.423, 0.026, 0.019, -0.165),
+            (0.43, 0.022, 0.014, -0.164),
+        ],
+    )
+    panel(
+        "Silk",
+        silk,
+        [
+            (-0.013, -0.164, 0.391, 0.013, -0.164, 0.391),
+            (-0.019, -0.164, 0.351, 0.019, -0.164, 0.351),
+            (-0.03, -0.165, 0.259, 0.03, -0.165, 0.259),
+            (-0.002, -0.166, 0.223, 0.002, -0.166, 0.223),
+        ],
+        0.009,
+    )
+    for j in range(5):
+        z = 0.265 + 0.024 * j
+        w = 0.028 - 0.0028 * j
+        for dz, r in [(0, 0.0016), (0.005, 0.0008)]:
+            strip(
+                p,
+                0xE1945D if lead else 0x93CAC2,
+                [(-w, -0.165, z - 0.008 + dz), (0, -0.175, z + dz), (w, -0.165, z + 0.008 + dz)],
+                r,
+                "Seam",
+            )
+
+
 def coat(a, s):
     p = a.mount["Spine"]
     torso = next(o for o in p.children if o.name.startswith("Tailoring"))
@@ -298,21 +422,11 @@ def coat(a, s):
             ],
         )
         hoop(p, (0, -0.004, 0.507), 0.088, 0.0019, 0xD2B599).scale.y = 0.97
-        for i in (-1, 1):
-            strip(
-                p,
-                CREAM,
-                [
-                    (i * 0.062, -0.066, 0.502, 0.007),
-                    (i * 0.027, -0.106, 0.482, 0.011),
-                    (i * 0.014, -0.143, 0.447, 0.009),
-                    (i * 0.002, -0.15, 0.433, 0.003),
-                ],
-                name="Seam",
-            )
+    if a.who in ("Lead", "Senior"):
+        tailored(a, p, s)
     base = np.array([v.co[:] for v in torso.data.vertices])
     x, y, z = base.T
-    frames = sample_frames(s, 4)
+    frames = sample_frames(s, 1)
     shapes = []
     for f in frames:
         t = (f - 1) / (s.frame_end - 1)
@@ -341,7 +455,11 @@ def coat(a, s):
                 axis=1,
             )
         )
-    cache(torso, frames, shapes)
+    base = np.array(shapes).reshape(len(frames), -1, 28, 3)
+    free = np.clip((0.395 - base[0, :, 0, 2]) / 0.42, 0, 1)
+    cloth = dynamics.drape(a, base, free, s.name == "30b", True)
+    samples = sample_frames(s, 2)
+    cache(torso, samples, cloth[np.array(samples) - 1])
 
 
 def scarf(a):
@@ -352,58 +470,37 @@ def scarf(a):
         RUST,
         [
             (0.426, 0.17, 0.152),
-            (0.449, 0.199, 0.153),
-            (0.503, 0.191, 0.165),
-            (0.561, 0.187, 0.16),
+            (0.449, 0.199, 0.171),
+            (0.503, 0.191, 0.178),
+            (0.561, 0.187, 0.175),
             (0.603, 0.127, 0.113),
         ],
     )
     for j in range(4):
         hoop(
             p,
-            (0, 0.005, 0.448 + 0.037 * j),
+            (0, 0.005, 0.444 + 0.032 * j),
             0.184,
             0.022,
             [0x8B2334, 0xC42630, 0xAE2228, 0xDB362E][j],
             "Cashmere",
-        ).scale.y = 0.86
+        ).scale.y = 0.94
     ball(p, (0.088, 0.148, 0.517), (0.155, 0.146, 0.142), RUST, "Knot")
     s = bpy.context.scene
     frames = sample_frames(s, 2)
+    cloth = dynamics.silk(a)
     for layer in range(2):
-        # Integrate a travelling wave with fixed strip length and two free ends.
-        shapes = []
-        for f in frames:
-            t = (f - 1) / 25
-            pts = []
-            center = Vector((0.081, 0.161, 0.508))
-            for j in range(24):
-                u = j / 23
-                phase = 4.5 * t - 5 * u + layer * 0.95
-                tilt = (
-                    -0.94
-                    + 0.74 * u
-                    + 0.49 * sin(phase)
-                    + 0.211 * sin(8 * t - 5 * u)
-                    + 0.21 * beat(t, 1.0, 2.0, 3.15, 4.4)
-                )
-                twist = 0.32 * sin(phase + 0.42) + 0.19 * sin(5.1 * t - 3 * u)
-                tangent = Vector(
-                    (0.17 * sin(phase + 0.27) - 0.11 * layer, cos(tilt), sin(tilt))
-                ).normalized()
-                if j:
-                    center += tangent * (0.0275 - 0.006 * layer)
-                axis = tangent.cross(Vector((1, 0, 0))).normalized()
-                across = axis.cross(tangent).normalized()
-                pts.append(
-                    [
-                        center
-                        + across * (k * 0.017)
-                        + axis * (k * 0.017 * twist + 0.004 * cos(2 * k + phase))
-                        for k in range(-3, 4)
-                    ]
-                )
-            shapes.append(np.array(pts))
+        shapes = cloth[np.array(frames) - 1, layer]
+        for k in range(7):
+            # Narrow warp threads extend from the free edge.
+            row = shapes[:, -1, k]
+            tangent = unit(row - shapes[:, -2, k])
+            tip = row + tangent * (0.033 + 0.005 * cos(k * 5))
+            ribbon = np.stack([row, tip], axis=1)[:, :, None, :] + np.array(
+                [[[-0.003, 0, 0], [0.003, 0, 0]], [[-0.001, 0, 0], [0.001, 0, 0]]]
+            )
+            tassel = mesh(p, "Cashmere", ribbon[0].reshape(4, 3), [(0, 1, 3, 2)], RUST)
+            cache(tassel, frames, ribbon)
         for start, end, color in [
             (0, 18, RUST),
             (18, 19, 0xF3AF4A),

@@ -50,9 +50,9 @@ def phrase(a, s, t):
         laugh = rhythm(a, t)
         jaw = 0.055 + 0.55 * beat(u, 0.2, 0.39, 0.76, 0.94) + 0.32 * laugh
         # Look to a neighbour, find the lens, relax after the flash.
-        look = [0.21, 0.22, -0.24, 0.19, -0.22, -0.21][j] * (1 - ease(u, 0.138, 0.174)) + 0.1 * sin(
-            3.9 * j
-        ) * ease(t, 0.915, 0.955)
+        look = [0.21, 0.22, -0.24, 0.19, -0.22, -0.21][j] * (
+            1 - ease(u, 0.138, 0.174)
+        ) + 0.1 * sin(3.9 * j) * ease(t, 0.915, 0.955)
         gaze_y = -0.09 + 0.14 * ease(u, 0.11, 0.163)
         lift = bell(u, 0.218, 0.11) + 0.4 * laugh
         shut = beat(u, 0.37, 0.41, 0.61 + 0.025 * j, 0.662 + 0.025 * j)
@@ -90,13 +90,18 @@ def phrase(a, s, t):
         shut = 0.86 * bell(t, 0.487 if j == 0 else 0.661, 0.052) if not typist else 0
         blink = [0.804, 0.189, 0.785, 0.212, 0.324][j]
     else:
-        smile = 0.02 + 0.32 * beat(t, 0.49, 0.635, 0.749, 0.98)
+        smile = 0.012 + 0.49 * beat(t, 0.465, 0.649, 0.749, 0.98)
         jaw = 0
-        look = 0.14
-        gaze_y = 0.12
-        lift = 0.21
-        shut = 0
-        blink = 0.37
+        look = 0.025 + 0.18 * beat(t, 0.19, 0.25, 0.542, 0.596)
+        gaze_y = 0.205 * beat(t, 0.24, 0.389, 0.539, 0.637) - 0.07
+        lift = 0.30 * bell(t, 0.48, 0.112)
+        shut = 0.11 * bell(t, 0.708, 0.046)
+        blink = 0.561
+    if s.name in ("11", "28d"):
+        smile *= 1 - (0.031 + 0.045 * (j % 3)) * sin(12 * t + 1.71 * j) ** 2
+        jaw *= (1.0, 0.85, 0.94, 0.74, 0.87, 1.0)[j]
+        if s.name == "28d" and w in ("Pony", "Junior"):
+            shut *= 1 - 0.95 * beat(t, 0.476 + 0.02 * j, 0.557 + 0.02 * j, 0.718, 0.79)
     closed = max(shut, beat(t, blink - 0.022, blink, blink + 0.008, blink + 0.04))
     return smile, min(1, jaw), look, gaze_y, lift, (1 - closed) * (1 - 0.17 * smile)
 
@@ -210,7 +215,9 @@ def toast(a, p, t):
             target = pose((side * 0.22, -0.315, 0.824 + 0.027 * k), 0, 0, 0.14 * side)
         else:
             pos = a.root.location
-            angle = (72 if pos.y > 0 else 144) * (1 if pos.x > 0 else -1) * pi / 180 if pos.x else 0
+            angle = (
+                (72 if pos.y > 0 else 144) * (1 if pos.x > 0 else -1) * pi / 180 if pos.x else 0
+            )
             hit = V((0.109 * sin(angle), 0.109 * cos(angle), 0.99))
             point = a.root.matrix_world.inverted() @ hit
             # Each resting centre stays on the outward side of both neighbour

@@ -1,6 +1,7 @@
 """Deterministic secondary motion in metres at 25 fps. Bake before rendering."""
 
 import numpy as np
+import contact
 
 FPS = 25
 
@@ -89,23 +90,27 @@ def hair(a, locks, wind):
     omega = (28 - 16 * np.minimum(1, length / 0.46)) / softness
     limit = np.minimum(0.064, length * 0.16) * softness
     bend = springs(force, omega, limit)
+    solved = contact.separate(a, locks, bend)
     for k, (o, start, end, _) in enumerate(locks):
         n = len(o.data.vertices)
         stations = np.repeat(np.linspace(0, 1, n // 10), 10)
         o["guide_limit"] = float(limit[k, 0])
         o.shape_key_add(name="Root")
         base = np.array([v.co[:] for v in o.data.vertices])
-        for i, name in enumerate("XYZ"):
-            key = o.shape_key_add(name="Flex " + name, from_mix=False)
-            key.slider_min = -1
-            pts = base.copy()
-            pts[:, i] += 0.1 * stations**2.24
-            key.data.foreach_set("co", pts.astype("f").ravel())
-            for j in range(0, len(basis), 2):
-                key.value = bend[j, k, i] * 10
-                key.keyframe_insert("value", frame=j + 1)
-            key.value = bend[-1, k, i] * 10
-            key.keyframe_insert("value", frame=len(basis))
+        for jmode, values in enumerate([stations**2.24, 4 * stations * (1 - stations)]):
+            for i, name in enumerate("XYZ"):
+                key = o.shape_key_add(
+                    name=("Flex " if not jmode else "Bend ") + name, from_mix=False
+                )
+                key.slider_min = -1
+                pts = base.copy()
+                pts[:, i] += 0.1 * values
+                key.data.foreach_set("co", pts.astype("f").ravel())
+                for j in range(0, len(basis), 2):
+                    key.value = solved[j, k, jmode, i] * 10
+                    key.keyframe_insert("value", frame=j + 1)
+                key.value = solved[-1, k, jmode, i] * 10
+                key.keyframe_insert("value", frame=len(basis))
 
 
 def silk(a):

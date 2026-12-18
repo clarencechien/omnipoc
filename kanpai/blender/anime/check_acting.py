@@ -1,5 +1,6 @@
 """Check evaluated meshes, finger contacts and acting curves in the four saved shots."""
 
+import subprocess
 import sys
 from pathlib import Path
 from itertools import combinations
@@ -9,15 +10,91 @@ import numpy as np
 from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "cast"))
+sys.path[:0] = [str(HERE), str(HERE.parent / "cast")]
+from assemble import FPS, mv_bounds, retime
 from verify import check, COUNTS
 from timeline import cuts
+from voice import BOUNDS, SCORE, VISEMES
+
+
+def edited_indices(n, count):
+    """Map edited frame indices back to the source using the actual FFmpeg filter."""
+    assert n <= 256
+    data = subprocess.check_output(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-f",
+            "rawvideo",
+            "-pix_fmt",
+            "gray",
+            "-s",
+            "2x2",
+            "-r",
+            str(FPS),
+            "-i",
+            "-",
+            "-vf",
+            retime({"frames": n}, count),
+            "-f",
+            "rawvideo",
+            "-pix_fmt",
+            "gray",
+            "-",
+        ],
+        input=bytes(i for i in range(n) for _ in range(4)),
+    )
+    ids = list(data[::4])
+    assert len(ids) == count and ids == sorted(set(ids))
+    return ids
+
+
+def check_edit(scene, openings):
+    """Pass numbered gray frames through the actual edit and check surviving lip seals."""
+    name = scene.name
+    first, last = BOUNDS[name]
+    assert mv_bounds()[name] == (first, last), "Re-time the score for the new music edit"
+    count = last - first
+    n = scene.frame_end
+    track = SCORE[name]
+    assert all(v in VISEMES and 0 <= t < count / FPS for t, _, v in track)
+    assert all(a[0] < b[0] for a, b in zip(track, track[1:]))
+    assert len(scene.timeline_markers) == len(track)
+    for t, word, vis in track:
+        f = round(t * FPS * n / count) + 1
+        assert any(m.frame == f and m.name == word + " / " + vis for m in scene.timeline_markers)
+    ids = edited_indices(n, count)
+    gaps = np.asarray(openings)[ids]
+    seals = []
+    for t, word, vis in track:
+        if vis == "P":
+            f = round(t * FPS)
+            seal = min(gaps[max(0, f - 1) : f + 2])
+            seals.append(seal)
+            assert seal < 0.003, (name, t, word, seal)
+    print(
+        name,
+        "MV frames",
+        count,
+        "bilabial closures",
+        len(seals),
+        "largest closest gap mm",
+        round(1000 * max(seals, default=0), 3),
+        flush=True,
+    )
 
 
 def owner(o):
     while o and o.type != "ARMATURE":
         o = o.parent
     return o.name if o else None
+
+
+def lip_gap(face, dg):
+    ring = face["lip_vertices"]
+    verts = face.evaluated_get(dg).data.vertices
+    return verts[len(verts) - 3 * ring // 4].co.z - verts[len(verts) - ring // 4].co.z
 
 
 class CheckDynamics:
@@ -41,16 +118,42 @@ class CheckDynamics:
             == len(faces) * 12
         )
         assert set(owner(o) for o in self.guides) == set(owner(o) for o in faces)
+        rigs = [o for o in scene.objects if o.type == "ARMATURE"]
+        assert all(o["capsules"] == 17 for o in rigs)
+        print(
+            "Body projection hits",
+            sum(o["cloth_contacts"] for o in rigs),
+            "hair sample hits",
+            sum(o["hair_contacts"] for o in rigs),
+        )
+        for key in ("body", "hair"):
+            before = sum(o["before_" + key] for o in rigs)
+            after = sum(o["after_" + key] for o in rigs)
+            print(
+                key,
+                "summed penetration before, after, reduction",
+                before,
+                after,
+                1 - after / before,
+                flush=True,
+            )
+            assert 0 <= after < before
+        self.scene = scene
+        self.face = next(o for o in faces if owner(o) == "Rig.Lead")
+        self.openings = []
         for face in faces:
-            assert len(face.data.shape_keys.key_blocks) == 9
+            assert len(face.data.shape_keys.key_blocks) == 25
+            assert "Vermilion" in face.data.attributes
         for o, ks in zip(self.guides, self.blocks):
-            assert len(ks) == 4
+            assert len(ks) == 7
             for block in list(ks)[1:]:
                 # Each root ring stays attached even when the tip flexes.
                 for j in range(10):
                     assert (block.data[j].co - ks[0].data[j].co).length < 1e-6
 
     def sample(self, dg):
+        gap = lip_gap(self.face, dg)
+        self.openings.append(gap)
         self.bend.append([[k[1].value, k[2].value, k[3].value] for k in self.blocks])
         if self.scarves:
             xyz = np.empty((2, 19, 7, 3), "f")
@@ -59,6 +162,18 @@ class CheckDynamics:
             self.samples.append(xyz)
 
     def report(self):
+        print(
+            "Lip opening mm",
+            np.round(np.array([min(self.openings), max(self.openings)]) * 1000, 2),
+        )
+        assert min(self.openings) > -0.0002 and max(self.openings) > 0.013
+        check_edit(self.scene, self.openings)
+        for cue in self.scene.timeline_markers:
+            if cue.name.endswith("/ P"):
+                assert min(self.openings[max(0, cue.frame - 2) : cue.frame + 1]) < 0.003, (
+                    cue.frame,
+                    self.openings[cue.frame - 1],
+                )
         bend = 0.1 * np.array(self.bend)
         ratio = np.linalg.norm(bend, axis=2) / self.limit
         excursion = np.linalg.norm(np.ptp(bend, axis=0), axis=1)
@@ -103,7 +218,7 @@ def check_shot(folder, c):
     garments = [
         o for o in s.objects if o.name.split(".")[0] in ("Wool", "Trouser") and o.modifiers
     ]
-    assert len(garments) == COUNTS[name][0] * 2 + (2 if name == "30b" else 0)
+    assert len(garments) == COUNTS[name][0] * 4
     mugs = [o for o in s.objects if o.name.startswith("Mug")]
     typists = ["Rig.Lead", "Rig.Senior", "Rig.Junior"]
     tips = (
@@ -143,7 +258,7 @@ def check_shot(folder, c):
             dist = (o.parent.pose.bones[bone].head - Vector(xyz[-18:].mean(0))).length
             gap = max(gap, dist)
             assert dist < 0.018, (o.name, f, dist)
-            if name in ("11", "19"):
+            if name in ("11", "19") and o.name.startswith("Wool"):
                 M = np.array(o.matrix_world)
                 x, y, z = (xyz @ M[:3, :3].T + M[:3, 3]).T
                 mask = (

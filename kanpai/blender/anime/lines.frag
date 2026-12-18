@@ -7,6 +7,7 @@ void main(){
     vec2 px=1./vec2(textureSize(image,0));
     vec4 c=texture(image,uv);
     float edge=0.,ao=0.;
+    vec3 bounce=vec3(0.);
     // Estimate concavity from opposed pairs so that tilted planar surfaces
     // do not receive an occlusion term. Reject depth discontinuities.
     float radius=clamp(.022/max(1.,c.a),.0038,.014);
@@ -18,13 +19,18 @@ void main(){
         for(int j=0;j<2;j++){
             float scale=j==0?.33:1.;
             vec2 delta=r*radius*scale/px.x;
-            float t=texture(image,uv+delta).a-c.a;
-            float u=texture(image,uv-delta).a-c.a;
+            vec4 first=texture(image,uv+delta);
+            vec4 second=texture(image,uv-delta);
+            float t=first.a-c.a;
+            float u=second.a-c.a;
             float falloff=1.-smoothstep(.091,.29,max(abs(t),abs(u)));
-            ao+=smoothstep(.001,.047*scale,-t-u)*falloff;
+            float cavity=smoothstep(.002,.051*scale,-t-u)*falloff;
+            ao+=cavity;
+            // Small-scale colour transfer between moving surfaces in view.
+            bounce+=cavity*(first.rgb*first.rgb+second.rgb*second.rgb);
         }
     }
-    vec3 color=c.rgb*exp(-vec3(.034,.048,.054)*ao);
-    float outline=.47*edge*(1.-smoothstep(5.7,12.,c.a))*(1.-smoothstep(.91,1.42,c.r));
+    vec3 color=c.rgb*exp(-vec3(.034,.048,.054)*ao)+.012*c.rgb*bounce;
+    float outline=.395*edge*(1.-smoothstep(5.7,12.,c.a))*(1.-smoothstep(.91,1.42,c.r));
     frag=vec4(mix(color,vec3(.092,.044,.101),outline),c.a);
 }

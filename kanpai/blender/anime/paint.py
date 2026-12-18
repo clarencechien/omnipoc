@@ -19,6 +19,7 @@ sys.path[:0] = [
 import moderngl as gl
 from PIL import Image
 from portrait import SKIN
+import radiance
 
 
 def family(o, stage):
@@ -44,6 +45,8 @@ def family(o, stage):
         kind = 19
     elif name == "Tress" and "guide_limit" in o:
         kind = 20
+    elif name == "Festoon":
+        kind = 23
     elif name == "Foam" or (parent == "Mug" and name == "Oval" and c == 0xFFF7CA):
         kind = 21
     elif name in ("Stud", "Rim"):
@@ -163,6 +166,10 @@ class Film:
             v, index = cache[m]
             flow = np.zeros((len(v), 3), "f")
             direction = np.zeros_like(flow)
+            if "Vermilion" in m.attributes:
+                pigment = np.empty(len(v), "f")
+                m.attributes["Vermilion"].data.foreach_get("value", pigment)
+                flow[:, 0] = pigment
             if "guide_limit" in o:
                 ring = np.arange(len(v))
                 guide = v[:, :3].reshape(-1, 10, 3).mean(axis=1)
@@ -212,6 +219,7 @@ class Film:
         for name in ["lines.frag", "finish.frag"]:
             program = ctx.program(vertex_shader=FULL, fragment_shader=shader(name))
             self.passes.append((program, ctx.vertex_array(program, [])))
+        self.probes = radiance.install(ctx, self.ink, self.objects, self.attr[:, 4], self.stage)
         self.ink["shadow"] = 1
         self.ink["scene"] = self.stage
         self.ink["models"] = self.mask["models"] = 0
@@ -242,9 +250,9 @@ class Film:
         ).transpose(0, 2, 1)
         self.attrs.write(self.attr)
         self.attrs.use(0)
-        d = [(-0.52, -0.69, 0.91), (-0.42, -0.74, 0.79), (1, 0.33, 0.68), (0.55, 0.86, 1.1)][
-            self.stage
-        ]
+        for i, texture in enumerate(self.probes):
+            texture.use(2 + i)
+        d = radiance.SUN[self.stage]
         sun = Vector(d).normalized()
         center = Vector((0, 0, 1))
         if self.stage == 3:

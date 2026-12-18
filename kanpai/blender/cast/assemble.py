@@ -7,7 +7,7 @@ import tempfile
 import sys
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "full"))
+sys.path.append(str(HERE.parent / "full"))
 from timeline import cuts
 
 MV = HERE.parents[1] / "results" / "gpt-image" / "mv"
@@ -15,31 +15,46 @@ BASE = MV / "kanpai-quest-mv-720p.mp4"
 FPS = 25
 
 
-def reel(plan):
-    video = "".join(f"[{i}:v]" for i in range(len(plan)))
+def reel(plan, match_mv=False):
+    bounds = mv_bounds() if match_mv else None
+    video = "".join(f"[clip{i}]" if match_mv else f"[{i}:v]" for i in range(len(plan)))
     audio = "".join(f"[s{i}]" for i in range(len(plan)))
-    filters = [
-        f"{video}concat=n={len(plan)}:v=1:a=0,format=yuv420p[v]",
-        f"[{len(plan)}:a:0]asplit={len(plan)}{audio}",
-    ]
+    filters = [f"[{len(plan)}:a:0]asplit={len(plan)}{audio}"]
     for i, c in enumerate(plan):
-        start = (c["first"] - 1) / FPS
-        duration = c["frames"] / FPS
+        if match_mv:
+            a, b = bounds[c["cut"]]
+            filters.append(f"[{i}:v]{retime(c, b-a)},setpts=PTS-STARTPTS[clip{i}]")
+            start, duration = a / FPS, (b - a) / FPS
+            attack, release = 0.015, 0.025
+        else:
+            start, duration = (c["first"] - 1) / FPS, c["frames"] / FPS
+            attack, release = 0.04, 0.08
         filters.append(
             f"[s{i}]atrim=start={start}:duration={duration},asetpts=PTS-STARTPTS,"
-            f"afade=t=in:d=0.04,afade=t=out:st={duration-.08:.3f}:d=0.08[a{i}]"
+            f"afade=t=in:d={attack},afade=t=out:st={duration-release:.3f}:d={release}[a{i}]"
         )
+    filters.append(f"{video}concat=n={len(plan)}:v=1:a=0,format=yuv420p[v]")
     clips = "".join(f"[a{i}]" for i in range(len(plan)))
     filters.append(f"{clips}concat=n={len(plan)}:v=0:a=1[a]")
     return filters, ["-map", "[a]", "-c:a", "aac", "-b:a", "192k"]
 
 
-def in_context(plan, height=720):
-    # The edited stills MV has its own beat-aligned cuts. Use its exact frame
-    # boundaries here, while keeping the original Blender timing in the reel.
+def mv_bounds():
+    """Return the inclusive start and exclusive end on the edited music track."""
     cues = [line.split() for line in (MV / "camera.txt").read_text().splitlines() if line.strip()]
     starts = [int(float(row[1]) * FPS + 0.5) for row in cues] + [4940]
-    bounds = {row[0]: (starts[i], starts[i + 1]) for i, row in enumerate(cues)}
+    return {row[0]: (starts[i], starts[i + 1]) for i, row in enumerate(cues)}
+
+
+def retime(c, frames):
+    return (
+        f'settb=AVTB,setpts=(PTS-STARTPTS)*{frames}/{c["frames"]},fps={FPS},'
+        f"tpad=stop_mode=clone:stop=2,trim=end_frame={frames}"
+    )
+
+
+def in_context(plan, height=720):
+    bounds = mv_bounds()
     captions = ",ass=lyrics.ass" if height == 1080 else ""
     filters = []
     src = f"[{len(plan)}:v:0]"
@@ -47,9 +62,8 @@ def in_context(plan, height=720):
         a, b = bounds[c["cut"]]
         label = "[v]" if i == len(plan) - 1 else f"[mix{i}]"
         filters.append(
-            f"[{i}:v]scale={height*16//9}:{height},setsar=1,settb=AVTB,"
-            f'setpts=(PTS-STARTPTS)*{b-a}/{c["frames"]},fps={FPS},'
-            f"tpad=stop_mode=clone:stop=2,trim=end_frame={b-a},setpts=PTS+{a}{captions}[clip{i}]"
+            f"[{i}:v]scale={height*16//9}:{height},setsar=1,"
+            f"{retime(c, b-a)},setpts=PTS+{a}{captions}[clip{i}]"
         )
         filters.append(
             f"{src}[clip{i}]overlay=enable='between(n,{a},{b-1})':eof_action=pass{label}"
@@ -62,6 +76,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("folder", type=Path, help="Output folder used by render.py")
     p.add_argument("--output", type=Path)
+    p.add_argument("--match-mv", action="store_true", help="Use edited MV timing for the reel")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--audio", type=Path, help="Full-length song for the short reel")
     mode.add_argument(
@@ -74,6 +89,8 @@ def main():
         help="Base MV height. Auto-select 1080p for full HD frames if available.",
     )
     args = p.parse_args()
+    if args.match_mv and args.in_context:
+        p.error("--match-mv applies only to the short reel")
     if args.context_height and not args.in_context:
         p.error("--context-height requires --in-context")
     plan = [c for c in cuts() if c["cut"] in ("11", "19", "28d", "30b")]
@@ -114,7 +131,7 @@ def main():
             "-i",
             str(folder.resolve() / "%04d.png"),
         ]
-    filters, audio = in_context(plan, height) if args.in_context else reel(plan)
+    filters, audio = in_context(plan, height) if args.in_context else reel(plan, args.match_mv)
     cmd += [
         "-i",
         str(source.resolve()),
@@ -123,6 +140,9 @@ def main():
         "-map",
         "[v]",
         *audio,
+        # concat emits a microsecond time base. Give the final frame its
+        # full 40 ms of display time even when the input was retimed.
+        *(["-r", str(FPS)] if args.match_mv else []),
         "-c:v",
         "libx264",
         "-pix_fmt",

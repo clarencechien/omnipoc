@@ -3,18 +3,19 @@
 from math import sin, cos, pi
 import bpy
 import dynamics
+import contact
 import numpy as np
 from mathutils import Vector
 from model import obj, ball, key, ZERO
 from craft import strip, surface, mesh, lathe, hoop
-from cast import CAST, CREAM, RUST, PANTS, limb as trousers, hand_model as holding
+from cast import CAST, CREAM, RUST, PANTS, hand_model as holding
 from rig import SIDES, RX
 from performance import rot, typing, answer, TAU
 
 
 def limb(a, name, c, r, cuff=None):
-    if name.startswith(("Thigh", "Shin")) and bpy.context.scene.name != "30b":
-        trousers(a, name, c, r, cuff)
+    # Both leg segments are now a single garment mesh.
+    pass
 
 
 def keystroke(a, i, j, t, frame, length, radius, base):
@@ -253,6 +254,8 @@ def tube(a, side, s, leg=False):
         pts = np.einsum("fij,frnj->frni", body[:, :3, :3], pts) + body[:, None, None, :3, 3]
     free = np.clip(np.sin(pi * np.clip(t, 0, 1)) ** 0.68, 0, 1)
     pts = dynamics.drape(a, pts, free, s.name == "30b")
+    pinned = np.broadcast_to(np.where((t < 0.04) | (t > 0.95), 1.0, 0.0)[:, None], pts.shape[1:3])
+    pts = contact.cloth(a, pts, fixed=pinned)
     # Back-solve rest coordinates per ring, so the resulting mesh remains
     # driven by the regular editable hand, elbow and spine controls.
     bind = np.linalg.inv(skin)
@@ -416,16 +419,53 @@ def coat(a, s):
             CREAM,
             [
                 (0.463, 0.112, 0.096, -0.006),
-                (0.483, 0.099, 0.094, -0.006),
-                (0.515, 0.088, 0.084, -0.003),
-                (0.514, 0.071, 0.071, -0.002),
+                (0.483, 0.093, 0.09, -0.006),
+                (0.506, 0.081, 0.079, -0.003),
+                (0.505, 0.071, 0.071, -0.002),
             ],
         )
         hoop(p, (0, -0.004, 0.507), 0.088, 0.0019, 0xD2B599).scale.y = 0.97
     if a.who in ("Lead", "Senior"):
         tailored(a, p, s)
+    if a.who == "Lead":
+        # Welt pockets and gold buttonholes sculpted into the double lapel.
+        for z in (0.072, 0.146):
+            strip(
+                p,
+                0x1D2136,
+                [(-0.04, -0.137, z), (-0.018, -0.143, z), (0.003, -0.143, z)],
+                0.0028,
+                "Seam",
+            )
+        for i in (-1, 1):
+            strip(
+                p,
+                0x414D70,
+                [
+                    (i * 0.107, -0.121, 0.462, 0.001),
+                    (i * 0.154, -0.115, 0.453, 0.003),
+                    (i * 0.19, -0.104, 0.422, 0.003),
+                    (i * 0.215, -0.08, 0.387, 0.001),
+                ],
+                name="Seam",
+            )
+        for j in range(2):
+            strip(
+                p,
+                0xB8935B,
+                [
+                    (0.093, -0.157, 0.319 + j * 0.004),
+                    (0.12, -0.149, 0.319 + j * 0.004),
+                    (0.145, -0.138, 0.319 + j * 0.004),
+                ],
+                0.001,
+                "Stud",
+            )
     base = np.array([v.co[:] for v in torso.data.vertices])
     x, y, z = base.T
+    shoulder = np.exp(-(((z - 0.415) / 0.051) ** 2)) * (abs(x) / 0.22) ** 1.68
+    x *= 1 + 0.076 * shoulder
+    z += 0.014 * shoulder
     frames = sample_frames(s, 1)
     shapes = []
     for f in frames:
@@ -459,6 +499,7 @@ def coat(a, s):
     free = np.clip((0.395 - base[0, :, 0, 2]) / 0.42, 0, 1)
     cloth = dynamics.drape(a, base, free, s.name == "30b", True)
     samples = sample_frames(s, 2)
+    cloth = contact.cloth(a, cloth, local=True)
     cache(torso, samples, cloth[np.array(samples) - 1])
 
 
@@ -477,18 +518,28 @@ def scarf(a):
         ],
     )
     for j in range(4):
-        hoop(
+        roll = hoop(
             p,
-            (0, 0.005, 0.444 + 0.032 * j),
+            (0, 0.005, 0.442 + 0.031 * j),
             0.184,
             0.022,
             [0x8B2334, 0xC42630, 0xAE2228, 0xDB362E][j],
             "Cashmere",
-        ).scale.y = 0.94
+        )
+        roll.scale.y = 0.949
+        roll.rotation_euler = (0.061 * cos(j), -0.086 + 0.044 * j, 0.05)
+        for v in roll.data.vertices:
+            x, y, z = v.co
+            v.co.z += 0.01 * sin(21 * x + 3 * y + j * 0.912) + 0.005 * cos(23 * y + 8 * x)
+            v.co.x *= 1 + 0.033 * sin(19 * y + 2 * j)
+        roll.data.update()
     ball(p, (0.088, 0.148, 0.517), (0.155, 0.146, 0.142), RUST, "Knot")
     s = bpy.context.scene
     frames = sample_frames(s, 2)
     cloth = dynamics.silk(a)
+    fixed = np.zeros(cloth.shape[1:4])
+    fixed[:, 0] = 1
+    cloth = contact.cloth(a, cloth, local=True, fixed=fixed)
     for layer in range(2):
         shapes = cloth[np.array(frames) - 1, layer]
         for k in range(7):
@@ -522,6 +573,5 @@ def fit(s, actors):
                 if o.type == "MESH":
                     bpy.data.objects.remove(o, do_unlink=True)
             tube(a, side, s)
-            if s.name == "30b":
-                tube(a, side, s, leg=True)
+            tube(a, side, s, leg=True)
         coat(a, s)

@@ -11,7 +11,7 @@ from stagecraft import points
 import jaw
 
 
-def inspect(s):
+def inspect(s, output, *, weighted_digits=False):
     rigs = [o for o in s.objects if o.type == "ARMATURE"]
     bindings = {}
     joins = {}
@@ -21,12 +21,12 @@ def inspect(s):
             o
             for o in r.children
             if o.type == "MESH"
+            and not (weighted_digits and o.hide_render)
             and o.parent_type == "BONE"
             and o.parent_bone.startswith(("Digit.", "Palm."))
         ]
         bound = {o.parent_bone for o in attachments}
         bones = {b.name for b in r.data.bones if b.name.startswith(("Digit.", "Palm."))}
-        assert bones == bound, (r.name, bones - bound)
         active = [
             o
             for o in r.children
@@ -35,7 +35,18 @@ def inspect(s):
                 for m in o.modifiers
             )
         ]
-        assert len(active) == 8
+        fingers = [o for o in active if o.name.startswith("Flex ")]
+        if weighted_digits:
+            # The free hand has one continuous skin per non-thumb finger.
+            free = [side for side in (".R", ".L") if "Digit.5.1" + side not in r.pose.bones]
+            assert len(fingers) == 4 * len(free)
+            for obj in fingers:
+                assert not obj.hide_render and len(obj.vertex_groups) == 3
+                for vertex in obj.data.vertices:
+                    assert abs(sum(g.weight for g in vertex.groups) - 1) < 1e-5
+                bound.update(group.name for group in obj.vertex_groups)
+        assert bones == bound, (r.name, bones - bound)
+        assert len(active) == 8 + len(fingers)
         bindings[who] = dict(
             bones=len(r.data.bones),
             hand_bones=len(bones),
@@ -120,7 +131,7 @@ def inspect(s):
             for cam in [s.objects["Master"], s.objects["Detail"]]
         }
         poses.append([pose, cameras])
-    (work / (s.name + "-poses.json")).write_text(json.dumps(poses, separators=(",", ":")))
+    (output / (s.name + "-poses.json")).write_text(json.dumps(poses, separators=(",", ":")))
     print(s.name, "MAX mm", metrics, flush=True)
     angles = {}
     for who, t in tracks.items():
@@ -144,7 +155,7 @@ if __name__ == "__main__":
     for cut in cuts:
         bpy.ops.wm.open_mainfile(filepath=str(D / "shots" / f"{cut}.blend"), load_ui=False)
         s = bpy.context.scene
-        report = inspect(s)
+        report = inspect(s, work)
         report["lead_jaw_contacts"] = jaw.audit(s)
         (D / (cut + "-audit.json")).write_text(json.dumps(report, indent=2) + "\n")
         assert max(report["max_gap_mm"].values()) < 0.05

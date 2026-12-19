@@ -61,7 +61,7 @@ def card(cut, frame, pose, cams, base):
     d.text((490, 657), "關節依實際攝影機投影，顯示被遮擋的部位", font=F[0], fill=MUTED)
     lead = np.array([pose["Lead.R"], pose["Lead.L"]])
     origin = lead[0, 0]
-    yaw = {"11": 0.58, "28d": -0.44, "19": 0.25, "30b": 0.33}[cut]
+    yaw = {"11": 0.58, "28d": -0.44, "19": 0.72, "30b": 0.33}[cut]
     x = (lead - origin) @ [math.cos(yaw), math.sin(yaw), 0]
     y = lead[:, :, 2]
     scale = min(236, 258 / max(0.1, np.ptp(x)))

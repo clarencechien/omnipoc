@@ -37,7 +37,9 @@ def family(o, stage):
     else:
         c = 0xAABBCC
     kind = 0
-    if name == "Face":
+    if name == "Hair undercoat":
+        return [0.141, 0.084, 0.068, 32]
+    elif name == "Face":
         kind = 1
     elif c in SKIN.values():
         kind = 2
@@ -106,7 +108,7 @@ def family(o, stage):
         kind = 17
     elif name == "Paper":
         kind = 18
-    return [(c >> i & 255) / 255 for i in [16, 8, 0]] + [kind]
+    return [(c >> i & 255) / 255 for i in [16, 8, 0]] + [o.get("look", kind)]
 
 
 def geometry(m):
@@ -172,6 +174,17 @@ class Film:
             v, index = cache[m]
             flow = np.zeros((len(v), 3), "f")
             direction = np.zeros_like(flow)
+            for field, dest in (("Groove", flow), ("Comb", direction)):
+                if field not in m.attributes:
+                    continue
+                if m.shape_keys:
+                    m.attributes[field].data.foreach_get("vector", dest.ravel())
+                else:
+                    values = np.empty((len(m.vertices), 3), "f")
+                    m.attributes[field].data.foreach_get("vector", values.ravel())
+                    ids = np.empty(len(m.loops), "i")
+                    m.loops.foreach_get("vertex_index", ids)
+                    dest[:] = values[ids]
             if "Vermilion" in m.attributes:
                 if o.parent.parent.name == "Lead.Head":
                     flow[:, 1] = 1.0
@@ -190,9 +203,8 @@ class Film:
                 tint = np.empty(len(v), "f")
                 m.attributes["Tint"].data.foreach_get("value", tint)
                 flow[:, 0] = tint
-            if "Comb" in m.attributes:
-                m.attributes["Comb"].data.foreach_get("vector", direction.ravel())
             if "optics" in o:
+                flow[:, 2] = o.get("eye_size", 1.0)
                 self.attr[i, 5] = o["optics"]
                 gaze = next(q for q in o.parent.children if q.name.startswith("Gaze"))
                 self.eyes.append((i, o.parent, gaze))

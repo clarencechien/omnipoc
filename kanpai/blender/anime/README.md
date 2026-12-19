@@ -1,6 +1,10 @@
 # 乾杯クエスト｜四鏡角色表演與光影試作
 
-[新版四鏡近拍](ensemble/)　[原速短片](ensemble/four.mp4)　[左右對照](ensemble/compare.mp4)　[造型與工程](ensemble/shots/)
+[四鏡全身演出與解算說明](reel/)　[四鏡新版](reel/four.mp4)　[全曲新版](reel/mv.mp4)　[分層動畫](reel/layers.mp4)
+
+![全身新版四鏡](reel/stage.jpg)
+
+[前版四鏡近拍](ensemble/)　[原速短片](ensemble/four.mp4)　[左右對照](ensemble/compare.mp4)　[造型與工程](ensemble/shots/)
 
 [新版主角頭模與表情測試](hero/)　[原速演唱 · 2.88 秒](hero/portrait.mp4)　[髮型與西裝調整前後](hero/fitting.mp4)　[新舊近拍半速對照](hero/review.mp4)　[含音軌的 Blender 工程](hero/portrait.blend)
 

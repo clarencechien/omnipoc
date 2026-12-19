@@ -1,5 +1,7 @@
 # 乾杯クエスト｜四鏡主角近拍
 
+本頁保留近拍版成果。[四鏡全身新版](../reel/) 已經更新共同的頭模程式。若要從頭重建本頁版本，請使用 [8fa173e](https://github.com/clarencechien/omnipoc/tree/8fa173e44986afa198fba15b65c06993926969b7/kanpai/blender/anime/ensemble)。
+
 [四段原速演出](four.mp4)　[原四鏡版與新版對照](compare.mp4)　[接回原剪輯](in-context.mp4)　[角色造型前後](character.jpg)　[四個 Blender 工程](shots/)
 
 ![居酒屋、辦公室、合照與雪夜](scenes.jpg)

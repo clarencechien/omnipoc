@@ -57,6 +57,7 @@ vec3 cornea(){
     vec2 xy=vec2(L.x-optics.x,L.z*gaze.z);
     vec2 uv=(xy-gaze.xy+vec2(.0029*i,-.001))/mix(vec2(.019,.020),vec2(.0159,.0163),sat(optics.w));
     if(optics.w>1.1)uv*=.835;
+    uv/=max(1.,flow.z);
     float r=length(uv);
     float phi=atan(uv.y,uv.x);
     float ring=sin(49.*phi+sin(17.*phi)*1.7)+cos(82.*phi+3.*r);
@@ -313,6 +314,58 @@ void main(){
     if(m==15)b+=vec3(1.,.82,.45)*(.78*spec+.17*rim);
     if(m==16)b=c*(.74+.23*noise(P.xz*5.));
     if(m==18)b=c*(.9+.36*light)+vec3(.16,.05,.0);
+    if(m==27){
+        vec3 q=L*.001;
+        float front=sat(-q.y*9.);
+        float cheek=pool(abs(q.x),.098,.048)*pool(q.z,-.059,.035);
+        float socket=pool(abs(q.x),.066,.048)*pool(q.z,.004,.034);
+        float nose=pool(q.x,.0,.043)*pool(q.z,-.08,.027);
+        float beard=smoothstep(.149,.23,-q.z+.37*abs(q.x));
+        float freckles=pow(sat(noise(q.xz*221.)*1.12),13.)*cheek;
+        vec3 skin=mix(vec3(.952,.703,.559),vec3(.944,.457,.382),cheek*.57+nose*.39);
+        skin=mix(skin,vec3(.73,.293,.271),flow.x*.82);
+        skin*=1.-front*(.151*socket+.092*beard+.142*freckles+.21*flow.y);
+        skin*=1.-.13*pool(q.z,.105,.045)*front;
+        vec3 mainDir=normalize(scene==3?vec3(.7,-.31,.46):vec3(-.61,-.75,.86));
+        float a1=dot(n,mainDir);
+        float wrap=sat(.29+.74*a1)*(.74+.26*light);
+        vec3 indoor=mix(vec3(.44,.333,.355)+gi*.195,vec3(1.02,1.005,1.00),wrap);
+        if(scene==2)indoor=mix(vec3(.48,.431,.46)+.23*gi,vec3(1.025,1.02,1.052),wrap);
+        if(scene==3)indoor=mix(vec3(.26,.35,.62)+gi*.20,vec3(.82,.715,.615),wrap)+warmth*vec3(.072,.057,.048);
+        b=skin*indoor+vec3(.054,.021,.016)*pool(a1,.03,.48);
+        b+=vec3(.068,.056,.048)*pow(sat(dot(n,normalize(mainDir+v))),23.);
+        b+=edgeLight*.67*contour+line*rim*.097;
+        b+=.014*(noise(q.xz*406.)-.5);
+        b*=1.-.22*pool(q.z,-.096,.008)*pool(abs(q.x),.018,.018)*front;
+    }
+    if(m==32)b=c*.77+line*.016;
+    if(m==28){
+        vec3 axis=normalize(T);
+        float h=dot(axis,normalize(v+vec3(-.37,-.46,1.)));
+        float silky=pool(h,.145,.24)+.45*pool(h,-.20,.24);
+        float groove=flow.y*6.+flow.x*24.+.65*sin(9.*flow.z);
+        float fibre=sin(groove)*(1.-smoothstep(.85,3.5,fwidth(groove)));
+        float tint=.87+.24*flow.x+.09*fibre;
+        b=c*(fill*.69+key*sunlit)*tint+vec3(.115,.079,.058)*silky*pow(side,.46)*tint;
+        float wisp=sin(2.2*groove+4.*flow.z+2.*sin(flow.z*3.1));
+        float aa=1.-smoothstep(1.1,4.,fwidth(groove));
+        b+=vec3(.088,.056,.037)*(.25+.75*silky)*aa*pow(sat(wisp),3.);
+        b+=edgeLight*(.213*contour+.052*rim)*tint;
+    }
+    if(m==29){
+        float r=length(L.xz-vec2(0.,1.95));
+        float u=atan(L.z,L.x);
+        float detail=.56+.18*sin(65.*u+.32*r)+.12*sin(108.*u)+.13*cos(21.*u+.8*r);
+        vec3 iris=mix(vec3(.135,.054,.04),vec3(.715,.345,.093),detail*sat(.48-.04*L.z));
+        iris*=1.-.69*smoothstep(16.,19.,r);
+        iris=mix(vec3(.055,.021,.022),iris,smoothstep(10.9,12.6,r));
+        b=mix(iris,vec3(.992,.939,.842),smoothstep(19.8,21.15,r));
+        b*=.99-.32*smoothstep(1.,25.,L.z);
+        b*=.9+.1*light;
+        if(scene==3)b*=vec3(.86,.82,.86);
+    }
+    if(m==30)b=vec3(1.74,1.61,1.395);
+    if(m==31)b=c*(.57+.38*shade)+line*spec*.041;
     if(scene==3 && d>9. && m!=10 && m!=12)
         b=mix(b,vec3(.225,.317,.555),.58*smoothstep(9.,34.,d));
     frag=vec4(b,d);

@@ -1,0 +1,262 @@
+{
+  "11": {
+    "Lead": {
+      "nodes": 5374,
+      "panels": 19,
+      "inter_panel": 149335.0,
+      "shell_lining": 569204.0,
+      "body": 396493.0,
+      "max_offset_m": 0.012942707166075706,
+      "hair": {
+        "strands": 1199,
+        "contacts": 3265996,
+        "max_displacement": 0.009541229344904423,
+        "rms_mm": 0.08733122069494842
+      }
+    },
+    "Junior": {
+      "nodes": 4992,
+      "panels": 11,
+      "inter_panel": 95056.0,
+      "shell_lining": 581683.0,
+      "body": 415764.0,
+      "max_offset_m": 0.015162451192736626,
+      "hair": {
+        "strands": 275,
+        "contacts": 42943,
+        "max_displacement": 0.007268976885825396,
+        "rms_mm": 0.014152179875816314
+      }
+    },
+    "Senior": {
+      "nodes": 5374,
+      "panels": 19,
+      "inter_panel": 110042.0,
+      "shell_lining": 588927.0,
+      "body": 422145.0,
+      "max_offset_m": 0.010748405940830708,
+      "hair": {
+        "strands": 275,
+        "contacts": 35948,
+        "max_displacement": 0.007309345528483391,
+        "rms_mm": 0.016388690711056062
+      }
+    },
+    "Bob": {
+      "nodes": 4880,
+      "panels": 10,
+      "inter_panel": 147279.0,
+      "shell_lining": 578644.0,
+      "body": 412693.0,
+      "max_offset_m": 0.013811861164867878,
+      "hair": {
+        "strands": 275,
+        "contacts": 39957,
+        "max_displacement": 0.007281062658876181,
+        "rms_mm": 0.017120291829603083
+      }
+    },
+    "Pony": {
+      "nodes": 4880,
+      "panels": 10,
+      "inter_panel": 147018.0,
+      "shell_lining": 577086.0,
+      "body": 411188.0,
+      "max_offset_m": 0.013379170559346676,
+      "hair": {
+        "strands": 275,
+        "contacts": 53381,
+        "max_displacement": 0.007467004936188459,
+        "rms_mm": 0.016229796614633182
+      }
+    },
+    "Host": {
+      "nodes": 4880,
+      "panels": 10,
+      "inter_panel": 41387.0,
+      "shell_lining": 307271.0,
+      "body": 147024.0,
+      "max_offset_m": 0.00832081027328968,
+      "hair": {
+        "strands": 140,
+        "contacts": 567187,
+        "max_displacement": 0.007660808973014355,
+        "rms_mm": 0.13101335871101796
+      }
+    }
+  },
+  "19": {
+    "Lead": {
+      "nodes": 5374,
+      "panels": 19,
+      "inter_panel": 91817.0,
+      "shell_lining": 554076.0,
+      "body": 395481.0,
+      "max_offset_m": 0.008779101073741913,
+      "hair": {
+        "strands": 1199,
+        "contacts": 3049571,
+        "max_displacement": 0.00940571166574955,
+        "rms_mm": 0.08202366926717834
+      }
+    },
+    "Junior": {
+      "nodes": 4992,
+      "panels": 11,
+      "inter_panel": 76563.0,
+      "shell_lining": 556538.0,
+      "body": 395829.0,
+      "max_offset_m": 0.010254803113639355,
+      "hair": {
+        "strands": 275,
+        "contacts": 40789,
+        "max_displacement": 0.007253917865455151,
+        "rms_mm": 0.014826001470000603
+      }
+    },
+    "Senior": {
+      "nodes": 5374,
+      "panels": 19,
+      "inter_panel": 91938.0,
+      "shell_lining": 554255.0,
+      "body": 397277.0,
+      "max_offset_m": 0.009428957477211952,
+      "hair": {
+        "strands": 275,
+        "contacts": 32651,
+        "max_displacement": 0.007274983916431665,
+        "rms_mm": 0.015077745755595121
+      }
+    },
+    "Bob": {
+      "nodes": 4880,
+      "panels": 10,
+      "inter_panel": 72354.0,
+      "shell_lining": 536128.0,
+      "body": 382883.0,
+      "max_offset_m": 0.017372222617268562,
+      "hair": {
+        "strands": 275,
+        "contacts": 34684,
+        "max_displacement": 0.007217531558126211,
+        "rms_mm": 0.015873326735720727
+      }
+    },
+    "Pony": {
+      "nodes": 4880,
+      "panels": 10,
+      "inter_panel": 74013.0,
+      "shell_lining": 537853.0,
+      "body": 385891.0,
+      "max_offset_m": 0.016795728355646133,
+      "hair": {
+        "strands": 275,
+        "contacts": 47056,
+        "max_displacement": 0.007432050071656704,
+        "rms_mm": 0.0138099316833098
+      }
+    }
+  },
+  "28d": {
+    "Lead": {
+      "nodes": 5374,
+      "panels": 19,
+      "inter_panel": 84909.0,
+      "shell_lining": 448511.0,
+      "body": 273611.0,
+      "max_offset_m": 0.009514864534139633,
+      "hair": {
+        "strands": 1199,
+        "contacts": 4119754,
+        "max_displacement": 0.009500850923359394,
+        "rms_mm": 0.08297296914040068
+      }
+    },
+    "Junior": {
+      "nodes": 4992,
+      "panels": 11,
+      "inter_panel": 81291.0,
+      "shell_lining": 355366.0,
+      "body": 186039.0,
+      "max_offset_m": 0.00909850001335144,
+      "hair": {
+        "strands": 275,
+        "contacts": 56241,
+        "max_displacement": 0.007177537772804499,
+        "rms_mm": 0.011580913011874474
+      }
+    },
+    "Senior": {
+      "nodes": 5374,
+      "panels": 19,
+      "inter_panel": 114285.0,
+      "shell_lining": 353903.0,
+      "body": 168802.0,
+      "max_offset_m": 0.00923395249992609,
+      "hair": {
+        "strands": 275,
+        "contacts": 45217,
+        "max_displacement": 0.00733343418687582,
+        "rms_mm": 0.015130545511775373
+      }
+    },
+    "Bob": {
+      "nodes": 4880,
+      "panels": 10,
+      "inter_panel": 66652.0,
+      "shell_lining": 478663.0,
+      "body": 262880.0,
+      "max_offset_m": 0.009015744552016258,
+      "hair": {
+        "strands": 275,
+        "contacts": 51837,
+        "max_displacement": 0.007248671259731054,
+        "rms_mm": 0.020283656781662506
+      }
+    },
+    "Pony": {
+      "nodes": 4880,
+      "panels": 10,
+      "inter_panel": 52264.0,
+      "shell_lining": 503108.0,
+      "body": 261365.0,
+      "max_offset_m": 0.010398633778095245,
+      "hair": {
+        "strands": 275,
+        "contacts": 71990,
+        "max_displacement": 0.007367033511400223,
+        "rms_mm": 0.01634242197166954
+      }
+    },
+    "Host": {
+      "nodes": 4880,
+      "panels": 10,
+      "inter_panel": 66870.0,
+      "shell_lining": 332557.0,
+      "body": 168348.0,
+      "max_offset_m": 0.009667061269283295,
+      "hair": {
+        "strands": 140,
+        "contacts": 736361,
+        "max_displacement": 0.007678103633224964,
+        "rms_mm": 0.13530009851455863
+      }
+    }
+  },
+  "30b": {
+    "Lead": {
+      "nodes": 5638,
+      "panels": 40,
+      "inter_panel": 101124.0,
+      "shell_lining": 866793.0,
+      "body": 669122.0,
+      "max_offset_m": 0.02474946901202202,
+      "hair": {
+        "strands": 1199,
+        "contacts": 3909665,
+        "max_displacement": 0.010291986167430878,
+        "rms_mm": 0.18594458061647592
+      }
+    }
+  }
+}

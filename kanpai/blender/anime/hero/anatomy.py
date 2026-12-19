@@ -24,14 +24,14 @@ class Pose:
 profile = np.array(
     [
         (-263, 3, -124, -118),
-        (-259, 40, -143, -96),
-        (-247, 71, -160, -49),
-        (-225, 99, -166, 15),
-        (-194, 130, -165, 61),
-        (-160, 151, -161, 99),
-        (-123, 165, -161, 128),
-        (-76, 170, -163, 152),
-        (-34, 169, -163, 170),
+        (-259, 32, -143, -96),
+        (-247, 54, -162, -49),
+        (-225, 85, -169, 15),
+        (-194, 113, -165, 61),
+        (-160, 134, -161, 99),
+        (-123, 150, -161, 128),
+        (-76, 162, -163, 152),
+        (-34, 165, -163, 170),
         (4, 164, -163, 185),
         (55, 166, -174, 192),
         (108, 164, -167, 184),
@@ -59,7 +59,7 @@ def planes(x, z, p):
     y = -13 * g(0, -32, 22, 72) - 33 * g(0, -83, 37, 32) - 21 * g(30, -89, 15, 17)
     y += 6 * g(19, -99, 10, 6) + 4 * g(45, -94, 7, 14) - 7 * g(0, -104, 8, 10)
     y += 10 * g(66, 0, 46, 32) - 9 * g(67, 42, 54, 22)
-    y -= (16 + 11 * p.smile) * g(99, -68 + 21 * p.smile, 53, 45)
+    y -= (14 + 8 * p.smile) * g(99, -68 + 21 * p.smile, 53, 45)
     y -= 7 * g(26, -138, 55, 35) + 5 * g(0, -217, 51, 33)
     y += 5 * g(0, -178, 41, 13) + 2 * g(0, -121, 6, 13)
     y += (0.7 + 3.1 * p.smile) * g(57 - 0.58 * (z + 110), -114, 8, 27)
@@ -90,7 +90,7 @@ def section(z):
 
 def front(x, z, p):
     w, f, b = section(z)
-    return (f + b) / 2 - (b - f) / 2 * np.maximum(0, 1 - (x / w) ** 2) ** 0.385 + planes(x, z, p)
+    return (f + b) / 2 - (b - f) / 2 * np.maximum(0, 1 - (x / w) ** 2) ** 0.42 + planes(x, z, p)
 
 
 def hinge(x, z, p):
@@ -103,7 +103,7 @@ def surface(p):
     w, f, b = section(z)
     x = w * np.sin(angle)
     c = np.cos(angle)
-    y = (b + f) / 2 + (b - f) / 2 * np.where(c > 0, -np.maximum(0, c) ** 0.77, -c)
+    y = (b + f) / 2 + (b - f) / 2 * np.where(c > 0, -np.maximum(0, c) ** 0.84, -c)
     y += planes(x, z, p) * np.clip(c * 3, 0, 1)
     h = hinge(x, z, p) * np.clip(-y * 0.014, 0, 1)
     return np.stack((x, y + 11 * h, z - 26 * h), axis=2)
@@ -143,7 +143,7 @@ def lipborder(p, t):
 
 def lower_face(z):
     # Move the mouth, teeth and chin closer to the eye line together.
-    return z + 0.20 * np.maximum(-z - 39, 0)
+    return z + 0.082 * np.maximum(-z - 39, 0)
 
 
 def shell(p, layout=False):
@@ -270,7 +270,7 @@ def makeup(xyz, tags):
     def tint(mask, c):
         rgb[:] *= 1 - mask[:, None] * (1 - np.array(c))
 
-    tint(spot(103, -53, 56, 38), [1.16, 0.61, 0.72])
+    tint(spot(103, -53, 56, 38), [1.16, 0.69, 0.74])
     tint(spot(0, -80, 44, 43), [1.05, 0.7, 0.72])
     tint(spot(66, 8, 55, 37), [0.84, 0.71, 0.67])
     tint(spot(88, -26, 50, 13), [0.95, 0.85, 0.84])

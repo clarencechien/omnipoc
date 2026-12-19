@@ -1,6 +1,6 @@
 # 乾杯クエスト｜3D 實驗版本索引
 
-本次實驗集中在 `codex/kanpai-native720`。最新的 [四鏡剪輯、全曲、骨架與製作說明](native/) 都在同一個目錄。
+本次實驗集中在 `codex/kanpai-native720`。最新的 [六人造型與場景、四鏡剪輯和關節檢查](atelier/) 與 [前一版原生 720p](native/) 分開保存。
 
 以下 11 個版本已透過 [PR #7](https://github.com/clarencechien/omnipoc/pull/7) 一起合併，點選提交可查看該階段完整的檔案和程式。舊分支名稱留在表中供比對。大型影片及 Blender 工程由 Git LFS 管理。
 

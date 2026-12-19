@@ -2,7 +2,9 @@
 
 ## 乾杯クエスト｜四鏡 3D 動畫
 
-[四鏡連剪 · 20.92 秒](kanpai/blender/anime/native/four.mp4) · [全曲 MV · 3 分 17.60 秒](kanpai/blender/anime/native/mv.mp4) · [同步對照](kanpai/blender/anime/native/compare.mp4) · [骨架檢視](kanpai/blender/anime/native/bones.mp4)
+[新版六人與場景](kanpai/blender/anime/atelier/README.md) · [四鏡連剪](kanpai/blender/anime/atelier/four.mp4) · [全曲 MV](kanpai/blender/anime/atelier/mv.mp4) · [同格對照](kanpai/blender/anime/atelier/compare.mp4) · [關節檢視](kanpai/blender/anime/atelier/bones.mp4) · [六人全身照](kanpai/blender/anime/atelier/cast.jpg) · [GPT Image 參考圖](kanpai/blender/anime/atelier/references/)
+
+上一版　[四鏡連剪 · 20.92 秒](kanpai/blender/anime/native/four.mp4) · [全曲 MV · 3 分 17.60 秒](kanpai/blender/anime/native/mv.mp4) · [同步對照](kanpai/blender/anime/native/compare.mp4) · [骨架檢視](kanpai/blender/anime/native/bones.mp4)
 
 [原生 720p 製作說明](kanpai/blender/anime/native/README.md) · [髮型前後對照](kanpai/blender/anime/native/hair.jpg) · [四鏡劇照](kanpai/blender/anime/native/stills.jpg) · [Blender 工程](kanpai/blender/anime/native/shots/) · [各版提交索引](kanpai/blender/anime/VERSIONS.md)
 

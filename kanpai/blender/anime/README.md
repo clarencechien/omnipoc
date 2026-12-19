@@ -1,6 +1,8 @@
 # 乾杯クエスト｜四鏡角色表演與光影試作
 
-[四鏡連剪 · 20.92 秒](native/four.mp4) · [全曲 MV · 3 分 17.60 秒](native/mv.mp4) · [同步對照](native/compare.mp4) · [骨架檢視](native/bones.mp4)
+[新版六人與場景](atelier/README.md) · [四鏡連剪](atelier/four.mp4) · [全曲 MV](atelier/mv.mp4) · [同格對照](atelier/compare.mp4) · [關節檢視](atelier/bones.mp4) · [六人全身照](atelier/cast.jpg) · [GPT Image 參考圖](atelier/references/)
+
+上一版　[四鏡連剪 · 20.92 秒](native/four.mp4) · [全曲 MV · 3 分 17.60 秒](native/mv.mp4) · [同步對照](native/compare.mp4) · [骨架檢視](native/bones.mp4)
 
 [原生 720p 四鏡](native/)　[髮型前後對照](native/hair.jpg)　[歷次實驗索引](VERSIONS.md)
 

@@ -117,8 +117,55 @@ def edit(work):
     assert not decoder.returncode and not enc.returncode
 
 
+def compare():
+    # Same frame numbers on both sides, with both pictures reduced equally.
+    from bones import FONT
+
+    graph = []
+    for i, label in enumerate(("上一版", "新版人物與場景")):
+        graph.append(
+            f"[{i}:v]scale=800:450:flags=lanczos,setsar=1,pad=800:504:0:54:0x101926,"
+            f"drawtext=fontfile={FONT}:text='{label}':fontsize=23:fontcolor=white:"
+            f"x=(w-text_w)/2:y=13[v{i}]"
+        )
+    graph.append("[v0][v1]hstack=inputs=2:shortest=1[v]")
+    subprocess.run(
+        ff(
+            "-i",
+            D.parent / "native/four.mp4",
+            "-i",
+            D / "four.mp4",
+            "-filter_complex_threads",
+            2,
+            "-filter_complex",
+            ";".join(graph),
+            "-map",
+            "[v]",
+            "-map",
+            "1:a",
+            "-c:v",
+            "libx264",
+            "-threads",
+            3,
+            "-preset",
+            "veryfast",
+            "-crf",
+            16,
+            "-pix_fmt",
+            "yuv420p",
+            "-c:a",
+            "copy",
+            "-movflags",
+            "+faststart",
+            D / "compare.mp4",
+        ),
+        check=True,
+    )
+
+
 if __name__ == "__main__":
     work = Path(sys.argv[1]).resolve()
     sheet(work)
     if "--sheet" not in sys.argv:
         edit(work)
+        compare()

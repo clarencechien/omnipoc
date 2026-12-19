@@ -42,7 +42,17 @@ def report(work):
         )
         if cut == "30b":
             records[cut]["scarf_jacket"] = read(work / "scarf.json")
-    for path, total in [("four", 523), ("bones", 523), ("mv", 4940)]:
+    baseline = read(D.parent / "native/probes.json")
+    for cut, poses in baseline.items():
+        records[cut]["lead_same_frames"] = {
+            f: {
+                "native": original["native"],
+                "atelier": records[cut]["hair_probes"][int(f)]["Strands Lead"],
+            }
+            for f, original in poses.items()
+        }
+    for path, total in [("four", 523), ("bones", 523), ("compare", 523), ("mv", 4940)]:
+        width, height = (1600, 504) if path == "compare" else (1280, 720)
         p = D / (path + ".mp4")
         v = subprocess.check_output(
             ["ffprobe", "-v", "error", "-count_frames", "-show_streams", "-of", "json", str(p)]
@@ -51,8 +61,8 @@ def report(work):
         assert {s["codec_type"] for s in streams} == {"video", "audio"}
         s = next(q for q in streams if q["codec_type"] == "video")
         assert (s["width"], s["height"], s["avg_frame_rate"], int(s["nb_read_frames"])) == (
-            1280,
-            720,
+            width,
+            height,
             "25/1",
             total,
         )

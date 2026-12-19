@@ -1,0 +1,60 @@
+{
+  "source_frames": 150,
+  "actors": {
+    "Lead": {
+      "bones": 49,
+      "hand_bones": 26,
+      "hand_meshes": 30,
+      "skinned": 8
+    }
+  },
+  "max_gap_mm": {
+    "sleeve seam": 0.000224,
+    "neck base": 0.0,
+    "neck tip": 0.000495,
+    "phalanges": 0.000497,
+    "shoulder": 0.0004,
+    "elbow": 0.000492,
+    "wrist": 0.000248,
+    "knee": 0.000722,
+    "ankle": 0.000836,
+    "palm": 0.000268
+  },
+  "degrees": {
+    "Lead.R": {
+      "elbow": [
+        47.915,
+        65.44,
+        3.755
+      ],
+      "knee": [
+        22.71,
+        70.41,
+        12.142
+      ],
+      "free_palm_axis": [
+        6.372,
+        18.667,
+        2.241
+      ]
+    },
+    "Lead.L": {
+      "elbow": [
+        47.914,
+        65.444,
+        3.754
+      ],
+      "knee": [
+        18.94,
+        70.257,
+        13.238
+      ],
+      "free_palm_axis": [
+        5.375,
+        18.206,
+        2.614
+      ]
+    }
+  },
+  "lead_jaw_contacts": {}
+}

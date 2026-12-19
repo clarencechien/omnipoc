@@ -49,7 +49,7 @@ def tuck_neck(s, root):
     write(neck, p.reshape(len(p), -1, 3))
 
 
-def fit(s, who):
+def fit(s, who, *, draft=None):
     if s.name == "28d":
         # Relax sharp creases on the already welded shoulder of the raised arm.
         shoulder = s.objects["Suit " + who].modifiers.new("Sleeve ease", "SMOOTH")
@@ -71,7 +71,7 @@ def fit(s, who):
         o.data.materials[0] = shell
         assign(o, shell)
     p = coords(shirt).reshape(-1, 10, 28, 3)
-    if s.name == "28d" and who in ("Junior", "Bob", "Pony"):
+    if draft is None and s.name == "28d" and who in ("Junior", "Bob", "Pony"):
         # Shoulder facing follows the upper part of the animated sleeve opening.
         for o in r.children:
             if name(o) != "Wool":
@@ -113,6 +113,8 @@ def fit(s, who):
         p[:, :2, :, 1] += fold * np.array([0.106, 0.052])[None, :, None]
         p[:, :2, :, 2] += fold * np.array([0.032, 0.012])[None, :, None]
     p.reshape(len(p), -1, 3)[:, list(locked)] = original.reshape(len(p), -1, 3)[:, list(locked)]
+    if draft is not None:
+        draft(s, who, p)
     write(shirt, p.reshape(len(p), -1, 3))
     for o in list(root.children):
         k = name(o)

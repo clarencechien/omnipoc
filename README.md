@@ -2,9 +2,11 @@
 
 ## 乾杯クエスト｜四鏡 3D 動畫
 
-[六人參考圖對位建模](kanpai/blender/anime/pattern/README.md) · [四鏡連剪 · 20.92 秒](kanpai/blender/anime/pattern/four.mp4) · [與前版同步對照](kanpai/blender/anime/pattern/compare.mp4) · [六人頭像](kanpai/blender/anime/pattern/heads.jpg) · [舉杯全景](kanpai/blender/anime/pattern/cast.jpg)
+[六人三視圖建模](kanpai/blender/anime/turn/README.md) · [四鏡連剪 · 20.92 秒](kanpai/blender/anime/turn/four.mp4) · [與前版同步對照](kanpai/blender/anime/turn/compare.mp4) · [全身三視圖原稿](kanpai/blender/anime/turn/refs/) · [3D 頭像](kanpai/blender/anime/turn/rotation.jpg) · [3D 全身](kanpai/blender/anime/turn/full.jpg) · [舉杯全景](kanpai/blender/anime/turn/cast.jpg)
 
-上一版　[六人造型與場景](kanpai/blender/anime/atelier/README.md) · [四鏡連剪](kanpai/blender/anime/atelier/four.mp4) · [全曲 MV](kanpai/blender/anime/atelier/mv.mp4) · [同格對照](kanpai/blender/anime/atelier/compare.mp4) · [關節檢視](kanpai/blender/anime/atelier/bones.mp4) · [六人全身照](kanpai/blender/anime/atelier/cast.jpg) · [GPT Image 參考圖](kanpai/blender/anime/atelier/references/)
+上一版　[六人參考圖對位建模](kanpai/blender/anime/pattern/README.md) · [四鏡連剪 · 20.92 秒](kanpai/blender/anime/pattern/four.mp4) · [與前版同步對照](kanpai/blender/anime/pattern/compare.mp4) · [六人頭像](kanpai/blender/anime/pattern/heads.jpg) · [舉杯全景](kanpai/blender/anime/pattern/cast.jpg)
+
+Atelier　[六人造型與場景](kanpai/blender/anime/atelier/README.md) · [四鏡連剪](kanpai/blender/anime/atelier/four.mp4) · [全曲 MV](kanpai/blender/anime/atelier/mv.mp4) · [同格對照](kanpai/blender/anime/atelier/compare.mp4) · [關節檢視](kanpai/blender/anime/atelier/bones.mp4) · [六人全身照](kanpai/blender/anime/atelier/cast.jpg) · [GPT Image 參考圖](kanpai/blender/anime/atelier/references/)
 
 原生 720p 初版　[四鏡連剪 · 20.92 秒](kanpai/blender/anime/native/four.mp4) · [全曲 MV · 3 分 17.60 秒](kanpai/blender/anime/native/mv.mp4) · [同步對照](kanpai/blender/anime/native/compare.mp4) · [骨架檢視](kanpai/blender/anime/native/bones.mp4)
 

@@ -58,7 +58,8 @@ def trial(s, dest, worker, tmp):
     dest.unlink()
 
 
-if __name__ == "__main__":
+def main():
+    global work
     p = argparse.ArgumentParser()
     p.add_argument("work", type=Path)
     p.add_argument("cut")
@@ -116,3 +117,7 @@ if __name__ == "__main__":
             ),
             args.cut,
         )
+
+
+if __name__ == "__main__":
+    main()

@@ -31,10 +31,10 @@ def sheet(work):
     result.save(D / "heads.jpg", quality=96, subsampling=0)
 
 
-def edit(work):
+def edit(work, dest=D, previous=PREV, label="參考圖對位建模"):
     manifest = work / "takes.txt"
     manifest.write_text("".join(f"file '{cut}.mp4'\n" for cut in TAKES))
-    movie = D / "four.mp4"
+    movie = dest / "four.mp4"
     ff(
         "-f",
         "concat",
@@ -43,7 +43,7 @@ def edit(work):
         "-i",
         manifest,
         "-i",
-        PREV,
+        previous,
         "-map",
         "0:v",
         "-map",
@@ -55,7 +55,7 @@ def edit(work):
         movie,
     )
     graph = []
-    for i, label in enumerate(("上一版", "參考圖對位建模")):
+    for i, label in enumerate(("上一版", label)):
         graph.append(
             f"[{i}:v]scale=640:360:flags=lanczos,setsar=1,pad=640:408:0:48:0x151723,"
             f"drawtext=fontfile={FONT}:text='{label}':fontsize=21:fontcolor=white:x=(w-text_w)/2:y=11[v{i}]"
@@ -63,7 +63,7 @@ def edit(work):
     graph.append("[v0][v1]hstack=inputs=2:shortest=1[v]")
     ff(
         "-i",
-        PREV,
+        previous,
         "-i",
         movie,
         "-filter_complex",
@@ -86,7 +86,7 @@ def edit(work):
         "yuv420p",
         "-movflags",
         "+faststart",
-        D / "compare.mp4",
+        dest / "compare.mp4",
     )
     ff(
         "-i",
@@ -97,11 +97,11 @@ def edit(work):
         1,
         "-q:v",
         2,
-        D / "cast.jpg",
+        dest / "cast.jpg",
     )
 
 
-def verify(path, w, h):
+def verify(path, w, h, previous=PREV):
     data = json.loads(
         subprocess.check_output(
             ["ffprobe", "-v", "error", "-count_frames", "-show_streams", "-of", "json", str(path)]
@@ -133,12 +133,12 @@ def verify(path, w, h):
             ]
         )
 
-    assert sound(path) == sound(PREV)
+    assert sound(path) == sound(previous)
     ff("-i", path, "-f", "null", "-")
 
 
-def report(work):
-    old = read(BASE / "checks.json")
+def report(work, dest=D, base=BASE):
+    old = read(base / "checks.json")
     records = {}
     for cut in TAKES:
         a, b = BOUNDS[cut]
@@ -161,7 +161,7 @@ def report(work):
                 if len(detail) == 3:
                     probes.setdefault(f, {})[who] = detail[2]
         pairs = {
-            f: dict(atelier=v["atelier"], pattern=probes[int(f)]["Strands Lead"])
+            f: {base.name: v[base.name], dest.name: probes[int(f)]["Strands Lead"]}
             for f, v in old[cut]["lead_same_frames"].items()
         }
         records[cut] = dict(
@@ -172,7 +172,7 @@ def report(work):
             hair_probes=probes,
             lead_same_frames=pairs,
         )
-    for name in ("atelier", "pattern"):
+    for name in (base.name, dest.name):
         print(
             name,
             [
@@ -182,9 +182,9 @@ def report(work):
                 for i in (0, 1)
             ],
         )
-    verify(D / "four.mp4", 1280, 720)
-    verify(D / "compare.mp4", 1280, 408)
-    (D / "checks.json").write_text(json.dumps(records, indent=2) + "\n")
+    verify(dest / "four.mp4", 1280, 720, base / "four.mp4")
+    verify(dest / "compare.mp4", 1280, 408, base / "four.mp4")
+    (dest / "checks.json").write_text(json.dumps(records, indent=2) + "\n")
 
 
 if __name__ == "__main__":

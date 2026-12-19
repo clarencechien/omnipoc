@@ -1,0 +1,84 @@
+{
+  "11": {
+    "frames": 127,
+    "cast": 6,
+    "lining_panels": 30,
+    "hair_guides": 2439,
+    "hair_contacts": 4005412,
+    "jaw_hits": {},
+    "shoulder_seam_mm": 0.00028,
+    "lip_gaps_mm": [
+      0.004,
+      0.006,
+      0.006,
+      0.001
+    ],
+    "blink_mm": 0.0,
+    "hem_motion_mm": [
+      3.5,
+      51.1,
+      33.0
+    ]
+  },
+  "19": {
+    "frames": 118,
+    "cast": 5,
+    "lining_panels": 25,
+    "hair_guides": 2299,
+    "hair_contacts": 3204751,
+    "jaw_hits": {},
+    "shoulder_seam_mm": 0.0003,
+    "lip_gaps_mm": [
+      0.062,
+      0.004,
+      0.018,
+      0.017,
+      0.018,
+      0.034
+    ],
+    "blink_mm": 0.009,
+    "hem_motion_mm": [
+      15.1,
+      24.2,
+      18.3
+    ]
+  },
+  "28d": {
+    "frames": 162,
+    "cast": 6,
+    "lining_panels": 30,
+    "hair_guides": 2439,
+    "hair_contacts": 5081400,
+    "jaw_hits": {},
+    "shoulder_seam_mm": 0.00046,
+    "lip_gaps_mm": [
+      0.031,
+      0.021,
+      0.025,
+      0.016,
+      0.013
+    ],
+    "blink_mm": 0.002,
+    "hem_motion_mm": [
+      67.3,
+      19.0,
+      51.5
+    ]
+  },
+  "30b": {
+    "frames": 150,
+    "cast": 1,
+    "lining_panels": 5,
+    "hair_guides": 1199,
+    "hair_contacts": 3909665,
+    "jaw_hits": {},
+    "shoulder_seam_mm": 0.00044,
+    "lip_gaps_mm": [],
+    "blink_mm": 0.002,
+    "hem_motion_mm": [
+      6308.5,
+      83.5,
+      76.3
+    ]
+  }
+}

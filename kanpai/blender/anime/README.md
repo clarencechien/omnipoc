@@ -1,6 +1,10 @@
 # 乾杯クエスト｜四鏡角色表演與光影試作
 
-[四鏡全身演出與解算說明](reel/)　[四鏡新版](reel/four.mp4)　[全曲新版](reel/mv.mp4)　[分層動畫](reel/layers.mp4)
+[原生 720p 四鏡](native/)　[髮型前後對照](native/hair.jpg)　[歷次實驗索引](VERSIONS.md)
+
+## 全身演出試作
+
+[解算說明](reel/)　[四鏡](reel/four.mp4)　[全曲](reel/mv.mp4)　[分層動畫](reel/layers.mp4)
 
 ![全身新版四鏡](reel/stage.jpg)
 
@@ -20,7 +24,7 @@
 
 ![居酒屋、辦公室、合照、雪夜](board.jpg)
 
-四鏡共 557 格 Blender 動畫。剪輯時依 [MV 切點](../../results/gpt-image/mv/camera.txt) 對齊原曲，短片與全曲版使用相同的 523 格，均為 1920×1080、25 fps。全曲版沿用原 MV 音軌與其餘 32 鏡的動態分鏡圖，四段插入畫面依全曲時間重繪日文與繁中歌詞。對照影片左側取自 `codex/kanpai-feature` 的短片，兩側採用相同的音樂和剪輯節奏。
+四鏡共 557 格 Blender 動畫。剪輯時依 [MV 切點](../../results/gpt-image/mv/camera.txt) 對齊原曲，短片與全曲版使用相同的 523 格，均為 1920×1080、25 fps。全曲版沿用原 MV 音軌與其餘 32 鏡的動態分鏡圖，四段插入畫面依全曲時間重繪日文與繁中歌詞。對照影片左側取自 [caab2381](VERSIONS.md) 的短片，兩側採用相同的音樂和剪輯節奏。
 
 | 場景 | 短片起點 | 全曲起點 | 觀察重點，格號按 Blender 原時間軸 |
 | --- | --- | --- | --- |
@@ -109,7 +113,7 @@ blender -b --python-exit-code 1 -P check_acting.py -- out/models
 blender -b --python-exit-code 1 -P paint.py -- --shots out/models --out out --width 1920 --ss 1.16
 ```
 
-重製同步對照時，從前版分支 `codex/kanpai-feature` 取出已下載 LFS 的 `kanpai-anime.mp4`，兩版切點相同。需要支援 drawtext 的 FFmpeg 和 Noto Sans CJK 字型，可用 `FONT` 指定字型路徑。
+重製同步對照時，從[前版提交 caab2381](VERSIONS.md) 取出已下載 LFS 的 `kanpai-anime.mp4`，兩版切點相同。需要支援 drawtext 的 FFmpeg 和 Noto Sans CJK 字型，可用 `FONT` 指定字型路徑。
 
 ```sh
 sh compare.sh out/previous.mp4 out/kanpai-anime.mp4 out/compare.mp4

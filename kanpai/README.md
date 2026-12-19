@@ -7,6 +7,7 @@
 | `v1/` | 第一輪（12/16，被退件）：歌詞對齊、生圖、生影片、剪接、字幕 |
 | `v2/` | 第二輪（12/17）：Nano Banana 3 分鏡（`nb3.py`、`shot_prompts*.py`）、Omni 生影片（`gen_v2.py`、`jobs.py`）、剪接與字幕（`edit_v2*.py`）、Colab 升頻（`esr.py`、`worker.py`、`runbatch.sh`） |
 | `3d-pilot/` | three.js 灰模試做：道具庫、灰模上色、深度圖、2.5D 視差 |
+| `blender/anime/native/` | [原生 720p 四鏡與全曲](blender/anime/native/) · [3D 實驗版本索引](blender/anime/VERSIONS.md) |
 | `blender/anime/` | [日系 3D 人物與場景](blender/anime/) · [四鏡短片](blender/anime/kanpai-anime.mp4) · [全曲試剪](blender/anime/kanpai-anime-context.mp4) |
 | `blender/full/` | [全片灰模](blender/full/README.md) · [36 個可編輯 Blender 檔](blender/full/shots/) · [分鏡總覽](blender/full/board.jpg)，不需另抓素材 |
 | `blender/` | Blender 灰模：`lib.py`（人物、IK、自動檢查）、`scenes.py`（#11、#17、#19、#20a）、[README](blender/README.md)（工具清單、自動檢查、**灰模精度規格**） |

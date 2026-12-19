@@ -1,0 +1,302 @@
+{
+  "11": {
+    "13": {
+      "before": [
+        127356.0,
+        78142.0,
+        34130.08777753776
+      ],
+      "after": [
+        65427.0,
+        35499.0,
+        17858.436137539917
+      ],
+      "lining_face_pairs": {
+        "Tailoring": 7,
+        "Trouser": 0,
+        "Trouser.001": 0,
+        "Wool": 70,
+        "Wool.001": 68,
+        "Tailoring.001": 7,
+        "Trouser.002": 12,
+        "Trouser.003": 11,
+        "Wool.002": 145,
+        "Wool.003": 127,
+        "Tailoring.002": 14,
+        "Trouser.004": 12,
+        "Trouser.005": 25,
+        "Wool.004": 140,
+        "Wool.005": 94,
+        "Tailoring.003": 7,
+        "Trouser.006": 12,
+        "Trouser.007": 11,
+        "Wool.006": 91,
+        "Wool.007": 133,
+        "Tailoring.004": 12,
+        "Trouser.008": 6,
+        "Trouser.009": 17,
+        "Wool.008": 101,
+        "Wool.009": 102,
+        "Tailoring.005": 14,
+        "Trouser.010": 12,
+        "Trouser.011": 10,
+        "Wool.010": 80,
+        "Wool.011": 99
+      }
+    },
+    "54": {
+      "before": [
+        126583.0,
+        77710.0,
+        33942.79863961146
+      ],
+      "after": [
+        65084.0,
+        35353.0,
+        17798.412736882805
+      ],
+      "lining_face_pairs": {
+        "Tailoring": 4,
+        "Trouser": 0,
+        "Trouser.001": 0,
+        "Wool": 76,
+        "Wool.001": 66,
+        "Tailoring.001": 6,
+        "Trouser.002": 31,
+        "Trouser.003": 46,
+        "Wool.002": 150,
+        "Wool.003": 223,
+        "Tailoring.002": 3,
+        "Trouser.004": 21,
+        "Trouser.005": 43,
+        "Wool.004": 228,
+        "Wool.005": 47,
+        "Tailoring.003": 3,
+        "Trouser.006": 31,
+        "Trouser.007": 41,
+        "Wool.006": 65,
+        "Wool.007": 201,
+        "Tailoring.004": 2,
+        "Trouser.008": 21,
+        "Trouser.009": 47,
+        "Wool.008": 42,
+        "Wool.009": 242,
+        "Tailoring.005": 3,
+        "Trouser.010": 35,
+        "Trouser.011": 42,
+        "Wool.010": 220,
+        "Wool.011": 40
+      }
+    }
+  },
+  "19": {
+    "35": {
+      "before": [
+        128462.0,
+        78069.0,
+        34333.58881026448
+      ],
+      "after": [
+        64875.0,
+        35091.0,
+        17694.467124731746
+      ],
+      "lining_face_pairs": {
+        "Tailoring": 12,
+        "Trouser": 12,
+        "Trouser.001": 14,
+        "Wool": 60,
+        "Wool.001": 123,
+        "Tailoring.001": 8,
+        "Trouser.002": 10,
+        "Trouser.003": 16,
+        "Wool.002": 76,
+        "Wool.003": 69,
+        "Tailoring.002": 7,
+        "Trouser.004": 12,
+        "Trouser.005": 16,
+        "Wool.004": 88,
+        "Wool.005": 84,
+        "Tailoring.003": 9,
+        "Trouser.006": 12,
+        "Trouser.007": 15,
+        "Wool.006": 70,
+        "Wool.007": 72,
+        "Tailoring.004": 7,
+        "Trouser.008": 12,
+        "Trouser.009": 14,
+        "Wool.008": 78,
+        "Wool.009": 73
+      }
+    },
+    "64": {
+      "before": [
+        128558.0,
+        77856.0,
+        34288.08028412855
+      ],
+      "after": [
+        64666.0,
+        35167.0,
+        17697.41164651676
+      ],
+      "lining_face_pairs": {
+        "Tailoring": 13,
+        "Trouser": 12,
+        "Trouser.001": 14,
+        "Wool": 62,
+        "Wool.001": 91,
+        "Tailoring.001": 7,
+        "Trouser.002": 12,
+        "Trouser.003": 12,
+        "Wool.002": 54,
+        "Wool.003": 59,
+        "Tailoring.002": 8,
+        "Trouser.004": 8,
+        "Trouser.005": 17,
+        "Wool.004": 85,
+        "Wool.005": 67,
+        "Tailoring.003": 10,
+        "Trouser.006": 8,
+        "Trouser.007": 17,
+        "Wool.006": 61,
+        "Wool.007": 92,
+        "Tailoring.004": 10,
+        "Trouser.008": 8,
+        "Trouser.009": 17,
+        "Wool.008": 85,
+        "Wool.009": 64
+      }
+    }
+  },
+  "28d": {
+    "64": {
+      "before": [
+        125724.0,
+        76885.0,
+        33640.13006370072
+      ],
+      "after": [
+        64721.0,
+        35044.0,
+        17637.35363639868
+      ],
+      "lining_face_pairs": {
+        "Tailoring": 9,
+        "Trouser": 0,
+        "Trouser.001": 0,
+        "Wool": 112,
+        "Wool.001": 208,
+        "Tailoring.001": 15,
+        "Trouser.002": 0,
+        "Trouser.003": 0,
+        "Wool.002": 94,
+        "Wool.003": 160,
+        "Tailoring.002": 11,
+        "Trouser.004": 0,
+        "Trouser.005": 0,
+        "Wool.004": 97,
+        "Wool.005": 191,
+        "Tailoring.003": 19,
+        "Trouser.006": 0,
+        "Trouser.007": 0,
+        "Wool.006": 173,
+        "Wool.007": 104,
+        "Tailoring.004": 14,
+        "Trouser.008": 0,
+        "Trouser.009": 0,
+        "Wool.008": 225,
+        "Wool.009": 68,
+        "Tailoring.005": 12,
+        "Trouser.010": 0,
+        "Trouser.011": 0,
+        "Wool.010": 179,
+        "Wool.011": 140
+      }
+    },
+    "83": {
+      "before": [
+        125233.0,
+        76684.0,
+        33540.575401843525
+      ],
+      "after": [
+        64342.0,
+        34754.0,
+        17498.8419550081
+      ],
+      "lining_face_pairs": {
+        "Tailoring": 16,
+        "Trouser": 0,
+        "Trouser.001": 0,
+        "Wool": 118,
+        "Wool.001": 193,
+        "Tailoring.001": 10,
+        "Trouser.002": 0,
+        "Trouser.003": 0,
+        "Wool.002": 98,
+        "Wool.003": 170,
+        "Tailoring.002": 14,
+        "Trouser.004": 0,
+        "Trouser.005": 0,
+        "Wool.004": 103,
+        "Wool.005": 197,
+        "Tailoring.003": 17,
+        "Trouser.006": 0,
+        "Trouser.007": 0,
+        "Wool.006": 173,
+        "Wool.007": 116,
+        "Tailoring.004": 14,
+        "Trouser.008": 0,
+        "Trouser.009": 0,
+        "Wool.008": 228,
+        "Wool.009": 65,
+        "Tailoring.005": 15,
+        "Trouser.010": 0,
+        "Trouser.011": 0,
+        "Wool.010": 161,
+        "Wool.011": 130
+      }
+    }
+  },
+  "30b": {
+    "105": {
+      "before": [
+        128944.0,
+        79002.0,
+        34539.24971380294
+      ],
+      "after": [
+        66242.0,
+        35939.0,
+        18077.13603303011
+      ],
+      "lining_face_pairs": {
+        "Tailoring": 9,
+        "Trouser": 0,
+        "Trouser.001": 0,
+        "Wool": 65,
+        "Wool.001": 65
+      }
+    },
+    "129": {
+      "before": [
+        129577.0,
+        78860.0,
+        34647.48305296642
+      ],
+      "after": [
+        66671.0,
+        36427.0,
+        18183.25502305664
+      ],
+      "lining_face_pairs": {
+        "Tailoring": 13,
+        "Trouser": 4,
+        "Trouser.001": 0,
+        "Wool": 64,
+        "Wool.001": 65
+      }
+    }
+  }
+}

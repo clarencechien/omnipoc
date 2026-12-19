@@ -1,23 +1,31 @@
 # omnipoc
 
+## 乾杯クエスト｜四鏡 3D 動畫
+
+[原生 720p 製作說明](kanpai/blender/anime/native/README.md) · [髮型前後對照](kanpai/blender/anime/native/hair.jpg) · [四鏡劇照](kanpai/blender/anime/native/stills.jpg) · [Blender 工程](kanpai/blender/anime/native/shots/) · [各版提交索引](kanpai/blender/anime/VERSIONS.md)
+
+[乾杯專案入口](kanpai/README.md) · [36 鏡灰模](kanpai/blender/full/README.md) · [36 張 GPT Image 原圖](kanpai/results/gpt-image/frames/) · [動態分鏡 MV 與剪輯程式](kanpai/results/gpt-image/mv/README.md)
+
+## 影片生成實測與婚禮微 MV
+
 Google 影片生成 API 實測與婚禮微 MV。總花費 **$31.61**（Gemini $29.21、xAI $2.10、Modal 約 $0.30，截至 2026-11-13）。
 
-**先讀 `REPORT.md` 第 0 節**：場景 → 做法結論表與花費總表。
+**先讀 [REPORT.md](REPORT.md) 第 0 節**：場景 → 做法結論表與花費總表。
 
 ## 文件
-- `docs/wedding-mv-lessons.md` — 婚禮微 MV 的完整製作過程與 lessons learned（先讀這份）
-- `docs/kanpai-mv-lessons.md` — 生日 MV「乾杯クエスト」兩輪製作的 lessons learned：分鏡先對齊、場景總圖、Blender 灰模、Decision 2 檢查、抽卡關卡；腳本在 `kanpai/`
-- `docs/storyboard-wedding.md` — 5 分鐘愛情故事短片的完整分鏡（由 `prompts/wedding/storyboard.yaml` 經 `src/storyboard.py` 產生）
-- `REPORT.md` — 總結、第一部分（Omni 1.2 vs Grok 1.5 盲測）、第二部分（Omni 尋寶開場 S0–S4）
-- `docs/decisions.md` — 決策紀錄與踩坑規則
-- `docs/PLAN-opening.md` — 計劃 v0.3（開場；S0–S4 已執行，S5–S6 未做）
-- `docs/PLAN.md` — 計劃 v0.2（盲測；已執行）+ 市場盤點（第 7 節）
-- `docs/handoff-v0.1.md` — 原始 handoff（其中 Veo 相關實驗已因 Veo 下架作廢）
-- `ledger/spend.jsonl` — 每一筆付費呼叫
+- [docs/wedding-mv-lessons.md](docs/wedding-mv-lessons.md) — 婚禮微 MV 的完整製作過程與 lessons learned（先讀這份）
+- [docs/kanpai-mv-lessons.md](docs/kanpai-mv-lessons.md) — 生日 MV「乾杯クエスト」兩輪製作的 lessons learned：分鏡先對齊、場景總圖、Blender 灰模、Decision 2 檢查、抽卡關卡；腳本在 `kanpai/`
+- [docs/storyboard-wedding.md](docs/storyboard-wedding.md) — 5 分鐘愛情故事短片的完整分鏡（由 `prompts/wedding/storyboard.yaml` 經 `src/storyboard.py` 產生）
+- [REPORT.md](REPORT.md) — 總結、第一部分（Omni 1.2 vs Grok 1.5 盲測）、第二部分（Omni 尋寶開場 S0–S4）
+- [docs/decisions.md](docs/decisions.md) — 決策紀錄與踩坑規則
+- [docs/PLAN-opening.md](docs/PLAN-opening.md) — 計劃 v0.3（開場；S0–S4 已執行，S5–S6 未做）
+- [docs/PLAN.md](docs/PLAN.md) — 計劃 v0.2（盲測；已執行）+ 市場盤點（第 7 節）
+- [docs/handoff-v0.1.md](docs/handoff-v0.1.md) — 原始 handoff（其中 Veo 相關實驗已因 Veo 下架作廢）
+- [ledger/spend.jsonl](ledger/spend.jsonl) — 每一筆付費呼叫
 
 ## 審片頁（純靜態，repo 內或 Artifact 連結）
-- `review/index.html` — 盲測頁（Omni vs Grok）
-- `review/opening/s0/` 定裝圖 · `review/opening/s1s3/` 草稿 · `review/opening/s4/` 定稿
+- [review/index.html](review/index.html) — 盲測頁（Omni vs Grok）
+- [review/opening/s0/](review/opening/s0/) 定裝圖 · [review/opening/s1s3/](review/opening/s1s3/) 草稿 · [review/opening/s4/](review/opening/s4/) 定稿
 
 ## 程式
 ```
@@ -66,6 +74,6 @@ python3 src/spend.py
 ```
 
 ## 接續點
-- **婚禮完整 5 分鐘版**：剩 11 支、100 秒，約 $14（見 `docs/wedding-mv-lessons.md` 第 6 節）。流程見 `docs/storyboard-wedding.md` 第 1 節。
+- **婚禮完整 5 分鐘版**：剩 11 支、100 秒，約 $14（見 [docs/wedding-mv-lessons.md](docs/wedding-mv-lessons.md) 第 6 節）。流程見 [docs/storyboard-wedding.md](docs/storyboard-wedding.md) 第 1 節。
 - **分享**：MV 1080p 上 YouTube（不公開）或放到 playbill 網站的 R2。
 - 尋寶片頭的 S5／S6 仍未做（REPORT.md 第二部分第 4 節）。

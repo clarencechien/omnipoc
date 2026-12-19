@@ -1,5 +1,7 @@
 # 乾杯クエスト（Kanpai Quest）MV：腳本與工具
 
+[四鏡連剪 · 20.92 秒](blender/anime/native/four.mp4) · [全曲 MV · 3 分 17.60 秒](blender/anime/native/mv.mp4) · [同步對照](blender/anime/native/compare.mp4) · [骨架檢視](blender/anime/native/bones.mp4)
+
 這個 MV 做了兩輪，經驗整理在 [docs/kanpai-mv-lessons.md](../docs/kanpai-mv-lessons.md)。這個分支的 [GPT Image 動態分鏡 MV](results/gpt-image/mv/) 以 Git LFS 保存。
 
 | 資料夾 | 內容 |

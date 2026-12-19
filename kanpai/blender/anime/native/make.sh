@@ -22,6 +22,7 @@ run_blender() {
 }
 cuts=(11 19 28d 30b)
 run_blender cycles/check.py "$work/grade"
+run_blender native/drape.py "$work/grade" "$work/grade" --verify
 run_blender native/jaw.py "$work/grade" "${cuts[@]}"
 for cut in "${cuts[@]}"; do
     run_blender native/audit_geometry.py "$work/grade" "$cut"

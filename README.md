@@ -2,6 +2,8 @@
 
 ## 乾杯クエスト｜四鏡 3D 動畫
 
+[四鏡連剪 · 20.92 秒](kanpai/blender/anime/native/four.mp4) · [全曲 MV · 3 分 17.60 秒](kanpai/blender/anime/native/mv.mp4) · [同步對照](kanpai/blender/anime/native/compare.mp4) · [骨架檢視](kanpai/blender/anime/native/bones.mp4)
+
 [原生 720p 製作說明](kanpai/blender/anime/native/README.md) · [髮型前後對照](kanpai/blender/anime/native/hair.jpg) · [四鏡劇照](kanpai/blender/anime/native/stills.jpg) · [Blender 工程](kanpai/blender/anime/native/shots/) · [各版提交索引](kanpai/blender/anime/VERSIONS.md)
 
 [乾杯專案入口](kanpai/README.md) · [36 鏡灰模](kanpai/blender/full/README.md) · [36 張 GPT Image 原圖](kanpai/results/gpt-image/frames/) · [動態分鏡 MV 與剪輯程式](kanpai/results/gpt-image/mv/README.md)

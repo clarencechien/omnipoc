@@ -20,6 +20,10 @@ def collect(work):
         jaw = read(work / "grade" / (cut + "-jaw.json"))
         assert not jaw, (cut, jaw)
         dg["face"]["evaluated_jaw_hits"] = jaw
+        if cut == "30b":
+            scarf = read(work / "grade" / "scarf.json")
+            assert not scarf, (cut, scarf)
+            dg["scarf_jacket_face_pairs"] = scarf
         table = read(work / "grade" / (cut + "-intersections.json"))
         assert len(table) == dg["face"]["frames"] == TAKES[cut][2]
         assert dg["shoulder_seams_mm"] < 0.01 and not dg["face"]["jaw_hits"]

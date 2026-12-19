@@ -15,7 +15,7 @@ from stagecraft import name, points
 from groom720 import smooth
 
 
-def fit(s, output):
+def fit(s, output, verify_only=False):
     parent = s.objects["Lead.Spine"]
     wrap = next(
         o for o in parent.children if name(o) == "Cashmere" and len(o.data.vertices) == 88 * 28
@@ -42,6 +42,21 @@ def fit(s, output):
             pts.extend(p.tolist())
         return BVHTree.FromPolygons(pts, faces)
 
+    if not verify_only:
+        shape_wrap(s, wrap, seq, obstacles)
+    hits = {}
+    for i in range(len(seq)):
+        s.frame_set(i + 1)
+        dg = bpy.context.evaluated_depsgraph_get()
+        pairs = obstacles(dg).overlap(BVHTree.FromPolygons(*evaluated(wrap, dg)))
+        if pairs:
+            hits[i + 1] = len(pairs)
+    print("SCARF", len(seq), len(hits), sum(hits.values()), flush=True)
+    (output / "scarf.json").write_text(json.dumps(hits))
+    s.frame_set(1)
+
+
+def shape_wrap(s, wrap, seq, obstacles):
     # Lift at the shoulders, then project horizontally outwards. A vertical
     # projection alone inverts the bottom pleat at the clavicle.
     v = seq.reshape(-1, 28, 88, 3)
@@ -81,29 +96,17 @@ def fit(s, output):
     ) / 4
     v[:, :, :, :2] = direction * target[:, :, :, None]
     write(wrap, seq)
-    hits = {}
-    for i in range(len(seq)):
-        s.frame_set(i + 1)
-        dg = bpy.context.evaluated_depsgraph_get()
-        pairs = obstacles(dg).overlap(BVHTree.FromPolygons(*evaluated(wrap, dg)))
-        if pairs:
-            hits[i + 1] = len(pairs)
-    print(
-        "DRAPE",
-        round(target.max() * 1000, 2),
-        round(target[:, -1].max() * 1000, 2),
-        len(hits),
-        sum(hits.values()),
-        flush=True,
-    )
-    (output / "scarf.json").write_text(json.dumps(hits))
-    s.frame_set(1)
 
 
 if __name__ == "__main__":
-    src, dst = map(Path, sys.argv[sys.argv.index("--") + 1 :])
+    src, dst, *flags = sys.argv[sys.argv.index("--") + 1 :]
+    src, dst = Path(src), Path(dst)
+    verify = "--verify" in flags
     (dst / "shots").mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.open_mainfile(filepath=str(src.resolve() / "shots" / "30b.blend"), load_ui=False)
-    fit(bpy.context.scene, dst)
-    bpy.context.preferences.filepaths.save_version = 0
-    bpy.ops.wm.save_as_mainfile(filepath=str(dst.resolve() / "shots" / "30b.blend"), compress=True)
+    fit(bpy.context.scene, dst, verify)
+    if not verify:
+        bpy.context.preferences.filepaths.save_version = 0
+        bpy.ops.wm.save_as_mainfile(
+            filepath=str(dst.resolve() / "shots" / "30b.blend"), compress=True
+        )

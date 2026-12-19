@@ -1,5 +1,7 @@
 # 乾杯クエスト｜主角近拍
 
+[最新原生 720p 版](../native/README.md) · [歷次實驗索引](../VERSIONS.md)
+
 [新版四鏡近拍](../ensemble/)　[原速短片](../ensemble/four.mp4)　[左右對照](../ensemble/compare.mp4)　[造型與工程](../ensemble/shots/)
 
 本頁保留上一版居酒屋單鏡與工程。這個分支的造型程式已更新。若要從零重建本頁的舊髮型與臉型，請使用[原提交](https://github.com/clarencechien/omnipoc/tree/d707c277ac1d38c02921f098f2b5e34bbfa91024/kanpai/blender/anime/hero)。

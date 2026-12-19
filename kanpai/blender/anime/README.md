@@ -1,5 +1,7 @@
 # 乾杯クエスト｜四鏡角色表演與光影試作
 
+[四鏡連剪 · 20.92 秒](native/four.mp4) · [全曲 MV · 3 分 17.60 秒](native/mv.mp4) · [同步對照](native/compare.mp4) · [骨架檢視](native/bones.mp4)
+
 [原生 720p 四鏡](native/)　[髮型前後對照](native/hair.jpg)　[歷次實驗索引](VERSIONS.md)
 
 ## 全身演出試作

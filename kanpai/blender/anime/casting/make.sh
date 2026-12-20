@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."
 mkdir -p "$work"
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
 export OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}"
-export MALLOC_CONF="${MALLOC_CONF:-narenas:4,background_thread:true,dirty_decay_ms:1173,muzzy_decay_ms:0}"
+export MALLOC_CONF="${MALLOC_CONF:-narenas:4,background_thread:true,dirty_decay_ms:312,muzzy_decay_ms:0,thp:never,metadata_thp:disabled}"
 threads=${THREADS:-4}
 cast=(Bob Pony Lead Junior Senior Host)
 shots=(11 19 28d 30b)

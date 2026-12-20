@@ -54,7 +54,7 @@ def sections(shot, chunk=40):
         yield range(i * length // count + 1, (i + 1) * length // count + 1)
 
 
-def encode(folder, shot, frames, dest, crf=16.3, bitrate=8100):
+def encode(folder, shot, frames, dest, crf=16.3, bitrate=8800):
     """The encoder sees a constant frame rate and a keyframe at every camera cut."""
     stamps = sorted(set([0] + [j - frames.start for j in CUTS[shot] if j in frames]))
     subprocess.run(
@@ -340,13 +340,13 @@ def main():
     p.add_argument("output", type=Path)
     p.add_argument("--width", type=int, default=1920)
     p.add_argument(
-        "--spp", type=int, nargs=4, default=[10, 10, 10, 14], metavar=("PUB", "OFFICE", "TOAST", "SNOW")
+        "--spp", type=int, nargs=4, default=[8, 8, 8, 12], metavar=("PUB", "OFFICE", "TOAST", "SNOW")
     )
     p.add_argument(
         "--shutter",
         type=float,
         nargs=4,
-        default=[0.0, 0.0, 0.0, 0.0],
+        default=[110.0, 100.0, 110.0, 119.0],
         metavar=("PUB", "OFFICE", "TOAST", "SNOW"),
     )
     p.add_argument("--chunk", type=int, default=40)
@@ -363,7 +363,7 @@ def main():
     )
     p.add_argument("--blender", default="blender")
     p.add_argument("--crf", type=float, default=16.3)
-    p.add_argument("--bitrate", type=int, default=8100)
+    p.add_argument("--bitrate", type=int, default=8800)
     p.add_argument("--parts", type=Path)
     p.add_argument("--redo", action="store_true")
     p.add_argument("--join-only", action="store_true")

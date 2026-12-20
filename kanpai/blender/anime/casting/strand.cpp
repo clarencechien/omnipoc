@@ -259,10 +259,12 @@ extern "C" void follow(int n,int strands,int passes,const hair::V* rest,const ha
         for(int i=r.begin;i<r.end;++i){
             target[i]=x[i]=rest[i]+offset[guide[i]];
             id[i]=k;
-            // The first vertex can settle inside the root follicle in
-            // the bind pass. The ponytail starts at a compressible elastic
-            // band, not the scalp. Only the hair inside it can slide.
-            w[i]=i==r.begin? (passes>20?.057f:elastic[k]):sat(.5f*(i-r.begin));
+            // Let the root settle at bind time. A tiny compliance at
+            // playback lets adjoining first segments separate even if
+            // their closest points lie right beside the two follicles.
+            // Roots at the ponytail elastic have more freedom to slide.
+            const float root=passes>20 ? .057f : std::max(elastic[k],.0029f);
+            w[i]=i==r.begin ? root : sat(.5f*(i-r.begin));
             if(i>r.begin)l[i]=(target[i]-target[i-1]).norm();
         }
     }

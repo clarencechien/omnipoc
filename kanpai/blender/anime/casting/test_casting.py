@@ -199,6 +199,17 @@ class CuttingRoom(unittest.TestCase):
                 scene.write_bytes(b"moved stool")
                 self.assertNotEqual(original, take_inputs(work, "11"))
 
+    def test_changes_ignore_camera_cuts(self):
+        z = np.zeros((TOTAL, 2, 2), "f")
+        z[32:] = 200.0
+        z[40:43] += 17.0
+        report = verify.continuity(z)
+        self.assertEqual(len(report), 16)
+        self.assertEqual(report["11.1"]["max_luma_step"], 0.0)
+        self.assertEqual(report["11.2"]["max_change_frame"], 41)
+        self.assertEqual(report["11.2"]["max_luma_step"], 17.0)
+        self.assertEqual(report["30b.3"]["frames"][1], TOTAL)
+
     def test_reel_order(self):
         frames = [f"{i:064x}" for i in range(TOTAL)]
         clips = {"A": frames[:21], "B": frames[21:], "master": frames}

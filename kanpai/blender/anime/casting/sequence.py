@@ -27,6 +27,25 @@ def memory():
         return None
 
 
+def compact_pages(ceiling):
+    """Limit fragmentation during heavy sequential BVH rebuilds.
+
+    This opt-out affects only this Blender worker and its child processes.
+    Some Linux / Embree combinations keep large, partially occupied pages
+    while cycling the character buffers. An unsupported option is harmless.
+    """
+    if not (sys.platform.startswith("linux") and ceiling and 0 < ceiling <= 16):
+        return
+    import ctypes as C
+
+    prctl = getattr(C.CDLL(None), "prctl", None)
+    if prctl is not None:
+        set_thp_disable = 41  # PR_SET_THP_DISABLE in linux/prctl.h
+        status = prctl(set_thp_disable, C.c_ulong(1), C.c_ulong(0), C.c_ulong(0), C.c_ulong(0))
+        if not status:
+            print("MEMORY using normal pages in this worker", flush=True)
+
+
 def resident():
     """Include the shared PNG store, exclude page cache. Linux cgroup v2."""
     try:
@@ -169,6 +188,7 @@ def main():
     for option in ["preview", "static-cloth", "static-hair", "proof", "original"]:
         parser.add_argument("--" + option, action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
+    compact_pages(args.ceiling)
     stage = Company(
         args.work.resolve(),
         args.shot,

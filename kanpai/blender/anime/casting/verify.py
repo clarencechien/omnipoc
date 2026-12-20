@@ -283,6 +283,39 @@ def check_order(file, parts):
     return hashlib.sha256(bytes.fromhex("".join(actual))).hexdigest()
 
 
+def continuity(z):
+    """Mark each angle's largest changes for review, excluding genuine hard cuts.
+
+    Luma and adjacent-frame differences use 8-bit grayscale at 192 x 108.
+    A large value can be a fast gesture or a camera move. It is a cue to
+    inspect that edit, not a decision about the quality of the movement.
+    """
+    import numpy as np
+
+    report = {}
+    base = 0
+    for shot, length in DURATIONS.items():
+        starts = CUTS[shot]
+        for angle, (i, j) in enumerate(zip(starts, [*starts[1:], length + 1]), 1):
+            images = z[base + i - 1 : base + j - 1]
+            change = np.abs(np.diff(images, axis=0)).mean(axis=(1, 2))
+            luma = images.mean(axis=(1, 2))
+            steps = np.abs(np.diff(luma))
+            assert len(images) == j - i and change.size > 0
+            report[f"{shot}.{angle}"] = dict(
+                frames=[base + i, base + j - 1],
+                luma_range=[round(float(v), 3) for v in (luma.min(), luma.max())],
+                median_change=round(float(np.median(change)), 3),
+                max_change=round(float(change.max()), 3),
+                max_change_frame=base + i + 1 + int(change.argmax()),
+                max_luma_step=round(float(steps.max()), 3),
+                max_luma_step_frame=base + i + 1 + int(steps.argmax()),
+            )
+        base += length
+    assert base == len(z)
+    return report
+
+
 def movie(file):
     import numpy as np
 
@@ -350,6 +383,7 @@ def movie(file):
         min_stddev=round(float(sd.min()), 3),
         min_frame_difference=round(float(change.min()), 3),
         forced_cut_keys=sum(map(len, CUTS.values())),
+        continuity=continuity(z),
     )
 
 

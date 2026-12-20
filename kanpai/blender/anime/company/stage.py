@@ -129,14 +129,18 @@ def stage(s, models):
         run.gestures.hands(s, rig, who)
         cast[who] = attach(s, who, models)
         print("MOUNTED", s.name, who, flush=True)
+    light_stage(s)
+    s.frame_set(1)
+    return cast
+
+
+def light_stage(s):
     if s.name in ("28d", "11"):
         s.view_settings.exposure -= 0.28
         soft((-0.64, 1.38, 2.23), (0, 0.15, 1.61), 109, (1, 0.58, 0.27), 0.74)
         soft((0.32, -1.48, 1.854), (0, 0.12, 1.52), 33, (1, 0.77, 0.52), 1.44)
     elif s.name == "19":
         soft((1.82, -0.64, 2.23), (0.84, -1.45, 1.16), 92, (1, 0.56, 0.253), 0.86)
-    s.frame_set(1)
-    return cast
 
 
 def expose(s, cast, work, frames):

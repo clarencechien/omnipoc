@@ -1,0 +1,895 @@
+{
+  "shots": {
+    "11": {
+      "source_frames": 127,
+      "output_frames": 116,
+      "actors": {
+        "Host": {
+          ".R": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "closed": true,
+            "max_error_mm": 0.0006
+          },
+          ".L": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "closed": true,
+            "max_error_mm": 0.0007
+          },
+          "shoulder_lift_mm": 15.27,
+          "torso_gravity_mm": 35.39,
+          "leg.R": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "leg.L": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.R": {
+            "twist_deg": 10.92,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.L": {
+            "twist_deg": 6.66,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          }
+        },
+        "Lead": {
+          ".R": {
+            "mode": "grip",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "before_mm": 2.393,
+            "after_mm": 0.42,
+            "pad_min_mm": [
+              0.42,
+              0.42,
+              0.42,
+              0.42,
+              0.42
+            ],
+            "closed": true,
+            "max_error_mm": 0.0005
+          },
+          ".L": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "closed": true,
+            "max_error_mm": 0.0004
+          },
+          "shoulder_lift_mm": 61.56,
+          "torso_gravity_mm": 32.07,
+          "leg.R": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "leg.L": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.R": {
+            "twist_deg": 31.95,
+            "cuff_setback_mm": 82.0,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.L": {
+            "twist_deg": 5.97,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          }
+        },
+        "Junior": {
+          ".R": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "closed": true,
+            "max_error_mm": 0.0003
+          },
+          ".L": {
+            "mode": "grip",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "before_mm": 2.407,
+            "after_mm": 0.42,
+            "pad_min_mm": [
+              0.42,
+              0.42,
+              0.42,
+              0.42,
+              0.42
+            ],
+            "closed": true,
+            "max_error_mm": 0.0004
+          },
+          "shoulder_lift_mm": 75.97,
+          "torso_gravity_mm": 33.82,
+          "leg.R": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "leg.L": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.R": {
+            "twist_deg": 4.92,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.L": {
+            "twist_deg": 31.95,
+            "cuff_setback_mm": 82.0,
+            "min_outer_gap_mm": 2.2
+          }
+        },
+        "Senior": {
+          ".R": {
+            "mode": "grip",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "before_mm": 1.768,
+            "after_mm": 0.42,
+            "pad_min_mm": [
+              0.42,
+              0.42,
+              0.42,
+              0.42,
+              0.42
+            ],
+            "closed": true,
+            "max_error_mm": 0.0006
+          },
+          ".L": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "closed": true,
+            "max_error_mm": 0.0003
+          },
+          "shoulder_lift_mm": 76.09,
+          "torso_gravity_mm": 31.64,
+          "leg.R": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "leg.L": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.R": {
+            "twist_deg": 31.95,
+            "cuff_setback_mm": 82.0,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.L": {
+            "twist_deg": 8.1,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          }
+        },
+        "Bob": {
+          ".R": {
+            "mode": "grip",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "before_mm": 1.659,
+            "after_mm": 0.42,
+            "pad_min_mm": [
+              0.42,
+              0.42,
+              0.42,
+              0.42,
+              0.42
+            ],
+            "closed": true,
+            "max_error_mm": 0.0004
+          },
+          ".L": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "closed": true,
+            "max_error_mm": 0.0003
+          },
+          "shoulder_lift_mm": 68.4,
+          "torso_gravity_mm": 35.58,
+          "leg.R": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "leg.L": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.R": {
+            "twist_deg": 31.95,
+            "cuff_setback_mm": 82.0,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.L": {
+            "twist_deg": 5.82,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          }
+        },
+        "Pony": {
+          ".R": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "closed": true,
+            "max_error_mm": 0.0004
+          },
+          ".L": {
+            "mode": "grip",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "before_mm": 1.919,
+            "after_mm": 0.42,
+            "pad_min_mm": [
+              0.42,
+              0.615,
+              0.42,
+              0.42,
+              0.42
+            ],
+            "closed": true,
+            "max_error_mm": 0.0005
+          },
+          "shoulder_lift_mm": 68.74,
+          "torso_gravity_mm": 35.14,
+          "leg.R": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "leg.L": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.R": {
+            "twist_deg": 12.72,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.L": {
+            "twist_deg": 31.95,
+            "cuff_setback_mm": 82.0,
+            "min_outer_gap_mm": 2.2
+          }
+        }
+      }
+    },
+    "19": {
+      "source_frames": 118,
+      "output_frames": 116,
+      "actors": {
+        "Bob": {
+          ".R": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "closed": true,
+            "max_error_mm": 0.0004
+          },
+          ".L": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "closed": true,
+            "max_error_mm": 0.0005
+          },
+          "shoulder_lift_mm": 68.71,
+          "torso_gravity_mm": 35.42,
+          "leg.R": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "leg.L": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.R": {
+            "twist_deg": 10.99,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.L": {
+            "twist_deg": 31.95,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          }
+        },
+        "Junior": {
+          "hand_separation_mm": 26.23,
+          ".R": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "key_plane_min_mm": 0.22,
+            "stroke_min_mm": [
+              0.22,
+              0.22,
+              0.22,
+              0.22,
+              16.89
+            ],
+            "closed": true,
+            "max_error_mm": 0.0004
+          },
+          ".L": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "key_plane_min_mm": 0.22,
+            "stroke_min_mm": [
+              0.22,
+              0.22,
+              0.22,
+              0.22,
+              16.84
+            ],
+            "closed": true,
+            "max_error_mm": 0.0004
+          },
+          "shoulder_lift_mm": 27.64,
+          "torso_gravity_mm": 32.71,
+          "leg.R": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "leg.L": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.R": {
+            "twist_deg": 5.69,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.L": {
+            "twist_deg": 4.58,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          }
+        },
+        "Senior": {
+          "hand_separation_mm": 7.88,
+          ".R": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "key_plane_min_mm": 0.22,
+            "stroke_min_mm": [
+              0.22,
+              0.22,
+              0.22,
+              0.22,
+              13.17
+            ],
+            "closed": true,
+            "max_error_mm": 0.0003
+          },
+          ".L": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "key_plane_min_mm": 0.22,
+            "stroke_min_mm": [
+              0.22,
+              0.22,
+              0.22,
+              0.22,
+              13.3
+            ],
+            "closed": true,
+            "max_error_mm": 0.0004
+          },
+          "shoulder_lift_mm": 27.56,
+          "torso_gravity_mm": 32.73,
+          "leg.R": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "leg.L": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.R": {
+            "twist_deg": 4.44,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.L": {
+            "twist_deg": 5.21,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          }
+        },
+        "Pony": {
+          ".R": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "closed": true,
+            "max_error_mm": 0.0004
+          },
+          ".L": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "closed": true,
+            "max_error_mm": 0.0004
+          },
+          "shoulder_lift_mm": 69.34,
+          "torso_gravity_mm": 35.49,
+          "leg.R": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "leg.L": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.R": {
+            "twist_deg": 4.04,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.L": {
+            "twist_deg": 31.95,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          }
+        },
+        "Lead": {
+          "hand_separation_mm": 22.21,
+          ".R": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "key_plane_min_mm": 0.22,
+            "stroke_min_mm": [
+              0.22,
+              0.22,
+              0.22,
+              0.22,
+              15.56
+            ],
+            "closed": true,
+            "max_error_mm": 0.0006
+          },
+          ".L": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "key_plane_min_mm": 0.22,
+            "stroke_min_mm": [
+              0.22,
+              0.22,
+              0.22,
+              0.22,
+              16.05
+            ],
+            "closed": true,
+            "max_error_mm": 0.0004
+          },
+          "shoulder_lift_mm": 27.62,
+          "torso_gravity_mm": 32.71,
+          "leg.R": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "leg.L": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.R": {
+            "twist_deg": 5.94,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.L": {
+            "twist_deg": 6.6,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          }
+        }
+      }
+    },
+    "28d": {
+      "source_frames": 162,
+      "output_frames": 146,
+      "actors": {
+        "Bob": {
+          ".R": {
+            "mode": "grip",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "before_mm": 1.92,
+            "after_mm": 0.42,
+            "pad_min_mm": [
+              0.42,
+              0.684,
+              0.42,
+              0.42,
+              0.42
+            ],
+            "closed": true,
+            "max_error_mm": 0.0006
+          },
+          ".L": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "closed": true,
+            "max_error_mm": 0.0006
+          },
+          "shoulder_lift_mm": 59.85,
+          "torso_gravity_mm": 35.13,
+          "leg.R": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "leg.L": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.R": {
+            "twist_deg": 31.95,
+            "cuff_setback_mm": 82.0,
+            "min_outer_gap_mm": 1.95
+          },
+          "arm.L": {
+            "twist_deg": 18.55,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.01
+          }
+        },
+        "Junior": {
+          ".R": {
+            "mode": "grip",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "before_mm": 2.243,
+            "after_mm": 0.42,
+            "pad_min_mm": [
+              0.42,
+              0.42,
+              0.42,
+              0.42,
+              0.42
+            ],
+            "closed": true,
+            "max_error_mm": 0.0007
+          },
+          ".L": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "closed": true,
+            "max_error_mm": 0.0005
+          },
+          "shoulder_lift_mm": 71.14,
+          "torso_gravity_mm": 30.58,
+          "leg.R": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "leg.L": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.R": {
+            "twist_deg": 24.57,
+            "cuff_setback_mm": 82.0,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.L": {
+            "twist_deg": 13.67,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 0.822
+          }
+        },
+        "Lead": {
+          ".R": {
+            "mode": "grip",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "before_mm": 1.914,
+            "after_mm": 0.42,
+            "pad_min_mm": [
+              0.42,
+              0.42,
+              0.42,
+              0.42,
+              0.42
+            ],
+            "closed": true,
+            "max_error_mm": 0.0006
+          },
+          ".L": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "closed": true,
+            "max_error_mm": 0.0006
+          },
+          "shoulder_lift_mm": 74.59,
+          "torso_gravity_mm": 31.88,
+          "leg.R": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "leg.L": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.R": {
+            "twist_deg": 31.95,
+            "cuff_setback_mm": 82.0,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.L": {
+            "twist_deg": 19.57,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          }
+        },
+        "Senior": {
+          ".R": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "closed": true,
+            "max_error_mm": 0.0005
+          },
+          ".L": {
+            "mode": "grip",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "before_mm": 1.762,
+            "after_mm": 0.42,
+            "pad_min_mm": [
+              0.42,
+              0.486,
+              0.42,
+              0.42,
+              0.42
+            ],
+            "closed": true,
+            "max_error_mm": 0.0007
+          },
+          "shoulder_lift_mm": 60.61,
+          "torso_gravity_mm": 32.95,
+          "leg.R": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "leg.L": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.R": {
+            "twist_deg": 17.71,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.L": {
+            "twist_deg": 31.95,
+            "cuff_setback_mm": 82.0,
+            "min_outer_gap_mm": 2.2
+          }
+        },
+        "Pony": {
+          ".R": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "closed": true,
+            "max_error_mm": 0.001
+          },
+          ".L": {
+            "mode": "grip",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "before_mm": 1.999,
+            "after_mm": 0.42,
+            "pad_min_mm": [
+              0.42,
+              0.958,
+              0.42,
+              0.42,
+              0.42
+            ],
+            "closed": true,
+            "max_error_mm": 0.0009
+          },
+          "shoulder_lift_mm": 74.62,
+          "torso_gravity_mm": 34.86,
+          "leg.R": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "leg.L": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.R": {
+            "twist_deg": 13.09,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.L": {
+            "twist_deg": 31.95,
+            "cuff_setback_mm": 82.0,
+            "min_outer_gap_mm": 2.2
+          }
+        },
+        "Host": {
+          ".R": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "closed": true,
+            "max_error_mm": 0.0005
+          },
+          ".L": {
+            "mode": "grip",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "before_mm": 2.342,
+            "after_mm": 0.42,
+            "pad_min_mm": [
+              0.42,
+              1.015,
+              0.42,
+              0.42,
+              0.42
+            ],
+            "closed": true,
+            "max_error_mm": 0.0006
+          },
+          "shoulder_lift_mm": 62.57,
+          "torso_gravity_mm": 37.11,
+          "leg.R": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "leg.L": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.R": {
+            "twist_deg": 19.82,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 1.025
+          },
+          "arm.L": {
+            "twist_deg": 25.48,
+            "cuff_setback_mm": 82.0,
+            "min_outer_gap_mm": 1.086
+          }
+        }
+      }
+    },
+    "30b": {
+      "source_frames": 150,
+      "output_frames": 145,
+      "actors": {
+        "Lead": {
+          ".R": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "closed": true,
+            "max_error_mm": 0.0003
+          },
+          ".L": {
+            "mode": "free",
+            "bones": 19,
+            "skin_vertices": 1680,
+            "closed": true,
+            "max_error_mm": 0.0003
+          },
+          "shoulder_lift_mm": 2.49,
+          "torso_gravity_mm": 32.32,
+          "leg.R": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "leg.L": {
+            "twist_deg": 0,
+            "cuff_setback_mm": null,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.R": {
+            "twist_deg": 31.95,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          },
+          "arm.L": {
+            "twist_deg": 31.95,
+            "cuff_setback_mm": 27.0,
+            "min_outer_gap_mm": 2.2
+          }
+        }
+      }
+    }
+  },
+  "studio_right_hand_overlap": {
+    "1": {
+      "finger_handle_pairs": 0,
+      "finger_glass_pairs": 0
+    },
+    "32": {
+      "finger_handle_pairs": 0,
+      "finger_glass_pairs": 0
+    },
+    "54": {
+      "finger_handle_pairs": 0,
+      "finger_glass_pairs": 0
+    },
+    "64": {
+      "finger_handle_pairs": 0,
+      "finger_glass_pairs": 0
+    },
+    "81": {
+      "finger_handle_pairs": 0,
+      "finger_glass_pairs": 0
+    },
+    "120": {
+      "finger_handle_pairs": 0,
+      "finger_glass_pairs": 0
+    },
+    "162": {
+      "finger_handle_pairs": 0,
+      "finger_glass_pairs": 0
+    }
+  },
+  "fps": 25,
+  "frames": 523,
+  "audio_matches_company": true
+}

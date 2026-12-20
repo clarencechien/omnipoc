@@ -1,5 +1,7 @@
 # 乾杯クエスト｜六人頭模與演唱四鏡
 
+[下一版沿用這六份頭模，更新手部、身體、肩頸與服裝](../physique/README.md)
+
 [播放四鏡](four.mp4) · [與上一版同步對照](compare.mp4) · [原稿、新舊模型與轉面](faces.jpg) · [六份 Blender 工程](heads/) · [檢查結果](checks.json)
 
 ![居酒屋六人舉杯](cast.jpg)

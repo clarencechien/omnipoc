@@ -2,7 +2,7 @@
 
 [六秒影片](turntable.mp4) · [Blender 工程](Lead.blend) · [原稿](../turn/refs/Lead.png) · [眼瞼、笑容與灰模](acting.jpg) · [量測資料](contours.json)
 
-這是獨立的主角造型測試，涵蓋頭部、脖子與西裝領口。[六人四鏡](four.mp4)沿用原先的動畫角色。新版還沒接到全身骨架。
+這是獨立的主角造型測試，涵蓋頭部、脖子與西裝領口。[六人四鏡](four.mp4)沿用原先的動畫角色。後續的[六人演唱版](../company/)已將新頭模接到全身骨架。
 
 ![左為 GPT Image 三視圖，中為上版，右為新版](match.jpg)
 

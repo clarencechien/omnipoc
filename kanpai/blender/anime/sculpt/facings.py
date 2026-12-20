@@ -1,10 +1,10 @@
-def finish(s, who):
+def finish(s, who, *, groom=True):
     suit = s.objects["Suit " + who]
     m = suit.modifiers.new("Turned edges", "SOLIDIFY")
     m.offset = -0.48
     m.thickness = {"Bob": 0.0027, "Pony": 0.0041, "Host": 0.0048}.get(who, 0.0054)
     m.use_rim = True
-    relief(s, who)
+    relief(s, who, groom=groom)
 
 
 from math import pi
@@ -18,7 +18,7 @@ from woven import FABRIC
 
 # Row stations correspond to the measured postures in woven.FABRIC.
 # Each yoke spans two fractional meridians of the animated shirt.
-def relief(s, who):
+def relief(s, who, *, groom=True):
     root = s.objects[who + ".Spine"]
     o = next(o for o in root.children if name(o) == "Tailoring")
     p = coords(o).reshape(-1, 10, 28, 3)
@@ -147,6 +147,8 @@ def relief(s, who):
             0.002,
             False,
         )
+    if not groom:
+        return
     from loft import hairline
 
     hairline(s, who, next(n.image for n in tex.node_tree.nodes if n.type == "TEX_IMAGE"))

@@ -1,8 +1,10 @@
 # 乾杯クエスト｜四鏡角色表演與光影試作
 
-[主角轉面與表情 · 6 秒](sculpt/turntable.mp4) · [原稿與新舊頭模](sculpt/match.jpg) · [Blender 工程與重建說明](sculpt/PORTRAIT.md) · [六人臉部網格與髮流](sculpt/README.md) · [四鏡連剪 · 20.92 秒](sculpt/four.mp4) · [與前版同步對照](sculpt/compare.mp4) · [原稿與兩版臉部對照](sculpt/faces.jpg) · [正側背近拍](sculpt/rotation.jpg) · [六人舉杯](sculpt/cast.jpg)
+[新版六人四鏡 · 20.92 秒](company/four.mp4) · [同格對照](company/compare.mp4) · [原稿、前版和新版六人](company/faces.jpg) · [六人舉杯](company/cast.jpg) · [Blender 頭模、口型和重建](company/README.md)
 
-上一版　[六人三視圖建模](turn/README.md) · [四鏡連剪 · 20.92 秒](turn/four.mp4) · [與前版同步對照](turn/compare.mp4) · [全身三視圖原稿](turn/refs/) · [3D 頭像](turn/rotation.jpg) · [3D 全身](turn/full.jpg) · [舉杯全景](turn/cast.jpg)
+前版頭模與四鏡　[主角轉面與表情 · 6 秒](sculpt/turntable.mp4) · [原稿與新舊頭模](sculpt/match.jpg) · [Blender 工程與重建說明](sculpt/PORTRAIT.md) · [六人臉部網格與髮流](sculpt/README.md) · [四鏡連剪 · 20.92 秒](sculpt/four.mp4) · [與前版同步對照](sculpt/compare.mp4) · [原稿與兩版臉部對照](sculpt/faces.jpg) · [正側背近拍](sculpt/rotation.jpg) · [六人舉杯](sculpt/cast.jpg)
+
+三視圖版　[六人三視圖建模](turn/README.md) · [四鏡連剪 · 20.92 秒](turn/four.mp4) · [與前版同步對照](turn/compare.mp4) · [全身三視圖原稿](turn/refs/) · [3D 頭像](turn/rotation.jpg) · [3D 全身](turn/full.jpg) · [舉杯全景](turn/cast.jpg)
 
 Pattern　[六人參考圖對位建模](pattern/README.md) · [四鏡連剪 · 20.92 秒](pattern/four.mp4) · [與前版同步對照](pattern/compare.mp4) · [六人頭像](pattern/heads.jpg) · [舉杯全景](pattern/cast.jpg)
 

@@ -1,4 +1,4 @@
-"""Standalone Lead portrait, drafted from the head in turn/refs/Lead.png.
+"""Build the standalone Lead portrait or a singing head with --actor.
 
 Coordinates in this file are (front offset, profile column, row) in the
 original 1312 x 1199 turnaround. No image planes, textures or camera drivers.
@@ -19,6 +19,16 @@ from math import pi
 
 out = Path(sys.argv[sys.argv.index("--") + 1])
 out.mkdir(parents=True, exist_ok=True)
+# The standalone Lead study keeps its original build and camera.
+cast_mode = "--actor" in sys.argv
+if cast_mode:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "company"))
+    import actors, mouth
+
+    who = sys.argv[sys.argv.index("--actor") + 1]
+    P = sys.modules[__name__]
+else:
+    who = "Lead"
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 controls = bpy.data.objects.new("Face controls", None)
@@ -29,6 +39,10 @@ for channel, low in [("blink", 0), ("look_x", -1), ("look_up", -1), ("smile", -1
     controls[channel] = 0.0
     controls.id_properties_ui(channel).update(min=float(low), max=1.0, default=0.0)
 
+if cast_mode:
+    for channel in ("jaw", "wide", "round"):
+        controls[channel] = 0.0
+        controls.id_properties_ui(channel).update(min=0.0, max=1.0, default=0.0)
 rng = np.random.default_rng(739)
 
 
@@ -90,7 +104,7 @@ hair_space = False
 
 def world(v):
     x, d, r = v
-    if hair_space:
+    if hair_space and who == "Lead":
         # Correct for crown projection in profile and for the asymmetrical part.
         def sat(x):
             x = min(max(x, 0), 1)
@@ -247,6 +261,10 @@ skull = [
 ]
 
 
+if cast_mode:
+    actors.prepare(P)
+
+
 def smile(x):
     return 191.25 - 2.1 * (x / 23) ** 2 - 3.48 * (x / 25) ** 6
 
@@ -268,6 +286,8 @@ def relief(x, r):
     )
     d -= 2.26 * g(25.35, 185.5, 3.45, 3.75) - 1.06 * g(0, 215, 16, 8.7)
     d -= 0.85 * g(0, 201, 12, 4.6)
+    if cast_mode:
+        d = actors.relief(P, d, g)
     return d
 
 
@@ -298,19 +318,26 @@ def head():
     z = r - 2.2 * smoothstep((r - 191) / 27) * (1 - np.clip(c, 0, 1)) * smoothstep((227.3 - r) / 7.5)
     xx = np.abs(x)
     g = lambda cx, cy, sx, sy: bell(xx - cx, sx) * bell(z - cy, sy) * smoothstep(c / 0.6)
-    tint = blend(color("ffc18c"), color("ff734b"), 0.81 * g(36, 163, 18, 13) + 0.34 * g(0, 173, 12, 10))
+    tint = blend(
+        color(skin_color if cast_mode else "ffc18c"),
+        color("ff734b"),
+        0.81 * g(36, 163, 18, 13) + 0.34 * g(0, 173, 12, 10),
+    )
     tint = blend(tint, color("cf7352"), 0.38 * g(25, 137, 18, 16) + 0.28 * g(6, 176, 4, 2))
     tint = blend(
         tint, color("ef6856"), 0.88 * bell(z - smile(xx), 4.0) * bell(xx, 21) * smoothstep(c / 0.6)
     )
-    panel(
-        "Head / malar pads, philtrum and chin",
-        np.stack([x, d, z], -1),
-        peach,
-        tint=tint,
-        caps=True,
-        smooth=1,
-    )
+    if cast_mode:
+        mouth.cut_face(P, np.stack([x, d, z], -1), tint)
+    else:
+        panel(
+            "Head / malar pads, philtrum and chin",
+            np.stack([x, d, z], -1),
+            peach,
+            tint=tint,
+            caps=True,
+            smooth=1,
+        )
     for s in [-1, 1]:
 
         def trace(x, r, offset=0):
@@ -329,22 +356,26 @@ def head():
             ],
             nostril,
         )
-        oval("Smile corner", trace(24.6, 185.85), (0.88, 0.74, 0.91), crease)
-    line(
-        "Lip seam",
-        [
-            (x, front(x, smile(x)) + 0.37, smile(x), 0.44 + 0.269 * (x / 25) ** 2)
-            for x in np.linspace(-25, 25, 41)
-        ],
-        crease,
-    )
+        if not cast_mode:
+            oval("Smile corner", trace(24.6, 185.85), (0.88, 0.74, 0.91), crease)
+    if not cast_mode:
+        line(
+            "Lip seam",
+            [
+                (x, front(x, smile(x)) + 0.37, smile(x), 0.44 + 0.269 * (x / 25) ** 2)
+                for x in np.linspace(-25, 25, 41)
+            ],
+            crease,
+        )
     # Independent pinna with raised outer helix and inner fold.
     for s in [-1, 1]:
         # Build the bowl and rolled rim in an oblique local frame so the
         # folds survive in profile as well as in the front projection.
         def ear(u, v, h):
             return (
-                s * (57.1 + u * 0.695 + h * 0.71 - v * 0.22) - 1.75,
+                (ear_shift * s if cast_mode else 0)
+                + s * (57.1 + u * 0.695 + h * 0.71 - v * 0.22)
+                - 1.75,
                 625 - u * 0.86 + h * 0.72 + v * 0.19,
                 166 + v,
             )
@@ -393,6 +424,9 @@ head()
 
 def eyes(s):
     eyelids.build(s, (panel, material, color, blend, smoothstep, front, world), controls)
+    if cast_mode and who != "Lead":
+        actors.details(P, s)
+        return
     pts = [
         (9.7, 118, 0.55),
         (12, 115.2, 3),
@@ -472,17 +506,18 @@ def eyes(s):
 
 for s in (-1, 1):
     eyes(s)
-line(
-    "Bridge",
-    [
-        (-6.4, 712.3, 140, 2.2),
-        (-4.3, 713.2, 136.1, 3.14),
-        (0, 713.4, 135.6, 2.72),
-        (4.3, 713.2, 136.1, 3.14),
-        (6.4, 712.3, 140, 2.2),
-    ],
-    frames,
-)
+if who == "Lead":
+    line(
+        "Bridge",
+        [
+            (-6.4, 712.3, 140, 2.2),
+            (-4.3, 713.2, 136.1, 3.14),
+            (0, 713.4, 135.6, 2.72),
+            (4.3, 713.2, 136.1, 3.14),
+            (6.4, 712.3, 140, 2.2),
+        ],
+        frames,
+    )
 
 
 def torso():
@@ -590,7 +625,8 @@ def torso():
     oval("Tie", (0, 682, 299), (10, 5, 31), tie)
 
 
-torso()
+if not cast_mode:
+    torso()
 
 
 def foundation():
@@ -653,7 +689,8 @@ def foundation():
 
 
 hair_space = True
-foundation()
+if who == "Lead":
+    foundation()
 
 
 def unit(v):
@@ -671,6 +708,8 @@ streaks = [
 
 
 # Longitudinal micro-grooves follow the tangent of each lock in UV space.
+if cast_mode:
+    actors.pigment(P)
 for mat in swatches:
     nt = mat.node_tree
     n = nt.nodes.new
@@ -733,7 +772,7 @@ def lock(path, idx, depth=0.61, fibres=12):
     # Uniform cubic B-spline. Repeated end controls anchor the lock at the
     # part and let it taper to a point without a kink at either end.
     arr = np.array([path[0]] * 2 + path + [path[-1]] * 2, float)
-    t = np.linspace(0, len(arr) - 3, 49, endpoint=False)
+    t = np.linspace(0, len(arr) - 3, 33 if cast_mode else 49, endpoint=False)
     i = t.astype(int)
     f = (t - i)[:, None]
     v = (
@@ -757,7 +796,7 @@ def lock(path, idx, depth=0.61, fibres=12):
 
     bundle = panel(
         "Groom / sweep",
-        strand(np.linspace(0, 2 * pi, 48, endpoint=False)[None, :]),
+        strand(np.linspace(0, 2 * pi, 24 if cast_mode else 48, endpoint=False)[None, :]),
         swatches[idx % 6],
         caps=True,
     )
@@ -765,13 +804,16 @@ def lock(path, idx, depth=0.61, fibres=12):
     layer = mesh.uv_layers.new(name="Fibre flow")
     verts = np.empty(len(mesh.loops), np.int32)
     mesh.loops.foreach_get("vertex_index", verts)
-    longitudinal = verts // 48 / 48
-    around = verts % 48 / 48
-    seam = np.flatnonzero(np.tile(np.arange(48) == 47, 48))
+    radial = 24 if cast_mode else 48
+    longitudinal = verts // radial / (len(t) - 1)
+    around = verts % radial / radial
+    seam = np.flatnonzero(np.tile(np.arange(radial) == radial - 1, len(t) - 1))
     around = around.copy()
     ix = (seam[:, None] * 4 + np.arange(4)).ravel()
     around[ix] += around[ix] < 0.2
     layer.data.foreach_set("uv", np.stack([around, longitudinal], 1).astype("f").ravel())
+    if cast_mode:
+        fibres = max(2, fibres // 4)
     for i in range(fibres * 3):
         alpha = (i + rng.uniform(0.18, 0.82)) / (3 * fibres) * 2.88 - 1.44
         q = alpha + phase * rng.uniform(-0.28, 0.28)
@@ -779,12 +821,18 @@ def lock(path, idx, depth=0.61, fibres=12):
         if rng.random() < 0.13:
             vs += n * (rng.uniform(0.12, 1.02) * phase**2)
         wisp(vs[::3], rng.choice([0, 0, 1, 2, 2, 3, 3, 3, 4]), rng.uniform(0.048, 0.135))
-    for i in range(5):
+    for i in range(0 if cast_mode else 5):
         rad = 0.074 + 0.125 * rng.random()
         q = rng.uniform(-1.34, 1.34) + phase * rng.uniform(-0.22, 0.22)
         vs = strand(q, rng.uniform(0.1, 0.37))[:, 0]
         pts = [(*p, abs(np.sin(j * pi / 16)) ** 0.42) for j, p in enumerate(vs[::3])]
         line("Comb", pts, streaks[(i + idx) % 5], rad * 0.85)
+    if cast_mode and who != "Lead":
+        # Tapered secondary strands follow the local surface normal.
+        for q in [-1.1, -0.66, -0.35, 0.12, 0.24, 0.55, 0.91, 1.18]:
+            drift = phase * rng.uniform(-0.4, 0.4)
+            pts = strand(q + drift, rng.uniform(0.5, 1.65))[:, 0]
+            wisp(pts[::2], rng.choice([0, 1, 2, 4]), rng.uniform(0.14, 0.34))
     if fibres > 13:
         for h in range(2):
             pts = [
@@ -792,7 +840,7 @@ def lock(path, idx, depth=0.61, fibres=12):
                 for p, wgt in zip(
                     strand(
                         (0.68 + phase * rng.uniform(-0.4, 0.53)) * (-1) ** h, rng.uniform(1.55, 3.1)
-                    )[::3, 0],
+                    )[:: 2 if cast_mode else 3, 0],
                     np.sin(np.linspace(0, pi, 17)) ** 0.62,
                 )
             ]
@@ -904,7 +952,7 @@ front_locks = [
         (88, 611, 104, 0.1),
     ],
 ]
-for i, p in enumerate(front_locks):
+for i, p in enumerate(front_locks if who == "Lead" else []):
     lock(p, [5, 4, 4, 1, 0, 2, 0, 1, 1, 0, 5, 4][i], 0.57, 27)
 
 # Temple to occiput; layers splay away from the swept part and fold
@@ -1118,7 +1166,7 @@ temple = [
         (18, 596, 214, 0.04),
     ],
 ]
-for s in [-1, 1]:
+for s in ([-1, 1] if who == "Lead" else []):
     for j, path in enumerate(temple):
         lock(
             [
@@ -1252,10 +1300,10 @@ back_locks = [
         (-16, 595, 221, 0.1),
     ],
 ]
-for i, p in enumerate(back_locks):
+for i, p in enumerate(back_locks if who == "Lead" else []):
     lock(p, (i + 1) % 6, 0.55, 15)
 # Overlap the temple layers with light, swept-back curls.
-for side in [-1, 1]:
+for side in ([-1, 1] if who == "Lead" else []):
     for j, path in enumerate(
         [
             [
@@ -1323,58 +1371,62 @@ for side in [-1, 1]:
         ]
     ):
         lock([(side * x, y, z + side * 1.62, w) for x, y, z, w in path], (j + 1) % 6, 0.54, 15)
-for pts in [
-    [(-38, 689, 96, 0.2), (-59, 688, 114, 0.88), (-90, 660, 126, 1.28), (-90, 639, 146, 0.14)],
-    [(-24, 703, 71, 0.2), (-40, 695, 94, 0.64), (-69, 681, 108, 1.01), (-91, 664, 110, 0.3)],
-    [(-21, 705, 73, 0.13), (-29, 707, 94, 0.82), (-44, 693, 123, 0.78), (-63, 670, 137, 0.14)],
-    [(-46, 665, 76, 0.2), (-68, 652, 81, 1.35), (-81, 624, 72, 0.93), (-78, 607, 63, 0.19)],
-    [(-31, 657, 56, 0.2), (-60, 664, 66, 0.86), (-67, 649, 70, 0.71), (-61, 611, 56, 0.14)],
-    [(24, 690, 71, 0.16), (19, 683, 40, 0.77), (1, 670, 26, 0.76), (-22, 660, 24, 0.08)],
-    [(-22, 694, 58, 0.26), (-47, 706, 68, 0.99), (-77, 687, 76, 1.27), (-92, 662, 63, 0.08)],
-    [(-29, 695, 71, 0.15), (-52, 712, 95, 0.86), (-77, 699, 105, 1.21), (-94, 671, 98, 0.21)],
-    [(-46, 684, 93, 0.11), (-71, 685, 113, 1.08), (-87, 667, 132, 0.84), (-91, 654, 149, 0.14)],
-    [(-33, 697, 51, 0.15), (-63, 688, 73, 0.72), (-87, 675, 94, 0.85), (-90, 656, 105, 0.18)],
-    [
-        (24, 688, 77, 0.1),
-        (46, 709, 66, 0.86),
-        (64, 695, 79, 0.94),
-        (87, 667, 109, 0.69),
-        (84, 646, 130, 0.1),
-    ],
-    [(-64, 642, 73, 0.1), (-83, 626, 74, 0.8), (-87, 597, 63, 0.88), (-70, 581, 61, 0.07)],
-    [(-55, 631, 55, 0.12), (-64, 608, 61, 1.21), (-62, 576, 57, 1.03), (-46, 564, 49, 0.17)],
-    [
-        (-19, 691, 30, 0.4),
-        (-48, 679, 54, 0.79),
-        (-69, 669, 66, 0.75),
-        (-85, 655, 69, 0.55),
-        (-89, 641, 61, 0.06),
-    ],
-    [(-23, 670, 29, 0.5), (1, 678, 23, 0.74), (21, 677, 30, 0.55), (34, 670, 57, 0.2)],
-    [(-66, 676, 85, 0.4), (-88, 659, 98, 1), (-96, 642, 117, 0.58), (-93, 632, 130, 0.08)],
-    [(34, 680, 56, 0.2), (52, 674, 53, 0.62), (70, 663, 70, 0.41), (76, 654, 92, 0.08)],
-    [(57, 690, 84, 0.25), (77, 673, 97, 0.65), (88, 654, 115, 0.42), (85, 645, 125, 0.07)],
-    [(-67, 682, 99, 0.6), (-85, 676, 106, 0.76), (-96, 661, 103, 0.49), (-98, 650, 93, 0.09)],
-    [(26, 696, 66, 0.3), (25, 706, 39, 0.54), (5, 696, 26, 0.52), (-12, 689, 21, 0.05)],
-    [(-39, 697, 95, 0.3), (-55, 701, 110, 0.77), (-79, 689, 119, 0.4), (-87, 685, 114, 0.14)],
-]:
-    line("Flyaway", pts, swatches[3], 0.45)
-line(
-    "Fine fringe",
-    [
-        (6, 711, 60, 0.4),
-        (-12, 710, 70, 1),
-        (-21, 708, 94, 1.15),
-        (-33, 705, 119, 0.48),
-        (-55, 693, 128, 0.02),
-    ],
-    swatches[0],
-    0.8,
-)
-
+if who == "Lead":
+    for pts in [
+        [(-38, 689, 96, 0.2), (-59, 688, 114, 0.88), (-90, 660, 126, 1.28), (-90, 639, 146, 0.14)],
+        [(-24, 703, 71, 0.2), (-40, 695, 94, 0.64), (-69, 681, 108, 1.01), (-91, 664, 110, 0.3)],
+        [(-21, 705, 73, 0.13), (-29, 707, 94, 0.82), (-44, 693, 123, 0.78), (-63, 670, 137, 0.14)],
+        [(-46, 665, 76, 0.2), (-68, 652, 81, 1.35), (-81, 624, 72, 0.93), (-78, 607, 63, 0.19)],
+        [(-31, 657, 56, 0.2), (-60, 664, 66, 0.86), (-67, 649, 70, 0.71), (-61, 611, 56, 0.14)],
+        [(24, 690, 71, 0.16), (19, 683, 40, 0.77), (1, 670, 26, 0.76), (-22, 660, 24, 0.08)],
+        [(-22, 694, 58, 0.26), (-47, 706, 68, 0.99), (-77, 687, 76, 1.27), (-92, 662, 63, 0.08)],
+        [(-29, 695, 71, 0.15), (-52, 712, 95, 0.86), (-77, 699, 105, 1.21), (-94, 671, 98, 0.21)],
+        [(-46, 684, 93, 0.11), (-71, 685, 113, 1.08), (-87, 667, 132, 0.84), (-91, 654, 149, 0.14)],
+        [(-33, 697, 51, 0.15), (-63, 688, 73, 0.72), (-87, 675, 94, 0.85), (-90, 656, 105, 0.18)],
+        [
+            (24, 688, 77, 0.1),
+            (46, 709, 66, 0.86),
+            (64, 695, 79, 0.94),
+            (87, 667, 109, 0.69),
+            (84, 646, 130, 0.1),
+        ],
+        [(-64, 642, 73, 0.1), (-83, 626, 74, 0.8), (-87, 597, 63, 0.88), (-70, 581, 61, 0.07)],
+        [(-55, 631, 55, 0.12), (-64, 608, 61, 1.21), (-62, 576, 57, 1.03), (-46, 564, 49, 0.17)],
+        [
+            (-19, 691, 30, 0.4),
+            (-48, 679, 54, 0.79),
+            (-69, 669, 66, 0.75),
+            (-85, 655, 69, 0.55),
+            (-89, 641, 61, 0.06),
+        ],
+        [(-23, 670, 29, 0.5), (1, 678, 23, 0.74), (21, 677, 30, 0.55), (34, 670, 57, 0.2)],
+        [(-66, 676, 85, 0.4), (-88, 659, 98, 1), (-96, 642, 117, 0.58), (-93, 632, 130, 0.08)],
+        [(34, 680, 56, 0.2), (52, 674, 53, 0.62), (70, 663, 70, 0.41), (76, 654, 92, 0.08)],
+        [(57, 690, 84, 0.25), (77, 673, 97, 0.65), (88, 654, 115, 0.42), (85, 645, 125, 0.07)],
+        [(-67, 682, 99, 0.6), (-85, 676, 106, 0.76), (-96, 661, 103, 0.49), (-98, 650, 93, 0.09)],
+        [(26, 696, 66, 0.3), (25, 706, 39, 0.54), (5, 696, 26, 0.52), (-12, 689, 21, 0.05)],
+        [(-39, 697, 95, 0.3), (-55, 701, 110, 0.77), (-79, 689, 119, 0.4), (-87, 685, 114, 0.14)],
+    ]:
+        line("Flyaway", pts, swatches[3], 0.45)
+    line(
+        "Fine fringe",
+        [
+            (6, 711, 60, 0.4),
+            (-12, 710, 70, 1),
+            (-21, 708, 94, 1.15),
+            (-33, 705, 119, 0.48),
+            (-55, 693, 128, 0.02),
+        ],
+        swatches[0],
+        0.8,
+    )
 
 hair_space = False
+if who != "Lead":
+    actors.style(P)
 acting.rig_face(controls)
+if cast_mode:
+    actors.pack(P)
 
 
 def aim(ob, target=(0, 625, 137)):
@@ -1430,6 +1482,8 @@ def view(degrees):
     aim(ob, (0, 625, 133.5))
 
 
+if cast_mode:
+    actors.finish(P)
 view(0)
 bpy.ops.object.select_all(action="DESELECT")
 if "save" in sys.argv:
@@ -1452,7 +1506,7 @@ if "save" in sys.argv:
     axis.animation_data_clear()
     controls.animation_data_clear()
 scene.render.film_transparent = True
-for angle in sys.argv[sys.argv.index("--") + 3 :]:
+for angle in sys.argv[sys.argv.index("--") + (5 if cast_mode else 3) :]:
     if angle in ("save",):
         continue
     controls["blink"] = 1.0 if "b" in angle else 0.5 if "h" in angle else 0.0
@@ -1460,6 +1514,8 @@ for angle in sys.argv[sys.argv.index("--") + 3 :]:
     controls["look_x"] = -0.31 if "s" in angle else 0.39 if "m" in angle else 0.0
     controls["brows"] = 0.53 if "s" in angle else -0.23 if "m" in angle else 0.0
     controls.update_tag()
-    view(int(angle.strip("bhcsm")))
+    if cast_mode:
+        actors.pose(P, angle)
+    view(int(angle.strip("bhcsmau")))
     bpy.context.view_layer.material_override = clay if "c" in angle else None
     render(scene, out / (angle + ".png"))

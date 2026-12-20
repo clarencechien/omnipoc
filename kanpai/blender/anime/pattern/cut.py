@@ -31,7 +31,7 @@ def sheet(work):
     result.save(D / "heads.jpg", quality=96, subsampling=0)
 
 
-def edit(work, dest=D, previous=PREV, label="參考圖對位建模", compare_crf=20):
+def edit(work, dest=D, previous=PREV, label="參考圖對位建模", compare_crf=20, *, cast_frame=46):
     manifest = work / "takes.txt"
     manifest.write_text("".join(f"file '{cut}.mp4'\n" for cut in TAKES))
     movie = dest / "four.mp4"
@@ -88,11 +88,15 @@ def edit(work, dest=D, previous=PREV, label="參考圖對位建模", compare_crf
         "+faststart",
         dest / "compare.mp4",
     )
+    cast_photo(work, dest, cast_frame)
+
+
+def cast_photo(work, dest, frame):
     ff(
         "-i",
         work / "28d.mp4",
         "-vf",
-        "select=eq(n\\,45)",
+        f"select=eq(n\\,{frame-1})",
         "-frames:v",
         1,
         "-q:v",
@@ -176,9 +180,7 @@ def report(work, dest=D, base=BASE):
         print(
             name,
             [
-                sum(
-                    v[name][i] for row in records.values() for v in row["lead_same_frames"].values()
-                )
+                sum(v[name][i] for row in records.values() for v in row["lead_same_frames"].values())
                 for i in (0, 1)
             ],
         )

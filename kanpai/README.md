@@ -1,8 +1,10 @@
 # 乾杯クエスト（Kanpai Quest）MV：腳本與工具
 
-[主角轉面與表情 · 6 秒](blender/anime/sculpt/turntable.mp4) · [原稿與新舊頭模](blender/anime/sculpt/match.jpg) · [Blender 工程與重建說明](blender/anime/sculpt/PORTRAIT.md) · [六人臉部網格與髮流](blender/anime/sculpt/README.md) · [四鏡連剪 · 20.92 秒](blender/anime/sculpt/four.mp4) · [與前版同步對照](blender/anime/sculpt/compare.mp4) · [原稿與兩版臉部對照](blender/anime/sculpt/faces.jpg) · [正側背近拍](blender/anime/sculpt/rotation.jpg) · [六人舉杯](blender/anime/sculpt/cast.jpg)
+[新版六人四鏡 · 20.92 秒](blender/anime/company/four.mp4) · [同格對照](blender/anime/company/compare.mp4) · [原稿、前版和新版六人](blender/anime/company/faces.jpg) · [六人舉杯](blender/anime/company/cast.jpg) · [Blender 頭模、口型和重建](blender/anime/company/README.md)
 
-上一版　[六人三視圖建模](blender/anime/turn/README.md) · [四鏡連剪 · 20.92 秒](blender/anime/turn/four.mp4) · [與前版同步對照](blender/anime/turn/compare.mp4) · [全身三視圖原稿](blender/anime/turn/refs/) · [3D 頭像](blender/anime/turn/rotation.jpg) · [3D 全身](blender/anime/turn/full.jpg) · [舉杯全景](blender/anime/turn/cast.jpg)
+前版頭模與四鏡　[主角轉面與表情 · 6 秒](blender/anime/sculpt/turntable.mp4) · [原稿與新舊頭模](blender/anime/sculpt/match.jpg) · [Blender 工程與重建說明](blender/anime/sculpt/PORTRAIT.md) · [六人臉部網格與髮流](blender/anime/sculpt/README.md) · [四鏡連剪 · 20.92 秒](blender/anime/sculpt/four.mp4) · [與前版同步對照](blender/anime/sculpt/compare.mp4) · [原稿與兩版臉部對照](blender/anime/sculpt/faces.jpg) · [正側背近拍](blender/anime/sculpt/rotation.jpg) · [六人舉杯](blender/anime/sculpt/cast.jpg)
+
+三視圖版　[六人三視圖建模](blender/anime/turn/README.md) · [四鏡連剪 · 20.92 秒](blender/anime/turn/four.mp4) · [與前版同步對照](blender/anime/turn/compare.mp4) · [全身三視圖原稿](blender/anime/turn/refs/) · [3D 頭像](blender/anime/turn/rotation.jpg) · [3D 全身](blender/anime/turn/full.jpg) · [舉杯全景](blender/anime/turn/cast.jpg)
 
 Pattern　[六人參考圖對位建模](blender/anime/pattern/README.md) · [四鏡連剪 · 20.92 秒](blender/anime/pattern/four.mp4) · [與前版同步對照](blender/anime/pattern/compare.mp4) · [六人頭像](blender/anime/pattern/heads.jpg) · [舉杯全景](blender/anime/pattern/cast.jpg)
 

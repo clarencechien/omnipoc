@@ -1,4 +1,4 @@
-"""Globe, limbus, corneal highlights and lid arcs for the Lead portrait.
+"""Globe, limbus, corneal highlights and lid arcs for the portrait rigs.
 
 All surfacing is authored in the same design-space coordinates as portrait.py.
 A Transform on the parent accounts for the angle of the temple. Each globe
@@ -11,13 +11,15 @@ import numpy as np
 
 CX, CY, CZ, R = 24.75, 681.65, 142.88, 18.5
 SLOPE = 0.137
+cast = "Lead"
 
 
 def socket(x, row, skull):
     # Ensure clearance under the opening, with a fat pad at the lateral canthus.
     u = np.abs(x) - CX
     v = row - CZ
-    q = np.hypot(u / 14.3, v / 10.8)
+    room = {"Bob": 1.12, "Pony": 1.11, "Junior": 1.07, "Host": 1.035}.get(cast, 1)
+    q = np.hypot(u / (14.3 * room), v / (10.8 * room))
     a = np.clip((q - 0.97) / 0.39, 0, 1)
     clearance = CY + np.sqrt(np.maximum(0, (R - 1.15) ** 2 - u * u - v * v)) - SLOPE * u
     return skull + (1 - a * a * (3 - 2 * a)) * np.minimum(0, clearance - skull)
@@ -113,13 +115,21 @@ def build(s, kit, controls):
     pigment = blend(amber, color("26110d"), smoothstep((rho - 6.4) / 1.5))
     pigment = blend(pigment, color("0d0606"), 1 - smoothstep((rho - 4.95) / 0.37))
     shell = R + 0.08 + 0.55 * (1 - (rho / 8.2) ** 2)
+    magnification = {"Junior": 1.095, "Bob": 1.154, "Pony": 1.145, "Host": 1.07}.get(cast, 1)
     part = panel(
-        "Iris and pupil." + side, surface(np.arcsin(rho / shell), shell), iris, tint=pigment, smooth=1
+        "Iris and pupil." + side,
+        surface(np.arcsin(rho * magnification / shell), shell),
+        iris,
+        tint=pigment,
+        smooth=1,
     )
     part.parent = eye
     for x, z, size in [(2.78, -3.33, 1.27), (-3.8, 3.7, 0.33)]:
-        rr = np.hypot(x, z)
-        depth = np.sqrt((R + 0.08 + 0.55 * (1 - (rr / 8.2) ** 2)) ** 2 - rr**2)
+        x *= magnification
+        z *= magnification
+        size *= magnification
+        rr = np.hypot(x, z) / magnification
+        depth = np.sqrt((R + 0.08 + 0.55 * (1 - (rr / 8.2) ** 2)) ** 2 - (rr * magnification) ** 2)
         bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10)
         g = bpy.context.object
         g.name = "Catchlight." + side
@@ -134,12 +144,22 @@ def build(s, kit, controls):
     def contours(shut, upper):
         st = np.sin(a)
         ct = np.cos(a)
-        u = 13.55 * ct
+        u = {"Junior": 14.35, "Pony": 14.76, "Bob": 14.85, "Host": 14.1}.get(cast, 13.55) * ct
         line = 1.22 - 0.52 * ct
+        if cast in ("Bob", "Pony"):
+            line -= 1.03 * ct
+        elif cast in ("Senior", "Host"):
+            line += 0.9 * ct
         if upper:
             h = line - st * (9.78 + 1.01 * st + 0.17 * ct)
         else:
             h = line + st * (7.75 - 1.57 * st + 0.3 * ct)
+        height = {"Junior": 1.11, "Bob": 1.235, "Pony": 1.188, "Senior": 0.68, "Host": 0.85}.get(
+            cast, 1
+        )
+        h = line + (h - line) * height
+        if cast == "Senior":
+            h -= 1.15 * st
         h += (line + st * 1.55 - h) * shut
         direction = -1 if upper else 1
         sweep = []
@@ -164,6 +184,8 @@ def build(s, kit, controls):
             if t == 0 and upper:
                 for w in [-0.56, -0.18, 0.4, 1.08, 1.73]:
                     thick = (0.18 + np.maximum(st, 0) ** 0.61 * (1.03 + 0.43 * ct)) * (1 - shut * 0.34)
+                    if cast in ("Bob", "Pony"):
+                        thick *= 1.35 + 0.23 * ct
                     edge.append(
                         np.stack((s * x, d + 0.46 + 0.42 * np.exp(-w * w) * st, r - thick * w), -1)
                     )
@@ -185,3 +207,18 @@ def build(s, kit, controls):
         animated("Upper lid" if upper else "Lower lid", grids, lid, colors[0])
         if upper:
             animated("Lash line", strips, cilia)
+            if cast in ("Pony", "Bob"):
+                # Lash roots are sampled from the *moving* liner. A static
+                # fan at the corner separates from the upper lid in profile.
+                for index in [4, 8, 12, 16]:
+
+                    def plume(strip):
+                        root = strip[2, index]
+                        length = 6.6 - index * 0.15
+                        path = []
+                        for t in [0, 0.17, 0.45, 0.78, 1.0]:
+                            pos = root + np.array([s * length * t, 2.52 * t, -1.77 * t - 2.17 * t * t])
+                            path.append([pos + [0, 0.21, -v * (1.22 - 0.98 * t)] for v in [-1, 0, 1]])
+                        return np.array(path)
+
+                    animated("Outer lash", [plume(strip) for strip in strips], cilia)

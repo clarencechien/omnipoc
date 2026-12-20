@@ -15,6 +15,8 @@ def profile(samples, at):
 
 def fit(s, r, pose, stats, trunk, skinmat, cloth, white, skin):
     who = r.name[4:]
+    if s.get("sewn"):
+        import fabric
     under = {o["under"]: o for o in s.objects if "under" in o}
     build = {"Bob": 0.894, "Pony": 0.913, "Host": 1.07, "Senior": 1.07, "Lead": 0.997, "Junior": 0.984}[
         who
@@ -197,6 +199,10 @@ def fit(s, r, pose, stats, trunk, skinmat, cloth, white, skin):
                     wardrobe.crease(who, u, coat, lining, radial)
             else:
                 coat = source * (1 - k) + coat * k
+            if s.get("sewn"):
+                fabric.leg(
+                    s, who, side, core, radial, lining, coat, stats, u, obj, skinmat, pose, trunk
+                )
         else:
             # Reuse every vertex of the cut armhole. Shape an inset sleeve
             # cap by blending the deltoid arc out to the biceps stations.
@@ -222,12 +228,17 @@ def fit(s, r, pose, stats, trunk, skinmat, cloth, white, skin):
                 for _ in range(3):
                     coat[:, 1:10] = 0.20 * coat[:, :9] + 0.60 * coat[:, 1:10] + 0.20 * coat[:, 2:11]
                 coat[:, 7:9] = 0.73 * coat[:, 7:9] + 0.27 * smooth
+            if s.get("sewn"):
+                fabric.sleeve(s, who, coat, radial, u, phi, bend)
+                fabric.drape(s, who, "arm" + side, core, radial, lining, coat, stats)
             # Set a genuine fabric cuff with rolled ends. The old cuff is
             # hidden, including its circular face cap over the wrist.
             if who in ("Host", "Bob"):
                 # Expose the lower arm under a turned sleeve. The end of
                 # the outer sleeve and its lining travel up the same arc.
                 k = 19 if who == "Host" else 24
+                if s.get("sewn") and who == "Bob":
+                    k = 21
                 part = core[:, k - 2 :].copy()
                 surf("Forearm " + who + side, r, part, skinmat)
                 endring = coat[:, k]
@@ -237,7 +248,11 @@ def fit(s, r, pose, stats, trunk, skinmat, cloth, white, skin):
                     if who == "Host"
                     else np.array([0.047, 0.052, 0.052, 0.052, 0.051, 0.039])
                 )
+                if s.get("sewn") and who == "Bob":
+                    radius = np.array([0.055, 0.061, 0.059, 0.057, 0.055, 0.046])
                 offsets = np.array([-0.05, -0.045, -0.031, -0.003, 0.002, 0.005])
+                if s.get("sewn") and who == "Bob" and s.name == "28d":
+                    offsets += 0.027
                 facing = (
                     x[:, k, None, None]
                     + normal[:, None] * radius[None, :, None, None]

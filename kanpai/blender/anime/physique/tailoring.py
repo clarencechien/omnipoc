@@ -16,6 +16,8 @@ def dress(s, r, p, stats):
     if s.get("human_capture"):
         import wardrobe
 
+        if s.get("sewn"):
+            wardrobe.DYES.update(Bob=(0.66, 0.218, 0.146), Pony=(0.718, 0.312, 0.022))
         cloth = wardrobe.cloth(who)
         dye = wardrobe.DYES[who]
     white = weave("Ivory", (0.89, 0.794, 0.69))
@@ -29,6 +31,10 @@ def dress(s, r, p, stats):
         r["silhouette_fit"] = True
     q = torso.block(s, r, p, shirt, skin, stats)
     limbs.fit(s, r, p, stats, q, skin, cloth, white, skin_matrices(r, p))
+    if s.get("sewn"):
+        import beauty
+
+        beauty.waist(s, r, p, stats, q)
     jacket = s.objects["Suit " + who]
     jacket.modifiers["Press"].render_levels = 2
     edge = jacket.modifiers.new("Faced edge", "SOLIDIFY")

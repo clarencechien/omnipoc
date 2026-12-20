@@ -1,8 +1,10 @@
 # 乾杯クエスト（Kanpai Quest）MV：腳本與工具
 
-[真人動捕版 · 四鏡有聲影片](blender/anime/mocap/four.mp4) · [同步對照](blender/anime/mocap/compare.mp4) · [六人棚拍](blender/anime/mocap/wardrobe.jpg) · [主角身型](blender/anime/mocap/body.jpg) · [上衣與手部](blender/anime/mocap/detail.jpg) · [動捕來源與重建](blender/anime/mocap/README.md)
+[逐指動捕與雙層裁片 · 四鏡有聲影片](blender/anime/stitch/four.mp4) · [兩位女生與設計稿](blender/anime/stitch/design.jpg) · [六人棚拍](blender/anime/stitch/wardrobe.jpg) · [同步對照](blender/anime/stitch/compare.mp4) · [手掌與指節](blender/anime/stitch/hands.jpg) · [平面裁片](blender/anime/stitch/patterns.png) · [動捕來源與重建](blender/anime/stitch/README.md)
 
-前版　[身形與手勢版 · 四鏡有聲影片](blender/anime/silhouette/four.mp4) · [站姿](blender/anime/silhouette/body.jpg) · [手勢](blender/anime/silhouette/hands.jpg) · [原稿對照](blender/anime/silhouette/reference.jpg) · [主角工程](blender/anime/silhouette/Lead.blend) · [六人與檢查說明](blender/anime/silhouette/README.md)
+前版　[真人動捕版 · 四鏡有聲影片](blender/anime/mocap/four.mp4) · [同步對照](blender/anime/mocap/compare.mp4) · [六人棚拍](blender/anime/mocap/wardrobe.jpg) · [主角身型](blender/anime/mocap/body.jpg) · [上衣與手部](blender/anime/mocap/detail.jpg) · [動捕來源與重建](blender/anime/mocap/README.md)
+
+[身形與手勢版 · 四鏡有聲影片](blender/anime/silhouette/four.mp4) · [站姿](blender/anime/silhouette/body.jpg) · [手勢](blender/anime/silhouette/hands.jpg) · [原稿對照](blender/anime/silhouette/reference.jpg) · [主角工程](blender/anime/silhouette/Lead.blend) · [六人與檢查說明](blender/anime/silhouette/README.md)
 
 前版手部與服裝　[四鏡 · 20.92 秒](blender/anime/physique/four.mp4) · [前後對照](blender/anime/physique/compare.mp4) · [五指骨架](blender/anime/physique/hands.jpg) · [打字](blender/anime/physique/keys.jpg) · [肩頸與服裝](blender/anime/physique/body.jpg) · [主角 Blender 工程](blender/anime/physique/Lead.blend) · [六人造型與重建](blender/anime/physique/README.md)
 

@@ -95,6 +95,13 @@ def block(s, r, p, shirt, skin, stats):
     folds = fold + gather + 0.0026 * np.cos(9 * a + idx * 0.36) * gauss(idx - 3.0, 2.4)
     if who == "Bob":
         folds += 0.0042 * gauss(idx - 6.6, 1.6) * np.cos(a * 13)
+    if s.get("sewn") and female:
+        # Ease gathered into the binding at the neckline and the waistband.
+        folds += (
+            (0.009 if who == "Bob" else 0.003)
+            * np.cos(11 * a + 0.31 * idx)
+            * (gauss(idx - 6.35, 1.55) + gauss(idx - 2.86, 0.91))
+        )
     if suit:
         # Allowance for canvas and shoulder pad. Roll the front edges
         # away from the shirt and open a shallow vent at the hem.
@@ -129,11 +136,17 @@ def block(s, r, p, shirt, skin, stats):
         angles = np.asarray(r["lumbar"]).reshape(F, 3)
         influence = np.array([0.68, 0.67, 0.58, 0.39, 0.19, 0.07, 0, 0, 0, 0])[None, :, None, None]
         body -= np.cross(angles[:, None, None], body) * influence
+    if s.get("sewn"):
+        import fabric
+
+        fabric.profile(s, who, body, ct, st)
     collider = surf("Body / rib cage and pelvis " + who, root, body, skin, hidden=True)
     collider["role"] = "deforming body collider"
     softness = np.clip(0.35 + 0.5 * gauss(idx - 2.25, 1.7), 0, 1)[0]
     lining = pbd(body + 0.42 * norm * clearance[..., None], body, norm, softness, 0.00081)
     outer = pbd(body + norm * (clearance + folds)[..., None], lining, norm, softness, 0.00143)
+    if s.get("sewn"):
+        fabric.drape(s, who, "body", body, norm, lining, outer, stats)
     # The armhole boundary is shaped into a rounded opening. Stations
     # inside each hole are unused by the stitched render surface.
     for side in [".L", ".R"]:

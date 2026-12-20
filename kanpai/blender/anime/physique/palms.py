@@ -127,6 +127,11 @@ def make(s, r, pose, side, segments):
         # Local +Z is dorsal in the anatomical hanging-hand frame.
         sign = -sign
     parent = ("Hand" if grip else "Palm") + side
+    tracked = s.get("sewn", False)
+    if tracked:
+        import tracking
+
+        joint_data = tracking.channels(s, who, side, grip, typing)
     ref = pose[parent]
     F = len(ref)
 
@@ -210,6 +215,8 @@ def make(s, r, pose, side, segments):
                 p *= scale
                 if u <= 0:
                     p += wrist * (-u * 78)
+            if tracked:
+                p = tracking.pads(x, z, u, grip, typing, sign, p)
             palm[j, i, k] = vert(p, {note(i): max(0, min(1, u)), parent: 1 - max(0, min(1, u))})
         if j:
             for a, b in zip(perimeter, perimeter[1:] + perimeter[:1]):
@@ -297,6 +304,8 @@ def make(s, r, pose, side, segments):
                 extension = np.clip((-wrist[:, 2] - 0.42) / 0.34, 0, 1)
                 path[:, 1, 0] += 1.45 * sign * extension
                 path[:, 2, 1] += 2.6 * extension
+        if tracked:
+            path = tracking.curves(path, joint_data, digit, sign, grip, typing)
         if typing and not thumb:
             # Different strokes land in turn. Solve distal elevation from
             # the top of the actual keys in world space.
@@ -403,6 +412,8 @@ def make(s, r, pose, side, segments):
                 if fitted:
                     flatten = 0.928 if u < 2.32 else 0.873
                     h = h * (1.0 + 0.068 * (1 if typing else -1) * h)
+                if tracked:
+                    flatten *= tracking.pad_shape(u, h, grip, thumb)
                 v = pts[:, j] + rad * (np.cos(angle) * across[:, j] + h * flatten * up[:, j])
                 new.append(vert(v, mix))
             if 2.38 < u < 3.05:
@@ -422,6 +433,11 @@ def make(s, r, pose, side, segments):
         tips.append((start, len(verts)))
     xyz = np.stack(verts, 1)
     audit = {"mode": "grip" if grip else "free", "bones": 19, "skin_vertices": len(verts)}
+    if tracked:
+        audit["capture"] = "Ultraleap / Generic Hand"
+        audit["local_excursion_deg"] = np.round(
+            np.degrees(np.ptp(joint_data[..., 0], axis=0)), 2
+        ).tolist()
     if typing:
         w = transform(np.array(r.matrix_world) @ ref, xyz * 0.001) * 1000
         # Keep the entire pad above the keyboard between strokes, even

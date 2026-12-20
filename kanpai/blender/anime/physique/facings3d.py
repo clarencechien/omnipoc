@@ -220,7 +220,24 @@ def jacket(p, who, base, white):
         )
         p.panel([(2.17, 1.62, 3.95), (2.22, 1.45, 4.07), (2.46, 1.51, 4.06)], 0.019, welt, side, 0.003)
         p.panel([(2.18, 1.64, 3.95), (2.22, 1.49, 4.02), (2.43, 1.52, 4.07)], 0.022, p.mat, side, 0.004)
-        if not casual:
+        if getattr(p, "cut_collar", False):
+            # Keep the point pressed and narrow. Let the top roll towards the back stand.
+            point = 1.46 if casual else 1.28
+            p.panel(
+                [
+                    (5.13, point, point + 0.022),
+                    (5.23, point - 0.046, point + 0.041),
+                    (5.89, point - 0.32, point + 0.19),
+                    (6.95, 0.64 if casual else 0.51, 1.62),
+                    (7.39, 0.33, 1.71),
+                    (8.04, 0.15, 2.02),
+                ],
+                0.029,
+                white,
+                side,
+                0.0031,
+            )
+        elif not casual:
             p.panel(
                 [
                     (5.27, 1.14, 1.19),
@@ -256,6 +273,11 @@ def surface_details(s, who, root, q, cloth, white, base):
     if s.get("human_capture"):
         root["bespoke"] = True
     p = Pattern(root, q, cloth)
+    p.cut_collar = s.get("sewn") and s.name != "30b"
+    if s.get("sewn") and who in ("Pony", "Bob"):
+        import beauty
+
+        return beauty.trim(p, who, base, cloth, white)
     p.fitted = s.get("silhouette_fit", False)
     if who in ("Lead", "Senior", "Junior"):
         jacket(p, who, base, white)

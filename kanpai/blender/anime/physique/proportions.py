@@ -182,7 +182,7 @@ def collar(who, root, q, ivory, coat):
 
 
 def shoes(s, who):
-    if s.name not in ("28d", "30b") or who in ("Pony", "Bob"):
+    if s.name not in ("28d", "30b") or (who in ("Pony", "Bob") and not s.get("sewn")):
         return
     leather = material(
         "Polished leather " + who,
@@ -201,6 +201,10 @@ def shoes(s, who):
         y = np.array([79, 74, 68, 49, 22, 0, -30, -53, -78, -101, -129, -157, -179, -192, -200, -202])
         width = np.array([4, 22, 35, 44, 48, 49, 48, 46, 50, 54, 55, 51, 43, 33, 17, 4])
         high = np.array([-21, 7, 17, 24, 32, 41, 38, 26, 8, -7, -19, -24, -28, -32, -38, -40])
+        if who in ("Pony", "Bob"):
+            width = width * (0.81 if who == "Bob" else 0.925)
+            y = y * 0.885
+            high = high - 0.19 * (high + 31)
         yaw = -digit * 0.09
         a = np.linspace(0, 2 * np.pi, 24, endpoint=False)[None, :]
 

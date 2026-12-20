@@ -8,7 +8,7 @@ sys.path.insert(0, str(D.parent / "native"))
 import render
 
 
-def movie(work, cut):
+def movie(work, cut, *, crf=15):
     a, b = render.BOUNDS[cut]
     output = render.output
     dst = work / (cut + ".mp4")
@@ -39,7 +39,7 @@ def movie(work, cut):
             "-threads",
             "2",
             "-crf",
-            "15",
+            str(crf),
             "-movflags",
             "+faststart",
             str(scratch),

@@ -67,7 +67,9 @@ def expose(args, cut):
             for g in hair:
                 stats, p = g.frame(s)
                 info[g.o.name] = [len(p) // 11, stats]
-                if f in [1, 13, 35, 54, 64, 83, 105, 129, b - a]:
+                if hasattr(g, "verified"):
+                    info[g.o.name].append(g.verified)
+                elif f in [1, 13, 35, 54, 64, 83, 105, 129, b - a]:
                     info[g.o.name].append(measure(lib, p, g.r))
             output(s, dest, worker, Path(tmp))
             dest.with_suffix(".json").write_text(

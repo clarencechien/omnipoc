@@ -31,7 +31,7 @@ def sheet(work):
     result.save(D / "heads.jpg", quality=96, subsampling=0)
 
 
-def edit(work, dest=D, previous=PREV, label="參考圖對位建模"):
+def edit(work, dest=D, previous=PREV, label="參考圖對位建模", compare_crf=20):
     manifest = work / "takes.txt"
     manifest.write_text("".join(f"file '{cut}.mp4'\n" for cut in TAKES))
     movie = dest / "four.mp4"
@@ -77,7 +77,7 @@ def edit(work, dest=D, previous=PREV, label="參考圖對位建模"):
         "-c:v",
         "libx264",
         "-crf",
-        20,
+        compare_crf,
         "-threads",
         3,
         "-preset",

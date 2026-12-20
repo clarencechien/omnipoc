@@ -14,7 +14,7 @@ def audit(s):
     items = [
         o
         for o in s.objects["Lead.Spine"].children
-        if name(o) in ("Shirt collar", "Lapel", "Silk", "Cashmere") and not o.hide_render
+        if name(o) in ("Shirt collar", "Lapel", "Silk", "Cashmere", "Rolled lapel", "Collar point") and not o.hide_render
     ]
     faces = {}
     hits = {}
@@ -23,7 +23,9 @@ def audit(s):
         ob = o.evaluated_get(dg)
         p = points(ob.data)
         m = np.asarray(ob.matrix_world)
-        if o not in faces:
+        # Angle-limited bevels on the animated facings change their
+        # tessellation. Never reuse the previous frame's indices for them.
+        if o not in faces or any(m.type == "BEVEL" for m in o.modifiers):
             polys = [q.vertices[:] for q in ob.data.polygons]
             if o == head:
                 polys = [q for q in polys if min(p[k, 2] for k in q) < -90]

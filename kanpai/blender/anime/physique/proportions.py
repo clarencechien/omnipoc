@@ -209,6 +209,18 @@ def shoes(s, who):
             z = (top[:, None] + low[:, None]) * 0.5 + 0.5 * (top - low)[:, None] * np.sign(
                 np.cos(a)
             ) * np.abs(np.cos(a)) ** 0.65
+            if s.get("human_capture") and s.name == "28d":
+                # Flatten the supporting edge of the dress shoe.
+                if tag != "Oxford upper":
+                    sn, cs = np.sin(a), np.cos(a)
+                    x = w[:, None] * np.sign(sn) * np.abs(sn) ** 0.44 + digit * 1.5
+                    z = (
+                        0.5 * (top + low)[:, None]
+                        + 0.5 * (top - low)[:, None] * np.sign(cs) * np.abs(cs) ** 0.34
+                    )
+                else:
+                    x *= 1.035
+                    z -= 2
             yy = y[:, None] + 0 * x
             p = np.stack([x + yy * yaw, yy - x * yaw, z], -1) * 0.001
             faces = grid(len(y), 24, True, True)

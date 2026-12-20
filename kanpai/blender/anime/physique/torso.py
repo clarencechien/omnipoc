@@ -121,6 +121,14 @@ def block(s, r, p, shirt, skin, stats):
         import proportions
 
         proportions.trunk(s, who, body, root)
+    if s.get("human_capture"):
+        import wardrobe
+
+        wardrobe.cut(s, who, body, ct, st, lift)
+        # Ease off the upper spine rotation towards the waistband.
+        angles = np.asarray(r["lumbar"]).reshape(F, 3)
+        influence = np.array([0.68, 0.67, 0.58, 0.39, 0.19, 0.07, 0, 0, 0, 0])[None, :, None, None]
+        body -= np.cross(angles[:, None, None], body) * influence
     collider = surf("Body / rib cage and pelvis " + who, root, body, skin, hidden=True)
     collider["role"] = "deforming body collider"
     softness = np.clip(0.35 + 0.5 * gauss(idx - 2.25, 1.7), 0, 1)[0]

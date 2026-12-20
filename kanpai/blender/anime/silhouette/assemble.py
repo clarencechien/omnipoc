@@ -99,8 +99,10 @@ def contacts(data, n):
     return out
 
 
-def inspect(work):
-    report = {"studio": contacts(cut.read(work / "motion.json"), 162), "shots": {}}
+def inspect(work, studio=True):
+    report = {"shots": {}}
+    if studio:
+        report["studio"] = contacts(cut.read(work / "motion.json"), 162)
     for name, (_, _, length) in cut.TAKES.items():
         a, b = cut.BOUNDS[name]
         start, count = cut.timing(name)

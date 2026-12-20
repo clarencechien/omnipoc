@@ -12,6 +12,12 @@ def dress(s, r, p, stats):
     root = s.objects[who + ".Spine"]
     shirt = next(o for o in root.children if name(o) == "Tailoring")
     cloth = weave("Woven " + who, facings3d.DYES[who], 0.13)
+    dye = facings3d.DYES[who]
+    if s.get("human_capture"):
+        import wardrobe
+
+        cloth = wardrobe.cloth(who)
+        dye = wardrobe.DYES[who]
     white = weave("Ivory", (0.89, 0.794, 0.69))
     skin = material(
         "Armature skin",
@@ -36,4 +42,4 @@ def dress(s, r, p, stats):
 
         proportions.collar(who, root, q, white, cloth)
         proportions.shoes(s, who)
-    facings3d.surface_details(s, who, root, q, cloth, white, facings3d.DYES[who])
+    facings3d.surface_details(s, who, root, q, cloth, white, dye)

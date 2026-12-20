@@ -154,6 +154,11 @@ def fit(s, r, pose, stats, trunk, skinmat, cloth, white, skin):
             elif not leg:
                 radius *= proportions.sleeve_scale(who, u)
                 drape = drape * 0.82
+        if s.get("human_capture"):
+            import wardrobe
+
+            if not leg:
+                radius *= wardrobe.CUT[who][-2]
         core = x[:, :, None] + radial * radius[..., None]
         # Soft contact lining and outer drape solve in two steps. Pull the
         # inner elbow in and stretch the opposite seam as the limb bends.
@@ -171,6 +176,8 @@ def fit(s, r, pose, stats, trunk, skinmat, cloth, white, skin):
         folded = amplitude * (0.74 * np.sin(phase) + 0.3 * np.sin(phase * 1.71 + 2 * phi))
         crease = 0.0022 * np.cos(3 * phi + 0.21 * u) + 0.0012 * np.sin(6 * phi - u * 0.09)
         delta = drape + folded + crease - 0.012 * comp
+        if s.get("human_capture") and not leg:
+            wardrobe.elbow(who, u, phi, inside, bend, delta)
         if leg and who == "Bob" and s.name == "28d":
             delta *= 0.29
         lining = pbd(core + radial * (drape * 0.36)[..., None], core, radial, loose, 0.00073)
@@ -186,6 +193,8 @@ def fit(s, r, pose, stats, trunk, skinmat, cloth, white, skin):
             k = sigmoid((u - 5) / 5)[..., None]
             if s.get("silhouette_fit") and s.name in ("28d", "30b"):
                 proportions.trousers(who, coat, lining, radial, x, source, u, bend)
+                if s.get("human_capture") and who in ("Lead", "Junior", "Senior", "Host"):
+                    wardrobe.crease(who, u, coat, lining, radial)
             else:
                 coat = source * (1 - k) + coat * k
         else:
@@ -207,6 +216,12 @@ def fit(s, r, pose, stats, trunk, skinmat, cloth, white, skin):
                 + start * t
                 + np.sin(pi * t) * fullness[:, None, :, None] * outward[:, None]
             )
+            if s.get("human_capture"):
+                # Smooth transition to the biceps with the cut armhole fixed.
+                smooth = coat[:, 7:9].copy()
+                for _ in range(3):
+                    coat[:, 1:10] = 0.20 * coat[:, :9] + 0.60 * coat[:, 1:10] + 0.20 * coat[:, 2:11]
+                coat[:, 7:9] = 0.73 * coat[:, 7:9] + 0.27 * smooth
             # Set a genuine fabric cuff with rolled ends. The old cuff is
             # hidden, including its circular face cap over the wrist.
             if who in ("Host", "Bob"):
@@ -241,6 +256,8 @@ def fit(s, r, pose, stats, trunk, skinmat, cloth, white, skin):
                     axis = -back if grip else fore
                     proportions.end_sleeve(coat, lining, radial, x, axis, who)
                 cuff(r, side, who, coat, cloth, white, axis)
+                if s.get("human_capture") and who in ("Lead", "Junior", "Senior"):
+                    wardrobe.buttons(r, side, coat, axis)
         if not leg and who in ("Host", "Bob") and s.name in ("11", "19"):
             radial = unit(lining - lining.mean(2, keepdims=True))
             gap = ((coat - lining) * radial).sum(-1)

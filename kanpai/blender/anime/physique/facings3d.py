@@ -41,6 +41,14 @@ class Pattern:
             if cloth and cloth.name.startswith("Padded facing") and len(rows) > 4:
                 stations[2:, 1] *= 0.815
                 stations[2:, 2] *= 0.953
+        if self.root.get("bespoke") and cloth:
+            if cloth.name.startswith("Padded facing") and len(rows) > 4:
+                stations[1:, 2] *= 1.08
+                roll *= 1.15
+            if cloth.name.startswith("Ivory") and stations[0, 0] > 5:
+                stations[0:2, 0] -= 0.24
+                stations[:, 2] *= 1.065
+                depth += 0.003
         along = np.linspace(0, len(rows) - 1, 3 * (len(rows) - 1) + 1)
         z, x1, x2 = [np.interp(along, np.arange(len(rows)), k)[:, None] for k in stations.T]
         t = np.linspace(0, 1, steps + 1)
@@ -245,6 +253,8 @@ def jacket(p, who, base, white):
 
 def surface_details(s, who, root, q, cloth, white, base):
     base = np.array(base)
+    if s.get("human_capture"):
+        root["bespoke"] = True
     p = Pattern(root, q, cloth)
     p.fitted = s.get("silhouette_fit", False)
     if who in ("Lead", "Senior", "Junior"):
@@ -318,6 +328,10 @@ def surface_details(s, who, root, q, cloth, white, base):
                 material("Clasp", (0.72, 0.391, 0.096), 0.24),
             )
             p.panel([(0.32, -0.5, 0.5), (1.01, -0.5, 0.5)], 0.023, leather)
+    if s.get("human_capture"):
+        import wardrobe
+
+        wardrobe.detail(p, who)
     p.finish()
 
 

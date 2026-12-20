@@ -2,7 +2,9 @@
 
 ## 乾杯クエスト｜四鏡 3D 動畫
 
-[身形與手勢版 · 四鏡有聲影片](kanpai/blender/anime/silhouette/four.mp4) · [站姿](kanpai/blender/anime/silhouette/body.jpg) · [手勢](kanpai/blender/anime/silhouette/hands.jpg) · [原稿對照](kanpai/blender/anime/silhouette/reference.jpg) · [主角工程](kanpai/blender/anime/silhouette/Lead.blend) · [六人與檢查說明](kanpai/blender/anime/silhouette/README.md)
+[真人動捕版 · 四鏡有聲影片](kanpai/blender/anime/mocap/four.mp4) · [同步對照](kanpai/blender/anime/mocap/compare.mp4) · [六人棚拍](kanpai/blender/anime/mocap/wardrobe.jpg) · [主角身型](kanpai/blender/anime/mocap/body.jpg) · [上衣與手部](kanpai/blender/anime/mocap/detail.jpg) · [動捕來源與重建](kanpai/blender/anime/mocap/README.md)
+
+前版　[身形與手勢版 · 四鏡有聲影片](kanpai/blender/anime/silhouette/four.mp4) · [站姿](kanpai/blender/anime/silhouette/body.jpg) · [手勢](kanpai/blender/anime/silhouette/hands.jpg) · [原稿對照](kanpai/blender/anime/silhouette/reference.jpg) · [主角工程](kanpai/blender/anime/silhouette/Lead.blend) · [六人與檢查說明](kanpai/blender/anime/silhouette/README.md)
 
 [主角舉杯 · 重心與收手調整](kanpai/blender/anime/silhouette/motions/performance.mp4) · [六段現成動作](kanpai/blender/anime/silhouette/motions/actions.mp4) · [動作人偶 Blender 工程](kanpai/blender/anime/silhouette/motions/Actions.blend) · [主角舉杯與原始動作慢放](kanpai/blender/anime/silhouette/motions/compare.mp4) · [GLB 與動作轉移說明](kanpai/blender/anime/silhouette/motions/README.md)
 

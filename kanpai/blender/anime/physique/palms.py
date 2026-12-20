@@ -139,6 +139,13 @@ def make(s, r, pose, side, segments):
     t = np.linspace(0, 1, F)
     pressure = np.exp(-(((t - (0.37 if s.name == "11" else 0.46)) / 0.105) ** 2))
     breath = np.sin(t * 8 + off)
+    if s.get("human_capture"):
+        # Couple the closing grip to changes in wrist speed, and relax
+        # the fingers in order on a free backswing.
+        travel = np.gradient(ref[:, :3, 3], axis=0) * F
+        effort = np.tanh(np.linalg.norm(travel, axis=1) * 0.69)
+        pressure = pressure * 0.69 + effort * 0.31
+        breath = 0.55 * breath + 0.45 * np.tanh(travel[:, 1])
     if grip:
         glass = next(o for o in s.objects[who + ".Hand" + side].children if o.name.startswith("Mug"))
         handle = next(o for o in glass.children if o.name.startswith("Handle"))
@@ -230,6 +237,8 @@ def make(s, r, pose, side, segments):
         first = np.mean([verts[index] for index in mouth], axis=0)
         names = [f'{("Index","Middle","Ring","Little","Thumb")[digit]}.{j+1}' + side for j in range(3)]
         wave = np.sin(t * 10 + off - 0.19 * digit)
+        if s.get("human_capture") and not grip and not typing:
+            wave = 0.48 * wave + 0.52 * np.interp(np.arange(F) - 0.5 * digit, np.arange(F), breath)
         if grip:
             force = pressure * 0.69 - wave * 0.31
             if thumb:
@@ -292,6 +301,8 @@ def make(s, r, pose, side, segments):
             # Different strokes land in turn. Solve distal elevation from
             # the top of the actual keys in world space.
             beat = t * 46 + off + digit * 2.36 + sign * 0.93
+            if s.get("human_capture"):
+                beat += 0.7 * np.sin(8 * t + off) + 0.35 * np.sin(17 * t + sign) + 0.44 * breath
             strike = np.maximum(0, np.cos(beat)) ** 4
             elevation = (np.array(r.matrix_world) @ ref)[:, 2]
             target_z = 761.4 + 13.8 * (1 - strike) + 0.36 * wave

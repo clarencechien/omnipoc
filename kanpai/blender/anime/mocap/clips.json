@@ -1,0 +1,42 @@
+{
+  "02_01": {
+    "description": "walk",
+    "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/data/002/02_01.bvh",
+    "sha256": "cf56db43157acc3d200b3d4215523f54d354a8926bea67e1f6c8031bd335ba7e"
+  },
+  "13_09": {
+    "description": "drink soda",
+    "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/data/013/13_09.bvh",
+    "sha256": "d17eb6e1088323b428486815a8008533f7798aace02cb0df3b02897baf30e8d8"
+  },
+  "14_37": {
+    "description": "drink soda",
+    "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/data/014/14_37.bvh",
+    "sha256": "77ab7b6cb7df11c016da55281fde7e472a2a78a1acdbaa81410cd6efdea8453f"
+  },
+  "18_08": {
+    "description": "conversation A",
+    "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/data/018/18_08.bvh",
+    "sha256": "b57e6ba15cf2bde4e6e4233da53425dde6d91952fb2bff17a89c5fce18a1a0ce"
+  },
+  "19_08": {
+    "description": "conversation B",
+    "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/data/019/19_08.bvh",
+    "sha256": "ec71249b3b3315325a57268e3d26b8b06fc895007573d60b78a9805e3295b845"
+  },
+  "22_13": {
+    "description": "pass soda, drink A",
+    "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/data/022/22_13.bvh",
+    "sha256": "bfc1508f1e38c24320c5225b0b9ec09b02669094f63602f1d60653baf43a6c7e"
+  },
+  "23_13": {
+    "description": "pass soda, drink B",
+    "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/data/023/23_13.bvh",
+    "sha256": "4bb71b972baf70b3c37588a4a7e19f740b88094bfd952d105f869f6ab92c2744"
+  },
+  "79_85": {
+    "description": "typing on a laptop",
+    "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/data/079/79_85.bvh",
+    "sha256": "410a490550951e2d3ff6621bad8797c7fcf88ca67a25f90d3bc3ffee7ae56101"
+  }
+}

@@ -1,6 +1,8 @@
 # 乾杯クエスト（Kanpai Quest）MV：腳本與工具
 
-[新版四鏡 · 20.92 秒](blender/anime/physique/four.mp4) · [前後對照](blender/anime/physique/compare.mp4) · [五指骨架](blender/anime/physique/hands.jpg) · [打字](blender/anime/physique/keys.jpg) · [肩頸與服裝](blender/anime/physique/body.jpg) · [主角 Blender 工程](blender/anime/physique/Lead.blend) · [六人造型與重建](blender/anime/physique/README.md)
+[身形與手勢版 · 四鏡有聲影片](blender/anime/silhouette/four.mp4) · [站姿](blender/anime/silhouette/body.jpg) · [手勢](blender/anime/silhouette/hands.jpg) · [原稿對照](blender/anime/silhouette/reference.jpg) · [主角工程](blender/anime/silhouette/Lead.blend) · [六人與檢查說明](blender/anime/silhouette/README.md)
+
+前版手部與服裝　[四鏡 · 20.92 秒](blender/anime/physique/four.mp4) · [前後對照](blender/anime/physique/compare.mp4) · [五指骨架](blender/anime/physique/hands.jpg) · [打字](blender/anime/physique/keys.jpg) · [肩頸與服裝](blender/anime/physique/body.jpg) · [主角 Blender 工程](blender/anime/physique/Lead.blend) · [六人造型與重建](blender/anime/physique/README.md)
 
 前版頭模與演唱　[六人四鏡 · 20.92 秒](blender/anime/company/four.mp4) · [同格對照](blender/anime/company/compare.mp4) · [原稿、前版和新版六人](blender/anime/company/faces.jpg) · [六人舉杯](blender/anime/company/cast.jpg) · [Blender 頭模、口型和重建](blender/anime/company/README.md)
 

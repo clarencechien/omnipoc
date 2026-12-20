@@ -117,6 +117,10 @@ def block(s, r, p, shirt, skin, stats):
             body[:, :2, :, 2] -= 0.016
     if s.name == "30b":
         body[:, :3] = 0.55 * body[:, :3] + 0.45 * (old[:, :3] - clearance[:, :3, :, None] * norm[:, :3])
+    if s.get("silhouette_fit"):
+        import proportions
+
+        proportions.trunk(s, who, body, root)
     collider = surf("Body / rib cage and pelvis " + who, root, body, skin, hidden=True)
     collider["role"] = "deforming body collider"
     softness = np.clip(0.35 + 0.5 * gauss(idx - 2.25, 1.7), 0, 1)[0]

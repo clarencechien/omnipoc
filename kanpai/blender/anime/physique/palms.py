@@ -119,7 +119,13 @@ def make(s, r, pose, side, segments):
     who = r.name[4:]
     sign = 1 if side == ".R" else -1
     grip = "Digit.5.1" + side in pose
+    fitted = s.get("silhouette_fit", False)
+    if fitted:
+        import dexterity
     typing = s.name == "19" and who in ("Lead", "Senior", "Junior")
+    if not grip and s.get("palm_dorsal_out"):
+        # Local +Z is dorsal in the anatomical hanging-hand frame.
+        sign = -sign
     parent = ("Hand" if grip else "Palm") + side
     ref = pose[parent]
     F = len(ref)
@@ -175,7 +181,9 @@ def make(s, r, pose, side, segments):
             xx = x * w * (1 - 0.098 * z * z)
             bulge = 4.8 * np.exp(-(((x + 0.62) / 0.43) ** 2) - ((u - 0.38) / 0.33) ** 2)
             height = z * thick * (1 - 0.25 * x * x) - bulge * (1 - z) * 0.5 - 3 * x * x
-            if grip:
+            if fitted:
+                p = dexterity.palm(x, z, u, j, sign, grip, typing, wrist, scale, pressure, breath)
+            elif grip:
                 # Bridge the cuff to the back of the hand around the handle.
                 p = xyz(sign * (-62 + u * 37 + 0.48 * height), -xx, -15 + u * 19 - height)
                 p[:, 0] -= sign * 3 * pressure * np.exp(-(((u - 0.5) / 0.45) ** 2))
@@ -270,6 +278,16 @@ def make(s, r, pose, side, segments):
                 path.append(path[-1] + length * scale * unit(arc))
             guide = [-sign, 0, 0]
         path = np.stack(path, 1)
+        if fitted:
+            path, guide = dexterity.motion(
+                grip, typing, sign, thumb, digit, first, scale, wave, pressure, t, xyz, path
+            )
+            if grip and thumb and s.name == "11":
+                # At the table the four outer guests reach across the lens
+                # axis. Open the MCP angle as the wrist rotates toward the bar.
+                extension = np.clip((-wrist[:, 2] - 0.42) / 0.34, 0, 1)
+                path[:, 1, 0] += 1.45 * sign * extension
+                path[:, 2, 1] += 2.6 * extension
         if typing and not thumb:
             # Different strokes land in turn. Solve distal elevation from
             # the top of the actual keys in world space.
@@ -302,10 +320,14 @@ def make(s, r, pose, side, segments):
             + a * (1 - a) * ((1 - a) * tangent[:, idx] - a * tangent[:, idx + 1])
         )
         fwd = unit(np.gradient(pts, axis=1))
+        if fitted:
+            pts, fwd = dexterity.fillet(path, steps)
         across = unit(np.cross(np.cross(fwd, guide), fwd))
         up = unit(np.cross(across, fwd))
         flip = np.mean(np.sum((verts[mouth[10]] - verts[mouth[2]]) * up[:, 0], axis=1))
         up *= np.sign(flip)
+        if fitted:
+            across, up = dexterity.frames(fwd, verts, mouth)
         widths = np.array(
             [
                 1.03,
@@ -329,6 +351,28 @@ def make(s, r, pose, side, segments):
         radius0 = ([9.3, 9.4, 9.0, 8.18, 11.35][digit]) * (1 if grip else scale)
         if grip and thumb:
             radius0 = 10.3
+        if fitted:
+            radius0 = [9.0, 9.27, 8.91, 7.89, 10.87][digit] * (1 if grip else scale)
+            widths = np.array(
+                [
+                    0.866,
+                    0.921,
+                    0.914,
+                    0.959,
+                    0.968,
+                    0.948,
+                    0.87,
+                    0.83,
+                    0.875,
+                    0.886,
+                    0.84,
+                    0.791,
+                    0.8,
+                    0.74,
+                    0.57,
+                    0.31,
+                ]
+            )
         old = mouth
         start = len(verts)
         for j, u in enumerate(steps):
@@ -345,10 +389,22 @@ def make(s, r, pose, side, segments):
             for angle in ang:
                 h = np.sin(angle)
                 flatten = 0.91 if u < 2.3 else 0.83
+                if fitted:
+                    flatten = 0.928 if u < 2.32 else 0.873
+                    h = h * (1.0 + 0.068 * (1 if typing else -1) * h)
                 v = pts[:, j] + rad * (np.cos(angle) * across[:, j] + h * flatten * up[:, j])
                 new.append(vert(v, mix))
             if 2.38 < u < 3.05:
-                nails.extend([len(faces) + k for k in ([0, 1, 2, 3] if typing else [9, 10, 11, 12])])
+                nails.extend(
+                    [
+                        len(faces) + k
+                        for k in (
+                            [0, 1, 2, 3]
+                            if typing and not fitted
+                            else [8, 9, 10, 11] if fitted else [9, 10, 11, 12]
+                        )
+                    ]
+                )
             connect(faces, old, new)
             old = new
         faces.append(tuple(old))
@@ -366,11 +422,11 @@ def make(s, r, pose, side, segments):
         audit["key_plane_min_mm"] = round(float(w[..., 2].min() - 759), 2)
         audit["stroke_min_mm"] = [round(float(w[:, a:b, 2].min() - 759), 2) for a, b in tips]
     if grip:
-        audit.update(contact(xyz, center, radius, tips))
+        audit.update(contact(xyz, center, radius, tips, fitted))
     return transform(ref, xyz * 0.001), faces, nails, weights, parent, audit
 
 
-def contact(xyz, c, radius, tips):
+def contact(xyz, c, radius, tips, fitted=False):
     """Project onto swept capsules of the actual handle in wrist space.
     A small support margin accounts for subdivision between control points."""
 
@@ -399,7 +455,14 @@ def contact(xyz, c, radius, tips):
         slide /= np.maximum(0.1, slide.max(1, keepdims=True))
         xyz[:, a:b] -= unit(delta[:, a:b]) * ((minimum - 0.28) * slide)[..., None]
     d, delta = closest(xyz)
-    xyz += unit(delta) * np.maximum(0.42 - d, 0)[..., None]
+    clearance = np.full_like(d, 0.42)
+    if fitted:
+        # The proximal segment of a curling finger spans the handle
+        # between two rings. Reserve the chord's sagitta before subdividing.
+        for a, b in tips[:4]:
+            u = np.arange(b - a) // 16
+            clearance[:, a:b] += 0.94 * np.exp(-(((u - 1.6) / 1.44) ** 2))
+    xyz += unit(delta) * np.maximum(clearance - d, 0)[..., None]
     gap, _ = closest(xyz)
     return {
         "before_mm": round(float(raw.min()), 3),
@@ -452,6 +515,14 @@ def fit(s, r, pose, stats):
         assert len(bm.verts) - len(bm.edges) + len(bm.faces) == 2
         bm.to_mesh(hand.data)
         bm.free()
+        if s.get("silhouette_fit"):
+            import dexterity
+
+            dexterity.pigment(hand, mat, col)
+            nail.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (
+                *list(np.array([0.98, 0.62, 0.46])),
+                1.0,
+            )
         audit["closed"] = True
         for i, wt in enumerate(weights):
             for label, v in wt.items():

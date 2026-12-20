@@ -62,6 +62,10 @@ def fit(s, r, pose, stats, trunk, skinmat, cloth, white, skin):
             twist = np.clip(theta[0] - theta, -0.82, 0.82)[:, None, None] * rotate * 0.68
             spin = unit(np.gradient(x, axis=1))[:, :, None]
             radial = unit(radial + np.cross(spin, radial) * twist[..., None])
+            if s.get("silhouette_fit"):
+                import proportions
+
+                proportions.elbow_curve(x, radial, a, b, end)
         joint = unit(up - fore)
         outside = np.sum(radial * joint[:, None, None], -1)
         inside = np.maximum(-outside, 0)
@@ -141,6 +145,15 @@ def fit(s, r, pose, stats, trunk, skinmat, cloth, white, skin):
             if who == "Host":
                 drape = drape + 0.011 * gauss(u - 19, 5)
             loose = 0.46
+        if s.get("silhouette_fit"):
+            import proportions
+
+            if leg and s.name in ("28d", "30b"):
+                radius = proportions.trouser_radius(who, u) * 0.819
+                drape = radius * 0.20
+            elif not leg:
+                radius *= proportions.sleeve_scale(who, u)
+                drape = drape * 0.82
         core = x[:, :, None] + radial * radius[..., None]
         # Soft contact lining and outer drape solve in two steps. Pull the
         # inner elbow in and stretch the opposite seam as the limb bends.
@@ -162,7 +175,7 @@ def fit(s, r, pose, stats, trunk, skinmat, cloth, white, skin):
             delta *= 0.29
         lining = pbd(core + radial * (drape * 0.36)[..., None], core, radial, loose, 0.00073)
         coat = pbd(core + radial * delta[..., None], lining, radial, loose, 0.0013)
-        if not leg and s.name in ("11", "19"):
+        if not leg and (s.get("silhouette_fit") or s.name in ("11", "19")):
             # The inside of tightly flexed elbows can exceed the travel
             # budget of the cloth solve. Enforce clearance after clamping,
             # before the rolled cuffs are resampled.
@@ -171,7 +184,10 @@ def fit(s, r, pose, stats, trunk, skinmat, cloth, white, skin):
         if leg:
             # The upper trouser blocks retain the shared fly and crotch.
             k = sigmoid((u - 5) / 5)[..., None]
-            coat = source * (1 - k) + coat * k
+            if s.get("silhouette_fit") and s.name in ("28d", "30b"):
+                proportions.trousers(who, coat, lining, radial, x, source, u, bend)
+            else:
+                coat = source * (1 - k) + coat * k
         else:
             # Reuse every vertex of the cut armhole. Shape an inset sleeve
             # cap by blending the deltoid arc out to the biceps stations.
@@ -184,6 +200,8 @@ def fit(s, r, pose, stats, trunk, skinmat, cloth, white, skin):
             outward = unit(cap + radial[:, 8] * 0.73 + upaxis[:, None] * 0.38)
             lift = (np.sum(upaxis * up, axis=1) + 1) * 0.5
             fullness = 0.016 + 0.007 * np.sum(cap * upaxis[:, None], -1) + 0.006 * lift[:, None]
+            if s.get("silhouette_fit"):
+                fullness = fullness * 0.63
             coat[:, :8] = (
                 edge[:, None] * (1 - t)
                 + start * t
@@ -218,7 +236,11 @@ def fit(s, r, pose, stats, trunk, skinmat, cloth, white, skin):
                     t = (sample - i)[None, :, None, None]
                     layer[:, 8:] = source[:, i] * (1 - t) + source[:, i + 1] * t
             else:
-                cuff(r, side, who, coat, cloth, white, fore)
+                axis = fore
+                if s.get("silhouette_fit"):
+                    axis = -back if grip else fore
+                    proportions.end_sleeve(coat, lining, radial, x, axis, who)
+                cuff(r, side, who, coat, cloth, white, axis)
         if not leg and who in ("Host", "Bob") and s.name in ("11", "19"):
             radial = unit(lining - lining.mean(2, keepdims=True))
             gap = ((coat - lining) * radial).sum(-1)
@@ -252,6 +274,9 @@ def cuff(r, side, who, coat, cloth, white, axis):
     band = cloth if who in ("Host", "Pony", "Bob") else white
     if who in ("Bob", "Pony"):
         d *= 0.915
+    if r.get("silhouette_fit"):
+        d *= 0.88
+        z = np.array([-0.009, -0.005, 0.001, 0.004, 0.012, 0.014, 0.015, 0.015])
     pts = (
         center[:, None]
         + axis[:, None, None] * z[None, :, None, None]

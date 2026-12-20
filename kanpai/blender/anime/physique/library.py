@@ -4,7 +4,7 @@ import bpy
 from mathutils import Vector
 
 
-def save(scene, work, who):
+def save(scene, work, who, write=True):
     rig = scene.objects["Rig." + who]
     base = set([rig, *rig.children_recursive])
     for m in list(scene.timeline_markers):
@@ -68,5 +68,7 @@ def save(scene, work, who):
             v.region_3d.view_perspective = "CAMERA"
             v.shading.color_type = "MATERIAL"
             v.overlay.show_overlays = False
+    if not write:
+        return
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(work / (who + ".blend")), compress=True)

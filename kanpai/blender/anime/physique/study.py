@@ -40,7 +40,15 @@ def draw(s, work, args):
     for key in args[1:]:
         kind, number = key.split("-")
         s.frame_set(int(number))
-        if kind == "keys":
+        if kind in ("whole", "turn", "sideview"):
+            s.render.resolution_x = 640
+            s.render.resolution_y = 992
+            basis = s.objects[who + ".Spine"].matrix_world
+            target = basis @ Vector((0, 0, -0.028))
+            zoom = 2.015
+            offset = {"whole": 0.0, "turn": 0.64, "sideview": 2.1}[kind]
+            rot = r.matrix_world.to_quaternion() @ Vector((offset, -1, 0.038)).to_track_quat("Z", "Y")
+        elif kind == "keys":
             mid = r.matrix_world @ ((r.pose.bones["Palm.L"].head + r.pose.bones["Palm.R"].head) * 0.5)
             desk = min(
                 [o for o in s.objects if o.name.startswith("Laptop")],

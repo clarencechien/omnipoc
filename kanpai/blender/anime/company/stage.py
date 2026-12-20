@@ -213,7 +213,7 @@ def expose(s, cast, work, frames):
                     "-preset",
                     "fast",
                     "-crf",
-                    "16",
+                    "19" if s.get("silhouette_fit") else "16",
                     "-pix_fmt",
                     "yuv420p",
                     "-movflags",

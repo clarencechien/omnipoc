@@ -1,6 +1,6 @@
 # 乾杯クエスト｜3D 實驗版本索引
 
-本次實驗集中在 `codex/kanpai-native720`。最新的[手部、肩頸、身體與服裝](physique/)、[六人頭模、口型與四鏡](company/)、[六人臉部網格、髮流和四鏡連剪](sculpt/)、[前版三視圖建模](turn/)、[參考圖對位](pattern/)、[六人造型與場景](atelier/) 和[原生 720p 初版](native/) 分開保存。
+本次實驗集中在 `codex/kanpai-native720`。最新的[身形與手勢](silhouette/)、[手部、肩頸、身體與服裝](physique/)、[六人頭模、口型與四鏡](company/)、[六人臉部網格、髮流和四鏡連剪](sculpt/)、[前版三視圖建模](turn/)、[參考圖對位](pattern/)、[六人造型與場景](atelier/) 和[原生 720p 初版](native/) 分開保存。
 
 以下 11 個版本已透過 [PR #7](https://github.com/clarencechien/omnipoc/pull/7) 一起合併，點選提交可查看該階段完整的檔案和程式。舊分支名稱留在表中供比對。大型影片及 Blender 工程由 Git LFS 管理。
 

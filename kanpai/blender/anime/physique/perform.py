@@ -43,7 +43,7 @@ def capture(s, rigs):
     return data
 
 
-def build(s, actors=None):
+def build(s, actors=None, motion=None):
     rigs = [r for r in s.objects if r.type == "ARMATURE" and (not actors or r.name[4:] in actors)]
     prev.run.base(s, 1280, 3)
     s.objects["Detail"].data.dof.aperture_fstop = 7.5
@@ -57,6 +57,12 @@ def build(s, actors=None):
         import keyboard
 
         keyboard.position(s, rigs)
+    if s.get("silhouette_fit"):
+        import proportions
+
+        proportions.position(s, rigs)
+    if motion is not None:
+        motion(s, rigs)
     poses = capture(s, rigs)
     stats = {}
     for r in rigs:
@@ -68,6 +74,9 @@ def build(s, actors=None):
     cast = {}
     for who in stats:
         cast[who] = prev.attach(s, who, prev.D)
+        if s.get("silhouette_fit"):
+            anchor = s.objects[who + " / cranium"]
+            anchor.scale.x *= 0.953 if who in ("Lead", "Junior", "Pony") else 0.978
     prev.light_stage(s)
     s.frame_set(1)
     return cast, stats
@@ -79,6 +88,9 @@ if __name__ == "__main__":
     work.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.open_mainfile(filepath=str(A / "atelier/shots" / (shot + ".blend")), load_ui=False)
     scene = bpy.context.scene
+    if "fitted" in args:
+        scene["silhouette_fit"] = True
+        args.remove("fitted")
     solo = "solo" in args
     if solo:
         args.remove("solo")
@@ -90,6 +102,18 @@ if __name__ == "__main__":
     if stats:
         (work / (shot + ("-solo" if solo else "") + "-rig.json")).write_text(
             json.dumps(stats, indent=2) + "\n"
+        )
+    if "audit" in args or "audit-all" in args:
+        import clearance
+
+        full = "audit-all" in args
+        args.remove("audit-all" if full else "audit")
+        frames = sorted(set([1, 15, 32, 54, 64, 81, 105, min(scene.frame_end, 120), scene.frame_end]))
+        if full:
+            frames = range(1, scene.frame_end + 1)
+        report = clearance.check(scene, cast, frames)
+        (work / (shot + ("-solo" if solo else "") + "-contacts.json")).write_text(
+            json.dumps(report, indent=2) + "\n"
         )
     if args == ["export"]:
         prev.export(scene, work, shot)

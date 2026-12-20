@@ -11,6 +11,7 @@ class Pattern:
     def __init__(self, root, q, cloth):
         self.root, self.q, self.mat = root, q, cloth
         self.parts = []
+        self.fitted = False
 
     def point(self, v, u, d):
         # Evaluate circumferential meridians with Hermite interpolation.
@@ -30,7 +31,16 @@ class Pattern:
         return p
 
     def panel(self, rows, depth, cloth=None, side=1, roll=0, steps=8, flute=0):
-        stations = np.array(rows)
+        stations = np.array(rows, dtype=float)
+        if self.fitted and self.root.name.split(".")[0] in ("Lead", "Senior", "Junior"):
+            if cloth and cloth.name.startswith("Grenadine"):
+                stations[:, 1:] *= 0.87
+            if cloth and cloth.name.startswith("Ivory") and stations[0, 0] > 5:
+                stations[:, 1:] *= np.linspace(0.69, 0.96, len(rows))[:, None]
+                stations[:, 0] += np.linspace(0.68, 0.22, len(rows))
+            if cloth and cloth.name.startswith("Padded facing") and len(rows) > 4:
+                stations[2:, 1] *= 0.815
+                stations[2:, 2] *= 0.953
         along = np.linspace(0, len(rows) - 1, 3 * (len(rows) - 1) + 1)
         z, x1, x2 = [np.interp(along, np.arange(len(rows)), k)[:, None] for k in stations.T]
         t = np.linspace(0, 1, steps + 1)
@@ -236,6 +246,7 @@ def jacket(p, who, base, white):
 def surface_details(s, who, root, q, cloth, white, base):
     base = np.array(base)
     p = Pattern(root, q, cloth)
+    p.fitted = s.get("silhouette_fit", False)
     if who in ("Lead", "Senior", "Junior"):
         jacket(p, who, base, white)
     elif who == "Host":

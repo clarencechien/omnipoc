@@ -1,0 +1,38 @@
+[
+  {
+    "file": "celebration.glb",
+    "original_animation": "Celebration",
+    "loop": false,
+    "sha256": "bcff86dccf974a8b6637897fa87b670de3803f4f5b602521e796bc78a462cdd4"
+  },
+  {
+    "file": "drink.glb",
+    "original_animation": "Drink",
+    "loop": false,
+    "sha256": "4a5c5f69cbc51a2b0235224f6ed631d9b6654131a9b68c322bdc2bea54c82080"
+  },
+  {
+    "file": "idle-talking.glb",
+    "original_animation": "Idle_Talking_Loop",
+    "loop": true,
+    "sha256": "891eb340c84615a4841f89e0b271d2382b3c19a2e018b0f2bff9df9c6695c010"
+  },
+  {
+    "file": "pickup-table.glb",
+    "original_animation": "PickUp_Table",
+    "loop": false,
+    "sha256": "16762c70c98d564e5fc8487b21ab7c99f2543cf00b3abc4df9e42e6d8a9e534e"
+  },
+  {
+    "file": "sitting-talking.glb",
+    "original_animation": "Sitting_Talking_Loop",
+    "loop": true,
+    "sha256": "e1abaf3141cc2a84e9385cf94bd02515268ce0d250a3fbbec4e0b5eec68cf5c9"
+  },
+  {
+    "file": "walk-formal.glb",
+    "original_animation": "Walk_Formal_Loop",
+    "loop": true,
+    "sha256": "cad963330c633c0d9a416395215f4d2ca20311b74b7502904ff723c6a91892f4"
+  }
+]

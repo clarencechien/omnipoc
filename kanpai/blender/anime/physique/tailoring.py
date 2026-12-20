@@ -19,6 +19,8 @@ def dress(s, r, p, stats):
         0.57,
         0.08,
     )
+    if s.get("silhouette_fit"):
+        r["silhouette_fit"] = True
     q = torso.block(s, r, p, shirt, skin, stats)
     limbs.fit(s, r, p, stats, q, skin, cloth, white, skin_matrices(r, p))
     jacket = s.objects["Suit " + who]
@@ -29,4 +31,9 @@ def dress(s, r, p, stats):
     shirt.data.materials[0] = cloth
     for face in shirt.data.polygons:
         face.material_index = 0
+    if s.get("silhouette_fit"):
+        import proportions
+
+        proportions.collar(who, root, q, white, cloth)
+        proportions.shoes(s, who)
     facings3d.surface_details(s, who, root, q, cloth, white, facings3d.DYES[who])

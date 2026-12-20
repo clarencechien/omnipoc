@@ -1,6 +1,8 @@
 # 乾杯クエスト｜四鏡角色表演與光影試作
 
-[新版四鏡 · 20.92 秒](physique/four.mp4) · [前後對照](physique/compare.mp4) · [五指骨架](physique/hands.jpg) · [打字](physique/keys.jpg) · [肩頸與服裝](physique/body.jpg) · [主角 Blender 工程](physique/Lead.blend) · [六人造型與重建](physique/README.md)
+[身形與手勢版 · 四鏡有聲影片](silhouette/four.mp4) · [站姿](silhouette/body.jpg) · [手勢](silhouette/hands.jpg) · [原稿對照](silhouette/reference.jpg) · [主角工程](silhouette/Lead.blend) · [六人與檢查說明](silhouette/README.md)
+
+前版手部與服裝　[四鏡 · 20.92 秒](physique/four.mp4) · [前後對照](physique/compare.mp4) · [五指骨架](physique/hands.jpg) · [打字](physique/keys.jpg) · [肩頸與服裝](physique/body.jpg) · [主角 Blender 工程](physique/Lead.blend) · [六人造型與重建](physique/README.md)
 
 前版頭模與演唱　[六人四鏡 · 20.92 秒](company/four.mp4) · [同格對照](company/compare.mp4) · [原稿、前版和新版六人](company/faces.jpg) · [六人舉杯](company/cast.jpg) · [Blender 頭模、口型和重建](company/README.md)
 

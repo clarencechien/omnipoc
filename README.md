@@ -2,7 +2,11 @@
 
 ## 乾杯クエスト｜四鏡 3D 動畫
 
-[新版四鏡 · 20.92 秒](kanpai/blender/anime/physique/four.mp4) · [前後對照](kanpai/blender/anime/physique/compare.mp4) · [五指骨架](kanpai/blender/anime/physique/hands.jpg) · [打字](kanpai/blender/anime/physique/keys.jpg) · [肩頸與服裝](kanpai/blender/anime/physique/body.jpg) · [主角 Blender 工程](kanpai/blender/anime/physique/Lead.blend) · [六人造型與重建](kanpai/blender/anime/physique/README.md)
+[身形與手勢版 · 四鏡有聲影片](kanpai/blender/anime/silhouette/four.mp4) · [站姿](kanpai/blender/anime/silhouette/body.jpg) · [手勢](kanpai/blender/anime/silhouette/hands.jpg) · [原稿對照](kanpai/blender/anime/silhouette/reference.jpg) · [主角工程](kanpai/blender/anime/silhouette/Lead.blend) · [六人與檢查說明](kanpai/blender/anime/silhouette/README.md)
+
+[主角舉杯 · 重心與收手調整](kanpai/blender/anime/silhouette/motions/performance.mp4) · [六段現成動作](kanpai/blender/anime/silhouette/motions/actions.mp4) · [動作人偶 Blender 工程](kanpai/blender/anime/silhouette/motions/Actions.blend) · [主角舉杯與原始動作慢放](kanpai/blender/anime/silhouette/motions/compare.mp4) · [GLB 與動作轉移說明](kanpai/blender/anime/silhouette/motions/README.md)
+
+前版手部與服裝　[四鏡 · 20.92 秒](kanpai/blender/anime/physique/four.mp4) · [前後對照](kanpai/blender/anime/physique/compare.mp4) · [五指骨架](kanpai/blender/anime/physique/hands.jpg) · [打字](kanpai/blender/anime/physique/keys.jpg) · [肩頸與服裝](kanpai/blender/anime/physique/body.jpg) · [主角 Blender 工程](kanpai/blender/anime/physique/Lead.blend) · [六人造型與重建](kanpai/blender/anime/physique/README.md)
 
 前版頭模與演唱　[六人四鏡 · 20.92 秒](kanpai/blender/anime/company/four.mp4) · [同格對照](kanpai/blender/anime/company/compare.mp4) · [原稿、前版和新版六人](kanpai/blender/anime/company/faces.jpg) · [六人舉杯](kanpai/blender/anime/company/cast.jpg) · [Blender 頭模、口型和重建](kanpai/blender/anime/company/README.md)
 

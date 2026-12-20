@@ -2,9 +2,11 @@
 
 ## 乾杯クエスト｜四鏡 3D 動畫
 
-[逐指動捕與雙層裁片 · 四鏡有聲影片](kanpai/blender/anime/stitch/four.mp4) · [兩位女生與設計稿](kanpai/blender/anime/stitch/design.jpg) · [六人棚拍](kanpai/blender/anime/stitch/wardrobe.jpg) · [同步對照](kanpai/blender/anime/stitch/compare.mp4) · [手掌與指節](kanpai/blender/anime/stitch/hands.jpg) · [平面裁片](kanpai/blender/anime/stitch/patterns.png) · [動捕來源與重建](kanpai/blender/anime/stitch/README.md)
+[六人新版造型與表演](kanpai/blender/anime/casting/) · [短髮與馬尾的表情](kanpai/blender/anime/casting/expression.jpg) · [六人頭像](kanpai/blender/anime/casting/cast.jpg) · [三視圖](kanpai/blender/anime/casting/lineup/) · [Blender 擺姿工程](kanpai/blender/anime/casting/POSING.md) · [重建與檢查](kanpai/blender/anime/casting/BUILD.md)
 
-前版　[真人動捕版 · 四鏡有聲影片](kanpai/blender/anime/mocap/four.mp4) · [同步對照](kanpai/blender/anime/mocap/compare.mp4) · [六人棚拍](kanpai/blender/anime/mocap/wardrobe.jpg) · [主角身型](kanpai/blender/anime/mocap/body.jpg) · [上衣與手部](kanpai/blender/anime/mocap/detail.jpg) · [動捕來源與重建](kanpai/blender/anime/mocap/README.md)
+前版　[逐指動捕與雙層裁片 · 四鏡有聲影片](kanpai/blender/anime/stitch/four.mp4) · [兩位女生與設計稿](kanpai/blender/anime/stitch/design.jpg) · [六人棚拍](kanpai/blender/anime/stitch/wardrobe.jpg) · [同步對照](kanpai/blender/anime/stitch/compare.mp4) · [手掌與指節](kanpai/blender/anime/stitch/hands.jpg) · [平面裁片](kanpai/blender/anime/stitch/patterns.png) · [動捕來源與重建](kanpai/blender/anime/stitch/README.md)
+
+[真人動捕版 · 四鏡有聲影片](kanpai/blender/anime/mocap/four.mp4) · [同步對照](kanpai/blender/anime/mocap/compare.mp4) · [六人棚拍](kanpai/blender/anime/mocap/wardrobe.jpg) · [主角身型](kanpai/blender/anime/mocap/body.jpg) · [上衣與手部](kanpai/blender/anime/mocap/detail.jpg) · [動捕來源與重建](kanpai/blender/anime/mocap/README.md)
 
 [身形與手勢版 · 四鏡有聲影片](kanpai/blender/anime/silhouette/four.mp4) · [站姿](kanpai/blender/anime/silhouette/body.jpg) · [手勢](kanpai/blender/anime/silhouette/hands.jpg) · [原稿對照](kanpai/blender/anime/silhouette/reference.jpg) · [主角工程](kanpai/blender/anime/silhouette/Lead.blend) · [六人與檢查說明](kanpai/blender/anime/silhouette/README.md)
 

@@ -1,0 +1,86 @@
+{
+  "Bob": {
+    "arap_vertices": 2568,
+    "joint_edges": 8081,
+    "bind_error": [
+      0.18792,
+      0.3977,
+      1.49597
+    ],
+    "fit_error": [
+      0.14007,
+      0.32467,
+      0.92643
+    ]
+  },
+  "Pony": {
+    "arap_vertices": 2568,
+    "joint_edges": 8081,
+    "bind_error": [
+      0.19224,
+      0.41967,
+      1.57597
+    ],
+    "fit_error": [
+      0.14254,
+      0.3357,
+      0.83505
+    ]
+  },
+  "Lead": {
+    "arap_vertices": 2568,
+    "joint_edges": 8081,
+    "bind_error": [
+      0.15651,
+      0.34917,
+      1.49059
+    ],
+    "fit_error": [
+      0.11274,
+      0.28337,
+      0.75092
+    ]
+  },
+  "Junior": {
+    "arap_vertices": 2568,
+    "joint_edges": 8081,
+    "bind_error": [
+      0.14573,
+      0.33362,
+      1.35888
+    ],
+    "fit_error": [
+      0.10428,
+      0.27146,
+      0.71775
+    ]
+  },
+  "Senior": {
+    "arap_vertices": 2568,
+    "joint_edges": 8081,
+    "bind_error": [
+      0.19278,
+      0.41671,
+      1.17435
+    ],
+    "fit_error": [
+      0.16982,
+      0.41212,
+      0.84078
+    ]
+  },
+  "Host": {
+    "arap_vertices": 2568,
+    "joint_edges": 8081,
+    "bind_error": [
+      0.21128,
+      0.45557,
+      0.83163
+    ],
+    "fit_error": [
+      0.18575,
+      0.43589,
+      0.79959
+    ]
+  }
+}

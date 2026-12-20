@@ -1,0 +1,7 @@
+# External Python 3.12. Blender ships its own Python and NumPy.
+numpy==2.3.5
+Pillow==13.0.0
+scipy==1.17.0
+oidn==0.2.1
+# Optional for rebuilding the fitted mesh and the sewing tables
+libigl==2.6.3

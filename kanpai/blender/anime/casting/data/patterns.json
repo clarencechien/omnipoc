@@ -1,0 +1,578 @@
+{
+  "Bob-Gathered blouse-1": {
+    "triangles": 1102,
+    "area_m2": 0.081798,
+    "drape_m2": 0.082385,
+    "blend": 1.0
+  },
+  "Bob-Gathered blouse-2": {
+    "triangles": 1004,
+    "area_m2": 0.080291,
+    "drape_m2": 0.080435,
+    "blend": 1.0
+  },
+  "Bob-Lantern.R-1": {
+    "triangles": 650,
+    "area_m2": 0.042203,
+    "drape_m2": 0.042533,
+    "blend": 1.0
+  },
+  "Bob-Lantern.R-2": {
+    "triangles": 650,
+    "area_m2": 0.054292,
+    "drape_m2": 0.054896,
+    "blend": 1.0
+  },
+  "Bob-Lantern.L-1": {
+    "triangles": 650,
+    "area_m2": 0.042212,
+    "drape_m2": 0.042549,
+    "blend": 1.0
+  },
+  "Bob-Lantern.L-2": {
+    "triangles": 650,
+    "area_m2": 0.054218,
+    "drape_m2": 0.054812,
+    "blend": 1.0
+  },
+  "Bob-Eight gore skirt-1": {
+    "triangles": 378,
+    "area_m2": 0.075445,
+    "drape_m2": 0.075446,
+    "blend": 1.0
+  },
+  "Bob-Eight gore skirt-2": {
+    "triangles": 378,
+    "area_m2": 0.068128,
+    "drape_m2": 0.068131,
+    "blend": 1.0
+  },
+  "Bob-Eight gore skirt-3": {
+    "triangles": 378,
+    "area_m2": 0.066309,
+    "drape_m2": 0.066313,
+    "blend": 1.0
+  },
+  "Bob-Eight gore skirt-4": {
+    "triangles": 378,
+    "area_m2": 0.076281,
+    "drape_m2": 0.076282,
+    "blend": 1.0
+  },
+  "Bob-Eight gore skirt-5": {
+    "triangles": 378,
+    "area_m2": 0.074366,
+    "drape_m2": 0.074366,
+    "blend": 1.0
+  },
+  "Bob-Eight gore skirt-6": {
+    "triangles": 378,
+    "area_m2": 0.066389,
+    "drape_m2": 0.066393,
+    "blend": 1.0
+  },
+  "Bob-Eight gore skirt-7": {
+    "triangles": 378,
+    "area_m2": 0.067787,
+    "drape_m2": 0.067791,
+    "blend": 1.0
+  },
+  "Bob-Eight gore skirt-8": {
+    "triangles": 378,
+    "area_m2": 0.075987,
+    "drape_m2": 0.075988,
+    "blend": 1.0
+  },
+  "Pony-Cardigan-1": {
+    "triangles": 942,
+    "area_m2": 0.097025,
+    "drape_m2": 0.097434,
+    "blend": 1.0
+  },
+  "Pony-Cardigan-2": {
+    "triangles": 962,
+    "area_m2": 0.097335,
+    "drape_m2": 0.097586,
+    "blend": 1.0
+  },
+  "Pony-Bunched sleeve.R-1": {
+    "triangles": 650,
+    "area_m2": 0.032221,
+    "drape_m2": 0.032464,
+    "blend": 1.0
+  },
+  "Pony-Bunched sleeve.R-2": {
+    "triangles": 650,
+    "area_m2": 0.0446,
+    "drape_m2": 0.045261,
+    "blend": 1.0
+  },
+  "Pony-Bunched sleeve.L-1": {
+    "triangles": 650,
+    "area_m2": 0.031876,
+    "drape_m2": 0.032095,
+    "blend": 1.0
+  },
+  "Pony-Bunched sleeve.L-2": {
+    "triangles": 650,
+    "area_m2": 0.044947,
+    "drape_m2": 0.045594,
+    "blend": 1.0
+  },
+  "Pony-Front trouser.R-1": {
+    "triangles": 816,
+    "area_m2": 0.239975,
+    "drape_m2": 0.240062,
+    "blend": 1.0
+  },
+  "Pony-Back trouser.R-1": {
+    "triangles": 816,
+    "area_m2": 0.240585,
+    "drape_m2": 0.24067,
+    "blend": 1.0
+  },
+  "Pony-Front trouser.L-1": {
+    "triangles": 816,
+    "area_m2": 0.239769,
+    "drape_m2": 0.239857,
+    "blend": 1.0
+  },
+  "Pony-Back trouser.L-1": {
+    "triangles": 816,
+    "area_m2": 0.240379,
+    "drape_m2": 0.240464,
+    "blend": 1.0
+  },
+  "Lead-Shirt front.R-1": {
+    "triangles": 728,
+    "area_m2": 0.083923,
+    "drape_m2": 0.083991,
+    "blend": 1.0
+  },
+  "Lead-Shirt front.R-2": {
+    "triangles": 728,
+    "area_m2": 0.09142,
+    "drape_m2": 0.091642,
+    "blend": 1.0
+  },
+  "Lead-Shirt front.L-1": {
+    "triangles": 728,
+    "area_m2": 0.083923,
+    "drape_m2": 0.083991,
+    "blend": 1.0
+  },
+  "Lead-Shirt front.L-2": {
+    "triangles": 728,
+    "area_m2": 0.09142,
+    "drape_m2": 0.091642,
+    "blend": 1.0
+  },
+  "Lead-Coat forepart.R-1": {
+    "triangles": 662,
+    "area_m2": 0.121903,
+    "drape_m2": 0.122018,
+    "blend": 1.0
+  },
+  "Lead-Coat forepart.R-2": {
+    "triangles": 672,
+    "area_m2": 0.122306,
+    "drape_m2": 0.122432,
+    "blend": 1.0
+  },
+  "Lead-Set sleeve.R-1": {
+    "triangles": 650,
+    "area_m2": 0.069403,
+    "drape_m2": 0.069466,
+    "blend": 1.0
+  },
+  "Lead-Set sleeve.R-2": {
+    "triangles": 650,
+    "area_m2": 0.084977,
+    "drape_m2": 0.085217,
+    "blend": 1.0
+  },
+  "Lead-Coat forepart.L-1": {
+    "triangles": 662,
+    "area_m2": 0.122355,
+    "drape_m2": 0.122468,
+    "blend": 1.0
+  },
+  "Lead-Coat forepart.L-2": {
+    "triangles": 672,
+    "area_m2": 0.123125,
+    "drape_m2": 0.123256,
+    "blend": 1.0
+  },
+  "Lead-Set sleeve.L-1": {
+    "triangles": 650,
+    "area_m2": 0.069244,
+    "drape_m2": 0.069308,
+    "blend": 1.0
+  },
+  "Lead-Set sleeve.L-2": {
+    "triangles": 650,
+    "area_m2": 0.085085,
+    "drape_m2": 0.08533,
+    "blend": 1.0
+  },
+  "Lead-Front trouser.R-1": {
+    "triangles": 816,
+    "area_m2": 0.201039,
+    "drape_m2": 0.201169,
+    "blend": 1.0
+  },
+  "Lead-Back trouser.R-1": {
+    "triangles": 816,
+    "area_m2": 0.202476,
+    "drape_m2": 0.202615,
+    "blend": 1.0
+  },
+  "Lead-Front trouser.L-1": {
+    "triangles": 816,
+    "area_m2": 0.201012,
+    "drape_m2": 0.201178,
+    "blend": 1.0
+  },
+  "Lead-Back trouser.L-1": {
+    "triangles": 816,
+    "area_m2": 0.202443,
+    "drape_m2": 0.202606,
+    "blend": 1.0
+  },
+  "Junior-Shirt front.R-1": {
+    "triangles": 728,
+    "area_m2": 0.079468,
+    "drape_m2": 0.079568,
+    "blend": 1.0
+  },
+  "Junior-Shirt front.R-2": {
+    "triangles": 728,
+    "area_m2": 0.081491,
+    "drape_m2": 0.081619,
+    "blend": 1.0
+  },
+  "Junior-Shirt front.L-1": {
+    "triangles": 728,
+    "area_m2": 0.079468,
+    "drape_m2": 0.079568,
+    "blend": 1.0
+  },
+  "Junior-Shirt front.L-2": {
+    "triangles": 728,
+    "area_m2": 0.081491,
+    "drape_m2": 0.081619,
+    "blend": 1.0
+  },
+  "Junior-Coat forepart.R-1": {
+    "triangles": 688,
+    "area_m2": 0.106703,
+    "drape_m2": 0.106801,
+    "blend": 1.0
+  },
+  "Junior-Coat forepart.R-2": {
+    "triangles": 698,
+    "area_m2": 0.105181,
+    "drape_m2": 0.105244,
+    "blend": 1.0
+  },
+  "Junior-Set sleeve.R-1": {
+    "triangles": 650,
+    "area_m2": 0.062838,
+    "drape_m2": 0.062932,
+    "blend": 1.0
+  },
+  "Junior-Set sleeve.R-2": {
+    "triangles": 650,
+    "area_m2": 0.074906,
+    "drape_m2": 0.074997,
+    "blend": 1.0
+  },
+  "Junior-Coat forepart.L-1": {
+    "triangles": 688,
+    "area_m2": 0.106868,
+    "drape_m2": 0.106965,
+    "blend": 1.0
+  },
+  "Junior-Coat forepart.L-2": {
+    "triangles": 698,
+    "area_m2": 0.105139,
+    "drape_m2": 0.105202,
+    "blend": 1.0
+  },
+  "Junior-Set sleeve.L-1": {
+    "triangles": 650,
+    "area_m2": 0.062683,
+    "drape_m2": 0.062768,
+    "blend": 1.0
+  },
+  "Junior-Set sleeve.L-2": {
+    "triangles": 650,
+    "area_m2": 0.075,
+    "drape_m2": 0.075094,
+    "blend": 1.0
+  },
+  "Junior-Front trouser.R-1": {
+    "triangles": 816,
+    "area_m2": 0.199674,
+    "drape_m2": 0.199796,
+    "blend": 1.0
+  },
+  "Junior-Back trouser.R-1": {
+    "triangles": 816,
+    "area_m2": 0.201241,
+    "drape_m2": 0.20142,
+    "blend": 1.0
+  },
+  "Junior-Front trouser.L-1": {
+    "triangles": 816,
+    "area_m2": 0.199688,
+    "drape_m2": 0.199815,
+    "blend": 1.0
+  },
+  "Junior-Back trouser.L-1": {
+    "triangles": 816,
+    "area_m2": 0.201203,
+    "drape_m2": 0.201332,
+    "blend": 1.0
+  },
+  "Senior-Shirt front.R-1": {
+    "triangles": 728,
+    "area_m2": 0.160271,
+    "drape_m2": 0.160395,
+    "blend": 1.0
+  },
+  "Senior-Shirt front.R-2": {
+    "triangles": 728,
+    "area_m2": 0.171571,
+    "drape_m2": 0.171938,
+    "blend": 1.0
+  },
+  "Senior-Shirt front.L-1": {
+    "triangles": 728,
+    "area_m2": 0.160271,
+    "drape_m2": 0.160395,
+    "blend": 1.0
+  },
+  "Senior-Shirt front.L-2": {
+    "triangles": 728,
+    "area_m2": 0.171571,
+    "drape_m2": 0.171938,
+    "blend": 1.0
+  },
+  "Senior-Coat forepart.R-1": {
+    "triangles": 680,
+    "area_m2": 0.227698,
+    "drape_m2": 0.227836,
+    "blend": 1.0
+  },
+  "Senior-Coat forepart.R-2": {
+    "triangles": 692,
+    "area_m2": 0.222748,
+    "drape_m2": 0.222892,
+    "blend": 1.0
+  },
+  "Senior-Set sleeve.R-1": {
+    "triangles": 650,
+    "area_m2": 0.088901,
+    "drape_m2": 0.089259,
+    "blend": 1.0
+  },
+  "Senior-Set sleeve.R-2": {
+    "triangles": 650,
+    "area_m2": 0.117144,
+    "drape_m2": 0.117358,
+    "blend": 1.0
+  },
+  "Senior-Coat forepart.L-1": {
+    "triangles": 680,
+    "area_m2": 0.22791,
+    "drape_m2": 0.228047,
+    "blend": 1.0
+  },
+  "Senior-Coat forepart.L-2": {
+    "triangles": 692,
+    "area_m2": 0.223924,
+    "drape_m2": 0.224071,
+    "blend": 1.0
+  },
+  "Senior-Set sleeve.L-1": {
+    "triangles": 650,
+    "area_m2": 0.088633,
+    "drape_m2": 0.089012,
+    "blend": 1.0
+  },
+  "Senior-Set sleeve.L-2": {
+    "triangles": 650,
+    "area_m2": 0.117293,
+    "drape_m2": 0.117512,
+    "blend": 1.0
+  },
+  "Senior-Front trouser.R-1": {
+    "triangles": 816,
+    "area_m2": 0.303797,
+    "drape_m2": 0.304275,
+    "blend": 1.0
+  },
+  "Senior-Back trouser.R-1": {
+    "triangles": 816,
+    "area_m2": 0.304154,
+    "drape_m2": 0.30484,
+    "blend": 1.0
+  },
+  "Senior-Front trouser.L-1": {
+    "triangles": 816,
+    "area_m2": 0.303506,
+    "drape_m2": 0.30398,
+    "blend": 1.0
+  },
+  "Senior-Back trouser.L-1": {
+    "triangles": 816,
+    "area_m2": 0.303832,
+    "drape_m2": 0.30449,
+    "blend": 1.0
+  },
+  "Host-Jinbei.R-1": {
+    "triangles": 680,
+    "area_m2": 0.213478,
+    "drape_m2": 0.214021,
+    "blend": 1.0
+  },
+  "Host-Jinbei.R-2": {
+    "triangles": 680,
+    "area_m2": 0.21076,
+    "drape_m2": 0.211247,
+    "blend": 1.0
+  },
+  "Host-Indigo sleeve.R-1": {
+    "triangles": 650,
+    "area_m2": 0.056596,
+    "drape_m2": 0.056874,
+    "blend": 1.0
+  },
+  "Host-Indigo sleeve.R-2": {
+    "triangles": 650,
+    "area_m2": 0.086025,
+    "drape_m2": 0.086464,
+    "blend": 1.0
+  },
+  "Host-Jinbei.L-1": {
+    "triangles": 680,
+    "area_m2": 0.214503,
+    "drape_m2": 0.215038,
+    "blend": 1.0
+  },
+  "Host-Jinbei.L-2": {
+    "triangles": 680,
+    "area_m2": 0.21076,
+    "drape_m2": 0.211247,
+    "blend": 1.0
+  },
+  "Host-Indigo sleeve.L-1": {
+    "triangles": 650,
+    "area_m2": 0.056611,
+    "drape_m2": 0.056863,
+    "blend": 1.0
+  },
+  "Host-Indigo sleeve.L-2": {
+    "triangles": 650,
+    "area_m2": 0.086025,
+    "drape_m2": 0.08646,
+    "blend": 1.0
+  },
+  "Host-Full apron-1": {
+    "triangles": 728,
+    "area_m2": 0.228148,
+    "drape_m2": 0.22838,
+    "blend": 1.0
+  },
+  "Host-Full apron-2": {
+    "triangles": 728,
+    "area_m2": 0.232591,
+    "drape_m2": 0.232828,
+    "blend": 1.0
+  },
+  "Host-Ribbon.R-1": {
+    "triangles": 266,
+    "area_m2": 0.009981,
+    "drape_m2": 0.009982,
+    "blend": 1.0
+  },
+  "Host-Ribbon.L-1": {
+    "triangles": 266,
+    "area_m2": 0.01085,
+    "drape_m2": 0.01085,
+    "blend": 1.0
+  },
+  "Host-Front trouser.R-1": {
+    "triangles": 816,
+    "area_m2": 0.276142,
+    "drape_m2": 0.276886,
+    "blend": 1.0
+  },
+  "Host-Back trouser.R-1": {
+    "triangles": 816,
+    "area_m2": 0.285881,
+    "drape_m2": 0.28662,
+    "blend": 1.0
+  },
+  "Host-Front trouser.L-1": {
+    "triangles": 816,
+    "area_m2": 0.276067,
+    "drape_m2": 0.276732,
+    "blend": 1.0
+  },
+  "Host-Back trouser.L-1": {
+    "triangles": 816,
+    "area_m2": 0.28604,
+    "drape_m2": 0.286782,
+    "blend": 1.0
+  },
+  "Snow-Shirt front.R-1": {
+    "triangles": 728,
+    "area_m2": 0.085562,
+    "drape_m2": 0.08563,
+    "blend": 1.0
+  },
+  "Snow-Shirt front.R-2": {
+    "triangles": 728,
+    "area_m2": 0.09297,
+    "drape_m2": 0.093191,
+    "blend": 1.0
+  },
+  "Snow-Shirt front.L-1": {
+    "triangles": 728,
+    "area_m2": 0.085562,
+    "drape_m2": 0.08563,
+    "blend": 1.0
+  },
+  "Snow-Shirt front.L-2": {
+    "triangles": 728,
+    "area_m2": 0.09297,
+    "drape_m2": 0.093191,
+    "blend": 1.0
+  },
+  "Snow-Coat forepart.R-1": {
+    "triangles": 662,
+    "area_m2": 0.162959,
+    "drape_m2": 0.163073,
+    "blend": 1.0
+  },
+  "Snow-Coat forepart.R-2": {
+    "triangles": 672,
+    "area_m2": 0.162685,
+    "drape_m2": 0.162804,
+    "blend": 1.0
+  },
+  "Snow-Coat forepart.L-1": {
+    "triangles": 662,
+    "area_m2": 0.163285,
+    "drape_m2": 0.163398,
+    "blend": 1.0
+  },
+  "Snow-Coat forepart.L-2": {
+    "triangles": 672,
+    "area_m2": 0.163575,
+    "drape_m2": 0.163699,
+    "blend": 1.0
+  }
+}

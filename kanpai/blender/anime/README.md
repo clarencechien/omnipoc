@@ -1,8 +1,10 @@
 # 乾杯クエスト｜四鏡角色表演與光影試作
 
-[逐指動捕與雙層裁片 · 四鏡有聲影片](stitch/four.mp4) · [兩位女生與設計稿](stitch/design.jpg) · [六人棚拍](stitch/wardrobe.jpg) · [同步對照](stitch/compare.mp4) · [手掌與指節](stitch/hands.jpg) · [平面裁片](stitch/patterns.png) · [動捕來源與重建](stitch/README.md)
+[六人新版造型與表演](casting/) · [短髮與馬尾的表情](casting/expression.jpg) · [六人頭像](casting/cast.jpg) · [三視圖](casting/lineup/) · [Blender 擺姿工程](casting/POSING.md) · [重建與檢查](casting/BUILD.md)
 
-前版　[真人動捕版 · 四鏡有聲影片](mocap/four.mp4) · [同步對照](mocap/compare.mp4) · [六人棚拍](mocap/wardrobe.jpg) · [主角身型](mocap/body.jpg) · [上衣與手部](mocap/detail.jpg) · [動捕來源與重建](mocap/README.md)
+前版　[逐指動捕與雙層裁片 · 四鏡有聲影片](stitch/four.mp4) · [兩位女生與設計稿](stitch/design.jpg) · [六人棚拍](stitch/wardrobe.jpg) · [同步對照](stitch/compare.mp4) · [手掌與指節](stitch/hands.jpg) · [平面裁片](stitch/patterns.png) · [動捕來源與重建](stitch/README.md)
+
+[真人動捕版 · 四鏡有聲影片](mocap/four.mp4) · [同步對照](mocap/compare.mp4) · [六人棚拍](mocap/wardrobe.jpg) · [主角身型](mocap/body.jpg) · [上衣與手部](mocap/detail.jpg) · [動捕來源與重建](mocap/README.md)
 
 [身形與手勢版 · 四鏡有聲影片](silhouette/four.mp4) · [站姿](silhouette/body.jpg) · [手勢](silhouette/hands.jpg) · [原稿對照](silhouette/reference.jpg) · [主角工程](silhouette/Lead.blend) · [六人與檢查說明](silhouette/README.md)
 

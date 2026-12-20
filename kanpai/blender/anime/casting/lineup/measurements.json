@@ -1,0 +1,374 @@
+{
+  "Bob": {
+    "front": {
+      "silhouette": 0.9469,
+      "head": 0.9454,
+      "upper": 0.9418,
+      "lower": 0.9559,
+      "contour_px_med": 2.0,
+      "contour_px_p95": 8.0,
+      "ref": [
+        -150,
+        145,
+        19,
+        1005
+      ],
+      "model": [
+        -143,
+        142,
+        20,
+        1004
+      ]
+    },
+    "side": {
+      "silhouette": 0.9445,
+      "head": 0.9289,
+      "upper": 0.9587,
+      "lower": 0.9397,
+      "contour_px_med": 2.0,
+      "contour_px_p95": 8.0,
+      "ref": [
+        -114,
+        104,
+        20,
+        1004
+      ],
+      "model": [
+        -112,
+        110,
+        20,
+        1004
+      ]
+    },
+    "back": {
+      "silhouette": 0.9314,
+      "head": 0.9517,
+      "upper": 0.9315,
+      "lower": 0.9205,
+      "contour_px_med": 2.24,
+      "contour_px_p95": 8.06,
+      "ref": [
+        -147,
+        151,
+        19,
+        1005
+      ],
+      "model": [
+        -143,
+        142,
+        20,
+        1004
+      ]
+    }
+  },
+  "Pony": {
+    "front": {
+      "silhouette": 0.9359,
+      "head": 0.8861,
+      "upper": 0.9291,
+      "lower": 0.9615,
+      "contour_px_med": 2.0,
+      "contour_px_p95": 24.31,
+      "ref": [
+        -126,
+        126,
+        14,
+        1008
+      ],
+      "model": [
+        -130,
+        129,
+        13,
+        1007
+      ]
+    },
+    "side": {
+      "silhouette": 0.909,
+      "head": 0.8516,
+      "upper": 0.9127,
+      "lower": 0.9482,
+      "contour_px_med": 3.0,
+      "contour_px_p95": 14.14,
+      "ref": [
+        -164,
+        110,
+        14,
+        1006
+      ],
+      "model": [
+        -160,
+        112,
+        13,
+        1007
+      ]
+    },
+    "back": {
+      "silhouette": 0.9217,
+      "head": 0.8595,
+      "upper": 0.9172,
+      "lower": 0.9475,
+      "contour_px_med": 2.0,
+      "contour_px_p95": 89.0,
+      "ref": [
+        -128,
+        127,
+        14,
+        1006
+      ],
+      "model": [
+        -130,
+        129,
+        13,
+        1007
+      ]
+    }
+  },
+  "Lead": {
+    "front": {
+      "silhouette": 0.9325,
+      "head": 0.9386,
+      "upper": 0.9284,
+      "lower": 0.9384,
+      "contour_px_med": 2.0,
+      "contour_px_p95": 15.62,
+      "ref": [
+        -167,
+        166,
+        21,
+        1173
+      ],
+      "model": [
+        -166,
+        165,
+        24,
+        1172
+      ]
+    },
+    "side": {
+      "silhouette": 0.924,
+      "head": 0.8987,
+      "upper": 0.9301,
+      "lower": 0.9333,
+      "contour_px_med": 2.24,
+      "contour_px_p95": 14.78,
+      "ref": [
+        -95,
+        132,
+        22,
+        1173
+      ],
+      "model": [
+        -96,
+        135,
+        24,
+        1172
+      ]
+    },
+    "back": {
+      "silhouette": 0.8975,
+      "head": 0.9003,
+      "upper": 0.9105,
+      "lower": 0.869,
+      "contour_px_med": 4.0,
+      "contour_px_p95": 9.0,
+      "ref": [
+        -162,
+        170,
+        22,
+        1173
+      ],
+      "model": [
+        -166,
+        165,
+        24,
+        1172
+      ]
+    }
+  },
+  "Junior": {
+    "front": {
+      "silhouette": 0.944,
+      "head": 0.8661,
+      "upper": 0.9555,
+      "lower": 0.9545,
+      "contour_px_med": 1.0,
+      "contour_px_p95": 8.25,
+      "ref": [
+        -163,
+        162,
+        17,
+        1166
+      ],
+      "model": [
+        -161,
+        160,
+        10,
+        1165
+      ]
+    },
+    "side": {
+      "silhouette": 0.9375,
+      "head": 0.89,
+      "upper": 0.9585,
+      "lower": 0.9384,
+      "contour_px_med": 2.0,
+      "contour_px_p95": 9.43,
+      "ref": [
+        -95,
+        114,
+        13,
+        1166
+      ],
+      "model": [
+        -86,
+        118,
+        10,
+        1165
+      ]
+    },
+    "back": {
+      "silhouette": 0.9258,
+      "head": 0.8734,
+      "upper": 0.9355,
+      "lower": 0.9283,
+      "contour_px_med": 2.83,
+      "contour_px_p95": 8.49,
+      "ref": [
+        -167,
+        161,
+        17,
+        1166
+      ],
+      "model": [
+        -161,
+        160,
+        10,
+        1165
+      ]
+    }
+  },
+  "Senior": {
+    "front": {
+      "silhouette": 0.9381,
+      "head": 0.8981,
+      "upper": 0.9376,
+      "lower": 0.9628,
+      "contour_px_med": 2.0,
+      "contour_px_p95": 55.87,
+      "ref": [
+        -232,
+        219,
+        18,
+        1009
+      ],
+      "model": [
+        -229,
+        228,
+        18,
+        1008
+      ]
+    },
+    "side": {
+      "silhouette": 0.9309,
+      "head": 0.8253,
+      "upper": 0.9712,
+      "lower": 0.9465,
+      "contour_px_med": 2.83,
+      "contour_px_p95": 28.28,
+      "ref": [
+        -109,
+        172,
+        18,
+        1009
+      ],
+      "model": [
+        -133,
+        178,
+        18,
+        1008
+      ]
+    },
+    "back": {
+      "silhouette": 0.9046,
+      "head": 0.8847,
+      "upper": 0.9252,
+      "lower": 0.8683,
+      "contour_px_med": 6.32,
+      "contour_px_p95": 19.14,
+      "ref": [
+        -239,
+        222,
+        18,
+        1009
+      ],
+      "model": [
+        -229,
+        228,
+        18,
+        1008
+      ]
+    }
+  },
+  "Host": {
+    "front": {
+      "silhouette": 0.9126,
+      "head": 0.908,
+      "upper": 0.907,
+      "lower": 0.9263,
+      "contour_px_med": 4.47,
+      "contour_px_p95": 14.32,
+      "ref": [
+        -236,
+        217,
+        13,
+        1013
+      ],
+      "model": [
+        -231,
+        230,
+        20,
+        1012
+      ]
+    },
+    "side": {
+      "silhouette": 0.9179,
+      "head": 0.8651,
+      "upper": 0.9381,
+      "lower": 0.9178,
+      "contour_px_med": 4.0,
+      "contour_px_p95": 43.28,
+      "ref": [
+        -99,
+        145,
+        11,
+        1013
+      ],
+      "model": [
+        -112,
+        154,
+        20,
+        1012
+      ]
+    },
+    "back": {
+      "silhouette": 0.9035,
+      "head": 0.8578,
+      "upper": 0.9014,
+      "lower": 0.9267,
+      "contour_px_med": 5.0,
+      "contour_px_p95": 22.09,
+      "ref": [
+        -236,
+        235,
+        12,
+        1013
+      ],
+      "model": [
+        -231,
+        230,
+        21,
+        1012
+      ]
+    }
+  }
+}

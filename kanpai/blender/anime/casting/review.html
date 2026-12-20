@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>乾杯クエスト · 角色對照</title>
+  <style>
+    :root {
+      --ink: #1a191b;
+      --paper: #fff7ec;
+      --warm: #ffc28d;
+      --quiet: #c6bcb2;
+      --line: #464043;
+      --pane: #262426;
+      font: 16px/1.6 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      color: var(--paper);
+      background: var(--ink);
+      accent-color: var(--warm);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: auto; max-width: 1460px; padding: 0 clamp(15px, 3.1vw, 54px) 36px; }
+    h1, p, figure, h2, fieldset { margin: 0; }
+    h1 { font-size: clamp(18px, 2.4vw, 31px); font-weight: 680; letter-spacing: .015em; }
+    header, .row { display: flex; align-items: center; gap: 18px; }
+    header {
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      padding-block: clamp(13px, 2.1vw, 26px);
+    }
+    .brand { gap: 12px; }
+    .brand svg { color: var(--warm); width: 38px; height: 38px; flex: none; }
+    .mono { font: 550 12px/1.4 ui-monospace, monospace; color: var(--warm); letter-spacing: .09em; }
+    header .mono { text-align: right; }
+    .page { display: grid; grid-template-columns: minmax(0,1fr) minmax(270px,23%); gap: 0 4%; }
+    .page > *, fieldset { min-width: 0; }
+    nav {
+      padding: clamp(16px, 2.2vw, 33px) 0;
+      display: grid;
+      gap: 9px;
+      grid-template-columns: repeat(6, minmax(0,1fr));
+      grid-column: 1/-1;
+    }
+    button {
+      min-height: 42px;
+      padding: 7px 10px;
+      color: var(--quiet);
+      border: solid 1px var(--line);
+      border-radius: 6px;
+      font: inherit;
+      font-weight: 520;
+      font-size: 15px;
+      cursor: pointer;
+      background: transparent;
+      touch-action: manipulation;
+    }
+    button:hover { color: var(--paper); border-color: var(--quiet); }
+    button:focus-visible, input:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+    button[aria-pressed=true] { background: var(--warm); color: var(--ink); border-color: var(--warm); font-weight: 700; }
+    nav button {
+      display: flex; align-items: center; justify-content: center;
+      padding: 9px 6px; gap: clamp(6px,1.5vw,16px); text-align: left;
+      background: var(--pane); border-radius: 8px; border-color: transparent;
+      font-size: 17px;
+    }
+    nav canvas { display: block; width: 47px; height: 47px; border-radius: 50%; background: var(--line); }
+    nav small { display: block; font: 12px/1.4 ui-monospace, monospace; letter-spacing: .06em; }
+    figure { align-self: start; }
+    .plate {
+      border-radius: 7px;
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+      background: #121113;
+      height: clamp(350px,min(58vw,65svh),825px);
+    }
+    #stage { position: absolute; display: block; width: 100%; height: 100%; }
+    #stage.slide { touch-action: pan-y; cursor: ew-resize; }
+    .caption {
+      display: flex; justify-content: space-between; gap: 8px;
+      align-items: center; margin: 13px 0;
+      font-size: 14px; color: var(--quiet);
+    }
+    #status { font-size: 13px; text-align: center; color: var(--warm); }
+    aside { display: flex; flex-direction: column; gap: 21px; }
+    h2 { font-size: 24px; line-height: 1.45; font-weight: 650; }
+    .index { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
+    .note { color: var(--quiet); font-size: 14px; }
+    fieldset { padding: 0; border: 0; }
+    legend { padding: 0 0 8px; font-size: 14px; font-weight: 550; }
+    .buttons { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; }
+    .buttons.pair { grid-template-columns: repeat(2,1fr); }
+    #poses { grid-template-columns: repeat(12,minmax(0,1fr)); }
+    #poses button { grid-column: span 3; padding-inline: 2px; }
+    #poses button:nth-child(n+5) { grid-column: span 4; }
+    #modes button { padding-inline: 2px; }
+    #compare { border-top: 1px solid var(--line); padding-top: 20px; display: grid; gap: 15px; }
+    #slide { margin: 2px 0 0; width: 100%; height: 34px; display: block; cursor: ew-resize; }
+    .amount { display: flex; justify-content: space-between; color: var(--quiet); font-size: 14px; }
+    output { color: var(--warm); font-variant-numeric: tabular-nums; }
+    [hidden] { display: none !important; }
+    .foot { display: block; margin-top: 2px; font-size: 13px; color: var(--quiet); }
+    @media (max-width: 970px) {
+      nav button { gap: 7px; font-size: 15px; }
+      nav canvas { width: 36px; height: 36px; }
+      nav small { font-size: 10px; }
+      .page { grid-template-columns: minmax(0,1fr) 246px; gap: 0 3%; }
+      aside { gap: 15px; }
+      .buttons button { font-size: 14px; padding: 8px 3px; }
+      .plate { height: clamp(386px,60vw,618px); }
+    }
+    @media (max-width: 767px) {
+      body { padding-inline: 14px; }
+      .page { display: block; }
+      .plate { height: min(64svh,122vw); min-height: 315px; }
+      .plate.face { height: calc((100vw - 33px) / 2); min-height: 0; }
+      .plate.solo { height: min(92vw,70svh); min-height: 210px; }
+      nav { gap: 4px; }
+      nav button { flex-direction: column; padding: 5px 2px 4px; gap: 2px; font-size: 13px; }
+      nav small, header .mono { display: none; }
+      .caption { margin: 7px 0 14px; font-size: 13px; }
+      .brand svg { width: 31px; height: 31px; }
+      h1 { font-size: clamp(17px, 4.8vw, 23px); }
+      h2 { font-size: 19px; }
+      .index { margin: 0; }
+      aside { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px 20px; }
+      aside > * { grid-column: 1/-1; }
+      #compare { grid-row: 1; border: 0; padding: 0; }
+      #compare legend { display: none; }
+      #label { order: 2; border-top: 1px solid var(--line); padding-top: 14px; }
+      #label .note { margin-top: 5px; }
+      .foot { order: 3; }
+      #area .buttons { grid-template-columns: repeat(4,1fr); }
+      #area .buttons button { font-size: 13px; }
+      legend { padding-bottom: 5px; }
+      .buttons { grid-template-columns: repeat(4,1fr); }
+      #modes { grid-template-columns: repeat(3,1fr); }
+      #poses button { padding-inline: 0; }
+      .buttons button { min-height: 44px; }
+    }
+    @media (max-width: 359px) {
+      body { padding-inline: 10px; }
+      nav canvas { width: 33px; height: 33px; }
+      #area .buttons { grid-template-columns: repeat(2,1fr); }
+      #status { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row brand">
+      <svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 18l12-4 6 19-12 4zM38 18l-12-4-6 19 12 4zM5 22c-6 1-2 12 3 10M37 22c6 1 2 12-3 10M21 3v6M11 5l4 5M31 5l-4 5"/>
+        <path d="M9 24l9-3M33 24l-9-3"/>
+      </svg>
+      <h1>乾杯クエスト　角色對照</h1>
+    </div>
+    <span class="mono">KANPAI QUEST　 /　 CAST STUDIES</span>
+  </header>
+  <main class="page">
+    <nav id="cast" aria-label="選擇角色"></nav>
+    <figure>
+      <div class="plate" id="plate">
+        <canvas id="stage" role="img" aria-label="設定稿與三維角色"></canvas>
+      </div>
+      <figcaption class="caption">
+        <span>設定稿</span>
+        <span id="status" aria-live="polite"></span>
+        <span>3D · Cycles</span>
+      </figcaption>
+    </figure>
+    <aside>
+      <div id="label">
+        <div class="index"><h2 id="name"></h2><span class="mono" id="number"></span></div>
+        <p class="note" id="notes"></p>
+      </div>
+      <fieldset><legend>鏡位與表情</legend><div class="buttons" id="poses"></div></fieldset>
+      <fieldset id="area"><legend>放大檢查</legend><div class="buttons pair" id="zones"></div></fieldset>
+      <div id="compare">
+        <fieldset>
+          <legend>比較方式</legend>
+          <div class="buttons" id="modes">
+            <button type="button" value="pair">並排</button>
+            <button type="button" value="split">拖曳分界</button>
+            <button type="button" value="mix">半透明</button>
+          </div>
+        </fieldset>
+        <label id="slider" hidden>
+          <span class="amount"><span id="amount"></span><output for="slide" id="percent"></output></span>
+          <input type="range" min="0" max="100" value="50" id="slide" aria-label="設定稿比例">
+        </label>
+      </div>
+      <p class="foot" id="hint"></p>
+    </aside>
+  </main>
+  <noscript>請開啟 JavaScript。也可以直接開啟 lineup 資料夾內的六份對照圖。</noscript>
+  <script>
+    'use strict';
+    const data = [
+      ['Bob','短髮',[182,156,178],3,'看下顎和耳後的弧線，再沿著珍珠項鍊往下看肩膀、袖山和裙子的垂墜。'],
+      ['Pony','馬尾',[175,168,175],4,'髮束由兩側匯進髮圈。轉到背面，可以看到馬尾落點和原稿仍有差距。比較針織袖口、腰線和寬褲的比例。'],
+      ['Lead','主角',[187,168,185],0,'留意鏡框在眉眼間的位置、顴骨和下巴的轉折，以及西裝翻領與肩線的連接。'],
+      ['Junior','後輩',[183,167,183],1,'髮型與主角區分開來。由側面檢查鬢角、後腦和頸部，再看敞開的領口和褲腳。'],
+      ['Senior','前輩',[253,197,253],2,'觀察圓框眼鏡與眉弓、銀髮的分線，以及西裝如何沿著腹部隆起。'],
+      ['Host','店長',[264,182,254],5,'由側面比對頭巾、短髮和後頸。轉到背面可以看到交叉背帶和腰帶打結的位置。']
+    ];
+    const boards = ['cast.jpg','expression.jpg', ...data.map(d => 'lineup/' + d[0] + '.jpg')];
+    const embedded = null;
+    const pictures = boards.map((path, i) => {
+      const picture = new Image();
+      picture.src = embedded ? embedded[i] : path;
+      return picture;
+    });
+    const $ = id => document.getElementById(id);
+    const stage = $('stage');
+    const ctx = stage.getContext('2d', {alpha: false});
+    const labels = ['試鏡','正面','側面','背面','微笑','開口','大笑'];
+    const regions = ['全身','臉與肩線','腰與手','腳踝與鞋'];
+    const state = {person: 0, pose: 0, zone: 0, mode: 'pair'};
+    const active = (id, key) => {
+      for (const item of $(id).children) item.setAttribute('aria-pressed', item.value === String(key));
+    };
+    function selectList(id, titles, callback) {
+      const group = $(id);
+      group.replaceChildren();
+      titles.forEach((title,i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.value = String(i);
+        button.textContent = title;
+        button.addEventListener('click', () => callback(i));
+        group.append(button);
+      });
+    }
+    function crop(person, pose, zone) {
+      const info = data[person];
+      if (pose === 0) {
+        const k = info[3], x = 221 + (k % 3)*715, y = 207 + Math.floor(k/3)*1518;
+        return [pictures[0], [x,y,708,708], [x,y+715,708,708]];
+      }
+      if (pose >= 4) {
+        const x = 214 + (pose-4)*723, y = 187 + person*1508;
+        return [pictures[1], [x,y,716,716], [x,y+723,716,716]];
+      }
+      const photo = pictures[person+2];
+      const w = info[2][pose-1]*2;
+      const x = 28 + info[2].slice(0,pose-1).reduce((a,v) => a + v*4 + 23,0);
+      const h = photo.naturalHeight - 183;
+      const [top,height] = [[0,1],[0,.372],[.31,.462],[.648,.352]][zone];
+      const y = 116 + Math.round(h*top), len = Math.round(h*height);
+      return [photo,[x,y,w,len],[x+w+5,y,w,len]];
+    }
+    function update() {
+      const {person,pose,mode,zone} = state;
+      const full = pose > 0 && pose < 4;
+      const [name, title, , , note] = data[person];
+      $('name').textContent = title + '　' + name;
+      $('number').textContent = '0' + (person+1) + ' / 06';
+      $('notes').textContent = note;
+      $('area').hidden = !full;
+      $('hint').textContent = full
+        ? '三視圖採正交攝影。原稿與模型沿用相同比例，切換部位時會一起放大。'
+        : '原稿和試鏡採相近視角，表情和構圖各有差異。比較時可留意眼皮、嘴角與下顎。';
+      $('slider').hidden = mode === 'pair';
+      $('amount').textContent = mode === 'mix' ? '設定稿不透明度' : '左側設定稿比例';
+      $('slide').setAttribute('aria-label',$('amount').textContent);
+      $('status').textContent = title + ' · ' + labels[pose] + (full && zone ? ' · '+regions[zone] : '');
+      stage.setAttribute('aria-label', $('status').textContent + '，設定原稿與三維模型對照');
+      $('plate').className = 'plate' + (full && !zone ? '' : (mode === 'pair' ? ' face' : ' solo'));
+      stage.classList.toggle('slide', mode !== 'pair');
+      active('cast',person);
+      active('poses',pose);
+      active('zones',zone);
+      active('modes',mode);
+      paint();
+    }
+    function paint() {
+      const {person,pose,mode,zone} = state;
+      const ratio = Math.max(1, Math.min(2.5, window.devicePixelRatio || 1));
+      const w = Math.round(stage.clientWidth * ratio), h = Math.round(stage.clientHeight * ratio);
+      if (!w || !h) return;
+      if (stage.width !== w) stage.width = w;
+      if (stage.height !== h) stage.height = h;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.fillStyle = '#121113';
+      ctx.fillRect(0,0,w,h);
+      const [photo,left,right] = crop(person,pose,zone);
+      if (!photo.naturalWidth) return;
+      const alpha = Number($('slide').value)/100;
+      $('percent').textContent = $('slide').value+'%';
+      const gap = Math.round(5*ratio);
+      const space = mode === 'pair' ? Math.floor((w-gap)/2) : w;
+      const scale = Math.min(space/left[2],h/left[3]);
+      const width = Math.round(left[2]*scale), height = Math.round(left[3]*scale);
+      const x = Math.round((w-width)/2), y = Math.round((h-height)/2);
+      const place = (rect,start) => ctx.drawImage(photo, ...rect, start,y,width,height);
+      if (mode === 'pair') {
+        place(left, Math.floor((w-gap)/2)-width);
+        place(right,Math.ceil((w+gap)/2));
+        return;
+      }
+      const pos = x + Math.round(width*alpha);
+      limits = [x/ratio,width/ratio];
+      place(right,x);
+      ctx.save();
+      if (mode === 'mix') ctx.globalAlpha = alpha;
+      else {
+        ctx.beginPath();
+        ctx.rect(0,0,pos,h);
+        ctx.clip();
+      }
+      place(left,x);
+      ctx.restore();
+      if (mode === 'split' && alpha > 0 && alpha < 1) {
+        ctx.fillStyle = '#221b19aa';
+        ctx.fillRect(pos-2*ratio,y,4*ratio,height);
+        ctx.fillStyle = '#fff7ec';
+        ctx.fillRect(pos-ratio*.75,y,1.5*ratio,height);
+      }
+    }
+    let limits = [0,1];
+    function drag(e) {
+      const offset = e.clientX - stage.getBoundingClientRect().left;
+      $('slide').value = String(Math.round(100*(offset-limits[0])/limits[1]));
+      paint();
+    }
+    stage.addEventListener('pointerdown', e => {
+      if (state.mode === 'pair' || !e.isPrimary) return;
+      stage.setPointerCapture(e.pointerId);
+      drag(e);
+    });
+    stage.addEventListener('pointermove', e => {
+      if (stage.hasPointerCapture(e.pointerId) && state.mode !== 'pair') drag(e);
+    });
+    $('slide').addEventListener('input',paint);
+    for (const b of $('modes').children) b.addEventListener('click',() => {
+      state.mode = b.value;
+      update();
+    });
+    function selectPerson(person) {
+      state.person = person;
+      if (person > 1 && state.pose >= 4) state.pose = 0;
+      selectList('poses', labels.slice(0, person > 1 ? 4 : 7), n => {
+        state.pose = n;
+        update();
+      });
+      update();
+    }
+    selectList('cast',data.map(d => d[1]),selectPerson);
+    selectList('zones',regions, n => { state.zone = n; update(); });
+    Array.from($('cast').children).forEach((button,i) => {
+      const avatar = document.createElement('canvas');
+      avatar.width = avatar.height = 108;
+      avatar.setAttribute('aria-hidden','true');
+      const title = document.createElement('span');
+      const en = document.createElement('small');
+      title.textContent = data[i][1];
+      en.textContent = data[i][0].toUpperCase();
+      title.append(en);
+      button.replaceChildren(avatar,title);
+      const draw = () => {
+        const [photo, , rect] = crop(i,0,0);
+        const c = avatar.getContext('2d');
+        c.imageSmoothingQuality = 'high';
+        c.drawImage(photo,...rect,0,0,108,108);
+      };
+      if (pictures[0].naturalWidth) draw();
+      else pictures[0].addEventListener('load',draw,{once:true});
+    });
+    new ResizeObserver(paint).observe(stage);
+    pictures.forEach(p => {
+      p.addEventListener('load',paint);
+      p.addEventListener('error',() => { $('status').textContent = '找不到 ' + boards[pictures.indexOf(p)]; });
+    });
+    selectPerson(0);
+  </script>
+</body>
+</html>

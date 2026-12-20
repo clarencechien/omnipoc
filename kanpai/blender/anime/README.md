@@ -1,6 +1,6 @@
 # 乾杯クエスト｜四鏡角色表演與光影試作
 
-[主角新頭模試作](sculpt/study.jpg) · [六人臉部網格與髮流](sculpt/README.md) · [四鏡連剪 · 20.92 秒](sculpt/four.mp4) · [與前版同步對照](sculpt/compare.mp4) · [原稿與兩版臉部對照](sculpt/faces.jpg) · [正側背近拍](sculpt/rotation.jpg) · [六人舉杯](sculpt/cast.jpg)
+[主角轉面與表情 · 6 秒](sculpt/turntable.mp4) · [原稿與新舊頭模](sculpt/match.jpg) · [Blender 工程與重建說明](sculpt/PORTRAIT.md) · [六人臉部網格與髮流](sculpt/README.md) · [四鏡連剪 · 20.92 秒](sculpt/four.mp4) · [與前版同步對照](sculpt/compare.mp4) · [原稿與兩版臉部對照](sculpt/faces.jpg) · [正側背近拍](sculpt/rotation.jpg) · [六人舉杯](sculpt/cast.jpg)
 
 上一版　[六人三視圖建模](turn/README.md) · [四鏡連剪 · 20.92 秒](turn/four.mp4) · [與前版同步對照](turn/compare.mp4) · [全身三視圖原稿](turn/refs/) · [3D 頭像](turn/rotation.jpg) · [3D 全身](turn/full.jpg) · [舉杯全景](turn/cast.jpg)
 

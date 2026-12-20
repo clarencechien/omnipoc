@@ -2,7 +2,7 @@
 
 ## 乾杯クエスト｜四鏡 3D 動畫
 
-[主角新頭模試作](kanpai/blender/anime/sculpt/study.jpg) · [六人臉部網格與髮流](kanpai/blender/anime/sculpt/README.md) · [四鏡連剪 · 20.92 秒](kanpai/blender/anime/sculpt/four.mp4) · [與前版同步對照](kanpai/blender/anime/sculpt/compare.mp4) · [原稿與兩版臉部對照](kanpai/blender/anime/sculpt/faces.jpg) · [正側背近拍](kanpai/blender/anime/sculpt/rotation.jpg) · [六人舉杯](kanpai/blender/anime/sculpt/cast.jpg)
+[主角轉面與表情 · 6 秒](kanpai/blender/anime/sculpt/turntable.mp4) · [原稿與新舊頭模](kanpai/blender/anime/sculpt/match.jpg) · [Blender 工程與重建說明](kanpai/blender/anime/sculpt/PORTRAIT.md) · [六人臉部網格與髮流](kanpai/blender/anime/sculpt/README.md) · [四鏡連剪 · 20.92 秒](kanpai/blender/anime/sculpt/four.mp4) · [與前版同步對照](kanpai/blender/anime/sculpt/compare.mp4) · [原稿與兩版臉部對照](kanpai/blender/anime/sculpt/faces.jpg) · [正側背近拍](kanpai/blender/anime/sculpt/rotation.jpg) · [六人舉杯](kanpai/blender/anime/sculpt/cast.jpg)
 
 上一版　[六人三視圖建模](kanpai/blender/anime/turn/README.md) · [四鏡連剪 · 20.92 秒](kanpai/blender/anime/turn/four.mp4) · [與前版同步對照](kanpai/blender/anime/turn/compare.mp4) · [全身三視圖原稿](kanpai/blender/anime/turn/refs/) · [3D 頭像](kanpai/blender/anime/turn/rotation.jpg) · [3D 全身](kanpai/blender/anime/turn/full.jpg) · [舉杯全景](kanpai/blender/anime/turn/cast.jpg)
 

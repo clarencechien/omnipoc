@@ -1,0 +1,46 @@
+{
+  "grid": 267,
+  "rows_inclusive": [
+    30,
+    224
+  ],
+  "rgb_threshold": 55,
+  "views": {
+    "0": {
+      "previous": {
+        "mean_px": 4.949,
+        "p95_px": 12,
+        "max_px": 23
+      },
+      "current": {
+        "mean_px": 2.364,
+        "p95_px": 8,
+        "max_px": 15
+      }
+    },
+    "90": {
+      "previous": {
+        "mean_px": 10.036,
+        "p95_px": 19,
+        "max_px": 22
+      },
+      "current": {
+        "mean_px": 2.933,
+        "p95_px": 7,
+        "max_px": 17
+      }
+    },
+    "180": {
+      "previous": {
+        "mean_px": 6.138,
+        "p95_px": 17,
+        "max_px": 26
+      },
+      "current": {
+        "mean_px": 5.651,
+        "p95_px": 15,
+        "max_px": 20
+      }
+    }
+  }
+}

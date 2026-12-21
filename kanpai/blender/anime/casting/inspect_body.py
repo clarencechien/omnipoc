@@ -13,7 +13,8 @@ import numpy as np
 D = Path(__file__).resolve().parent
 sys.path.insert(0, str(D))
 from actor import Actor
-from performer import Take, bake
+from performer import bake
+from blocking import Take
 from studio import clear
 from joints import point, dot, unit, length
 

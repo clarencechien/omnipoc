@@ -13,27 +13,9 @@ sys.path.insert(0, str(D))
 from sequence import Company
 from timeline import CUTS, DURATIONS
 from lens import expose
-from deform import cache, assign
+from wisp import followers
 from performer import keys
 from location import before
-
-
-def followers(h):
-    """A one-index special case of the four-tap garment interpolator."""
-    base = cache(h.tag + " | Hair guides", h.values)
-
-    def bind(ob, ids):
-        assign(ob, base, np.broadcast_to(ids[:, None], (len(ids), 4)), np.zeros((len(ids), 2)), 0)
-
-    for ob, xyz, ids in h.lofts:
-        bind(ob, ids)
-    start = 0
-    for ob, n in h.curves:
-        ob.data.attributes["position"].data.foreach_set("vector", h.rest[start : start + n].ravel())
-        ob.data.update_tag()
-        bind(ob, h.ids[start : start + n])
-        start += n
-    assert start == len(h.rest)
 
 
 def retime(factor):

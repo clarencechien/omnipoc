@@ -266,6 +266,36 @@ IK 設為零後可直接旋轉 FK 鏈。手指為三節 FK。按 Alt-G、Alt-R �
     bpy.context.view_layer.update()
 
 
+def check_expression(rig):
+    """Check an edited performance after serialisation, including material drivers."""
+    skin = bpy.data.objects["Face | orbital and oral rings"]
+    keys = skin.data.shape_keys
+    for field in ("Facial gloss", "Smile warmth"):
+        assert skin.data.attributes[field].domain == "POINT"
+    for amount in (0.0, 0.74):
+        rig["look_x"] = amount
+        rig["jaw"] = 0.11 if amount else 0.0
+        rig["smile"] = amount
+        rig["cheek"] = 0.9 * amount
+        rig.update_tag()
+        bpy.context.view_layer.update()
+        graph = bpy.context.evaluated_depsgraph_get()
+
+        def read(label):
+            return bpy.data.objects[label].evaluated_get(graph)
+
+        for side, sign in ((".L", 1), (".R", -1)):
+            iris = read("Gaze" + side).rotation_euler.z
+            gleam = read("Corneal reflection" + side).rotation_euler.z
+            assert abs(iris - (amount * 0.365 - sign * 0.038)) < 1.0e-5
+            assert abs(gleam - (amount * 0.159 - sign * 0.019)) < 1.0e-5
+        lip = keys.evaluated_get(graph).key_blocks["Upper lip roll"].value
+        assert lip > 0.48 if amount else lip == 0.0, lip
+        material = skin.active_material.evaluated_get(graph)
+        pressure = material.node_tree.nodes["Malar response"].inputs[1].default_value
+        assert abs(pressure - (0.77 * 0.9 + 0.23) * amount) < 1.0e-5, pressure
+
+
 def check(path, who):
     bpy.ops.wm.open_mainfile(filepath=str(path))
     rig = bpy.data.objects["Skeleton | " + who]
@@ -282,6 +312,7 @@ def check(path, who):
     ev = bpy.context.evaluated_depsgraph_get()
     assert abs(face.evaluated_get(ev)["jaw"] - 0.783) < 1.0e-5
     assert rig.evaluated_get(ev).pose.bones["Twist.L"].constraints["Reach"].influence < 0.001
+    check_expression(rig)
     print("CHECKED", who, path.stat().st_size, records, flush=True)
 
 

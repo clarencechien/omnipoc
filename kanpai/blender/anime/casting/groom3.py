@@ -6,10 +6,10 @@ import bpy
 from shapes import material, col, sample, mix, unit, vec, smooth, weight, gauss, grid, setv
 
 DYE = {
-    "Bob": ("261316", "422023", "954126"),
-    "Pony": ("351410", "6e2a1a", "a85527"),
+    "Bob": ("241823", "41212b", "a56649"),
+    "Pony": ("321615", "662b20", "dd9765"),
     "Lead": ("24171a", "49271e", "9f5131"),
-    "Junior": ("2b1612", "571f14", "ad5728"),
+    "Junior": ("301917", "54291a", "ad5b29"),
     "Senior": ("443538", "907d76", "e7d5c3"),
     "Host": ("160f13", "36201c", "7b4b35"),
 }
@@ -18,7 +18,7 @@ DYE = {
 def melanin(who):
     base, warm, tip = DYE[who]
     m = material(
-        "Moire | " + who, warm, 0.402, 0.163, paint=True, sheen=0.009 if who == "Host" else 0.016
+        "Moire | " + who, warm, 0.397, 0.184, paint=True, sheen=0.009 if who == "Host" else 0.016
     )
     tree = m.node_tree
     bs = tree.nodes.get("Principled BSDF")
@@ -62,11 +62,11 @@ def melanin(who):
     # Preserve the local fibre colour in the shadow between layers.
     # Only a trace of warm interreflection reaches the deepest roots.
     link(tint.outputs[0], bs.inputs["Emission Color"])
-    bs.inputs["Emission Strength"].default_value = 0.137 if who in ("Bob", "Pony") else 0.061
+    bs.inputs["Emission Strength"].default_value = 0.174 if girl else 0.061
     if hasattr(m.cycles, "emission_sampling"):
         m.cycles.emission_sampling = "NONE"
     bump = node("Bump", -380, -220)
-    setv(bump, Strength=0.488, Distance=0.000147)
+    setv(bump, Strength=0.402 if girl else 0.488, Distance=0.000147)
     link(noise.outputs["Fac"], bump.inputs["Height"])
     link(bump.outputs["Normal"], bs.inputs["Normal"])
     tangent = node("Tangent", -299, -498)
@@ -201,6 +201,36 @@ class Groom:
         n = steps or max(count, 4 * len(keys))
         cols = (32 if self.detail >= 1 else 20) if macro else 14
         q = spline(keys, n)
+        if self.h.girl and self.tag not in ("High pony", "Tendril cheek", "Loose part", "Fringe ends"):
+            # Taper the inner locks across the forehead before building
+            # the transported frame. Keep the fine tips and individual
+            # fibres attached to the moving section.
+            x, d, z = q[:, :3].T
+            front = smooth((d - 72) / 51) * smooth((107 - abs(x)) / 48)
+            fringe = front * gauss(z + 64, 53)
+            light = 0.54 if self.h.bob else 0.306
+            q[:, 3:] *= (1 - light * fringe)[:, None]
+            if self.h.bob:
+                gap = np.tanh((x + 19) / 21) * gauss(x + 6.3, 53) * fringe
+                q[:, 0] += gap * 8.61
+                q[:, 2] -= fringe * (4.9 + 1.76 * sin(self.count * 3.27))
+        if self.tag == "High pony":
+            # Each part takes a slightly different S-curve after the tie.
+            # The mass falls behind the neck, with a few tips curling back
+            # into the light. Keep the knot pinned and differentiate the tips.
+            x, d, z = q[:, :3].T
+            wave = smooth((z + 66) / 121)
+            tip = smooth((z - 78) / 136)
+            loose = smooth((27 - largest) / 24)
+            a = sin(self.count * 5.719)
+            b = cos(self.count * 2.876)
+            phase = (z - 48) / 37 + 0.86 * b + loose * 0.51 * a
+            q[:, 0] += wave * (
+                (8.88 + 6.77 * loose) * np.sin(phase) + (x + 82) * 0.034 - 8.85 + 9.72 * a
+            )
+            q[:, 1] += wave * (-9.43 + (10.7 + 5.4 * loose) * np.cos(phase - 0.71 * a) + 10.4 * b)
+            q[:, 2] -= tip * (6.74 - 10.5 * a + 5.63 * b)
+            q[:, 3:] *= (1 - 0.146 * wave - 0.062 * tip)[:, None]
         p = q[:, :3]
         tan = unit(np.gradient(p, axis=0))
         hint = np.array(normal, float)
@@ -286,6 +316,56 @@ class Groom:
             self.lock_index[k].append(len(self.shells) - 1)
 
     def comb(self, q):
+        if self.tag == "Fringe ends":
+            return q
+        shape = self._sections(q)
+        if not self.h.girl or self.tag in ("High pony", "Tendril cheek"):
+            return shape
+        # Open a window above the outer eye. Apply the same bend to
+        # each strand and its supporting section, in the final head space.
+        x, d, z = shape.T
+        front = smooth((d - 55) / 55)
+        if self.h.bob:
+            # A few fine pieces follow the old line into the brow.
+            lock = 0.45 if self.tag in ("Cheek curls", "Face framing") else 1
+            veil = front * gauss(z + 60, 50) * gauss(x - 17, 47) * lock
+            part = front * gauss(z + 93, 46) * gauss(x + 43, 28)
+            edge = gauss(abs(x) - 132, 49) * gauss(z - 84, 40) * smooth((d + 114) / 93)
+            return vec(
+                x + 16.61 * veil - 5.85 * part - np.sign(x) * 3.89 * edge,
+                d - 3.23 * veil + 9.86 * edge,
+                z - 14.84 * veil - 6.89 * edge,
+            )
+        if self.tag == "Tendril left":
+            # Carry the entire group around the greater arc of the temple.
+            # The side lock must clear the moving cheek long before it
+            # passes the earring and turns in towards the collar.
+            lateral = gauss(z - 9.0, 36.2)
+            swing = gauss(z - 104.0, 32.4)
+            x = x + 14.6 * lateral + 5.51 * swing
+            d = d + 9.32 * lateral + 2.08 * swing
+        if self.tag == "Coiffure":
+            # Comb the short side ends *over* the upper ear. The nape
+            # and the return to the tie are left on the scalp.
+            helix = smooth((abs(x) - 66.0) / 23.0) * gauss(d - 37.41, 25.65)
+            helix *= smooth((z + 48.2) / 52) * smooth((63.0 - z) / 32.4)
+            x = x + 2.58 * np.sign(x) * helix
+            z = z - 19.2 * helix
+        # Preserve the long loose tendrils, with the swept forelock
+        # turning up and away to follow the lifted brow.
+        sweep = front * gauss(x - 48, 45) * gauss(z + 36, 68)
+        part = smooth((d - 34) / 78) * gauss(x - 13, 38) * gauss(z + 116, 46)
+        bulk = smooth((d - 20) / 55) * gauss(x - 105, 44) * gauss(z + 28, 55)
+        if self.tag in ("Face framing", "Loose part"):
+            sweep *= 0.72
+        contour = smooth((x - 67) / 64) * smooth((d + 56) / 151) * gauss(z + 15, 66)
+        return vec(
+            x + 20.4 * sweep + 0.51 * part - 5.06 * bulk - 14.26 * contour,
+            d - 2.42 * sweep + 4.7 * part + 3.12 * bulk,
+            z - 26.52 * sweep - 9.82 * part - 0.57 * bulk - 9.59 * contour,
+        )
+
+    def _sections(self, q):
         if self.tag in (
             "High pony",
             "Tendril cheek",
@@ -346,7 +426,7 @@ class Groom:
                 - 24.46 * reveal
                 - 9.72 * side
                 - 9.86 * root
-                + 19.34 * glimpse
+                + 23.9 * glimpse
                 - 11.54 * crest
                 - 6.79 * rise,
                 d
@@ -368,7 +448,7 @@ class Groom:
                 - 8.43 * reveal
                 - 2.97 * side
                 + 4.647 * root
-                - 7.88 * glimpse
+                - 12.94 * glimpse
                 - 8.74 * crest
                 + 5.1 * rise
                 + 5.4 * curl
@@ -404,12 +484,12 @@ class Groom:
             z -= window * 9.66
             return vec(
                 x
-                + np.sign(x) * 4.791 * side
+                + np.sign(x) * 3.86 * side
                 - 5.387 * crescent
                 - 1.1 * hide
-                - 12.51 * brow
+                - 17.86 * brow
                 + 1.39 * trim
-                + 6.96 * arch
+                + 10.32 * arch
                 + 7.54 * back
                 - 1.8 * temple,
                 d
@@ -422,14 +502,14 @@ class Groom:
                 + 8.46 * nape
                 + 3.72 * temple,
                 z
-                - 3.448 * side
+                - 5.13 * side
                 - 2.867 * crescent
-                - 7.69 * hide
-                - 5.7 * brow
+                - 10.36 * hide
+                - 7.3 * brow
                 + 1.61 * trim
-                - 5.31 * arch
+                - 6.1 * arch
                 - 3.4 * back
-                - 7.89 * nape
+                - 7.24 * nape
                 - 1.93 * temple
                 + gauss(x + 32.0, 16) * gauss(z + 201.0, 21) * gauss(d - 35.0, 22.0) * 4.1,
             )
@@ -554,7 +634,7 @@ class Groom:
         h = smooth((-z - 27) / 151)
         tuck = smooth((z - 37) / 87)
         return vec(
-            x * (1.0 - 0.106 * h - 0.094 * tuck - 0.036 * gauss(z - 32, 59) * smooth((u - 87) / 79))
+            x * (1.0 - 0.089 * h - 0.079 * tuck - 0.046 * gauss(z - 32, 59) * smooth((u - 87) / 79))
             + root * (0.086 * d - 14)
             + 9.84 * fringe * smooth((x + 22) / 54)
             + 13.1 * reveal,
@@ -665,7 +745,7 @@ def bob(g):
     h.panel(
         "Turned-under bob",
         vec(
-            x * (1 - 0.075 * smooth((z - 41) / 94)),
+            x * (1 - 0.073 * smooth((z - 41) / 94)),
             d + 8.41 * smooth((z - 49) / 73),
             z - 12.84 * smooth((z - 67) / 68),
         ),
@@ -2231,11 +2311,11 @@ def pony(g):
             (-2, 109, -152 - 10 * u, 5.11),
             (12 + 9 * u, 136, -132 - 17 * u, 7.31),
             (17 + 18 * u, 154, -98 - 14 * u, 6.85),
-            (25 + 21 * u, 150 - 4.7 * u, -67 - 14 * u, 6.18),
-            (35 + 21 * u, 145, -46 - 11 * u, 4.31),
-            (47 + 23 * u, 138, -32 - 10 * u, 2.34),
-            (65 + 17 * u, 127, -19 - 9 * u, 1.14),
-            (80 + 11 * u, 111, -6 - 8 * u, 0.09),
+            (20 + 30 * u, 150 - 4.7 * u, -67 - 14 * u, 3.124),
+            (26 + 37 * u, 145, -48 - 16 * u, 2.31),
+            (39 + 40 * u, 138, -37 - 16 * u, 1.72),
+            (58 + 36 * u, 127, -21 - 19 * u, 0.884),
+            (74 + 37 * u, 111, -12 - 15 * u, 0.09),
         ]
         unbound.lock(
             [(x + 1.34 * b, d + 2.9 * a, z - 3.93 * b, r * (0.558 + 0.25 * a)) for x, d, z, r in p],
@@ -2270,6 +2350,36 @@ def pony(g):
             0.415 * b,
             fine=2.32,
             fuzz=0.889,
+        )
+    # A tapered, broken forelock skips across the inside of the arch.
+    for k in range(3):
+        curve = [
+            (-16, 77, -143, 1.84),
+            (-4, 114, -151, 3.54),
+            (7, 138, -133, 3.71),
+            (10, 144, -98, 3.29),
+            (14, 147, -69, 2.81),
+            (21, 147, -49, 2.06),
+            (31, 146, -36, 1.41),
+            (45, 139, -26, 0.76),
+            (62, 126, -23, 0.054),
+        ]
+        unbound.lock(
+            [
+                (
+                    x + (k - 1) * (0.5 + j * 0.52),
+                    d + 1.94 * sin(k * 4.51),
+                    z - 3.21 * k,
+                    r * (1.11 if not k else 0.39),
+                )
+                for j, (x, d, z, r) in enumerate(curve)
+            ],
+            0.47,
+            (0.413, 0.945, -0.27),
+            0.64 - 0.11 * k,
+            0.24,
+            fine=2.76,
+            fuzz=0.474,
         )
     # Scalloped ribbons lead the eye from each temple to the tie.
     # Each fan lifts off the skull at a different depth and then tucks
@@ -2371,7 +2481,9 @@ def fall(h):
             ]
 
             def arc(x, d, z, scale, turn, thick, yr=1.0):
-                angle = t + turn
+                # Keep the front waves descending as the twist changes sign.
+                # A large common reversal can read as a tie across the tail.
+                angle = t + 0.596 * turn + 0.116 * sin(t + z / 43.5)
                 pts.append((x + scale * r * cos(angle), d + yr * scale * r * sin(angle), z, w * thick))
 
             arc(-44, -245, -35 + 7.73 * a, 0.96, 0.191 + shift * 0.41, 1.041, 0.824)
@@ -2468,6 +2580,45 @@ def fall(h):
             fine=2.11,
             fuzz=1.572,
         )
+    # Three narrower, counter-curving locks frame the trailing edge.
+    for group in range(3):
+        for j in range(4):
+            s = sin(4.319 * j + 1.21 * group)
+            b = cos(2.611 * j - 1.79 * group)
+            f = group / 2
+            pts = [
+                (-15, -154, -79, 3.17),
+                (-42, -201, -110 - 12 * f, 5.71),
+                (-76, -228, -117 - 9 * f, 7.69),
+                (-110, -237, -88 - 20 * f, 9.53),
+                (-131 - 13 * f, -227, -38 - 16 * f, 10.25),
+                (-145 - 13 * f, -211, 6 - 9 * f, 9.31),
+                (-135 - 29 * f, -191, 47 + 6 * f, 10.3),
+                (-125 - 23 * f, -176, 87 + 15 * f, 9.43),
+                (-153 - 18 * f, -173, 121 + 28 * f, 9.14),
+                (-183 - 13 * f, -185, 144 + 34 * f, 8.77),
+                (-191 - 11 * f, -196, 170 + 41 * f, 7.23),
+                (-181 - 12 * f, -208, 193 + 43 * f, 5.73),
+                (-153 - 16 * f, -226, 196 + 44 * f, 3.87),
+                (-135 - 14 * f, -235, 178 + 47 * f, 0.13),
+            ]
+            g.lock(
+                [
+                    (
+                        x + 5.29 * s,
+                        d + 15.0 * f + 4.34 * b,
+                        z + 8.72 * s + 3.4 * b,
+                        r * (0.71 + 0.29 * b),
+                    )
+                    for x, d, z, r in pts
+                ],
+                0.585,
+                (-0.94, 0.26, -0.35),
+                0.543 + 0.189 * b,
+                0.49 * s,
+                fine=2.03,
+                fuzz=1.11,
+            )
     g.finish()
 
 
@@ -2867,6 +3018,103 @@ def hairline(h):
     g.finish()
 
 
+def fine_fringe(h):
+    """Fine locks crossing the forehead, designed in finished head space."""
+    if not h.girl:
+        return
+    g = Groom(h, 6213, "Fringe ends")
+    if h.bob:
+        paths = [
+            [
+                (-26, 69, -162, 3.1),
+                (-21, 113, -168, 6.41),
+                (-18, 142, -137, 5.19),
+                (-15, 153, -107, 4.48),
+                (-11, 154, -76, 3.45),
+                (-1.9, 149, -53, 2.62),
+                (12, 137, -37, 1.47),
+                (26, 122, -29, 0.06),
+            ],
+            [
+                (-18, 75, -161, 3.1),
+                (-9, 126, -164, 7.65),
+                (-2, 148, -136, 7.96),
+                (4, 155, -102, 6.26),
+                (17, 156, -75, 5.38),
+                (33, 146, -55, 3.26),
+                (51, 138, -43, 1.78),
+                (68, 125, -43, 0.13),
+            ],
+            [
+                (-24, 71, -161, 1.5),
+                (-22, 126, -143, 4.27),
+                (-21, 144, -109, 3.48),
+                (-20, 145, -82, 2.76),
+                (-15, 141, -61, 1.52),
+                (-6, 135, -44, 0.87),
+                (7, 130, -36, 0.153),
+            ],
+            [
+                (-27, 73, -161, 3.3),
+                (-44, 129, -141, 4.48),
+                (-56, 143, -103, 3.38),
+                (-62, 141, -79, 3.21),
+                (-76, 132, -55, 2.34),
+                (-96, 117, -38, 1.45),
+                (-118, 94, -33, 0.062),
+            ],
+        ]
+    else:
+        paths = [
+            [
+                (-7, 81, -142, 1.41),
+                (11, 118, -139, 4.23),
+                (22, 138, -115, 3.65),
+                (25, 144, -89, 3.25),
+                (30, 149, -61, 2.631),
+                (38, 148, -43, 1.63),
+                (49, 137, -31, 0.71),
+                (59, 128, -26, 0.06),
+            ],
+            [
+                (-14, 80, -141, 2.39),
+                (15, 127, -142, 4.86),
+                (27, 141, -113, 5.61),
+                (33, 147, -85, 4.77),
+                (43, 148, -65, 3.43),
+                (57, 141, -48, 2.11),
+                (75, 122, -41, 0.87),
+                (86, 108, -44, 0.06),
+            ],
+            [
+                (-7, 83, -141, 1.31),
+                (-32, 121, -137, 6.43),
+                (-52, 129, -121, 6.79),
+                (-69, 117, -98, 5.11),
+                (-89, 106, -60, 4.73),
+                (-104, 92, -39, 2.34),
+                (-117, 69, -34, 0.139),
+            ],
+        ]
+    for j, pts in enumerate(paths):
+        sign = 1 if pts[-1][0] > 0 else -1
+        for k in range(3):
+            t = sin(5.921 * j + 2.11 * k)
+            seq = [
+                (
+                    x + (k - 1) * (1.04 + 0.47 * i),
+                    d + 1.35 * t,
+                    z + 1.521 * t - 1.6 * k,
+                    r * (1.11 if k == 1 else 0.264),
+                )
+                for i, (x, d, z, r) in enumerate(pts)
+            ]
+            g.lock(
+                seq, 0.532, (0.35 * sign, 1, -0.11), 0.621 + 0.132 * t, 0.112 * t, fine=2.64, fuzz=0.547
+            )
+    g.finish()
+
+
 def style(h):
     g = Groom(h)
     if h.who == "Bob":
@@ -2883,4 +3131,5 @@ def style(h):
     forelock(h)
     whorl(h)
     hairline(h)
+    fine_fringe(h)
     return g.finish()

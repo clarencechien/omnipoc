@@ -40,6 +40,7 @@ proofs() {
     python3 casting/proofs.py "$work/turns" "$work/lineup" --turns "${cast[@]}"
     python3 casting/proofs.py "$work/faces" "$work/cast.jpg" --cast
     python3 casting/proofs.py "$work/faces" "$work/expression.jpg"
+    python3 casting/proofs.py "$work/faces" "$work/smiles.jpg" --prior casting/ref/previous.webp
 }
 film() {
     require_motion
@@ -51,6 +52,7 @@ audit() {
     run_blender inspect_body "$work"
     run_blender inspect_seats "$work"
     run_blender inspect_face "$work"
+    run_blender study/temples "$work"
     run_blender inspect_lens "$work"
     run_blender key_fit "$work" --check
     run_blender inspect_hands "$work" 1 between trace cuffs laps layers
@@ -71,6 +73,11 @@ case "$mode" in
         frame=${2:-112}
         run_blender sequence "$work" "$shot" "$work/still" --proof --width 1280 --spp 10 --shutter 105 --frames "$frame" ;;
     faces) proofs ;;
+    reactions) python3 casting/study/render.py "$work" "$work/reactions.mp4" --threads "$threads" "$@" ;;
+    portraits) run_blender study/scene "$work/portraits" "$@" --solve "$work" --check ;;
+    pack)
+        run_blender study/scene "$work/portraits" --solve "$work" --cache-only
+        python3 casting/rig_pack.py "$work/rigs-and-reactions.zip" --guides "$work/portraits/guides" ;;
     rigs) run_blender rigs "$work/rigs" "$@" --check ;;
     audit) audit ;;
     film) film "$@" ;;
@@ -86,9 +93,10 @@ case "$mode" in
         motion
         proofs
         audit
+        python3 casting/study/render.py "$work" "$work/reactions.mp4" --threads "$threads"
         film
         check ;;
     *)
-        echo "Use test, prepare, still, faces, rigs, audit, film, verify, export or all." >&2
+        echo "Use test, prepare, still, faces, reactions, portraits, pack, rigs, audit, film, verify, export or all." >&2
         exit 1 ;;
 esac

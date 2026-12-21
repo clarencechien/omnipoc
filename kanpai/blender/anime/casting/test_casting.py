@@ -22,6 +22,85 @@ from key_fit import STOP, elevation, seat, linear
 from joints import aim, triangle, length, dot, mul
 from timeline import CUTS, DURATIONS, TOTAL, FPS
 from tracking import CLIP
+from study.duet import N, PLAYERS, Portrait, performance
+
+
+class Reaction(unittest.TestCase):
+    def test_foreground_groom_updates(self):
+        from threading import get_ident
+        from study.render import exposures
+
+        main = get_ident()
+        updates, solves = [], []
+
+        def set_time(f):
+            self.assertEqual(get_ident(), main)
+            updates.append(f)
+
+        def solve(f):
+            self.assertNotEqual(get_ident(), main)
+            solves.append(f)
+            return f
+
+        def copy(f, value):
+            self.assertEqual(get_ident(), main)
+            self.assertEqual(f, updates[-1])
+            self.assertEqual(value, None if len(updates) == 1 else f)
+            return {"frame": f, "audit_pairs": 1}
+
+        scene = mock.Mock(frame_set=set_time)
+        hair = mock.Mock(prepare=solve, pose=copy)
+        sequence = [1, 20, 56, 55, N]
+        frames = [f for f, _, _ in exposures(scene, sequence, hair)]
+        self.assertEqual(sequence, frames)
+        self.assertEqual(sequence, updates)
+        self.assertEqual(sequence[1:], solves)
+
+    def test_eyes_lead_the_turn(self):
+        laughs = []
+        for who in PLAYERS:
+            ctrl, rot = performance(who)
+            self.assertEqual(N, 116)
+            for key, v in ctrl.items():
+                self.assertEqual(v.shape, (N,))
+                self.assertTrue(np.isfinite(v).all())
+                self.assertLessEqual(float(v.max()), 1.0)
+                self.assertGreaterEqual(
+                    float(v.min()), -1.0 if key in ("brows", "look_x", "look_up", "asym") else 0.0
+                )
+            self.assertLess(np.abs(np.diff(ctrl["jaw"])).max(), 0.17)
+            glance = np.argmax(abs(ctrl["look_x"]) > 0.51)
+            turn = np.argmax(abs(rot["Skull"][:, 1, 0]) > 0.2)
+            self.assertTrue(0 < glance < turn)
+            laughs.append(np.argmax(ctrl["jaw"]))
+        self.assertGreater(laughs[0] - laughs[1], 12)
+
+    def test_portrait_transforms(self):
+        from types import SimpleNamespace
+        from joints import point
+
+        for who in PLAYERS:
+            c = CHART[who]
+
+            def xyz(p):
+                return (np.asarray(p) - c.ground) * np.array([1.0, -1.0, -1.0]) * c.unit
+
+            a = SimpleNamespace(who=who, parents={}, joints={}, xyz=xyz)
+
+            def add(key, start, end, parent=None):
+                a.parents[key] = parent
+                a.joints[key] = [start, end]
+
+            bones(who, add)
+            t = Portrait(a)
+            self.assertEqual(len(t.D), 51)
+            for key, parent in t.parents.items():
+                np.testing.assert_allclose(np.linalg.det(t.R[key]), 1.0, atol=1e-8)
+                if parent:
+                    np.testing.assert_allclose(
+                        t.at(key), point(t.D[parent], t.rest[key][0]), atol=1.0e-8
+                    )
+            np.testing.assert_allclose(t.at("Skull", 1), point(t.D["Skull"], xyz(c.head)), atol=1e-8)
 
 
 class Skeleton(unittest.TestCase):
@@ -151,6 +230,37 @@ class Dialogue(unittest.TestCase):
 
 
 class CuttingRoom(unittest.TestCase):
+    def test_archived_portrait_positions(self):
+        from PIL import Image
+        from proofs import prior_photo
+
+        sample = Image.new("L", (45, 60))
+        for j in range(12):
+            x, y = 15 * (j % 3), 15 * (j // 3)
+            sample.paste(j, (x, y, x + 15, y + 15))
+        for who, angled, straight in (("Bob", 3, 6), ("Pony", 4, 9)):
+            for pose, cell in (("cast", angled), ("soft-0", straight)):
+                crop = prior_photo(sample, who, pose)
+                self.assertEqual(crop.size, (15, 15))
+                self.assertEqual(crop.getextrema(), (cell, cell))
+        with self.assertRaises(ValueError):
+            prior_photo(sample.crop((0, 0, 45, 51)), "Bob", "cast")
+
+    def test_sheet_preserves_previous_copy(self):
+        from PIL import Image
+        from proofs import save_sheet
+
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "current.jpg"
+            old = Path(tmp) / "archive.jpg"
+            save_sheet(Image.new("RGB", (16, 16), "red"), dest)
+            old.hardlink_to(dest)
+            before = old.read_bytes()
+            save_sheet(Image.new("RGB", (24, 24), "green"), dest)
+            self.assertEqual(before, old.read_bytes())
+            with Image.open(dest) as photo:
+                self.assertEqual(photo.size, (24, 24))
+
     def test_flat_panels(self):
         book = json.loads((D / "data" / "patterns.json").read_text())
         with np.load(D / "data" / "patterns.npz") as bank:
@@ -163,6 +273,78 @@ class CuttingRoom(unittest.TestCase):
                 self.assertEqual(pts.shape[-1], 2)
                 self.assertTrue(np.isfinite(pts).all())
         self.assertEqual({k.split("-")[0] for k in book}, set(CHART) | {"Snow"})
+
+    def test_side_lock_ledger(self):
+        objects = ["skin"] + [
+            f"{name}.{ix:03d}"
+            for name in ("Pinna", "Lobe", "Tragus", "Gold ear stud", "Petal")
+            for ix in range(10 if name == "Petal" else 2)
+        ]
+        records = {
+            shot: dict(
+                frames=n,
+                objects=objects,
+                locks={"Tendril left": 5, "Tendril near": 3, "Tendril cheek": 5},
+                pairs=3 * n * len(objects),
+                intersections=[],
+            )
+            for shot, n in (("study", 116), ("11", 116), ("19", 116), ("28d", 146))
+        }
+        verify.check_temples(records)
+        for bad in (
+            dict(pairs=6600),
+            dict(objects=objects[:-1]),
+            dict(intersections=[[51, "Tendril cheek", "skin", 1]]),
+            dict(locks={}),
+        ):
+            with self.subTest(bad=bad), self.assertRaises(AssertionError):
+                verify.check_temples(dict(records, study={**records["study"], **bad}))
+
+    def test_lids_and_corneal_clearance(self):
+        lids = dict(
+            samples=40,
+            intersections=[],
+            shut=4,
+            shut_pair_max_mm=0.000041,
+            catchlight_samples=80,
+            catchlight_hits=[],
+        )
+
+        def check(**values):
+            verify.check_eyelids(
+                "11-Pony", dict(frames=20, closed_samples=5, eyelids={**lids, **values})
+            )
+
+        check()
+        for bad in (
+            dict(shut=6),
+            dict(shut_pair_max_mm=0.001),
+            dict(samples=20),
+            dict(catchlight_samples=79),
+            dict(catchlight_hits=[[2, ".R", [1]]]),
+            dict(intersections=[[20, ".L", 1, [38, 14]]]),
+        ):
+            with self.subTest(bad=bad), self.assertRaises(AssertionError):
+                check(**bad)
+
+    def test_lenses_and_rims(self):
+        parts = sorted(["Bridge", "Wire rim", "Wire rim.001", "Lens", "Lens.001"])
+        frames = DURATIONS["11"]
+        optical = dict(parts=parts, samples=5 * frames, intersections=[])
+        record = dict(frames=frames, glasses=optical)
+        verify.check_glasses("11-Senior", record)
+        with self.assertRaises(AssertionError):
+            verify.check_glasses("11-Lead", record)
+        for override in [
+            dict(samples=0),
+            dict(parts=parts[:-1]),
+            dict(intersections=[[frames // 2, "Wire rim", 3]]),
+        ]:
+            with self.subTest(override=override), self.assertRaises(AssertionError):
+                verify.check_glasses("11-Senior", dict(frames=frames, glasses={**optical, **override}))
+        verify.check_glasses(
+            "11-Bob", dict(frames=frames, glasses=dict(parts=[], samples=0, intersections=[]))
+        )
 
     def test_reel(self):
         self.assertEqual(len(render_sources()), 64)

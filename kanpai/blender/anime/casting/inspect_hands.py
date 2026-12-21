@@ -9,7 +9,8 @@ D = Path(__file__).resolve().parent
 sys.path.insert(0, str(D))
 from studio import clear
 from actor import Actor, side
-from performer import bake, check, Take
+from performer import bake, check
+from blocking import Take
 from handpose import post_size
 
 

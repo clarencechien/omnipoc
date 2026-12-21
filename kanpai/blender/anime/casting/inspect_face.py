@@ -7,13 +7,15 @@ They don't estimate the artistic quality of the expressions.
 import json, sys
 from pathlib import Path
 import bpy
+from mathutils.bvhtree import BVHTree
 import numpy as np
 
 D = Path(__file__).resolve().parent
 sys.path.insert(0, str(D))
 from actor import Actor
 from studio import clear
-from performer import Take, keys, lip_contact
+from performer import keys, lip_contact
+from blocking import Take
 from sizing import CHART
 from timeline import DURATIONS
 
@@ -54,9 +56,83 @@ class Aperture:
         return gap[:-1], float(min(top[-1] - z, z - bottom[-1], u[-1] - x.min(), x.max() - u[-1]))
 
 
+class Catchlight:
+    """Small corneal patch whose transform varies independently of the iris."""
+
+    def __init__(self, obj, graph):
+        self.obj = obj
+        surface = obj.evaluated_get(graph)
+        data = mesh_positions(surface)
+        self.points = np.column_stack((data, np.ones(len(data))))
+        self.faces = [list(f.vertices) for f in surface.data.loop_triangles]
+        assert self.faces
+
+    def intersects(self, tree, graph, skull):
+        transform = skull @ self.obj.evaluated_get(graph).matrix_world
+        vertices = self.points @ np.asarray(transform)[:3].T
+        light = BVHTree.FromPolygons(vertices.tolist(), self.faces, all_triangles=True)
+        return bool(tree.overlap(light))
+
+
+class LidStrip:
+    """Connected band from the orbital boundary to the wet rim."""
+
+    def __init__(self, skin, perimeter, aperture, side):
+        graph = bpy.context.evaluated_depsgraph_get()
+        self.lights = [
+            Catchlight(ob, graph)
+            for ob in bpy.context.scene.objects
+            if ob.name.startswith("Corneal glint" + side)
+        ]
+        assert len(self.lights) == 2
+        n = len(perimeter)
+        rings = aperture.slice.start - 13 * n
+        indices = np.r_[perimeter, np.arange(rings, aperture.slice.stop)]
+        assert len(indices) == 15 * n
+        assert n % 2 == 0
+        rim = skin[aperture.slice]
+        outer = int(np.argmax(rim[:, 0]))
+        pair = (2 * outer - np.arange(n)) % n
+        self.indices = indices
+        self.pair = pair
+        self.n = n
+        # Use one consistently oriented diagonal in each quad. Adjacent
+        # triangles and the common boundary of a closed eye are allowed
+        # to touch. All other intersections are reported.
+        grid = []
+        for j in range(14):
+            for i in range(n):
+                p = j * n + i
+                q = j * n + (i + 1) % n
+                grid.extend([(p, q, q + n), (p, q + n, p + n)])
+        self.grid = grid
+        self.face = np.array(grid)
+        self.sealed = self.face.copy()
+        mask = self.sealed >= n * 14
+        self.sealed[mask] = 14 * n + np.minimum(np.arange(n), pair)[self.sealed[mask] - 14 * n]
+
+    def measure(self, mesh, blink, graph, skull):
+        points = mesh[self.indices]
+        seam = points[-self.n :]
+        error = 1000 * np.linalg.norm(seam - seam[self.pair], axis=-1)
+        # Partner indices are coincident only at exact closure.
+        joined = blink > 0.99999 and error.max() < 0.001
+        topology = self.sealed if joined else self.face
+        tree = BVHTree.FromPolygons(points.tolist(), self.grid, all_triangles=True)
+        contacts = [i for i, light in enumerate(self.lights) if light.intersects(tree, graph, skull)]
+        hits = tree.overlap(tree)
+        if not hits:
+            return [], float(error.max()), contacts
+        x = np.asarray(hits)
+        x = x[x[:, 0] < x[:, 1]]
+        adj = (topology[x[:, 0], :, None] == topology[x[:, 1], None, :]).any(axis=(1, 2))
+        return x[~adj].tolist(), float(error.max()), contacts
+
+
 def borders(a):
     h = a.head
-    vs, _, _, sockets, oral = h.surface()
+    vs, _, base_faces, sockets, oral = h.surface()
+    exterior = np.unique([k for f in base_faces for k in f])
     base = bpy.data.objects["Face | orbital and oral rings"]
     pos = mesh_positions(base)
     # The last vertex closes the palate, preceded by the oral and ocular
@@ -70,7 +146,46 @@ def borders(a):
         rings = h.lid(vs[sockets[s]], s)[0]
         i -= rings.size // 3
         eyes[tag] = Aperture(pos, i + 13 * rings.shape[1], h.xyz(rings[13]))
+        corners = np.searchsorted(exterior, sockets[s])
+        np.testing.assert_allclose(pos[corners], h.xyz(vs[sockets[s]]), atol=2.0e-6)
+        eyes[tag].band = LidStrip(pos, corners, eyes[tag], tag)
     return base, lips, eyes
+
+
+class Spectacles:
+    """Check rigid lens and rim geometry against the animated skin in skull space.
+
+    The temple and pad are intended to touch the face. They are not part
+    of the five optical components measured here.
+    """
+
+    def __init__(self, actor, face, graph):
+        self.hits = []
+        self.parts = {}
+        self.samples = 0
+        if actor.who not in ("Lead", "Senior"):
+            return
+        rim = "Wire rim" if actor.who == "Senior" else "Acetate rim"
+        for ob in bpy.context.scene.objects:
+            if ob.name.split(".")[0] not in ("Lens", rim, "Bridge"):
+                continue
+            assert ob.parent == face.parent and ob.type == "MESH"
+            np.testing.assert_allclose(ob.matrix_local, face.matrix_local, atol=1.0e-6)
+            self.parts[ob.name] = BVHTree.FromObject(ob, graph)
+        assert len(self.parts) == 5, list(self.parts)
+
+    def check(self, face, graph, edit):
+        if not self.parts:
+            return
+        skin = BVHTree.FromObject(face, graph)
+        for key, glass in self.parts.items():
+            overlap = skin.overlap(glass)
+            self.samples += 1
+            if overlap:
+                self.hits.append([edit, key, len(overlap)])
+
+    def report(self):
+        return dict(parts=sorted(self.parts), samples=self.samples, intersections=self.hits)
 
 
 def sample(work, s, a, bounds, shot):
@@ -81,6 +196,7 @@ def sample(work, s, a, bounds, shot):
         keys(a.ctrl, '["' + k + '"]', v, "Acting")
     s.frame_end = t.F
     ob, mouth, eyes = bounds
+    glasses = Spectacles(a, ob, bpy.context.evaluated_depsgraph_get())
     closed = []
     opened = []
     oral = []
@@ -90,10 +206,15 @@ def sample(work, s, a, bounds, shot):
     min_eye = []
     drift = []
     pupil_outside = []
+    orbital_checks = 0
+    orbital_hits = []
+    light_hits = []
+    sealed = []
     for j in range(t.output):
         clock = 1.0 + j * t.F / t.output
         s.frame_set(int(clock), subframe=clock - int(clock))
         g = bpy.context.evaluated_depsgraph_get()
+        glasses.check(ob, g, j + 1)
         ctrl = a.ctrl.evaluated_get(g)
         mesh = mesh_positions(ob.evaluated_get(g))
         assert np.isfinite(mesh).all()
@@ -112,6 +233,14 @@ def sample(work, s, a, bounds, shot):
             )
         skull = a.anchor.evaluated_get(g).matrix_world.inverted()
         for side, border in eyes.items():
+            collisions, seam, glints = border.band.measure(mesh, ctrl["blink"], g, skull)
+            if glints:
+                light_hits.append([j + 1, side, glints])
+            orbital_checks += 1
+            if collisions:
+                orbital_hits.append([j + 1, side, len(collisions), collisions[0]])
+            if ctrl["blink"] >= 1.0:
+                sealed.append(seam)
             iris = bpy.data.objects["Limbus | chestnut" + side].evaluated_get(g)
             # The first loop is at 0.05% of the iris radius.
             point = skull @ (iris.matrix_world @ iris.data.vertices[0].co)
@@ -149,6 +278,15 @@ def sample(work, s, a, bounds, shot):
         open_samples=len(opened),
         pupil_margin_min_mm=round(min(opened), 5),
         pupil_outside=pupil_outside,
+        glasses=glasses.report(),
+        eyelids=dict(
+            samples=orbital_checks,
+            intersections=orbital_hits,
+            catchlight_samples=2 * orbital_checks,
+            catchlight_hits=light_hits,
+            shut=len(sealed),
+            shut_pair_max_mm=round(max(sealed, default=0.0), 6),
+        ),
     )
 
 

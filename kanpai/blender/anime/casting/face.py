@@ -39,8 +39,8 @@ DIM = {
         76.17,
         -2.5,
         0.966,
-        "ffae67",
-        "e77055",
+        "ffb166",
+        "ee765f",
         "68392a",
     ),
     "Pony": (
@@ -56,8 +56,8 @@ DIM = {
         78.84,
         1.6,
         0.953,
-        "ffac60",
-        "e56f4b",
+        "ffae64",
+        "eb7161",
         "703d2d",
     ),
     "Lead": (
@@ -290,22 +290,116 @@ class Head(Model):
             # The cook has a deep chin with a soft forward roll.
             # Match the three-quarter smile and the measured jaw in profile.
             rows[:, 2] += 3.41 * gauss(rows[:, 0] - 111, 21) + 1.08 * gauss(rows[:, 0] - 87, 14)
-            rows[:, 0] += 9.22 * smooth((rows[:, 0] - 71) / 53)
+            rows[:, 0] += 6.81 * smooth((rows[:, 0] - 71) / 53)
             self.skull = rows
+        # The cheek rolls past the mouth corner and turns back under the
+        # jaw. Keep the bridge, temple and the hairline pinned in profile.
+        self.fullness, shortening, self.mirth = {
+            "Bob": (4.47, 1.8, 1.0),
+            "Pony": (5.12, 1.13, 0.94),
+            "Lead": (3.41, 1.66, 0.79),
+            "Junior": (4.31, 2.44, 0.9),
+            "Senior": (1.37, 0.842, 0.47),
+            "Host": (2.33, 1.43, 0.58),
+        }[who]
+        rows = np.asarray(self.skull, dtype=float).copy()
+        z = rows[:, 0].copy()
+        lower = smooth((z - 7) / 36.0) * smooth((z[-1] - z) / 27.0)
+        rows[:, 1] += self.fullness * gauss(z - 48.5, 38) * lower
+        rows[:, 1] += self.mirth * (0.29 * gauss(z - 109, 10) - 2.34 * gauss(z - 89, 17)) * lower
+        rows[:, 2] += self.mirth * (0.93 * gauss(z - 44, 30) - 0.75 * gauss(z - 106, 27))
+        rows[:, 0] -= shortening * smooth((z - 58.0) / (z[-1] - 58.0))
+        if self.girl:
+            # Matched in the front portraits, from the lower eyelid
+            # to the chin. Turn the outline continuously at the jaw,
+            # without a straight section at the bottom of the cheek.
+            if self.bob:
+                rows[10:, 0] = [32.0, 47.0, 65.0, 80.5, 92.8, 104.95, 115.7, 123.22, 127.83, 129.33]
+                rows[10:, 1] = [98.17, 95.17, 88.94, 80.09, 69.08, 54.67, 38.27, 24.43, 13.28, 0.7]
+            else:
+                rows[10:, 0] = [32.0, 47.0, 65.0, 81.0, 93.1, 105.0, 115.5, 122.5, 126.6, 127.82]
+                rows[10:, 1] = [96.53, 93.61, 86.75, 77.97, 68.77, 56.46, 41.23, 26.77, 14.64, 0.7]
+            rows[:, 2] += 1.71 * gauss(z - 113, 11.9)
+        elif who == "Host":
+            # Extend the curve at the back of the jaw. Ease the broad jaw
+            # into a rounded chin, without a flat plane underneath.
+            rows[-8:, 1] = [89.37, 85.44, 79.61, 71.22, 60.1, 45.34, 23.88, 0.7]
+            rows[-8:, 0] = [68, 83.8, 95.79, 106.06, 114.3, 120.48, 126.31, 128.75]
+            rows[:, 2] -= 4.67 * gauss(z - 117, 18.37) - 1.31 * gauss(z - 94, 12.89)
+        elif who == "Senior":
+            rows[:, 2] += 1.65 * gauss(z - 87, 9.88) - 1.89 * gauss(z - 102.4, 7.91)
+        elif who in ("Lead", "Junior"):
+            rows[:, 1] += 1.76 * gauss(z - 113, 13.45) * smooth((z[-1] - z) / 13.3)
+            rows[:, 2] -= 1.87 * gauss(z - 115, 19.26)
+        # Lift the orbit without resizing the globe or sliding the iris
+        # across the eyelid strip. All eye layers share this same origin.
+        self.lift = (6.47 if self.bob else 10.82) if self.girl else 0.0
+        self.lead_side = {"Bob": -1, "Pony": 1, "Junior": 1, "Lead": -1, "Senior": -1, "Host": 1}[who]
+        self.skull = rows
+        # The last few chin sections are sampled in distance along the
+        # contour, not in height. Radius of curvature in front view, depth
+        # at the pole, sagittal curvature coefficient, then the anterior
+        # and posterior depth slopes.
+        self.mentum = {
+            "Bob": (52.4, 94.4, 5.1, 0.03, 2.69),
+            "Pony": (64.1, 99.3, 5.42, 0.14, 3.37),
+            "Lead": (78.2, 96.12, 6.84, 0.31, 3.01),
+            "Junior": (74.4, 93.0, 5.8, 0.28, 2.67),
+            "Senior": (153.7, 95.0, 7.01, 0.067, 4.63),
+            "Host": (112.8, 110.2, 8.26, 0.732, 2.14),
+        }[who]
+        self.R *= 1.0 + 0.018 * self.mirth
+        self.H += (0.31 if self.girl else 0.7) * self.mirth
+        self.B += (-1.34 if self.girl else 0.154) * self.mirth
+        self.Y -= (2.93 if self.girl else 0.67) * self.mirth
+        if who == "Pony":
+            self.Y -= 9.54
+            self.tip -= 3.6
+            self.H -= 1.52
+            self.B -= 0.87
+            self.C -= 1.31
+        elif who == "Junior":
+            self.lift = 8.84
+            self.R += 0.88
+            self.A += 1.59
+            self.C += 1.28
+            self.H += 1.41
+            self.tip -= 5.23
+            self.Y -= 6.61
+            self.M += 0.89
+        elif who == "Lead":
+            self.lift = 1.78
+            self.A -= 0.53
+            self.H -= 0.421
+            self.R -= 0.39
+            self.tip -= 0.71
+            self.Y -= 1.34
+            self.M += 0.87
+        elif who == "Host":
+            self.lift = -2.13
+            self.A += 1.34
+            self.H -= 1.16
+            self.Y += 4.89
+            self.tip += 4.09
+            self.M -= 1.34
+        elif who == "Senior":
+            self.Y += 1.59
+            self.tip += 3.8
+            self.M -= 0.58
         # Keep a recognisable smile even with the same performance input.
         self.corner, self.depth, self.roll, self.fold = {
-            "Bob": (3.34, 0.989, 0.872, 0.698),
-            "Pony": (2.716, 1.014, 0.866, 0.611),
-            "Senior": (1.77, 0.931, 0.917, 1.013),
-            "Host": (1.527, 1.053, 0.891, 1.18),
-            "Junior": (1.81, 1.096, 0.912, 0.662),
-            "Lead": (1.38, 0.967, 1.093, 0.753),
+            "Bob": (3.73, 0.996, 1.003, 0.705),
+            "Pony": (2.94, 1.034, 0.967, 0.673),
+            "Senior": (1.321, 0.878, 0.945, 0.96),
+            "Host": (1.626, 0.955, 0.946, 0.98),
+            "Junior": (2.462, 1.116, 0.931, 0.669),
+            "Lead": (2.617, 0.973, 1.041, 0.817),
         }[who]
-        self.dip = (5.65 if self.bob else 4.69) if self.girl else 3.3
+        self.dip = (5.31 if self.bob else 4.43) if self.girl else 3.3
         self.eye_radius = self.A * 1.39
-        self.eye_depth = 0.603 if self.girl else 0.688
-        self.tilt = 0.407 if self.girl else 0.382
-        self.ball = 111.21 if self.girl else 113.24
+        self.eye_depth = 0.559 if self.girl else 0.671
+        self.tilt = 0.416 if self.girl else 0.382
+        self.ball = 113.93 if self.girl else 113.89
         self.ctrl = blank("Expression " + who, parent, loc=self.xyz((0, 0, -251)))
         self.ctrl["portrait"] = who
         for name in [
@@ -325,11 +419,11 @@ class Head(Model):
         self.peach = material(
             "Dermis | " + who,
             self.skin,
-            0.478,
-            0.228,
+            0.546,
+            0.153,
             paint=True,
-            sss=0.233,
-            bump=(297, 0.21, 0.000057),
+            sss=0.236 if self.girl else 0.203,
+            bump=(386, 0.226, 0.000073),
         )
         # Only the dark oral pigment picks up a small, warm transmitted
         # component. It keeps the inside of a rounded vowel readable at
@@ -337,6 +431,25 @@ class Head(Model):
         tree = self.peach.node_tree
         shader = tree.nodes.get("Principled BSDF")
         paint = next(n for n in tree.nodes if n.type == "VERTEX_COLOR")
+        # Gentle colour change over the apples and bridge. The control
+        # targets a broad field carried by the face, so the warmth follows
+        # a smile through the turn without sliding across the skin.
+        flush = tree.nodes.new("ShaderNodeAttribute")
+        flush.attribute_name = "Smile warmth"
+        flush.location = (-972, 826)
+        pressure = tree.nodes.new("ShaderNodeMath")
+        pressure.operation = "MULTIPLY"
+        pressure.location = (-678, 785)
+        pressure.name = "Malar response"
+        tree.links.new(flush.outputs["Fac"], pressure.inputs[0])
+        driver(pressure.inputs[1], "default_value", self.ctrl, ".77*cheek+.23*smile", "cheek smile")
+        rose = tree.nodes.new("ShaderNodeMixRGB")
+        rose.blend_type = "MULTIPLY"
+        rose.location = (-347, 808)
+        rose.inputs[2].default_value = (1.084, 0.656, 0.872, 1.0)
+        tree.links.new(pressure.outputs[0], rose.inputs[0])
+        tree.links.new(paint.outputs[0], rose.inputs[1])
+        tree.links.new(rose.outputs[0], shader.inputs["Base Color"])
         occlusion = tree.nodes.new("ShaderNodeMapRange")
         occlusion.location = (-314, 532)
         for j, v in enumerate([0.019, 0.087, 1.33, 0.0], 1):
@@ -346,13 +459,29 @@ class Head(Model):
         tree.links.new(occlusion.outputs[0], shader.inputs["Emission Strength"])
         if hasattr(self.peach.cycles, "emission_sampling"):
             self.peach.cycles.emission_sampling = "NONE"
+        shader.inputs["Subsurface Scale"].default_value = 0.00389 if self.girl else 0.00364
+        # Lips, nose tip and tear line catch a smaller, more concentrated
+        # light source than the surrounding matte cheeks. The mask belongs
+        # to the face vertices, so the highlight follows the moving skin.
+        gloss = tree.nodes.new("ShaderNodeAttribute")
+        gloss.attribute_name = "Facial gloss"
+        gloss.location = (-872, -435)
+        for i, (target, lo, hi) in enumerate(
+            [("Roughness", 0.552, 0.325), ("Specular IOR Level", 0.153, 0.317)]
+        ):
+            remap = tree.nodes.new("ShaderNodeMapRange")
+            remap.location = (-370, -325 - i * 290)
+            remap.inputs[3].default_value = lo
+            remap.inputs[4].default_value = hi
+            tree.links.new(gloss.outputs["Fac"], remap.inputs[0])
+            tree.links.new(remap.outputs["Result"], shader.inputs[target])
         self.skinmat = material("Helix | " + who, self.skin, 0.505, 0.217, sss=0.174)
         self.brow = material("Eyebrow | " + who, self.hue, 0.60, 0.15)
         self.lash = material("Lashes | " + who, "29100c", 0.58, 0.16)
-        self.sclera = material("Sclera", "f1dccd", 0.322, 0.166, sss=0.06)
+        self.sclera = material("Sclera", "f9e3cd", 0.322, 0.166, sss=0.06)
         self.iris = material("Honey iris", "61321e", 0.281, 0.127, paint=True, coat=0.134)
         self.glint = material("Corneal catch", "fff8ed", 0.2, 0.24, emit=2.7)
-        self.nostril = material("Naris", "bd6639" if self.girl else "b15b2a", 0.73, 0.065)
+        self.nostril = material("Naris", "973b24" if self.girl else "86381c", 0.73, 0.065)
 
     def setup(self):
         print("Face start", self.who, flush=True)
@@ -386,7 +515,9 @@ class Head(Model):
         nose -= 1.6 * g(16.4 * k, mid + 10, 4.3, 5.3)
         nose -= 1.25 * g(0, mid + 18, 3.8, 7.3)
         cheek = 5.26 * g(self.W * 0.564, 35.6, 36, 27) + 1.77 * g(30, 42, 55, 24)
-        cheek += 4.1 * g(self.C, -37, 33, 18) - 3.1 * g(self.C, -8, 25, 17)
+        cheek += 4.1 * g(self.C, -37 - self.lift * 0.74, 33, 18) - 3.1 * g(
+            self.C, -8 - self.lift, 25, 17
+        )
         if self.age:
             cheek += 6.46 * g(55, 38, 26, 27) + 4.64 * g(0, 86, 31, 15) - 1.82 * g(0, 75, 32, 8)
             cheek -= 3.2 * gauss(a - (22 + 0.88 * (r - 31)), 4.16) * gauss(r - 43, 13)
@@ -509,17 +640,121 @@ class Head(Model):
                 nose = nose * 0.831 + 2.37 * g(0, mid - 8.0, 16.26, 11.3)
             if self.who == "Junior":
                 mouth += 4.37 * g(0, 111.0, 42, 14.11)
+        # Buccal fat pad and the apple of the cheek. Add volume in
+        # depth as well as at the contour. A small offset distinguishes
+        # the two sides when the head is seen square-on.
+        cheek += self.mirth * (
+            1.98 * g(self.W * 0.594, 41.5, 42.21, 35.11)
+            + 1.31 * g(self.W * 0.604, 67, 34, 32)
+            - 0.56 * g(26, 69, 9.8, 11)
+        )
+        cheek += self.mirth * 0.41 * np.tanh(x / 31) * g(51, 48, 34, 35)
+        if self.girl:
+            nose = (
+                nose * 0.755
+                + 7.92 * g(0, mid + 1.73, 13.82, 10.58)
+                + 3.26 * g(13.76, mid + 4.28, 5.24, 5.86)
+            )
+            nose += 1.66 * g(0, mid - 11.66, 10.3, 21.67) - 1.54 * g(9.5, mid + 8.16, 5.9, 3.36)
+            # The turned-up tip blends into the wings with a shallow notch
+            # below. Give each philtrum column its own very small ridge.
+            nose += 1.38 * g(0, mid + 4.69, 7.65, 5.81) - 1.24 * g(8, mid + 10.44, 12.1, 4.32)
+            mouth += 0.79 * g(4.98, self.Y - 10.14, 3.97, 8.31) - 0.55 * g(0, self.Y - 13.1, 7.72, 6.21)
+            mouth += 1.89 * g(0, self.Y + 15, 22.04, 8.2) - 1.59 * g(0, 105, 27, 9.32)
+            mouth += 1.43 * g(0, self.Y + 16, 37, 22) - 0.41 * g(self.M + 2, self.Y - 10, 6.56, 5.8)
+            # Round the transition between the lower lid, cheek and side
+            # of the nose. Keep a narrow hollow under the inner canthus.
+            cheek += 3.78 * g(54, 13, 33.6, 23.1) - 3.27 * g(58, 41, 31.77, 25.46)
+            cheek += 1.26 * g(42, 58, 37, 25.4) - 0.74 * g(31, 22, 15, 8.3)
+            mouth += 1.49 * g(0, self.Y + 26, 31, 13.7)
+        else:
+            # Preserve an alar groove beside the nose and a soft crease at
+            # its base. At three quarters this gives the tip a silhouette.
+            big = self.age or self.who == "Host"
+            nose += (3.72 if big else 1.92) * g(0, mid + 2.2, 17.51 if big else 12.89, 10.21)
+            nose += (3.48 if big else 2.57) * g(14.38 * k, mid + 4.21, 6.19, 6.58)
+            nose += 2.83 * g(0, mid + 8.23, 7.87, 6.21) - 1.22 * g(9.91 * k, mid + 9.72, 9.32, 3.7)
+            nose -= 1.05 * g(19.71 * k, mid + 6.32, 4.35, 6.73)
+            mouth += 1.67 * g(0, self.Y - 1, 25.39, 10.36) + 0.92 * g(0, self.Y + 9, 23.96, 8.11)
+            mouth -= 1.54 * g(0, self.Y + 21, 22.47, 7.75)
+            if big:
+                # A thinner lip and a crease at the join of the chin.
+                mouth += 1.16 * g(0, self.Y + 32, 29.86, 10.29)
+                cheek -= 1.92 * g(50, 35, 33, 19)
+            if self.who == "Junior":
+                cheek += 2.36 * g(49, 21, 34, 29)
+                mouth -= 2.97 * g(0, 109, 33, 16)
+        if self.age or self.who == "Host":
+            nose += 2.89 * g(0, mid + 2.14, 16.62, 11.03) - 1.22 * g(0, mid + 13.23, 13.67, 6.43)
+            cheek -= 1.08 * g(20.15 * self.nose, mid + 5.39, 5.4, 7.4)
+        # Shape the nasal tip and paired alar wings as rounded volumes.
+        # The shallow seam underneath turns up at each nostril.
+        mature = self.age or self.who == "Host"
+        width = self.nose
+
+        def dome(horizontal, vertical, u, v):
+            q = 1 - ((a / width - horizontal) / u) ** 2 - ((r - mid - vertical) / v) ** 2
+            return np.maximum(0.0, q) ** 0.689 * smooth(q / 0.382)
+
+        stem = 7.56 * g(0, mid - 20, 12.48 * width, 24.8)
+        base = 12.81 * g(0, mid, 17.1 * width, 16.3)
+        tip = dome(0, 0.62, 14.82, 12.37 if mature else 11.34)
+        wings = dome(13.29, 2.12, 6.78, 6.87)
+        recess = 3.48 * g(9.67 * width, mid + 7.11, 4.73 * width, 2.16)
+        form = (
+            stem
+            + base
+            + (10.61 if mature else 8.16) * tip
+            + (7.62 if mature else 5.91) * wings
+            - recess
+        )
+        mixin = (0.61 if mature else 0.467 if not self.girl else 0.388) * smooth(
+            (57 - abs(r - mid)) / 29
+        )
+        nose = nose * (1.0 - mixin) + form * mixin
+        # A broader, softer arc for the host and the elder, with a
+        # slightly dipped underside rather than a flat nostril shelf.
+        if not self.girl:
+            lift = {"Senior": 6.92, "Host": 6.311, "Junior": 3.76, "Lead": 4.32}[self.who]
+            bulb = dome(0.11, 1.86, 14.91 if mature else 12.4, 11.36 if mature else 10.81)
+            nose += lift * (0.698 * bulb + 0.302 * g(0, mid + 1.4, 15.74, 10.38))
+            nose += (2.88 if mature else 1.91) * g(0, mid + 10.9, 9.42, 5.72)
+            nose += (1.69 if mature else 0.82) * g(14.18 * width, mid + 5.21, 6.82, 5.78)
+            nose -= (0.87 if mature else 0.56) * g(10.5 * width, mid + 9.2, 5.1, 3.1)
+        # A shallow smile crease at the outside of the apple.
+        if mature:
+            edge = 26.81 + (r - mid - 1.1) * 0.931
+            fold = gauss(a - edge, 4.21) * gauss(r - mid - 13.7, 14.64)
+            cheek -= (2.61 if self.age else 1.94) * fold
+            cheek += (
+                (1.31 if self.age else 1.11)
+                * gauss(a - edge - 10.14, 10.19)
+                * gauss(r - mid - 16.9, 18.46)
+            )
         return nose + cheek + mouth
 
-    def calc(self, x, r, c):
+    def section(self, r):
         w, f, b = sample(self.skull, r)
+        d = np.maximum(0, self.skull[-1, 0] - r)
+        amount = smooth((14.0 - d) / 9.9)
+        w += (np.sqrt(2 * self.mentum[0] * d) - w) * amount
+        return w, f, b, d, amount
+
+    def calc(self, x, r, c):
+        w, f, b, gap, amount = self.section(r)
         d = (b + f) * 0.5 + (f - b) * 0.5 * np.where(
             c < 0, c, np.maximum(0.0001, c) ** (0.769 - 0.073 * self.age)
         )
-        return d + self.bulge(x, r) * smooth(c / 0.52)
+        skin = d + self.bulge(x, r) * smooth(c / 0.52)
+        # As the width tends to zero, the two sides and the underside
+        # meet at a single pole. In particular the underlip hollow fades
+        # out before it can pull the tip through the back of the neck.
+        _, pole, curve, front, back = self.mentum
+        tip = pole + curve * c * np.sqrt(gap) - gap * (front + back + c * (front - back)) * 0.5
+        return skin + amount * (tip - skin)
 
     def front(self, x, r):
-        w, _, _ = sample(self.skull, r)
+        w = self.section(r)[0]
         return self.calc(x, r, np.sqrt(weight(1 - (x / w) ** 2)))
 
     def skin_color(self, x, r, c=1):
@@ -531,10 +766,14 @@ class Head(Model):
         p = mix(
             self.tint,
             col("ff6041"),
-            (0.584 if self.girl else 0.468) * g(self.W * 0.644, 38, 35, 27)
+            (0.413 if self.girl else 0.406) * g(self.W * 0.639, 42, 36, 29)
             + (0.147 if self.girl else 0.159) * g(0, self.Y * 0.61, 20, 15),
         )
-        p = mix(p, col("d77154"), 0.338 * g(self.C, -6, 29, 26) + 0.081 * g(11, self.Y * 0.69, 9, 4))
+        p = mix(
+            p,
+            col("d77154"),
+            0.338 * g(self.C, -6 - self.lift, 29, 26) + 0.081 * g(11, self.Y * 0.69, 9, 4),
+        )
         p = mix(p, col("f58e6a"), 0.21 * g(0, self.Y, 42, 24) + 0.21 * g(0, 119, 58, 23))
         p = mix(p, col("ffcf92"), 0.27 * g(0, -61, 45, 45))
         ymid = self.tip
@@ -547,13 +786,25 @@ class Head(Model):
         p = mix(
             p,
             col("ffe8b7"),
-            0.401 * g(2.6, ymid + 8.47, 5.76, 3.14) + 0.267 * g(13.2, ymid + 1.3, 4.61, 3.817),
+            0.214 * g(2.6, ymid + 8.47, 5.76, 3.14) + 0.15 * g(13.2, ymid + 1.3, 4.61, 3.817),
         )
         p = mix(p, col("ffb976"), 0.316 * g(8.97, ymid + 11.0, 17.948, 4.382))
         p = mix(p, col("ffcf8c"), 0.439 * g(6.84, ymid - 4.5, 8.7, 4.44))
         if not self.girl:
             p = mix(p, col("ffe1a6"), 0.59 * g(4.38, ymid - 4.6, 6.51, 3.163))
             p = mix(p, col("f29462"), 0.271 * g(5.0, ymid + 5.0, 15.18, 6.711))
+            p = mix(
+                p,
+                col("ad421f"),
+                0.396 * g(10.8 * self.nose, ymid + 8.97, 7.5, 3.72)
+                + 0.264 * g(18.72 * self.nose, ymid + 4.1, 4.15, 6.83),
+            )
+            p = mix(
+                p,
+                col("ffe1b3"),
+                0.548 * g(0, ymid - 2.37, 7.4, 3.26)
+                + 0.442 * g(14.2 * self.nose, ymid + 2.74, 4.53, 3.57),
+            )
         if self.age:
             p = mix(
                 p,
@@ -575,18 +826,63 @@ class Head(Model):
             p = mix(p, col("a85134"), 0.633 * crease * smooth(c / 0.54))
             p = mix(p, col("ffb986"), 0.27 * g(34, 16, 20, 4))
         if self.girl:
-            p = mix(p, col("ffdec1"), 0.74 * g(3.4, self.tip - 1.9, 4.6, 2.17))
+            p = mix(p, col("ffdec1"), 0.45 * g(2.84, self.tip - 2.71, 5.4, 2.26))
             p = mix(
                 p,
                 col("963919"),
                 (0.767 if self.bob else 0.558) * g(self.M + 0.51, self.Y - 8.86, 3.85, 2.93),
             )
+        if self.girl:
+            p = mix(p, col("d05e3c"), 0.326 * g(11.6, ymid + 7.4, 6.3, 4.7))
+            p = mix(p, col("ffbd73"), 0.31 * g(4, ymid, 10.4, 6.28))
+            p = mix(p, col("ffead3"), 0.31 * g(4.06, ymid - 3.28, 5.23, 2.49))
+        # A translucent flush with a warmer core on the apple, fading
+        # into the lower lids and the sides of the nose.
+        p = mix(
+            p,
+            col("ff7669"),
+            self.mirth * (0.329 * g(59, 41.1, 33.2, 29.8) + 0.174 * g(6, ymid + 1, 15.3, 13.6)),
+        )
+        p = mix(
+            p, col("ffcea0"), self.mirth * (0.159 * g(52, 25.8, 21, 11.1) + 0.243 * g(6, 91, 23, 10))
+        )
+        # Warm reflected light at the tip and a small crescent of deeper
+        # colour along the underplane, softening at the philtrum.
+        breadth = self.nose
+        root = (ymid + 9.62) - 2.27 * gauss(a - 10.64 * breadth, 4.16)
+        lower = gauss(r - root, 2.66) * gauss(a, 17.71 * breadth)
+        wing = g(17.52 * breadth, ymid + 4.17, 3.6, 4.97)
+        p = mix(
+            p,
+            col("ac4828"),
+            (0.194 if self.girl else 0.421) * lower + (0.126 if self.girl else 0.298) * wing,
+        )
+        p = mix(p, col("ffe5af"), (0.179 if self.girl else 0.337) * g(1.64, ymid - 1.8, 8.31, 4.24))
+        if not self.girl:
+            p = mix(p, col("b05d38"), (0.17 if self.age else 0.124) * g(5, self.Y + 20.94, 30.5, 5.19))
+        if self.age or self.who == "Host":
+            crease = 26.81 + (r - ymid - 1.1) * 0.931
+            zone = gauss(r - ymid - 15.47, 15.19)
+            p = mix(p, col("ba532a"), 0.278 * gauss(a - crease, 3.44) * zone)
+            p = mix(p, col("ffba73"), 0.18 * gauss(a - crease - 5.31, 5.24) * zone)
+        p = mix(p, col("fca267"), 0.369 * g(0, ymid + 2.36, 11.61 * breadth, 5.14))
+        p = mix(p, col("fdddab"), 0.382 * g(3.2, ymid - 1.44, 5.43, 2.94))
+        p = mix(p, col("fba568"), 0.326 * g(14.15 * breadth, ymid + 3.29, 5.83, 5.19))
+        if not self.girl:
+            # Lower hemisphere and lateral crease sit in warm bounce.
+            bottom = ymid + 12.27 - 4.3 * (a / (12.53 * breadth)) ** 2
+            valley = gauss(r - bottom, 3.78) * gauss(a, 16.74 * breadth)
+            p = mix(p, col("8d371d"), 0.572 * valley * smooth(c / 0.51))
+            p = mix(p, col("fbd599"), 0.451 * g(4.24, ymid - 3.84, 9.12, 5.64))
         return p
 
     def surface(self):
         # Individual curves feed the skull and all boundaries. The orbit and
         # oral opening share vertices with their concentric supports.
-        ang = np.linspace(-pi, pi, 192, endpoint=False)
+        # Double the sampling density across the nose and cupid's bow,
+        # keeping the existing resolution at the back of the head.
+        columns = np.sort(np.r_[np.arange(-96, 96), np.arange(-9.5, 10, 1.0)])
+        ang = columns * (pi / 96.0)
         r = np.unique(
             np.r_[
                 np.linspace(self.skull[0][0] + 1, -70, 17),
@@ -607,11 +903,9 @@ class Head(Model):
         # before the pole. A single fixed row count left a dangling tip
         # on shorter jaws and an abrupt planar cap on longer ones.
         end = self.skull[-1][0]
-        r = np.unique(
-            np.r_[r[r < end - 2.0], end - 2.0, end - 0.846, end - 0.34, end - 0.129, end - 0.021]
-        )
+        r = np.r_[r[r < end - 15.31], end - np.linspace(np.sqrt(15), 0.021, 29) ** 2]
         r = r[:, None]
-        w, _, _ = sample(self.skull, r)
+        w = self.section(r)[0]
         x = w * np.sin(ang)
         c = np.cos(ang)
         d = self.calc(x, r, c)
@@ -625,8 +919,7 @@ class Head(Model):
         ids = np.arange(rows * n).reshape(rows, n)
 
         def opening(left, right, top, bottom):
-            l = n // 2 + left
-            h = n // 2 + right
+            l, h = np.searchsorted(columns, [left, right])
             i = np.searchsorted(r[:, 0], top)
             j = np.searchsorted(r[:, 0], bottom)
             mask[i:j, l:h] = False
@@ -635,7 +928,11 @@ class Head(Model):
         sockets = {}
         for side in [-1, 1]:
             edge = 36 if self.girl else 32
-            sockets[side] = opening(*sorted([side * 3, side * edge]), -44, 33 if not self.age else 27)
+            sockets[side] = opening(
+                *sorted([side * 3, side * edge]),
+                self.I - self.dip - self.lift - (26.19 if self.age else 32.14),
+                self.I - self.dip - self.lift + (26.19 if self.age else 32.14),
+            )
         oral = opening(-24, 24, 43 if not self.age else 32, min(self.Y + 31, 110))
         faces = np.array(grid(rows, n)).reshape(rows - 1, n, 4)[mask].tolist()
         faces.extend([list(ids[0, ::-1]), list(ids[-1])])
@@ -644,13 +941,19 @@ class Head(Model):
     def eye_surface(self, u, r):
         # Elliptical cornea in a sheared frame, following the temporal slope.
         R = self.eye_radius
+        r = r + self.lift
         return (
             self.ball
             - self.tilt * u
             + self.eye_depth * (np.sqrt(np.maximum(0, R * R - u * u - r * r)) - R)
         )
 
-    def arc(self, c, t, blink=0, cheek=0):
+    def arc(self, c, t, blink=0, cheek=0, side=0):
+        # A small difference in the start of lid closure and in how
+        # far the cheek rises. Preserve both endpoints of every blink.
+        lead = self.lead_side * side
+        blink = blink + 0.119 * lead * blink * (1 - blink)
+        cheek = cheek * (1 + 0.043 * lead)
         up = t < 0
         a = abs(t)
         # Endpoints at the medial canthus and the lash flick. The lower lid
@@ -660,19 +963,58 @@ class Head(Model):
         line = (outer + inner) * 0.5 - self.dip * c
         top = line - (self.H + (outer + inner) * 0.5 - (5.8 if self.girl else 2.6) * c) * a**0.94
         lower = line + (self.B - (outer + inner) * 0.5 + 1.71 * c) * a**1.27
+        # A slight bow to the resting lower lid, continuous at both
+        # canthi, yields to the rising cheek as the smile broadens.
+        top -= 0.76 * self.mirth * a**1.29
+        lower += self.mirth * (0.98 * a**2.4 - 0.923 * a)
         arc = np.where(up, top, lower)
-        arc -= cheek * np.where(up, -1.332, 6.34 if self.girl else 4.668) * a
-        closed = line + a * (3.6 - (13.9 if self.age else 16.6) * cheek)
+        arc -= cheek * np.where(up, -1.332, 7.86 if self.girl else 5.27) * a
+        closed = line + self.smile_arch(c) * (3.6 - (13.9 if self.age else 16.6) * cheek)
         v = arc + (closed - arc) * blink
         u = self.A * c
-        return u, v
+        return u, v - self.lift
+
+    @staticmethod
+    def smile_arch(c):
+        # Smooth at each canthus, with a short continuation onto the temple.
+        m = np.minimum(abs(c), 1.0)
+        reach = np.maximum(abs(c) - 1, 0.0)
+        return (1 - m * m) * (1 + 0.58 * m * m) - 3.16 * reach / (1 + 7.5 * reach)
+
+    @staticmethod
+    def paired_angles(angles, side):
+        """Give both margins the same lateral stations at full closure.
+
+        The boundary runs around a rectangular hole in the skull and
+        contains an even number of vertices. A raw radial projection
+        would sample the two arcs at different abscissas. Pair opposite
+        walks, starting where the two canthi are best aligned, and share
+        each small angular correction. Retain the original ring order.
+        """
+        n = len(angles)
+        assert n % 2 == 0
+        x = np.cos(angles)
+        corner = np.argmax(x - np.roll(x, n // 2))
+        indices = np.arange(n)
+        opposite = (2 * corner - indices) % n
+        ideal = (indices - corner) * (side * 2 * pi / n)
+        offset = np.arctan2(np.sin(angles - ideal), np.cos(angles - ideal))
+        paired = ideal + (offset - offset[opposite]) * 0.5
+        c, t = np.cos(paired), np.sin(paired)
+        t[opposite == indices] = 0.0
+        return c, t
 
     def lid(self, outer, s, blink=0, cheek=0):
         # Adjacent facial loops run continuously from eye rim to temple.
         x0, _, z0 = outer.T
-        ang = np.arctan2((z0 - 2) / 32, (s * x0 - self.C) / (self.A + 13))
-        c, t = np.cos(ang), np.sin(ang)
-        u, v = self.arc(c, t, blink, cheek)
+        foot = self.I - self.dip - self.lift
+        out_c = (s * x0 - self.C) / self.A
+        ang = np.arctan2(
+            (z0 - foot + self.dip * np.clip(out_c, -1, 1)) / 32, (s * x0 - self.C) / (self.A + 13)
+        )
+        height = 0.5 * (self.arc(0, 1, blink, cheek, s)[1] + self.arc(0, -1, blink, cheek, s)[1]) - foot
+        c, t = self.paired_angles(ang, s)
+        u, v = self.arc(c, t, blink, cheek, s)
         q = []
         rgb = []
         for f in [
@@ -697,23 +1039,48 @@ class Head(Model):
             h = max(0, f)
             x = s * (self.C + u) * (1 - h) + h * x0
             z = v * (1 - h) + h * z0
+            # Blend supports in a sheared section, preserving both boundary
+            # curves. This carries the fold around a curved closed seam.
+            z += (
+                height
+                * (1 - smooth((h - 0.19) / 0.64))
+                * (
+                    self.smile_arch((s * x - self.C) / self.A)
+                    - self.smile_arch(c) * (1 - h)
+                    - h * self.smile_arch(out_c)
+                )
+            )
             eye = self.eye_surface(s * x - self.C, z)
             front = self.front(x, z)
             rim = eye + 0.93 + 0.38 * blink
             tangent = 0.5 * (rim + front + np.sqrt((rim - front) ** 2 + 3.9))
             blend = smooth((h + 0.002) / 0.41)
             d = rim * (1 - blend) + tangent * blend
-            d += gauss(h - 0.13, 0.13) * np.abs(t) * np.where(t < 0, 1.92, 1.332)
+            rim_pad = np.where(t < 0, 1.92, 0.89)
+            # The lips of the two lids meet in depth too. Preserve the
+            # thicker upper pad a short distance away from the seam.
+            meet = blink * (1 - smooth(h / 0.153))
+            d += gauss(h - 0.139, 0.157) * np.abs(t) * (rim_pad + (1.38 - rim_pad) * meet)
             d += min(f, 0) * 46
             # Prevent pinching along the outer boundary where the skull
             # normal turns toward the ear.
             d = (1 - smooth((h - 0.67) / 0.321)) * d + smooth((h - 0.67) / 0.321) * front
+            # One soft crescent wraps around the lower lid. The line
+            # shortens and the roll above it swells on a genuine smile.
+            older = self.age or self.who == "Host"
+            rim = 0.27 if self.girl else 0.34 if not older else 0.762
+            outer_lid = smooth(t * 2.46) * gauss(c - 0.27, 0.812) * smooth(h / 0.161)
+            trough = gauss(h - 0.353 + 0.051 * c, 0.066) * outer_lid
+            ridge = gauss(h - 0.232 + 0.035 * c, 0.083) * outer_lid
+            d += rim * (ridge * (0.79 + 0.76 * cheek) - trough * (0.44 + 1.09 * cheek))
             q.append(vec(x, d, z))
             color = self.skin_color(x, z)
-            skin_fall = gauss(h - 0.232, 0.153) * np.maximum(t, 0) * (0.197 if self.age else 0.076)
+            color = mix(color, col("a44f30"), trough * rim * (0.666 if older else 0.484))
+            color = mix(color, col("ffce8b"), ridge * rim * 0.372)
+            skin_fall = gauss(h - 0.232, 0.153) * np.maximum(t, 0) * (0.212 if self.age else 0.146)
             color = mix(color, col("b45942"), skin_fall)
             if self.girl:
-                color = mix(color, col("f48155"), gauss(h - 0.319, 0.094) * np.maximum(t, 0) * 0.394)
+                color = mix(color, col("f48155"), gauss(h - 0.397, 0.218) * np.maximum(t, 0) * 0.331)
             tint = mix(col("ae5038"), col("ed9270"), smooth((t + 0.76) / 1.40))
             rgb.append(
                 mix(
@@ -726,7 +1093,7 @@ class Head(Model):
 
     def jaw_drop(self, x, d, z):
         w = smooth((z - (self.Y - 7)) / 35) * smooth((d + 56) / 138)
-        return vec(0, -4.9 * w, (13.65 if not self.age else 10.4) * w)
+        return vec(0, -4.9 * w, (13.18 if not self.age else 10.4) * w)
 
     def lips(self, outer, jaw=0, smile=0, rounding=0, wide=0, asym=0):
         a, b, r = outer.T
@@ -739,14 +1106,17 @@ class Head(Model):
             self.Y
             - (6.07 + (5.43 + self.corner) * smile + 1.73 * wide - 4.8 * rounding)
             - jaw * (0.13 + self.corner * 0.39)
-            + c * asym * 5.09
+            + c * asym * 5.73
+            + self.mirth * c * (-0.186 + 0.56 * smile)
         )
         # Keep rounded vowels open laterally. A smile should not pull an
         # O up into two sharp corners when keys overlap on the soundtrack.
         corner += 1.047 * self.F + 0.79 + rounding * (5.1 + 15 * jaw + 3.91 * smile)
         center = self.Y + 0.843 - 0.19 * smile
         z = corner + (center - corner) * (1 - abs(c) ** (2.16 if self.girl else 2.37))
-        z -= (1.54 if self.who == "Lead" else 1.11) * gauss(1 - abs(c), 0.093)
+        z -= self.mirth * (1.21 * smile + 0.62) * gauss(abs(c) - 0.92, 0.149)
+        z += self.mirth * (1.0 - jaw) * (0.07 * gauss(c, 0.447) + 0.41 * gauss(abs(c) - 0.626, 0.208))
+        z -= (2.11 if self.who == "Lead" else 1.11) * gauss(1 - abs(c), 0.093)
         if self.who in ("Lead", "Junior"):
             z -= (1.37 - 0.62 * jaw) * smile * gauss(abs(c) - 0.839, 0.239)
         z -= jaw * (1.0 - rounding) * gauss(c, 0.51) * weight(-t * 2.73) * (0.92 if self.girl else 0.56)
@@ -807,7 +1177,7 @@ class Head(Model):
             base += (b - self.front(a, r)) * smooth((h - 0.41) / 0.59)
             push = gauss(h - 0.133, 0.171) * (1.647 + 0.537 * t) * radius
             if self.girl:
-                push = push * 0.74 + gauss(h - 0.161, 0.148) * (0.434 + 0.514 * t) * radius
+                push = push * 0.71 + gauss(h - 0.143, 0.181) * (0.436 + 0.131 * t) * radius
             # The zygomaticus pulls the corners out and back, and compresses
             # the cheek above the crease. Its strength varies by character.
             corner_fold = gauss(h - 0.021, 0.314) * gauss(1 - abs(c), 0.093) * self.fold
@@ -824,7 +1194,11 @@ class Head(Model):
                 push += purse * (2.852 + 2.87 * c * c + 1.63 * weight(t * 2.8))
                 push += purse * gauss(h - 0.132, 0.16) * 1.33 * (1.0 - radius)
             elif self.girl:
-                push -= 0.784 * gauss(h - 0.124, 0.17) * radius * gauss(c, 0.436)
+                # Distinct rolls of the lower lip and cupid's bow.
+                # These vanish completely at the seam of the contact pose.
+                bow = gauss(abs(c) - 0.221, 0.244) * weight(-t * 2)
+                cushion = gauss(c, 0.581) * weight(t * 2)
+                push += (0.574 * bow + 0.855 * cushion) * gauss(h - 0.162, 0.116) * smooth(h / 0.14)
             d = base + push + min(0, f) * 47
             pos = vec(x, d, row) + jaw * self.jaw_drop(x, base, row)
             pos[:, 1] += jaw * weight(-t * 2.6) * smooth((0.57 - h) / 0.45)
@@ -835,7 +1209,7 @@ class Head(Model):
             clr = mix(
                 self.skin_color(x, row),
                 col(self.lip),
-                (0.172 + (0.787 if self.girl else 0.468) * radius)
+                (0.172 + (0.787 if self.girl else 0.558) * radius)
                 * (1 - smooth((h - (0.166 if self.girl else 0.108)) / (0.242 if self.girl else 0.148))),
             )
             clr = mix(
@@ -865,7 +1239,23 @@ class Head(Model):
                         * smooth((t - 0.141) / 0.631)
                         * smooth((f + 0.046) / 0.041),
                     )
-            clr = mix(clr, col("b14021"), 0.39 * corner_fold)
+            if self.girl:
+                clr = mix(
+                    clr,
+                    col("bc473f"),
+                    0.869 * gauss(h - 0.146, 0.211) * radius * (0.94 + 0.06 * t) * gauss(c, 1.13),
+                )
+                clr = mix(
+                    clr,
+                    col("ffcca3"),
+                    0.531 * gauss(h - 0.152, 0.069) * gauss(c - 0.16, 0.267) * weight(t),
+                )
+            clr = mix(clr, col("b14021"), 0.46 * corner_fold)
+            clr = mix(
+                clr,
+                col("64220f"),
+                (0.489 if self.girl else 0.516) * gauss(1 - abs(c), 0.08) * gauss(f - 0.058, 0.168),
+            )
             clr = mix(clr, col("391012"), 1 - smooth((f + 0.24) / 0.21))
             paint.append(clr)
         return np.asarray(points), np.asarray(paint)
@@ -906,6 +1296,33 @@ class Head(Model):
         )
         x, d, r = vs.T
 
+        # Keep the gloss off the interior of the mouth, and let the
+        # shape keys transport the painted zones on the surface.
+        dew = (
+            0.786 * gauss(x, 14.36 * self.nose) * gauss(r - self.tip + 2.51, 9.4)
+            + 0.425 * gauss(abs(x) - 14 * self.nose, 5.26) * gauss(r - self.tip - 2.06, 4.79)
+            + 0.187 * gauss(x, 8.32) * gauss(r - self.tip + 16.46, 13.6)
+            + 0.094 * gauss(abs(x) - 52.19, 21.2) * gauss(r - 24.8, 16.8)
+        ) * smooth(d / 103.0)
+        arc = np.arange(len(m))[:, None]
+        dew[m] += (
+            (0.427 + 0.489 * smooth((r[m] - self.Y + 2.55) / 5.03))
+            * gauss(arc - 11.57, 2.17)
+            * gauss(x[m], 0.951 * self.M)
+        )
+        for outer, ids in lids.values():
+            arc = np.arange(len(ids))[:, None]
+            dew[ids] += 0.643 * gauss(arc - 11.65, 1.58) * smooth((r[ids] + self.lift + 1) / 7.94)
+        apple = gauss(abs(x) - self.W * 0.637, 29.4) * gauss(r - 37.19 + 0.14 * (abs(x) - 57), 21.7)
+        bridge = gauss(x, 16.24 * self.nose) * gauss(r - self.tip - 1.41, 9.29)
+        bloom = (apple + 0.482 * bridge) * smooth((d - 13.21) / 67.9)
+        bloom *= 0.864 if self.girl else 0.69 if self.age else 0.605
+        bloom[m] *= smooth((9 - np.arange(len(m))[:, None]) / 7.0)
+        flush = ob.data.attributes.new(name="Smile warmth", type="FLOAT", domain="POINT")
+        flush.data.foreach_set("value", np.ascontiguousarray(weight(bloom[used]), "f"))
+        field = ob.data.attributes.new(name="Facial gloss", type="FLOAT", domain="POINT")
+        field.data.foreach_set("value", np.ascontiguousarray(weight(dew[used]), "f"))
+
         def target(label, delta, expr=None, deps=None):
             return ctrlkey(ob, label, self.xyz((vs + delta)[used]), self.ctrl, expr, deps)
 
@@ -914,17 +1331,36 @@ class Head(Model):
             if label == "jaw":
                 delta = self.jaw_drop(x, d, r)
                 delta[-1] = [0, 0, 11]
-            elif label == "smile":
+            elif label in ("smile", "asym"):
                 # Smile compresses the cheek, raising the outer third
                 # and pressing in at the lower nasolabial line.
                 pinch = (
                     gauss(abs(x) - self.M - 3, 6.41) * gauss(r - self.Y + 10.2, 9.75) * smooth(d / 81.0)
                 )
                 delta = vec(
-                    1.74 * np.sign(x) * mask, 3.68 * mask - 0.81 * pinch, -4.332 * mask - 0.84 * pinch
+                    (1.74 + 1.29 * self.mirth) * np.sign(x) * mask,
+                    (2.92 + 0.71 * self.mirth) * mask - (0.81 + 1.16 * self.mirth) * pinch,
+                    -(4.49 + 1.85 * self.mirth) * mask - 0.84 * pinch,
                 )
+                # The levator lifts the alar base with the near corner.
+                # Carry that pull up the lateral wall of the nose while
+                # keeping its tip and the bridge comparatively quiet.
+                width = self.nose
+                wing = (
+                    gauss(abs(x) - 14.7 * width, 9.82 * width)
+                    * gauss(r - self.tip - 4.76, 13.12)
+                    * smooth((d - 52.0) / 45.0)
+                )
+                delta += vec(
+                    (1.39 if self.girl else 1.12) * np.tanh(x / 8.1) * wing,
+                    -0.43 * wing,
+                    -(1.46 if self.girl else 1.19) * wing,
+                )
+                if label == "asym":
+                    # The raised corner pulls up the corresponding cheek.
+                    delta *= (-0.54 * np.tanh(x / 32))[:, None]
                 for _, ids in lids.values():
-                    delta[ids] *= np.linspace(1, 0, len(ids))[:, None, None] ** 2
+                    delta[ids] *= np.maximum(0, 1 - np.arange(len(ids)) / 12.91)[:, None, None] ** 2
             else:
                 delta = np.zeros_like(vs)
             # The cheek travels across the orbital / oral boundary. Preserve
@@ -932,7 +1368,7 @@ class Head(Model):
             # a visible step in grazing light when smiling.
             offset = (
                 delta[m] * smooth((np.arange(len(m))[::-1, None, None] - 13.0) / 8)
-                if label == "smile"
+                if label in ("smile", "asym")
                 else 0.0
             )
             delta[m] = (
@@ -941,6 +1377,23 @@ class Head(Model):
             k = target(label, delta)
             if label == "asym":
                 k.slider_min = -1
+        # The upper lip rolls up first in anticipation of an open smile.
+        # It settles as the jaw opens. The arc tapers before the corners
+        # and remains at rest for pressed lips and rounded vowels.
+        u, _, v = o.T
+        angle = np.arctan2((v - self.Y) / 29.0, u / (self.M + 12.0))
+        upper = smooth(-np.sin(angle) / 0.4) * gauss(np.cos(angle), 0.762)
+        support = smooth((np.arange(len(m))[:, None] - 1) / 10)
+        height = (3.184 if self.bob else 2.883 if self.girl else 1.823) * upper * support
+        delta = np.zeros_like(vs)
+        delta[m, 2] -= height
+        delta[m, 1] += 0.271 * height
+        target(
+            "Upper lip roll",
+            delta,
+            "(1-round)*min(1,jaw*10.5)*max(0,1-jaw*2.51)*(.38+.62*smile)",
+            "jaw smile round",
+        )
         # Correct lip contact at wide-open vowels and puckering.
         for a, b in [("jaw", "rounding"), ("jaw", "smile"), ("jaw", "wide"), ("smile", "rounding")]:
             delta = np.zeros_like(vs)
@@ -961,10 +1414,10 @@ class Head(Model):
 
         self.blink_keys(ob, vs, lid_pose, used)
         # The brow pad and glabella travel with the hairline of the brow.
-        amp = gauss(abs(x) - self.C, 33) * gauss(r + 48, 18) * smooth(d / 85)
+        amp = gauss(abs(x) - self.C, 33) * gauss(r + 48 + self.lift * 0.7, 18) * smooth(d / 85)
         brow = vec(0, -1.32 * amp, -7.7 * amp)
         for _, ids in lids.values():
-            brow[ids] *= np.linspace(1, 0, len(ids))[:, None, None] ** 2
+            brow[ids] *= np.maximum(0, 1 - np.arange(len(ids)) / 12.91)[:, None, None] ** 2
         key = target("Brow pad", brow, "brows", "brows")
         key.slider_min = -1
 
@@ -997,7 +1450,9 @@ class Head(Model):
             u[:, 0] *= -1
             v[0] *= -1
         orbit = blank(
-            "Orbit" + tag, self.parent, self.xyz([s * self.C, self.ball - r * self.eye_depth, 0])
+            "Orbit" + tag,
+            self.parent,
+            self.xyz([s * self.C, self.ball - r * self.eye_depth, -self.lift]),
         )
         orbit.scale = w
         orbit.rotation_euler = Matrix(u).to_euler()
@@ -1010,9 +1465,9 @@ class Head(Model):
             "rotation_euler",
             self.ctrl,
             (
-                "-look_up*.285-.041"
+                "-look_up*.285+.026"
                 if self.bob
-                else "-look_up*.285-.019" if self.girl else "-look_up*.285+.006"
+                else "-look_up*.274+.006" if self.girl else "-look_up*.285+.006"
             ),
             "look_up",
             0,
@@ -1056,9 +1511,9 @@ class Head(Model):
             + 0.11 * np.sin(27 * theta + 4.55 * rho)
         )
         amber = mix(col("361309"), col("7c3f20"), weight(val))
-        amber = mix(amber, col("ba713e"), 0.352 * gauss(rho - 0.699, 0.215) * sun**2)
+        amber = mix(amber, col("ba713e"), 0.468 * gauss(rho - 0.708, 0.187) * sun**2)
         color = mix(amber, col("240f0b"), smooth((rho - 0.753) / 0.214))
-        color = mix(color, col("140809"), 1 - smooth((rho - 0.473) / 0.103))
+        color = mix(color, col("140809"), 1 - smooth((rho - 0.498) / 0.098))
         depth = r + 0.11 + 1.01 * (1 - rho * rho)
         self.panel(
             "Limbus | chestnut" + tag,
@@ -1070,28 +1525,28 @@ class Head(Model):
             caps=False,
             flip=False,
         )
-        for ax, az, rad in [(0.255, -0.376, 0.135), (-0.532, 0.457, 0.023)]:
-            x, z = ax * size, az * size
-            d = np.sqrt((r + 0.855) ** 2 - x * x - z * z)
-            self.oval(
-                "Corneal glint" + tag,
-                [x, d + 0.165, z],
-                [rad * size, rad * size * 0.49, rad * size],
-                self.glint,
-                parent=iris,
-                rows=9,
-                cols=12,
-            )
+        # Catchlights respond to the surface normal of the cornea. A small
+        # gaze makes the pupil pass under the highlight, even in close-up.
+        gleam = blank("Corneal reflection" + tag, axis)
+        driver(gleam, "rotation_euler", self.ctrl, f"look_x*.159-({s*.019})", "look_x", 2)
+        driver(gleam, "rotation_euler", self.ctrl, "-look_up*.106+.009", "look_up", 0)
+        for ax, az, rad in [(0.239, -0.399, 0.138), (-0.514, 0.397, 0.047)]:
+            # This is a thin curved patch on the outside of the cornea.
+            # A conventional oval here can stick through the lid mid-blink.
+            patch = ball((ax * size, 0, az * size), (rad * size, 0.036, rad * size), 9, 16)
+            x, relief, z = np.moveaxis(patch, -1, 0)
+            d = np.sqrt((r + 1.276 + relief) ** 2 - x * x - z * z)
+            self.panel("Corneal glint" + tag, vec(x, d, z), self.glint, parent=gleam, sub=1, caps=True)
 
         # Moving dark liner and separate tapering cilia ride the upper rim.
         def liner(blink=0, cheek=0):
             angle = np.linspace(-pi, 0, 69)[None]
             c = np.cos(angle)
             t = np.sin(angle)
-            u, z = self.arc(c, t, blink, cheek)
+            u, z = self.arc(c, t, blink, cheek, s)
             f = np.array([-0.22, -0.05, 0.32, 0.84, 1.13])[:, None]
             width = (1.18 + abs(t) ** 0.71 * (2.16 + 2.15 * c)) * (
-                (1.666 + 0.496 * blink)
+                (1.584 + 0.364 * blink)
                 if self.girl
                 else (0.957 + blink * (0.762 if self.age else 0.556))
             )
@@ -1115,12 +1570,12 @@ class Head(Model):
                     off = vec(
                         s * (4.16 * k + 10.57 * k * k) * f,
                         (12.7 + 2.7 * k) * f + 1.9 * np.sin(pi * f),
-                        -(13.94 - 2.51 * k) * f**1.22 + 2.9 * f * blink,
+                        -(14.87 - 2.81 * k + 1.71 * np.sin(a * 2.91)) * f**1.32 + 0.84 * f * blink,
                     )
                     groups.append(
                         tube(
                             root + off,
-                            (1.071 + 1.436 * k**3) * (1.045 - f**1.18),
+                            (1.144 + 1.682 * k**3) * (1.045 - f**1.18),
                             6,
                             axis=(1, 0, 0),
                             depth=0.63,
@@ -1141,7 +1596,7 @@ class Head(Model):
                 angles = np.linspace(0, 1, 35)
                 th = (1 if lower else -1) * pi * (0.119 + (0.53 if lower else 0.682) * angles)
                 c, t = np.cos(th), np.sin(th)
-                u, z = self.arc(c, t, blink, cheek)
+                u, z = self.arc(c, t, blink, cheek, s)
                 fall = np.sin(angles * pi) ** 0.52
                 shift = 0.83 if lower else -9.24
                 v = z + shift * fall
@@ -1166,10 +1621,10 @@ class Head(Model):
 
             def wing(blink=0, cheek=0):
                 f = np.array([0, 0.3, 0.59, 0.89, 1.04])
-                u, z = self.arc(np.cos(f * 0.28), -np.sin(f * 0.28), blink, cheek)
+                u, z = self.arc(np.cos(f * 0.28), -np.sin(f * 0.28), blink, cheek, s)
                 d = self.eye_surface(u, z) + 2.93
                 root = vec(s * (self.C + u - 0.47 - blink), d, z + 0.39 - 1.39 * blink)
-                tip = root[0] + [(9.98 + 2.93 * blink) * s, 6.73, -3.19 + blink * 1.77]
+                tip = root[0] + [(10.12 + 3.51 * blink) * s, 6.73, -3.83 + blink * 1.37]
                 t = np.linspace(0, 1, 9)[:, None]
                 q = mix(root[None], tip, t)
                 q[:, :, 2] += np.sin(t * pi) * 1.23
@@ -1191,7 +1646,7 @@ class Head(Model):
         )
         offset = {"Junior": -3, "Senior": -4, "Host": -4}.get(self.who, 0)
         w = (
-            (4.941 if self.bob else 5.42)
+            (5.53 if self.bob else 5.92)
             if self.girl
             else (6.13 if self.who in ("Lead", "Junior") else 6.21)
         )
@@ -1207,7 +1662,7 @@ class Head(Model):
             ],
             f,
         )
-        r = r + offset - (6.034 if self.girl else 6.19) * np.sin(pi * f) ** 2.21 + 7.086 * f**1.43
+        r = r + offset - (4.62 if self.girl else 6.19) * np.sin(pi * f) ** 2.21 + 7.086 * f**1.43
         if self.who == "Senior":
             r += 6.64 + 10.91 * f - 5.74 * np.sin(pi * f)
             x += 3.11 * smooth((0.414 - f) / 0.39)
@@ -1221,6 +1676,30 @@ class Head(Model):
             b += 0.146 * gauss(f - 0.401, 0.251)
             x += 3.22 * smooth((0.51 - f) / 0.49)
             b += 0.245 * gauss(f - 0.07, 0.197)
+
+        if self.girl:
+            r += (
+                (1.18 if self.bob else 0.81) * s * gauss(f - 0.41, 0.354)
+                - 2.5 * f
+                + 3.43 * gauss(f - 0.12, 0.24)
+            )
+
+        else:
+            r += (0.84 if self.age else 1.64) * s * gauss(f - 0.369, 0.37)
+            if self.who == "Junior":
+                r += 1.31 - 3.89 * gauss(f - 0.37, 0.219)
+            if self.who == "Lead":
+                r += 1.64 + 2.17 * gauss(f - 0.44, 0.25)
+                b += 0.158 * gauss(f - 0.42, 0.344)
+            if self.who == "Host":
+                r -= 6.14 * f
+        r -= self.lift * 0.69
+        if self.girl:
+            r += (
+                (1.12 if self.bob else 0.44)
+                + 0.78 * gauss(f - 0.36, 0.38)
+                - 2.43 * gauss(f - 0.14, 0.17)
+            )
 
         def arch(k):
             z = r - k * (11.4 - 6.7 * f)
@@ -1311,6 +1790,9 @@ class Head(Model):
             x -= 0.161 * u + 3.04
             r = 36.31 + 0.91 * (r - 34.7)
             d -= 0.96
+        if self.girl:
+            lateral -= 4.46 if self.bob else 2.67
+            forward -= 2.35
         d += forward
         x += lateral
         shade = weight(0.81 * gauss(f, 0.58) + 0.125 * (1 - smooth((f - 0.5) / 0.4)))
@@ -1334,20 +1816,20 @@ class Head(Model):
                 "fff1e8" if self.bob else "ffb526",
                 0.228,
                 0.36,
-                metal=0.18 if self.bob else 0.833,
+                metal=0.183 if self.bob else 0.833,
                 coat=0.375,
                 emit=0.061 if self.bob else 0.205,
             )
-            cx = self.W + 1.61 + extra
+            cx = self.W + 0.37 + extra + lateral
             if self.bob:
-                self.oval("Pearl ear stud", (s * cx, 36 + extra, 63), (8.86, 8.46, 8.86), mat)
+                self.oval("Pearl ear stud", (s * cx, 34 + extra, 63), (8.86, 8.46, 8.86), mat)
             else:
-                self.oval("Gold ear stud", (s * cx, 39.4 + extra, 57.91), (4.82, 4.44, 5.23), mat)
+                self.oval("Gold ear stud", (s * cx, 36.21 + extra, 57.91), (4.82, 4.44, 5.23), mat)
                 for k in range(5):
                     t = k * 2 * pi / 5
                     self.oval(
                         "Petal",
-                        (s * (cx + 3.733 * np.cos(t)), 40.59 + extra, 63.74 + 3.71 * np.sin(t)),
+                        (s * (cx + 3.733 * np.cos(t)), 37.42 + extra, 63.74 + 3.71 * np.sin(t)),
                         (3.697, 3.694, 4.12),
                         mat,
                         sub=0,
@@ -1358,12 +1840,12 @@ class Head(Model):
     def naris(self, s):
         f = np.linspace(0, 1, 13)
         x = (5.96 + 7.96 * f) * self.nose
-        z = self.tip + 8.41 - 1.96 * np.sin(f * pi) - 0.34 * f
-        p = vec(x * s, self.front(x, z) + 0.28, z)
+        z = self.tip + 8.89 - 1.83 * np.sin(f * pi) - 0.49 * f
+        p = vec(x * s, self.front(x, z) + 0.41, z)
         self.tube(
             "Naris",
             p,
-            0.29 + (1.088 if self.age else 0.756 if self.girl else 0.839) * np.sin(f * pi) ** 0.65,
+            0.29 + (1.112 if self.age else 0.931 if self.girl else 1.026) * np.sin(f * pi) ** 0.65,
             self.nostril,
             1,
             6,
@@ -1371,23 +1853,37 @@ class Head(Model):
 
     def oral(self):
         tooth = material(
-            "Milk glass | enamel", "ffebd2", 0.343, 0.176, sss=0.131, emit=0.459 if self.girl else 0.348
+            "Milk glass | enamel",
+            "fff0dc",
+            0.327,
+            0.196,
+            paint=True,
+            sss=0.137,
+            emit=1.167 if self.girl else 0.93,
+        )
+        nodes = tooth.node_tree.nodes
+        pigment = next(n for n in nodes if n.type == "VERTEX_COLOR")
+        tooth.node_tree.links.new(
+            pigment.outputs["Color"], nodes.get("Principled BSDF").inputs["Emission Color"]
         )
         tongue = material(
-            "Tongue", "cf5848", 0.495, 0.217, sss=0.161, emit=0.307 if self.girl else 0.264
+            "Tongue", "d96962", 0.495, 0.217, sss=0.161, emit=0.356 if self.girl else 0.264
         )
         # A curved upper arcade. Near-contiguous incisors, softer scallops at the corners.
-        xs = np.linspace(-self.M * 1.361, self.M * 1.361, 98)[:, None]
+        xs = np.linspace(-self.M * 1.361, self.M * 1.361, 169)[:, None]
         a = np.linspace(0, 2 * pi, 20, endpoint=False)[None]
+        # Broader central incisors and smaller teeth toward the turn.
+        pitch = abs(xs) / 14.86 + 0.53 * (xs / self.M) ** 2
+        boundary = np.cos(pi * pitch) ** 16
         low = (
             self.Y
             - 0.033 * self.M
-            - 4.98 * (xs / self.M) ** 2
-            - (0.619 if self.girl else 1.481) * np.cos(pi * xs / 14.67) ** 14
+            - (4.96 if self.girl else 4.63 if self.age else 5.18) * (xs / self.M) ** 2
+            - (1.056 if self.girl else 1.254) * boundary
             + 0.41 * np.sin(np.pi * xs / 30.0)
         )
         if self.bob:
-            low -= 0.829 + 0.47 * np.sin(np.pi * xs / 30.0)
+            low -= 1.25 + 0.47 * np.sin(np.pi * xs / 30.0)
         tall = 13.0
         z = low - 0.5 * tall + 0.5 * tall * np.sign(np.sin(a)) * abs(np.sin(a)) ** 0.43
         d = (
@@ -1395,9 +1891,13 @@ class Head(Model):
             + (7.46 if self.who in ("Senior", "Host") else 0.73)
             - 0.01162 * xs**2
             + 2.682 * np.cos(a)
-            - (0.544 if self.girl else 0.926) * np.cos(pi * xs / 14.67) ** 16
+            - (0.943 if self.girl else 1.226) * boundary
         )
-        teeth = self.panel("Maxillary arcade", vec(xs, d, z), tooth, sub=1, caps=True)
+        # A warm, faint contact in the side planes. Keep the cutting
+        # edge luminous. Avoid hard ink-like lines between each tooth.
+        shade = 0.197 * boundary + 0.281 * weight((low - z) / tall) + 0.241 * weight((xs / self.M) ** 2)
+        cream = mix(col("fff7e9"), col("c48961"), shade)
+        teeth = self.panel("Maxillary arcade", vec(xs, d, z), tooth, cream, sub=1, caps=True)
         # A short vowel shows the front teeth before the jaw drops all
         # the way. The labials seal them and /o/ and /u/ cover them.
         ctrlkey(
@@ -1417,14 +1917,25 @@ class Head(Model):
             "jaw round blink",
         )
         tongue_p = ball(
-            [0, 109 if self.who in ("Senior", "Host") else 97, self.Y + (15.42 if self.girl else 13.0)],
+            [
+                0,
+                109 if self.who in ("Senior", "Host") else 97,
+                self.Y + (14.65 if self.girl else 16.37 if self.who in ("Host", "Senior") else 13.52),
+            ],
             [34.7, 15.4, 12.16 if self.girl else 11.07],
             20,
             32,
         )
-        tongue_p[:, :, 2] += 1.027 * gauss(tongue_p[:, :, 0], 4.33)
+        tongue_p[:, :, 2] += 1.38 * gauss(tongue_p[:, :, 0], 4.87) - 1.18
         ob = self.panel("Tongue", tongue_p, tongue, sub=1, caps=True)
-        ctrlkey(ob, "Lower", self.xyz(tongue_p + [0, -2.3, 11.96]), self.ctrl, "jaw", "jaw")
+        ctrlkey(
+            ob,
+            "Lower",
+            self.xyz(tongue_p + [0, -2.3, 10.91 if self.girl else 11.94]),
+            self.ctrl,
+            "jaw",
+            "jaw",
+        )
         ctrlkey(
             ob,
             "Articulate",

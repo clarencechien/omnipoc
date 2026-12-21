@@ -4,7 +4,6 @@ from mathutils import Matrix
 import numpy as np
 import bpy
 from joints import point, length
-from blocking import Take
 from shapes import blank, ctrlkey, slider
 
 

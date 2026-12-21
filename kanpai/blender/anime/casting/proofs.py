@@ -1,6 +1,6 @@
 """Lay out the inspection renders with the art, preserving the two sources."""
 
-import argparse, json, os
+import argparse, json, os, tempfile
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -27,6 +27,19 @@ def thumb(f, size):
     if isinstance(f, Path):
         f = Image.open(f)
     return f.convert("RGB").resize(size, Image.Resampling.LANCZOS)
+
+
+def save_sheet(page, dest):
+    """Write a complete board before replacing the old one.
+
+    A prior still may also be archived under a second name. Leave the
+    prior copy untouched. Keep the output on the destination filesystem.
+    """
+    path = Path(dest)
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        output = Path(tmp) / path.name
+        page.save(output, format="JPEG", quality=92, subsampling=1, optimize=True)
+        output.replace(path)
 
 
 def cast_page(work, dest):
@@ -65,7 +78,7 @@ def cast_page(work, dest):
         False,
         GREY,
     )
-    page.save(dest, quality=94, subsampling=0, optimize=True)
+    save_sheet(page, dest)
 
 
 def expression_page(work, dest):
@@ -106,7 +119,119 @@ def expression_page(work, dest):
         False,
         GREY,
     )
-    page.save(dest, quality=94, subsampling=0, optimize=True)
+    save_sheet(page, dest)
+
+
+def baseline(work, dest):
+    """Archive the 12 equal-camera renders from a previous set of boards.
+
+    order: Lead, Junior, Senior / Bob, Pony, Host / three expressions
+    for Bob / three expressions for Pony. Keep the framing identical to
+    review.html, which also crops away the borders of each tile.
+    """
+    side = 640
+    atlas = Image.new("RGB", (3 * side, 4 * side))
+    for j, kind in enumerate(("cast", "expression")):
+        with Image.open(work / (kind + ".jpg")) as src:
+            size = (708, 716)[j]
+            for k in range(6):
+                row, col = divmod(k, 3)
+                x = (221, 214)[j] + col * (715, 723)[j]
+                y = (207 + 715, 187 + 723)[j] + row * (1518, 1508)[j]
+                assert x + size <= src.width and y + size <= src.height
+                photo = src.crop((x, y, x + size, y + size))
+                atlas.paste(
+                    photo.resize((side, side), Image.Resampling.LANCZOS),
+                    (col * side, (2 * j + row) * side),
+                )
+    atlas.save(dest, format="WEBP", quality=93, method=5)
+
+
+def prior_photo(atlas, who, pose):
+    """The centre column can be reproduced from the checked-in sheet."""
+    side = atlas.width // 3
+    if side <= 0 or atlas.size != (side * 3, side * 4):
+        raise ValueError("Expected a 3-column, 4-row grid of square portraits")
+    person = ("Bob", "Pony").index(who)
+    if pose == "cast":
+        x, y = person, 1
+    elif pose == "soft-0":
+        x, y = 0, 2 + person
+    else:
+        raise ValueError(f"Unexpected pose {pose}")
+    return atlas.crop((x * side, y * side, (x + 1) * side, (y + 1) * side))
+
+
+def smile_page(work, prior, dest):
+    """Compare expressions on the same two portrait cameras across builds."""
+    faces = Image.open(D.parent / "atelier" / "references" / "heads.png")
+    expressions = Image.open(D / "ref" / "expressions.png")
+    atlas = None
+    if prior.is_file():
+        with Image.open(prior) as src:
+            atlas = src.convert("RGB")
+    # Normalised, fixed windows on the portrait negatives. Both Blender
+    # versions use exactly the same window and scale, including hair.
+    poses = [
+        ("Bob", "soft-0", (279, 201), (275, 201), 334),
+        ("Bob", "cast", (316, 201), (304, 207), 363),
+        ("Pony", "soft-0", (289, 184), (292, 192), 337),
+        ("Pony", "cast", (294, 211), (305, 211), 364),
+    ]
+    pad, w, g, top, gap = 39, 510, 8, 174, 56
+    width = 2 * pad + 3 * w + 2 * g
+    height = top + 4 * w + 2 * g + gap + 84
+    page = Image.new("RGB", (width, height), INK)
+    d = ImageDraw.Draw(page)
+    label(d, pad, 59, "乾杯クエスト    /    笑容與眼神", 47, True)
+    label(d, width - pad, 59, "KANPAI QUEST    /    EXPRESSION STUDY", 23, True, WARM, "rm")
+    for j, name in enumerate(["角色設定", "前一版 3D", "新版 3D"]):
+        label(d, pad + (w + g) * j, 132, name, 34, True, WARM if j == 2 else WHITE)
+
+    def frame(photo, ctr, span):
+        k = photo.width / 512
+        # Keep the edges fractional. Independently rounding four corners
+        # at the two source resolutions can shift the eyes by a pixel.
+        box = tuple((p + s * span * 0.5) * k for s in [-1, 1] for p in ctr)
+        return photo.convert("RGB").resize((w, w), Image.Resampling.LANCZOS, box=box)
+
+    for idx, (who, name, art, ctr, span) in enumerate(poses):
+        if name == "soft-0":
+            y0 = 0 if who == "Bob" else 512
+            ref = expressions.crop((0, y0, 512, y0 + 512))
+        else:
+            x0 = 0 if who == "Bob" else 512
+            ref = faces.crop((x0, 512, x0 + 512, 1024))
+        y = top + idx * (w + g) + (gap - g) * (idx // 2)
+        page.paste(frame(ref, art, span), (pad, y))
+        photo = f"{who}-{name}.jpg"
+        if atlas is not None:
+            left = frame(prior_photo(atlas, who, name), ctr, span)
+        else:
+            with Image.open(prior / photo) as pic:
+                left = frame(pic, ctr, span)
+        page.paste(left, (pad + w + g, y))
+        with Image.open(work / photo) as pic:
+            page.paste(frame(pic, ctr, span), (pad + 2 * (w + g), y))
+    label(
+        d,
+        pad,
+        top + 2 * w + g + gap // 2,
+        "短髮    BOB    ↑                      馬尾    PONY    ↓",
+        24,
+        True,
+        GREY,
+    )
+    label(
+        d,
+        pad,
+        height - 45,
+        "中、右兩欄使用相同鏡位與燈光。留意笑時的下眼瞼、顴頰和嘴角，以及額前髮束的空隙。",
+        25,
+        False,
+        GREY,
+    )
+    save_sheet(page, dest)
 
 
 def turn_analysis(work, who):
@@ -208,7 +333,7 @@ def trio(who, views, dest):
         False,
         GREY,
     )
-    page.save(dest, quality=94, optimize=True, subsampling=0)
+    save_sheet(page, dest)
 
 
 def height_page(plates, dest):
@@ -289,7 +414,7 @@ def height_page(plates, dest):
         False,
         GREY,
     )
-    page.save(dest, quality=93, optimize=True, subsampling=0)
+    save_sheet(page, dest)
 
 
 def turnarounds(work, out, actors):
@@ -318,8 +443,20 @@ if __name__ == "__main__":
     p.add_argument("--turns", nargs="+")
     p.add_argument("--cast", action="store_true")
     p.add_argument("--height", action="store_true")
+    p.add_argument(
+        "--baseline",
+        action="store_true",
+        help="Pack an older pair of boards into a WebP for the comparison viewer",
+    )
+    p.add_argument(
+        "--prior", type=Path, help="Previous portrait directory or the atlas created by --baseline"
+    )
     args = p.parse_args()
-    if args.turns:
+    if args.baseline:
+        baseline(args.work, args.dest)
+    elif args.prior:
+        smile_page(args.work, args.prior, args.dest)
+    elif args.turns:
         turnarounds(args.work, args.dest, args.turns)
     elif args.height:
         height_page(args.work, args.dest)

@@ -7,9 +7,9 @@ from concurrent.futures import ThreadPoolExecutor
 D = Path(__file__).resolve().parent
 sys.path.insert(0, str(D))
 from actor import Actor
-from performer import Take, bake, check
+from performer import bake, check
 from location import load, on_laptops, before
-from blocking import CAST, BOUNDS
+from blocking import CAST, BOUNDS, Take
 from wisp import Hair
 from drape import costume
 from studio import shoot

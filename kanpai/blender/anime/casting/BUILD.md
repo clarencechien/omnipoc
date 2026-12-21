@@ -10,7 +10,7 @@
 
 ```bash
 git lfs install --local
-git lfs pull --include="kanpai/blender/anime/atelier/shots/*.blend,kanpai/blender/anime/stitch/four.mp4,kanpai/blender/anime/casting/four.mp4"
+git lfs pull --include="kanpai/blender/anime/atelier/shots/*.blend,kanpai/blender/anime/stitch/four.mp4,kanpai/blender/anime/casting/four.mp4,kanpai/blender/anime/casting/reactions.mp4"
 cd kanpai/blender/anime
 work="$HOME/kanpai-casting"
 mkdir -p "$work"
@@ -40,16 +40,55 @@ bash casting/make.sh "$work" still 28d 112
 ```
 
 - `rigs` 生成自由擺姿工程，可選角色。另可執行 `python3 casting/rig_pack.py "$work/rigs.zip"` 打包製作六人所需的程式與資料。
-- `faces` 重建六人的三視圖、試鏡頭像和兩位女生的表情對照。以各自的設定稿高度為準，將透明背景模型與參考圖外框比對。輸出在 `turns/`、`faces/` 和 `lineup/`。也可直接用 `python3 casting/proofs.py casting/lineup "$work/height.jpg" --height` 從六張三視圖重建[等比例身形對照](lineup/height.jpg)。
+- `faces` 重建六人的三視圖、試鏡頭像和兩位女生的表情對照。以各自的設定稿高度為準，將透明背景模型與參考圖外框比對。單張相片在 `turns/` 和 `faces/`，排版完成的相片在 `lineup/`、`cast.jpg`、`expression.jpg` 和 `smiles.jpg`。也可直接用 `python3 casting/proofs.py casting/lineup "$work/height.jpg" --height` 從六張三視圖重建[等比例身形對照](lineup/height.jpg)。
 - `prepare` 從四份佈局工程讀出 18 組動作，儲存到 `motion/`。[blocking.py](blocking.py) 根據目前骨架及手部目標，再計算各人的姿勢。改過上游的動捕來源或舞台安排後請重新執行。
 - `still` 的兩個數字是段落和該段內從 1 起算的格號。這一步用 1280 × 720 拍攝單格，適合先看光源、握杯與髮絲。完整交片的設定見下一節。
 
+## 近拍兩個人的反應
+
+[表演曲線](study/duet.py)以 25 fps 編排兩套視線、歪頭、呼吸、肩膀、嘴角和眨眼的時間。可以先用縮小的圖片試三個時刻。完整拍攝時兩台攝影機各算 640 × 720 像素，保留兩人的動態模糊和髮束運動，再由 [render.py](study/render.py) 左右並排。近拍使用表演曲線，沒有套歌曲口型，也沒有配樂。
+
+```bash
+python3 casting/study/render.py "$work" "$work/proof" --frames 34 51 76 --scale 0.5 --spp 8
+bash casting/make.sh "$work" reactions
+python3 casting/study/render.py "$work" "$work/reactions.mp4" --check-only
+```
+
+完整拍攝在工作目錄留下 `reactions.mp4`、每次曝光的 `reactions-frames.json` 和精簡檢查表 `reactions.json`。最後一行以原始逐格紀錄重新驗證影片雜湊、時間戳、眼皮、瞳孔及嘴唇數據，再把兩半畫面分開檢查，避免只看到其中一人動作就誤判整段都有動。若只保留專案內的精簡檢查表，可以核對檔案雜湊，無法復原原始逐格資料。
+
+## 可編輯的近拍工程
+
+```bash
+bash casting/make.sh "$work" portraits
+python3 casting/rig_pack.py "$work/rigs-and-reactions.zip" --guides "$work/portraits/guides"
+```
+
+`portraits` 在 `portraits/` 建立兩份動態工程並重開驗證，另在 `portraits/guides/` 匯出可攜式髮束資料。若只要輸出含動作的壓縮包，可以直接執行 `bash casting/make.sh "$work" pack`。收件人解壓後，使用 Blender 即可離線建立六人擺姿和兩份近拍工程，操作見 [POSING.md](POSING.md)。
+
+[scene.py](study/scene.py) 將每個時間點的髮束位移四捨五入到 0.01 mm，再記錄相鄰格的整數差。這樣讀回來時誤差不會逐格累積。初始髮絲的接觸改正以 0.001 mm 儲存。打包時先完整解碼並比對原始座標，髮束與初始髮絲的最大三維偏差要分別低於 0.009 和 0.00096 mm。播放時幾何節點依導引線移動髮束與細絲。個別髮絲在每一格的接觸投影和 Open Image Denoise 留在拍片流程中。
+
 ## 離線對照
 
-保留 `review.html` 與 `cast.jpg`、`expression.jpg`、`lineup/` 的相對位置，即可從本機瀏覽器開啟。下列命令把所有對照圖收進一份網頁，方便帶走。預設使用 WebP，加上 `--original` 可原樣嵌入 JPEG。如需使用剛算好的圖，指定 `--work "$work"`。
+保留 `review.html` 與 `cast.jpg`、`expression.jpg`、`ref/previous.webp`、`lineup/` 的相對位置，即可從本機瀏覽器開啟。下列命令把所有對照圖收進一份網頁，方便帶走。預設使用 WebP，加上 `--original` 可原樣嵌入 JPEG。如需使用剛算好的圖，指定 `--work "$work"`。
 
 ```bash
 python3 casting/review_pack.py "$work/kanpai.html"
+```
+
+「前一版 3D」的十二個小圖取自本分支提交 `eff1c80` 的兩張對照圖。鏡位與表情沿用同一組輸入。要重新打包舊圖，可在 `kanpai/blender/anime` 下執行以下命令。
+
+```bash
+mkdir -p "$work/before"
+for photo in cast.jpg expression.jpg; do
+    git show "eff1c80:kanpai/blender/anime/casting/$photo" > "$work/before/$photo"
+done
+python3 casting/proofs.py "$work/before" "$work/previous.webp" --baseline
+```
+
+製作女生微笑和轉頭的三欄比較圖時，`faces` 直接讀取專案內的上一版頭像。也可以用下列命令單獨輸出。如果保留了舊版 `viewer.py` 的單張試鏡照片，將 `--prior` 後的檔案換成存放這些相片的資料夾即可。
+
+```bash
+python3 casting/proofs.py "$work/faces" "$work/smiles.jpg" --prior casting/ref/previous.webp
 ```
 
 ## 完整拍攝與檢查
@@ -60,11 +99,15 @@ bash casting/make.sh "$work" film
 bash casting/make.sh "$work" verify
 ```
 
-`audit` 會在原始動作和實際剪接兩個時間軸檢查變形後的表面，並檢查敲鍵和跨角色碰杯。完整掃描需要一段時間。輸出為 `skeleton.json`、`seating.json`、`expressions.json`、`camera.json`、`surface.json`、`keyclearance.json`、`cuffs/`、`editor/`、`cloth/` 等。要追查某人的個別格號，先從 `surface.json` 的 `surfaces` 看段落及配對，再開啟對應的 JSON 檔。
+`audit` 會在原始動作和實際剪接兩個時間軸檢查變形後的表面，並檢查敲鍵和跨角色碰杯。完整掃描需要一段時間。輸出為 `skeleton.json`、`seating.json`、`expressions.json`、`temples.json`、`camera.json`、`surface.json`、`keyclearance.json`、`cuffs/`、`editor/`、`cloth/` 等。要追查某人的個別格號，先從 `surface.json` 的 `surfaces` 看段落及配對，再開啟對應的 JSON 檔。
 
 [骨架檢查](inspect_body.py)在 Blender 讀取全部 51 根骨頭的姿勢矩陣。依每個關節在父骨頭中的原始位置計算接合誤差，也檢查骨長、抬臂、肘腕、手指和膝蓋彎曲、頸部轉動與逐格角度變化。只在整個取樣區間都貼地時，才將腳踝與預期的落腳點相比。這裡採用的角度門檻只適用於本段編舞。[座位檢查](inspect_seats.py)另在兩組坐姿的靜態落腳位置，以鞋子、腳踏和附近低矮家具的細分網格檢查相交。只檢查鞋跟、鞋身和配件對其他角色及家具的接觸，座墊和大腿之間的柔軟形變仍需目視。
 
 [臉部檢查](inspect_face.py)在每個剪輯時間點讀取驅動後的網格，投影到頭部的正面座標。眼皮和內唇各取橫向中央 76% 的 39 個位置，量上下邊緣間距。允許眼皮閉合時的重合量為 0.1 mm。另在眨眼量不高於 0.08 且臉頰抬升不高於 0.90 時，檢查兩眼瞳孔中心是否落在各自眼瞼之間。針對 p、b、m 另外記錄雙唇最大間隙、格號和下顎控制量。下顎在每秒 25 格的時間軸上每格最多走完整行程的 38.6%。這些數字有助找出表情鍵或視線跑掉的格子，仍須從攝影機視角看片。
+
+眼皮另做三維檢查。從眼眶到眼瞼緣的 14 排四邊形各自分成兩片三角形，排除共用頂點的鄰面。完全閉眼時，對邊頂點只有在相距小於 0.001 mm 時才會視為同一條接縫。每眼兩片角膜反光都要避開這個區域。主角與前輩另檢查兩片鏡片、兩側鏡框和鼻橋有無穿過臉。鏡腳接觸和鼻墊不在此項檢查內。
+
+[耳前髮束檢查](study/temples.py)針對馬尾角色三組共十三束細捲髮，依三段演出和雙人近拍的實際時間重算導引線。使用每束從根部起 20% 以外的網格，對臉、外耳和耳環做三角形相交檢查。此處量的是髮束外形，逐根細絲間的距離另由拍攝時的 `strand.cpp` 檢查。
 
 [鏡位檢查](inspect_lens.py)將快門開至程式允許的最大值 320 度，讀回 Blender 在每一格快門開啟、中央、關閉三個時刻計算的相機變換、焦距、對焦距離和近裁切面。用剪輯時間獨立求出 1,569 組目標值，檢查每次換機位的前後是否發生錯誤插值。實際出片各段的快門角度由 `--shutter` 決定。
 

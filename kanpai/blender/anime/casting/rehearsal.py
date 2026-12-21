@@ -6,7 +6,8 @@ import numpy as np
 
 D = Path(__file__).resolve().parent
 sys.path.insert(0, str(D))
-from performer import Take, bake, check
+from performer import bake, check
+from blocking import Take
 from studio import clear, configure, shoot, key, point
 from actor import Actor
 from viewer import runway

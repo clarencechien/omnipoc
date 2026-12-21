@@ -10,6 +10,45 @@ HERE = Path(__file__).resolve().parent
 ACTORS = dict(zip(DURATIONS, [6, 5, 6, 1]))
 
 
+def check_glasses(shot_actor, metrics):
+    report = metrics["glasses"]
+    actor = shot_actor.split("-")[-1]
+    expected = []
+    if actor in ("Lead", "Senior"):
+        rim = "Wire rim" if actor == "Senior" else "Acetate rim"
+        expected = sorted(["Bridge", "Lens", "Lens.001", rim, rim + ".001"])
+    assert report["parts"] == expected, (shot_actor, report["parts"])
+    assert report["samples"] == metrics["frames"] * len(expected), shot_actor
+    assert not report["intersections"], (shot_actor, report["intersections"][:3])
+
+
+def check_eyelids(shot_actor, metrics):
+    lids = metrics["eyelids"]
+    assert lids["samples"] == 2 * metrics["frames"], shot_actor
+    assert not lids["intersections"], (shot_actor, lids["intersections"][:3])
+    assert 0 <= lids["shut"] <= metrics["closed_samples"] <= lids["samples"], shot_actor
+    assert 0 <= lids["shut_pair_max_mm"] < 0.001, shot_actor
+    assert lids["catchlight_samples"] == 2 * lids["samples"], shot_actor
+    assert not lids["catchlight_hits"], (shot_actor, lids["catchlight_hits"][:3])
+
+
+def check_temples(table):
+    """All 13 free curls, excluding their roots, at every exposure."""
+    from study.duet import N
+
+    counts = dict(study=N, **{name: DURATIONS[name] for name in ("11", "19", "28d")})
+    assert set(table) == set(counts)
+    locks = {"Tendril left": 5, "Tendril near": 3, "Tendril cheek": 5}
+    objects = {"skin": 1, "Pinna": 2, "Tragus": 2, "Lobe": 2, "Gold ear stud": 2, "Petal": 10}
+    for shot, n in counts.items():
+        entry = table[shot]
+        assert entry["frames"] == n and entry["locks"] == locks, shot
+        assert Counter(i.split(".")[0] for i in entry["objects"]) == objects, shot
+        assert len(set(entry["objects"])) == sum(objects.values()), shot
+        assert entry["pairs"] == n * len(locks) * sum(objects.values()), shot
+        assert not entry["intersections"], (shot, entry["intersections"][:3])
+
+
 def read(path):
     return json.loads(path.read_text())
 
@@ -105,6 +144,8 @@ def cast(work):
         assert item["parts"]["step"] and item["parts"]["seats"] and item["bvh"] > 0
         assert not item["intersections"], shot
         assert len(item["sole_mm"]) == 5 and max(map(abs, item["sole_mm"].values())) < 0.2, shot
+    temples = read(work / "temples.json")
+    check_temples(temples)
     acting = read(work / "expressions.json")
     camera = read(work / "camera.json")
     assert set(camera) == set(DURATIONS)
@@ -128,6 +169,8 @@ def cast(work):
         assert metrics["closed_gap_max_mm"] <= 0.1, shot_actor
         assert metrics["open_samples"] and metrics["pupil_margin_min_mm"] > 0.0, shot_actor
         assert not metrics["pupil_outside"], shot_actor
+        check_glasses(shot_actor, metrics)
+        check_eyelids(shot_actor, metrics)
     books = read(HERE / "data" / "patterns.json")
     cloth = {k: read(work / "cloth" / (k + ".json")) for k in joints}
     assert all(
@@ -153,6 +196,7 @@ def cast(work):
         skeleton=skeleton,
         seating=seats,
         facial_controls=acting,
+        side_curls=temples,
         camera=camera,
         cloth=cloth,
         scarf=read(work / "muffler.json"),

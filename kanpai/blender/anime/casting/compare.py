@@ -4,7 +4,7 @@ import argparse
 import subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw
-from proofs import WARM, INK, GREY, TC, label, thumb
+from proofs import WARM, INK, GREY, TC, label, thumb, save_sheet
 from timeline import DURATIONS, CUTS, FPS, TOTAL
 from deliver import AUDIO, probe, sound
 
@@ -123,7 +123,7 @@ def comparison(old, new, dest):
         False,
         GREY,
     )
-    page.save(dest, quality=93, optimize=True, subsampling=0)
+    save_sheet(page, dest)
 
 
 def contact(new, dest):
@@ -160,7 +160,7 @@ def contact(new, dest):
         False,
         GREY,
     )
-    page.save(dest, quality=94, optimize=True, subsampling=0)
+    save_sheet(page, dest)
 
 
 # Each row uses two performers in the very same exposure. The last
@@ -226,7 +226,7 @@ def on_film(frames, dest):
         False,
         GREY,
     )
-    page.save(dest, quality=94, optimize=True, subsampling=0)
+    save_sheet(page, dest)
 
 
 def main():

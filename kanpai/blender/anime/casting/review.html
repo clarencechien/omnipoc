@@ -164,7 +164,7 @@
         <canvas id="stage" role="img" aria-label="設定稿與三維角色"></canvas>
       </div>
       <figcaption class="caption">
-        <span>設定稿</span>
+        <span id="left-label">設定稿</span>
         <span id="status" aria-live="polite"></span>
         <span>3D · Cycles</span>
       </figcaption>
@@ -175,6 +175,12 @@
         <p class="note" id="notes"></p>
       </div>
       <fieldset><legend>鏡位與表情</legend><div class="buttons" id="poses"></div></fieldset>
+      <fieldset id="baseline"><legend>左側對照</legend>
+        <div class="buttons pair" id="sources">
+          <button type="button" value="art">設定稿</button>
+          <button type="button" value="prior">前一版 3D</button>
+        </div>
+      </fieldset>
       <fieldset id="area"><legend>放大檢查</legend><div class="buttons pair" id="zones"></div></fieldset>
       <div id="compare">
         <fieldset>
@@ -204,7 +210,7 @@
       ['Senior','前輩',[253,197,253],2,'觀察圓框眼鏡與眉弓、銀髮的分線，以及西裝如何沿著腹部隆起。'],
       ['Host','店長',[264,182,254],5,'由側面比對頭巾、短髮和後頸。轉到背面可以看到交叉背帶和腰帶打結的位置。']
     ];
-    const boards = ['cast.jpg','expression.jpg', ...data.map(d => 'lineup/' + d[0] + '.jpg')];
+    const boards = ['cast.jpg','expression.jpg', ...data.map(d => 'lineup/' + d[0] + '.jpg'),'ref/previous.webp'];
     const embedded = null;
     const pictures = boards.map((path, i) => {
       const picture = new Image();
@@ -216,7 +222,7 @@
     const ctx = stage.getContext('2d', {alpha: false});
     const labels = ['試鏡','正面','側面','背面','微笑','開口','大笑'];
     const regions = ['全身','臉與肩線','腰與手','腳踝與鞋'];
-    const state = {person: 0, pose: 0, zone: 0, mode: 'pair'};
+    const state = {person: 0, pose: 0, zone: 0, mode: 'pair', source: 'art'};
     const active = (id, key) => {
       for (const item of $(id).children) item.setAttribute('aria-pressed', item.value === String(key));
     };
@@ -250,6 +256,14 @@
       const y = 116 + Math.round(h*top), len = Math.round(h*height);
       return [photo,[x,y,w,len],[x+w+5,y,w,len]];
     }
+    function useBaseline() {
+      return state.source === 'prior' && (state.pose === 0 || state.pose >= 4);
+    }
+    function priorTile(person, pose) {
+      const k = pose === 0 ? data[person][3] : 6 + 3*person + pose - 4;
+      const side = pictures[8].naturalWidth/3;
+      return [k%3*side, Math.floor(k/3)*side, side, side];
+    }
     function update() {
       const {person,pose,mode,zone} = state;
       const full = pose > 0 && pose < 4;
@@ -258,20 +272,26 @@
       $('number').textContent = '0' + (person+1) + ' / 06';
       $('notes').textContent = note;
       $('area').hidden = !full;
+      $('baseline').hidden = full;
+      const leftLabel = useBaseline() ? '前一版 3D' : '設定稿';
+      $('left-label').textContent = leftLabel;
       $('hint').textContent = full
         ? '三視圖採正交攝影。原稿與模型沿用相同比例，切換部位時會一起放大。'
-        : '原稿和試鏡採相近視角，表情和構圖各有差異。比較時可留意眼皮、嘴角與下顎。';
+        : useBaseline()
+          ? '前後兩版採用相同的姿勢和攝影機。拖曳分界，對照蘋果肌、下巴輪廓、眼神和唇形。'
+          : '原稿和試鏡採相近視角，表情和構圖各有差異。比較時可留意眼皮、嘴角與下顎。';
       $('slider').hidden = mode === 'pair';
-      $('amount').textContent = mode === 'mix' ? '設定稿不透明度' : '左側設定稿比例';
+      $('amount').textContent = mode === 'mix' ? leftLabel + '不透明度' : '左側' + leftLabel + '比例';
       $('slide').setAttribute('aria-label',$('amount').textContent);
       $('status').textContent = title + ' · ' + labels[pose] + (full && zone ? ' · '+regions[zone] : '');
-      stage.setAttribute('aria-label', $('status').textContent + '，設定原稿與三維模型對照');
+      stage.setAttribute('aria-label', $('status').textContent + '，' + leftLabel + '與新版三維模型對照');
       $('plate').className = 'plate' + (full && !zone ? '' : (mode === 'pair' ? ' face' : ' solo'));
       stage.classList.toggle('slide', mode !== 'pair');
       active('cast',person);
       active('poses',pose);
       active('zones',zone);
       active('modes',mode);
+      active('sources',state.source);
       paint();
     }
     function paint() {
@@ -285,7 +305,9 @@
       ctx.fillStyle = '#121113';
       ctx.fillRect(0,0,w,h);
       const [photo,left,right] = crop(person,pose,zone);
-      if (!photo.naturalWidth) return;
+      const comparison = useBaseline() ? pictures[8] : photo;
+      if (!photo.naturalWidth || !comparison.naturalWidth) return;
+      const before = useBaseline() ? priorTile(person, pose) : left;
       const alpha = Number($('slide').value)/100;
       $('percent').textContent = $('slide').value+'%';
       const gap = Math.round(5*ratio);
@@ -293,15 +315,15 @@
       const scale = Math.min(space/left[2],h/left[3]);
       const width = Math.round(left[2]*scale), height = Math.round(left[3]*scale);
       const x = Math.round((w-width)/2), y = Math.round((h-height)/2);
-      const place = (rect,start) => ctx.drawImage(photo, ...rect, start,y,width,height);
+      const place = (source,rect,start) => ctx.drawImage(source, ...rect, start,y,width,height);
       if (mode === 'pair') {
-        place(left, Math.floor((w-gap)/2)-width);
-        place(right,Math.ceil((w+gap)/2));
+        place(comparison,before, Math.floor((w-gap)/2)-width);
+        place(photo,right,Math.ceil((w+gap)/2));
         return;
       }
       const pos = x + Math.round(width*alpha);
       limits = [x/ratio,width/ratio];
-      place(right,x);
+      place(photo,right,x);
       ctx.save();
       if (mode === 'mix') ctx.globalAlpha = alpha;
       else {
@@ -309,7 +331,7 @@
         ctx.rect(0,0,pos,h);
         ctx.clip();
       }
-      place(left,x);
+      place(comparison,before,x);
       ctx.restore();
       if (mode === 'split' && alpha > 0 && alpha < 1) {
         ctx.fillStyle = '#221b19aa';
@@ -335,6 +357,10 @@
     $('slide').addEventListener('input',paint);
     for (const b of $('modes').children) b.addEventListener('click',() => {
       state.mode = b.value;
+      update();
+    });
+    for (const b of $('sources').children) b.addEventListener('click', () => {
+      state.source = b.value;
       update();
     });
     function selectPerson(person) {

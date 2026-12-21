@@ -31,6 +31,10 @@ The data used in this project was obtained from mocap.cs.cmu.edu. The database w
 - [libigl](https://github.com/libigl/libigl) 的 [Python bindings 2.6.3](https://pypi.org/project/libigl/2.6.3/) 用於離線製版與人體擬合。[fit.py](fit.py) 以餘切拉普拉斯矩陣、Voronoi 質量矩陣和 ARAP 鬆弛關節周圍的網格。[draft.py](draft.py) 以二維 ARAP 展平衣片並量測三角形面積。成片讀取計算結果，可離線重建。
 - [Blender 4.3](https://docs.blender.org/manual/en/4.3/) 負責骨架、蒙皮、變形鍵、Geometry Nodes、髮絲和 Cycles。外部程序透過 [oidn 0.2.1](https://pypi.org/project/oidn/0.2.1/) 呼叫 [Intel Open Image Denoise](https://github.com/RenderKit/oidn)，以 Cycles 同次取樣的線性色彩、反照率及法線降噪。FFmpeg 用於 H.264 編碼和原音軌封裝。
 
+## 另外示範的 IK 工具
+
+[從零開始的練習](../../../../guide.md#左手練習)在 Blender 4.3.2 內呼叫內建 Rigify。[Basic Human](https://github.com/blender/blender/blob/v4.3.2/scripts/addons_core/rigify/metarigs/Basic/basic_human.py) 和 [Rigify 四肢實作](https://github.com/blender/blender/blob/v4.3.2/scripts/addons_core/rigify/rigs/limbs/limb_rigs.py) 的授權標示為 GPL-2.0-or-later。[範例程式](study/ik_example.py)在本機產生測試骨架，記錄目標與腕骨的距離，以及上臂和前臂的長度變化。[圖中兩個視角](study/reach.svg)來自解算後的關節位置，臂長各自正規化。專案沒有附帶整套 Rigify。六人擺姿使用 Blender 原生的 [IK 約束](rigs.py)，四鏡的角色使用 [雙骨求解](joints.py)。
+
 ## 讀過實作後採用的方法
 
 - [PositionBasedDynamics 的 XPBD 距離約束](https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/PositionBasedDynamics/XPBD.cpp#L13-L57)及 Macklin、Müller、Chentanez（2016）的 [XPBD 論文](https://doi.org/10.1145/2994258.2994272)。[cloth.cpp](cloth.cpp) 依柔度和子步時間累積拉格朗日乘數，另處理裁片邊界、裡布與外層之間的滑動、支撐面和接觸。

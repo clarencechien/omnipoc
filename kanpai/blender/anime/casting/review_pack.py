@@ -17,10 +17,14 @@ def assets(work):
     yield work / "expression.jpg"
     for name in CAST:
         yield work / "lineup" / (name + ".jpg")
+    yield D / "ref" / "previous.webp"
 
 
 def picture(path, original):
-    if original:
+    if path.suffix == ".webp":
+        raw = path.read_bytes()
+        media = "webp"
+    elif original:
         raw = path.read_bytes()
         media = "jpeg"
     else:
@@ -35,7 +39,9 @@ def picture(path, original):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dest", type=Path)
-    parser.add_argument("--work", type=Path, default=D, help="Directory containing the three proofs")
+    parser.add_argument(
+        "--work", type=Path, default=D, help="Directory containing the portrait and turnaround boards"
+    )
     parser.add_argument("--original", action="store_true", help="Keep the JPEG bytes instead of WebP")
     args = parser.parse_args()
     template = D / "review.html"

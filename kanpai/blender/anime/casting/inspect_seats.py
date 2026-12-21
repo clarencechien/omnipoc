@@ -15,7 +15,8 @@ from mathutils.bvhtree import BVHTree
 D = Path(__file__).resolve().parent
 sys.path.insert(0, str(D))
 from actor import Actor
-from performer import Take, bake
+from performer import bake
+from blocking import Take
 from location import load
 from lasts import pair
 from seating import at_table, tread

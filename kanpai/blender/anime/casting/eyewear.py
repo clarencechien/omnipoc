@@ -41,12 +41,16 @@ def glasses(h):
     horizontal = 27.89 if old else 34.73
     vertical = 26.77 if old else 24.67
     row = 3.91 if old else 3.88
-    front = 137.23 if old else 133.81
+    # The lower wire must clear the rising cheek even on the side
+    # leading a laugh. The hinge stays near the upper third of the
+    # rim and the lens shares the small outward cant of the frame.
+    front = 140.17 if old else 135.04
+    cant = 0.166 if old else 0.047
 
     def outline(scale, s, offset=0):
         x = (u * horizontal + (0.1 if old else -1.81) * v) * scale + center
         z = row + v * vertical * scale + u * (0.13 if old else -0.72)
-        d = front - 0.00283 * x**2 + offset
+        d = front - (0.00264 if old else 0.00283) * x**2 + offset + (z + 3.1) * cant
         return vec(s * x, d, z)
 
     for s in (-1, 1):
@@ -54,7 +58,7 @@ def glasses(h):
         f = np.cos(a)
         g = np.sin(a)
         if old:
-            p = outline(1 + 0.052 * f, s, g * 1.44)
+            p = outline(1 + 0.057 * f, s, g * 1.59)
         else:
             fw = 3.04 - 0.946 * v + 0.409 * u
             f = np.sign(f) * abs(f) ** 0.462
@@ -73,8 +77,13 @@ def glasses(h):
         h.panel("Lens", outline(scale, s, 2.17 * (1 - scale * scale)), coating, flip=s < 0)
         a = spline(
             [
-                (s * (center + horizontal - 1), front - 16, -5, 1.41 if old else 3.6),
-                (s * (80 if old else 86), front - 18, -5, 1.75 if old else 5),
+                (
+                    s * (center + horizontal - 1),
+                    front - (11.62 if old else 16),
+                    -5,
+                    1.64 if old else 3.6,
+                ),
+                (s * (80 if old else 86), front - (14.11 if old else 18), -5, 1.91 if old else 5),
                 (s * (87 if old else 89), front - 32, -5.25, 1.75 if old else 4.76),
                 (s * (94 if old else 91), 71, -7, 1.29 if old else 3.06),
                 (s * (94 if old else 93), 27, -6, 1.31 if old else 2.86),
@@ -114,7 +123,7 @@ def glasses(h):
             gold,
         )
         if old:
-            h.oval("Silicone pad", (s * 11.82, 131.5, 13), (2.35, 6.51, 8.46), coating)
+            h.oval("Silicone pad", (s * 11.82, 133.18, 13), (2.35, 8.92, 8.46), coating)
     x = np.linspace(-1, 1, 31)
     v = (-5.12 if old else -8.36) + (5.31 if old else 6.52) * x**2
     h.tube(

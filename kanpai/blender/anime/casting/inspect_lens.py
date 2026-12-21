@@ -9,7 +9,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from studio import clear
-from performer import Take
+from blocking import Take
 from lens import lens, expose
 from shutter import configure
 from sizing import CHART

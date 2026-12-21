@@ -9,7 +9,6 @@ from pathlib import Path
 import numpy as np
 from joints import length, smooth, lowpass, T, mul
 from deform import world
-from drape import compiled
 
 
 def head_frame(a):
@@ -111,15 +110,16 @@ def range_map(lengths):
     return np.column_stack((v[:-1], v[1:]))
 
 
-class Hair:
-    def __init__(self, a, folder, passes=9, trace=False):
-        began = time.monotonic()
+class Bindings:
+    """Associate each shell vertex and visible fibre with its guide sample.
+
+    Keep this CPU-only data description independent of the native solver,
+    so a reader can attach a portable bake from Blender alone.
+    """
+
+    def __init__(self, a):
         self.a = a
-        self.folder = Path(folder) / "hair"
-        self.folder.mkdir(parents=True, exist_ok=True)
         self.tag = a.shot + "-" + a.who
-        self.trace = trace
-        self.passes = passes
         self.lofts = []
         self.curves = []
         lockpts = []
@@ -177,12 +177,24 @@ class Hair:
         self.free = np.vstack(data).astype("f")
         assert self.fibers[-1, 1] == len(self.ids) == len(self.rest) == len(self.radius)
         assert np.all(self.radius > 0.0) and self.ids.max() < len(self.knots)
+
+
+class Hair(Bindings):
+    def __init__(self, a, folder, passes=9, trace=False):
+        from drape import compiled
+
+        began = time.monotonic()
+        super().__init__(a)
+        self.folder = Path(folder) / "hair"
+        self.folder.mkdir(parents=True, exist_ok=True)
+        self.trace = trace
+        self.passes = passes
         self.lib = compiled(Path(folder), "strand")
         self.summary = dict(
             frames=a.take.F,
-            locks=len(lockpts),
+            locks=len(self.ranges),
             guides=len(self.knots),
-            strands=len(fibers),
+            strands=len(self.fibers),
             points=len(self.radius),
             iterations=passes,
         )
@@ -305,3 +317,23 @@ class Hair:
     def dump(self):
         dest = self.folder / (self.tag + ".json")
         dest.write_text(json.dumps(dict(setup=self.summary, frames=self.samples), indent=2) + "\n")
+
+
+def followers(h):
+    """A one-index special case of the four-tap garment interpolator."""
+    from deform import cache, assign
+
+    base = cache(h.tag + " | Hair guides", h.values)
+
+    def bind(ob, ids):
+        assign(ob, base, np.broadcast_to(ids[:, None], (len(ids), 4)), np.zeros((len(ids), 2)), 0)
+
+    for ob, xyz, ids in h.lofts:
+        bind(ob, ids)
+    start = 0
+    for ob, n in h.curves:
+        ob.data.attributes["position"].data.foreach_set("vector", h.rest[start : start + n].ravel())
+        ob.data.update_tag()
+        bind(ob, h.ids[start : start + n])
+        start += n
+    assert start == len(h.rest)

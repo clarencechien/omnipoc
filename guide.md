@@ -16,6 +16,22 @@
 
 **「手碰得到」和「看起來像她」要分開測。** 前者量腕骨離控制器多遠、手指有沒有穿把手。後者把相同鏡位的頭像、半身動作與角色設定並排看。IK 算得精準，仍可能有聳肩、呆視或嘴角過度對稱的問題。
 
+### 先看哪些影片
+
+| 想看什麼 | 影片 | 看片時留意 |
+| --- | --- | --- |
+| 六人演出 | [Casting 初版的居酒屋，4.64 秒](kanpai/blender/anime/casting/ref/first-cut.mp4) | 原生 1080p，修圓臉型前的第一段。看乾杯時的手腕與視線 |
+| 身體和道具接觸 | [Stitch 四鏡，20.92 秒](kanpai/blender/anime/stitch/four.mp4) | 有聲。看舉杯、打字和雪地走路時的重心 |
+| 主角的頭形 | [早期轉面與表情，6 秒](kanpai/blender/anime/sculpt/turntable.mp4) | 無聲。看從正面到側面時，嘴角和下巴有沒有跟著變 |
+| 關節在什麼位置 | [Atelier 骨架疊圖](kanpai/blender/anime/atelier/bones.mp4) · [同一版四鏡](kanpai/blender/anime/atelier/four.mp4) | 各 20.92 秒。對照肩、肘與手腕如何連起來 |
+| 整首歌的節奏 | [Atelier 全曲，3 分 17.6 秒](kanpai/blender/anime/atelier/mv.mp4) | 4 段 3D 加 32 段圖像分鏡，有歌與雙語字幕 |
+
+GitHub 以 Git LFS 儲存影片。從上面的檔案頁選 **Download raw file** 可以取回 MP4。若已照下方步驟以 `GIT_LFS_SKIP_SMUDGE=1` 下載專案，工作目錄裡的影片一開始只是文字指標。想單獨取回 Atelier 全曲，可在專案根目錄執行以下命令。
+
+```bash
+git lfs pull --include="kanpai/blender/anime/atelier/mv.mp4" --exclude=""
+```
+
 ## 左手練習
 
 做一次伸手、停住、收回。先用 Blender 內建的 Rigify 自動產生骨架，再讓同一個目標動作驅動《乾杯》的短髮同事 Bob。這個練習只要 **Blender 4.3.2 和 Git**。Rigify 是練習用的另一套骨架，四鏡成片使用專案的骨架。

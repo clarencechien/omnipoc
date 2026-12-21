@@ -59,6 +59,8 @@
 
 ## 四段演出
 
+[修臉前的首鏡試片](ref/first-cut.mp4)取自 [Casting 初版](https://github.com/clarencechien/omnipoc/tree/eff1c8078a68c53bd80b657272aeb7eb2901b780/kanpai/blender/anime/casting)。這段居酒屋有 116 格畫面，原生 1920 × 1080。要對照舊版動作、骨架投影與全曲，可從[試片列表](../../../../guide.md#先看哪些影片)開始。
+
 | 成片時間（秒） | 段落 | 畫面 |
 | --- | --- | --- |
 | 0.00–4.64 | 11 | [居酒屋](tavern.py)的碰杯、桌旁反打和五隻酒杯的相對位置 |

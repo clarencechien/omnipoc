@@ -26,6 +26,19 @@ from study.duet import N, PLAYERS, Portrait, performance
 
 
 class Release(unittest.TestCase):
+    def test_synchronised_retakes(self):
+        from study.retake import framing, VIEWS, N
+
+        windows = [n for a, b, *_ in VIEWS for n in range(a, b + 1)]
+        self.assertEqual(windows, list(range(1, N + 1)))
+        self.assertTrue(set(CUTS["11"]).issubset({item[0] for item in VIEWS}))
+        for a, b, x, y, width, _ in VIEWS:
+            self.assertTrue(0 <= x < x + width <= 640)
+            self.assertTrue(0 <= y < y + width <= 360)
+            self.assertFalse((x | y | width) & 1)
+            segment = f"trim=start_frame={a-1}:end_frame={b},"
+            self.assertEqual(framing().count(segment), 2)
+
     def test_song_splices(self):
         from study.song import edit_list, LENGTH, CHAPTERS, BOUNDS
 
@@ -121,6 +134,30 @@ class Release(unittest.TestCase):
             [json.loads(c.args[0]) for c in sb.stdin.write.call_args_list], [[0, 0, [1]], [0, 1, []]]
         )
 
+    def test_local_render_estimate(self):
+        from study.pace import FRAMES, compare
+
+        times = dict(blender=1000, sample_frames={str(f): 8 for f in FRAMES})
+        ref = dict(adaptive_max_spp=48, seconds=times)
+        setup = dict(ready=True, elapsed=50, samples=48)
+        frames = [
+            dict(frame=f, seconds=t, pairs=123)
+            for f, t in zip(FRAMES, (120, 60, 80, 90, 110))
+        ]
+        result = compare([setup, *frames], ref)
+        self.assertEqual(result["local_estimated_seconds"], 50 + 120 + 39 * 70 + 85 * 100)
+        self.assertEqual(result["sampled_warm_ratio"], 340 / 32)
+        for bad in (
+            [setup, *frames[:-1]],
+            [setup, *frames[::-1]],
+            [dict(setup, samples=4), *frames],
+            [setup, *frames[:-1], dict(frames[-1], pairs=0)],
+            [setup, *frames[:-1], dict(frames[-1], seconds=float("nan"))],
+            [dict(device="GPU"), setup, *frames],
+        ):
+            with self.assertRaises(ValueError):
+                compare(bad, ref)
+
     def test_study_log(self):
         from study.check_five import ledger
         from deliver import digest
@@ -156,6 +193,7 @@ class Release(unittest.TestCase):
             self.assertNotIn("private", json.dumps(public))
             self.assertEqual(public["seconds"]["wide_excluding_first"], 4.0)
             self.assertEqual(public["seconds"]["close"], 5.0)
+            self.assertEqual(public["seconds"]["sample_frames"]["52"], 5)
             self.assertEqual(public["strand_pairs"], 125 * 72830)
             for bad in (
                 gpu + frames[:-1] + end,

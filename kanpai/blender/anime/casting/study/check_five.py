@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from deliver import digest, probe, inspect
 from verify import frame_hashes
+from study.pace import FRAMES
 
 
 def ledger(rows, silent):
@@ -73,6 +74,7 @@ def ledger(rows, silent):
             blender=end["render_s"],
             through_encode=end["job_s"],
             total_wall=wall,
+            sample_frames={str(f): entries[f - 1]["seconds"] for f in FRAMES},
         ),
         joints=arms,
         hair=hair,

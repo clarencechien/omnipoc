@@ -131,6 +131,24 @@ bash casting/make.sh "$work" film --only 30b --parts "$work/test-parts" --previe
 
 `--only` 在指定段落完成後停下。若四段都在同一個 `--parts` 目錄且參數一致，移除 `--only` 即可補完並合併。`--join-only` 只接受全部已完成的片段。改過程式、人物、動作、版型、編譯器、外部依賴或燈光時，請指定新的工作目錄或重新產生受影響的快取。`--redo` 會覆寫指定的批次。驗證自訂參數時請將同一個 `--parts` 目錄傳給 `verify`。
 
+## 對照兩次演出與剪出全曲
+
+從專案根目錄另外取回[修訂臉部之前的第一段](ref/first-cut.mp4)、[分鏡版全曲](../../../results/gpt-image/mv/kanpai-quest-mv-720p.mp4)和[日中雙語字幕](../../../results/gpt-image/mv/kanpai-lyrics.srt)。沿用先前設定的 `work`。
+
+```bash
+git lfs pull --include="kanpai/blender/anime/casting/ref/first-cut.mp4,kanpai/results/gpt-image/mv/kanpai-quest-mv-720p.mp4,kanpai/results/gpt-image/mv/kanpai-lyrics.srt" --exclude=""
+cd kanpai/blender/anime
+python3 casting/study/retake.py "$work/retake.mp4" --movie "$work/four.mp4"
+python3 casting/study/song.py "$work/mv.mp4" --movie "$work/four.mp4"
+python3 casting/study/song.py "$work/mv.mp4" --movie "$work/four.mp4" --check-only
+```
+
+如果是從分支下載影片，將三行的 `--movie "$work/four.mp4"` 省略，程式就會讀取 `casting/four.mp4`。請使用新檔名。核對既有全曲時可直接從最後一行開始。
+
+- [retake.py](study/retake.py) 從同一格選出相同比例的正方形範圍。兩邊分別從原生 1080p 和 720p 取樣到 640 × 640，沒有再追蹤或扭曲臉部。第 74 格起分別放大馬尾與短髮。需使用支援 `drawtext` 的 FFmpeg 和環境說明中的兩款字型。
+- [song.py](study/song.py) 按原曲位置交替使用五段分鏡和四段新演出。兩份來源都必須是每秒 25 格的 720p H.264，且每個插入點都要有關鍵格。保留分鏡版原有的 AAC 封包，加入九個章節和一條可開關的日文與繁中字幕。支援 MP4 內嵌字幕與章節的播放器可直接選擇。
+- 完成時逐格比對來源和全曲的 4,940 格解碼影像，核對章節、字幕文字、時間和原曲。若替換了分鏡或音樂，請先確認總長和切點。四鏡的音樂已剪成一條 20.92 秒的節錄，整首音樂從分鏡版取得。
+
 ## 可編輯動畫場景
 
 ```bash

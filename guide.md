@@ -211,6 +211,21 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 臉部靠形狀鍵與組合變形，歌聲對嘴靠人工標記的[音節時間](kanpai/blender/anime/voice.py)。這套作法沒有求解皮下肌肉組織。髮絲與布料檢查涵蓋指定的接觸對和取樣時刻。鏡頭間的快動作、衣服內側和未列出的配件仍需要逐格看片。
 
+### Google GNM 可以幫哪一段
+
+[GNM Head](https://github.com/google/GNM/blob/main/gnm/shape/README.md#model-parameters)把頭型、表情和頭眼關節分開。[GNM Prediction](https://github.com/google/GNM/blob/main/gnm/prediction/README.md#pipeline-overview)能從照片或單機位影片估計這些資料。Google 以 Apache 2.0 發布程式和模型。以下是建議的測試方法。本版影片沒有使用 GNM。
+
+**先保留兩個角色的長相，只換表演。** 目前的[臉部控制器](kanpai/blender/anime/casting/face.py)有十個主要輸入，演出再加上[抿唇](kanpai/blender/anime/casting/performer.py)。閉眼和臉頰左右略有時差，但多半由同一條曲線算出。參考[雙人試片的表情對照](kanpai/blender/anime/casting/study/exchange.jpg)，用第 55 格的忍笑和第 68 格的張嘴大笑來測，最容易看出眼周、嘴角和臉頰有沒有互相呼應。
+
+例如[第 68 格](kanpai/blender/anime/casting/study/exchange.jpg)，依[原始曲線](kanpai/blender/anime/casting/study/duet.py)和[五秒版取樣時間](kanpai/blender/anime/casting/study/five.py)，短髮和馬尾的 `smile` 都約為 0.95，`blink` 各約為 0.02 與 0.80。差異本身可以是表演選擇。問題在於同一角色的左右眼無法獨立指定閉合時刻，嘴角高低和眉毛高低還共用 `asym`。若想做「一邊嘴角先揚，眉毛不跟著動」，需要先把這兩個控制拆開。
+
+1. 分別錄下兩位經同意的表演者，先拍中性臉，再做對望、忍笑、笑出聲和收笑。每段影片只追蹤一張臉。用同一組身分參數擬合整段，匯出逐格表情、頭和眼球旋轉。單有歌曲無法還原這些反應。
+2. 用 [OpenXR 轉換器](https://github.com/google/GNM/blob/main/gnm/shape/conversion/README.md)把 383 維表情轉成 68 個控制值，先拆出左右眼瞼、眉、臉頰和嘴角的獨立形狀鍵。每個角色分開校正中性位置和最大幅度。保留原本大眼睛、臉型和嘴寬，試拍後修正眼皮閉合與唇齒接觸。
+3. **另接眼球方向。** [模型卡](https://github.com/google/GNM/blob/main/gnm/shape/conversion/models/cards/v4/openxr_expression_mapper.md#limitations--ethical-considerations)說明原始對映器的八個 `eyes_look_*` 都輸出零。傳入[兩側眼球關節旋轉](https://github.com/google/GNM/blob/main/gnm/shape/conversion/README.md#eye-look-parameters-from-eye-rotations)，或在 Blender 用對方的雙眼中心當目標。先調整胸、頸與頭部朝向，再讓眼睛補足餘角。[第 36 格](kanpai/blender/anime/casting/study/staging.json)兩人的視線控制方向距離彼此眼睛約 51°、54°，走位也會影響對視。
+4. 兩版共用相同鏡頭、燈光、身體動作和時間軸，逐格比較視線、眼白、笑容起落和嘴唇能否閉合。唱歌時沿用[音節標記](kanpai/blender/anime/voice.py)校對雙唇音，必要時補拍跟唱。若輪廓在中性表情下就不對，回到基礎網格修正，再綁表情。
+
+GNM 的人體統計資料適合用來檢查眼窩、側臉和嘴部的空間關係。對誇張的卡通比例，官方未提供一鍵重建原畫造型的保證。身體 IK、頭髮、服裝、場景和 Cycles 拍攝仍沿用本專案的流程。
+
 ## 怎麼估算 CPU 和 GPU 需要多久
 
 用[同一支五秒試片](kanpai/blender/anime/casting/study/)先拍全身和近景各兩格，再另外測第一格的暖機。保留同一套人物、鏡位、取樣上限和髮絲接觸。計時分為建立場景、每格曝光、影片編碼，以及拿到完整檔案的時間。先算暖機後的每格平均，再乘各自的影格數。

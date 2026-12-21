@@ -40,7 +40,7 @@ bash casting/make.sh "$work" still 28d 112
 ```
 
 - `rigs` 生成自由擺姿工程，可選角色。另可執行 `python3 casting/rig_pack.py "$work/rigs.zip"` 打包製作六人所需的程式與資料。
-- `faces` 重建六人的三視圖、試鏡頭像和兩位女生的表情對照。以各自的設定稿高度為準，將透明背景模型與參考圖外框比對。輸出在 `turns/`、`faces/` 和 `lineup/`。
+- `faces` 重建六人的三視圖、試鏡頭像和兩位女生的表情對照。以各自的設定稿高度為準，將透明背景模型與參考圖外框比對。輸出在 `turns/`、`faces/` 和 `lineup/`。也可直接用 `python3 casting/proofs.py casting/lineup "$work/height.jpg" --height` 從六張三視圖重建[等比例身形對照](lineup/height.jpg)。
 - `prepare` 從四份佈局工程讀出 18 組動作，儲存到 `motion/`。[blocking.py](blocking.py) 根據目前骨架及手部目標，再計算各人的姿勢。改過上游的動捕來源或舞台安排後請重新執行。
 - `still` 的兩個數字是段落和該段內從 1 起算的格號。這一步用 1280 × 720 拍攝單格，適合先看光源、握杯與髮絲。完整交片的設定見下一節。
 

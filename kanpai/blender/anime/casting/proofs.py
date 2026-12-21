@@ -155,22 +155,29 @@ def turn_analysis(work, who):
     return views, results
 
 
+# Plate bounds are shared with the six-person height comparison.
+SIDE_MARGINS = {
+    "Bob": (182, 156, 178),
+    "Pony": (175, 168, 175),
+    "Lead": (187, 168, 185),
+    "Junior": (183, 167, 183),
+    "Host": (264, 182, 254),
+    "Senior": (253, 197, 253),
+}
+PLATE_X = 28
+PLATE_Y = 116
+PLATE_GAP = 5
+
+
 def trio(who, views, dest):
     # Uniform scale of one image pixel to one drawing unit for each view.
-    xpad = 28
-    ypad = 116
+    xpad = PLATE_X
+    ypad = PLATE_Y
     sep = 18
-    padding = {
-        "Bob": (182, 156, 178),
-        "Pony": (175, 168, 175),
-        "Lead": (187, 168, 185),
-        "Junior": (183, 167, 183),
-        "Host": (264, 182, 254),
-        "Senior": (253, 197, 253),
-    }[who]
+    padding = SIDE_MARGINS[who]
     h = views[0][0].height
     height = h + ypad + 67
-    width = xpad * 2 + sum(padding) * 4 + sep * 2 + 3 * 5
+    width = xpad * 2 + sum(padding) * 4 + sep * 2 + 3 * PLATE_GAP
     page = Image.new("RGB", (width, height), INK)
     d = ImageDraw.Draw(page)
     label(d, xpad, 40, "乾杯クエスト    /    " + TC[who] + "   " + who.upper(), 37, True)
@@ -191,7 +198,7 @@ def trio(who, views, dest):
                 GREY if k == 0 else WARM,
             )
             page.paste(frame.crop((left, 0, left + 2 * sz, h)), (x, ypad))
-            x += 2 * sz + (5 if k == 0 else sep)
+            x += 2 * sz + (PLATE_GAP if k == 0 else sep)
     label(
         d,
         xpad,
@@ -202,6 +209,87 @@ def trio(who, views, dest):
         GREY,
     )
     page.save(dest, quality=94, optimize=True, subsampling=0)
+
+
+def height_page(plates, dest):
+    """Align all twelve front views to the same floor and metres per pixel.
+
+    The inputs are the committed comparison plates so this review can be
+    reproduced without running Cycles. Each pair uses a single uniform
+    rescale determined by the design, including hair and shoes.
+    """
+    from sizing import CHART
+
+    people = ("Bob", "Pony", "Lead", "Junior", "Senior", "Host")
+    scale = 500  # px per metre
+    gap = 7
+    first = 119
+    margin = 31
+    widths = [round(2 * SIDE_MARGINS[p][0] * CHART[p].unit * scale) for p in people]
+    width = first + sum(widths) + (len(widths) - 1) * gap + margin
+    rise = round(1.88 * scale)
+    depth = 32
+    rows = (190, 190 + rise + depth + 81)
+    height = rows[-1] + rise + depth + 100
+    page = Image.new("RGB", (width, height), INK)
+    d = ImageDraw.Draw(page)
+    label(d, margin, 54, "乾杯クエスト    /    六人身形與頭身比", 47, True)
+    label(
+        d,
+        width - margin,
+        59,
+        "KANPAI QUEST      /      CAST LINEUP      +      05",
+        26,
+        True,
+        WARM,
+        "rm",
+    )
+
+    for i, y in enumerate(rows):
+        base = y + rise
+        label(d, margin - 4, y - 38, ("設定稿", "3D")[i], 26, True, WARM)
+        x = first
+        for who, w in zip(people, widths):
+            c = CHART[who]
+            with Image.open(plates / (who + ".jpg")) as sheet:
+                src_w = 2 * SIDE_MARGINS[who][0]
+                start = PLATE_X + i * (src_w + PLATE_GAP)
+                front = sheet.crop((start, PLATE_Y, start + src_w, sheet.height - 67))
+            factor = scale * c.unit
+            h = round(front.height * factor)
+            top = base - round(c.floor * factor)
+            assert top >= y and top + h <= base + depth
+            bg = tuple(int(v) for v in np.median(np.asarray(front)[:, :8], axis=(0, 1)))
+            d.rectangle((x, y, x + w - 1, base + depth - 1), fill=bg)
+            page.paste(thumb(front, (w, h)), (x, top))
+            heads = (c.floor - c.crown) / (c.chin - c.crown)
+            title = (
+                f"{TC[who]}    {who.upper()}"
+                if i == 0
+                else f"{100 * c.height:.1f} cm    /    {heads:.2f} 頭身"
+            )
+            label(d, x + w // 2, y - 38, title, 29 if i == 0 else 24, True, WARM if i else WHITE, "mm")
+            x += w + gap
+        for cm in range(0, 181, 10):
+            mark = base - round(cm * scale / 100)
+            major = cm % 30 == 0
+            d.line(
+                (first - (28 if major else 14), mark, first - 6, mark),
+                fill=WARM if major else GREY,
+                width=2,
+            )
+            if major:
+                label(d, first - 38, mark, str(cm), 22, False, GREY, "rm")
+    label(
+        d,
+        margin,
+        height - 53,
+        "上下排共用同一把公分尺。以各角色的設定身高對齊鞋底，包含鞋跟與髮型。頭身比使用頭頂到下巴的距離，數字為建模時的比例設定。",
+        24,
+        False,
+        GREY,
+    )
+    page.save(dest, quality=93, optimize=True, subsampling=0)
 
 
 def turnarounds(work, out, actors):
@@ -219,6 +307,8 @@ def turnarounds(work, out, actors):
         )
         trio(who, views, out / (who + ".jpg"))
     (out / "measurements.json").write_text(json.dumps(stats, indent=2) + "\n")
+    if set(actors) == set(SIDE_MARGINS):
+        height_page(out, out / "height.jpg")
 
 
 if __name__ == "__main__":
@@ -227,9 +317,12 @@ if __name__ == "__main__":
     p.add_argument("dest", type=Path)
     p.add_argument("--turns", nargs="+")
     p.add_argument("--cast", action="store_true")
+    p.add_argument("--height", action="store_true")
     args = p.parse_args()
     if args.turns:
         turnarounds(args.work, args.dest, args.turns)
+    elif args.height:
+        height_page(args.work, args.dest)
     elif args.cast:
         cast_page(args.work, args.dest)
     else:

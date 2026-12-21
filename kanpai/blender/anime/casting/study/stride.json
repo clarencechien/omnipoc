@@ -1,0 +1,401 @@
+{
+  "frames": 145,
+  "fps": 25,
+  "plane_z_m": 0.0,
+  "flat_threshold_mm": 2.0,
+  "flat_definition": "Both heel and forward half of the outsole have a minimum at or below threshold above support plane",
+  "displacement_definition": "Maximum horizontal distance between mesh-centroid positions within each flat interval",
+  "limitations": "Compressed snow, pressure and physical centre of mass are not measured. Pelvis is a motion reference.",
+  "flat_starts": [
+    1,
+    1,
+    14,
+    26,
+    38,
+    50,
+    61,
+    74,
+    86,
+    98,
+    110,
+    122,
+    134,
+    145
+  ],
+  "flat_sides": [
+    ".L",
+    ".R",
+    ".R",
+    ".L",
+    ".R",
+    ".L",
+    ".R",
+    ".L",
+    ".R",
+    ".L",
+    ".R",
+    ".L",
+    ".R",
+    ".L"
+  ],
+  "step_length_mm": [
+    523.486,
+    524.196
+  ],
+  "step_time_frames": [
+    11.0,
+    13.0
+  ],
+  "step_length_mean_mm": 524.104,
+  "steps_min": 125.954,
+  "distance_m": 6.288,
+  "pelvis_vertical_range_mm": 47.439,
+  "pelvis_lateral_range_mm": 56.975,
+  "both_flat_frames": 3,
+  "feet": {
+    ".L": {
+      "flat_frames": 70,
+      "intervals": [
+        {
+          "flat_edits": [
+            1,
+            12
+          ],
+          "near_floor_edits": [
+            1,
+            13
+          ],
+          "flat_frames": 12,
+          "heel_excursion_mm": 0.336,
+          "outsole_excursion_mm": 0.33,
+          "heel_only_before": 0,
+          "sole_only_after": 1,
+          "start_at_edge": true,
+          "end_at_edge": false
+        },
+        {
+          "flat_edits": [
+            26,
+            36
+          ],
+          "near_floor_edits": [
+            25,
+            37
+          ],
+          "flat_frames": 11,
+          "heel_excursion_mm": 0.223,
+          "outsole_excursion_mm": 0.221,
+          "heel_only_before": 1,
+          "sole_only_after": 1,
+          "start_at_edge": false,
+          "end_at_edge": false
+        },
+        {
+          "flat_edits": [
+            50,
+            61
+          ],
+          "near_floor_edits": [
+            49,
+            61
+          ],
+          "flat_frames": 12,
+          "heel_excursion_mm": 0.173,
+          "outsole_excursion_mm": 0.246,
+          "heel_only_before": 1,
+          "sole_only_after": 0,
+          "start_at_edge": false,
+          "end_at_edge": false
+        },
+        {
+          "flat_edits": [
+            74,
+            85
+          ],
+          "near_floor_edits": [
+            73,
+            85
+          ],
+          "flat_frames": 12,
+          "heel_excursion_mm": 1.227,
+          "outsole_excursion_mm": 1.141,
+          "heel_only_before": 1,
+          "sole_only_after": 0,
+          "start_at_edge": false,
+          "end_at_edge": false
+        },
+        {
+          "flat_edits": [
+            98,
+            108
+          ],
+          "near_floor_edits": [
+            96,
+            109
+          ],
+          "flat_frames": 11,
+          "heel_excursion_mm": 0.344,
+          "outsole_excursion_mm": 0.34,
+          "heel_only_before": 2,
+          "sole_only_after": 1,
+          "start_at_edge": false,
+          "end_at_edge": false
+        },
+        {
+          "flat_edits": [
+            122,
+            132
+          ],
+          "near_floor_edits": [
+            120,
+            133
+          ],
+          "flat_frames": 11,
+          "heel_excursion_mm": 0.36,
+          "outsole_excursion_mm": 0.355,
+          "heel_only_before": 2,
+          "sole_only_after": 1,
+          "start_at_edge": false,
+          "end_at_edge": false
+        },
+        {
+          "flat_edits": [
+            145,
+            145
+          ],
+          "near_floor_edits": [
+            145,
+            145
+          ],
+          "flat_frames": 1,
+          "heel_excursion_mm": 0.0,
+          "outsole_excursion_mm": 0.0,
+          "heel_only_before": 0,
+          "sole_only_after": 0,
+          "start_at_edge": false,
+          "end_at_edge": true
+        }
+      ],
+      "max_heel_excursion_mm": 1.227,
+      "max_outsole_excursion_mm": 1.141,
+      "knee_flexion_deg": [
+        17.458,
+        57.921
+      ],
+      "heel_height_mm": [
+        -0.576,
+        84.654
+      ],
+      "sole_height_mm": [
+        -0.297,
+        90.686
+      ],
+      "same_side_wrist_ankle_correlation": -0.493,
+      "wrist_fore_aft_mm": 275.826
+    },
+    ".R": {
+      "flat_frames": 69,
+      "intervals": [
+        {
+          "flat_edits": [
+            1,
+            1
+          ],
+          "near_floor_edits": [
+            1,
+            1
+          ],
+          "flat_frames": 1,
+          "heel_excursion_mm": 0.0,
+          "outsole_excursion_mm": 0.0,
+          "heel_only_before": 0,
+          "sole_only_after": 0,
+          "start_at_edge": true,
+          "end_at_edge": false
+        },
+        {
+          "flat_edits": [
+            14,
+            24
+          ],
+          "near_floor_edits": [
+            12,
+            25
+          ],
+          "flat_frames": 11,
+          "heel_excursion_mm": 0.27,
+          "outsole_excursion_mm": 0.267,
+          "heel_only_before": 2,
+          "sole_only_after": 1,
+          "start_at_edge": false,
+          "end_at_edge": false
+        },
+        {
+          "flat_edits": [
+            38,
+            48
+          ],
+          "near_floor_edits": [
+            36,
+            49
+          ],
+          "flat_frames": 11,
+          "heel_excursion_mm": 0.408,
+          "outsole_excursion_mm": 0.397,
+          "heel_only_before": 2,
+          "sole_only_after": 1,
+          "start_at_edge": false,
+          "end_at_edge": false
+        },
+        {
+          "flat_edits": [
+            61,
+            72
+          ],
+          "near_floor_edits": [
+            60,
+            73
+          ],
+          "flat_frames": 12,
+          "heel_excursion_mm": 1.461,
+          "outsole_excursion_mm": 1.356,
+          "heel_only_before": 1,
+          "sole_only_after": 1,
+          "start_at_edge": false,
+          "end_at_edge": false
+        },
+        {
+          "flat_edits": [
+            86,
+            96
+          ],
+          "near_floor_edits": [
+            85,
+            97
+          ],
+          "flat_frames": 11,
+          "heel_excursion_mm": 0.255,
+          "outsole_excursion_mm": 0.25,
+          "heel_only_before": 1,
+          "sole_only_after": 1,
+          "start_at_edge": false,
+          "end_at_edge": false
+        },
+        {
+          "flat_edits": [
+            110,
+            120
+          ],
+          "near_floor_edits": [
+            109,
+            121
+          ],
+          "flat_frames": 11,
+          "heel_excursion_mm": 0.143,
+          "outsole_excursion_mm": 0.143,
+          "heel_only_before": 1,
+          "sole_only_after": 1,
+          "start_at_edge": false,
+          "end_at_edge": false
+        },
+        {
+          "flat_edits": [
+            134,
+            145
+          ],
+          "near_floor_edits": [
+            133,
+            145
+          ],
+          "flat_frames": 12,
+          "heel_excursion_mm": 0.167,
+          "outsole_excursion_mm": 0.167,
+          "heel_only_before": 1,
+          "sole_only_after": 0,
+          "start_at_edge": false,
+          "end_at_edge": true
+        }
+      ],
+      "max_heel_excursion_mm": 1.461,
+      "max_outsole_excursion_mm": 1.356,
+      "knee_flexion_deg": [
+        17.458,
+        58.07
+      ],
+      "heel_height_mm": [
+        -0.63,
+        85.058
+      ],
+      "sole_height_mm": [
+        -0.352,
+        90.277
+      ],
+      "same_side_wrist_ankle_correlation": -0.667,
+      "wrist_fore_aft_mm": 361.777
+    }
+  },
+  "renderer_sha256": "24ab931334e710695c8061ae4997a705559a83e8237b258f9a866a19c9f095d3",
+  "inputs": {
+    "scene": "54660ff04b4fc2a138454a1cbae11ace4fb362c12417a34bc409b3c4774252cc",
+    "motion": {
+      "30b-Lead": "0474dff157b2d484a5302835b8f6d8cdc5e3f6b7453bb07e7a2fd6acf7298c1f"
+    }
+  },
+  "multisample_hz": 100,
+  "roll_sensitivity": [
+    {
+      "threshold_mm": 1.0,
+      "full_stances": 10,
+      "heel_only_before_flat_ms": [
+        30.0,
+        50.0
+      ],
+      "forefoot_only_after_flat_ms": [
+        0.0,
+        20.0
+      ],
+      "median_heel_only_before_flat_ms": 40.0,
+      "median_forefoot_only_after_flat_ms": 10.0
+    },
+    {
+      "threshold_mm": 2.0,
+      "full_stances": 10,
+      "heel_only_before_flat_ms": [
+        40.0,
+        60.0
+      ],
+      "forefoot_only_after_flat_ms": [
+        0.0,
+        20.0
+      ],
+      "median_heel_only_before_flat_ms": 45.0,
+      "median_forefoot_only_after_flat_ms": 10.0
+    },
+    {
+      "threshold_mm": 4.0,
+      "full_stances": 10,
+      "heel_only_before_flat_ms": [
+        40.0,
+        60.0
+      ],
+      "forefoot_only_after_flat_ms": [
+        10.0,
+        20.0
+      ],
+      "median_heel_only_before_flat_ms": 50.0,
+      "median_forefoot_only_after_flat_ms": 20.0
+    }
+  ],
+  "vertical_range_per_full_stride_mm": [
+    44.486,
+    46.784,
+    46.725,
+    47.38,
+    47.254,
+    46.41,
+    46.396,
+    44.185,
+    44.185,
+    43.724
+  ]
+}

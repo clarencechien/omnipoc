@@ -226,6 +226,23 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 GNM 的人體統計資料適合用來檢查眼窩、側臉和嘴部的空間關係。對誇張的卡通比例，官方未提供一鍵重建原畫造型的保證。身體 IK、頭髮、服裝、場景和 Cycles 拍攝仍沿用本專案的流程。
 
+### 走路像木偶，先檢查哪裡
+
+GNM 能補上走路時的表情和視線。要改善腳步，可從雪夜河岸的 [145 格鞋底檢查](kanpai/blender/anime/casting/study/stride.json)開始。這段取 [CMU 02_01](kanpai/blender/anime/mocap/clips.json) 的一個步態週期，重複取樣來帶動骨盆、胸肩和手臂。[腿部 IK](kanpai/blender/anime/casting/blocking.py)沿用場景安排的腳步位置，所以用了動捕仍可能顯得機械。
+
+| 檢查項目 | 本版觀察到的現象 | 下一輪可以怎麼試 |
+| --- | --- | --- |
+| 鞋底停在地面時 | 每段平踩期間，鞋跟水平移動最多 1.46 mm，外底最多 1.36 mm | 保留支撐腳的固定點，先把注意力放在離地和下一次落腳 |
+| 左右腳交替 | 兩次平踩起點通常隔 12 格，落點的前進距離在 523.5–524.2 mm 之間 | 取連續的多步動捕，在抬頭或換氣時調整步幅和節奏，再讓髖部帶動胸與手臂 |
+| 腳跟到前掌 | 10 次完整支撐中，先碰到鞋跟的時間中位數約 45 ms，離地前只剩前掌貼近支撐面的時間中位數約 10 ms。影片一格是 40 ms | 在腳掌前段建立滾動軸，先抬跟，再讓前掌推離地面，按新落腳點重算雪地腳印 |
+
+[量測程式](kanpai/blender/anime/casting/study/stride.py)使用實際 51 骨架和細分後的鞋跟與外底，量每個平踩區間同一組網格中心的最大水平距離。以支撐平面上方 2 mm 為接觸判準，另以每秒 100 次取樣檢查落地和離地，報告也列出 1 mm 和 4 mm 的結果。這些數據用來追查動作節奏，沒有量到腳底壓力或積雪受力。完成 `prepare` 後從 `kanpai/blender/anime` 執行以下命令即可重測。
+
+```bash
+blender -b --factory-startup -t 1 --python-exit-code 1 -P casting/study/stride.py -- \
+  "$work" "$work/stride.json" --subsamples 4
+```
+
 ## 怎麼估算 CPU 和 GPU 需要多久
 
 用[同一支五秒試片](kanpai/blender/anime/casting/study/)先拍全身和近景各兩格，再另外測第一格的暖機。保留同一套人物、鏡位、取樣上限和髮絲接觸。計時分為建立場景、每格曝光、影片編碼，以及拿到完整檔案的時間。先算暖機後的每格平均，再乘各自的影格數。

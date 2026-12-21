@@ -1,5 +1,7 @@
 # 乾杯クエスト｜六人造型與表演
 
+[從零開始做角色與動畫 · Rigify 和 IK 實作](../../../../guide.md)
+
 [兩位女生的表情](expression.jpg) · [六人頭像](cast.jpg) · [六人等比例全身](lineup/height.jpg) · [正側背面](lineup/) · [互動對照](review.html) · [Blender 擺姿工程](POSING.md) · [建置與驗證](BUILD.md) · [素材與技術來源](SOURCES.md)
 
 這一版把六個人從臉到鞋子重新做在同一套三維座標裡。先看短髮與馬尾兩位同事的表情。每組上排是新增的 [GPT Image 表情設定](ref/expressions.png)，下排是各自同一套網格在 Blender 裡轉頭、眨眼、抬起臉頰和張嘴的結果。檢查時可以特別看眼瞼有沒有跟著笑、嘴角如何轉進側臉，以及額前髮絲有沒有黏在一起。

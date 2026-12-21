@@ -1,0 +1,164 @@
+# 乾杯クエスト｜從一隻手到六位角色的 3D 動畫製作指南
+
+**從 Stitch 到 Casting，最大的改變是讓每個人的體型、關節、手的接觸位置和衣服，都從同一份角色尺寸開始。** 前版已經有真人動捕、IK 和兩層衣服。把同一把杯子放在同一張桌上，短臂和長臂角色要各自決定肩膀往前多少、肘往哪裡彎、杯把離掌心多遠。等比例縮小人物很容易讓手碰不到杯子。
+
+**從上一輪 Casting 到這次，重點是笑起來的臉。** 圓潤感主要來自臉頰往前、往上托住下眼瞼，下顎仍往下巴收。讓視線先移動，頭再轉，兩側的嘴角也稍微錯開。這些可以在同一盞燈、同一個角度下獨立驗證。
+
+如果你只想先看手肘會不會翻，直接做[左手練習](#左手練習)。學會一套骨架後，再看[如何換模型](#換成自己的模型)和[如何接動捕](#接上真人動捕)。
+
+## 先分清這三版
+
+| 比較 | 保留了什麼 | 這一步改了什麼 | 怎麼看差異 |
+| --- | --- | --- | --- |
+| [Stitch](kanpai/blender/anime/stitch/README.md) | CMU 身體動捕與雙骨 IK | 加入 Ultraleap 逐指運動、杯把接觸、裡布與外布，調整女生造型 | [手與杯把](kanpai/blender/anime/stitch/hands.jpg)、[當時的設計比較](kanpai/blender/anime/stitch/design.jpg) |
+| [Casting 初版](https://github.com/clarencechien/omnipoc/tree/eff1c8078a68c53bd80b657272aeb7eb2901b780/kanpai/blender/anime/casting) | 曲子、分鏡節拍和動捕來源 | 按六份三視圖重建身型。擬合 MakeHuman 身體、關節和權重，重解動作與服裝。另做可自由擺姿的骨架 | [當時的六人立姿](https://github.com/clarencechien/omnipoc/blob/eff1c8078a68c53bd80b657272aeb7eb2901b780/kanpai/blender/anime/casting/lineup/height.jpg)、[當時的短髮正側背](https://github.com/clarencechien/omnipoc/blob/eff1c8078a68c53bd80b657272aeb7eb2901b780/kanpai/blender/anime/casting/lineup/Bob.jpg) |
+| [這次的臉部修訂](kanpai/blender/anime/casting/) | 各自的身高、肩寬、四肢長度與服裝設計 | 調整面頰往前的體積、下巴收尾、鼻翼、眼瞼、唇緣和額前髮流。眼神光、頰色、眼角與嘴角會隨表情改變 | [頭像設定和模型](kanpai/blender/anime/casting/cast.jpg)、[兩人的三種表情](kanpai/blender/anime/casting/expression.jpg) |
+
+**「手碰得到」和「看起來像她」要分開測。** 前者量腕骨離控制器多遠、手指有沒有穿把手。後者把相同鏡位的頭像、半身動作與角色設定並排看。IK 算得精準，仍可能有聳肩、呆視或嘴角過度對稱的問題。
+
+## 左手練習
+
+做一次伸手、停住、收回。先用 Blender 內建的 Rigify 自動產生骨架，再讓同一個目標動作驅動《乾杯》的短髮同事 Bob。這個練習只要 **Blender 4.3.2 和 Git**。Rigify 是練習用的另一套骨架，四鏡成片使用專案的骨架。
+
+### 取得程式
+
+以下是 Bash 指令。把 Blender 加到 PATH，或把 `blender` 換成它的完整路徑。已有這個分支的人，從專案根目錄執行 `cd kanpai/blender/anime`，再從設定 `work` 那行接著做。
+
+```bash
+GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 --single-branch --branch codex/kanpai-native720 https://github.com/clarencechien/omnipoc.git
+cd omnipoc/kanpai/blender/anime
+work="$(mktemp -d "$HOME/kanpai-practice.XXXXXX")"
+printf '%s\n' "$work"
+blender --version
+```
+
+後面指令在同一個終端機接著做。輸出都在上面印出的新資料夾。
+
+### A　從空場景試 Rigify
+
+```bash
+blender -b --factory-startup --python-exit-code 1 -P casting/study/ik_example.py -- "$work/Rigify-reach.blend"
+```
+
+用 Blender 打開 `Rigify-reach.blend`，選 `rig` 進入 **Pose Mode**，拖到第 20 格。移動 `hand_ik.L`，看左臂如何彎曲。這份檔只有骨架，適合先學會看控制器。腳本會在當次 Blender 背景程序啟用 Rigify、建立 Basic Human 樣板、產生控制骨架，不會儲存偏好設定。若安裝包沒有 Rigify，可以直接做 B。
+
+### B　換成有臉和衣服的角色
+
+```bash
+blender -b --factory-startup --python-exit-code 1 -P casting/rigs.py -- "$work/rigs" Bob --check
+blender -b --factory-startup --python-exit-code 1 -P casting/study/ik_example.py -- "$work/Bob-reach.blend" --pose "$work/rigs/Bob.blend"
+```
+
+`rigs/Bob.blend` 保留立姿。`Bob-reach.blend` 有動作。要換人，用 `Pony`、`Lead`、`Junior`、`Senior` 或 `Host` 取代指令中的 `Bob`。拿掉第一行的 `Bob` 會建立六人。再做一次時為練習另取新檔名。
+
+1. 第 **1** 格看放鬆的手。第 **20** 格看手腕是否到位。第 **30** 格仍停在同一點，第 **51** 格回到原位。
+2. 在 Pose Mode 選 `Reach Wrist.L`，G 移動手、R 轉掌心。再移動菱形 `Pole Forearm.L`，讓手肘稍微朝外。看正面也看側面。
+3. 選骨架物件 `Skeleton | Bob`，在 **Object Properties → Custom Properties** 調 `smile`、`cheek`、`look_x`。試著讓眼神早於手移動，手到位後再笑。更多操作見[擺姿說明](kanpai/blender/anime/casting/POSING.md)。
+
+### 兩套骨架怎麼接同一段動作
+
+**IK** 是先給手腕或腳踝一個目標，反推上游關節。**FK** 是從父骨逐節旋轉。**Pole** 用來指定肘或膝彎向哪一邊。控制骨供人操作，變形骨經由權重帶動模型。兩者的名字和數量可以不同。
+
+| 左臂用途 | Rigify Basic Human | 《乾杯》擺姿骨架 |
+| --- | --- | --- |
+| 下指令給誰 | `hand_ik.L` | `Reach Wrist.L` |
+| 量肩、肘、腕的位置 | `DEF-upper_arm.L`、`DEF-forearm.L`、`DEF-hand.L` 的頭端 | `Arm.L`、`Forearm.L`、`Wrist.L` 的頭端 |
+| 開啟 IK | `upper_arm_parent.L` 的 `IK_FK = 0` | 骨架物件的 `Wrist_ik_L = 1` |
+| 防止手臂拉長 | 同一控制骨的 `IK_Stretch = 0` | [rigs.py](kanpai/blender/anime/casting/rigs.py) 的 `use_stretch = False` |
+
+兩邊的 IK 開關方向恰好相反。交接動作前先把手移開一點，看讀取的變形骨有沒有跟上，再開始寫關鍵格。
+
+[可執行範例](kanpai/blender/anime/casting/study/ik_example.py) 量每一副骨架自己的肩到肘、肘到腕距離，加起來當作臂長。兩套骨架均朝向 −Y，角色左方是 +X，向上是 +Z。伸手目標在骨架座標中為 `肩 + 臂長 × (0.41, −0.57, −0.42)`。用 `convert_space` 把目標轉入控制骨的局部座標後，只給控制器的位置插入關鍵格。這樣換一位較矮的角色也能做相同幅度的動作。
+
+腳本存檔前和重開後各量 51 格，輸出兩行 `IK CHECK`。每格比較腕骨與目標，四個關鍵格另外比對指定的起點或終點。這個小測試只驗左腕跟隨，不含動捕、握杯、手指接觸或動態布料。在 Blender 4.3.2 實跑的最大左腕誤差為 Rigify 約 0.057 mm、Bob 約 0.027 mm。
+
+## 換成自己的模型
+
+從一個角色、一個道具、一個短動作開始。先決定要沿用哪一套骨架，再做服裝和細髮。下列做法可以用在新角色，不必搬整個 MV 工程。
+
+| 你已經有的東西 | 建議先重用 | 你還要做的工作 |
+| --- | --- | --- |
+| 只有角色圖 | [MakeHuman 的基礎人體、關節與蒙皮權重](kanpai/blender/anime/casting/SOURCES.md#makehuman) | 用正側背圖對準輪廓，重配身高、臂長、肩、髖與手掌。重做角色的臉、髮和服裝 |
+| 有自己的網格，沒有骨架 | Blender 隨附的 [Rigify Basic Human 樣板](https://github.com/blender/blender/blob/v4.3.2/scripts/addons_core/rigify/metarigs/Basic/basic_human.py) | 先移動樣板關節，再產生 rig，最後綁網格、修權重。要獨立手指可改用完整 Human 樣板 |
+| 已有可用的 FK 骨架 | Blender 的 IK 約束與 Pole。參考 [make_ik](kanpai/blender/anime/casting/rigs.py) 或 [Rigify 手臂實作](https://github.com/blender/blender/blob/v4.3.2/scripts/addons_core/rigify/rigs/limbs/arm.py) | 按現有父子層級增設控制器。保留原本的綁定姿勢與權重，先試一邊 |
+| 已綁好的外部角色 | 原本的手、腳、視線控制器 | 找出對應的控制骨與變形骨，校正單位、前向軸和靜止姿勢。先停用會搶同一個關節的第二套 IK |
+
+### 路線一　用 Rigify 綁新的網格
+
+1. **準備基準姿勢。** 在副本裡確認人物身高、腳底平面和左右方向。未綁定的網格先套用旋轉與縮放。肘、膝微彎，使彎曲方向清楚。已經綁好的角色先保留原本的物件變換。
+2. **配骨。** 在 Blender 的偏好設定啟用 Rigify。加入 Armature 裡的 Basic Human 或 Human Meta-Rig。切到 Edit Mode，用正面和側面把肩關節放在上臂旋轉中心、肘放在彎折處、腕放在掌根、髖放在腿根。正面對上後從側面看，通常還要把肘往後、膝往前調。
+3. **產生控制器。** 在 Object Mode 選樣板，從骨架資料屬性執行 Generate Rig。留下 metarig 供下次修改，動畫操作新產生的 rig。先確認左右手腳與 Pole 的方向，再綁定角色。
+4. **蒙皮。** 先選身體、最後選生成的 rig，以 Armature Deform → With Automatic Weights 起步。確認 Armature 修改器指到 rig，頂點群組對應變形骨 `DEF-*`。把手舉過肩、彎肘、轉腕、深蹲。腋下被拉成尖角時，先檢查關節中心，再修肩胸與上臂交界的權重。
+5. **換進範例。** 複製 [ik_example.py](kanpai/blender/anime/casting/study/ik_example.py)，在 `posing()` 對應你的骨架物件與 IK 開關，回傳「控制器、肩、肘、腕」四個名字。若面向 +Y，先轉換目標方向。若物件縮放不為 1，量誤差時用 `matrix_world` 把兩點轉到世界座標。示例的 `--pose` 預設只辨識本專案的空白擺姿檔。
+
+### 路線二　替現有 FK 手臂加上 IK
+
+最短的實作是「上臂 → 前臂 → 手掌」。在 Edit Mode 把不參與蒙皮的目標骨放在腕點，另一根 Pole 骨放在肘彎向外延伸的位置。兩者都要能獨立移動，不能掛在正被自己驅動的手腕下。回到 Pose Mode，在前臂加 IK，指定兩根控制骨，Chain Length 設 2，關閉 Stretch。手掌要跟著轉時，再把控制器的旋轉交給手掌。
+
+《乾杯》的手臂多了一根分攤前臂扭轉的 `Twist`。所以約束掛在 `Twist` 上、Chain Length 是 **3**，鎖住這根骨的 IK 轉軸。腿是大腿和小腿，Chain Length 是 **2**。在 [ctrlbones 與 make_ik](kanpai/blender/anime/casting/rigs.py) 可以看到如何算 Pole 的位置和角度。假如還沒移動控制器，手臂就先扭轉，請先校正骨骼局部軸向（Bone Roll）和 Pole Angle。
+
+要切換 IK 與 FK，先把將要啟用的控制器對齊當前姿勢，再切換影響值、寫入關鍵格。直接把權重從 1 拉到 0 可能讓手跳回原本的 FK 姿勢。
+
+### 路線三　沿用《乾杯》的基礎網格
+
+[三視圖](kanpai/blender/anime/turn/refs/)先決定骨架與輪廓，[頭像稿](kanpai/blender/anime/atelier/references/heads.png)決定五官，[表情稿](kanpai/blender/anime/casting/ref/expressions.png)決定笑時怎麼動。以 [sizing.py](kanpai/blender/anime/casting/sizing.py) 的 Bob 為例，身高 1.625 m，髮頂和鞋底在第 19 與 1005 列。每像素對應 `1.625 / (1005 − 19)` 公尺，頭身比約 `(1005 − 19) / (207 − 19) = 5.24`。側面圖提供深度。這些尺寸只用在造型，透視鏡頭另算。
+
+- [fit.py](kanpai/blender/anime/casting/fit.py) 使用 MakeHuman 的 `base.obj`、`default.mhskel` 與 `default_weights.mhw`，重分配關節和權重，再用 libigl 的 ARAP 讓肩肘等區域盡量保住局部形狀。專案已提供[擬合結果](kanpai/blender/anime/casting/data/fit.npz)，照上面的 B 建角色可離線完成。
+- [bones.py](kanpai/blender/anime/casting/bones.py) 依尺寸建立 51 根變形骨，含左右手共 30 根指骨。[actor.py](kanpai/blender/anime/casting/actor.py) 用頂點權重和保體積蒙皮帶動網格。自由擺姿版再加四個目標和四個 Pole，共 59 根。
+- 要換身材，先在副本改一個現有角色，重做擬合、手掌握點與版型，再重算接觸和動作。只換立姿圖不會更新骨架。新增第七人還要補頭形、髮型、衣服、動作與攝影機配置。目前沒有輸入一張圖就自動得到完整角色的功能。
+
+想單獨研究擬合，可在安裝[完整環境](kanpai/blender/anime/casting/BUILD.md#環境)後執行以下命令。結果會放進工作目錄供比較，保留專案內現有的六人模型。
+
+```bash
+python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
+```
+
+## 接上真人動捕
+
+**先拿動捕的節奏，再把接觸點交給 IK。** 以 28d 舉杯作例子，肩線與重心來自表演，杯子何時碰到、掌根離杯把多遠，則取決於場景和每個人的手型。
+
+1. **選動作。** [八段 CMU 素材清單](kanpai/blender/anime/mocap/clips.json)含傳飲料、喝飲料、交談、打字和走路。先選其中一段，記下幀率、單位、站姿與左右手。[retarget.py](kanpai/blender/anime/mocap/retarget.py) 和 [capture.py](kanpai/blender/anime/casting/capture.py) 可沿用已選好的片段與時間。新 BVH 要另配來源骨名、靜止姿勢和取樣時間。
+2. **先轉髖、胸、鎖骨。** 把動捕骨頭相對靜止姿勢的旋轉換到角色的局部座標。校正 A 姿勢與 T 姿勢的差異，位移按比例換算。腳踩地的時間先固定，手部再解。手過遠時讓胸和鎖骨帶著肩膀往前。
+3. **再解手腕與手肘。** [blocking.py](kanpai/blender/anime/casting/blocking.py) 先決定肩點、腕點和肘方向，再用 [joints.triangle](kanpai/blender/anime/casting/joints.py) 依角色的兩段臂長求肘點。這裡的 Pole 參數是方向向量，Blender 的 Pole Target 則指向場景裡的目標骨。若手完全打直，稍微收回腕點，避免彎曲方向突然翻面。
+4. **最後合手指。** [Ultraleap 範例](kanpai/blender/anime/stitch/recording.py)提供雙手各 15 條局部指節旋轉，共 2.8 秒，六人共用。空手可保留張合，握杯則先對準[杯把](kanpai/blender/anime/casting/grip_fit.py)，再給[各節手指](kanpai/blender/anime/casting/handpose.py)少量動捕變化。打字另量[按鍵行程](kanpai/blender/anime/casting/key_fit.py)。這段資料沒有六人各自的完整動捕。
+5. **烘焙動作。** [performer.py](kanpai/blender/anime/casting/performer.py) 將結果寫回局部骨骼關鍵格。這就是成片和自由擺姿檔的分界。改了擺姿檔不會更新電影。要重拍應更新來源動作或接觸目標，依序重建動作、布料和髮絲。
+
+## 讓臉、頭髮和衣服跟上動作
+
+先把人物拍小，再拍近。以下每次只改一件事，固定攝影機與燈，留一張改之前的圖。
+
+| 試拍 | 看什麼 | 不自然時先改哪裡 |
+| --- | --- | --- |
+| 正面、側面、背面 | 頭身比、肩寬、耳朵、下巴與脖子的轉折 | 對齊髮頂和鞋底，從側面校正後腦與胸背厚度。別用廣角的臉估身形 |
+| 正面微笑、轉頭大笑 | 嘴角、下眼皮、臉頰是否一起動 | 在[臉部網格](kanpai/blender/anime/casting/face.py)調整蘋果肌向前和向上的量，保留顴骨下方往下巴收的曲線。眼瞼隨臉頰抬起，鼻翼、嘴角和腮紅也有輕微變化 |
+| 兩人互看 | 會不會同時眨眼、同時笑 | 讓視線先到、頭再轉。馬尾先笑，短髮先忍住再跟著笑。笑起來再放鬆，兩人錯開節拍 |
+| 轉頭、低頭 | 髮際是否像硬帽、側髮是否穿過耳環 | 先調[髮根與髮流](kanpai/blender/anime/casting/groom3.py)，再算[導引髮束](kanpai/blender/anime/casting/wisp.py)和[細絲接觸](kanpai/blender/anime/casting/strand.cpp)。先看大輪廓，再看高光有沒有跳 |
+| 舉杯、坐下、打字 | 袖口、腋下、翻領、裙褲與椅面 | 先修人體與接觸位置，再改[裁片](kanpai/blender/anime/casting/data/patterns.svg)、袖窿和[裡外層間距](kanpai/blender/anime/casting/cloth.cpp)。骨架改過後重算快取 |
+
+臉部靠形狀鍵與組合變形，歌聲對嘴靠人工標記的[音節時間](kanpai/blender/anime/voice.py)。這套作法沒有求解皮下肌肉組織。髮絲與布料檢查涵蓋指定的接觸對和取樣時刻。鏡頭間的快動作、衣服內側和未列出的配件仍需要逐格看片。
+
+## 重建四鏡
+
+從上面的練習進到完整拍攝時，先按[環境說明](kanpai/blender/anime/casting/BUILD.md#環境)取回 Git LFS 場景和音軌，安裝外部 Python 依賴、C++17 編譯器、FFmpeg 和字型。在 `kanpai/blender/anime` 執行，所有步驟共用同一個 `work`。先看一格，確認光線和人物再算整段。
+
+```bash
+bash casting/make.sh "$work" test
+bash casting/make.sh "$work" prepare
+bash casting/make.sh "$work" still 28d 112
+```
+
+| 下一步 | 指令中放在 `"$work"` 後面的參數 | 產物與用途 |
+| --- | --- | --- |
+| 看整體造型 | `faces` | `cast.jpg`、`expression.jpg`、`lineup/`。先看角色能否分辨，再看比例 |
+| 改動作 | `export 28d` | `scenes/28d.blend`，在時間軸檢查肩、手和杯子的相對位置 |
+| 檢查 | `audit` | 關節接合、落腳、唇形、視線、布料和指定接觸檢查 |
+| 算片與剪接 | `film` | 分段拍攝後組成 `four.mp4`。四段 25 fps，共 523 格、20.92 秒 |
+| 確認交片 | `verify` | 在 `audit` 與 `film` 完成後，核對畫面順序、剪接、音軌及報告 |
+
+例如只想看第 28d 鏡的可編輯動畫，準備好動作後執行 `bash casting/make.sh "$work" export 28d`。大幅改模型時請另用新的工作目錄，並依[重新擬合與製版](kanpai/blender/anime/casting/BUILD.md#重新擬合與製版)重建受影響的資料。
+
+## 資源可以怎麼重用
+
+- **直接用工具**　Rigify 練習呼叫 Blender 隨附的產生器。[Rigify 四肢控制](https://github.com/blender/blender/blob/v4.3.2/scripts/addons_core/rigify/rigs/limbs/limb_rigs.py)可讀到 IK、FK 和拉伸的處理。專案裡的擺姿骨架另用 Blender 原生約束，製片時用自己的雙骨求解。
+- **重用資產**　MakeHuman 在此採用的三份資料標示 CC0。CMU 動捕與 Ultraleap 範例各有自己的條款，後者是 Apache 2.0。連同固定版本、雜湊、原作者與授權聲明見[素材來源](kanpai/blender/anime/casting/SOURCES.md)。替換角色、音樂或外部模型時，逐項檢查是否允許改作和再散布。
+- **參考演算法**　[XPBD 與 TressFX 對照](kanpai/blender/anime/casting/SOURCES.md#讀過實作後採用的方法)說明布料約束和髮束跟隨的來源。此處自行實作 CPU 求解器，無需另外安裝這兩套引擎。

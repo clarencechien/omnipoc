@@ -33,7 +33,7 @@ The data used in this project was obtained from mocap.cs.cmu.edu. The database w
 
 ## 另外示範的 IK 工具
 
-[從零開始的練習](../../../../guide.md#左手練習)在 Blender 4.3.2 內呼叫內建 Rigify。[Basic Human](https://github.com/blender/blender/blob/v4.3.2/scripts/addons_core/rigify/metarigs/Basic/basic_human.py) 和 [Rigify 四肢實作](https://github.com/blender/blender/blob/v4.3.2/scripts/addons_core/rigify/rigs/limbs/limb_rigs.py) 的授權標示為 GPL-2.0-or-later。[範例程式](study/ik_example.py)在本機產生測試骨架，記錄目標與腕骨的距離，以及上臂和前臂的長度變化。[圖中兩個視角](study/reach.svg)來自解算後的關節位置，臂長各自正規化。專案沒有附帶整套 Rigify。六人擺姿使用 Blender 原生的 [IK 約束](rigs.py)，四鏡的角色使用 [雙骨求解](joints.py)。
+[從零開始的練習](../../../../guide.md#左手練習)在 Blender 4.3.2 內呼叫內建 Rigify。[Basic Human](https://github.com/blender/blender/blob/v4.3.2/scripts/addons_core/rigify/metarigs/Basic/basic_human.py) 和 [Rigify 四肢實作](https://github.com/blender/blender/blob/v4.3.2/scripts/addons_core/rigify/rigs/limbs/limb_rigs.py) 的授權標示為 GPL-2.0-or-later。[範例程式](study/ik_example.py)在本機產生測試骨架，記錄目標與腕骨的距離，以及上臂和前臂的長度變化。[圖中兩個視角](study/reach.svg)來自解算後的關節位置，臂長各自正規化。[真人抬手練習](../../../../guide.md#真人抬手練習)讓兩套 IK 讀取同一段 CMU 22_13。其[正面和側面對照](study/arm.html)內嵌七副骨架的肩、肘、腕相對位置。若變更模型比例，在 `kanpai/blender/anime` 執行 `blender -b --factory-startup --python-exit-code 1 -P casting/study/pole_data.py`，可從原始動捕重算並更新這份網頁的資料。專案沒有附帶整套 Rigify。六人擺姿使用 Blender 原生的 [IK 約束](rigs.py)，四鏡的角色使用 [雙骨求解](joints.py)。
 
 ## 讀過實作後採用的方法
 

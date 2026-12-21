@@ -138,6 +138,43 @@ class Skeleton(unittest.TestCase):
         np.testing.assert_allclose(length(CLIP), 1.0, atol=5.0e-5)
         self.assertTrue((np.ptp(CLIP, axis=1).max(axis=(2, 3)) > 0.005).all())
 
+    def test_left_arm_lesson(self):
+        from joints import unit
+
+        page = (D / "study" / "arm.html").read_text(encoding="utf-8")
+        tag = '<script type="application/json" id="centres">'
+        data = json.loads(page.split(tag)[1].split("</script>")[0])
+        self.assertEqual(set(data), set(CHART) | {"CMU", "Rigify"})
+
+        # Independently interpolate the shoulder-relative source in mm.
+        t = np.arange(46) * (120 / FPS)
+        with np.load(D.parent / "mocap" / "centres.npz") as db:
+
+            def point(name):
+                a = db["22_13_Left" + name].astype(float)
+                return 1000 * np.stack([np.interp(t, np.arange(len(a)), x) for x in a.T], axis=1)
+
+            s, e, w = map(point, ("Arm", "ForeArm", "Hand"))
+        np.testing.assert_allclose(data.pop("CMU"), np.stack([e - s, w - s], axis=1), atol=0.001)
+
+        for who, samples in data.items():
+            elbow, wrist = np.asarray(samples).transpose(1, 0, 2)
+            a, b = length(elbow), length(wrist - elbow)
+            self.assertLess(max(np.ptp(a), np.ptp(b)), 0.004, who)
+            if who in CHART:
+                c = CHART[who]
+                scale = 1000 * c.unit
+                np.testing.assert_allclose(a, length(c.elbow - c.shoulder) * scale, atol=0.003)
+                np.testing.assert_allclose(b, length(c.wrist - c.elbow) * scale, atol=0.003)
+            factor = ((a + b) / (length(e - s) + length(w - e)))[:, None]
+            self.assertLess(length(wrist - (w - s) * factor).max(), 0.075, who)
+            self.assertEqual(int(wrist[:, 2].argmax()) + 1, 25)
+            src = unit(np.cross(w - s, e - s))
+            self.assertGreater(dot(src, unit(np.cross(wrist, elbow))).min(), 0.999999, who)
+            if who in ("Bob", "Lead"):
+                gap_cm = length(elbow - (e - s) * factor) / 10
+                self.assertEqual(round(gap_cm[24], 1), {"Bob": 7.6, "Lead": 10.6}[who])
+
     def test_skin_and_fitting(self):
         weights = DATA["weights"]
         self.assertTrue(np.all(weights >= 0))

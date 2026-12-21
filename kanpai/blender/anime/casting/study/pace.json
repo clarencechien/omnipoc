@@ -1,0 +1,30 @@
+{
+  "frames": [
+    1,
+    2,
+    36,
+    52,
+    79
+  ],
+  "local_seconds": [
+    138.398,
+    103.352,
+    107.967,
+    122.597,
+    107.298
+  ],
+  "reference_seconds": [
+    24.478,
+    9.823,
+    10.315,
+    10.657,
+    10.705
+  ],
+  "local_setup_seconds": 67.98,
+  "local_wide_mean_excluding_first": 105.66,
+  "local_close_mean": 114.947,
+  "sampled_warm_ratio": 10.632,
+  "local_estimated_seconds": 14097.64,
+  "reference_measured_seconds": 1414.972,
+  "estimated_render_ratio": 9.963
+}

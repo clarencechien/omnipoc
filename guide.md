@@ -211,6 +211,12 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 臉部靠形狀鍵與組合變形，歌聲對嘴靠人工標記的[音節時間](kanpai/blender/anime/voice.py)。這套作法沒有求解皮下肌肉組織。髮絲與布料檢查涵蓋指定的接觸對和取樣時刻。鏡頭間的快動作、衣服內側和未列出的配件仍需要逐格看片。
 
+## 怎麼估算 CPU 和 GPU 需要多久
+
+用[同一支五秒試片](kanpai/blender/anime/casting/study/)先拍全身和近景各兩格，再另外測第一格的暖機。保留同一套人物、鏡位、取樣上限和髮絲接觸。計時分為建立場景、每格曝光、影片編碼，以及拿到完整檔案的時間。先算暖機後的每格平均，再乘各自的影格數。
+
+這次[五格測試](kanpai/blender/anime/casting/study/pace.json)採用 720p、最多 48 次取樣。兩個人站在居酒屋門口，本機四個執行緒跑完 125 格估計要 3 小時 55 分鐘。單張 L40S 實測 23 分 35 秒，含編碼和回傳 28 分 09 秒。六人圍桌碰杯會多出玻璃反射、衣物和髮絲，還有 CPU 端的處理成本。用[本機試拍指令](kanpai/blender/anime/casting/study/README.md#在自己的電腦上測同一段)可以先測自己的機器，不需要雲端帳號。
+
 ## 重建四鏡
 
 從上面的練習進到完整拍攝時，先按[環境說明](kanpai/blender/anime/casting/BUILD.md#環境)取回 Git LFS 場景和音軌，安裝外部 Python 依賴、C++17 編譯器、FFmpeg 和字型。在 `kanpai/blender/anime` 執行，所有步驟共用同一個 `work`。先看一格，確認光線和人物再算整段。

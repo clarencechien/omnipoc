@@ -25,6 +25,15 @@ def basic_human():
     settings = rig.pose.bones["upper_arm_parent.L"]
     settings["IK_FK"] = 0.0
     settings["IK_Stretch"] = 0.0
+    # In Rigify 4.3 this property limits the distance to the target.
+    # Both the pole and no-pole solvers still permit changes in bone
+    # length. Disable that freedom on this arm for this exercise only.
+    forearm = rig.pose.bones["MCH-forearm_ik.L"]
+    solvers = [c for c in forearm.constraints if c.type == "IK"]
+    if len(solvers) != 2:
+        raise ValueError("Expected the two forearm IK constraints in Blender 4.3 Basic Human")
+    for constraint in solvers:
+        constraint.use_stretch = False
     rig.update_tag()
     return rig, ("hand_ik.L", "DEF-upper_arm.L", "DEF-forearm.L", "DEF-hand.L")
 
@@ -66,20 +75,31 @@ def animate(rig, names):
 
 def check(rig, names, wrist, lifted):
     scene = bpy.context.scene
-    errors = []
+    errors, lengths = [], []
     for frame in range(1, 52):
         scene.frame_set(frame)
         graph = bpy.context.evaluated_depsgraph_get()
         bones = rig.evaluated_get(graph).pose.bones
         goal, upper, lower, hand = (bones[name] for name in names)
+        lengths.append(((lower.head - upper.head).length, (hand.head - lower.head).length))
         error = (hand.head - goal.head).length
         errors.append(1000 * error)
         if frame in (1, 20, 30, 51):
             wanted = wrist if frame in (1, 51) else lifted
             assert (goal.head - wanted).length < 0.00001, (frame, goal.head, wanted)
     scene.frame_set(1)
-    print("IK CHECK", rig.name, "51 frames, max wrist error (mm)", round(max(errors), 5), flush=True)
+    drift = 1000 * max(abs(row[i] - lengths[0][i]) for row in lengths for i in (0, 1))
+    print(
+        "IK CHECK",
+        rig.name,
+        "51 frames, max wrist error (mm)",
+        round(max(errors), 5),
+        "max segment length change (mm)",
+        round(drift, 6),
+        flush=True,
+    )
     assert max(errors) < 0.5, max(errors)
+    assert drift < 0.05, drift
 
 
 def main():

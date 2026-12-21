@@ -20,6 +20,10 @@
 
 做一次伸手、停住、收回。先用 Blender 內建的 Rigify 自動產生骨架，再讓同一個目標動作驅動《乾杯》的短髮同事 Bob。這個練習只要 **Blender 4.3.2 和 Git**。Rigify 是練習用的另一套骨架，四鏡成片使用專案的骨架。
 
+![實際骨架位置投影。Rigify 起始展臂，Bob 起始垂手。第 20 格兩人的腕點相對肩部到達同一位置，手肘仍有各自的彎曲角度。](kanpai/blender/anime/casting/study/reach.svg)
+
+圖中的點取自 Blender 算完約束後的骨架。從正面看，Rigify 的手腕幾乎只往身體中間移。換到側面才看得出它向前伸了多少。檢查動作時至少看兩個方向。
+
 ### 取得程式
 
 以下是 Bash 指令。把 Blender 加到 PATH，或把 `blender` 換成它的完整路徑。已有這個分支的人，從專案根目錄執行 `cd kanpai/blender/anime`，再從設定 `work` 那行接著做。
@@ -64,13 +68,23 @@ blender -b --factory-startup --python-exit-code 1 -P casting/study/ik_example.py
 | 下指令給誰 | `hand_ik.L` | `Reach Wrist.L` |
 | 量肩、肘、腕的位置 | `DEF-upper_arm.L`、`DEF-forearm.L`、`DEF-hand.L` 的頭端 | `Arm.L`、`Forearm.L`、`Wrist.L` 的頭端 |
 | 開啟 IK | `upper_arm_parent.L` 的 `IK_FK = 0` | 骨架物件的 `Wrist_ik_L = 1` |
-| 防止手臂拉長 | 同一控制骨的 `IK_Stretch = 0` | [rigs.py](kanpai/blender/anime/casting/rigs.py) 的 `use_stretch = False` |
+| 固定臂長 | 同一控制骨的 `IK_Stretch = 0`，再關閉 `MCH-forearm_ik.L` 兩條 IK 約束的 `use_stretch` | [rigs.py](kanpai/blender/anime/casting/rigs.py) 的 `use_stretch = False` |
 
 兩邊的 IK 開關方向恰好相反。交接動作前先把手移開一點，看讀取的變形骨有沒有跟上，再開始寫關鍵格。
 
 [可執行範例](kanpai/blender/anime/casting/study/ik_example.py) 量每一副骨架自己的肩到肘、肘到腕距離，加起來當作臂長。兩套骨架均朝向 −Y，角色左方是 +X，向上是 +Z。伸手目標在骨架座標中為 `肩 + 臂長 × (0.41, −0.57, −0.42)`。用 `convert_space` 把目標轉入控制骨的局部座標後，只給控制器的位置插入關鍵格。這樣換一位較矮的角色也能做相同幅度的動作。
 
-腳本存檔前和重開後各量 51 格，輸出兩行 `IK CHECK`。每格比較腕骨與目標，四個關鍵格另外比對指定的起點或終點。這個小測試只驗左腕跟隨，不含動捕、握杯、手指接觸或動態布料。在 Blender 4.3.2 實跑的最大左腕誤差為 Rigify 約 0.057 mm、Bob 約 0.027 mm。
+### 手腕到位，手臂還會縮短嗎
+
+會。這次在 Blender 4.3.2 的 Rigify Basic Human 上，只把 `IK_Stretch` 調為 0 時，腕點已經很準，但前臂仍會縮短。從 [Rigify 的四肢程式](https://github.com/blender/blender/blob/v4.3.2/scripts/addons_core/rigify/rigs/limbs/limb_rigs.py#L681-L708)可以看到，這個屬性控制目標的距離限制，求解器另有伸縮開關。範例只關閉左前臂的兩條 IK 約束伸縮，分別管使用和不使用 Pole 的情況。
+
+| 51 格的測試 | 腕骨到目標的最大距離 | 上臂或前臂相對第 1 格的最大長度變化 |
+| --- | ---: | ---: |
+| Rigify 只改 `IK_Stretch` | 0.057 mm | 5.840 mm |
+| Rigify 再關閉約束伸縮 | 0.007 mm | < 0.001 mm |
+| Bob 原生 IK | 0.027 mm | < 0.001 mm |
+
+腳本存檔前和重開後各量 51 格，輸出兩行 `IK CHECK`。每格量腕點與兩段臂長，四個關鍵格另比對起點或終點。這個小測試只驗左臂跟隨，不含動捕、握杯、手指接觸或動態布料。以上數值來自這段指定路徑，換成別的骨架、單位或不可達的目標，誤差會不同。
 
 ## 換成自己的模型
 

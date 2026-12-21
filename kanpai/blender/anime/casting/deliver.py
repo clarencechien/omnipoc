@@ -48,10 +48,20 @@ def inspect(p, n, width, audio=False):
 
 
 def sections(shot, chunk=40):
+    """Return complete, disjoint ranges for local and remote workers.
+
+    The last two office angles can run in separate GPU time slots. Keep the
+    earlier checkpoints stable and split at a keyframe the editor already uses.
+    A custom chunk size (e.g. 39) still produces even, unmodified runs.
+    """
     length = DURATIONS[shot]
     count = (length + chunk - 1) // chunk
-    for i in range(count):
-        yield range(i * length // count + 1, (i + 1) * length // count + 1)
+    cuts = {i * length // count + 1 for i in range(count + 1)}
+    if shot == "19" and chunk == 40:
+        cuts.add(CUTS[shot][-1])
+    ordered = sorted(cuts)
+    for lo, hi in zip(ordered, ordered[1:]):
+        yield range(lo, hi)
 
 
 def encode(folder, shot, frames, dest, crf=16.3, bitrate=8800):

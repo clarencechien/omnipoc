@@ -99,7 +99,7 @@ python3 casting/proofs.py "$work/faces" "$work/smiles.jpg" --prior casting/ref/p
 
 ```bash
 bash casting/make.sh "$work" audit
-bash casting/make.sh "$work" film
+bash casting/make.sh "$work" film --width 1280 --spp 15 18 16 23 --shutter 110 100 110 119 --bitrate 5150
 bash casting/make.sh "$work" verify
 ```
 
@@ -120,6 +120,84 @@ bash casting/make.sh "$work" verify
 `verify` 會核對各批次的渲染程式、場景和動作檔雜湊，以及演員、時刻與前面 `audit` 的結果。用 ffprobe 和 FFmpeg 檢查時間戳、關鍵格、連續重複畫面和 AAC 封包，再逐格比較剪完的影片與每個片段解碼後的原尺寸 YUV。`ordered_frame_digest` 是依序串接 523 份影格 SHA-256 的二進位結果後再做一次 SHA-256，能查出漏格、重複和錯序。`movie.continuity` 另把每個鏡位亮度變化最大、相鄰畫面相差最多的格號列出來，方便逐點看片。刻意的換鏡不列入相鄰比較。輸出為 `quality.json`、兩版同拍對照 `compare.jpg`、鏡位表 `cuts.jpg` 與頭像設定和片中演員對照 `on-film.jpg`。只看電影而不做稽核時，可以先執行 `film`。若要一口氣重建試鏡、動畫和檢查資料，可使用 `all`。
 
 多人鏡頭的幾何量大。`--ceiling` 以 GiB 指定每格完成後允許保留的記憶體用量，預設為 13.6。Linux 上設為 16 或以下的正值時，Blender 子程序會嘗試只在自身停用透明大頁，以降低重複重建加速結構時的記憶體佔用。這個開關不會修改系統設定。設為 0 會同時停用記憶體檢查和這項最佳化。快取和成片校驗在不同作業系統上仍適用，硬體、套件或渲染引擎版本不同時，逐像素結果也可能不同。
+
+### 本機和 Modal 分段拍攝
+
+先完成前面的 `prepare` 和 `audit`。四段都用 1280 × 720、25 fps，沿用準備好的動作檔和 [16 個鏡位](timeline.py)。只用本機時，直接執行「完整拍攝與檢查」的命令即可。要分工時，請在兩個終端機使用同一個工作目錄，並確保同一批影格只交給一台機器。
+
+| 段落 | 格數 | 每格 Cycles 取樣 | 快門角度 | 批次起始格 |
+| --- | ---: | ---: | ---: | --- |
+| 11 居酒屋碰杯 | 116 | 15 | 110° | 1、39、78 |
+| 19 辦公室 | 116 | 18 | 100° | 1、39、78、97 |
+| 28d 六人舉杯 | 146 | 16 | 110° | 1、37、74、110 |
+| 30b 雪夜河岸 | 145 | 23 | 119° | 1、37、73、109 |
+
+第一個終端機供本機使用，依序拍兩段多人演出。保留兩個終端機中的 `work` 和啟用的虛擬環境。
+
+```bash
+bash casting/make.sh "$work" film --only 11 28d --width 1280 \
+  --spp 15 18 16 23 --shutter 110 100 110 119 --bitrate 5150
+```
+
+第二個終端機先執行[本機傳輸測試](study/test_sections.py)和打包檢查。以下命令沒有 `--render`，不會啟動 GPU。辦公室需要 Blender 4.3.2 內建的 Python 3.11 能使用的 Pillow，程式會比對指定 Linux x86-64 wheel 的 SHA-256，再把它和 Noto 日文字型一起送進隔離環境。
+
+```bash
+python3 -m pip install 'modal==1.7.1'
+python3 casting/study/test_sections.py
+python3 -m pip download --no-deps --only-binary=:all: --implementation cp \
+  --python-version 3.11 --abi cp311 --platform manylinux_2_28_x86_64 \
+  --dest "$work" 'Pillow==13.0.0'
+wheel=$(find "$work" -maxdepth 1 -name 'pillow-13.0.0-cp311-cp311-*.whl' -print -quit)
+python3 casting/study/modal_sections.py "$work" --shot 30b
+python3 casting/study/modal_sections.py "$work" --shot 19 --wheel "$wheel"
+```
+
+**加入 `--render` 會計費。** 使用 Modal CLI 已設定的登入資訊，或從環境祕密注入 `MODAL_TOKEN_ID` 和 `MODAL_TOKEN_SECRET`。先查 [Modal 定價](https://modal.com/pricing)，將 GPU、6 個 CPU 核心和 24 GiB 記憶體的每秒成本加總，再按剩餘額度設定 `--timeout`。可用 `--compact` 將 CPU 和記憶體限制為 5 核心和 20 GiB。同一台機器的多個程序會共用這些額度。
+
+`--max-compute-usd` 會在申請機器前用 2026-12-21 的 GPU 和 Sandbox 公開單價試算，超出指定金額便退出。它只估單次容器的算力上限。映像、傳輸、其他工作、重跑和稅額要另留餘裕。任何一次重跑都需要新的日誌檔名。以下示範雪夜全段與辦公室第一批。
+
+```bash
+python3 casting/study/modal_sections.py "$work" --shot 30b \
+  --timeout 2700 --max-compute-usd 2.57 --render "$work/snow1.jsonl"
+python3 casting/study/modal_sections.py "$work" --shot 19 --wheel "$wheel" \
+  --starts 1 --timeout 1900 --max-compute-usd 1.15 --render "$work/office1.jsonl"
+```
+
+[分段工具](study/modal_sections.py)逐項列出要傳送的檔案，檢查原始場景、角色動作和程式雜湊。原曲和登入資訊留在本機。每次只開一台禁止連出網路的 GPU 容器，完成後關閉。每批畫面一完成就交給背景執行緒編碼和回傳，主執行緒接著算下一批。本機檢查片段雜湊、角色、逐格設定、髮絲紀錄、影格數和解碼結果，再放進 `parts/`。已存在的檔案不會被覆寫。
+
+[雪夜](study/snow_gpu.py)使用 L40S。[辦公室](study/office_gpu.py)使用 L4，五個角色各有自己的髮絲暫存區。當前一格的座標已複製到 Blender 曲線時，背景執行緒便可同時計算下一格的髮絲接觸。所有 Blender 物件的讀寫仍由主執行緒處理。雲端使用 Blender 內建 OIDN 合成節點，本機使用外部 OIDN。兩者都保留法線、反照率、6.1% 受限原訊號、光暈和 AgX。細小雜訊、髮絲接觸對數和壓縮結果可能略有差別。
+
+每批的 `saved` 表示已在本機存妥 MP4 和 JSON。核對日誌和費用後，繼續用 `--starts` 指定未完成的起始格。辦公室第二次可指定 `--starts 39 78`，第三次指定 `--starts 97`。依前一次每格耗時另算啟動、回傳和收尾，調整秒數與金額。若只做過第一批，以下命令可在本機接手其餘內容。建議同一段盡量使用相同的 Blender 和運算環境，以便核對髮絲建立資料。
+
+```bash
+bash casting/make.sh "$work" film --only 19 --width 1280 \
+  --spp 15 18 16 23 --shutter 110 100 110 119 --bitrate 5150
+```
+
+兩個終端機都結束後，回到第一個終端機合併，`--join-only` 遇到缺件會停下。
+
+```bash
+bash casting/make.sh "$work" film --join-only --width 1280 \
+  --spp 15 18 16 23 --shutter 110 100 110 119 --bitrate 5150
+bash casting/make.sh "$work" verify
+```
+
+若要估算本機時間，可在沒有其他工作搶占 CPU 時執行[同格對照](study/matched.py)。這會在每個 GPU 拍過的機位，額外以本機 CPU 重拍其中間一格，再按該機位由 GPU 交回的格數加權。比對值是將本機 PNG 和回傳的 H.264 各自縮至 160 × 90 後計算的 RGB 絕對差，用來發現大面積色偏或錯位。這項檢查不保證每個像素都一致。
+
+```bash
+python3 casting/study/matched.py "$work" 30b "$work/30b-sample.json"
+python3 casting/study/matched.py "$work" 19 "$work/19-sample.json"
+```
+
+[批次報告](study/sections_report.py)可再核對每個 MP4、逐格曝光時間和模擬設定。範例假設雪夜一次交回，辦公室三次交回。若辦公室只有第一批來自 GPU，移除 `--additional-journal` 和其後兩個檔名。中途結束時已算出但未送抵的格號會記入 `extra_rendered_edits`，不算入交片格數。原始日誌有雲端工作識別碼，請留在本機。報告只匯出與畫面和效能相關的欄位。比較費用時，應以使用者端從開始到關閉的時間和 Modal 帳單交叉核對，回傳和算圖可以重疊。
+
+```bash
+python3 casting/study/sections_report.py "$work" "$work/snow1.jsonl" \
+  "$work/offload-30b.json" --matched "$work/30b-sample.json"
+python3 casting/study/sections_report.py "$work" "$work/office1.jsonl" \
+  "$work/offload-19.json" --matched "$work/19-sample.json" \
+  --additional-journal "$work/office2.jsonl" "$work/office3.jsonl"
+```
 
 ### 單獨重拍
 

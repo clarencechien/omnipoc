@@ -288,6 +288,32 @@ def protect(data, password, *, decode=False):
 
 
 def worker(samples, length):
+    import sys
+
+    def report(obj):
+        import json
+
+        print("REPORT " + json.dumps(obj), flush=True)
+
+    password = sys.stdin.buffer.read(64)
+    data = sys.stdin.buffer.read(length)
+    if len(password) != 64 or len(data) != length:
+        raise RuntimeError("Missing input")
+    out = bytearray()
+    if samples:
+        for entry in render_movie(data, samples):
+            if isinstance(entry, bytes):
+                out.extend(entry)
+            else:
+                report(entry)
+    else:
+        out.extend(data * 2)
+        report({"echo": len(out)})
+    send_output(out, password)
+
+
+def send_output(out, password):
+    """One authenticated round trip. Only the transfer thread may read stdin."""
     import base64
     import hashlib
     import json
@@ -304,20 +330,6 @@ def worker(samples, length):
     def report(obj):
         emit("REPORT " + json.dumps(obj))
 
-    password = sys.stdin.buffer.read(64)
-    data = sys.stdin.buffer.read(length)
-    if len(password) != 64 or len(data) != length:
-        raise RuntimeError("Missing input")
-    out = bytearray()
-    if samples:
-        for entry in render_movie(data, samples):
-            if isinstance(entry, bytes):
-                out.extend(entry)
-            else:
-                report(entry)
-    else:
-        out.extend(data * 2)
-        report({"echo": len(out)})
     sealed = protect(out, password)
     report({"transferring": len(sealed)})
     # Sandbox stdout is rate-limited. Keep every chunk in one atomic
@@ -356,7 +368,7 @@ def worker(samples, length):
     report({"delivered": hashlib.sha256(out).hexdigest()})
 
 
-def receive(sb, write, simulate_loss=False):
+def receive(sb, write, simulate_loss=False, *, accept=None):
     """Use authenticated Modal stdin for acknowledgements, never log media."""
     import base64
     import binascii
@@ -372,6 +384,10 @@ def receive(sb, write, simulate_loss=False):
             write(record)
             if "delivered" in record:
                 receipt = record["delivered"]
+                if accept is not None:
+                    accept(b"".join(parts[i] for i in sorted(parts)), receipt)
+                    parts.clear()
+                    receipt = None
         elif line.startswith("CHUNK "):
             try:
                 _, i, sig, text = line.split()
@@ -404,7 +420,7 @@ def execute(app, raw, samples, write):
     import secrets
     import hashlib
 
-    entry = "\n\n".join(inspect.getsource(f) for f in (protect, render_movie, worker))
+    entry = "\n\n".join(inspect.getsource(f) for f in (protect, render_movie, send_output, worker))
     password = secrets.token_hex(32).encode("ascii")
     limits = dict(timeout=2100, gpu="L40S", cpu=(6.0, 6.0), memory=(24576, 24576))
     if not samples:

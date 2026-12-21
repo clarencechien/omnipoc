@@ -26,6 +26,8 @@
 
 | 想看什麼 | 影片 | 看片時留意 |
 | --- | --- | --- |
+| 最新六人演出 | [Casting 四段，20.92 秒](kanpai/blender/anime/casting/four.mp4) · [16 個鏡位](kanpai/blender/anime/casting/cuts.jpg) | 看碰杯、敲鍵、舉杯和河岸步態。[把六位演員和設定並排](kanpai/blender/anime/casting/on-film.jpg) |
+| 最新全曲 | [Casting MV，3 分 17.6 秒](kanpai/blender/anime/casting/mv.mp4) | 四段原生 720p 動畫和 32 段圖像分鏡。日文與繁中字幕可開關 |
 | 目前的臉與身型 | [暖簾下的笑聲，5 秒](kanpai/blender/anime/casting/study/five.mp4) · [逐格播放器與重建](kanpai/blender/anime/casting/study/) | 先看腳跟和重心。第 41 格切近景，馬尾先笑，短髮才跟著笑 |
 | 笑容的先後 | [兩人棚拍，4.64 秒](kanpai/blender/anime/casting/reactions.mp4) · [檢查紀錄](kanpai/blender/anime/casting/reactions.json) | 無聲。第 51 格馬尾笑，短髮還在忍。第 76 格看兩人交換表情 |
 | 六人演出 | [Casting 初版的居酒屋，4.64 秒](kanpai/blender/anime/casting/ref/first-cut.mp4) | 原生 1080p，修圓臉型前的第一段。看乾杯時的手腕與視線 |
@@ -34,9 +36,10 @@
 | 關節在什麼位置 | [Atelier 骨架疊圖](kanpai/blender/anime/atelier/bones.mp4) · [同一版四鏡](kanpai/blender/anime/atelier/four.mp4) | 各 20.92 秒。對照肩、肘與手腕如何連起來 |
 | 整首歌的節奏 | [Atelier 全曲，3 分 17.6 秒](kanpai/blender/anime/atelier/mv.mp4) | 4 段 3D 加 32 段圖像分鏡，有歌與雙語字幕 |
 
-GitHub 以 Git LFS 儲存影片。從上面的檔案頁選 **Download raw file** 可以取回 MP4。若已照下方步驟以 `GIT_LFS_SKIP_SMUDGE=1` 下載專案，工作目錄裡的影片一開始只是文字指標。要單獨取回目前的五秒試片或 Atelier 全曲，在專案根目錄執行對應的那一行。
+GitHub 以 Git LFS 儲存影片。從上面的檔案頁選 **Download raw file** 可以取回 MP4。若已照下方步驟以 `GIT_LFS_SKIP_SMUDGE=1` 下載專案，工作目錄裡的影片一開始只是文字指標。要單獨取回 Casting 演出、五秒試片或 Atelier 全曲，在專案根目錄執行對應的那一行。
 
 ```bash
+git lfs pull --include="kanpai/blender/anime/casting/four.mp4,kanpai/blender/anime/casting/mv.mp4" --exclude=""
 git lfs pull --include="kanpai/blender/anime/casting/study/five.mp4" --exclude=""
 git lfs pull --include="kanpai/blender/anime/atelier/mv.mp4" --exclude=""
 ```
@@ -248,6 +251,25 @@ blender -b --factory-startup -t 1 --python-exit-code 1 -P casting/study/stride.p
 用[同一支五秒試片](kanpai/blender/anime/casting/study/)先拍全身和近景各兩格，再另外測第一格的暖機。保留同一套人物、鏡位、取樣上限和髮絲接觸。計時分為建立場景、每格曝光、影片編碼，以及拿到完整檔案的時間。先算暖機後的每格平均，再乘各自的影格數。
 
 這次[五格測試](kanpai/blender/anime/casting/study/pace.json)採用 720p、最多 48 次取樣。兩個人站在居酒屋門口，本機四個執行緒跑完 125 格估計要 3 小時 55 分鐘。單張 L40S 實測 23 分 35 秒，含編碼和回傳 28 分 09 秒。六人圍桌碰杯會多出玻璃反射、衣物和髮絲，還有 CPU 端的處理成本。用[本機試拍指令](kanpai/blender/anime/casting/study/README.md#在自己的電腦上測同一段)可以先測自己的機器，不需要雲端帳號。
+
+### 同一台機器開兩個 Blender 會更快嗎
+
+先查所在工作環境實際拿到的資源。這次 Linux 本機的 `cpu.max` 是 `400000 100000`，代表每 0.1 秒可用 0.4 秒 CPU 時間，等效 4 個核心。兩個 Blender 會共用這個額度。居酒屋單一工作已用到約 13 GiB，整台只有 16 GiB。第二個場景同時載入會讓記憶體吃緊。
+
+這次讓本機用四條執行緒拍居酒屋和六人舉杯，另一邊用 Modal 處理雪夜和辦公室。[分段命令與預算檢查](kanpai/blender/anime/casting/BUILD.md#本機和-modal-分段拍攝)列出每批的起始格。只有通過本機驗證的 MP4 與同名紀錄才計入成片。
+
+| 段落與紀錄 | 交回格數 | GPU | 同格 CPU / GPU 加權秒數 | 逐格加速 | 含傳輸總時間 | 本機全段估算 |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| [雪夜河岸](kanpai/blender/anime/casting/study/offload-30b.json) | 145 / 145 | L40S | 88.915 / 7.491 | 11.87× | 21 分 12 秒 | 3.63 小時 |
+| [辦公室](kanpai/blender/anime/casting/study/offload-19.json) | 116 / 116 | L4 | 112.445 / 35.158 | 3.20× | 86 分 30 秒 | 3.84 小時 |
+
+每個鏡位選一格，用相同的動作與取樣設定各拍一次，按交回的畫面長度加權。表中的秒數含姿勢、髮絲校正、Cycles、降噪與存圖。辦公室的 GPU 工作也讓 CPU 提前計算下一格髮絲，因此倍數反映整套流程。總時間是各次工作從啟動到關閉的合計，包含中途停止的工作，扣除兩次工作之間的空檔。第一台 L4 送回第 1–38 格時，下一批預計來不及在時限前回傳，因此關閉容器。已算出的第 39–42 格隨下一批重算。
+
+[同格對照程式](kanpai/blender/anime/casting/study/matched.py)也記錄縮至 160 × 90 後的平均色差，便於發現構圖、色調或光照差異。八個樣本的 RGB 平均絕對差約為 2.06–3.08 級，量尺為 0–255。本機測的是 PNG，雲端測的是影片解碼畫面，數值也包含壓縮和降噪差異。
+
+[本機完成 262 格](kanpai/blender/anime/casting/quality.json)，各批合計 10.33 小時。其餘 261 格若由本機分批拍攝，依上面的樣本另估 7.47 小時。純本機合計約 17.80 小時。分流後從第一批開拍到最後一批存妥，實際經過 10 小時 20 分，估計縮短約 42%。這裡只計 523 格的拍攝。準備動作、對照測試、剪輯與驗片需另計。
+
+估費時可先用[公開費率](https://modal.com/pricing)乘以每批的執行上限。容器啟動、上傳、場景建立、輸出和回傳都會占用時間。把重試和映像建置一併列入預算，服務用量依工作區實際帳單核對。
 
 ## 重建四鏡
 

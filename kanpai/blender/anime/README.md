@@ -2,6 +2,10 @@
 
 [從零開始做角色與動畫 · Rigify 和 IK 實作](../../../guide.md)
 
+[**四段 3D 演出 · 20.92 秒**](casting/four.mp4) · [**全曲 MV · 3 分 17.6 秒**](casting/mv.mp4) · [16 個鏡位](casting/cuts.jpg) · [六人設定與片中畫面](casting/on-film.jpg)
+
+Casting 版採用修訂後的臉型和身形。四段以 Cycles 原生 720p 拍攝。全曲依原曲位置穿插這四段和 32 段圖像分鏡，含可開關的日文與繁中字幕。選影片頁的 **Download raw file** 可下載 MP4。
+
 [最新臉型和身形 · 五秒有聲試片](casting/study/five.mp4) · [手指與骨架逐格檢視、重建程式](casting/study/) · [前後版笑容比較](casting/smiles.jpg)
 
 [六人新版造型與表演](casting/) · [短髮與馬尾的表情](casting/expression.jpg) · [六人頭像](casting/cast.jpg) · [三視圖](casting/lineup/) · [Blender 擺姿工程](casting/POSING.md) · [重建與檢查](casting/BUILD.md)

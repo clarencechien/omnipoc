@@ -123,6 +123,8 @@ bash casting/make.sh "$work" verify
 
 ### 本機和 Modal 分段拍攝
 
+[分流速度與估費](../../../../guide.md#同一台機器開兩個-blender-會更快嗎) · [辦公室逐批紀錄](study/offload-19.json) · [雪夜逐批紀錄](study/offload-30b.json) · [四段驗證](quality.json) · [全曲驗證](mv.json)
+
 先完成前面的 `prepare` 和 `audit`。四段都用 1280 × 720、25 fps，沿用準備好的動作檔和 [16 個鏡位](timeline.py)。只用本機時，直接執行「完整拍攝與檢查」的命令即可。要分工時，請在兩個終端機使用同一個工作目錄，並確保同一批影格只交給一台機器。
 
 | 段落 | 格數 | 每格 Cycles 取樣 | 快門角度 | 批次起始格 |

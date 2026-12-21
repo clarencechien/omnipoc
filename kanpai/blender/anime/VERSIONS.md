@@ -2,6 +2,8 @@
 
 本次實驗集中在 `codex/kanpai-native720`。最新的[六人三視圖、造型與新骨架](casting/)、[逐指動捕、雙層裁片與女生造型](stitch/)、[真人動捕與六人服裝](mocap/)、[身形與手勢](silhouette/)、[手部、肩頸、身體與服裝](physique/)、[六人頭模、口型與四鏡](company/)、[六人臉部網格、髮流和四鏡連剪](sculpt/)、[前版三視圖建模](turn/)、[參考圖對位](pattern/)、[六人造型與場景](atelier/) 和[原生 720p 初版](native/) 分開保存。
 
+[Casting 四段連剪](casting/four.mp4)為 20.92 秒，含 16 個鏡位。[全曲 MV](casting/mv.mp4)為 3 分 17.6 秒，包含這四段和 32 段圖像分鏡。[同一拍的 Stitch 與 Casting](casting/compare.jpg)和[六位角色與設定稿](casting/on-film.jpg)取自影片實際畫面。
+
 Casting 當前的[五秒有聲試片](casting/study/five.mp4)從全身切到近景，使用最新的臉型與身形。[五秒試片的技術說明](casting/study/)有逐格骨架、碰撞檢查及重建步驟。另保留[改臉前的 1080p 居酒屋演出](casting/ref/first-cut.mp4)和[新舊版笑容對照](casting/smiles.jpg)。
 
 以下 11 個版本已透過 [PR #7](https://github.com/clarencechien/omnipoc/pull/7) 一起合併，點選提交可查看該階段完整的檔案和程式。舊分支名稱留在表中供比對。大型影片及 Blender 工程由 Git LFS 管理。

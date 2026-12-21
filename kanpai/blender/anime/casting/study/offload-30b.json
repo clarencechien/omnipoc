@@ -1,0 +1,237 @@
+{
+  "shot": "30b",
+  "frames": 145,
+  "gpu_frames": 145,
+  "cpu_frames": 0,
+  "cuts": [
+    1,
+    66,
+    105
+  ],
+  "resolution": [
+    1280,
+    720
+  ],
+  "samples": 23,
+  "shutter_degrees": 119.0,
+  "device": "NVIDIA L40S",
+  "cycles": "CUDA",
+  "renderer_sha256": "24ab931334e710695c8061ae4997a705559a83e8237b258f9a866a19c9f095d3",
+  "inputs": {
+    "scene": "54660ff04b4fc2a138454a1cbae11ace4fb362c12417a34bc409b3c4774252cc",
+    "motion": {
+      "30b-Lead": "0474dff157b2d484a5302835b8f6d8cdc5e3f6b7453bb07e7a2fd6acf7298c1f"
+    }
+  },
+  "verified_yuv_sha256": "5715c216e427b5c8820f21e0d2c0d4f2aeef7fd6229fdf11f3e34f5221a252e8",
+  "received_bytes": 4131715,
+  "uploaded_bytes": 39439539,
+  "retransmitted_chunks": 0,
+  "local_wall_s": 1272.415,
+  "delivered_blender_s": 1147.62,
+  "exposures_s": 1111.68,
+  "mean_frame_s": 7.667,
+  "median_frame_s": 7.605,
+  "jobs": [
+    {
+      "device": "NVIDIA L40S",
+      "cycles": "CUDA",
+      "blender": "4.3.2",
+      "requested_starts": [
+        1,
+        37,
+        73,
+        109
+      ],
+      "completed_request": true,
+      "saved": [
+        "30b-001-036",
+        "30b-037-072",
+        "30b-073-108",
+        "30b-109-145"
+      ],
+      "delivered_frames": 145,
+      "extra_rendered_edits": [],
+      "cpu_cores": 6,
+      "ram_gib": 24,
+      "sandbox_timeout_s": 2700,
+      "data_sha256": "5f1cf7ad1ede20d38722a81a1bc201edc82c1079f09c90171eb7690514f8096a",
+      "uploaded_bytes": 39439539,
+      "retransmitted_chunks": 0,
+      "local_wall_s": 1272.415,
+      "blender_wall_s": 1149.05,
+      "remote_work_s": 1259.895
+    }
+  ],
+  "children": [
+    {
+      "name": "30b-001-036",
+      "job": 1,
+      "device": "NVIDIA L40S",
+      "sha256": "a5f74651a8ba289125bbeea9a4bd6d625366f0297397af3467c25549cf493446",
+      "bytes": 1028616,
+      "encoded_wall_s": 329.332,
+      "received_wall_s": 438.949,
+      "blender_s": 315.133
+    },
+    {
+      "name": "30b-037-072",
+      "job": 1,
+      "device": "NVIDIA L40S",
+      "sha256": "b3de29343745bf255ebb8c91091d745f5fad5aa8ebc7140fbd3c53fb7dadcfc4",
+      "bytes": 1034346,
+      "encoded_wall_s": 608.487,
+      "received_wall_s": 718.841,
+      "blender_s": 279.01
+    },
+    {
+      "name": "30b-073-108",
+      "job": 1,
+      "device": "NVIDIA L40S",
+      "sha256": "57438c06c518e337d024f08615f1a9d69808e4d2f979e78b76fd9e51841a9bef",
+      "bytes": 1036097,
+      "encoded_wall_s": 883.408,
+      "received_wall_s": 993.917,
+      "blender_s": 274.953
+    },
+    {
+      "name": "30b-109-145",
+      "job": 1,
+      "device": "NVIDIA L40S",
+      "sha256": "3cd84799cc6ac4453b5ba2dcbc95761d7851a09897b17749bd0a69d501b57cb4",
+      "bytes": 1032656,
+      "encoded_wall_s": 1161.93,
+      "received_wall_s": 1272.108,
+      "blender_s": 278.524
+    }
+  ],
+  "simulation": {
+    "blender": "4.3.2",
+    "adapter": "609f9c1f19b761c47e43832a3b1245d630a090fb57010bec10a283693444e663",
+    "filter": "Compositor OIDN HDR FAST + raw mix + glow",
+    "cloth": {
+      "frames": 150,
+      "patterns": 16,
+      "layers": 2,
+      "particles_per_layer": 6468,
+      "links_per_layer": 34974,
+      "darts": 416,
+      "capsules": 15,
+      "substeps": 3,
+      "iterations": 4,
+      "max_seam_mm": 0.0,
+      "layer_mm": [
+        3.0066,
+        3.0067,
+        4.1621,
+        17.7845
+      ],
+      "outer_motion_mm": [
+        2.532,
+        6.766,
+        18.4
+      ],
+      "pulse_mm": 3.325,
+      "contacts": {
+        "point": 51913,
+        "capsule": 478779,
+        "interlining": 3196656
+      }
+    },
+    "scarf": {
+      "substeps": 5,
+      "iterations": 10,
+      "dynamic_nodes": 792,
+      "self": 57295,
+      "body": 0,
+      "length_m": [
+        [
+          0.6306,
+          0.4123
+        ],
+        [
+          0.6548,
+          0.4387
+        ]
+      ],
+      "tip_range_m": [
+        [
+          0.404,
+          0.175,
+          0.273
+        ],
+        [
+          0.284,
+          0.2,
+          0.238
+        ]
+      ]
+    }
+  },
+  "matched_cpu": {
+    "shot": "30b",
+    "width": 1280,
+    "spp": 23,
+    "shutter": 119.0,
+    "samples": [
+      {
+        "edit": 33,
+        "angle_frames": 65,
+        "cpu_s": 81.811,
+        "gpu_s": 7.423,
+        "speedup": 11.02,
+        "rgb_mae": 2.894,
+        "rgb_p95": 9.0,
+        "mean_rgb_shift": [
+          1.943,
+          1.655,
+          2.001
+        ]
+      },
+      {
+        "edit": 85,
+        "angle_frames": 39,
+        "cpu_s": 102.779,
+        "gpu_s": 7.645,
+        "speedup": 13.44,
+        "rgb_mae": 3.083,
+        "rgb_p95": 8.0,
+        "mean_rgb_shift": [
+          2.019,
+          1.926,
+          2.009
+        ]
+      },
+      {
+        "edit": 125,
+        "angle_frames": 41,
+        "cpu_s": 86.99,
+        "gpu_s": 7.454,
+        "speedup": 11.67,
+        "rgb_mae": 3.014,
+        "rgb_p95": 9.0,
+        "mean_rgb_shift": [
+          1.868,
+          1.628,
+          1.99
+        ]
+      }
+    ],
+    "comparison": "mean absolute RGB difference on area-averaged 160x90, 8-bit range. Local PNG vs delivered H.264",
+    "cpu_elapsed_s": 315.01,
+    "local_startup_and_exit_s": 43.43,
+    "cpu_weighted_frame_s": 88.915,
+    "gpu_weighted_frame_s": 7.491,
+    "frame_speedup_weighted": 11.87,
+    "projected_cpu_exposures_s": 12892.7,
+    "projected_cpu_total_s": 13066.4,
+    "measured_gpu_exposures_s": 1111.7,
+    "renderer_sha256": "24ab931334e710695c8061ae4997a705559a83e8237b258f9a866a19c9f095d3",
+    "inputs": {
+      "scene": "54660ff04b4fc2a138454a1cbae11ace4fb362c12417a34bc409b3c4774252cc",
+      "motion": {
+        "30b-Lead": "0474dff157b2d484a5302835b8f6d8cdc5e3f6b7453bb07e7a2fd6acf7298c1f"
+      }
+    }
+  }
+}

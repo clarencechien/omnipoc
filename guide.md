@@ -20,11 +20,14 @@
 
 先比正面微笑時下眼皮的高度和嘴角的轉折，再看側轉時臉頰有沒有擋住遠側嘴角。最後看大笑時上唇、下顎和眼睛是不是一起動。短髮同事的唇緣仍比設定明顯，馬尾同事的瀏海也能看出較大的髮束。這些差距要回到模型或表情控制裡改，單靠提高算圖採樣數無法修正。
 
+[把設定、棚拍和影片放大到相近的臉部尺寸](kanpai/blender/anime/casting/study/close.jpg)，眼角、唇線和牙齒的差別會比全身圖明顯。再看[抬手時的身形](kanpai/blender/anime/casting/study/standing.jpg)。短髮和馬尾各自從棚拍到影片都沿用原本的角色尺寸，但站位、肩胛反應與頭部轉角會影響身形的讀法。[四個瞬間的表情與視線](kanpai/blender/anime/casting/study/exchange.jpg)顯示並排站著時兩人如何看向對方。三維視線方向和觀眾從銀幕感受到的視線可能有落差。
+
 ### 先看哪些影片
 
 | 想看什麼 | 影片 | 看片時留意 |
 | --- | --- | --- |
 | 目前的臉與身型 | [暖簾下的笑聲，5 秒](kanpai/blender/anime/casting/study/five.mp4) · [逐格播放器與重建](kanpai/blender/anime/casting/study/) | 先看腳跟和重心。第 41 格切近景，馬尾先笑，短髮才跟著笑 |
+| 笑容的先後 | [兩人棚拍，4.64 秒](kanpai/blender/anime/casting/reactions.mp4) · [檢查紀錄](kanpai/blender/anime/casting/reactions.json) | 無聲。第 51 格馬尾笑，短髮還在忍。第 76 格看兩人交換表情 |
 | 六人演出 | [Casting 初版的居酒屋，4.64 秒](kanpai/blender/anime/casting/ref/first-cut.mp4) | 原生 1080p，修圓臉型前的第一段。看乾杯時的手腕與視線 |
 | 身體和道具接觸 | [Stitch 四鏡，20.92 秒](kanpai/blender/anime/stitch/four.mp4) | 有聲。看舉杯、打字和雪地走路時的重心 |
 | 主角的頭形 | [早期轉面與表情，6 秒](kanpai/blender/anime/sculpt/turntable.mp4) | 無聲。看從正面到側面時，嘴角和下巴有沒有跟著變 |

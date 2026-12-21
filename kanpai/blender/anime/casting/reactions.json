@@ -1,0 +1,46 @@
+{
+  "filename": "reactions.mp4",
+  "sha256": "504fd974101a90ca5fd19422b5ac6c7d4c1d98ab7982a19170e418e929d15884",
+  "frames": 116,
+  "fps": 25,
+  "seconds": 4.64,
+  "width": 1280,
+  "height": 720,
+  "audio": false,
+  "spp": 20,
+  "shutter": 104,
+  "players": {
+    "Bob": {
+      "frames": 116,
+      "strands": 9985,
+      "segment_pairs": 48689143,
+      "remaining_pairs_over_1um": 0,
+      "max_residual_um": 0.0,
+      "catchlight_samples": 464,
+      "catchlight_intersections": 0,
+      "eyelid_samples": 232,
+      "lid_intersections": 0,
+      "lip_gap_min_mm": 0.184943,
+      "open_eye_frames": 77,
+      "min_pupil_margin_mm": 5.83966,
+      "min_frame_difference": 0.7155,
+      "peak_change_frame": 68
+    },
+    "Pony": {
+      "frames": 116,
+      "strands": 11214,
+      "segment_pairs": 64675972,
+      "remaining_pairs_over_1um": 0,
+      "max_residual_um": 0.0,
+      "catchlight_samples": 464,
+      "catchlight_intersections": 0,
+      "eyelid_samples": 232,
+      "lid_intersections": 0,
+      "lip_gap_min_mm": 0.214307,
+      "open_eye_frames": 75,
+      "min_pupil_margin_mm": 4.97787,
+      "min_frame_difference": 1.1291,
+      "peak_change_frame": 45
+    }
+  }
+}

@@ -2,7 +2,11 @@
 
 [從零開始做角色與動畫 · Rigify 和 IK 實作](../../../../guide.md)
 
+[暖簾下的笑聲 · 5 秒 MP4](study/five.mp4) · [逐格看骨架和手指](study/) · [下載 Blender 動畫工程](study/five.blend) · [試拍檢查報告](study/five.json)
+
 [新舊笑容對照](smiles.jpg) · [兩位女生的表情](expression.jpg) · [六人頭像](cast.jpg) · [六人等比例全身](lineup/height.jpg) · [正側背面](lineup/) · [互動對照](review.html) · [Blender 擺姿工程](POSING.md) · [建置與驗證](BUILD.md) · [素材與技術來源](SOURCES.md)
+
+[五秒試片](study/five.mp4)從兩位女生的全身開始，1.60 秒時切到近景。先看馬尾同事抬左手，等短髮同事忍不住也笑出來。兩人用同一組攝影機拍攝，測試從站姿到臉部的銜接。影片檔案頁可按 **Download raw file** 下載。
 
 這一版把六個人從臉到鞋子重新做在同一套三維座標裡。先看短髮與馬尾兩位同事的表情。每組上排是新增的 [GPT Image 表情設定](ref/expressions.png)，下排是各自同一套網格在 Blender 裡轉頭、眨眼、抬起臉頰和張嘴的結果。檢查時可以特別看眼瞼有沒有跟著笑、嘴角如何轉進側臉，以及額前髮絲有沒有黏在一起。
 

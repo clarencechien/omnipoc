@@ -25,6 +25,152 @@ from tracking import CLIP
 from study.duet import N, PLAYERS, Portrait, performance
 
 
+class Release(unittest.TestCase):
+    def test_song_splices(self):
+        from study.song import edit_list, LENGTH, CHAPTERS, BOUNDS
+
+        edits = list(edit_list("board", "render"))
+        self.assertEqual(len(edits), len(CHAPTERS))
+        source, destination, take = [], [], []
+        for name, offset, count, tick in edits:
+            self.assertGreater(count, 0)
+            destination.extend(range(tick, tick + count))
+            if name == "board":
+                self.assertEqual(offset, tick)
+            else:
+                source.extend(range(offset, offset + count))
+                take.extend(range(tick, tick + count))
+        self.assertEqual(destination, list(range(LENGTH)))
+        self.assertEqual(source, list(range(TOTAL)))
+        self.assertEqual(take, [n for start, end in BOUNDS.values() for n in range(start, end)])
+        self.assertEqual(
+            [s for _, _, _, s in edits], [0, 1422, 1538, 2469, 2585, 4271, 4417, 4707, 4852]
+        )
+
+    def test_projected_joints(self):
+        from study.project_five import validate
+
+        data = (D / "study" / "five_pose.js").read_text(encoding="utf-8")
+        poses = json.loads(data.removeprefix("window.kanpaiTake=").strip().removesuffix(";"))
+        validate(poses)
+        coords = np.array(poses["frames"])[:40, 1, poses["bones"].index("Wrist.L"), 1]
+        self.assertGreater(np.ptp(coords), 100)
+        with self.assertRaises(ValueError):
+            validate(dict(poses, wide=41))
+        with self.assertRaises(ValueError):
+            validate(dict(poses, frames=poses["frames"][1:]))
+        with self.assertRaises(ValueError):
+            validate(dict(poses, bones=poses["bones"][::-1]))
+        finger = poses["frames"][48][1][poses["bones"].index("Finger.4.2.L")]
+        finger[0] += 2
+        with self.assertRaisesRegex(ValueError, "Disconnected"):
+            validate(poses)
+        finger[0] = float("nan")
+        with self.assertRaises(ValueError):
+            validate(poses)
+
+    def test_stream_repair(self):
+        import base64
+        import hashlib
+        import os
+        import zipfile
+        import io
+        from types import SimpleNamespace
+        from contextlib import ExitStack
+
+        with ExitStack() as stack:
+            stack.enter_context(mock.patch.dict(os.environ))
+            stack.enter_context(mock.patch.dict(sys.modules, {"modal": SimpleNamespace()}))
+            from study.modal_five import receive, package
+
+            packed = package()
+            self.assertEqual(packed, package())
+            with zipfile.ZipFile(io.BytesIO(packed)) as source:
+                self.assertIsNone(source.testzip())
+                self.assertIn("contact.py", source.namelist())
+                self.assertIn("study/five.py", source.namelist())
+                for k in source.namelist():
+                    self.assertIn(Path(k).suffix, (".py", ".cpp", ".npz"))
+                    self.assertNotIn("..", Path(k).parts)
+                    self.assertFalse(Path(k).is_absolute())
+
+        def packet(i, block):
+            sig = hashlib.sha256(block).hexdigest()[:24]
+            return f"CHUNK {i} {sig} " + base64.b64encode(block).decode() + "\n"
+
+        a, b, c = b"a" * 1440, b"b" * 1440, b"c" * 41
+        lines = [
+            packet(0, a),
+            "CHUNK 1",
+            packet(2, c),
+            packet(1, b)[:-4] + "bad\n",
+            "CHUNK 1 invalid ###\n",
+            "CHECK 0 3 0\n",
+            packet(1, b),
+            packet(1, b),
+            "CHECK 0 3 1\n",
+            'REPORT {"delivered":"checksum"}\n',
+        ]
+        sb = SimpleNamespace(stdout=lines, stdin=mock.Mock())
+        records = []
+        data, sig = receive(sb, records.append)
+        self.assertEqual(data, a + b + c)
+        self.assertEqual(sig, "checksum")
+        self.assertEqual([r["missing"] for r in records[:-1]], [1, 0])
+        self.assertEqual(
+            [json.loads(c.args[0]) for c in sb.stdin.write.call_args_list], [[0, 0, [1]], [0, 1, []]]
+        )
+
+    def test_study_log(self):
+        from study.check_five import ledger
+        from deliver import digest
+
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "test.mp4"
+            src.write_bytes(b"picture")
+            sig = digest(src)
+            gpu = [
+                {"app_id": "private", "samples": 48},
+                {"payload": "bundle"},
+                {"device": "L40S", "backend": "CUDA", "version": "4.3.2"},
+                {"ready": True, "samples": 48, "elapsed": 45.2},
+            ]
+            gpu.extend(
+                dict(actor=a, side=s, elbow_deg=[20, 90], wrist_deg=20, slip_mm=0)
+                for a in PLAYERS
+                for s in (".L", ".R")
+            )
+            for a in PLAYERS:
+                h = dict(locks=100, strands=8000, points=200000, rest_after=0)
+                gpu.append(dict(setup=f"GUIDES five-{a} 3.1 {json.dumps(h)}"))
+            frames = [
+                dict(frame=f, pairs=72830, residual=0, seconds=4 if f <= 40 else 5)
+                for f in range(1, 126)
+            ]
+            end = [
+                dict(job_s=650, render_s=640, sha256=sig, size=7),
+                dict(delivered=sig),
+                dict(stopped=True, wall_s=770),
+            ]
+            public = ledger(gpu + frames + end, src)
+            self.assertNotIn("private", json.dumps(public))
+            self.assertEqual(public["seconds"]["wide_excluding_first"], 4.0)
+            self.assertEqual(public["seconds"]["close"], 5.0)
+            self.assertEqual(public["strand_pairs"], 125 * 72830)
+            for bad in (
+                gpu + frames[:-1] + end,
+                gpu + frames + frames[-1:] + end,
+                gpu + frames + end[:-1],
+                gpu + [dict(frames[0], pairs=0)] + frames[1:] + end,
+                gpu + frames + [dict(end[0], size=77)] + end[1:],
+            ):
+                with self.assertRaises(ValueError):
+                    ledger(bad, src)
+            src.write_bytes(b"changed")
+            with self.assertRaises(ValueError):
+                ledger(gpu + frames + end, src)
+
+
 class Reaction(unittest.TestCase):
     def test_foreground_groom_updates(self):
         from threading import get_ident

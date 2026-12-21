@@ -1,0 +1,196 @@
+{
+  "movie": {
+    "file_sha256": "e52d5f05bb4b6ce7212a0603ca1201a73da0a316a6dfa4ebc64a6174d9295a4e",
+    "bytes": 2677085,
+    "frames": 125,
+    "seconds": 5.0,
+    "fps": 25,
+    "resolution": [
+      1280,
+      720
+    ],
+    "starts": [
+      1,
+      41
+    ],
+    "audio_rms_dbfs": [
+      -18.703,
+      -18.927
+    ],
+    "ordered_frame_digest": "282d61bc6b79cc945bba8d55e091d09597e752150130d18ca4fcb3ad7c80988a",
+    "biggest_change_outside_cut": 7.153
+  },
+  "production": {
+    "device": "NVIDIA L40S",
+    "backend": "CUDA",
+    "blender": "4.3.2",
+    "adaptive_max_spp": 48,
+    "input_bundle_sha256": "4a4f3031c0e32ddd081ab874bf3f3ef4266d61eafd2dc4636a14a6f430e9f025",
+    "seconds": {
+      "setup": 65.94,
+      "first": 24.478,
+      "wide_excluding_first": 10.487,
+      "close": 10.748,
+      "blender": 1414.972,
+      "through_encode": 1417.867,
+      "total_wall": 1688.518
+    },
+    "joints": {
+      "Bob.L": {
+        "elbow_deg": [
+          31.66,
+          65.77
+        ],
+        "wrist_deg": 15.56,
+        "slip_mm": 0.0
+      },
+      "Bob.R": {
+        "elbow_deg": [
+          24.3,
+          29.28
+        ],
+        "wrist_deg": 9.48,
+        "slip_mm": 0.0
+      },
+      "Pony.L": {
+        "elbow_deg": [
+          39.85,
+          122.38
+        ],
+        "wrist_deg": 11.53,
+        "slip_mm": 0.0
+      },
+      "Pony.R": {
+        "elbow_deg": [
+          16.56,
+          18.31
+        ],
+        "wrist_deg": 9.22,
+        "slip_mm": 0.03324
+      }
+    },
+    "hair": {
+      "Bob": {
+        "locks": 417,
+        "strands": 9985,
+        "points": 392925,
+        "rest_after": 0
+      },
+      "Pony": {
+        "locks": 444,
+        "strands": 11214,
+        "points": 519684,
+        "rest_after": 0
+      }
+    },
+    "strand_pairs": 122157700,
+    "residual_over_1um": 0,
+    "load_2s": {
+      "gpu_observations": 707,
+      "active_observations": 92,
+      "peak_load": 100,
+      "peak_used_mib": 4264
+    }
+  },
+  "surfaces": {
+    "actors": {
+      "Bob": {
+        "frames": 125,
+        "checks": {
+          "Arm.L / self": 125,
+          "Arm.R / self": 125,
+          "Arm.L / Arm.R": 125,
+          "Arm.L / Gathered blouse": 125,
+          "Arm.R / Gathered blouse": 125,
+          "Arm.L / Bound neckline": 125,
+          "Arm.R / Bound neckline": 125,
+          "Arm.L / Lantern.R": 125,
+          "Arm.R / Lantern.R": 125,
+          "Arm.L / Smocked cuff.R": 125,
+          "Arm.R / Smocked cuff.R": 125,
+          "Arm.L / Cuff return.R": 125,
+          "Arm.R / Cuff return.R": 125,
+          "Arm.L / Lantern.L": 125,
+          "Arm.R / Lantern.L": 125,
+          "Arm.L / Smocked cuff.L": 125,
+          "Arm.R / Smocked cuff.L": 125,
+          "Arm.L / Cuff return.L": 125,
+          "Arm.R / Cuff return.L": 125,
+          "Arm.L / Eight gore skirt": 125,
+          "Arm.R / Eight gore skirt": 125,
+          "Arm.L / Leather belt": 125,
+          "Arm.R / Leather belt": 125
+        },
+        "intersections": {},
+        "sole_to_deck_mm": {
+          "Arch": [
+            0.3035,
+            0.3042
+          ],
+          "Arch.001": [
+            0.3028,
+            0.3044
+          ],
+          "Top lift": [
+            0.2392,
+            0.24
+          ],
+          "Top lift.001": [
+            0.2385,
+            0.2401
+          ]
+        }
+      },
+      "Pony": {
+        "frames": 125,
+        "checks": {
+          "Arm.L / self": 125,
+          "Arm.R / self": 125,
+          "Arm.L / Arm.R": 125,
+          "Arm.L / Cardigan": 125,
+          "Arm.R / Cardigan": 125,
+          "Arm.L / Bound neckline": 125,
+          "Arm.R / Bound neckline": 125,
+          "Arm.L / Button stand": 125,
+          "Arm.R / Button stand": 125,
+          "Arm.L / Bunched sleeve.R": 125,
+          "Arm.R / Bunched sleeve.R": 125,
+          "Arm.L / Smocked cuff.R": 125,
+          "Arm.R / Smocked cuff.R": 125,
+          "Arm.L / Cuff return.R": 125,
+          "Arm.R / Cuff return.R": 125,
+          "Arm.L / Bunched sleeve.L": 125,
+          "Arm.R / Bunched sleeve.L": 125,
+          "Arm.L / Smocked cuff.L": 125,
+          "Arm.R / Smocked cuff.L": 125,
+          "Arm.L / Cuff return.L": 125,
+          "Arm.R / Cuff return.L": 125,
+          "Arm.L / Trousers": 125,
+          "Arm.R / Trousers": 125,
+          "Arm.L / Leather belt": 125,
+          "Arm.R / Leather belt": 125
+        },
+        "intersections": {},
+        "sole_to_deck_mm": {
+          "Outsole.L": [
+            0.5403,
+            0.5412
+          ],
+          "Outsole.R": [
+            0.5387,
+            0.573
+          ],
+          "Stacked heel": [
+            0.2376,
+            0.2719
+          ],
+          "Stacked heel.001": [
+            0.2392,
+            0.2401
+          ]
+        }
+      }
+    },
+    "between_arm_x_min_mm": 35.6929
+  }
+}

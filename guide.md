@@ -24,17 +24,27 @@
 
 | 想看什麼 | 影片 | 看片時留意 |
 | --- | --- | --- |
+| 目前的臉與身型 | [暖簾下的笑聲，5 秒](kanpai/blender/anime/casting/study/five.mp4) · [逐格播放器與重建](kanpai/blender/anime/casting/study/) | 先看腳跟和重心。第 41 格切近景，馬尾先笑，短髮才跟著笑 |
 | 六人演出 | [Casting 初版的居酒屋，4.64 秒](kanpai/blender/anime/casting/ref/first-cut.mp4) | 原生 1080p，修圓臉型前的第一段。看乾杯時的手腕與視線 |
 | 身體和道具接觸 | [Stitch 四鏡，20.92 秒](kanpai/blender/anime/stitch/four.mp4) | 有聲。看舉杯、打字和雪地走路時的重心 |
 | 主角的頭形 | [早期轉面與表情，6 秒](kanpai/blender/anime/sculpt/turntable.mp4) | 無聲。看從正面到側面時，嘴角和下巴有沒有跟著變 |
 | 關節在什麼位置 | [Atelier 骨架疊圖](kanpai/blender/anime/atelier/bones.mp4) · [同一版四鏡](kanpai/blender/anime/atelier/four.mp4) | 各 20.92 秒。對照肩、肘與手腕如何連起來 |
 | 整首歌的節奏 | [Atelier 全曲，3 分 17.6 秒](kanpai/blender/anime/atelier/mv.mp4) | 4 段 3D 加 32 段圖像分鏡，有歌與雙語字幕 |
 
-GitHub 以 Git LFS 儲存影片。從上面的檔案頁選 **Download raw file** 可以取回 MP4。若已照下方步驟以 `GIT_LFS_SKIP_SMUDGE=1` 下載專案，工作目錄裡的影片一開始只是文字指標。想單獨取回 Atelier 全曲，可在專案根目錄執行以下命令。
+GitHub 以 Git LFS 儲存影片。從上面的檔案頁選 **Download raw file** 可以取回 MP4。若已照下方步驟以 `GIT_LFS_SKIP_SMUDGE=1` 下載專案，工作目錄裡的影片一開始只是文字指標。要單獨取回目前的五秒試片或 Atelier 全曲，在專案根目錄執行對應的那一行。
 
 ```bash
+git lfs pull --include="kanpai/blender/anime/casting/study/five.mp4" --exclude=""
 git lfs pull --include="kanpai/blender/anime/atelier/mv.mp4" --exclude=""
 ```
+
+### 手腕已經到位，還要檢查什麼
+
+[五秒試片](kanpai/blender/anime/casting/study/)的第一次排練，腕骨和指節都有接上，手背卻會擦進裙子。開場第 1–12 格，短髮同事的右手碰到了裙襬上半部。馬尾同事的左前臂在第 26–107 格也有部分穿進捲袖。只檢查腕部目標會漏掉這兩個問題。可以下載[修正後的 Blender 工程](kanpai/blender/anime/casting/study/five.blend)，按照[時間軸標記](kanpai/blender/anime/casting/study/STAGE.md)逐格看。
+
+1. 先改[手腕路徑](kanpai/blender/anime/casting/study/five.py)。按照重心和抬手的幅度，給短髮的右手最多 24 mm 的側向空間，讓手掌從裙子外面經過。抬高手腕一點，保持肘部微彎。
+2. 讓馬尾抬手時的前臂稍微往前，捲袖使用[既有的表面接觸修正](kanpai/blender/anime/casting/contact.py)，在加上布料厚度前替前臂留出空間。
+3. 用 [Blender 的實際表面](kanpai/blender/anime/casting/study/inspect_five.py)逐格測手、袖子和衣片。這次 125 格、48 組配對共 6,000 次[檢查](kanpai/blender/anime/casting/study/five.json)都通過。最後打開[檢視器](kanpai/blender/anime/casting/study/five_player.html)看 1.00 秒的抬手弧線和 2.04 秒的袖口，關掉骨架再看一次。
 
 ## 左手練習
 

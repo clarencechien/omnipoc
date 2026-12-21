@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>暖簾下的笑聲 ｜ 乾杯クエスト</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#fff7e9;--dim:#c4b7a5;--gold:#ffd987;--line:#4b3f36;--panel:#28211e;--cyan:#89fff3;--rose:#ffdd83}
+body{margin:0;background:#161312;color:var(--ink);font-family:system-ui,"Noto Sans CJK TC","PingFang TC",sans-serif}
+main{max-width:1056px;padding:clamp(12px,3vw,36px);margin:0 auto}
+header,.row,.controls,.mode,.group,footer{display:flex;flex-wrap:wrap;align-items:center}
+header,.row,footer{justify-content:space-between;gap:12px}
+header{padding-bottom:18px}
+.eyebrow{font-size:11px;letter-spacing:.14em;font-weight:600;text-transform:uppercase;color:var(--gold)}
+h1{font-weight:600;margin:5px 0 0;line-height:1.25;font-size:clamp(22px,3.2vw,32px)}
+button,a,select{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:9px;min-height:42px;padding:8px 13px;background:var(--panel);font-size:14px;line-height:1.3;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:7px}
+button:hover,a:hover,select:hover{border-color:#b3a083}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button[aria-pressed=true],#play{color:#201914;background:var(--gold);border-color:var(--gold);font-weight:600}
+button:disabled{opacity:.38;cursor:default}
+summary{cursor:pointer}
+svg{height:18px;width:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0b0a09;isolation:isolate;border-radius:12px}
+#crop,video,canvas{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:top left}
+canvas{pointer-events:none}
+.group,.mode,.controls{gap:7px}
+.mode,.row{font-size:14px}
+.mode{padding-top:16px}
+.controls{margin-top:12px;justify-content:space-between}
+#frame,#time{font:500 14px/1.5 ui-monospace,"SFMono-Regular",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+#frame{color:var(--gold)}
+#time{color:var(--dim)}
+.framebar{position:relative;display:grid;margin-top:7px}
+.framebar:after{content:"";position:absolute;top:7px;height:22px;width:1px;left:32.25%;background:var(--dim);pointer-events:none}
+input[type=range]{width:100%;margin:0;display:block;min-width:0;height:36px;accent-color:var(--gold);cursor:ew-resize}
+#play{min-width:77px}
+#memory{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 17px;border-bottom:1px solid var(--line)}
+#memory button{background:none;border-color:transparent;color:var(--dim);padding:7px 10px}
+#memory button:hover,#memory button[aria-current=true]{color:var(--ink);border-color:var(--line);background:var(--panel)}
+#memory b{font:inherit;color:var(--gold);font-variant-numeric:tabular-nums}
+#memory b:before{content:"";display:inline-block;width:6px;height:6px;background:currentColor;border-radius:50%;margin-right:7px;vertical-align:2px}
+#memory button[aria-current=true] b:before{box-shadow:0 0 0 3px #ffd98729}
+.key{font-size:13px;color:var(--dim);display:flex;align-items:center;gap:14px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:13px;height:3px;background:var(--cyan);display:inline-block;border-radius:3px}
+.key span:last-child i{background:var(--rose)}
+.note{font-size:13px;margin:13px 0 0;color:var(--dim);line-height:1.65}
+#info{font-size:14px;color:var(--ink)}
+[hidden]{display:none!important}
+#error{margin-top:12px;padding:12px;color:var(--gold);border:1px solid var(--line)}
+@media(max-width:590px){
+main{padding:14px 10px}
+header{padding-bottom:11px}
+button,a,select{min-height:44px;padding-inline:10px}
+#memory button{padding-inline:6px;font-size:13px}
+#memory{gap:3px}
+#time,#frame{font-size:13px}
+#speed{max-width:84px}
+#download{font-size:13px}
+#info{order:-1;width:100%}
+.mode{gap:6px}
+.eyebrow{letter-spacing:.08em}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="eyebrow">Kanpai Quest　/　動畫試鏡</div><h1>暖簾下的笑聲</h1></div>
+<a id="download" download="kanpai-casting-five.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>存下 MP4</a>
+</header>
+<div class="stage">
+  <div id="crop">
+    <video id="movie" playsinline preload="auto" src="five.mp4" aria-label="短髮與馬尾同事在居酒屋門外相視而笑，背景播放乾杯副歌"></video>
+    <canvas id="bones" width="1280" height="720" aria-hidden="true"></canvas>
+  </div>
+</div>
+<div id="error" role="alert" hidden></div>
+<div class="controls">
+  <div class="group">
+    <button type="button" id="play">播放</button>
+    <button type="button" id="prev" aria-label="上一格"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M18 5 8 12l10 7Z"/></svg></button>
+    <button type="button" id="next" aria-label="下一格"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M6 5l10 7-10 7Z"/></svg></button>
+    <select id="speed" aria-label="播放速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">¼ 速度</option></select>
+  </div>
+  <div class="group"><span id="frame"></span><span id="time"></span></div>
+</div>
+<div class="framebar"><input type="range" id="scrub" min="1" max="125" step="1" value="1" aria-label="影格"></div>
+<div id="memory" aria-label="動作節點">
+  <button type="button" data-frame="1"><b>001</b>全身</button>
+  <button type="button" data-frame="26"><b>026</b>轉身抬手</button>
+  <button type="button" data-frame="41"><b>041</b>雙人近景</button>
+  <button type="button" data-frame="52"><b>052</b>馬尾先笑</button>
+  <button type="button" data-frame="79"><b>079</b>短髮回應</button>
+  <button type="button" data-frame="118"><b>118</b>收住笑意</button>
+</div>
+<div class="row">
+  <div class="mode" role="group" aria-label="顯示方式">
+    <button type="button" id="rig" aria-pressed="true">骨架</button>
+    <button type="button" id="fingers" aria-pressed="true">手指</button>
+    <button type="button" id="trace" aria-pressed="false">手腕軌跡</button>
+    <button type="button" id="zoom" aria-pressed="false">放大馬尾左手</button>
+  </div>
+  <div class="mode key"><span><i></i>身體</span><span><i></i>掌指</span></div>
+</div>
+<footer>
+  <p id="info" class="note">骨架取自 Blender 逐格計算的關節位置，會透視顯示被衣服和身體遮住的骨頭。下載的影片保留原畫。</p>
+  <span class="note">1280 × 720　/　25 fps　/　5 秒</span>
+</footer>
+</main>
+<script src="five_pose.js"></script>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  const v=$('movie'), c=$('bones'), ctx=c.getContext('2d'), slider=$('scrub');
+  const {bones,frames,wide}=window.kanpaiTake;
+  const wrist=bones.indexOf('Wrist.L'), middle=bones.indexOf('Finger.3.1.L');
+  const marks=[...document.querySelectorAll('[data-frame]')];
+  const on=k=>$(k).getAttribute('aria-pressed')==='true';
+  const fps=25, total=frames.length;
+  let f=1, jump=0, zoom=1;
+  const tint=getComputedStyle(document.documentElement);
+  const cyan=tint.getPropertyValue('--cyan').trim(), gold=tint.getPropertyValue('--rose').trim();
+  const clamp=(x,min,max)=>Math.min(max,Math.max(min,x));
+  $('download').href=v.src;
+  function fail(){
+    $('error').hidden=false;
+    $('error').textContent='無法播放。請用支援 H.264 的瀏覽器開啟完整的離線檔，或直接存下 MP4。';
+  }
+  v.addEventListener('error',fail);
+  if(v.error)fail();
+  function path(points,color,width,dots=0,alpha=1){
+    ctx.save();
+    ctx.globalAlpha=alpha;
+    ctx.lineJoin='round';ctx.lineCap='round';
+    for(const under of [true,false]){
+      ctx.strokeStyle=ctx.fillStyle=under?'rgba(35,19,16,.76)':color;
+      ctx.lineWidth=(width+(under?2.26:0))/Math.sqrt(zoom);
+      ctx.beginPath();
+      for(const p of points){
+        ctx.moveTo(p[0],p[1]);ctx.lineTo(p[2],p[3]);
+      }
+      ctx.stroke();
+      if(dots){
+        ctx.beginPath();
+        const r=(dots+(under?1.4:0))/Math.sqrt(zoom);
+        for(const p of points)for(let k=0;k<4;k+=2){
+          ctx.moveTo(p[k]+r,p[k+1]);ctx.arc(p[k],p[k+1],r,0,Math.PI*2);
+        }
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+  function draw(n){
+    f=clamp(n,1,total);
+    const poses=frames[f-1], near=f>wide;
+    slider.value=String(f);
+    $('frame').textContent=String(f).padStart(3,'0')+' / 125';
+    $('time').textContent=((f-1)/fps).toFixed(2)+' s';
+    $('prev').disabled=f===1;
+    $('next').disabled=f===total;
+    marks.forEach((btn,i)=>btn.setAttribute('aria-current',String(f>=+btn.dataset.frame && (!marks[i+1]||f<+marks[i+1].dataset.frame))));
+    zoom=on('zoom')?(near?2.16:3.21):1;
+    const hand=poses[1][middle], x=clamp(640-zoom*hand[0],1280*(1-zoom),0), y=clamp(360-zoom*hand[1],720*(1-zoom),0);
+    $('crop').style.transform='translate('+x/12.8+'%,'+y/7.2+'%) scale('+zoom+')';
+    ctx.clearRect(0,0,1280,720);
+    for(let k=0;k<poses.length;k++){
+      const pose=poses[k];
+      if(on('trace')){
+        const start=Math.max(near?wide+1:1,f-14);
+        for(let j=start;j<f;j++){
+          const a=frames[j-1][k][wrist],b=frames[j][k][wrist];
+          path([[a[0],a[1],b[0],b[1]]],gold,3,0,(j-start+1)/15);
+        }
+      }
+      if(on('rig'))path(pose.filter((s,i)=>!bones[i].startsWith('Finger')&&bones[i]!=='Skull'&&!bones[i].startsWith('Wrist')),cyan,near?4:3.1,near?5.3:4.4);
+      if(on('fingers'))path(pose.filter((s,i)=>bones[i].startsWith('Finger')||bones[i].startsWith('Wrist')),gold,near?2.8:1.65,near?3.4:1.83);
+    }
+  }
+  function at(time){
+    return clamp(1+Math.floor((time+.00001)*fps),1,total);
+  }
+  function seek(n){
+    v.pause();
+    jump=clamp(n,1,total);
+    v.currentTime=(jump-1+.08)/fps;
+    draw(jump);
+  }
+  function toggle(){
+    if(v.paused){
+      if(f===total)seek(1);
+      jump=0;
+      v.play().catch(e=>{if(e.name!=='AbortError')fail()});
+    }else v.pause();
+  }
+  const supports='requestVideoFrameCallback' in v;
+  function track(t,data){
+    if(!jump && !v.seeking && !v.paused)draw(at(data.mediaTime));
+    v.requestVideoFrameCallback(track);
+  }
+  if(supports)v.requestVideoFrameCallback(track);
+  else v.addEventListener('timeupdate',()=>{if(!jump&&!v.seeking&&!v.paused)draw(at(v.currentTime))});
+  v.addEventListener('seeked',()=>{if(v.paused){draw(jump||at(v.currentTime));jump=0}});
+  v.addEventListener('play',()=>{$('play').textContent='暫停'});
+  v.addEventListener('pause',()=>{
+    $('play').textContent='播放';
+    if(!jump&&!v.seeking&&!v.ended)draw(at(v.currentTime));
+  });
+  v.addEventListener('ended',()=>draw(total));
+  $('play').addEventListener('click',toggle);
+  $('prev').addEventListener('click',()=>seek(f-1));
+  $('next').addEventListener('click',()=>seek(f+1));
+  $('speed').addEventListener('change',()=>{v.playbackRate=+$('speed').value});
+  slider.addEventListener('input',()=>seek(+slider.value));
+  slider.addEventListener('change',()=>seek(+slider.value));
+  for(const button of marks) button.addEventListener('click',()=>seek(+button.dataset.frame));
+  for(const key of ['rig','fingers','trace','zoom'])$(key).addEventListener('click',()=>{
+    $(key).setAttribute('aria-pressed',String(!on(key)));
+    if(key==='zoom'&&on('zoom')&&f>=104)seek(52);
+    draw(f);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,button,a'))return;
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();seek(f+(e.key==='ArrowRight'?1:-1))}
+    if(e.code==='Space'){e.preventDefault();toggle()}
+  });
+  draw(1);
+})();
+</script>
+</body>
+</html>

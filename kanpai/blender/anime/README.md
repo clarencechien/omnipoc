@@ -2,6 +2,8 @@
 
 [從零開始做角色與動畫 · Rigify 和 IK 實作](../../../guide.md)
 
+[最新臉型和身形 · 五秒有聲試片](casting/study/five.mp4) · [手指與骨架逐格檢視、重建程式](casting/study/) · [前後版笑容比較](casting/smiles.jpg)
+
 [六人新版造型與表演](casting/) · [短髮與馬尾的表情](casting/expression.jpg) · [六人頭像](casting/cast.jpg) · [三視圖](casting/lineup/) · [Blender 擺姿工程](casting/POSING.md) · [重建與檢查](casting/BUILD.md)
 
 前版　[逐指動捕與雙層裁片 · 四鏡有聲影片](stitch/four.mp4) · [兩位女生與設計稿](stitch/design.jpg) · [六人棚拍](stitch/wardrobe.jpg) · [同步對照](stitch/compare.mp4) · [手掌與指節](stitch/hands.jpg) · [平面裁片](stitch/patterns.png) · [動捕來源與重建](stitch/README.md)

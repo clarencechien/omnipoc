@@ -4,6 +4,8 @@
 
 [從零開始做角色與動畫 · Rigify 和 IK 實作](guide.md)
 
+[最新臉型和身形 · 五秒有聲試片](kanpai/blender/anime/casting/study/five.mp4) · [手指與骨架逐格檢視、重建程式](kanpai/blender/anime/casting/study/) · [前後版笑容比較](kanpai/blender/anime/casting/smiles.jpg)
+
 [六人新版造型與表演](kanpai/blender/anime/casting/) · [短髮與馬尾的表情](kanpai/blender/anime/casting/expression.jpg) · [六人頭像](kanpai/blender/anime/casting/cast.jpg) · [三視圖](kanpai/blender/anime/casting/lineup/) · [Blender 擺姿工程](kanpai/blender/anime/casting/POSING.md) · [重建與檢查](kanpai/blender/anime/casting/BUILD.md)
 
 前版　[逐指動捕與雙層裁片 · 四鏡有聲影片](kanpai/blender/anime/stitch/four.mp4) · [兩位女生與設計稿](kanpai/blender/anime/stitch/design.jpg) · [六人棚拍](kanpai/blender/anime/stitch/wardrobe.jpg) · [同步對照](kanpai/blender/anime/stitch/compare.mp4) · [手掌與指節](kanpai/blender/anime/stitch/hands.jpg) · [平面裁片](kanpai/blender/anime/stitch/patterns.png) · [動捕來源與重建](kanpai/blender/anime/stitch/README.md)

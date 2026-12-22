@@ -701,7 +701,7 @@ def sip(w, shot):
     if quiet:
         lift = 1.0 - sweep(u, -0.226, 0.357)
         turn = sweep(u, 0.13, 0.696)
-        swallow = pulse(u, -0.112, -0.016, 0.098, 0.212)
+        swallow = u * 0.0
         drink = u * 0.0
         tilt = drink
     else:
@@ -711,13 +711,17 @@ def sip(w, shot):
         drink = pulse(u, 0.215, 0.276, 0.391, 0.457)
         tilt = pulse(u, 0.213, 0.341, 0.363, 0.447)
     sigh = pulse(u, 0.471, 0.586, 0.642, 0.788)
+    # At the window the eyes go first. Let the ribcage follow the head
+    # as he turns past the guest sitting on the right.
+    chest = 46.21 * sweep(u, 0.184, 0.749) if quiet else 33.62 * turn
+    glance = 71.2 if quiet else 52.58
     t.sway(
-        33.62 * turn - 4.23 * drink,
+        chest - 4.23 * drink,
         1.74 + 4.1 * lift - 4.11 * tilt - 5.28 * sigh,
         -1.623 * np.sin(2.3 * n) - 2.54 * turn,
     )
     t.head(
-        -6.4 * lift + 52.58 * turn + 4.737 * sigh,
+        -6.4 * lift + glance * turn + 4.737 * sigh,
         -5.0 + 14.63 * tilt + 11.316 * turn + 5.32 * swallow + 1.326 * np.sin(3.146 * n),
         -3.11 * drink + 4.31 * turn,
         0.137,
@@ -742,6 +746,11 @@ def sip(w, shot):
         + 0.309 * sweep(u, 0.527 if not quiet else 0.085, 0.752 if not quiet else 0.347),
     )
     park(t, 1)
+    if quiet:
+        # Continue the empty-handed gesture at the end of the watch shot.
+        park(t, -1)
+        t.vocal = 0.633
+        return t
     # Lip edge measured from ring 16 of the pursed vowel. Align the nearest
     # point on the inner bevel, rather than aiming the wrist at the mouth.
     lip = t.at("Skull", 1) + mul(t.R["Skull"], [0.0, -0.1379, -0.0812])
@@ -757,9 +766,9 @@ def sip(w, shot):
     pos = center - mul(post, [0.1202, 0.0, 0.0])
     t.amber(-1, pos, post, [-0.719, 0.228, -0.663])
     t.beer = point(t.world @ t.props[".R"], [0.1202, 0.0, 0.0])
-    t.swallow = sweep(u, 0.32, 0.465) if not quiet else np.ones_like(u)
+    t.swallow = sweep(u, 0.32, 0.465)
     t.lip_error = length(
         t.beer + mul(t.world[:, :3, :3] @ r, [0.0, 0.0539, 0.0889]) - point(t.world, lip)
     )
-    t.vocal = 0.633 if quiet else 0.858 * (1.0 - pulse(u, 0.139, 0.197, 0.485, 0.562))
+    t.vocal = 0.858 * (1.0 - pulse(u, 0.139, 0.197, 0.485, 0.562))
     return t

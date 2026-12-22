@@ -14,7 +14,7 @@ import numpy as np
 
 D = Path(__file__).resolve().parent
 sys.path[:0] = list(map(str, (D, D.parent, D.parent / "study")))
-from score import LENGTH, CASTING
+from score import LENGTH, CASTING, FPS
 from joints import angle, length, T, point, unit
 from handpose import STEIN_RADIUS, post_size
 import celebrate as c
@@ -164,6 +164,29 @@ def sightlines(takes, report):
         }
 
 
+def window_turn(takes):
+    """Project the nose direction at the other actor's X in the final second.
+
+    A positive depth runs past the neighbour toward the window. This is a
+    staging check on the head rotation, independent of the animated pupils.
+    """
+    lead = takes["Lead"]
+    front = -(lead.world[:, :3, :3] @ lead.R["Skull"])[:, :, 1]
+    a = lead.world_at("Skull", 1)
+    b = takes["Senior"].world_at("Skull", 1)
+    section = slice(-FPS, None)
+    ray = front[section]
+    if np.any(ray[:, 0] <= 0):
+        raise ValueError("Window lies on the other side of this turn")
+    distance = (b[section, 0] - a[section, 0]) / ray[:, 0]
+    depth = a[section, 1] + distance * ray[:, 1] - b[section, 1]
+    return dict(
+        frames_checked=len(depth),
+        min_depth_past_senior_mm=round(float(depth.min() * 1000), 1),
+        end_yaw_degrees=round(float(np.rad2deg(np.arctan2(ray[-1, 0], -ray[-1, 1]))), 2),
+    )
+
+
 def rehearse(w, dest, shots):
     report = defaultdict(dict)
     for shot in shots:
@@ -176,6 +199,8 @@ def rehearse(w, dest, shots):
                 takes[t.who] = t
             if shot == "21":
                 sightlines(takes, report[shot])
+            if shot == "28c":
+                report[shot]["Lead"]["window_turn"] = window_turn(takes)
             if shot == "30a":
                 t = takes["Bob"]
                 # The wooden step extends 575 mm out from the shoji at X=2.70 m.
@@ -190,6 +215,8 @@ def rehearse(w, dest, shots):
         for name, r in report[shot].items():
             if r.get("foreground_cup", {}).get("check_frames"):
                 print("REVIEW", shot, name, "cup", r["foreground_cup"], flush=True)
+            if "window_turn" in r and r["window_turn"]["min_depth_past_senior_mm"] < 180:
+                print("REVIEW", shot, name, "turn", r["window_turn"], flush=True)
             if r.get("minimum_foot_joint_to_step_mm", 200.0) < 100.0:
                 print("REVIEW", shot, name, "foot joint near step", flush=True)
             turn = max(r["peaks"].values(), key=lambda x: x["degrees"])

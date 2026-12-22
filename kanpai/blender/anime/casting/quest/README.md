@@ -270,3 +270,11 @@ blender -b --factory-startup --python-exit-code 1 -P inspect_service.py -- "$wor
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P inspect_watch.py -- "$work" "$work/watch.json"
 ```
+
+### 視線越過鄰座
+
+[![第 28c 鏡從正面轉向夜景的六格試拍](window.jpg)](window.jpg)
+
+第 28c 鏡要拍出[分鏡稿](../../../../results/gpt-image/frames/28c.png)裡回頭望向窗外的瞬間。第一輪試拍只轉到側臉，看起來像在對右邊的前輩說話。現在先動眼睛，再轉頭，胸口稍晚跟上。[角色動作](celebrate.py)讓兩隻手都留在桌邊，接續上一鏡放下手錶的姿勢。[攝影機](party.py)從正面近景退開，等主角轉過去，觀眾就能看見兩側同事和窗外的燈。
+
+[排演檢查](rehearse.py)把主角頭部的朝向延伸到前輩所在的橫向位置。最後一秒的 25 格，這條線每格都從前輩頭部中心後方至少 32.4 公分處通過。這個數值只檢查頭部方向，眼珠轉向和實際構圖另看試拍。

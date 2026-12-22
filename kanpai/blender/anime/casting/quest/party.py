@@ -137,9 +137,9 @@ class Party:
             self.mugs = BIRTHDAY_MUGS
         else:
             raise ValueError(shot)
-        drink = shot in ("13", "28c")
+        drink = shot == "13"
         hero = self.players.add(
-            lead, detail=1.0 if drink or shot in ("12", "28b") else 0.916, drinks=drink
+            lead, detail=1.0 if shot in ("12", "13", "28b", "28c") else 0.916, drinks=drink
         )
         if shot in ("12", "28b"):
             self.effects.append(wristwatch(self.drivers, lead, hero))
@@ -309,15 +309,26 @@ class Party:
                     4.345,
                     (0.0, 0.672, 1.205),
                 )
-            else:
-                # Cross on his eyeline into the cooler reflected light.
-                v = (i - 141) / 106.0 if shot == "13" else u
+            elif shot == "13":
+                v = (i - 141) / 106.0
                 point_camera(
                     cam,
                     (-0.174 - 0.308 * v, -1.111 + 0.527 * v, 1.351 + 0.022 * v),
                     (0.061 + 0.054 * v, 0.797, 1.224 + 0.034 * v),
                     66.2 - 2.37 * v,
                     4.39,
+                    self.head["Lead"][i - 1],
+                )
+            else:
+                # Let the two neighbours frame the window behind the lead.
+                # Preserve a little space between his glasses and the city.
+                v = ease(u, -0.082, 0.87)
+                point_camera(
+                    cam,
+                    (-0.211 + 0.05 * v, -0.859 - 0.557 * v, 1.335 + 0.026 * v),
+                    (-0.01 + 0.053 * v, 0.803, 1.247 - 0.009 * v),
+                    68.0 - 8.75 * v,
+                    3.74,
                     self.head["Lead"][i - 1],
                 )
 

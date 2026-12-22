@@ -291,6 +291,17 @@ bash casting/make.sh "$work" still 28d 112
 
 例如只想看第 28d 鏡的可編輯動畫，準備好動作後執行 `bash casting/make.sh "$work" export 28d`。大幅改模型時請另用新的工作目錄，並依[重新擬合與製版](kanpai/blender/anime/casting/BUILD.md#重新擬合與製版)重建受影響的資料。
 
+## 從四鏡接成全曲
+
+[Quest 的 36 鏡流程](kanpai/blender/anime/casting/quest/)把原曲的分鏡時間、骨架動作、影片算圖和剪輯分開。可以在同一個工作目錄沿用已準備好的 18 組動作與關節表。要重拍一隻手時，先找出它在影片裡哪一格、掌心應該接觸什麼、攝影機從哪裡看。
+
+1. **鎖拍點。** [時間表](kanpai/blender/anime/casting/quest/score.py)先用每秒 25 格將原曲切成連續區間，區間尾點歸下一鏡。每鏡的局部格號從 1 開始。這樣第 21 鏡第 51 格對應全曲第 2,760 格，分開算也能剪回同一拍。
+2. **重用動作，重算接觸。** 第 30a 鏡的五個人用[同一段走路動作](kanpai/blender/anime/casting/quest/gait.py)錯開步點。按各自的腿長重新求膝關節和腳踝，另排回頭、揮手和前進方向。最後檢查鞋跟與門檻之間還有沒有空隙。
+3. **換到觀眾的位置。** 第 21 鏡時，每個人單獨舉杯都沒問題，合在一起看，前排杯子剛好遮住後排的眼睛。先調站位和鏡頭，再把杯心與頭部投影到同一個畫面，找距離最近的幾格檢查。下圖同一排是同一格，左邊是原始站位，右邊是調整後的排演。
+4. **算完一小段就驗片。** [分段工具](kanpai/blender/anime/casting/quest/spool.py)每批最多 48 格。收回後檢查格號、雜湊、實際解碼內容與畫面變化。[剪輯工具](kanpai/blender/anime/casting/quest/edit.py)對照每格解碼像素、歌曲音訊封包與字幕。最後以[接點檢查](kanpai/blender/anime/casting/quest/continuity.py)找出急變、停格或單格閃動，人工查看前後幾格。先保留已驗收影片和檢查檔，再決定哪些中間圖可以清理。
+
+[![第 21 鏡的第 51 與 63 格，前排酒杯與後排的臉](kanpai/blender/anime/casting/quest/framing.jpg)](kanpai/blender/anime/casting/quest/framing.jpg)
+
 ## 資源可以怎麼重用
 
 - **直接用工具**　Rigify 練習呼叫 Blender 隨附的產生器。[Rigify 四肢控制](https://github.com/blender/blender/blob/v4.3.2/scripts/addons_core/rigify/rigs/limbs/limb_rigs.py)可讀到 IK、FK 和拉伸的處理。專案裡的擺姿骨架另用 Blender 原生約束，製片時用自己的雙骨求解。

@@ -1,10 +1,12 @@
 # omnipoc
 
-## 乾杯クエスト｜四鏡 3D 動畫
+## 乾杯クエスト｜全曲 3D 製作
+
+[**36 鏡全曲 3D 製作中**](kanpai/blender/anime/casting/quest/) · [四天混合算圖排程](kanpai/blender/anime/casting/quest/#排程與驗收) · [舉杯前後站位對照](kanpai/blender/anime/casting/quest/framing.jpg)
 
 [從零開始做角色與動畫 · Rigify 和 IK 實作](guide.md)
 
-[**四段 3D 演出 · 20.92 秒**](kanpai/blender/anime/casting/four.mp4) · [**全曲 MV · 3 分 17.6 秒**](kanpai/blender/anime/casting/mv.mp4) · [16 個鏡位](kanpai/blender/anime/casting/cuts.jpg) · [六人設定與片中畫面](kanpai/blender/anime/casting/on-film.jpg)
+[**四段 3D 演出 · 20.92 秒**](kanpai/blender/anime/casting/four.mp4) · [**四鏡加圖像分鏡的全曲版 · 3 分 17.6 秒**](kanpai/blender/anime/casting/mv.mp4) · [16 個鏡位](kanpai/blender/anime/casting/cuts.jpg) · [六人設定與片中畫面](kanpai/blender/anime/casting/on-film.jpg)
 
 Casting 版採用修訂後的臉型和身形。四段以 Cycles 原生 720p 拍攝。全曲依原曲位置穿插這四段和 32 段圖像分鏡，含可開關的日文與繁中字幕。選影片頁的 **Download raw file** 可下載 MP4。
 

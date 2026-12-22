@@ -53,12 +53,31 @@ def assets(shot,work):
     elif shot=='04':
         sources+=['players','workplace']
         take('19','Lead')
+    elif shot=="16":
+        sources+=["players","workplace","line","commute","gestures","celebrate"]
+        take("28d","Lead")
+    elif shot=="15":
+        sources+=["players","workplace","clinic","gestures"]
+        take("19","Lead","Senior")
+    elif shot in ('09','10','12','13','26','27','28b','28c'):
+        sources+=['players','dining','celebrate','party','gestures']
+        take('11','Junior','Senior')
+        if shot=='09':take('28d','Lead')
+        else:
+            if shot in ('10','26','27'):sources.append('confection')
+            take('11','Lead')
+            if shot=='27':take('11','Bob','Pony')
+            if shot=='10':take('28d','Host')
+        layout('11')
     elif shot=='03':
         sources+=['players','dining']
         take('11','Bob','Pony','Junior','Senior','Host')
         layout('11')
     else:
         raise ValueError('No pack list for '+shot)
+    if 'players' in sources:
+        sources+=['vowels']
+        files['anime/casting/quest/vowels.json']=D/'vowels.json'
     for name in sources:
         files['anime/casting/quest/'+name+'.py']=D/(name+'.py')
     for name in ('voice.py','stitch/tracking.py','stitch/fingers.npy'):

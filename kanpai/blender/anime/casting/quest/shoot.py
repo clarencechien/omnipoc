@@ -8,6 +8,15 @@ from score import LENGTH, CASTING, BOUNDS
 from studio import shoot
 
 def make(shot,work,preview=False):
+    if shot=="16":
+        from line import RushHour
+        return RushHour(shot,work,preview)
+    if shot=="15":
+        from clinic import Clinic
+        return Clinic(shot,work,preview)
+    if shot in ('09','10','12','13','26','27','28b','28c'):
+        from party import Party
+        return Party(shot,work,preview)
     if shot=='25':
         from counter import Sake
         return Sake(shot,work,preview)

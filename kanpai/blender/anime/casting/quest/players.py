@@ -79,6 +79,7 @@ class Performance(Take):
             if k!='Pelvis':self.place(k,self.R[k])
         self.solve_log={}
         self.free_hands=set()
+        self.vocal=0.
 
     def locate(self,p,heading=0):
         self.world=np.broadcast_to(rigid(zr(deg(heading)),p),(self.F,4,4)).copy()
@@ -98,7 +99,8 @@ class Performance(Take):
     def acting(self,**channels):
         for name,a in channels.items():
             if name not in self.controls:raise KeyError(name)
-            self.controls[name]=np.broadcast_to(a,(self.F,)).astype(float).copy()
+            low=-1. if name in ('brows','look_up','look_x','asym') else 0.
+            self.controls[name]=np.clip(np.broadcast_to(a,(self.F,)).astype(float),low,1.)
 
     def sway(self,yaw=0,pitch=0,roll=0,offset=None):
         a,b,c=[deg(np.broadcast_to(x,(self.F,))) for x in (yaw,pitch,roll)]
@@ -229,7 +231,11 @@ class Troupe:
         from performer import bake,check
         from drape import costume
         from wisp import Hair
+        if np.any(t.vocal):
+            from vowels import perform
+            perform(t,t.vocal)
         t.audit()
+        if hasattr(t,'singing'):t.diagnostics['singing']=t.singing
         then=time.monotonic()
         a=Actor(t.who,detail=0 if self.preview else detail,shot='30b' if winter else t.shot)
         if sleeve:

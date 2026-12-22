@@ -88,4 +88,5 @@ def steady(work,shot='06',who='Lead'):
     origin=vec(.026*w,-.304-.088*strain-.019*wobble,z+.218+.038*strain+.026*w)
     rotation=zr(deg(3.3*np.sin(1.76*t.phase)))@xr(deg(-5.62-2.41*w))@yr(deg(7.1*w+1.47*np.cos(t.phase*3)))
     support(t,origin,rotation)
+    if shot=="06":t.vocal=.71+.164*recover
     return t

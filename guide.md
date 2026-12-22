@@ -327,6 +327,8 @@ bash casting/make.sh "$work" still 28d 112
 
 ### 怎麼分辨是哪一項起作用
 
+[看兩人各七次同機位渲染的局部對照](kanpai/blender/anime/casting/quest/lab/isolation.png)。在這兩個原生 720p 近景裡，**先調眨眼、手指和笑容**。charbaby 最適合拿設定稿核對身形，再看抬手後上衣是否跟著動。Mesh2Hair 只讓髮區的 RGB 通道平均改變不到 1 階（滿刻度 255）。這兩格若仍覺得像假髮，先調髮根、分線與大髮束，等輪廓滿意後再加細髮。[量測方式與限制](kanpai/blender/anime/casting/quest/lab/README.md#每次只開一項)
+
 [每次只開一項](kanpai/blender/anime/casting/quest/lab/README.md#每次只開一項)，比只看整組修改前後更容易決定要用哪套工具。短髮同事第 36 格，單開 Handcraft 就讓拇指與食指兩根指骨的末端距離從 65.5 增至 84.0 毫米，腕骨沒移動。單開 Humanoit 會讓她在這格閉眼，下顎開度仍是 0.36。張嘴笑到 0.67 是另外調整的表情。這兩個數字是 0 到 1 的控制器數值。
 
 可對照[兩人逐項測試結果](kanpai/blender/anime/casting/quest/lab/controls.json)。排練時先試 `--only humanoit` 和 `--only handcraft`，等眨眼、手勢和切鏡時機確定，再用 `--only charbaby`、`--only mesh2hair` 比對上衣外形與頭髮高光。若只需要一個眨眼，能保留已對準歌詞的嘴形。

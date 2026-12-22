@@ -1,0 +1,66 @@
+{
+  "panel_sha256": "1de640a8560118b44db2bad97cab5985bd938c849e5d9692eec09d9897dedf00",
+  "width": 288,
+  "height": 224,
+  "levels": 256,
+  "actors": {
+    "Bob": {
+      "frame": 36,
+      "regions": {
+        "humanoit": {
+          "mean_absolute_rgb": 5.76373,
+          "peak_channel": 215
+        },
+        "laugh": {
+          "mean_absolute_rgb": 4.09578,
+          "peak_channel": 196
+        },
+        "handcraft": {
+          "mean_absolute_rgb": 9.18409,
+          "peak_channel": 230
+        },
+        "mesh2hair": {
+          "mean_absolute_rgb": 0.3797,
+          "peak_channel": 25
+        },
+        "charbaby": {
+          "mean_absolute_rgb": 3.48173,
+          "peak_channel": 131
+        },
+        "takes": {
+          "mean_absolute_rgb": 9.15746,
+          "peak_channel": 222
+        }
+      }
+    },
+    "Pony": {
+      "frame": 61,
+      "regions": {
+        "humanoit": {
+          "mean_absolute_rgb": 4.00891,
+          "peak_channel": 223
+        },
+        "laugh": {
+          "mean_absolute_rgb": 2.4584,
+          "peak_channel": 171
+        },
+        "handcraft": {
+          "mean_absolute_rgb": 14.58655,
+          "peak_channel": 244
+        },
+        "mesh2hair": {
+          "mean_absolute_rgb": 0.44588,
+          "peak_channel": 36
+        },
+        "charbaby": {
+          "mean_absolute_rgb": 8.77264,
+          "peak_channel": 215
+        },
+        "takes": {
+          "mean_absolute_rgb": 5.2293,
+          "peak_channel": 227
+        }
+      }
+    }
+  }
+}

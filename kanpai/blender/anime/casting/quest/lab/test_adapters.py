@@ -127,6 +127,18 @@ class AdapterTest(unittest.TestCase):
                 v = np.frombuffer(buf, "<i2").astype(float).reshape(clip["n"], 5, 3, 3)
                 self.assertLess(np.max(abs(np.linalg.norm(v, axis=3) - 32767)), 1)
 
+    def test_published_crops(self):
+        from isolate import measure, PEAKS
+
+        folder = Path(__file__).resolve().parent
+        report = measure(folder / "isolation.png", list(PEAKS))
+        self.assertEqual(report, json.loads((folder / "isolation.json").read_bytes()))
+        for k, actor in report["actors"].items():
+            self.assertEqual(actor["frame"], PEAKS[k][0])
+            for row in actor["regions"].values():
+                self.assertGreater(row["mean_absolute_rgb"], 0)
+                self.assertLessEqual(row["peak_channel"], 255)
+
     def test_control_isolation(self):
         from isolate import PEAKS, LOOKS
 

@@ -109,6 +109,33 @@ def graph(people):
     return ";".join(filters)
 
 
+def measure(panel, people):
+    """Compare the published, unscaled RGB patches. No motion or aesthetic score."""
+    import numpy as np
+    from PIL import Image
+
+    with Image.open(panel) as im:
+        width = PAD + len(people) * (DX * 2 + 26) - 8
+        height = TOP + DY * len(LOOKS) + 48
+        if im.format != "PNG" or im.mode != "RGB" or im.size != (width, height):
+            raise ValueError("Expected the original PNG, without scaling or colour conversion")
+        pixels = np.asarray(im, dtype=np.int16)
+    report = dict(panel_sha256=digest(panel), width=WIDTH, height=HEIGHT, levels=256, actors={})
+    for group, who in enumerate(people):
+        x = PAD + group * (DX * 2 + 26)
+        regions = {}
+        for j, mode in enumerate(LOOKS):
+            y = TOP + DY * j
+            patch = pixels[y : y + HEIGHT]
+            delta = np.abs(patch[:, x : x + WIDTH] - patch[:, x + DX : x + DX + WIDTH])
+            regions[mode] = dict(
+                mean_absolute_rgb=round(float(delta.mean()), 5),
+                peak_channel=int(delta.max()),
+            )
+        report["actors"][who] = dict(frame=PEAKS[who][0], regions=regions)
+    return report
+
+
 def sheet(root, dest, people):
     if dest.exists() or dest.suffix != ".png":
         raise ValueError("Choose a new PNG name")
@@ -131,4 +158,6 @@ if __name__ == "__main__":
     p.add_argument("dest", type=Path)
     p.add_argument("--who", choices=PEAKS, help="Show just one actor")
     opts = p.parse_args()
-    sheet(opts.study, opts.dest, [opts.who] if opts.who else list(PEAKS))
+    people = [opts.who] if opts.who else list(PEAKS)
+    sheet(opts.study, opts.dest, people)
+    print(json.dumps(measure(opts.dest, people), indent=2))

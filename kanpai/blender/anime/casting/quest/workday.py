@@ -57,7 +57,9 @@ def lead_in(w):
     fall=sweep(u,.598,.872)
     tip=cross(tip,t.at('Arm.R')+vec(-.078,-.159,-.494),fall)
     axis=unit(vec(.732-.529*fall,-.651+.161*fall,.17-.513*down+.472*rel-.926*fall))
-    axis[:,2]+=.135*pulse(u,.266,.337,.392,.447)
+    axis[:,2]+=.19*pulse(u,.043,.201,.376,.437)
+    axis[:,2]+=.118*pulse(u,.251,.295,.392,.447)
+    axis[:,1]+=.091*pulse(u,.081,.177,.36,.438)
     axis=unit(cross(axis,np.array([.94,-.45835,-.22562]),pulse(u,.319,.438,.56,.736)))
     loose=1.-pulse(u,-.061,.077,.286,.412)-pulse(u,.369,.495,.566,.713)
     pos,B=pinch(t,-1,tip,axis,loose,-12.+7.7*rel,[-.779,.219,-.613],19.67*over,
@@ -174,7 +176,9 @@ def sortie(w,who):
         reach=pulse(r,-.031,.097,.143,.29)+pulse(r,.238,.299,.319,.441)
         shake=np.sin(r*26.+t.index*.123)
         wrist=sh+vec(.027*a-.043*shake,-.244-.144*reach,.027+.118*reach+.051*shake)
-        wrist[:,1]=np.maximum(wrist[:,1],-.366)
+        # Keep the smaller arm within its reach cone.
+        depth=.338 if who=='Pony' else .366
+        wrist[:,1]=np.maximum(wrist[:,1],-depth)
         dest=point(t.world,wrist)
         if a==s:
             t.board_reach=dest

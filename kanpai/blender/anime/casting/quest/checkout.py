@@ -4,7 +4,6 @@ from art import dress
 from location import load
 from players import Troupe
 from finale import till
-from joints import T
 
 
 def register(s):

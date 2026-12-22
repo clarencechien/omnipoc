@@ -160,6 +160,6 @@ class Washroom:
         self.players.pose(i)
         self.strand.goto(i-1)
         pos=self.t.world_at('Skull',1)[i-1]
-        point_camera(self.cam,(-.11,-1.322,1.622),(.0,.162,1.583),55.41,5.76,
+        point_camera(self.cam,(-.11,-1.322,1.622),(.0,.162,1.601),54.6,5.76,
                      lerp(pos,self.t.tip[i-1],.574*self.t.read[i-1]))
     def close(self):self.players.close()

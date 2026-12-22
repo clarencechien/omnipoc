@@ -90,3 +90,37 @@ def steady(work,shot='06',who='Lead'):
     support(t,origin,rotation)
     if shot=="06":t.vocal=.71+.164*recover
     return t
+
+
+def homeward(w,name):
+    """Stagger both footfalls and eye lines after the group leaves the restaurant."""
+    j=('Junior','Pony','Lead','Senior','Bob').index(name)
+    phase=(.017,.166,.094,.296,.396)[j]
+    rate=(.486,.509,.48,.478,.511)[j]
+    t=walk(w,'30a',name,lambda u:phase+rate*u)
+    u=t.u
+    start=[(-.011,1.312,.008),(.525,.591,.01),(1.071,.013,.011),
+           (.867,-.77,.008),(2.291,-.82,.013)][j]
+    heading=(-155.1,-152.3,-148.7,-155.7,-154.9)[j]
+    travel(t,start,heading)
+    lift=pulse(u,-.119,.371,.554,1.113)
+    smile=sweep(u,.126,.569)
+    home=name=='Lead'
+    tail=name=='Bob'
+    backward=1. if tail else (-.44 if home else .37)
+    look=lift*backward
+    t.sway(look*19.1,2.17-3.28*smile,2.1*np.sin(t.phase)+2.*look)
+    t.head(look*46.9+(9.,-8.,8.,14.,5.)[j],1.751+4.2*smile+2.4*np.cos(t.phase),
+           5.234*look-2.81*np.sin(t.phase),.221)
+    t.acting(press=.019,jaw=.232+.157*np.sin(t.t*8.16+j)+.163*smile,smile=.562+.284*smile,
+             blink=blink(u,.061+.049*j,.631+.067*j,width=.034),cheek=.349+.181*smile,
+             brows=.181+.139*np.cos(t.phase),round=.135+.061*np.cos(t.phase),asym=.111*np.sin(t.phase),
+             look_x=.09+.314*look,look_up=.111*smile-.084*np.cos(t.phase))
+    if tail:
+        a=.68+.32*np.cos(t.t*11.41)
+        sh=t.at('Arm.L')
+        here=sh+vec(.131+.079*a,-.204-.047*np.cos(t.phase),.197+.04*np.sin(t.phase*1.31))
+        t.solve_arm(1,here,amount=.532+.468*lift,open_hand=True,
+                    direction=vec(-.327+.846*a,-.127,.939),roll=32.+13.*a,pole=[.616,.29,-.608],
+                    twirl=-25.*lift,arc=.167,shoulder=yr(-.188*lift))
+    return t

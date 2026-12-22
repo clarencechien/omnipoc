@@ -47,7 +47,7 @@ def silver(w):
     tips=(t.at('Finger.1.3.L',1)+t.at('Finger.2.3.L',1))*.5
     t.tip=point(t.world,tips)
     t.base=point(t.world,hair+mul(t.R['Skull'],[-.023,.026,-.016]))
-    t.catch=near
+    t.catch=sweep(u,.267,.331)
     t.out=heard
     t.read=eye
     return t

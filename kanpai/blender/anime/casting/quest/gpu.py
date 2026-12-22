@@ -53,6 +53,10 @@ def assets(shot,work):
     elif shot=='04':
         sources+=['players','workplace']
         take('19','Lead')
+    elif shot=="30a":
+        sources+=["players","doorway","alley","gait"]
+        take("28d","Junior","Bob","Pony","Senior")
+        take("30b","Lead")
     elif shot=="29a":
         sources+=["players","checkout","finale","gestures","celebrate"]
         take("28d","Lead","Junior","Bob","Pony","Host")

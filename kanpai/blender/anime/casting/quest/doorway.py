@@ -74,3 +74,27 @@ class Arrival(Alley):
             point_camera(self.cam,c,p,43.-6*a,3.71,lerp((2.28,-.122,1.88),h,ease(a,.39,.96)))
     def close(self):
         self.players.close()
+
+
+class Farewell(Alley):
+    def __init__(self,shot,work,preview=False):
+        from gait import homeward
+        super().__init__(shot)
+        self.players=Troupe(self.s,work,preview)
+        for name in ['Junior','Pony','Lead','Senior','Bob']:
+            t=homeward(work,name)
+            self.players.add(t,detail=.734 if name=='Lead' else .549,winter=name=='Lead')
+        lamp(self.s,'Street lamp',(-1.436,-2.614,2.791),(.381,.374,1.32),184.,2.42,(1.,.698,.48))
+        lamp(self.s,'Sky',(-1.37,3.31,3.54),(.134,.227,.734),113.,1.921,(.556,.661,1.))
+        lamp(self.s,'Light from the bar',(2.17,.141,2.294),(.173,.221,1.21),151.,(1.444,1.025),(1.,.48,.21))
+        if preview:
+            self.s.render.use_simplify=True
+            self.s.render.simplify_subdivision_render=1
+    def goto(self,i,u):
+        super().goto(i,u)
+        self.players.pose(i)
+        for o,sign in self.sliders:o.delta_location.y=-.782*sign*(1.-ease(u,.13,.642))
+        c=lerp((-2.082,-2.858,1.232),(-2.16,-1.604,1.061),u)
+        f=lerp((1.012,.087,.96),(-.462,2.579,.914),u)
+        point_camera(self.cam,c,f,29.61-.473*u,6.041,f+[0.,0.,.386])
+    def close(self):self.players.close()

@@ -8,6 +8,13 @@ from dining import head_pos,pour
 import celebrate as cast
 
 
+def clear_reverse(s):
+    """A demountable wall behind the dining table, retained in glossy reflections."""
+    for ob in s.objects:
+        if ob.type=='MESH' and ob.name.startswith(('Banquette |','Night streets |','Lights outside |','Sill lights |')):
+            ob.visible_camera=False
+
+
 def uchiwa():
     root=blank('Bamboo and washi | house fan')
     p=Parts()
@@ -82,6 +89,7 @@ class Party:
         self.lead=lead
         self.new=set(s.objects)-self.old
         self.art=dress(s,self)
+        if shot=="27":clear_reverse(s)
         self.head={k:head_pos(a.take) for k,a in self.actors.items()}
         for x,y,a in self.mugs:pour((x,y,.817),a)
         if shot in ('10','26','27'):
@@ -134,7 +142,7 @@ class Party:
             point_camera(cam,(-.192+.352*v,-2.374+.751*v,1.383-.293*v),(.0,.633,1.101+.012*v),
                          51.2+5.4*v,5.52,(.0,.624,1.201))
         if shot=='27':
-            cam.data.clip_start=1.18
+            cam.data.clip_start=1.89
             point_camera(cam,(-.37+.69*u,-3.416-.221*u,1.753+.251*u),(.0,.073,1.049),36.4-1.3*u,
                          6.63,(0.,.49,1.1))
 
@@ -263,7 +271,6 @@ class Confetti:
             self.items.append((mesh,x,y,z,shapes,v,az,tumble,t0))
     def pose(self,i):
         t=(i-1)/25.
-        count=0
         for obj,x,y,z,sc,vel,az,tumble,t0 in self.items:
             age=np.maximum(0.,t-t0)
             d=age*vel
@@ -294,10 +301,22 @@ class Chorus:
             self.players.add(t,detail=.817 if actor=='Lead' else (.47 if actor=='Host' else .578))
         self.new=set(s.objects)-self.old
         self.art=dress(s,self)
+        clear_reverse(s)
         if shot=='21':
             for ob in self.old:
                 if set_name(ob)=='Stool' and abs(ob.location.x)<1.151:
                     for o in [ob,*ob.children_recursive]:o.hide_render=True
+            # Raise the central pendant out of the hero's silhouette.
+            # Hold its cable end against the ceiling while shortening it.
+            for ob in s.objects:
+                if not ob.name.startswith('Paper lanterns |'):continue
+                vs=ob.data.vertices
+                co=np.empty((len(vs),3),'f')
+                vs.foreach_get('co',co.ravel())
+                center=(np.abs(co[:,0]-.038)<.61)&(co[:,1]>1.35)&(co[:,2]<3.2)
+                co[center,2]+=.347
+                setco(vs,co)
+                ob.data.update()
             self.stream=Confetti()
         self.hero=self.actors['Lead'].take.world_at('Skull',1)
         s.cycles.max_bounces=5
@@ -316,14 +335,14 @@ class Chorus:
             self.stream.pose(i)
             up=ease(u,.119,.21)-ease(u,.286,.426)
             if i<=97:
-                cam.data.clip_start=1.274
+                cam.data.clip_start=1.986
                 point_camera(cam,(-.23+.411*u,-3.677-.142*up,1.681-.371*up),
                           (0.,.531,1.389+.118*up),38.62-1.51*up,8.7,(0.,.217,1.541))
             elif i<=142:
                 cam.data.clip_start=.743
                 point_camera(cam,(-.231,-1.169,1.463),hero+[-.021,-.083,-.041],50.23,5.2,hero)
             else:
-                cam.data.clip_start=1.27
+                cam.data.clip_start=1.974
                 v=(i-143)/82.
                 point_camera(cam,(.817-1.173*v,-3.591-.213*v,1.371+.796*v),(.014,.268,1.38),
                              37.31+2.613*v,7.8,(.0,.586,1.451))
@@ -333,11 +352,11 @@ class Chorus:
                 # on the five glass rims as the palms arrive.
                 v=ease(i,1.,46.)
                 cam.data.clip_start=.089
-                point_camera(cam,(-.144+.19*v,-.966+.176*v,1.236-.153*v),(.0,.02,1.029),
-                             41.3+7.29*v,6.7,(.0,.063,1.022))
+                point_camera(cam,(-.119+.171*v,-1.032+.146*v,1.183-.099*v),(.0,.02,1.103-.03*v),
+                             34.17+5.1*v,6.7,(.0,.063,1.022))
             else:
                 v=(i-49.)/68.
-                cam.data.clip_start=1.235
-                point_camera(cam,(.484-.626*v,-3.539-.091*v,1.789+.471*v),(.0,.163,1.104),
+                cam.data.clip_start=1.813
+                point_camera(cam,(.164-.326*v,-3.539-.091*v,2.086+.276*v),(.0,.163,1.104),
                              40.39+1.67*v,7.51,(0.,.351,1.201))
     def close(self):self.players.close()

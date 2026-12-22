@@ -104,11 +104,12 @@ def applaud(t,weight,rate=2.36,phase=0.,hold=False):
     near=.034+.103*open_
     for s in (-1,1):
         p=focus+vec(0.,.015*s,-.073+.012*s+.019*open_)
-        rest=t.at('Arm'+side(s))+vec(s*.077,-.241,-.143) if t.seated else t.at('Arm'+side(s))+[s*.067,-.08,-.421]
+        rest=t.at('Arm'+side(s))+vec(s*.077,-.241,-.143) if t.seated else t.at('Arm'+side(s))+[s*.062,-.161,-.312]
         here=cross(rest,p,lift)
         here[:,1]-=.079*np.sin(pi*lift)
         out=unit(vec(-s*(.028+.28*open_),-.604-.063*s-.152*(t.who=="Bob")+.186*open_*(t.who=="Senior"),.818))
-        aimdir=unit(cross(np.broadcast_to([-.16*s,-1.,-.22],here.shape),out,lift))
+        low=[-.16*s,-1.,-.22] if t.seated else [-.243*s,-.968,-.441]
+        aimdir=unit(cross(np.broadcast_to(low,here.shape),out,lift))
         h=Hand(t.who,s,'welcome',t.F).perform(gesture=True)
         B=frame(-aimdir,vec(.024*s,.571+.098*open_,.921))
         # Keep thumb pads to the outside, and articulate relaxed, nearly
@@ -205,7 +206,7 @@ def delivery(w):
                 else:
                     axis=vec(-sign*((-.017,.079,.14)[j]+.027*back),-1.,(2.46-d)*.022)
                 path[:,j+1]=path[:,j]+unit(axis)*L
-        tilt=yr(sign*(pi*.5-.112*free))
+        tilt=zr(-sign*(.064+.138*back))@yr(sign*(pi*.5-.112*free))
         r={k:tilt@v for k,v in h.rotations().items()}
         t.solve_arm(sign,wrist,palm=r['Wrist'+side(sign)],pole=[sign*.459,.712,-.186],
                     hand_map=r,twirl=-9*sign)

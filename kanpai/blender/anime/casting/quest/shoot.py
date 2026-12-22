@@ -8,6 +8,9 @@ from score import LENGTH, CASTING, BOUNDS
 from studio import shoot
 
 def make(shot,work,preview=False):
+    if shot=="30a":
+        from doorway import Farewell
+        return Farewell(shot,work,preview)
     if shot=="29a":
         from checkout import Register
         return Register(shot,work,preview)

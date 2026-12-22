@@ -318,7 +318,7 @@ bash casting/make.sh "$work" still 28d 112
 
 先看[第 03 鏡的雙人招手試拍](kanpai/blender/anime/casting/quest/lab/welcome.mp4)。第 36 格看短髮同事的笑眼，第 49 格換機位，第 61 格看馬尾同事笑著回應。初次接這四套工具，建議先試 Humanoit 和 Handcraft，最容易在播放時看出改變。
 
-[全曲主版](kanpai/blender/anime/casting/quest/kanpai-quest-3d-small.mp4)保留五人同框和預留的那杯酒。[近景剪輯版](kanpai/blender/anime/casting/quest/lab/kanpai-quest-3d-alt-small.mp4)把兩者中間的 53 格換成試拍的第 20 到 72 格，長 2.12 秒，沿用原本的音樂和歌詞。四套工具只在這兩個近景合併演出。[剪輯方法](kanpai/blender/anime/casting/quest/lab/README.md#把近景放回原來的鏡頭)
+[全曲主版](kanpai/blender/anime/casting/quest/kanpai-quest-3d-small.mp4)保留五人同框和預留的那杯酒。[近景剪輯版](kanpai/blender/anime/casting/quest/lab/kanpai-quest-3d-alt-small.mp4)把兩者中間的 53 格換成試拍的第 20 到 72 格，長 2.12 秒，沿用原本的音樂和歌詞。四套工具只在這兩個近景合併演出。也可以[單看剪好的 4.08 秒](kanpai/blender/anime/casting/quest/lab/in-context.mp4)，再用[重剪程式](kanpai/blender/anime/casting/quest/lab/README.md#把近景放回原來的鏡頭)還原高畫質全曲。
 
 [![短髮同事同一機位第 36 格的表演對照](kanpai/blender/anime/casting/quest/lab/smile36.jpg)](kanpai/blender/anime/casting/quest/lab/smile36.jpg)
 

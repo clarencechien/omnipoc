@@ -2,7 +2,7 @@
 
 把[第 03 鏡](../../../../../results/gpt-image/frames/03.png)改拍成兩個近景。短髮同事先認出進門的人，馬尾同事稍晚才跟著笑。第 49 格換鏡，兩人笑到閉眼的時間分別在第 36 和 61 格。兩段合計 102 格，沿用原曲裡同一個 4.08 秒區間。
 
-[**雙人招手，4.08 秒**](welcome.mp4) · [近景剪輯版全曲](kanpai-quest-3d-alt-small.mp4) · [八個姿勢與指距](timing.jpg) · [全曲主版](../README.md)
+[**雙人招手，4.08 秒**](welcome.mp4) · [第 03 鏡實際剪法，4.08 秒](in-context.mp4) · [近景剪輯版全曲](kanpai-quest-3d-alt-small.mp4) · [八個姿勢與指距](timing.jpg) · [全曲主版](../README.md)
 
 主版保留五人替主角留座位的遠景和桌上酒杯的特寫。近景剪輯版在 00:16.32 到 00:18.44 之間換成兩人先後招手。四套工具讀取原有角色、動作或設定圖。三視圖和動作庫用於比對與解算，畫面由 Blender Cycles 重新渲染。
 
@@ -135,13 +135,15 @@ python3 isolate.py "$study" "$study/isolation.png"
 
 [全曲替換程式](recut.py)會另存新檔。只需全曲母版、雙人試拍影片，以及兩個同檔名的 JSON。第 03 鏡前 19 格仍是五人入鏡，第 20–48 格切到短髮同事，第 49–72 格換馬尾同事，最後 30 格回到桌上的啤酒。只有這一鏡重新編碼，其他 35 鏡解碼後的像素須逐格相同。節目音軌、章節和雙語歌詞也會比對。
 
-想直接重剪高畫質版，可從 Git LFS 下載[母版](../kanpai-quest-3d.mp4)和[試拍](welcome.mp4)，在本目錄執行下列指令。輸出路徑要選新檔，程式會保留原片。這一步只需要系統 Python、NumPy 和 FFmpeg，無須再次渲染或使用雲端帳號。
+想取回同一份高畫質版，可從 Git LFS 下載[母版](../kanpai-quest-3d.mp4)、[試拍](welcome.mp4)和[剪好的第 03 鏡](in-context.mp4)，保留同名 JSON，在本目錄執行下列指令。輸出路徑要選新檔。這一步需要系統 Python、NumPy、FFmpeg 和 ffprobe，無須再次渲染或使用雲端帳號。
 
 ```bash
-python3 recut.py ../kanpai-quest-3d.mp4 welcome.mp4 "$HOME/kanpai-welcome.mp4"
+python3 recut.py ../kanpai-quest-3d.mp4 welcome.mp4 "$HOME/kanpai-welcome.mp4" --locked in-context.mp4
 ```
 
-[剪輯紀錄](alternate.json)裡有兩份輸入和輸出影片的雜湊。使用同一套 FFmpeg 重剪時，可比對高畫質版。這次核對了保留的 4,838 格和全曲 57 段歌詞。另為下載製作的[小檔](kanpai-quest-3d-alt-small.mp4)經過全曲壓縮，另有[檔案資訊](kanpai-quest-3d-alt-small.json)。專案保留這份小檔和重建高畫質版的素材。
+`--locked` 沿用已編碼的畫面，再把原曲音軌、章節與字幕封裝回去。程式以[第 03 鏡的紀錄](in-context.json)核對輸入與輸出影片的 SHA-256。完整的[剪輯紀錄](alternate.json)另列有逐段來源。本次使用 FFmpeg `7.1.5-0+deb13u1`，重建出的高畫質版共 147,575,081 位元組。另為下載製作的[小檔](kanpai-quest-3d-alt-small.mp4)經過全曲壓縮，另有[檔案資訊](kanpai-quest-3d-alt-small.json)。
+
+若使用其他 FFmpeg 版本，或需要換成自己的試拍，省略 `--locked in-context.mp4` 即可重新編碼第 03 鏡。即使用同一套編碼器，多執行緒重編的檔案也可能有不同的雜湊。兩條流程都會檢查這一鏡的畫面來源，並核對保留的 4,838 格和全曲 57 段歌詞。
 
 若要用自己拍的兩組素材，請接續上方 `study` 流程。
 
@@ -149,4 +151,7 @@ python3 recut.py ../kanpai-quest-3d.mp4 welcome.mp4 "$HOME/kanpai-welcome.mp4"
 python3 cut.py "$study/base" "$study/original.mp4" --reference
 python3 duo.py "$study/original.mp4" "$study/welcome.mp4" "$study/side-by-side.mp4"
 python3 recut.py ../kanpai-quest-3d.mp4 "$study/welcome.mp4" "$study/alternate.mp4"
+python3 chapter.py "$study/alternate.mp4" "$study/welcome.mp4" "$study/in-context.mp4"
 ```
+
+[第 03 鏡匯出程式](chapter.py)直接複製剪輯版的畫面與試拍的 AAC 音軌。可以單獨看片，也可以把這一鏡留給下一次 `--locked` 使用。

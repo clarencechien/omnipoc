@@ -1,7 +1,7 @@
 """Splice the middle of 03 into a copy of a checked Quest edit.
 
-Reads only the two published MP4s and their sidecars. No new Blender job.
-Keeps the opening ensemble, reserved beer, song and other chapters intact.
+Reads the master, welcome MP4 and their sidecars. With --locked, copy
+the approved chapter instead of re-encoding it. No new Blender job.
 """
 
 import argparse
@@ -170,7 +170,27 @@ def sequence(base, take, path, offset):
     check_picture(path, length)
 
 
-def splice(base, take, dest):
+def locked_chapter(path, base_sha, welcome_sha, music):
+    """Require the approved inputs and the four camera views."""
+    clip = json.loads(path.with_suffix(".json").read_bytes())
+    if (
+        clip["original"] != base_sha
+        or clip["welcome"] != welcome_sha
+        or clip["sha256"] != digest(path)
+        or clip["frames"] != LENGTH[TAG]
+        or clip["fps"] != FPS
+        or clip["bytes"] != path.stat().st_size
+        or clip["shots"] != [TAG]
+        or clip["soundtrack"] != music
+        or sound(path) != music
+    ):
+        raise ValueError("The chapter does not match these two sources")
+    if not {0, FIRST - 1, 48, LAST}.issubset(check_picture(path, LENGTH[TAG])):
+        raise ValueError("Missing a camera cut in the approved chapter")
+    return clip
+
+
+def splice(base, take, dest, *, locked=None):
     meta, offset = load(base)
     extra, _ = load(take)
     if extra["shots"] != [TAG] or extra.get("first_pony_frame") != 49 or extra.get("reference"):
@@ -180,10 +200,16 @@ def splice(base, take, dest):
     dest.parent.mkdir(exist_ok=True, parents=True)
     n = meta["frames"]
     end = offset + LENGTH[TAG]
+    clip = None
+    if locked is not None:
+        clip = locked_chapter(locked, meta["sha256"], extra["sha256"], extra["soundtrack"])
     with tempfile.TemporaryDirectory(dir=dest.parent) as temp:
         work = Path(temp)
         middle = work / "welcome-in-context.mp4"
-        sequence(base, take, middle, offset)
+        if clip is None:
+            sequence(base, take, middle, offset)
+        else:
+            copy_range(locked, 0, LENGTH[TAG], middle)
         luma_error = check_insert(base, take, middle, offset)
         lines = []
         for start, count, name in [
@@ -258,6 +284,14 @@ def splice(base, take, dest):
                 untouched_chapter_frames=n - LENGTH[TAG],
             ),
         )
+        if clip is not None:
+            if info["sha256"] != clip["alternate"]:
+                raise ValueError(
+                    "Container bytes differ from the approved export. "
+                    f"Use FFmpeg {clip['ffmpeg']} for exact reproduction "
+                    "or omit --locked to make a new encode."
+                )
+            info["alternate"]["locked"] = clip["sha256"]
         side = out.with_suffix(".json")
         side.write_text(json.dumps(info, indent=2, ensure_ascii=False) + "\n")
         report = inspect(out)
@@ -275,5 +309,7 @@ if __name__ == "__main__":
     p.add_argument("movie", type=Path)
     p.add_argument("welcome", type=Path)
     p.add_argument("dest", type=Path)
+    p.add_argument("--locked", type=Path, help="Use the approved in-context clip and check the final SHA-256")
     args = p.parse_args()
-    splice(args.movie.resolve(), args.welcome.resolve(), args.dest.resolve())
+    splice(args.movie.resolve(), args.welcome.resolve(), args.dest.resolve(),
+           locked=args.locked.resolve() if args.locked else None)

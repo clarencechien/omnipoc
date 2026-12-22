@@ -1,0 +1,15 @@
+{
+  "shots": [
+    "03"
+  ],
+  "frames": 102,
+  "fps": 25,
+  "start": 389,
+  "bytes": 3337317,
+  "sha256": "3ff5fab1675fd17b9e2ae9058d0da173514d00e950a2c525c7b210539116fe4b",
+  "soundtrack": "SHA256=3edcc39709774b71de94d223cb1586d491d6568eb1cd186ecce9b20c7c7c0ef2",
+  "original": "2131ed7fa24009896c54ebae19ee1738a862517af779b008b2e1a868828356dc",
+  "welcome": "2083c0bfde8c675acd925dfb909f7d8d9b7371b9ef5cfcdd27aaca33b5aefae3",
+  "alternate": "1e821078143cf9c27500cf4f33213329cb36f419601c7473952ad08e7ed26022",
+  "ffmpeg": "7.1.5-0+deb13u1"
+}

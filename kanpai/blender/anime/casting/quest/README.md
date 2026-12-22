@@ -72,7 +72,7 @@ python3 edit.py "$work" "$work/kanpai-quest-3d.mp4"
 ```sh
 python3 review.py "$work" 14 --deep --image "$work/snow.jpg"
 python3 review.py "$work" --deep --save "$work/checks.json"
-python3 expenses.py "$work" --online --out "$work/summary.json"
+python3 expenses.py "$work" --online --out "$work/costs.json"
 ```
 
 [帳目核對工具](expenses.py)只加總工作目錄內可對應到這次製作的 Modal 容器與應用程式。未入帳的已關閉批次按保守費率與實際時長估算，尚未證實關閉的保留整批上限。已關閉且至少半小時後有足額帳務資料時，取入帳金額與公開費率乘實際時長的較大值，加 15% 餘額重新估算。預估會受到目前的單批預留上限影響。重新開機後請繼續保留原有的 receipts 以維持預算紀錄。
@@ -143,10 +143,28 @@ python3 continuity.py kanpai-quest-3d.mp4 --out transitions.json
 [下載版製作工具](portable.py) 從已驗證的有聲成片輸出另一個檔案。預設影片位元率 1,710 kbps，H.264 兩遍編碼，保留 1280 × 720 與 25 fps。全曲目標小於 50 MB。原版檔案和這份重壓的畫面會有差異，工具會比較每一格的結構相似性（SSIM），列出平均和最低值。工具另核對音訊封包雜湊、字幕內容、章節和每個章節的起始關鍵格。
 
 ```sh
-python3 portable.py kanpai-quest-3d.mp4 "$work/kanpai-quest-3d-small.mp4"
+python3 portable.py "$work/kanpai-quest-3d.mp4" "$work/kanpai-quest-3d-small.mp4"
 ```
 
 程式會尋找原版旁的同名 JSON，請保留兩個檔案。下載版和它的檢查紀錄需要使用尚未存在的檔名。
+
+## 下載檢查與剪輯表
+
+[驗片程式](release.py)只需要 Python 3.11 以上、FFmpeg 和 ffprobe。從 Git 取回這個專案後，在本目錄執行。程式會檢查 MP4 是否完整、章節能否從關鍵格播放、音軌雜湊及逐句字幕是否一致，並解碼整部影片。只想檢查小檔，可以用 `--small-only`。專案內兩份同名 JSON 都要保留。
+
+```sh
+python3 release.py --small-only
+python3 release.py
+python3 -m unittest -v test_release
+```
+
+重拍後可指定自己的成片目錄。先按上面的步驟放入兩支 MP4、兩份同名 JSON、`checks.json` 及已對帳的 `costs.json`，再用新的 CSV 檔名輸出剪輯表。
+
+```sh
+python3 release.py "$work" --table "$work/cuts.csv"
+```
+
+時間碼依序為時、分、秒、格，以 25 fps 計算。出點是下一鏡的第一格。平均每格秒數取自採用的畫面，包含逐格更新和算圖，場景載入、傳輸和重拍時間另計。Modal 費用則包含同一鏡所有已入帳的批次，包含中斷和被替換的部分。沿用 Casting 或全部在本機算的鏡頭，本輪沒有 Modal 費用時留白。[測試](test_release.py)會檢查鏡頭銜接、重拍費用、下載不完整和 Git LFS 指標檔等情況。
 
 ## 重拍單一分段
 

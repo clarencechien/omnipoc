@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src 'self' blob: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>乾杯クエスト ｜ 分鏡與演出</title>
+<style>
+:root{color-scheme:dark;--paper:#fff2d9;--gold:#fac376;--muted:#b3bfcd;--ink:#0c1118;--card:#151f2b;--line:#2d3b49;--jade:#90e0d2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:15px/1.5 system-ui,"PingFang TC","Noto Sans CJK TC",sans-serif}
+main{max-width:1472px;margin:auto;padding:0 clamp(12px,3vw,50px) 24px}
+h1,h2,figure,p{margin:0}
+header,.group,.tools,.timeline,.chapter,nav,aside,footer{display:flex;align-items:center;gap:9px}
+header{justify-content:space-between;padding:18px 0 14px;flex-wrap:wrap}
+header h1{font:700 clamp(24px,2.2vw,38px)/1.3 "Noto Serif CJK JP","Yu Mincho",serif;letter-spacing:.035em}
+header p{font-size:14px;color:var(--gold);padding-left:14px;margin-left:6px;border-left:1px solid var(--line)}
+button,select,.open{border:1px solid var(--line);background:var(--card);color:var(--paper);padding:8px 13px;min-height:40px;font:inherit;font-size:14px;line-height:1.25;font-weight:600;cursor:pointer;border-radius:7px;touch-action:manipulation}
+button[aria-pressed=true],button:hover,.open:hover,select:hover{background:#203340;border-color:var(--jade);color:var(--jade)}
+:focus-visible,.open:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.open{position:relative;display:flex;align-items:center}
+.open input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+#help{padding:12px;color:var(--gold);background:var(--card);margin-bottom:8px}
+#help:empty{display:none}
+.chapter{justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);padding:11px 0}
+h2{font-size:19px;letter-spacing:.04em}
+#number{font:700 19px/1.4 ui-monospace,monospace;color:var(--gold);margin-right:8px}
+#count,#frame,footer,time,#format{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+#count{border-left:1px solid var(--line);margin-left:4px;padding-left:13px}
+#frame{color:var(--jade)}
+#stage{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+figure{position:relative;min-width:0;overflow:hidden;aspect-ratio:16/9;border-radius:7px;background:#090d13}
+#stage img,video{display:block;width:100%;height:100%;object-fit:contain}
+video{cursor:pointer}
+figcaption{position:absolute;top:10px;left:10px;border-radius:5px;padding:4px 10px;background:#0a0e16d9;color:var(--gold);font-weight:650;font-size:13px;pointer-events:none}
+#cinema figcaption{color:var(--jade)}
+#stage.single{display:block}
+.single #sketch,.single figcaption{display:none}
+.single #cinema{max-height:68vh;margin:auto}
+#captions{min-height:59px;display:grid;align-content:center;text-align:center;margin-top:6px;gap:1px}
+#ja{font-size:14px;color:var(--muted)}
+#zh{font-size:17px;font-weight:500}
+.timeline{gap:14px}
+time{font-size:14px;font-family:ui-monospace,monospace}
+#stamp{color:var(--gold)}
+#seek{flex:1;cursor:pointer;width:100%;min-width:84px;margin:0;height:32px;accent-color:var(--gold)}
+.tools{justify-content:space-between;padding:6px 0 14px;flex-wrap:wrap;gap:8px}
+.tools .group{flex-wrap:wrap;gap:7px}
+#play,#play:hover{background:var(--gold);border-color:var(--gold);color:#171a21;min-width:88px}
+#play:hover{background:#ffdaa3}
+nav{justify-content:space-between;padding:12px 0 10px;border-top:1px solid var(--line)}
+nav h2{font-size:15px}
+nav button{min-height:32px;padding:5px 12px}
+#strip{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(140px,14.5vw,205px);gap:9px;overflow-x:auto;padding:3px 3px 13px;scrollbar-color:#435367 var(--card);scrollbar-width:thin}
+#strip button{position:relative;text-align:left;overflow:hidden;padding:0;border-radius:7px}
+#strip img{width:100%;aspect-ratio:16/9;display:block;opacity:.75}
+#strip b{position:absolute;top:5px;left:6px;background:#0b0e16d9;padding:1px 7px;color:var(--paper);border-radius:4px;font:700 13px/1.5 ui-monospace,monospace}
+#strip span{display:block;padding:8px 9px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:13px}
+#strip button[aria-current=true]{border-color:var(--gold);color:var(--gold);background:#30291f}
+#strip [aria-current=true] b{background:var(--gold);color:#1c1c24}
+#strip [aria-current=true] img,#strip button:hover img{opacity:1}
+footer{justify-content:space-between;margin-top:13px;flex-wrap:wrap;line-height:1.6;font-size:13px}
+@media(max-width:760px){
+  header p,#count,#format{display:none}
+  header{padding:12px 0}
+  .chapter{padding:8px 0}
+  h2,#number{font-size:17px}
+  button,select,.open{padding:7px 9px;font-size:13px;min-height:37px}
+  #stage{grid-template-columns:1fr}
+  #stage figure{max-height:33vh;margin:auto;width:100%}
+  #stage.single #cinema{max-height:none}
+  figcaption{font-size:11px;top:6px;left:6px}
+  #captions{min-height:53px}
+  #ja{font-size:12px}
+  #zh{font-size:15px}
+  .tools{display:grid;grid-template-columns:1fr}
+  .tools .group{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  #play{min-width:0}
+  #strip{grid-auto-columns:134px}
+  #stamp,#duration,#frame{font-size:12px}
+  .timeline{gap:7px}
+}
+@media(max-width:390px){
+  .tools button,.tools select{padding:5px 3px;font-size:12px}
+  h1{font-size:21px!important}
+  header,.group{gap:5px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="group"><h1 lang="ja">乾杯クエスト</h1><p>分鏡與演出</p></div>
+  <div class="group"><span id="format"></span><label class="open">選擇影片<input type="file" id="file" accept=".mp4,video/mp4"></label></div>
+</header>
+<p id="help" role="status">請選擇同一資料夾內的 MP4，或將它拖到這個頁面。</p>
+<section aria-label="分鏡與 3D 動畫">
+  <div class="chapter">
+    <div class="group"><h2><span id="number"></span><span id="title"></span></h2><span id="count"></span></div>
+    <span id="frame"></span>
+  </div>
+  <div id="stage">
+    <figure id="sketch"><img id="board" alt=""><figcaption>GPT Image 分鏡</figcaption></figure>
+    <figure id="cinema"><video id="film" playsinline preload="auto" aria-label="乾杯クエスト 全曲 3D 動畫"></video><figcaption>Cycles 動畫</figcaption></figure>
+  </div>
+  <div id="captions"><p id="ja" lang="ja"></p><p id="zh"></p></div>
+  <div class="timeline">
+    <time id="stamp"></time>
+    <input type="range" min="0" value="0" step="1" id="seek" aria-label="全片進度">
+    <time id="duration"></time>
+  </div>
+  <div class="tools">
+    <div class="group">
+      <button id="play">▶　播放</button>
+      <button id="back">前一格</button><button id="next">後一格</button>
+      <button id="pick" title="跳至分鏡對照表採用的構圖">對照格</button>
+    </div>
+    <div class="group">
+      <button id="repeat" aria-pressed="false">循環單鏡</button>
+      <select id="rate" aria-label="播放速度"><option value=".25">0.25 倍</option><option value=".5">0.5 倍</option><option value="1" selected>原速</option><option value="1.5">1.5 倍</option></select>
+      <button id="subs" aria-pressed="true">雙語歌詞</button>
+      <button id="compare" aria-pressed="true">並排對照</button>
+    </div>
+  </div>
+</section>
+<nav aria-label="切換分鏡">
+  <h2 id="index"></h2>
+  <div class="group"><button id="prevShot">‹　上一鏡</button><button id="nextShot">下一鏡　›</button></div>
+</nav>
+<div id="strip" role="group" aria-label="分鏡目錄"></div>
+<footer>
+  <span>點畫面可播放或暫停。左右鍵逐格查看，加按 Shift 可切換分鏡。</span>
+  <span>時間碼依序為分、秒、格。每一鏡從第 1 格起算。</span>
+</footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('data').textContent);
+const {shots,lyrics,fps,frames}=data;
+const $=id=>document.getElementById(id);
+const film=$('film'), strip=$('strip'), seek=$('seek');
+const pad=x=>String(x).padStart(2,'0');
+const tc=n=>pad(Math.floor(n/(60*fps)))+':'+pad(Math.floor(n/fps)%60)+':'+pad(n%fps);
+const pressed=id=>$(id).getAttribute('aria-pressed')==='true';
+let frame=0, active=-1, ready=false, pickedURL='';
+$('format').textContent='1280 × 720　/　'+fps+' fps';
+$('index').textContent='分鏡目錄　'+shots.length+' 鏡';
+seek.max=frames-1;
+$('duration').textContent=tc(frames);
+function jump(j){
+  const clip=shots[Math.max(0,Math.min(shots.length-1,j))];
+  seekFrame(clip.start,false);
+}
+shots.forEach((clip,j)=>{
+  const item=document.createElement('button');
+  const img=document.createElement('img'), badge=document.createElement('b'), name=document.createElement('span');
+  img.src=clip.image; img.alt='';
+  badge.textContent=clip.id; name.textContent=clip.name;
+  item.title=tc(clip.start)+'　'+clip.name;
+  item.append(img,badge,name);
+  item.onclick=()=>jump(j);
+  strip.append(item);
+});
+function label(n){
+  const cue=pressed('subs') && lyrics.find(x=>x[0]<=n*1000/fps && x[1]>n*1000/fps);
+  $('ja').textContent=cue?cue[2]:'';
+  $('zh').textContent=cue?cue.slice(3).join(' '):'';
+}
+function show(n){
+  frame=Math.max(0,Math.min(frames-1,n));
+  const j=shots.findIndex(s=>s.end>frame);
+  const clip=shots[j];
+  if(active!==j){
+    if(active>=0) strip.children[active].removeAttribute('aria-current');
+    active=j;
+    const item=strip.children[active];
+    item.setAttribute('aria-current','true');
+    const center=item.offsetLeft-strip.offsetLeft+item.clientWidth/2;
+    strip.scrollLeft=Math.max(0,center-strip.clientWidth/2);
+    $('board').src=clip.image;
+    $('board').alt=clip.name+'的原始分鏡';
+    $('number').textContent=clip.id;
+    $('title').textContent=clip.name;
+    $('count').textContent=tc(clip.start)+'　–　'+tc(clip.end);
+    $('pick').title='移到這一鏡的第 '+(clip.pick-clip.start+1)+' 格';
+  }
+  $('frame').textContent='第 '+(frame-clip.start+1)+' / '+(clip.end-clip.start)+' 格';
+  $('stamp').textContent=tc(frame);
+  seek.value=frame;
+  seek.setAttribute('aria-valuetext',clip.name+' '+tc(frame));
+  label(frame);
+}
+function seekFrame(n,pause=true){
+  if(pause) film.pause();
+  show(n);
+  if(ready) film.currentTime=(frame+0.1)/fps;
+}
+function advance(t){
+  if(film.paused||film.seeking||!ready)return;
+  const n=Math.floor(t*fps+0.0001), clip=shots[active];
+  if(pressed('repeat')&&n>=clip.end){seekFrame(clip.start,false);return}
+  if(n!==frame) show(n);
+}
+// Use the displayed frame when available. Time updates alone can lag a cut.
+if(film.requestVideoFrameCallback){
+  const step=(_,meta)=>{advance(meta.mediaTime);film.requestVideoFrameCallback(step)};
+  film.requestVideoFrameCallback(step);
+}else{
+  const step=()=>{advance(film.currentTime);requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+function watch(){
+  if(!ready){$('file').click();return}
+  if(!film.paused){film.pause();return}
+  if(film.ended||frame===frames-1) seekFrame(pressed('repeat')?shots[active].start:0,false);
+  film.play().catch(()=>{$('help').textContent='請重新選取影片，或用支援 H.264 的瀏覽器開啟。'});
+}
+film.onplay=()=>{$('play').textContent='Ⅱ　暫停'};
+film.onpause=()=>{$('play').textContent='▶　播放'};
+film.onended=()=>{if(pressed('repeat')){seekFrame(shots[active].start,false);watch()}else show(frames-1)};
+film.onclick=watch;
+$('play').onclick=watch;
+$('back').onclick=()=>seekFrame(frame-1);
+$('next').onclick=()=>seekFrame(frame+1);
+$('pick').onclick=()=>seekFrame(shots[active].pick);
+$('prevShot').onclick=()=>jump(active-1);
+$('nextShot').onclick=()=>jump(active+1);
+seek.oninput=()=>seekFrame(Number(seek.value));
+$('rate').onchange=()=>{film.playbackRate=Number($('rate').value)};
+for(const id of ['repeat','subs','compare']) $(id).onclick=()=>{
+  $(id).setAttribute('aria-pressed',String(!pressed(id)));
+  $('stage').classList.toggle('single',!pressed('compare'));
+  label(frame);
+};
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select,input')||e.repeat&&e.code==='Space')return;
+  if(e.code==='Space'&&(!e.target.matches('button')||!e.target.matches(':focus-visible'))){e.preventDefault();watch()}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    const dir=e.key==='ArrowLeft'?-1:1;
+    if(e.shiftKey)jump(active+dir);else seekFrame(frame+dir);
+  }
+});
+function source(src){
+  film.pause();
+  ready=false;
+  $('help').textContent='正在讀取影片…';
+  film.src=src;
+}
+function openLocal(file){
+  if(!file)return;
+  if(pickedURL) URL.revokeObjectURL(pickedURL);
+  pickedURL=URL.createObjectURL(file);
+  source(pickedURL);
+}
+$('file').onchange=e=>{openLocal(e.target.files[0]);e.target.value=''};
+document.ondragover=e=>e.preventDefault();
+document.ondrop=e=>{e.preventDefault();openLocal(e.dataTransfer.files[0])};
+film.onerror=()=>{
+  ready=false;
+  $('help').textContent='將網頁和影片解壓縮到同一資料夾，或從「選擇影片」載入 '+data.movie+'。';
+};
+film.onloadedmetadata=()=>{
+  for(const t of film.textTracks)t.mode='disabled';
+  if(Math.abs(film.duration-frames/fps)>.023||film.videoWidth!==1280||film.videoHeight!==720){
+    $('help').textContent='影片的長度或尺寸不符，請選擇 '+data.movie+'。';
+    return;
+  }
+  ready=true;
+  $('help').textContent='';
+  film.playbackRate=Number($('rate').value);
+  seekFrame(frame);
+};
+show(0);
+if(location.protocol==='file:')source('./'+data.movie);
+</script>
+</body>
+</html>

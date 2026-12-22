@@ -160,6 +160,21 @@ python3 portable.py "$work/kanpai-quest-3d.mp4" "$work/kanpai-quest-3d-small.mp4
 
 程式會尋找原版旁的同名 JSON，請保留兩個檔案。下載版和它的檢查紀錄需要使用尚未存在的檔名。
 
+## 離線逐格對照
+
+[對照頁產生器](screening.py)把原始分鏡縮成 640 × 360，與雙語歌詞、時間碼和[構圖選格](compare.py)一起放進 HTML。影片獨立存放，可以在同一頁改看相同片長的 720p 母版。產生時需有 FFmpeg 的 `libwebp` 編碼器、[分鏡 PNG](../../../../results/gpt-image/frames/) 和已驗證的影片及同名 JSON。可用全曲，或從第 01 鏡開始的連續試剪。兩個輸出檔名都要尚未使用。
+
+```sh
+python3 screening.py "$work/kanpai-quest-3d-small.mp4" "$work/screening.html" --archive "$work/review.zip"
+python3 -m unittest -v test_screening
+```
+
+解壓縮後保留 HTML 和 MP4 在同一層，用支援 H.264 的瀏覽器開啟 HTML。如果瀏覽器限制直接讀檔，可用「選擇影片」載入本機的 MP4。頁面不會上傳影片。更換檔案時會核對長度與尺寸，完整性請另用[下載檢查](#下載檢查與剪輯表)。
+
+- 選第 10 鏡的「對照格」，檢查第 117 格的手掌、燭火和笑臉在構圖中的位置。用左右方向鍵逐格查看抬手和眨眼的先後。
+- 選第 21 鏡，開啟「循環單鏡」並切到 0.5 倍，比較前排舉杯時後排的臉還剩多少可見範圍。按住 Shift 加左右方向鍵可以換鏡。
+- 關閉「並排對照」看完整畫面。瀏覽器播放時可能掉格，精確定位可先暫停再按「前一格」或「後一格」。
+
 ## 下載檢查與剪輯表
 
 [驗片程式](release.py)只需要 Python 3.11 以上、FFmpeg 和 ffprobe。從 Git 取回這個專案後，在本目錄執行。程式會檢查 MP4 是否完整、章節能否從關鍵格播放、音軌雜湊及逐句字幕是否一致，並解碼整部影片。只想檢查小檔，可以用 `--small-only`。專案內兩份同名 JSON 都要保留。

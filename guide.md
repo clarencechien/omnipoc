@@ -304,6 +304,8 @@ bash casting/make.sh "$work" still 28d 112
 
 [![第 21 鏡的第 51 與 63 格，前排酒杯與後排的臉](kanpai/blender/anime/casting/quest/framing.jpg)](kanpai/blender/anime/casting/quest/framing.jpg)
 
+想知道模型轉動後為何跟分鏡看起來不同，可以用[離線逐格對照](kanpai/blender/anime/casting/quest/README.md#離線逐格對照)。先找第 10 鏡的第 117 格，比較手掌、臉和蛋糕在畫面裡的大小。再以半速看抬手和嘴角上揚的先後。人物站位、鏡頭焦距和姿勢都會改變臉部比例的觀感。要判斷造型修正有沒有效，應在相同焦距和動作時間下換模型拍一次。
+
 ## 四套開源工具怎麼接進角色
 
 先用[第 03 鏡的雙人招手試拍](kanpai/blender/anime/casting/quest/lab/)測試。第 36 格看短髮同事的笑眼，第 49 格換機位，第 61 格看馬尾同事笑著回應。這是獨立試拍，全曲的第 03 鏡仍保留五人同框和預留的那杯酒。

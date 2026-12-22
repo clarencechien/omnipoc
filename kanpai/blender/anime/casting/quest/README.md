@@ -115,8 +115,16 @@ blender -b --factory-startup --python-exit-code 1 -P rehearse.py -- "$work" "$wo
 
 ```sh
 python3 board.py "$work" progress.jpg --proofs "$work/proofs.json"
-python3 board.py "$work" overview.jpg --master kanpai-quest-3d.mp4
+python3 board.py "$work" overview.jpg --master kanpai-quest-3d.mp4 --strip cover.jpg
 python3 continuity.py kanpai-quest-3d.mp4 --out transitions.json
+```
+
+選項 `--strip` 會另外從第 01、10、27、30b 鏡各取一格，排成專案頁的橫幅。橫幅和總覽使用相同的選格表，兩個輸出檔名需要分開。
+
+[分鏡對照工具](compare.py)將[原始 GPT Image 圖片](../../../../results/gpt-image/frames/)放在左側，右側從已驗證的成片取格。它會選最接近分鏡動作的時刻。例如第 06 鏡看主角抱著文件走動，第 20 鏡看五個人背對鏡頭的順序。標題列同時標示鏡內格號和歌曲位置。也可以輸入 `edit.py --excerpt` 的輸出，右上角的分秒仍對應全曲。
+
+```sh
+python3 compare.py kanpai-quest-3d.mp4 comparison.jpg
 ```
 
 [前後格檢查](continuity.py) 使用 NumPy 和 FFmpeg 逐格分析亮度。每一鏡獨立計算，涵蓋鏡內所有分段接點，事件中的號碼從該鏡第 1 格起算。用 `review.py --frames` 查看事件前後幾格。

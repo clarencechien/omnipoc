@@ -6,6 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
+import compare
 import release
 from score import BOUNDS, CASTING, IDS, LENGTH, TOTAL
 
@@ -54,6 +55,21 @@ class Release(unittest.TestCase):
         self.assertEqual(self.sheet()[1][-1], "0.3")
         self.checks["shots"][1]["device"] = "cpu"
         self.assertEqual(self.sheet()[1][-1], "0.3")
+
+    def test_reference_timing(self):
+        pairs = compare.positions(dict(shots=IDS, frames=TOTAL, master=True))
+        self.assertEqual(len(pairs), 36)
+        for k, edit, full in pairs:
+            self.assertEqual(edit, full)
+            self.assertEqual(round(full * 25), BOUNDS[k][0] + compare.FRAMES[k] - 1)
+        ids = ["09", "30b"]
+        excerpt = dict(shots=ids, frames=sum(LENGTH[k] for k in ids), master=False)
+        for k, edit, full in compare.positions(excerpt):
+            self.assertLess(edit, full)
+            self.assertEqual(full, pairs[IDS.index(k)][2])
+        for invalid in [dict(master=True), dict(frames=1), dict(shots=ids[::-1])]:
+            with self.assertRaises(ValueError):
+                compare.positions(excerpt | invalid)
 
     def test_reject_inconsistent_sources(self):
         for field, value in [

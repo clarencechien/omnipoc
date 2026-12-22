@@ -1,4 +1,4 @@
-"""Create a dated-in-progress or final contact sheet, separate from the film.
+"""Create a progress or final contact sheet, separate from the film.
 
 Every picture is read from its source in the timeline. Optional proof stills
 are labelled and never contribute to the acceptance count.
@@ -25,36 +25,36 @@ PICKS = dict(
             46,
             92,
             62,
-            106,
+            35,
             53,
             93,
             45,
-            164,
+            117,
             59,
-            66,
+            97,
             76,
-            38,
+            87,
             64,
             93,
             16,
             76,
-            73,
-            99,
-            55,
+            112,
+            98,
+            51,
             42,
             95,
             105,
             61,
-            108,
-            88,
-            39,
-            36,
-            94,
-            87,
-            84,
+            143,
+            96,
+            18,
+            43,
+            83,
+            118,
+            106,
             20,
-            38,
-            102,
+            36,
+            101,
             29,
         ),
         strict=True,
@@ -135,7 +135,39 @@ def select(work, shot, proofs, master):
     return None, 1, 0
 
 
-def overview(work, dest, proofs, master):
+def tile(root, filters, output):
+    output.parent.mkdir(exist_ok=True, parents=True)
+    cmd = FF + [
+        "-framerate",
+        "1",
+        "-i",
+        str(root / "%02d.png"),
+        "-vf",
+        ",".join(filters),
+        "-filter_threads",
+        "1",
+        "-frames:v",
+        "1",
+        "-threads",
+        "1",
+        "-q:v",
+        "2",
+        str(root / "board.jpg"),
+    ]
+    subprocess.run(cmd, check=True)
+    output.write_bytes((root / "board.jpg").read_bytes())
+
+
+def filmstrip(root, work, master, dest):
+    for j, shot in enumerate(("01", "10", "27", "30b"), 1):
+        src, f, n = select(work, shot, {}, master)
+        if n < PICKS[shot]:
+            raise ValueError("Missing frame for " + shot)
+        plate(src, f, ["scale=512:288:flags=lanczos", "setsar=1"], root / f"{j:02d}.png")
+    tile(root, [f"tile=4x1:padding=4:color={DARK}"], dest)
+
+
+def overview(work, dest, proofs, master, strip=None):
     total = 0
     closed = 0
     tested = 0
@@ -143,6 +175,14 @@ def overview(work, dest, proofs, master):
         meta = json.loads(master.with_suffix(".json").read_bytes())
         if not meta["master"] or meta["frames"] != TOTAL or digest(master) != meta["sha256"]:
             raise ValueError("Master is not the verified full conform")
+    jpeg = {".jpg", ".jpeg"}
+    if dest.suffix.lower() not in jpeg or (
+        strip and (strip.suffix.lower() not in jpeg or strip.resolve() == dest.resolve())
+    ):
+        raise ValueError("Choose distinct JPEG destinations")
+    if strip:
+        with tempfile.TemporaryDirectory(dir=work) as tmp:
+            filmstrip(Path(tmp), work, master, strip)
     with tempfile.TemporaryDirectory(dir=work) as tmp:
         root = Path(tmp)
         for j, (k, title) in enumerate(zip(IDS, NAMES, strict=True)):
@@ -168,7 +208,6 @@ def overview(work, dest, proofs, master):
                 filters.append(words("KANPAI    /    " + k, "(w-tw)/2", 112, 21, GREY))
             plate(src, f, filters, root / f"{j+1:02d}.png")
         output = dest.resolve()
-        output.parent.mkdir(exist_ok=True, parents=True)
         title = "乾杯クエスト"
         label = "全曲 3D 成片" if total == TOTAL else "3D 製作進度"
         overview = (
@@ -189,25 +228,7 @@ def overview(work, dest, proofs, master):
             line(28, 111, 823, 4, BG),
             line(28, 111, max(2, round(823 * total / TOTAL)), 4, GOLD),
         ]
-        cmd = FF + [
-            "-framerate",
-            "1",
-            "-i",
-            str(root / "%02d.png"),
-            "-vf",
-            ",".join(filters),
-            "-filter_threads",
-            "1",
-            "-frames:v",
-            "1",
-            "-threads",
-            "1",
-            "-q:v",
-            "2",
-            str(root / "board.jpg"),
-        ]
-        subprocess.run(cmd, check=True)
-        output.write_bytes((root / "board.jpg").read_bytes())
+        tile(root, filters, output)
         print(overview, caption)
 
 
@@ -215,6 +236,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("work", type=Path)
     p.add_argument("dest", type=Path)
+    p.add_argument("--strip", type=Path, help="Four film frames for the project page")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--proofs", type=Path)
     mode.add_argument("--master", type=Path)
@@ -224,4 +246,5 @@ if __name__ == "__main__":
         args.dest,
         json.loads(args.proofs.read_bytes()) if args.proofs else {},
         args.master,
+        args.strip,
     )

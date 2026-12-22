@@ -161,3 +161,13 @@ python3 pickup.py "$work" 09 fan "$work/fan-review.mp4" --apply
 ```
 
 [重拍工具](pickup.py)會在 `retakes/fan/parts` 單獨保存重拍檔案，只有採用後才更新主剪輯。合併前比對試片雜湊和各分段來源，並在 `retakes/fan/previous/09` 留存原片和檢查資料。替換後重新執行 `edit.py` 匯出影片。重拍不會增加總驗收格數。
+
+### 坐姿的外套與褲面
+
+第 15 鏡的白袍跨過大腿後，原先在膝上形成幾個尖角。現在先求解外布、內襯與身體碰撞，再沿著布紋和膝蓋方向[調整下襬](clinic.py)，把內襯往上收進折邊。上方鈕扣和背中縫維持原位。這個修正只套用到診間兩人。
+
+[坐姿驗證](inspect_coats.py)在 Blender 裡讀取變形及細分後的網格。每人每格將左右兩片外布和兩片內襯各跟長褲比對一次。[第 15 鏡檢查紀錄](coats15.json)共有 2 人 × 116 格 × 4 組表面，928 次都沒有檢出相交的三角形。這項檢查範圍限於前襟及其內襯與褲子，衣袖和手指的接觸需另外看。
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P inspect_coats.py -- "$work" "$work/coats15.json" 15
+```

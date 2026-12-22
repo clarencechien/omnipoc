@@ -530,6 +530,11 @@ def update_detail(a, items, animation):
 def costume(scene, a, work, *, sub=3, iters=4):
     work = Path(work)
     panels, outer, inner, stats = compute(a, work, sub, iters)
+    # A take may require a fitted edge after the physical solve, before the
+    # hem piping and the lining are bound to their animated material points.
+    finish = getattr(a.take, "finish_hem", None)
+    if finish is not None:
+        finish(a, panels, outer, inner)
     samples = cache(a.who + " | Warp and weft", np.concatenate((outer, inner), axis=1))
     items = {}
     for p in panels:

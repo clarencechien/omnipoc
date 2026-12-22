@@ -7,8 +7,50 @@ from gestures import sheet_grip,number_one,hang
 from workplace import pad,plant,studio,Desk,windows
 
 
+def finish_hem(a, panels, outer, inner):
+    """Turn under the lower facing where the seated coat rests on each thigh."""
+    from deform import skin
+    from drape import normals
+    from joints import smooth
+
+    for p in panels:
+        if not p.name.startswith("Coat forepart"):
+            continue
+        # Ease the stiffened placket along the grain and across the knee.
+        # The upper fastenings and the sewn centre back remain pinned.
+        r = p.rows[:, None] / (len(p.q) - 1)
+        c = p.cols[None, :] / (p.q.shape[1] - 1)
+        weight = smooth((r - .503) / .237) * (1 - smooth((c - .552) / .182))
+        posed = skin(a.take, p.grid, p.groups) + outer[:, p.assign]
+        target = posed.copy()
+        for _ in range(6):
+            target[:, 1:-1] += .233 * (target[:, 2:] + target[:, :-2] - 2 * target[:, 1:-1])
+            target[:, :, 1:-1] += .226 * (
+                target[:, :, 2:] + target[:, :, :-2] - 2 * target[:, :, 1:-1]
+            )
+            target[:, -1] += .27 * (target[:, -2] - target[:, -1])
+            target[:, :, 0] += .123 * (target[:, :, 1] - target[:, :, 0])
+        shift = (target - posed) * weight[..., None]
+        drop = .028 if a.senior else .013
+        shift[..., 2] -= drop * smooth((r - .73) / .27) * (1 - smooth((c - .218) / .213))
+
+        # Turn the lining just inside the folded edge. Limit local peaks
+        # in the layer separation to the cloth thickness plus the air gap.
+        layer = outer[:, p.assign] - inner[:, p.assign]
+        gap = np.linalg.norm(layer, axis=-1, keepdims=True).clip(
+            p.thickness + .0006, p.thickness + .0021
+        )
+        normal = normals(p, posed + shift)
+        bound = weight[..., None] * (.94 + .06 * smooth((r - .817) / .132))[..., None]
+        tangent = target[:, -2:-1] - target[:, -1:]
+        inset = .41 * tangent * smooth((r - .901) / .099)[..., None]
+        outer[:, p.assign] += shift
+        inner[:, p.assign] += shift + bound * (layer - gap * normal + inset)
+
+
 def consultation(work,who):
     t=Performance(work,'15',who,'19',lambda u:.12+.176*u)
+    t.finish_hem=finish_hem
     u=t.u
     offer=sweep(u,.013,.314)
     read=pulse(u,.093,.267,.398,.468)

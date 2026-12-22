@@ -1,7 +1,9 @@
 """Offline guards for the lab extensions. Requires the Casting checkout, not upstream files."""
 
 from pathlib import Path
+from zipfile import ZipFile
 import base64
+import hashlib
 import html
 import json
 import tempfile
@@ -139,6 +141,40 @@ class AdapterTest(unittest.TestCase):
                 self.assertGreater(row["mean_absolute_rgb"], 0)
                 self.assertLessEqual(row["peak_channel"], 255)
 
+    def test_offline_lesson(self):
+        from lesson import CHAPTER, EXTRAS, LAB, lesson, read
+        from spool import digest
+
+        with ZipFile(LAB / "lesson.zip") as package:
+            self.assertCountEqual(package.namelist(), ["index.html", CHAPTER, *EXTRAS])
+            self.assertEqual(
+                hashlib.sha256(package.read(CHAPTER)).hexdigest(), read("in-context.json")["sha256"]
+            )
+            for name in EXTRAS:
+                self.assertEqual(package.read(name), (LAB / name).read_bytes())
+            page = package.read("index.html")
+        marker = b'<script id="data" type="application/json">'
+        data = json.loads(page.split(marker)[1].split(b"</script>")[0])
+        self.assertEqual((data["frames"], data["fps"]), (102, 25))
+        self.assertEqual([(c["id"], c["tick"]) for c in data["clips"]], [("Bob", 36), ("Pony", 61)])
+        self.assertEqual(data["motion"], read("motion.json"))
+        self.assertNotIn(b"<script src=", page)
+        self.assertNotIn(b"@@LESSON@@", page)
+        summary = read("side-by-side.json")
+        for stem, half in (("original", "left"), ("welcome", "right")):
+            state = read(stem + ".json")
+            self.assertEqual(summary[half], state["sha256"])
+            self.assertEqual(summary["soundtrack"], state["soundtrack"])
+            self.assertEqual((state["frames"], state["first_pony_frame"]), (102, 49))
+        # The test also runs when the checkout has only LFS pointers.
+        with tempfile.TemporaryDirectory() as folder:
+            movie = Path(folder) / "pair.mp4"
+            prefix, encoded = data["video"].split(",", 1)
+            self.assertEqual(prefix, "data:video/mp4;base64")
+            movie.write_bytes(base64.b64decode(encoded, validate=True))
+            self.assertEqual(digest(movie), summary["sha256"])
+            self.assertEqual(lesson(movie), page)
+
     def test_control_isolation(self):
         from isolate import PEAKS, LOOKS
 
@@ -204,11 +240,29 @@ class AdapterTest(unittest.TestCase):
         self.assertLessEqual(extra["max_frame_mean_luma_error_192x108"], 3.0)
         self.assertEqual(extra["original"], master["sha256"])
         self.assertEqual(extra["welcome"], take["sha256"])
+        clip = read("in-context.json")
+        self.assertEqual((clip["frames"], clip["shots"]), (take["frames"], [TAG]))
+        self.assertEqual(clip["original"], master["sha256"])
+        self.assertEqual(clip["welcome"], take["sha256"])
+        self.assertEqual(clip["alternate"], alt["sha256"])
+        self.assertEqual(clip["soundtrack"], take["soundtrack"])
         self.assertEqual(small["source_sha256"], alt["sha256"])
         self.assertLess(small["bytes"], 50_000_000)
         self.assertEqual(small["chapters"], len(master["shots"]))
         for key in ("frames", "soundtrack", "cues"):
             self.assertEqual(master[key], small[key])
+
+    def test_reject_wrong_chapter(self):
+        from recut import locked_chapter
+        from curves import read
+
+        data = read("in-context.json")
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "replaced.mp4"
+            path.write_bytes(b"unrelated movie")
+            path.with_suffix(".json").write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "does not match"):
+                locked_chapter(path, data["original"], data["welcome"], data["soundtrack"])
 
     def test_refuse_incomplete_or_mixed_cut(self):
         from cut import cut

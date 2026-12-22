@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>乾杯クエスト ｜ 一次只改一項</title>
+<style>
+:root{color-scheme:dark;--ink:#0d141d;--card:#182431;--text:#fff4de;--gold:#ffc27b;--mint:#8be6cb;--grey:#b3c4d7;--line:#304252}
+*{box-sizing:border-box} body{margin:0;background:var(--ink);color:var(--text);font:16px/1.62 system-ui,"PingFang TC","Noto Sans CJK TC",sans-serif}
+main{width:min(1200px,94%);margin:auto;padding:25px 0 40px}
+.flex,header,.row,.toolbar,.switch,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,.row,.toolbar{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:20px}
+h1,h2,p,figure{margin:0}
+h1{font:700 clamp(26px,3.2vw,39px)/1.4 "Noto Serif CJK JP",serif}
+h2{font-size:clamp(20px,2.3vw,27px)}
+h2 b,header small{font:700 15px/1.6 ui-monospace,monospace;letter-spacing:.04em;margin-right:14px;color:var(--gold)}
+header small{display:block;letter-spacing:.13em;margin:2px 0 0}
+a{color:var(--mint);text-underline-offset:5px}a:hover{color:var(--text)}
+button,.link{border:1px solid var(--line);background:var(--card);border-radius:7px;min-height:40px;color:var(--text);padding:8px 14px;font:600 14px/1.5 system-ui,"Noto Sans CJK TC",sans-serif;cursor:pointer;touch-action:manipulation;text-decoration:none}
+button[aria-pressed=true],.link{color:var(--gold);background:#30251e;border-color:var(--gold)}
+button:hover{border-color:var(--mint);color:var(--mint)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+main>section{margin:21px 0 0}
+nav{margin:13px 0 18px;display:grid;grid-template-columns:repeat(6,1fr)}
+nav button{padding:10px 6px}
+nav small{display:block;color:var(--grey);font-size:12px;margin-top:2px}
+nav [aria-pressed=true] small{color:inherit}
+.study{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(320px,1.07fr);align-items:start;gap:14px}
+canvas{display:block;background:var(--card);border-radius:8px;width:100%;height:auto;aspect-ratio:9/7}
+figcaption{color:var(--grey);font-size:14px;margin-top:6px}
+#adjust, #number{color:var(--mint)}
+aside{padding:16px 18px 18px;background:var(--card);border-radius:9px}
+aside p,footer,details p{font-size:15px;color:var(--grey)}
+#number{font-size:clamp(22px,2.4vw,32px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.35;margin:3px 0 9px}
+#note{min-height:4.8em;color:var(--text)}
+.compare{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.compare button{flex:auto;padding:8px}
+#peek{touch-action:none;user-select:none;-webkit-user-select:none;color:var(--mint);border-color:#577983;background:#0d1925}
+#peek[aria-pressed=true]{background:var(--mint);color:var(--ink)}
+#hint{color:var(--grey);font-size:13px;margin-top:12px}
+.motion,details{padding-top:20px;border-top:1px solid var(--line)}
+.motion>p{font-size:15px;color:var(--grey);margin:5px 0 16px}
+.screen{max-width:944px;margin:0 auto}
+video{background:#070c12;display:block;width:100%;aspect-ratio:16/9;border-radius:9px}
+#frame{font-size:16px;color:var(--gold);font-variant-numeric:tabular-nums}
+input{accent-color:var(--gold);width:100%;margin:6px 0;height:27px;cursor:pointer}
+.curves{margin-top:20px;border-radius:9px;background:var(--card);padding:15px}
+.curves p{font-size:14px;color:var(--grey);margin-top:8px}
+#fields button{padding:5px 11px;font-size:14px;min-height:36px}
+#readout{font-variant-numeric:tabular-nums;font-size:15px;gap:16px}
+#aVal{color:var(--gold)}#bVal{color:var(--mint)}
+.plot{position:relative;margin:10px 0 3px}
+.plot svg{display:block;width:100%;height:118px;background:var(--ink);border-radius:5px}
+.plot path{fill:none;vector-effect:non-scaling-stroke;stroke-width:2.5}
+#aPlot{stroke:var(--gold);stroke-dasharray:5 4;stroke-width:2}
+#bPlot{stroke:var(--mint)}
+#head{stroke:white;stroke-width:1.5}
+#split{stroke:var(--grey);stroke-width:1;stroke-dasharray:3 3}
+#grid{stroke:var(--line);stroke-width:1}
+.labels{display:grid;grid-template-columns:48fr 54fr;font-size:13px;color:var(--grey);text-align:center}
+details{margin-top:24px}summary{cursor:pointer;font-size:18px;font-weight:650;color:var(--mint)}
+details img{width:100%;max-width:860px;display:block;border-radius:8px;margin:16px auto}
+details p{margin:11px 0 0}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:14px}
+@media(max-width:940px){
+ .study{grid-template-columns:1fr 1fr}aside{grid-column:1/-1}#note{min-height:0}
+ nav{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:540px){
+ main{width:93%;padding-top:13px}header{padding-bottom:12px}header small{font-size:12px}
+ button,.link{font-size:13px;padding:7px 10px}
+ nav{gap:6px;margin:10px 0}nav button{padding:6px 2px;font-size:13px}nav small{font-size:11px}
+ .study{gap:8px}aside{padding:12px 14px}#number{font-size:24px}figcaption{font-size:13px}
+ #tag,#note,.motion>p,#hint{font-size:14px}
+ .curves{padding:10px}#readout{gap:8px;font-size:14px}
+ #fields{gap:5px}#fields button{padding:5px 7px;font-size:13px}
+ .labels{font-size:12px}
+ .toolbar .flex{gap:5px}.toolbar button{padding:7px 9px}
+}
+</style>
+<main>
+<header>
+  <div><h1 lang="ja">乾杯クエスト</h1><small>03　預留的座位　/　角色動作練習</small></div>
+  <div class="flex">
+    <a class="link" href="in-context.mp4" target="_blank" rel="noopener">看第 03 鏡　↗</a>
+    <a class="link" href="hands.html" target="_blank" rel="noopener">試用 64 組手勢　↗</a>
+  </div>
+</header>
+<section>
+  <div class="row"><h2><b>01</b>一次只改一項</h2>
+    <div class="switch" id="actors" role="group" aria-label="選擇演員"></div>
+  </div>
+  <nav id="modes" aria-label="選擇調整項目"></nav>
+  <div class="study">
+    <figure><canvas id="before"></canvas><figcaption>A　原本的演出</figcaption></figure>
+    <figure><canvas id="after"></canvas><figcaption id="adjust"></figcaption></figure>
+    <aside aria-live="polite">
+      <p id="tag"></p><div id="number"></div>
+      <p id="note"></p>
+      <div class="compare">
+        <button id="peek" aria-pressed="false">按住看原本的畫面</button>
+        <button id="diff" aria-pressed="false">色差 × 12</button>
+      </div>
+    </aside>
+  </div>
+  <p id="hint">兩邊取自同機位、同照明的 720p 原始算圖。控制量以 0 到 1 表示。色差取 288 × 224 像素區域內每個 RGB 通道的平均絕對差，滿刻度為 255。選「色差 × 12」可放大每個像素的差異，越亮代表變動越大。降噪也可能造成色差。</p>
+</section>
+<section class="motion">
+  <div class="row"><h2><b>02</b>放回連續動作裡看</h2><span id="frame"></span></div>
+  <p>左邊是原本的表演，右邊合併四套工具和手調笑容。請留意眨眼、嘴角抬起和手掌張開的順序。</p>
+  <div class="screen">
+    <video id="movie" playsinline preload="auto" aria-label="雙人招手同步影片"></video>
+    <input type="range" id="seek" min="1" step="1" value="1" aria-label="選擇影格">
+    <div class="toolbar">
+      <div class="flex">
+        <button id="play">▶　播放</button><button id="back">前一格</button><button id="next">後一格</button>
+        <button id="slow" aria-pressed="false">半速</button><button id="repeat" aria-pressed="false">循環</button>
+      </div>
+      <div class="flex" id="beats"></div>
+    </div>
+    <div class="curves">
+      <div class="row">
+        <div class="flex" id="fields" role="group" aria-label="選擇動作曲線"></div>
+        <div class="flex" id="readout"><span id="now"></span><span id="aVal"></span><span id="bVal"></span></div>
+      </div>
+      <div class="plot">
+        <svg viewBox="0 0 1000 120" preserveAspectRatio="none" role="img" aria-label="兩個版本的動作曲線">
+          <path id="grid" d="M0 10H1000M0 60H1000M0 110H1000"/>
+          <path id="split"/><path id="bPlot"/><path id="aPlot"/><path id="head"/>
+        </svg>
+      </div>
+      <div class="labels"><span>短髮同事　1–48 格</span><span>馬尾同事　49–102 格</span></div>
+      <p id="scale"></p>
+    </div>
+  </div>
+</section>
+<details>
+  <summary>六位角色的衣服輪廓與髮絲</summary>
+  <p>白色是角色和設定圖的重疊區域，藍色只在設定圖中出現，橘色只在模型中出現。頭髮圖顯示從髮束表面選出的曲線。側面重疊率只能反映上半身外形。</p>
+  <img alt="六人套用 charbaby 前後的側面重疊率及 Mesh2Hair 選入的髮絲" id="fit">
+</details>
+<details>
+  <summary>這四套工具能用到哪裡</summary>
+  <p>Humanoit 使用眼神和眨眼，charbaby 使用幾何擬合，Mesh2Hair 使用外掛中的髮絲模組，Handcraft 使用手指動畫。四個專案這次採用的部分都使用 MIT 授權。散布程式副本或重要部分時要保留著作權和授權聲明。</p>
+  <p>這次沒有採用 Humanoit 的 SAFE-Hair 照片生髮組合或 Mesh2Hair 的 GPL 編輯器。若改用其他人物模型、權重或素材，要再查個別條款。資料夾內的 <a href="NOTICES.md">NOTICES.md</a> 含完整聲明，<a href="upstream.json">upstream.json</a> 列出對應版本。</p>
+</details>
+<footer>解壓縮後可離線使用。請將 in-context.mp4 和 hands.html 保留在同一個資料夾。</footer>
+</main>
+<script id="data" type="application/json">@@LESSON@@</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el('data').textContent);
+const video=el('movie'),sheet=new Image(),seek=el('seek');
+let actor=0,mode='humanoit',frame=1,prepared=false,pending=1,diff=false,field='blink';
+const lessons={
+ humanoit:['Humanoit','眨眼','眼瞼閉合控制量','看上眼瞼合上時，臉頰如何往上托。眨眼的時間跟著笑聲排，嘴角和下顎保留原來的動作。'],
+ laugh:['手調笑容','嘴角與下顎','下顎開度控制量','只改臉頰、眉毛、嘴角和下顎。看上排牙齒和下唇之間的距離。兩位演員原先張嘴的幅度不同，動作也要分開調。'],
+ handcraft:['Handcraft','拇指與食指','兩根指骨末端距離','手腕沿用同一條路徑。把 Wave 疊到空手的 15 節指骨，觀察拇指轉向和食指根部。距離取骨架端點，未扣除指腹厚度。'],
+ charbaby:['charbaby','上衣外形','上衣區域平均色差','把同一組上半身修正套到皮膚、外衣、裡布和紙樣，再解布料。看肩線、袖子的皺褶和上衣邊緣。'],
+ mesh2hair:['Mesh2Hair','細髮','髮區平均色差','這個鏡位的細髮變化很小。可按住按鈕交替看髮絲高光。需要改髮型時，先調分線和主要髮束，再補細髮。'],
+ takes:['合併演出','五項一起看','這一格的表情','兩個人各自認出進門的人。短髮同事先笑，馬尾同事稍後回應。播放下方影片可以看兩個人的時間差。']
+};
+function add(group,title,subtitle,key,fn){
+ const button=document.createElement('button');
+ button.textContent=title;
+ if(subtitle){const line=document.createElement('small');line.textContent=subtitle;button.append(line)}
+ button.dataset.key=key;button.onclick=fn;el(group).append(button);
+}
+for(const [m,[title,sub]] of Object.entries(lessons))
+  add('modes',title,sub,m,()=>{mode=m;render()});
+for(const [j,c] of data.clips.entries())
+  add('actors',c.name+'　'+c.tick+' 格','',j,()=>{actor=j;render();go(c.tick)});
+for(const [i,name] of [[1,'開頭'],[36,'短髮笑'],[49,'換鏡'],[61,'馬尾笑']])
+  add('beats',name,'',i,()=>go(i));
+function paint(id,col){
+ if(!sheet.naturalWidth)return;
+ const who=data.clips[actor],can=el(id);
+ const ctx=can.getContext('2d',{willReadFrequently:true});
+ ctx.drawImage(sheet,who.x+col*data.stride,who.cases[mode].y,data.width,data.height,0,0,can.width,can.height);
+}
+function showDifference(){
+ if(!sheet.naturalWidth)return;
+ const patch=id=>el(id).getContext('2d').getImageData(0,0,data.width,data.height);
+ const a=patch('before').data,buf=patch('after'),b=buf.data;
+ for(let i=0;i<b.length;i+=4){
+  const d=(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]))/3;
+  b[i]=b[i+1]=b[i+2]=Math.min(255,Math.round(12*d));
+ }
+ el('after').getContext('2d').putImageData(buf,0,0);
+}
+function render(){
+ const who=data.clips[actor],item=who.cases[mode],rec=lessons[mode];
+ for(const [group,key] of [['actors',String(actor)],['modes',mode]])for(const b of el(group).children)
+  b.setAttribute('aria-pressed',String(b.dataset.key===key));
+ el('tag').textContent=rec[2];el('note').textContent=rec[3];
+ const delta=(field,digits=2)=>who.base[field].toFixed(digits)+' → '+item.peak[field].toFixed(digits);
+ el('number').textContent=({
+  humanoit:delta('blink'),laugh:delta('jaw'),handcraft:delta('thumb_to_index_mm',1)+' mm',
+  takes:'第 '+who.tick+' 格',mesh2hair:item.delta.toFixed(2)+' / 255',charbaby:item.delta.toFixed(2)+' / 255'
+ })[mode];
+ paint('before',0);
+ el('before').setAttribute('aria-label',who.name+'原本的'+rec[1]);
+ reveal(false);
+}
+function reveal(on){
+ paint('after',on?0:1);
+ if(diff&&!on)showDifference();
+ el('peek').setAttribute('aria-pressed',String(on));
+ el('adjust').textContent=on?'A　原本的演出':diff?'色差 × 12':mode==='takes'?'B　合併演出':'B　只改'+lessons[mode][1];
+ el('after').setAttribute('aria-label',data.clips[actor].name+'　'+el('adjust').textContent);
+}
+el('diff').onclick=()=>{diff=!diff;el('diff').setAttribute('aria-pressed',String(diff));reveal(false)};
+el('peek').onpointerdown=e=>{el('peek').setPointerCapture(e.pointerId);reveal(true)};
+el('peek').onlostpointercapture=()=>reveal(false);
+el('peek').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();reveal(true)}};
+el('peek').onkeyup=el('peek').onblur=()=>reveal(false);
+for(const id of ['before','after']){el(id).width=data.width;el(id).height=data.height}
+sheet.onload=render;
+sheet.src=data.sheet;
+el('fit').src=data.fit;
+seek.max=data.frames;
+const channels={blink:'閉眼',cheek:'臉頰',smile:'笑容',jaw:'下顎',thumb_to_index_mm:'兩指距離'};
+const tracks=data.motion.actors,cut=data.motion.first_pony_frame;
+const x=i=>(i-.5)*1000/data.frames;
+function readout(){
+ const who=data.clips[frame<cut?0:1],track=tracks[who.id],i=frame-track.first;
+ const unit=field==='thumb_to_index_mm'?' mm':'';
+ const display=series=>series[field][i].toFixed(unit?1:2)+unit;
+ el('now').textContent='第 '+frame+' 格';
+ el('aVal').textContent='A　'+display(track.base);
+ el('bVal').textContent='B　'+display(track.takes);
+ el('head').setAttribute('d','M'+x(frame)+' 0V120');
+}
+function plot(key){
+ field=key;
+ for(const b of el('fields').children)b.setAttribute('aria-pressed',String(b.dataset.key===field));
+ const mm=field==='thumb_to_index_mm';
+ el('scale').textContent='橘色虛線是原本的演出，綠色實線是合併演出。白線跟著影片移動。'+
+   (mm?'由下往上是 50 至 100 毫米，量的是拇指與食指的骨端。':'由下往上是 0 到 1 的'+channels[field]+'控制量。');
+ el('split').setAttribute('d','M'+x(cut-.5)+' 0V120');
+ for(const [id,label] of [['aPlot','base'],['bPlot','takes']]){
+  let path='';
+  for(const {id:who} of data.clips){
+   const row=tracks[who];
+   row[label][key].forEach((v,j)=>{
+    const y=110-100*(mm?(v-50)/50:v);
+    path+=(j===0?'M':'L')+x(row.first+j).toFixed(3)+' '+y.toFixed(3);
+   });
+  }
+  el(id).setAttribute('d',path);
+ }
+ readout();
+}
+for(const [key,title] of Object.entries(channels))add('fields',title,'',key,()=>plot(key));
+plot(field);
+function show(i){
+ frame=Math.max(1,Math.min(data.frames,i));seek.value=frame;
+ el('frame').textContent='第 '+frame+' / '+data.frames+' 格';
+ readout();
+}
+function go(i){video.pause();show(i);pending=frame;if(prepared)video.currentTime=(frame-.9)/data.fps}
+video.onloadedmetadata=()=>{prepared=true;go(pending)};
+video.onerror=()=>{el('frame').textContent='請用支援 H.264 的瀏覽器開啟'};
+video.src=data.video;
+function play(){
+ if(!prepared)return;
+ if(!video.paused){video.pause();return}
+ if(video.ended||frame===data.frames)go(1);
+ video.play().catch(()=>{el('frame').textContent='請用支援 H.264 的瀏覽器開啟'});
+}
+video.onplay=()=>{el('play').textContent='Ⅱ　暫停'};
+video.onpause=()=>{el('play').textContent='▶　播放'};
+video.onended=()=>show(data.frames);
+video.onclick=el('play').onclick=play;
+el('back').onclick=()=>go(frame-1);el('next').onclick=()=>go(frame+1);
+seek.oninput=()=>go(Number(seek.value));
+for(const id of ['repeat','slow'])el(id).onclick=()=>{
+ const pressed=el(id).getAttribute('aria-pressed')!=='true';
+ el(id).setAttribute('aria-pressed',String(pressed));
+ if(id==='repeat')video.loop=pressed;else video.playbackRate=pressed ? .5 : 1;
+};
+let raf=0;
+function tick(){
+ raf=0;
+ if(!video.paused&&!video.seeking){
+  const i=Math.floor(video.currentTime*data.fps+.0001)+1;
+  if(frame!==i)show(i);
+ }
+ if(!video.paused)raf=requestAnimationFrame(tick);
+}
+video.onplaying=()=>{if(!raf)tick()};
+render();show(1);
+</script>
+</html>

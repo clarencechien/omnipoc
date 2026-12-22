@@ -316,7 +316,11 @@ bash casting/make.sh "$work" still 28d 112
 
 ## 四套開源工具怎麼接進角色
 
-先看[第 03 鏡的雙人招手試拍](kanpai/blender/anime/casting/quest/lab/welcome.mp4)。第 36 格看短髮同事的笑眼，第 49 格換機位，第 61 格看馬尾同事笑著回應。初次接這四套工具，建議先試 Humanoit 和 Handcraft，最容易在播放時看出改變。
+[**看 4.08 秒同步對照，3.4 MB**](kanpai/blender/anime/casting/quest/lab/side-by-side.mp4) · [**下載離線教學包，11.2 MB**](kanpai/blender/anime/casting/quest/lab/lesson.zip) · [操作畫面](kanpai/blender/anime/casting/quest/lab/lesson.jpg) · [直接看新版](kanpai/blender/anime/casting/quest/lab/welcome.mp4)
+
+第一次使用，建議先試 **Humanoit 的眼神和 Handcraft 的手指**。第 36 格看短髮同事的笑眼，第 49 格換機位，第 61 格看馬尾同事笑著回應。對照影片左邊是用原本的動作重拍的近景，右邊是四套工具加上手調的笑容。兩邊共用機位、光線與手腕路徑。
+
+從 GitHub 選 **Download raw file** 下載教學包。完整解壓縮後開啟 `index.html`，不用安裝 Blender。上半部選一位角色和一項調整，按住按鈕看修改前的畫面。下半部用半速或逐格看完整表演，切換閉眼、臉頰、笑容、下顎與兩指距離的曲線。想試別的手勢，從右上角進入 64 組手勢圖鑑。
 
 [全曲主版](kanpai/blender/anime/casting/quest/kanpai-quest-3d-small.mp4)保留五人同框和預留的那杯酒。[近景剪輯版](kanpai/blender/anime/casting/quest/lab/kanpai-quest-3d-alt-small.mp4)把兩者中間的 53 格換成試拍的第 20 到 72 格，長 2.12 秒，沿用原本的音樂和歌詞。四套工具只在這兩個近景合併演出。也可以[單看剪好的 4.08 秒](kanpai/blender/anime/casting/quest/lab/in-context.mp4)，再用[重剪程式](kanpai/blender/anime/casting/quest/lab/README.md#把近景放回原來的鏡頭)還原高畫質全曲。
 

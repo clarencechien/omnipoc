@@ -28,7 +28,7 @@
 
 ## 雙人招手試拍
 
-[**雙人招手，4.08 秒**](lab/welcome.mp4) · [近景剪輯版全曲](lab/kanpai-quest-3d-alt-small.mp4) · [八格表情和手勢](lab/timing.jpg)
+[**左右同步對照，4.08 秒**](lab/side-by-side.mp4) · [離線教學包](lab/lesson.zip) · [只看新版](lab/welcome.mp4) · [近景剪輯版全曲](lab/kanpai-quest-3d-alt-small.mp4) · [八格表情和手勢](lab/timing.jpg)
 
 [第 03 鏡的兩個近景](lab/README.md)另接了 Humanoit 的眼神、charbaby 的衣服輪廓修正、Mesh2Hair 的細髮，以及 Handcraft 的手指動作。主版保留五人替主角留座位的構圖。近景剪輯版只把其中 53 格換成招手特寫，從 00:15.56 開始看最容易比較。可以看[六人輪廓和髮絲圖](lab/fit.jpg)、[逐格檢查數據](lab/results.json)、[適用的授權條款](lab/NOTICES.md)及[重剪高畫質版的方法](lab/README.md#把近景放回原來的鏡頭)。
 

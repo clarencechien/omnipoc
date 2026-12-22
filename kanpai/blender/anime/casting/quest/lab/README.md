@@ -2,15 +2,39 @@
 
 把[第 03 鏡](../../../../../results/gpt-image/frames/03.png)改拍成兩個近景。短髮同事先認出進門的人，馬尾同事稍晚才跟著笑。第 49 格換鏡，兩人笑到閉眼的時間分別在第 36 和 61 格。兩段合計 102 格，沿用原曲裡同一個 4.08 秒區間。
 
-[**雙人招手，4.08 秒**](welcome.mp4) · [第 03 鏡實際剪法，4.08 秒](in-context.mp4) · [近景剪輯版全曲](kanpai-quest-3d-alt-small.mp4) · [八個姿勢與指距](timing.jpg) · [全曲主版](../README.md)
+[**4.08 秒左右同步對照**](side-by-side.mp4) · [**離線教學包**](lesson.zip) · [原本演出](original.mp4) · [調整後演出](welcome.mp4)
+
+[第 03 鏡實際剪法](in-context.mp4) · [近景剪輯版全曲](kanpai-quest-3d-alt-small.mp4) · [八個姿勢與指距](timing.jpg) · [全曲主版](../README.md)
 
 主版保留五人替主角留座位的遠景和桌上酒杯的特寫。近景剪輯版在 00:16.32 到 00:18.44 之間換成兩人先後招手。四套工具讀取原有角色、動作或設定圖。三視圖和動作庫用於比對與解算，畫面由 Blender Cycles 重新渲染。
+
+兩版各 102 格，使用原生 1280 × 720、每像素最多 16 次取樣。按每格記錄的秒數加總，[原本的演出](original.json)約 1 小時 43 分，[調整後的演出](welcome.json)約 1 小時 42 分。兩次都只使用本機 CPU。部分影格和其他工作共用算力，這個時間差無法用來推估工具的加速幅度。兩段都只在第 49 格偵測到換鏡，沒有停格。
 
 [![同一機位、同一盞燈的短髮同事第 36 格](smile36.jpg)](smile36.jpg)
 
 左邊沿用原本的表演，右邊同時開啟四個模組，另調整笑到閉眼時的臉頰、眉毛、嘴角與下顎。最明顯的差異是手指張開的幅度與笑容的時機。這個機位裡衣服和新增髮絲的變化比較小。這是一組整體對照，無法單獨推算各模組的貢獻。
 
 [![六人靜止上半身與設定稿的重疊區域與新增髮絲](fit.jpg)](fit.jpg)
+
+## 離線練習
+
+[下載 11.2 MB 教學包](lesson.zip)後解壓縮，開啟 `index.html`。網頁使用本機的影片和圖像資料，可在支援 H.264 的瀏覽器直接播放。從 GitHub 下載時請選 **Download raw file**。
+
+1. 在「一次只改一項」切換人物和工具。在 **Humanoit** 看眼瞼，再切到 **手調笑容** 看下顎。這兩個動作可以獨立調整。
+2. 選 **Mesh2Hair**，切換「色差 × 12」。亮處標示變動較大的像素。每個像素的紅、綠、藍三個通道分別取絕對差，平均後乘 12，超過 255 的部分以白色顯示。量測欄位始終顯示未放大的平均差。
+3. 在「放回連續動作裡看」切到兩指距離，打開半速和循環。比較張手和閉眼的先後。第 49 格換人，曲線也從新演員的控制值開始。
+4. 用「看第 03 鏡」確認剪回全景和酒杯的節奏。用「試用 64 組手勢」找替換動作。請把解壓縮後的檔案保留在同一個目錄。
+
+[![雙人演出同步播放，搭配控制器曲線](lesson.jpg)](lesson.zip)
+
+[打包程式](lesson.py)會檢查[原本](original.json)和[調整後](welcome.json)的片長、雜湊、取樣、換鏡時間及音軌，再核對[並排版](side-by-side.json)的來源。若要重建，先在專案根目錄執行以下命令，保留現有的 `lesson.zip`。需要 Python 3.11 以上、NumPy、Pillow、FFmpeg 與 ffprobe。
+
+```bash
+git lfs pull --include="kanpai/blender/anime/casting/quest/lab/*.mp4" --exclude=""
+cd kanpai/blender/anime/casting/quest/lab
+python3 lesson.py "$HOME/kanpai-lesson.zip"
+python3 -m unittest -q test_adapters
+```
 
 ## 四個專案如何接上同一個角色
 

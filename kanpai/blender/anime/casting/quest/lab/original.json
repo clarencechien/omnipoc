@@ -1,0 +1,52 @@
+{
+  "frames": 102,
+  "seconds": 4.08,
+  "shots": [
+    "03"
+  ],
+  "master": false,
+  "bytes": 3553039,
+  "sha256": "e9db7c86b25eaf29791740ff3856b0710f18b81862d73518cfd51a726b69de8a",
+  "soundtrack": "SHA256=3edcc39709774b71de94d223cb1586d491d6568eb1cd186ecce9b20c7c7c0ef2",
+  "cues": 0,
+  "sources": [
+    {
+      "shot": "03",
+      "source": "03-001-034.mp4",
+      "frames": 34,
+      "start": 0,
+      "sha256": "5f667f49edc37c651f5b7beeaa4bb171c3af125489ef6ea3b4d92c38813902d2"
+    },
+    {
+      "shot": "03",
+      "source": "03-035-068.mp4",
+      "frames": 34,
+      "start": 34,
+      "sha256": "4e505270058ee45a71bed181499a886a17289f8448d3787b9c8522991f7389c8"
+    },
+    {
+      "shot": "03",
+      "source": "03-069-102.mp4",
+      "frames": 34,
+      "start": 68,
+      "sha256": "a8456ad981561546093085ab97c4e79d3ddb6ee849654f6a3912693064368161"
+    }
+  ],
+  "samples": 16,
+  "variants": {
+    "Bob": "e5785b9ba98d7e7125d7dc8768137a6aef8c03090d875a46608f9c5164224714",
+    "Pony": "855e50bb2a198530c76a9611aeca1652e12c0abb112e6258515441d50b4a80e1"
+  },
+  "reference": true,
+  "local_frame_seconds": 6204.056,
+  "first_pony_frame": 49,
+  "hair_pairs": 50116054,
+  "peak_after_um": 0.0,
+  "events": [
+    [
+      49,
+      "cut",
+      65.136
+    ]
+  ]
+}

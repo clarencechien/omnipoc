@@ -1,0 +1,1003 @@
+{
+  "sha256": "2131ed7fa24009896c54ebae19ee1738a862517af779b008b2e1a868828356dc",
+  "frames": 4940,
+  "joins": 78,
+  "shots": {
+    "01": {
+      "frames": 243,
+      "minimum_range": 214,
+      "median_delta": 8.218,
+      "largest_change": [
+        153,
+        68.14
+      ],
+      "joins": [
+        [
+          41,
+          6.499
+        ],
+        [
+          82,
+          8.457
+        ],
+        [
+          122,
+          10.497
+        ],
+        [
+          163,
+          9.131
+        ],
+        [
+          203,
+          8.18
+        ]
+      ],
+      "events": [
+        [
+          153,
+          "cut",
+          68.14
+        ]
+      ]
+    },
+    "02": {
+      "frames": 146,
+      "minimum_range": 219,
+      "median_delta": 18.468,
+      "largest_change": [
+        66,
+        68.595
+      ],
+      "joins": [
+        [
+          37,
+          21.932
+        ],
+        [
+          74,
+          11.796
+        ],
+        [
+          110,
+          12.723
+        ]
+      ],
+      "events": [
+        [
+          66,
+          "cut",
+          68.595
+        ],
+        [
+          112,
+          "cut",
+          46.598
+        ]
+      ]
+    },
+    "03": {
+      "frames": 102,
+      "minimum_range": 210,
+      "median_delta": 3.245,
+      "largest_change": [
+        73,
+        59.867
+      ],
+      "joins": [
+        [
+          35,
+          3.134
+        ],
+        [
+          69,
+          3.525
+        ]
+      ],
+      "events": [
+        [
+          73,
+          "cut",
+          59.867
+        ]
+      ]
+    },
+    "04": {
+      "frames": 117,
+      "minimum_range": 198,
+      "median_delta": 3.267,
+      "largest_change": [
+        46,
+        43.718
+      ],
+      "joins": [
+        [
+          40,
+          2.079
+        ],
+        [
+          79,
+          8.65
+        ]
+      ],
+      "events": [
+        [
+          46,
+          "cut",
+          43.718
+        ]
+      ]
+    },
+    "05": {
+      "frames": 116,
+      "minimum_range": 244,
+      "median_delta": 4.52,
+      "largest_change": [
+        18,
+        69.244
+      ],
+      "joins": [
+        [
+          39,
+          1.642
+        ],
+        [
+          78,
+          5.122
+        ]
+      ],
+      "events": [
+        [
+          18,
+          "cut",
+          69.244
+        ],
+        [
+          74,
+          "cut",
+          61.192
+        ]
+      ]
+    },
+    "06": {
+      "frames": 131,
+      "minimum_range": 195,
+      "median_delta": 8.192,
+      "largest_change": [
+        73,
+        55.394
+      ],
+      "joins": [
+        [
+          44,
+          5.201
+        ],
+        [
+          88,
+          6.163
+        ]
+      ],
+      "events": []
+    },
+    "07": {
+      "frames": 109,
+      "minimum_range": 226,
+      "median_delta": 4.035,
+      "largest_change": [
+        67,
+        74.26
+      ],
+      "joins": [
+        [
+          37,
+          3.349
+        ],
+        [
+          73,
+          5.523
+        ]
+      ],
+      "events": [
+        [
+          40,
+          "cut",
+          64.813
+        ],
+        [
+          67,
+          "cut",
+          74.26
+        ]
+      ]
+    },
+    "08": {
+      "frames": 124,
+      "minimum_range": 229,
+      "median_delta": 2.554,
+      "largest_change": [
+        107,
+        5.501
+      ],
+      "joins": [
+        [
+          42,
+          1.771
+        ],
+        [
+          83,
+          2.136
+        ]
+      ],
+      "events": []
+    },
+    "09": {
+      "frames": 116,
+      "minimum_range": 235,
+      "median_delta": 3.027,
+      "largest_change": [
+        70,
+        4.743
+      ],
+      "joins": [
+        [
+          39,
+          2.195
+        ],
+        [
+          78,
+          3.308
+        ]
+      ],
+      "events": []
+    },
+    "10": {
+      "frames": 218,
+      "minimum_range": 251,
+      "median_delta": 4.968,
+      "largest_change": [
+        62,
+        73.876
+      ],
+      "joins": [
+        [
+          44,
+          7.225
+        ],
+        [
+          88,
+          4.458
+        ],
+        [
+          131,
+          3.483
+        ],
+        [
+          175,
+          4.556
+        ]
+      ],
+      "events": [
+        [
+          62,
+          "cut",
+          73.876
+        ]
+      ]
+    },
+    "11": {
+      "frames": 116,
+      "minimum_range": 222,
+      "median_delta": 6.098,
+      "largest_change": [
+        33,
+        64.899
+      ],
+      "joins": [],
+      "events": [
+        [
+          33,
+          "cut",
+          64.899
+        ],
+        [
+          74,
+          "cut",
+          60.476
+        ]
+      ]
+    },
+    "12": {
+      "frames": 117,
+      "minimum_range": 219,
+      "median_delta": 4.375,
+      "largest_change": [
+        15,
+        7.23
+      ],
+      "joins": [
+        [
+          40,
+          2.891
+        ],
+        [
+          79,
+          4.24
+        ]
+      ],
+      "events": []
+    },
+    "13": {
+      "frames": 247,
+      "minimum_range": 218,
+      "median_delta": 5.654,
+      "largest_change": [
+        141,
+        50.018
+      ],
+      "joins": [
+        [
+          42,
+          4.362
+        ],
+        [
+          83,
+          3.372
+        ],
+        [
+          124,
+          5.846
+        ],
+        [
+          165,
+          6.901
+        ],
+        [
+          206,
+          6.921
+        ]
+      ],
+      "events": [
+        [
+          141,
+          "cut",
+          50.018
+        ]
+      ]
+    },
+    "14": {
+      "frames": 102,
+      "minimum_range": 232,
+      "median_delta": 11.348,
+      "largest_change": [
+        50,
+        13.83
+      ],
+      "joins": [
+        [
+          35,
+          11.799
+        ],
+        [
+          69,
+          11.409
+        ]
+      ],
+      "events": []
+    },
+    "15": {
+      "frames": 116,
+      "minimum_range": 230,
+      "median_delta": 1.38,
+      "largest_change": [
+        74,
+        60.663
+      ],
+      "joins": [
+        [
+          39,
+          1.908
+        ],
+        [
+          78,
+          0.795
+        ]
+      ],
+      "events": [
+        [
+          25,
+          "cut",
+          51.315
+        ],
+        [
+          46,
+          "cut",
+          58.505
+        ],
+        [
+          74,
+          "cut",
+          60.663
+        ]
+      ]
+    },
+    "16": {
+      "frames": 116,
+      "minimum_range": 220,
+      "median_delta": 5.434,
+      "largest_change": [
+        71,
+        9.616
+      ],
+      "joins": [
+        [
+          39,
+          8.244
+        ],
+        [
+          78,
+          6.377
+        ]
+      ],
+      "events": []
+    },
+    "17": {
+      "frames": 117,
+      "minimum_range": 228,
+      "median_delta": 5.301,
+      "largest_change": [
+        76,
+        86.168
+      ],
+      "joins": [
+        [
+          40,
+          5.141
+        ],
+        [
+          79,
+          4.234
+        ]
+      ],
+      "events": [
+        [
+          39,
+          "cut",
+          55.294
+        ],
+        [
+          73,
+          "cut",
+          13.64
+        ],
+        [
+          74,
+          "cut",
+          16.902
+        ],
+        [
+          75,
+          "cut",
+          19.427
+        ],
+        [
+          75,
+          "pulse",
+          9.84,
+          89.986,
+          [
+            320,
+            160
+          ]
+        ],
+        [
+          76,
+          "cut",
+          86.168
+        ]
+      ]
+    },
+    "18": {
+      "frames": 116,
+      "minimum_range": 233,
+      "median_delta": 2.268,
+      "largest_change": [
+        67,
+        66.454
+      ],
+      "joins": [
+        [
+          39,
+          8.149
+        ],
+        [
+          78,
+          3.247
+        ]
+      ],
+      "events": [
+        [
+          67,
+          "cut",
+          66.454
+        ],
+        [
+          94,
+          "cut",
+          65.563
+        ]
+      ]
+    },
+    "19": {
+      "frames": 116,
+      "minimum_range": 212,
+      "median_delta": 6.711,
+      "largest_change": [
+        29,
+        67.786
+      ],
+      "joins": [],
+      "events": [
+        [
+          29,
+          "cut",
+          67.786
+        ],
+        [
+          54,
+          "cut",
+          58.018
+        ],
+        [
+          74,
+          "cut",
+          61.673
+        ],
+        [
+          97,
+          "cut",
+          58.674
+        ]
+      ]
+    },
+    "20": {
+      "frames": 124,
+      "minimum_range": 237,
+      "median_delta": 1.843,
+      "largest_change": [
+        60,
+        5.045
+      ],
+      "joins": [
+        [
+          42,
+          3.531
+        ],
+        [
+          83,
+          2.504
+        ]
+      ],
+      "events": []
+    },
+    "21": {
+      "frames": 225,
+      "minimum_range": 237,
+      "median_delta": 6.784,
+      "largest_change": [
+        143,
+        58.489
+      ],
+      "joins": [
+        [
+          46,
+          7.385
+        ],
+        [
+          91,
+          7.871
+        ],
+        [
+          136,
+          7.004
+        ],
+        [
+          181,
+          6.933
+        ]
+      ],
+      "events": [
+        [
+          98,
+          "cut",
+          56.933
+        ],
+        [
+          143,
+          "cut",
+          58.489
+        ]
+      ]
+    },
+    "22": {
+      "frames": 117,
+      "minimum_range": 216,
+      "median_delta": 11.385,
+      "largest_change": [
+        80,
+        58.229
+      ],
+      "joins": [
+        [
+          40,
+          9.751
+        ],
+        [
+          79,
+          7.922
+        ]
+      ],
+      "events": [
+        [
+          80,
+          "cut",
+          58.229
+        ]
+      ]
+    },
+    "23": {
+      "frames": 116,
+      "minimum_range": 178,
+      "median_delta": 6.886,
+      "largest_change": [
+        84,
+        10.325
+      ],
+      "joins": [
+        [
+          39,
+          6.99
+        ],
+        [
+          78,
+          9.732
+        ]
+      ],
+      "events": []
+    },
+    "24": {
+      "frames": 116,
+      "minimum_range": 212,
+      "median_delta": 1.381,
+      "largest_change": [
+        45,
+        5.761
+      ],
+      "joins": [
+        [
+          39,
+          0.952
+        ],
+        [
+          78,
+          1.186
+        ]
+      ],
+      "events": []
+    },
+    "25": {
+      "frames": 116,
+      "minimum_range": 251,
+      "median_delta": 2.586,
+      "largest_change": [
+        19,
+        5.051
+      ],
+      "joins": [
+        [
+          39,
+          2.089
+        ],
+        [
+          78,
+          2.66
+        ]
+      ],
+      "events": []
+    },
+    "26": {
+      "frames": 233,
+      "minimum_range": 236,
+      "median_delta": 4.813,
+      "largest_change": [
+        135,
+        8.602
+      ],
+      "joins": [
+        [
+          47,
+          2.232
+        ],
+        [
+          94,
+          7.463
+        ],
+        [
+          140,
+          6.397
+        ],
+        [
+          187,
+          4.815
+        ]
+      ],
+      "events": []
+    },
+    "27": {
+      "frames": 290,
+      "minimum_range": 210,
+      "median_delta": 4.061,
+      "largest_change": [
+        218,
+        62.567
+      ],
+      "joins": [
+        [
+          42,
+          4.231
+        ],
+        [
+          83,
+          4.303
+        ],
+        [
+          125,
+          8.171
+        ],
+        [
+          166,
+          11.0
+        ],
+        [
+          208,
+          9.873
+        ],
+        [
+          249,
+          2.525
+        ]
+      ],
+      "events": [
+        [
+          41,
+          "cut",
+          55.542
+        ],
+        [
+          109,
+          "cut",
+          61.307
+        ],
+        [
+          218,
+          "cut",
+          62.567
+        ]
+      ]
+    },
+    "28a": {
+      "frames": 117,
+      "minimum_range": 228,
+      "median_delta": 2.799,
+      "largest_change": [
+        49,
+        73.176
+      ],
+      "joins": [
+        [
+          40,
+          6.8
+        ],
+        [
+          79,
+          2.462
+        ]
+      ],
+      "events": [
+        [
+          49,
+          "cut",
+          73.176
+        ]
+      ]
+    },
+    "28b": {
+      "frames": 116,
+      "minimum_range": 219,
+      "median_delta": 4.599,
+      "largest_change": [
+        28,
+        88.193
+      ],
+      "joins": [
+        [
+          39,
+          3.17
+        ],
+        [
+          78,
+          5.455
+        ]
+      ],
+      "events": [
+        [
+          28,
+          "cut",
+          88.193
+        ],
+        [
+          54,
+          "cut",
+          87.539
+        ]
+      ]
+    },
+    "28c": {
+      "frames": 116,
+      "minimum_range": 220,
+      "median_delta": 4.263,
+      "largest_change": [
+        65,
+        6.707
+      ],
+      "joins": [
+        [
+          39,
+          4.522
+        ],
+        [
+          78,
+          3.301
+        ]
+      ],
+      "events": []
+    },
+    "28d": {
+      "frames": 146,
+      "minimum_range": 241,
+      "median_delta": 1.944,
+      "largest_change": [
+        81,
+        64.871
+      ],
+      "joins": [],
+      "events": [
+        [
+          40,
+          "cut",
+          63.504
+        ],
+        [
+          61,
+          "cut",
+          64.584
+        ],
+        [
+          81,
+          "cut",
+          64.871
+        ],
+        [
+          107,
+          "cut",
+          51.156
+        ]
+      ]
+    },
+    "29a": {
+      "frames": 174,
+      "minimum_range": 237,
+      "median_delta": 0.735,
+      "largest_change": [
+        38,
+        60.162
+      ],
+      "joins": [
+        [
+          44,
+          0.639
+        ],
+        [
+          88,
+          1.026
+        ],
+        [
+          131,
+          1.095
+        ]
+      ],
+      "events": [
+        [
+          38,
+          "cut",
+          60.162
+        ]
+      ]
+    },
+    "29b": {
+      "frames": 44,
+      "minimum_range": 228,
+      "median_delta": 13.791,
+      "largest_change": [
+        33,
+        18.023
+      ],
+      "joins": [],
+      "events": [
+        [
+          6,
+          "pulse",
+          1.808,
+          80.75,
+          [
+            1040,
+            640
+          ]
+        ]
+      ]
+    },
+    "30a": {
+      "frames": 72,
+      "minimum_range": 236,
+      "median_delta": 16.956,
+      "largest_change": [
+        42,
+        20.256
+      ],
+      "joins": [
+        [
+          37,
+          19.597
+        ]
+      ],
+      "events": []
+    },
+    "30b": {
+      "frames": 145,
+      "minimum_range": 230,
+      "median_delta": 8.993,
+      "largest_change": [
+        66,
+        66.728
+      ],
+      "joins": [],
+      "events": [
+        [
+          66,
+          "cut",
+          66.728
+        ],
+        [
+          105,
+          "cut",
+          65.93
+        ]
+      ]
+    },
+    "30c": {
+      "frames": 88,
+      "minimum_range": 223,
+      "median_delta": 12.905,
+      "largest_change": [
+        71,
+        14.761
+      ],
+      "joins": [
+        [
+          45,
+          14.084
+        ]
+      ],
+      "events": []
+    }
+  }
+}

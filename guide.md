@@ -28,8 +28,9 @@
 
 | 想看什麼 | 影片 | 看片時留意 |
 | --- | --- | --- |
-| 最新六人演出 | [Casting 四段，20.92 秒](kanpai/blender/anime/casting/four.mp4) · [16 個鏡位](kanpai/blender/anime/casting/cuts.jpg) | 看碰杯、敲鍵、舉杯和河岸步態。[把六位演員和設定並排](kanpai/blender/anime/casting/on-film.jpg) |
-| 最新全曲 | [Casting MV，3 分 17.6 秒](kanpai/blender/anime/casting/mv.mp4) | 四段原生 720p 動畫和 32 段圖像分鏡。日文與繁中字幕可開關 |
+| 最新全曲 3D | [Quest，3 分 17.60 秒](kanpai/blender/anime/casting/quest/kanpai-quest-3d-small.mp4) · [母版](kanpai/blender/anime/casting/quest/kanpai-quest-3d.mp4) | 36 鏡全動畫。先看[圖像分鏡與成片對照](kanpai/blender/anime/casting/quest/comparison.jpg)，再下載[逐格對照頁](kanpai/blender/anime/casting/quest/screening.html)和影片，一起放在同一個資料夾 |
+| 先看四段演出 | [Casting 四段，20.92 秒](kanpai/blender/anime/casting/four.mp4) · [16 個鏡位](kanpai/blender/anime/casting/cuts.jpg) | 看碰杯、敲鍵、舉杯和河岸步態。[把六位演員和設定並排](kanpai/blender/anime/casting/on-film.jpg) |
+| 前版四段加圖像分鏡 | [Casting MV，3 分 17.6 秒](kanpai/blender/anime/casting/mv.mp4) | 四段原生 720p 動畫和 32 段圖像分鏡。日文與繁中字幕可開關 |
 | 目前的臉與身型 | [暖簾下的笑聲，5 秒](kanpai/blender/anime/casting/study/five.mp4) · [逐格播放器與重建](kanpai/blender/anime/casting/study/) | 先看腳跟和重心。第 41 格切近景，馬尾先笑，短髮才跟著笑 |
 | 笑容的先後 | [兩人棚拍，4.64 秒](kanpai/blender/anime/casting/reactions.mp4) · [檢查紀錄](kanpai/blender/anime/casting/reactions.json) | 無聲。第 51 格馬尾笑，短髮還在忍。第 76 格看兩人交換表情 |
 | 六人演出 | [Casting 初版的居酒屋，4.64 秒](kanpai/blender/anime/casting/ref/first-cut.mp4) | 原生 1080p，修圓臉型前的第一段。看乾杯時的手腕與視線 |
@@ -38,13 +39,16 @@
 | 關節在什麼位置 | [Atelier 骨架疊圖](kanpai/blender/anime/atelier/bones.mp4) · [同一版四鏡](kanpai/blender/anime/atelier/four.mp4) | 各 20.92 秒。對照肩、肘與手腕如何連起來 |
 | 整首歌的節奏 | [Atelier 全曲，3 分 17.6 秒](kanpai/blender/anime/atelier/mv.mp4) | 4 段 3D 加 32 段圖像分鏡，有歌與雙語字幕 |
 
-GitHub 以 Git LFS 儲存影片。從上面的檔案頁選 **Download raw file** 可以取回 MP4。若已照下方步驟以 `GIT_LFS_SKIP_SMUDGE=1` 下載專案，工作目錄裡的影片一開始只是文字指標。要單獨取回 Casting 演出、五秒試片或 Atelier 全曲，在專案根目錄執行對應的那一行。
+GitHub 以 Git LFS 儲存影片。從上面的檔案頁選 **Download raw file** 可以取回 MP4。若已照下方步驟以 `GIT_LFS_SKIP_SMUDGE=1` 下載專案，工作目錄裡的影片一開始只是文字指標。要單獨取回 Quest 全曲、Casting 演出、五秒試片或 Atelier 全曲，在專案根目錄執行對應的那一行。
 
 ```bash
+git lfs pull --include="kanpai/blender/anime/casting/quest/*.mp4" --exclude=""
 git lfs pull --include="kanpai/blender/anime/casting/four.mp4,kanpai/blender/anime/casting/mv.mp4" --exclude=""
 git lfs pull --include="kanpai/blender/anime/casting/study/five.mp4" --exclude=""
 git lfs pull --include="kanpai/blender/anime/atelier/mv.mp4" --exclude=""
 ```
+
+下載 Quest 後，可在專案根目錄用 `python3 kanpai/blender/anime/casting/quest/release.py` [驗證檔案](kanpai/blender/anime/casting/quest/README.md#下載檢查與剪輯表)。只下載小檔時，在命令最後加 `--small-only`。
 
 ### 手腕已經到位，還要檢查什麼
 
@@ -294,6 +298,8 @@ bash casting/make.sh "$work" still 28d 112
 例如只想看第 28d 鏡的可編輯動畫，準備好動作後執行 `bash casting/make.sh "$work" export 28d`。大幅改模型時請另用新的工作目錄，並依[重新擬合與製版](kanpai/blender/anime/casting/BUILD.md#重新擬合與製版)重建受影響的資料。
 
 ## 從四鏡接成全曲
+
+[36 鏡的剪輯與費用表](kanpai/blender/anime/casting/quest/cuts.csv)記錄每鏡從哪一格開始、用哪台機器算、每格花多久和補拍成本。新拍的 4,417 格由本機完成 1,268 格、Modal L4 完成 3,149 格。從第一個本機算圖目錄建立到最後一批驗收，約 18 小時 35 分。這輪雲端已入帳 US$20.88。兩邊的鏡頭難度不同，估算自己的工期時，先挑構圖和演員數相近的鏡頭試幾格，另留傳輸和補拍時間。
 
 [Quest 的 36 鏡流程](kanpai/blender/anime/casting/quest/)把原曲的分鏡時間、骨架動作、影片算圖和剪輯分開。可以在同一個工作目錄沿用已準備好的 18 組動作與關節表。要重拍一隻手時，先找出它在影片裡哪一格、掌心應該接觸什麼、攝影機從哪裡看。
 

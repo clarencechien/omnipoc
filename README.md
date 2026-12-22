@@ -1,14 +1,22 @@
 # omnipoc
 
-## 乾杯クエスト｜全曲 3D 製作
+## 乾杯クエスト｜36 鏡 3D MV
 
-[**36 鏡全曲 3D 製作中**](kanpai/blender/anime/casting/quest/) · [四天混合算圖排程](kanpai/blender/anime/casting/quest/#排程與驗收) · [舉杯前後站位對照](kanpai/blender/anime/casting/quest/framing.jpg)
+[**下載全曲 · 47.3 MB**](kanpai/blender/anime/casting/quest/kanpai-quest-3d-small.mp4) · [高畫質母版 · 147.5 MB](kanpai/blender/anime/casting/quest/kanpai-quest-3d.mp4) · [36 鏡總覽](kanpai/blender/anime/casting/quest/kanpai-quest-3d.jpg) · [分鏡與成片](kanpai/blender/anime/casting/quest/comparison.jpg)
+
+[![乾杯クエスト，從黃昏的橫丁到雪夜歸途](kanpai/blender/anime/casting/quest/cover.jpg)](kanpai/blender/anime/casting/quest/kanpai-quest-3d-small.mp4)
+
+**36 鏡全曲動畫，共 3 分 17.60 秒。** 以 Blender Cycles 原生 1280 × 720、25 fps 製作。32 鏡新拍，4 鏡沿用 Casting 演出。兩個版本都有原曲、章節和可開關的日文與繁中歌詞。到影片頁選 **Download raw file** 下載。
+
+[逐格對照網頁](kanpai/blender/anime/casting/quest/screening.html) · [剪輯時間與費用表](kanpai/blender/anime/casting/quest/cuts.csv) · [製作與實測](kanpai/blender/anime/casting/quest/README.md#成片與實測) · [四套開源工具試拍](kanpai/blender/anime/casting/quest/lab/)
+
+要看動作和原圖的差異，將上面的逐格對照網頁和影片存到同一個資料夾，用瀏覽器開啟 HTML。
 
 [從零開始做角色與動畫 · Rigify 和 IK 實作](guide.md)
 
-[**四段 3D 演出 · 20.92 秒**](kanpai/blender/anime/casting/four.mp4) · [**四鏡加圖像分鏡的全曲版 · 3 分 17.6 秒**](kanpai/blender/anime/casting/mv.mp4) · [16 個鏡位](kanpai/blender/anime/casting/cuts.jpg) · [六人設定與片中畫面](kanpai/blender/anime/casting/on-film.jpg)
+**前版 Casting**　[四段 3D 演出 · 20.92 秒](kanpai/blender/anime/casting/four.mp4) · [四鏡加圖像分鏡的全曲版 · 3 分 17.6 秒](kanpai/blender/anime/casting/mv.mp4) · [16 個鏡位](kanpai/blender/anime/casting/cuts.jpg) · [六人設定與片中畫面](kanpai/blender/anime/casting/on-film.jpg)
 
-Casting 版採用修訂後的臉型和身形。四段以 Cycles 原生 720p 拍攝。全曲依原曲位置穿插這四段和 32 段圖像分鏡，含可開關的日文與繁中字幕。選影片頁的 **Download raw file** 可下載 MP4。
+前版用四段動畫檢查新臉型與身形，另外 32 鏡沿用圖像分鏡。
 
 [最新臉型和身形 · 五秒有聲試片](kanpai/blender/anime/casting/study/five.mp4) · [手指與骨架逐格檢視、重建程式](kanpai/blender/anime/casting/study/) · [前後版笑容比較](kanpai/blender/anime/casting/smiles.jpg)
 

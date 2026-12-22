@@ -2,7 +2,9 @@
 
 本次實驗集中在 `codex/kanpai-native720`。最新的[六人三視圖、造型與新骨架](casting/)、[逐指動捕、雙層裁片與女生造型](stitch/)、[真人動捕與六人服裝](mocap/)、[身形與手勢](silhouette/)、[手部、肩頸、身體與服裝](physique/)、[六人頭模、口型與四鏡](company/)、[六人臉部網格、髮流和四鏡連剪](sculpt/)、[前版三視圖建模](turn/)、[參考圖對位](pattern/)、[六人造型與場景](atelier/) 和[原生 720p 初版](native/) 分開保存。
 
-[Casting 四段連剪](casting/four.mp4)為 20.92 秒，含 16 個鏡位。[全曲 MV](casting/mv.mp4)為 3 分 17.6 秒，包含這四段和 32 段圖像分鏡。[同一拍的 Stitch 與 Casting](casting/compare.jpg)和[六位角色與設定稿](casting/on-film.jpg)取自影片實際畫面。
+**Quest 全曲 3D**　[下載小檔](casting/quest/kanpai-quest-3d-small.mp4) · [高畫質母版](casting/quest/kanpai-quest-3d.mp4) · [36 鏡逐一對照](casting/quest/comparison.jpg) · [製作說明](casting/quest/README.md)。新拍的 32 鏡與原有四段同為 Cycles 原生 720p 動畫，保留原曲和雙語歌詞。[另拍的兩個招手近景](casting/quest/lab/)可檢查眼神、手指、衣服與髮絲。
+
+**前版 Casting**　[Casting 四段連剪](casting/four.mp4)為 20.92 秒，含 16 個鏡位。[全曲 MV](casting/mv.mp4)為 3 分 17.6 秒，包含這四段和 32 段圖像分鏡。[同一拍的 Stitch 與 Casting](casting/compare.jpg)和[六位角色與設定稿](casting/on-film.jpg)取自影片實際畫面。
 
 Casting 當前的[五秒有聲試片](casting/study/five.mp4)從全身切到近景，使用最新的臉型與身形。[五秒試片的技術說明](casting/study/)有逐格骨架、碰撞檢查及重建步驟。另保留[改臉前的 1080p 居酒屋演出](casting/ref/first-cut.mp4)和[新舊版笑容對照](casting/smiles.jpg)。
 

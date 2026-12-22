@@ -1,12 +1,20 @@
-# 乾杯クエスト｜四鏡角色表演與光影試作
+# 乾杯クエスト｜全曲動畫與角色表演
 
-[**36 鏡全曲 3D 製作中**](casting/quest/) · [四天混合算圖排程](casting/quest/#排程與驗收) · [舉杯前後站位對照](casting/quest/framing.jpg)
+[**下載全曲 · 47.3 MB**](casting/quest/kanpai-quest-3d-small.mp4) · [高畫質母版 · 147.5 MB](casting/quest/kanpai-quest-3d.mp4) · [36 鏡總覽](casting/quest/kanpai-quest-3d.jpg) · [分鏡與成片](casting/quest/comparison.jpg)
+
+[![乾杯クエスト，從黃昏的橫丁到雪夜歸途](casting/quest/cover.jpg)](casting/quest/kanpai-quest-3d-small.mp4)
+
+**36 鏡全曲動畫，共 3 分 17.60 秒。** 以 Blender Cycles 原生 1280 × 720、25 fps 製作。32 鏡新拍，4 鏡沿用 Casting 演出。兩個版本都有原曲、章節和可開關的日文與繁中歌詞。到影片頁選 **Download raw file** 下載。
+
+[逐格對照網頁](casting/quest/screening.html) · [剪輯時間與費用表](casting/quest/cuts.csv) · [製作與實測](casting/quest/README.md#成片與實測) · [四套開源工具試拍](casting/quest/lab/)
+
+要看動作和原圖的差異，將上面的逐格對照網頁和影片存到同一個資料夾，用瀏覽器開啟 HTML。
 
 [從零開始做角色與動畫 · Rigify 和 IK 實作](../../../guide.md)
 
-[**四段 3D 演出 · 20.92 秒**](casting/four.mp4) · [**四鏡加圖像分鏡的全曲版 · 3 分 17.6 秒**](casting/mv.mp4) · [16 個鏡位](casting/cuts.jpg) · [六人設定與片中畫面](casting/on-film.jpg)
+**前版 Casting**　[四段 3D 演出 · 20.92 秒](casting/four.mp4) · [四鏡加圖像分鏡的全曲版 · 3 分 17.6 秒](casting/mv.mp4) · [16 個鏡位](casting/cuts.jpg) · [六人設定與片中畫面](casting/on-film.jpg)
 
-Casting 版採用修訂後的臉型和身形。四段以 Cycles 原生 720p 拍攝。全曲依原曲位置穿插這四段和 32 段圖像分鏡，含可開關的日文與繁中字幕。選影片頁的 **Download raw file** 可下載 MP4。
+前版用四段動畫檢查新臉型與身形，另外 32 鏡沿用圖像分鏡。
 
 [最新臉型和身形 · 五秒有聲試片](casting/study/five.mp4) · [手指與骨架逐格檢視、重建程式](casting/study/) · [前後版笑容比較](casting/smiles.jpg)
 

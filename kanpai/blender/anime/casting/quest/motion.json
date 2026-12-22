@@ -1,0 +1,7846 @@
+{
+  "02": {
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 42,
+        "peak": 2.0526
+      },
+      "head_speed_mps": {
+        "frame": 139,
+        "peak": 1.2146
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 7.852,
+          "ending_at": 142
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.852,
+          "ending_at": 47
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 3.065,
+          "ending_at": 42
+        },
+        "Finger": {
+          "bone": "Finger.1.3.R",
+          "degrees": 12.002,
+          "ending_at": 144
+        },
+        "Foot": {
+          "bone": "Foot.L",
+          "degrees": 6.857,
+          "ending_at": 135
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 13.085,
+          "ending_at": 144
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 1.747,
+          "ending_at": 47
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 1.875,
+          "ending_at": 47
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 1.397,
+          "ending_at": 124
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 11.049,
+          "ending_at": 137
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 2.239,
+          "ending_at": 83
+        },
+        "Thigh": {
+          "bone": "Thigh.L",
+          "degrees": 9.502,
+          "ending_at": 133
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 12.546,
+          "ending_at": 144
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 11.751,
+          "ending_at": 144
+        }
+      },
+      "solves": {
+        ".R": {
+          "elbow_deg": [
+            35.6,
+            135.5
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 125,
+          "peak": 19.7679
+        },
+        ".R": {
+          "frame": 137,
+          "peak": 34.0
+        }
+      }
+    }
+  },
+  "03": {
+    "Bob": {
+      "finger_speed_mps": {
+        "frame": 18,
+        "peak": 1.4656
+      },
+      "head_speed_mps": {
+        "frame": 28,
+        "peak": 0.1144
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 6.728,
+          "ending_at": 20
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 2.853,
+          "ending_at": 24
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 2.869,
+          "ending_at": 24
+        },
+        "Finger": {
+          "bone": "Finger.5.3.R",
+          "degrees": 12.051,
+          "ending_at": 19
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 8.702,
+          "ending_at": 20
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 2.394,
+          "ending_at": 24
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 3.326,
+          "ending_at": 24
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 1.973,
+          "ending_at": 24
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 4.113,
+          "ending_at": 24
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 6.314,
+          "ending_at": 18
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 8.558,
+          "ending_at": 16
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            94.6,
+            104.2
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 19.0
+        },
+        ".R": {
+          "elbow_deg": [
+            22.0,
+            92.0
+          ],
+          "peak_target_error_mm": 1.13,
+          "peak_wrist_deg": 34.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 79,
+          "peak": 18.9541
+        },
+        ".R": {
+          "frame": 66,
+          "peak": 34.0
+        }
+      }
+    },
+    "Host": {
+      "finger_speed_mps": {
+        "frame": 36,
+        "peak": 1.162
+      },
+      "head_speed_mps": {
+        "frame": 30,
+        "peak": 0.0422
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 3.532,
+          "ending_at": 43
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 0.149,
+          "ending_at": 66
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 0.542,
+          "ending_at": 36
+        },
+        "Finger": {
+          "bone": "Finger.5.3.L",
+          "degrees": 6.566,
+          "ending_at": 25
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 0.0,
+          "ending_at": 2
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 7.679,
+          "ending_at": 36
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.137,
+          "ending_at": 67
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 0.293,
+          "ending_at": 27
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.096,
+          "ending_at": 67
+        },
+        "Shin": {
+          "bone": "Shin.R",
+          "degrees": 0.047,
+          "ending_at": 68
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 0.718,
+          "ending_at": 27
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 0.039,
+          "ending_at": 79
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 6.855,
+          "ending_at": 35
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 5.501,
+          "ending_at": 98
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            59.3,
+            118.3
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 24,
+          "peak": 34.0
+        },
+        ".R": {
+          "frame": 1,
+          "peak": 16.9712
+        }
+      }
+    },
+    "Junior": {
+      "finger_speed_mps": {
+        "frame": 26,
+        "peak": 0.8254
+      },
+      "head_speed_mps": {
+        "frame": 70,
+        "peak": 0.0698
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 2.84,
+          "ending_at": 33
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 0.208,
+          "ending_at": 92
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 0.579,
+          "ending_at": 26
+        },
+        "Finger": {
+          "bone": "Finger.5.3.R",
+          "degrees": 8.19,
+          "ending_at": 23
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 5.117,
+          "ending_at": 33
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.171,
+          "ending_at": 89
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 0.583,
+          "ending_at": 19
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.08,
+          "ending_at": 93
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 1.546,
+          "ending_at": 19
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 3.556,
+          "ending_at": 28
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 5.404,
+          "ending_at": 27
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            80.4,
+            109.3
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 26.5
+        },
+        ".R": {
+          "elbow_deg": [
+            80.2,
+            109.9
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 26.3
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 102,
+          "peak": 26.5205
+        },
+        ".R": {
+          "frame": 35,
+          "peak": 26.2976
+        }
+      }
+    },
+    "Pony": {
+      "finger_speed_mps": {
+        "frame": 96,
+        "peak": 1.1327
+      },
+      "head_speed_mps": {
+        "frame": 17,
+        "peak": 0.1263
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 6.355,
+          "ending_at": 49
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 2.83,
+          "ending_at": 16
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 2.863,
+          "ending_at": 16
+        },
+        "Finger": {
+          "bone": "Finger.5.3.L",
+          "degrees": 9.254,
+          "ending_at": 43
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 8.159,
+          "ending_at": 49
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 2.39,
+          "ending_at": 16
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 3.325,
+          "ending_at": 16
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 1.973,
+          "ending_at": 16
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 4.131,
+          "ending_at": 16
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 7.093,
+          "ending_at": 49
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 7.178,
+          "ending_at": 97
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            17.2,
+            87.6
+          ],
+          "peak_target_error_mm": 20.21,
+          "peak_wrist_deg": 34.0
+        },
+        ".R": {
+          "elbow_deg": [
+            76.0,
+            85.2
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 21.9
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 33,
+          "peak": 34.0
+        },
+        ".R": {
+          "frame": 102,
+          "peak": 21.9139
+        }
+      }
+    },
+    "Senior": {
+      "finger_speed_mps": {
+        "frame": 102,
+        "peak": 0.4485
+      },
+      "head_speed_mps": {
+        "frame": 102,
+        "peak": 0.0793
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 1.478,
+          "ending_at": 31
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 0.208,
+          "ending_at": 102
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 0.404,
+          "ending_at": 102
+        },
+        "Finger": {
+          "bone": "Finger.5.3.R",
+          "degrees": 6.583,
+          "ending_at": 102
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 3.234,
+          "ending_at": 36
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.147,
+          "ending_at": 102
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 0.59,
+          "ending_at": 24
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.056,
+          "ending_at": 102
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 1.536,
+          "ending_at": 21
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 4.0,
+          "ending_at": 35
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 4.111,
+          "ending_at": 35
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            91.8,
+            97.7
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 28.9
+        },
+        ".R": {
+          "elbow_deg": [
+            100.4,
+            120.2
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 29,
+          "peak": 28.8999
+        },
+        ".R": {
+          "frame": 48,
+          "peak": 34.0
+        }
+      }
+    }
+  },
+  "04": {
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 66,
+        "peak": 0.7584
+      },
+      "head_speed_mps": {
+        "frame": 76,
+        "peak": 0.2153
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 2.722,
+          "ending_at": 64
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.339,
+          "ending_at": 76
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.48,
+          "ending_at": 76
+        },
+        "Finger": {
+          "bone": "Finger.2.3.R",
+          "degrees": 11.127,
+          "ending_at": 48
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 4.417,
+          "ending_at": 68
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 1.178,
+          "ending_at": 77
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 1.541,
+          "ending_at": 76
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.857,
+          "ending_at": 77
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 1.899,
+          "ending_at": 73
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 5.653,
+          "ending_at": 65
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 6.157,
+          "ending_at": 59
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            77.5,
+            110.3
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        },
+        ".R": {
+          "elbow_deg": [
+            70.8,
+            113.1
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 65,
+          "peak": 34.0
+        },
+        ".R": {
+          "frame": 61,
+          "peak": 34.0
+        }
+      }
+    }
+  },
+  "05": {
+    "Host": {
+      "finger_speed_mps": {
+        "frame": 8,
+        "peak": 0.323
+      },
+      "head_speed_mps": {
+        "frame": 24,
+        "peak": 0.0015
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 3.35,
+          "ending_at": 7
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 0.011,
+          "ending_at": 24
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 0.014,
+          "ending_at": 24
+        },
+        "Finger": {
+          "bone": "Finger.5.2.L",
+          "degrees": 4.456,
+          "ending_at": 82
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 0.0,
+          "ending_at": 2
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 2.076,
+          "ending_at": 98
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.008,
+          "ending_at": 24
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 0.009,
+          "ending_at": 24
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.005,
+          "ending_at": 24
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 0.001,
+          "ending_at": 4
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 0.007,
+          "ending_at": 24
+        },
+        "Thigh": {
+          "bone": "Thigh.L",
+          "degrees": 0.001,
+          "ending_at": 3
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 2.018,
+          "ending_at": 98
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 4.449,
+          "ending_at": 8
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            39.6,
+            45.3
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 16.7
+        },
+        ".R": {
+          "elbow_deg": [
+            30.4,
+            63.8
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 20.3
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 79,
+          "peak": 16.6692
+        },
+        ".R": {
+          "frame": 1,
+          "peak": 20.2551
+        }
+      }
+    }
+  },
+  "06": {
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 34,
+        "peak": 1.3041
+      },
+      "head_speed_mps": {
+        "frame": 41,
+        "peak": 1.264
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 2.771,
+          "ending_at": 33
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 3.165,
+          "ending_at": 41
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 4.568,
+          "ending_at": 41
+        },
+        "Finger": {
+          "bone": "Finger.1.3.L",
+          "degrees": 3.933,
+          "ending_at": 131
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 7.169,
+          "ending_at": 79
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 6.552,
+          "ending_at": 41
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 2.448,
+          "ending_at": 42
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.95,
+          "ending_at": 41
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 1.521,
+          "ending_at": 42
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 11.086,
+          "ending_at": 69
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.704,
+          "ending_at": 50
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 11.105,
+          "ending_at": 77
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 6.888,
+          "ending_at": 40
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 2.563,
+          "ending_at": 50
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            81.2,
+            112.8
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 19.1
+        },
+        ".R": {
+          "elbow_deg": [
+            60.3,
+            114.7
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 24.8
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 131,
+          "peak": 19.0575
+        },
+        ".R": {
+          "frame": 35,
+          "peak": 24.7579
+        }
+      }
+    }
+  },
+  "07": {
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 77,
+        "peak": 0.522
+      },
+      "head_speed_mps": {
+        "frame": 73,
+        "peak": 0.2183
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 3.91,
+          "ending_at": 75
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 0.763,
+          "ending_at": 74
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.142,
+          "ending_at": 75
+        },
+        "Finger": {
+          "bone": "Finger.2.3.R",
+          "degrees": 13.715,
+          "ending_at": 64
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 1.726,
+          "ending_at": 83
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.461,
+          "ending_at": 73
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 0.931,
+          "ending_at": 73
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.126,
+          "ending_at": 69
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 1.21,
+          "ending_at": 69
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 1.81,
+          "ending_at": 83
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 1.31,
+          "ending_at": 80
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            79.7,
+            97.9
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        },
+        ".R": {
+          "elbow_deg": [
+            46.5,
+            101.6
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.6
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 46,
+          "peak": 34.0
+        },
+        ".R": {
+          "frame": 109,
+          "peak": 34.5818
+        }
+      }
+    }
+  },
+  "08": {
+    "Host": {
+      "finger_speed_mps": {
+        "frame": 61,
+        "peak": 0.2836
+      },
+      "head_speed_mps": {
+        "frame": 68,
+        "peak": 0.1262
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 1.476,
+          "ending_at": 18
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 0.573,
+          "ending_at": 68
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 0.557,
+          "ending_at": 68
+        },
+        "Finger": {
+          "bone": "Finger.5.2.R",
+          "degrees": 4.181,
+          "ending_at": 88
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 0.0,
+          "ending_at": 2
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 2.411,
+          "ending_at": 104
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.279,
+          "ending_at": 68
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 0.54,
+          "ending_at": 65
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.038,
+          "ending_at": 27
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 0.155,
+          "ending_at": 93
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 1.034,
+          "ending_at": 87
+        },
+        "Thigh": {
+          "bone": "Thigh.L",
+          "degrees": 0.137,
+          "ending_at": 88
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 2.243,
+          "ending_at": 58
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 0.601,
+          "ending_at": 94
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            35.7,
+            78.9
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 27.5
+        },
+        ".R": {
+          "elbow_deg": [
+            40.0,
+            67.3
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 15.8
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 45,
+          "peak": 27.515
+        },
+        ".R": {
+          "frame": 33,
+          "peak": 15.7985
+        }
+      }
+    }
+  },
+  "09": {
+    "Junior": {
+      "clap_probe_min_mm": 9.086,
+      "finger_speed_mps": {
+        "frame": 47,
+        "peak": 1.1477
+      },
+      "head_speed_mps": {
+        "frame": 109,
+        "peak": 0.4696
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 7.637,
+          "ending_at": 76
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.7,
+          "ending_at": 90
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.767,
+          "ending_at": 50
+        },
+        "Finger": {
+          "bone": "Finger.5.1.R",
+          "degrees": 7.514,
+          "ending_at": 47
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 14.084,
+          "ending_at": 47
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.879,
+          "ending_at": 90
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.309,
+          "ending_at": 89
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.061,
+          "ending_at": 116
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.456,
+          "ending_at": 89
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 8.791,
+          "ending_at": 47
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 5.649,
+          "ending_at": 88
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            94.7,
+            128.5
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 29.2
+        },
+        ".R": {
+          "elbow_deg": [
+            98.2,
+            132.8
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 29.2
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 24,
+          "peak": 29.2132
+        },
+        ".R": {
+          "frame": 24,
+          "peak": 29.2132
+        }
+      }
+    },
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 21,
+        "peak": 1.0474
+      },
+      "head_speed_mps": {
+        "frame": 20,
+        "peak": 0.1954
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 5.494,
+          "ending_at": 24
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.521,
+          "ending_at": 67
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 1.532,
+          "ending_at": 67
+        },
+        "Finger": {
+          "bone": "Finger.5.2.L",
+          "degrees": 4.713,
+          "ending_at": 75
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 0.0,
+          "ending_at": 2
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 5.521,
+          "ending_at": 19
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.753,
+          "ending_at": 67
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.384,
+          "ending_at": 67
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.034,
+          "ending_at": 95
+        },
+        "Shin": {
+          "bone": "Shin.R",
+          "degrees": 0.129,
+          "ending_at": 27
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.83,
+          "ending_at": 67
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 0.119,
+          "ending_at": 26
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 4.462,
+          "ending_at": 18
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 3.353,
+          "ending_at": 23
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            21.1,
+            53.2
+          ],
+          "peak_target_error_mm": 1.31,
+          "peak_wrist_deg": 34.0
+        },
+        ".R": {
+          "elbow_deg": [
+            33.5,
+            96.8
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 28.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 16,
+          "peak": 34.0
+        },
+        ".R": {
+          "frame": 63,
+          "peak": 28.0
+        }
+      }
+    },
+    "Senior": {
+      "finger_speed_mps": {
+        "frame": 116,
+        "peak": 0.1549
+      },
+      "head_speed_mps": {
+        "frame": 45,
+        "peak": 0.5441
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 2.893,
+          "ending_at": 25
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.713,
+          "ending_at": 84
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.762,
+          "ending_at": 84
+        },
+        "Finger": {
+          "bone": "Finger.1.3.R",
+          "degrees": 4.779,
+          "ending_at": 116
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 2.248,
+          "ending_at": 104
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.861,
+          "ending_at": 84
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.345,
+          "ending_at": 45
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.031,
+          "ending_at": 57
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.988,
+          "ending_at": 45
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 2.242,
+          "ending_at": 104
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 0.557,
+          "ending_at": 5
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            88.3,
+            105.2
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        },
+        ".R": {
+          "elbow_deg": [
+            57.4,
+            82.8
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 31.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 41,
+          "peak": 34.0
+        },
+        ".R": {
+          "frame": 10,
+          "peak": 31.0387
+        }
+      }
+    }
+  },
+  "10": {
+    "Host": {
+      "finger_speed_mps": {
+        "frame": 66,
+        "peak": 0.5677
+      },
+      "head_speed_mps": {
+        "frame": 66,
+        "peak": 0.5357
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 1.349,
+          "ending_at": 53
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 0.04,
+          "ending_at": 185
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 0.062,
+          "ending_at": 207
+        },
+        "Finger": {
+          "bone": "Finger.1.3.L",
+          "degrees": 1.084,
+          "ending_at": 54
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 0.043,
+          "ending_at": 201
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 1.633,
+          "ending_at": 54
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.045,
+          "ending_at": 193
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 0.049,
+          "ending_at": 145
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.043,
+          "ending_at": 201
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 0.086,
+          "ending_at": 138
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 0.078,
+          "ending_at": 145
+        },
+        "Thigh": {
+          "bone": "Thigh.L",
+          "degrees": 0.078,
+          "ending_at": 129
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 1.528,
+          "ending_at": 54
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 0.708,
+          "ending_at": 54
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            40.0,
+            47.6
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 31.4
+        },
+        ".R": {
+          "elbow_deg": [
+            40.0,
+            47.6
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 31.4
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 1,
+          "peak": 31.3996
+        },
+        ".R": {
+          "frame": 1,
+          "peak": 31.3996
+        }
+      }
+    },
+    "Junior": {
+      "clap_probe_min_mm": 9.081,
+      "finger_speed_mps": {
+        "frame": 36,
+        "peak": 1.0467
+      },
+      "head_speed_mps": {
+        "frame": 208,
+        "peak": 0.4763
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 6.933,
+          "ending_at": 135
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.713,
+          "ending_at": 208
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.702,
+          "ending_at": 208
+        },
+        "Finger": {
+          "bone": "Finger.5.1.R",
+          "degrees": 6.392,
+          "ending_at": 203
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 13.353,
+          "ending_at": 138
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.862,
+          "ending_at": 208
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.367,
+          "ending_at": 208
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.032,
+          "ending_at": 218
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.437,
+          "ending_at": 208
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 7.831,
+          "ending_at": 33
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 4.826,
+          "ending_at": 203
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            96.5,
+            128.6
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 29.2
+        },
+        ".R": {
+          "elbow_deg": [
+            96.2,
+            133.6
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 29.2
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 5,
+          "peak": 29.2124
+        },
+        ".R": {
+          "frame": 5,
+          "peak": 29.2124
+        }
+      }
+    },
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 87,
+        "peak": 0.9616
+      },
+      "head_speed_mps": {
+        "frame": 50,
+        "peak": 0.3305
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 3.349,
+          "ending_at": 72
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.236,
+          "ending_at": 50
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.241,
+          "ending_at": 50
+        },
+        "Finger": {
+          "bone": "Finger.3.3.R",
+          "degrees": 6.145,
+          "ending_at": 153
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 5.444,
+          "ending_at": 85
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.599,
+          "ending_at": 50
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 1.617,
+          "ending_at": 76
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.029,
+          "ending_at": 214
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 2.517,
+          "ending_at": 150
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 3.729,
+          "ending_at": 148
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 5.476,
+          "ending_at": 77
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            75.6,
+            113.2
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 27.1
+        },
+        ".R": {
+          "elbow_deg": [
+            77.6,
+            112.6
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 25.6
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 186,
+          "peak": 27.0612
+        },
+        ".R": {
+          "frame": 146,
+          "peak": 25.5558
+        }
+      }
+    },
+    "Senior": {
+      "clap_probe_min_mm": 9.79,
+      "finger_speed_mps": {
+        "frame": 45,
+        "peak": 1.0398
+      },
+      "head_speed_mps": {
+        "frame": 124,
+        "peak": 0.5365
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 10.467,
+          "ending_at": 200
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.719,
+          "ending_at": 104
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.75,
+          "ending_at": 104
+        },
+        "Finger": {
+          "bone": "Finger.2.1.R",
+          "degrees": 7.682,
+          "ending_at": 46
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 14.199,
+          "ending_at": 211
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.853,
+          "ending_at": 104
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.338,
+          "ending_at": 124
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.016,
+          "ending_at": 105
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.889,
+          "ending_at": 124
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 7.157,
+          "ending_at": 189
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 6.052,
+          "ending_at": 46
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            101.3,
+            148.5
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 36.0
+        },
+        ".R": {
+          "elbow_deg": [
+            83.2,
+            124.1
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 31.6
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 201,
+          "peak": 35.9642
+        },
+        ".R": {
+          "frame": 4,
+          "peak": 31.5938
+        }
+      }
+    }
+  },
+  "12": {
+    "Junior": {
+      "finger_speed_mps": {
+        "frame": 115,
+        "peak": 0.1232
+      },
+      "head_speed_mps": {
+        "frame": 109,
+        "peak": 0.4702
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 2.536,
+          "ending_at": 80
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.699,
+          "ending_at": 90
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.694,
+          "ending_at": 90
+        },
+        "Finger": {
+          "bone": "Finger.1.3.R",
+          "degrees": 3.858,
+          "ending_at": 115
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 2.269,
+          "ending_at": 109
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.878,
+          "ending_at": 90
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.3,
+          "ending_at": 109
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.06,
+          "ending_at": 117
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.298,
+          "ending_at": 89
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 2.306,
+          "ending_at": 109
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 1.016,
+          "ending_at": 55
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            51.4,
+            90.8
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 26.0
+        },
+        ".R": {
+          "elbow_deg": [
+            78.8,
+            97.3
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 21.9
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 112,
+          "peak": 25.9625
+        },
+        ".R": {
+          "frame": 103,
+          "peak": 21.8631
+        }
+      }
+    },
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 77,
+        "peak": 1.3589
+      },
+      "head_speed_mps": {
+        "frame": 51,
+        "peak": 0.2568
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 5.235,
+          "ending_at": 81
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.059,
+          "ending_at": 11
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 1.75,
+          "ending_at": 11
+        },
+        "Finger": {
+          "bone": "Finger.3.3.R",
+          "degrees": 9.614,
+          "ending_at": 75
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 9.931,
+          "ending_at": 80
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.509,
+          "ending_at": 10
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 1.378,
+          "ending_at": 50
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.022,
+          "ending_at": 117
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 2.266,
+          "ending_at": 49
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 7.263,
+          "ending_at": 79
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 9.042,
+          "ending_at": 76
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            86.3,
+            123.8
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 30.8
+        },
+        ".R": {
+          "elbow_deg": [
+            88.9,
+            118.4
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 24.2
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 41,
+          "peak": 30.8495
+        },
+        ".R": {
+          "frame": 25,
+          "peak": 24.1739
+        }
+      }
+    },
+    "Senior": {
+      "finger_speed_mps": {
+        "frame": 117,
+        "peak": 0.1497
+      },
+      "head_speed_mps": {
+        "frame": 45,
+        "peak": 0.5329
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 2.876,
+          "ending_at": 25
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.713,
+          "ending_at": 84
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.761,
+          "ending_at": 84
+        },
+        "Finger": {
+          "bone": "Finger.1.3.R",
+          "degrees": 4.739,
+          "ending_at": 117
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 2.258,
+          "ending_at": 104
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.861,
+          "ending_at": 84
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.328,
+          "ending_at": 45
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.031,
+          "ending_at": 57
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.864,
+          "ending_at": 45
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 2.252,
+          "ending_at": 104
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 0.557,
+          "ending_at": 5
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            88.3,
+            105.2
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        },
+        ".R": {
+          "elbow_deg": [
+            57.3,
+            82.8
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 31.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 41,
+          "peak": 34.0
+        },
+        ".R": {
+          "frame": 10,
+          "peak": 31.0356
+        }
+      }
+    }
+  },
+  "13": {
+    "Junior": {
+      "finger_speed_mps": {
+        "frame": 242,
+        "peak": 0.0944
+      },
+      "head_speed_mps": {
+        "frame": 228,
+        "peak": 0.4799
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 2.444,
+          "ending_at": 188
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.739,
+          "ending_at": 228
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.732,
+          "ending_at": 228
+        },
+        "Finger": {
+          "bone": "Finger.1.3.R",
+          "degrees": 2.445,
+          "ending_at": 242
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 2.518,
+          "ending_at": 208
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.871,
+          "ending_at": 228
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.444,
+          "ending_at": 228
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.028,
+          "ending_at": 247
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.545,
+          "ending_at": 228
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 2.538,
+          "ending_at": 208
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 1.096,
+          "ending_at": 55
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            52.2,
+            86.9
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 24.1
+        },
+        ".R": {
+          "elbow_deg": [
+            75.0,
+            103.3
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 23.6
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 230,
+          "peak": 24.0611
+        },
+        ".R": {
+          "frame": 222,
+          "peak": 23.6347
+        }
+      }
+    },
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 122,
+        "peak": 0.2555
+      },
+      "head_speed_mps": {
+        "frame": 133,
+        "peak": 0.1
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 1.277,
+          "ending_at": 179
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 0.665,
+          "ending_at": 179
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 0.687,
+          "ending_at": 179
+        },
+        "Finger": {
+          "bone": "Finger.5.2.L",
+          "degrees": 2.18,
+          "ending_at": 159
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 2.215,
+          "ending_at": 122
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.327,
+          "ending_at": 179
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 0.946,
+          "ending_at": 180
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.019,
+          "ending_at": 235
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 1.421,
+          "ending_at": 182
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 1.993,
+          "ending_at": 121
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 1.032,
+          "ending_at": 101
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            61.8,
+            105.8
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 22.5
+        },
+        ".R": {
+          "elbow_deg": [
+            59.9,
+            119.5
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 33.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 122,
+          "peak": 22.5241
+        },
+        ".R": {
+          "frame": 106,
+          "peak": 32.9821
+        }
+      }
+    },
+    "Senior": {
+      "finger_speed_mps": {
+        "frame": 165,
+        "peak": 0.1043
+      },
+      "head_speed_mps": {
+        "frame": 124,
+        "peak": 0.5358
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 2.913,
+          "ending_at": 84
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.715,
+          "ending_at": 183
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.738,
+          "ending_at": 104
+        },
+        "Finger": {
+          "bone": "Finger.1.3.R",
+          "degrees": 2.443,
+          "ending_at": 246
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 2.424,
+          "ending_at": 163
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.853,
+          "ending_at": 183
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.336,
+          "ending_at": 124
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.015,
+          "ending_at": 119
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.888,
+          "ending_at": 124
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 2.414,
+          "ending_at": 163
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 0.772,
+          "ending_at": 42
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            84.0,
+            105.7
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        },
+        ".R": {
+          "elbow_deg": [
+            59.6,
+            83.7
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 31.7
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 20,
+          "peak": 34.0
+        },
+        ".R": {
+          "frame": 149,
+          "peak": 31.7443
+        }
+      }
+    }
+  },
+  "15": {
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 52,
+        "peak": 1.6599
+      },
+      "head_speed_mps": {
+        "frame": 51,
+        "peak": 1.0098
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 11.345,
+          "ending_at": 53
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 4.498,
+          "ending_at": 51
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 4.579,
+          "ending_at": 51
+        },
+        "Finger": {
+          "bone": "Finger.5.3.R",
+          "degrees": 12.34,
+          "ending_at": 52
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 10.621,
+          "ending_at": 52
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 2.166,
+          "ending_at": 51
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 4.803,
+          "ending_at": 51
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.018,
+          "ending_at": 3
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 5.307,
+          "ending_at": 51
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 10.759,
+          "ending_at": 52
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 9.908,
+          "ending_at": 51
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            104.7,
+            128.6
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 15.2
+        },
+        ".R": {
+          "elbow_deg": [
+            89.3,
+            111.2
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 31.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 101,
+          "peak": 15.2137
+        },
+        ".R": {
+          "frame": 53,
+          "peak": 31.0
+        }
+      }
+    },
+    "Senior": {
+      "finger_speed_mps": {
+        "frame": 13,
+        "peak": 0.2722
+      },
+      "head_speed_mps": {
+        "frame": 92,
+        "peak": 0.123
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 1.775,
+          "ending_at": 24
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 0.33,
+          "ending_at": 90
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 0.402,
+          "ending_at": 23
+        },
+        "Finger": {
+          "bone": "Finger.1.3.R",
+          "degrees": 4.807,
+          "ending_at": 116
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 1.337,
+          "ending_at": 14
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.162,
+          "ending_at": 90
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 1.638,
+          "ending_at": 51
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.013,
+          "ending_at": 67
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 4.289,
+          "ending_at": 51
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 1.34,
+          "ending_at": 14
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 0.616,
+          "ending_at": 17
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            54.7,
+            100.9
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 32.9
+        },
+        ".R": {
+          "elbow_deg": [
+            31.9,
+            58.1
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 13,
+          "peak": 32.9229
+        },
+        ".R": {
+          "frame": 80,
+          "peak": 34.0
+        }
+      }
+    }
+  },
+  "16": {
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 15,
+        "peak": 1.0163
+      },
+      "head_speed_mps": {
+        "frame": 70,
+        "peak": 0.1522
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 2.151,
+          "ending_at": 70
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 0.941,
+          "ending_at": 69
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 0.965,
+          "ending_at": 54
+        },
+        "Finger": {
+          "bone": "Finger.2.3.R",
+          "degrees": 12.251,
+          "ending_at": 17
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 0.0,
+          "ending_at": 2
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 5.156,
+          "ending_at": 12
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.464,
+          "ending_at": 69
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 1.332,
+          "ending_at": 69
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.033,
+          "ending_at": 95
+        },
+        "Shin": {
+          "bone": "Shin.R",
+          "degrees": 0.125,
+          "ending_at": 24
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 2.104,
+          "ending_at": 69
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 0.115,
+          "ending_at": 24
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 8.604,
+          "ending_at": 19
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 12.251,
+          "ending_at": 17
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            52.7,
+            73.5
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 30.8
+        },
+        ".R": {
+          "elbow_deg": [
+            58.9,
+            146.0
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 1,
+          "peak": 30.8313
+        },
+        ".R": {
+          "frame": 58,
+          "peak": 34.0
+        }
+      }
+    }
+  },
+  "17": {
+    "Junior": {
+      "finger_speed_mps": {
+        "frame": 49,
+        "peak": 0.6668
+      },
+      "head_speed_mps": {
+        "frame": 115,
+        "peak": 0.2173
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 4.551,
+          "ending_at": 50
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.062,
+          "ending_at": 115
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 1.088,
+          "ending_at": 115
+        },
+        "Finger": {
+          "bone": "Finger.5.3.R",
+          "degrees": 4.726,
+          "ending_at": 74
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 0.0,
+          "ending_at": 2
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 4.809,
+          "ending_at": 74
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.534,
+          "ending_at": 115
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 0.687,
+          "ending_at": 115
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.087,
+          "ending_at": 98
+        },
+        "Shin": {
+          "bone": "Shin.R",
+          "degrees": 0.092,
+          "ending_at": 2
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 1.767,
+          "ending_at": 90
+        },
+        "Thigh": {
+          "bone": "Thigh.L",
+          "degrees": 0.128,
+          "ending_at": 83
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 4.827,
+          "ending_at": 74
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 3.605,
+          "ending_at": 49
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            43.1,
+            53.4
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 29.3
+        },
+        ".R": {
+          "elbow_deg": [
+            89.2,
+            115.0
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 26.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 107,
+          "peak": 29.3156
+        },
+        ".R": {
+          "frame": 4,
+          "peak": 26.0074
+        }
+      }
+    },
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 82,
+        "peak": 2.2491
+      },
+      "head_speed_mps": {
+        "frame": 100,
+        "peak": 1.3922
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 9.346,
+          "ending_at": 44
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 6.272,
+          "ending_at": 82
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 7.042,
+          "ending_at": 82
+        },
+        "Finger": {
+          "bone": "Finger.2.3.R",
+          "degrees": 18.452,
+          "ending_at": 76
+        },
+        "Foot": {
+          "bone": "Foot.L",
+          "degrees": 8.656,
+          "ending_at": 94
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 10.851,
+          "ending_at": 43
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 6.108,
+          "ending_at": 82
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 6.818,
+          "ending_at": 82
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 5.7,
+          "ending_at": 83
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 13.923,
+          "ending_at": 96
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 7.836,
+          "ending_at": 82
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 13.61,
+          "ending_at": 102
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 9.516,
+          "ending_at": 81
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 7.261,
+          "ending_at": 84
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            53.5,
+            107.6
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        },
+        ".R": {
+          "elbow_deg": [
+            30.0,
+            136.7
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 32.2
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 85,
+          "peak": 34.0
+        },
+        ".R": {
+          "frame": 8,
+          "peak": 32.1932
+        }
+      }
+    },
+    "Pony": {
+      "finger_speed_mps": {
+        "frame": 111,
+        "peak": 0.6702
+      },
+      "head_speed_mps": {
+        "frame": 95,
+        "peak": 0.1614
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 5.188,
+          "ending_at": 112
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.079,
+          "ending_at": 95
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.064,
+          "ending_at": 95
+        },
+        "Finger": {
+          "bone": "Finger.5.3.R",
+          "degrees": 7.708,
+          "ending_at": 47
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 0.0,
+          "ending_at": 2
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 4.56,
+          "ending_at": 22
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.55,
+          "ending_at": 95
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 0.718,
+          "ending_at": 89
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.041,
+          "ending_at": 106
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 0.123,
+          "ending_at": 9
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 1.695,
+          "ending_at": 87
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 0.136,
+          "ending_at": 102
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 4.587,
+          "ending_at": 22
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 3.372,
+          "ending_at": 22
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            67.0,
+            102.0
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 19.3
+        },
+        ".R": {
+          "elbow_deg": [
+            37.0,
+            51.0
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 32.4
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 99,
+          "peak": 19.3112
+        },
+        ".R": {
+          "frame": 103,
+          "peak": 32.386
+        }
+      }
+    }
+  },
+  "18": {
+    "Junior": {
+      "finger_speed_mps": {
+        "frame": 30,
+        "peak": 1.4406
+      },
+      "head_speed_mps": {
+        "frame": 44,
+        "peak": 1.5107
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 4.682,
+          "ending_at": 34
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 3.158,
+          "ending_at": 34
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 5.029,
+          "ending_at": 36
+        },
+        "Finger": {
+          "bone": "Finger.1.3.R",
+          "degrees": 3.68,
+          "ending_at": 114
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 7.967,
+          "ending_at": 48
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 6.106,
+          "ending_at": 44
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 2.543,
+          "ending_at": 36
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 4.018,
+          "ending_at": 34
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 1.712,
+          "ending_at": 37
+        },
+        "Shin": {
+          "bone": "Shin.R",
+          "degrees": 12.172,
+          "ending_at": 7
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 5.576,
+          "ending_at": 34
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 11.744,
+          "ending_at": 46
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 6.245,
+          "ending_at": 44
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 2.584,
+          "ending_at": 42
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            76.6,
+            108.9
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 20.5
+        },
+        ".R": {
+          "elbow_deg": [
+            78.5,
+            119.0
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 18.6
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 116,
+          "peak": 20.4818
+        },
+        ".R": {
+          "frame": 82,
+          "peak": 18.602
+        }
+      }
+    },
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 103,
+        "peak": 0.206
+      },
+      "head_speed_mps": {
+        "frame": 64,
+        "peak": 0.0961
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 1.985,
+          "ending_at": 103
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 0.419,
+          "ending_at": 63
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 0.476,
+          "ending_at": 63
+        },
+        "Finger": {
+          "bone": "Finger.5.2.L",
+          "degrees": 4.708,
+          "ending_at": 75
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 0.0,
+          "ending_at": 2
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 2.673,
+          "ending_at": 103
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.2,
+          "ending_at": 63
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 0.655,
+          "ending_at": 63
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.016,
+          "ending_at": 115
+        },
+        "Shin": {
+          "bone": "Shin.R",
+          "degrees": 0.097,
+          "ending_at": 42
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 1.877,
+          "ending_at": 63
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 0.09,
+          "ending_at": 41
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 1.388,
+          "ending_at": 104
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 1.99,
+          "ending_at": 103
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            44.9,
+            55.2
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 32.0
+        },
+        ".R": {
+          "elbow_deg": [
+            97.3,
+            110.6
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 35.8
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 11,
+          "peak": 32.0001
+        },
+        ".R": {
+          "frame": 59,
+          "peak": 35.8044
+        }
+      }
+    }
+  },
+  "20": {
+    "Bob": {
+      "finger_speed_mps": {
+        "frame": 70,
+        "peak": 1.973
+      },
+      "head_speed_mps": {
+        "frame": 64,
+        "peak": 0.3109
+      },
+      "join_error_mm": 0.0,
+      "palm_probe_to_plane_mm": -1.95,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 13.693,
+          "ending_at": 37
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 6.462,
+          "ending_at": 65
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 6.989,
+          "ending_at": 66
+        },
+        "Finger": {
+          "bone": "Finger.2.3.R",
+          "degrees": 17.206,
+          "ending_at": 70
+        },
+        "Foot": {
+          "bone": "Foot.L",
+          "degrees": 5.36,
+          "ending_at": 70
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 9.92,
+          "ending_at": 37
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 5.748,
+          "ending_at": 66
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 7.227,
+          "ending_at": 65
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 5.328,
+          "ending_at": 70
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 5.363,
+          "ending_at": 70
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 8.479,
+          "ending_at": 65
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 5.364,
+          "ending_at": 70
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 9.66,
+          "ending_at": 80
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 16.893,
+          "ending_at": 70
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            21.0,
+            113.2
+          ],
+          "peak_target_error_mm": 1.99,
+          "peak_wrist_deg": 33.2
+        },
+        ".R": {
+          "elbow_deg": [
+            27.2,
+            107.2
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 110,
+          "peak": 33.2
+        },
+        ".R": {
+          "frame": 41,
+          "peak": 34.0
+        }
+      }
+    },
+    "Junior": {
+      "finger_speed_mps": {
+        "frame": 75,
+        "peak": 2.0937
+      },
+      "head_speed_mps": {
+        "frame": 69,
+        "peak": 0.4837
+      },
+      "join_error_mm": 0.0,
+      "palm_probe_to_plane_mm": -2.145,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 15.704,
+          "ending_at": 81
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 6.454,
+          "ending_at": 70
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 7.054,
+          "ending_at": 70
+        },
+        "Finger": {
+          "bone": "Finger.1.1.L",
+          "degrees": 16.56,
+          "ending_at": 75
+        },
+        "Foot": {
+          "bone": "Foot.L",
+          "degrees": 5.36,
+          "ending_at": 74
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 16.899,
+          "ending_at": 82
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 5.752,
+          "ending_at": 70
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 7.229,
+          "ending_at": 69
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 5.333,
+          "ending_at": 74
+        },
+        "Shin": {
+          "bone": "Shin.R",
+          "degrees": 5.363,
+          "ending_at": 74
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 8.494,
+          "ending_at": 69
+        },
+        "Thigh": {
+          "bone": "Thigh.L",
+          "degrees": 5.363,
+          "ending_at": 74
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 16.899,
+          "ending_at": 82
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 16.371,
+          "ending_at": 75
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            50.3,
+            116.6
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        },
+        ".R": {
+          "elbow_deg": [
+            78.8,
+            132.7
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 33.2
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 14,
+          "peak": 34.0
+        },
+        ".R": {
+          "frame": 123,
+          "peak": 33.2
+        }
+      }
+    },
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 73,
+        "peak": 1.6844
+      },
+      "head_speed_mps": {
+        "frame": 74,
+        "peak": 0.6689
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 14.925,
+          "ending_at": 107
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 8.435,
+          "ending_at": 73
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 8.501,
+          "ending_at": 73
+        },
+        "Finger": {
+          "bone": "Finger.1.3.L",
+          "degrees": 8.937,
+          "ending_at": 87
+        },
+        "Foot": {
+          "bone": "Foot.L",
+          "degrees": 7.351,
+          "ending_at": 77
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 16.414,
+          "ending_at": 105
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 7.729,
+          "ending_at": 74
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 9.565,
+          "ending_at": 72
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 7.355,
+          "ending_at": 77
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 7.357,
+          "ending_at": 77
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 11.526,
+          "ending_at": 72
+        },
+        "Thigh": {
+          "bone": "Thigh.L",
+          "degrees": 7.348,
+          "ending_at": 77
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 16.414,
+          "ending_at": 105
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 8.934,
+          "ending_at": 87
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            73.7,
+            126.5
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 23.0
+        },
+        ".R": {
+          "elbow_deg": [
+            74.4,
+            126.6
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 23.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 53,
+          "peak": 23.0
+        },
+        ".R": {
+          "frame": 13,
+          "peak": 23.0
+        }
+      }
+    },
+    "Pony": {
+      "finger_speed_mps": {
+        "frame": 73,
+        "peak": 2.093
+      },
+      "head_speed_mps": {
+        "frame": 68,
+        "peak": 0.4201
+      },
+      "join_error_mm": 0.0,
+      "palm_probe_to_plane_mm": -0.193,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 13.179,
+          "ending_at": 81
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 6.542,
+          "ending_at": 68
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 7.079,
+          "ending_at": 68
+        },
+        "Finger": {
+          "bone": "Finger.3.3.R",
+          "degrees": 17.097,
+          "ending_at": 72
+        },
+        "Foot": {
+          "bone": "Foot.L",
+          "degrees": 5.36,
+          "ending_at": 72
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 14.74,
+          "ending_at": 81
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 5.805,
+          "ending_at": 68
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 7.344,
+          "ending_at": 67
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 5.362,
+          "ending_at": 72
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 5.362,
+          "ending_at": 72
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 8.708,
+          "ending_at": 67
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 5.359,
+          "ending_at": 72
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 14.74,
+          "ending_at": 81
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 16.743,
+          "ending_at": 72
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            54.0,
+            121.0
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 33.2
+        },
+        ".R": {
+          "elbow_deg": [
+            20.2,
+            105.1
+          ],
+          "peak_target_error_mm": 3.06,
+          "peak_wrist_deg": 34.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 121,
+          "peak": 33.2
+        },
+        ".R": {
+          "frame": 65,
+          "peak": 34.0
+        }
+      }
+    },
+    "Senior": {
+      "finger_speed_mps": {
+        "frame": 69,
+        "peak": 2.2556
+      },
+      "head_speed_mps": {
+        "frame": 64,
+        "peak": 0.2725
+      },
+      "join_error_mm": 0.0,
+      "palm_probe_to_plane_mm": -4.214,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 12.216,
+          "ending_at": 62
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 6.56,
+          "ending_at": 64
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 7.108,
+          "ending_at": 64
+        },
+        "Finger": {
+          "bone": "Finger.2.3.L",
+          "degrees": 16.771,
+          "ending_at": 69
+        },
+        "Foot": {
+          "bone": "Foot.L",
+          "degrees": 5.359,
+          "ending_at": 68
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 9.214,
+          "ending_at": 64
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 5.821,
+          "ending_at": 65
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 7.32,
+          "ending_at": 63
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 5.375,
+          "ending_at": 68
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 5.363,
+          "ending_at": 68
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 8.649,
+          "ending_at": 63
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 5.367,
+          "ending_at": 68
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 8.812,
+          "ending_at": 64
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 16.639,
+          "ending_at": 69
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            52.8,
+            111.5
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        },
+        ".R": {
+          "elbow_deg": [
+            46.8,
+            122.3
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 33.2
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 48,
+          "peak": 34.0
+        },
+        ".R": {
+          "frame": 120,
+          "peak": 33.2
+        }
+      }
+    }
+  },
+  "21": {
+    "Bob": {
+      "finger_speed_mps": {
+        "frame": 45,
+        "peak": 1.2862
+      },
+      "head_speed_mps": {
+        "frame": 225,
+        "peak": 0.1574
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 13.275,
+          "ending_at": 43
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 0.798,
+          "ending_at": 44
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.769,
+          "ending_at": 45
+        },
+        "Finger": {
+          "bone": "Finger.1.1.R",
+          "degrees": 3.509,
+          "ending_at": 50
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 0.0,
+          "ending_at": 2
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 15.012,
+          "ending_at": 44
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.388,
+          "ending_at": 44
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 0.994,
+          "ending_at": 44
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.02,
+          "ending_at": 203
+        },
+        "Shin": {
+          "bone": "Shin.R",
+          "degrees": 0.225,
+          "ending_at": 159
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 1.315,
+          "ending_at": 44
+        },
+        "Thigh": {
+          "bone": "Thigh.L",
+          "degrees": 0.213,
+          "ending_at": 219
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 11.629,
+          "ending_at": 46
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 3.5,
+          "ending_at": 160
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            70.5,
+            127.1
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 28.0
+        },
+        ".R": {
+          "elbow_deg": [
+            34.3,
+            103.5
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 33.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 208,
+          "peak": 28.0
+        },
+        ".R": {
+          "frame": 58,
+          "peak": 33.0
+        }
+      }
+    },
+    "Host": {
+      "finger_speed_mps": {
+        "frame": 19,
+        "peak": 0.2291
+      },
+      "head_speed_mps": {
+        "frame": 78,
+        "peak": 0.1089
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 0.986,
+          "ending_at": 19
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 0.317,
+          "ending_at": 21
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 0.771,
+          "ending_at": 156
+        },
+        "Finger": {
+          "bone": "Finger.3.3.R",
+          "degrees": 1.69,
+          "ending_at": 118
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 0.0,
+          "ending_at": 2
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 0.958,
+          "ending_at": 156
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.292,
+          "ending_at": 22
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 0.78,
+          "ending_at": 123
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.203,
+          "ending_at": 22
+        },
+        "Shin": {
+          "bone": "Shin.R",
+          "degrees": 0.183,
+          "ending_at": 161
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 1.8,
+          "ending_at": 123
+        },
+        "Thigh": {
+          "bone": "Thigh.L",
+          "degrees": 0.239,
+          "ending_at": 116
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 0.935,
+          "ending_at": 120
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 0.582,
+          "ending_at": 120
+        }
+      },
+      "solves": {},
+      "wrist_degrees": {
+        ".L": {
+          "frame": 73,
+          "peak": 16.3913
+        },
+        ".R": {
+          "frame": 225,
+          "peak": 17.1362
+        }
+      }
+    },
+    "Junior": {
+      "finger_speed_mps": {
+        "frame": 65,
+        "peak": 1.83
+      },
+      "foreground_cup": {
+        "check_frames": [],
+        "closest_at": 94,
+        "frames_checked": 180,
+        "held_by": "Bob",
+        "min_normalized_distance": 1.435
+      },
+      "head_speed_mps": {
+        "frame": 65,
+        "peak": 1.6367
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 10.875,
+          "ending_at": 38
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 4.854,
+          "ending_at": 67
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 4.855,
+          "ending_at": 67
+        },
+        "Finger": {
+          "bone": "Finger.2.3.L",
+          "degrees": 2.782,
+          "ending_at": 168
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 4.908,
+          "ending_at": 46
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 14.395,
+          "ending_at": 39
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 2.385,
+          "ending_at": 67
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 4.891,
+          "ending_at": 67
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.029,
+          "ending_at": 225
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 8.546,
+          "ending_at": 46
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 4.999,
+          "ending_at": 67
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 9.956,
+          "ending_at": 67
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 13.026,
+          "ending_at": 40
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 2.78,
+          "ending_at": 168
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            87.5,
+            131.4
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 28.0
+        },
+        ".R": {
+          "elbow_deg": [
+            54.0,
+            116.5
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 33.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 16,
+          "peak": 28.0
+        },
+        ".R": {
+          "frame": 16,
+          "peak": 33.0
+        }
+      }
+    },
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 43,
+        "peak": 3.0153
+      },
+      "head_speed_mps": {
+        "frame": 43,
+        "peak": 2.1697
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 12.48,
+          "ending_at": 39
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 4.641,
+          "ending_at": 70
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 4.651,
+          "ending_at": 70
+        },
+        "Finger": {
+          "bone": "Finger.3.3.R",
+          "degrees": 5.341,
+          "ending_at": 39
+        },
+        "Foot": {
+          "bone": "Foot.L",
+          "degrees": 4.492,
+          "ending_at": 44
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 18.418,
+          "ending_at": 40
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 2.273,
+          "ending_at": 70
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 4.768,
+          "ending_at": 70
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.015,
+          "ending_at": 215
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 8.1,
+          "ending_at": 44
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 5.092,
+          "ending_at": 70
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 9.785,
+          "ending_at": 70
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 18.418,
+          "ending_at": 40
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 5.34,
+          "ending_at": 39
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            92.1,
+            135.4
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 28.0
+        },
+        ".R": {
+          "elbow_deg": [
+            72.8,
+            119.7
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 33.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 30,
+          "peak": 28.0
+        },
+        ".R": {
+          "frame": 22,
+          "peak": 33.0
+        }
+      }
+    },
+    "Pony": {
+      "finger_speed_mps": {
+        "frame": 47,
+        "peak": 1.0557
+      },
+      "head_speed_mps": {
+        "frame": 47,
+        "peak": 0.1696
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 10.231,
+          "ending_at": 46
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.019,
+          "ending_at": 47
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 2.034,
+          "ending_at": 46
+        },
+        "Finger": {
+          "bone": "Finger.1.1.R",
+          "degrees": 2.755,
+          "ending_at": 14
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 0.0,
+          "ending_at": 2
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 10.393,
+          "ending_at": 46
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.494,
+          "ending_at": 47
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 0.885,
+          "ending_at": 47
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.01,
+          "ending_at": 225
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 0.256,
+          "ending_at": 51
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 0.898,
+          "ending_at": 157
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 0.2,
+          "ending_at": 202
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 7.68,
+          "ending_at": 48
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 2.753,
+          "ending_at": 14
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            31.9,
+            104.4
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 33.0
+        },
+        ".R": {
+          "elbow_deg": [
+            35.8,
+            122.5
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 28.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 69,
+          "peak": 33.0
+        },
+        ".R": {
+          "frame": 15,
+          "peak": 28.0
+        }
+      }
+    },
+    "Senior": {
+      "finger_speed_mps": {
+        "frame": 44,
+        "peak": 1.9074
+      },
+      "foreground_cup": {
+        "check_frames": [],
+        "closest_at": 97,
+        "frames_checked": 180,
+        "held_by": "Pony",
+        "min_normalized_distance": 1.021
+      },
+      "head_speed_mps": {
+        "frame": 63,
+        "peak": 1.5372
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 10.839,
+          "ending_at": 41
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 4.953,
+          "ending_at": 63
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 4.943,
+          "ending_at": 63
+        },
+        "Finger": {
+          "bone": "Finger.1.3.R",
+          "degrees": 3.123,
+          "ending_at": 47
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 5.46,
+          "ending_at": 48
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 13.611,
+          "ending_at": 43
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 2.426,
+          "ending_at": 63
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 4.847,
+          "ending_at": 63
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.018,
+          "ending_at": 91
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 10.244,
+          "ending_at": 61
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 6.372,
+          "ending_at": 47
+        },
+        "Thigh": {
+          "bone": "Thigh.L",
+          "degrees": 10.558,
+          "ending_at": 63
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 13.067,
+          "ending_at": 43
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 3.062,
+          "ending_at": 47
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            64.3,
+            114.4
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 33.0
+        },
+        ".R": {
+          "elbow_deg": [
+            70.1,
+            131.3
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 28.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 39,
+          "peak": 33.0
+        },
+        ".R": {
+          "frame": 83,
+          "peak": 28.0
+        }
+      }
+    }
+  },
+  "22": {
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 3,
+        "peak": 3.7393
+      },
+      "head_speed_mps": {
+        "frame": 51,
+        "peak": 2.0386
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 16.038,
+          "ending_at": 72
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 4.115,
+          "ending_at": 32
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 6.496,
+          "ending_at": 30
+        },
+        "Finger": {
+          "bone": "Finger.5.3.L",
+          "degrees": 17.536,
+          "ending_at": 4
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 14.96,
+          "ending_at": 19
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 16.325,
+          "ending_at": 15
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 3.501,
+          "ending_at": 31
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 4.412,
+          "ending_at": 32
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 2.232,
+          "ending_at": 31
+        },
+        "Shin": {
+          "bone": "Shin.R",
+          "degrees": 17.447,
+          "ending_at": 7
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 5.027,
+          "ending_at": 33
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 16.389,
+          "ending_at": 55
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 16.083,
+          "ending_at": 15
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 13.265,
+          "ending_at": 15
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            42.1,
+            107.8
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        },
+        ".R": {
+          "elbow_deg": [
+            42.0,
+            62.3
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 24.1
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 15,
+          "peak": 34.0
+        },
+        ".R": {
+          "frame": 19,
+          "peak": 24.0575
+        }
+      }
+    }
+  },
+  "23": {
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 24,
+        "peak": 2.5569
+      },
+      "head_speed_mps": {
+        "frame": 2,
+        "peak": 1.4549
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 10.194,
+          "ending_at": 41
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 3.011,
+          "ending_at": 36
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 5.22,
+          "ending_at": 34
+        },
+        "Finger": {
+          "bone": "Finger.4.3.L",
+          "degrees": 12.985,
+          "ending_at": 19
+        },
+        "Foot": {
+          "bone": "Foot.L",
+          "degrees": 9.004,
+          "ending_at": 55
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 10.188,
+          "ending_at": 12
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 2.775,
+          "ending_at": 36
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 3.033,
+          "ending_at": 35
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 1.933,
+          "ending_at": 36
+        },
+        "Shin": {
+          "bone": "Shin.R",
+          "degrees": 13.733,
+          "ending_at": 8
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.056,
+          "ending_at": 35
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 13.201,
+          "ending_at": 44
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 10.226,
+          "ending_at": 12
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 5.458,
+          "ending_at": 12
+        }
+      },
+      "solves": {
+        ".R": {
+          "elbow_deg": [
+            42.8,
+            53.6
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 21.6
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 74,
+          "peak": 19.7771
+        },
+        ".R": {
+          "frame": 61,
+          "peak": 21.6406
+        }
+      }
+    }
+  },
+  "24": {
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 45,
+        "peak": 1.075
+      },
+      "head_speed_mps": {
+        "frame": 45,
+        "peak": 0.6645
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 12.903,
+          "ending_at": 45
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 2.133,
+          "ending_at": 45
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 2.15,
+          "ending_at": 45
+        },
+        "Finger": {
+          "bone": "Finger.2.3.L",
+          "degrees": 16.695,
+          "ending_at": 33
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 0.0,
+          "ending_at": 2
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 12.609,
+          "ending_at": 45
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 1.035,
+          "ending_at": 45
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 3.287,
+          "ending_at": 45
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.055,
+          "ending_at": 116
+        },
+        "Shin": {
+          "bone": "Shin.R",
+          "degrees": 0.137,
+          "ending_at": 6
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 5.16,
+          "ending_at": 45
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 0.126,
+          "ending_at": 5
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 5.841,
+          "ending_at": 45
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 4.723,
+          "ending_at": 24
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            42.2,
+            131.9
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 33.4
+        },
+        ".R": {
+          "elbow_deg": [
+            32.8,
+            45.4
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 27.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 87,
+          "peak": 33.4297
+        },
+        ".R": {
+          "frame": 110,
+          "peak": 26.9875
+        }
+      }
+    }
+  },
+  "25": {
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 99,
+        "peak": 0.1526
+      },
+      "head_speed_mps": {
+        "frame": 116,
+        "peak": 0.0052
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 0.401,
+          "ending_at": 23
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 0.007,
+          "ending_at": 5
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 0.028,
+          "ending_at": 116
+        },
+        "Finger": {
+          "bone": "Finger.1.3.R",
+          "degrees": 2.677,
+          "ending_at": 99
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 0.0,
+          "ending_at": 2
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 0.668,
+          "ending_at": 99
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.004,
+          "ending_at": 110
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 0.029,
+          "ending_at": 110
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.002,
+          "ending_at": 116
+        },
+        "Shin": {
+          "bone": "Shin.R",
+          "degrees": 0.044,
+          "ending_at": 91
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 0.05,
+          "ending_at": 116
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 0.041,
+          "ending_at": 88
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 2.151,
+          "ending_at": 99
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 2.671,
+          "ending_at": 98
+        }
+      },
+      "solves": {
+        ".R": {
+          "elbow_deg": [
+            48.8,
+            65.0
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 23.1
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 1,
+          "peak": 9.2194
+        },
+        ".R": {
+          "frame": 42,
+          "peak": 23.1289
+        }
+      }
+    }
+  },
+  "26": {
+    "Junior": {
+      "clap_probe_min_mm": 9.09,
+      "finger_speed_mps": {
+        "frame": 195,
+        "peak": 1.0562
+      },
+      "head_speed_mps": {
+        "frame": 228,
+        "peak": 0.4707
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 6.062,
+          "ending_at": 203
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.703,
+          "ending_at": 228
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.694,
+          "ending_at": 228
+        },
+        "Finger": {
+          "bone": "Finger.5.1.R",
+          "degrees": 6.792,
+          "ending_at": 191
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 12.017,
+          "ending_at": 191
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.854,
+          "ending_at": 228
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.404,
+          "ending_at": 228
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.03,
+          "ending_at": 233
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.5,
+          "ending_at": 228
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 7.636,
+          "ending_at": 195
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 5.223,
+          "ending_at": 191
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            95.2,
+            124.7
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 29.2
+        },
+        ".R": {
+          "elbow_deg": [
+            94.5,
+            130.5
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 29.2
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 28,
+          "peak": 29.2131
+        },
+        ".R": {
+          "frame": 28,
+          "peak": 29.2131
+        }
+      }
+    },
+    "Lead": {
+      "clap_probe_min_mm": 9.589,
+      "finger_speed_mps": {
+        "frame": 111,
+        "peak": 0.4806
+      },
+      "head_speed_mps": {
+        "frame": 136,
+        "peak": 0.5542
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 2.262,
+          "ending_at": 111
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.987,
+          "ending_at": 136
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 2.0,
+          "ending_at": 136
+        },
+        "Finger": {
+          "bone": "Finger.1.1.R",
+          "degrees": 3.101,
+          "ending_at": 107
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 2.481,
+          "ending_at": 111
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.971,
+          "ending_at": 136
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.458,
+          "ending_at": 136
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.027,
+          "ending_at": 228
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.233,
+          "ending_at": 136
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 1.804,
+          "ending_at": 114
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 3.101,
+          "ending_at": 107
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            99.0,
+            111.8
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 28.5
+        },
+        ".R": {
+          "elbow_deg": [
+            90.0,
+            106.4
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 32.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 186,
+          "peak": 28.5164
+        },
+        ".R": {
+          "frame": 82,
+          "peak": 31.9815
+        }
+      }
+    },
+    "Senior": {
+      "clap_probe_min_mm": 9.79,
+      "finger_speed_mps": {
+        "frame": 199,
+        "peak": 0.9499
+      },
+      "head_speed_mps": {
+        "frame": 223,
+        "peak": 0.5078
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 9.382,
+          "ending_at": 212
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.642,
+          "ending_at": 203
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 1.745,
+          "ending_at": 203
+        },
+        "Finger": {
+          "bone": "Finger.2.1.R",
+          "degrees": 8.295,
+          "ending_at": 200
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 14.248,
+          "ending_at": 211
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.809,
+          "ending_at": 203
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.254,
+          "ending_at": 223
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.015,
+          "ending_at": 112
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.742,
+          "ending_at": 223
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 8.379,
+          "ending_at": 199
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 6.725,
+          "ending_at": 200
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            103.3,
+            148.1
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 33.6
+        },
+        ".R": {
+          "elbow_deg": [
+            90.6,
+            123.9
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 31.6
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 169,
+          "peak": 33.5836
+        },
+        ".R": {
+          "frame": 169,
+          "peak": 31.5938
+        }
+      }
+    }
+  },
+  "27": {
+    "Bob": {
+      "clap_probe_min_mm": 4.63,
+      "finger_speed_mps": {
+        "frame": 10,
+        "peak": 0.9719
+      },
+      "head_speed_mps": {
+        "frame": 237,
+        "peak": 0.3072
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 8.674,
+          "ending_at": 39
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.658,
+          "ending_at": 69
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.657,
+          "ending_at": 227
+        },
+        "Finger": {
+          "bone": "Finger.5.1.R",
+          "degrees": 6.215,
+          "ending_at": 18
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 17.19,
+          "ending_at": 10
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.802,
+          "ending_at": 10
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.011,
+          "ending_at": 54
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.017,
+          "ending_at": 290
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.672,
+          "ending_at": 54
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 9.714,
+          "ending_at": 10
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 4.491,
+          "ending_at": 18
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            109.6,
+            129.2
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 24.5
+        },
+        ".R": {
+          "elbow_deg": [
+            91.3,
+            113.9
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.8
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 169,
+          "peak": 24.473
+        },
+        ".R": {
+          "frame": 264,
+          "peak": 34.8412
+        }
+      }
+    },
+    "Junior": {
+      "clap_probe_min_mm": 9.09,
+      "finger_speed_mps": {
+        "frame": 135,
+        "peak": 0.9295
+      },
+      "head_speed_mps": {
+        "frame": 287,
+        "peak": 0.4813
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 6.991,
+          "ending_at": 135
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.729,
+          "ending_at": 228
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.725,
+          "ending_at": 228
+        },
+        "Finger": {
+          "bone": "Finger.5.1.R",
+          "degrees": 6.419,
+          "ending_at": 271
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 13.529,
+          "ending_at": 138
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.863,
+          "ending_at": 228
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.422,
+          "ending_at": 228
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.024,
+          "ending_at": 290
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.523,
+          "ending_at": 287
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 6.437,
+          "ending_at": 149
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 4.845,
+          "ending_at": 271
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            108.7,
+            128.0
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 23.6
+        },
+        ".R": {
+          "elbow_deg": [
+            113.8,
+            134.4
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 25.5
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 261,
+          "peak": 23.5945
+        },
+        ".R": {
+          "frame": 11,
+          "peak": 25.5119
+        }
+      }
+    },
+    "Lead": {
+      "clap_probe_min_mm": 9.228,
+      "finger_speed_mps": {
+        "frame": 253,
+        "peak": 1.0021
+      },
+      "head_speed_mps": {
+        "frame": 163,
+        "peak": 0.5037
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 8.005,
+          "ending_at": 242
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.851,
+          "ending_at": 194
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 2.132,
+          "ending_at": 107
+        },
+        "Finger": {
+          "bone": "Finger.2.1.R",
+          "degrees": 6.703,
+          "ending_at": 111
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 13.94,
+          "ending_at": 253
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.906,
+          "ending_at": 194
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.282,
+          "ending_at": 194
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.022,
+          "ending_at": 284
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.12,
+          "ending_at": 107
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 7.981,
+          "ending_at": 253
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 5.148,
+          "ending_at": 111
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            102.3,
+            136.4
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 28.6
+        },
+        ".R": {
+          "elbow_deg": [
+            94.3,
+            135.0
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 28.6
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 81,
+          "peak": 28.5787
+        },
+        ".R": {
+          "frame": 81,
+          "peak": 28.5787
+        }
+      }
+    },
+    "Pony": {
+      "clap_probe_min_mm": 6.54,
+      "finger_speed_mps": {
+        "frame": 237,
+        "peak": 0.9969
+      },
+      "head_speed_mps": {
+        "frame": 236,
+        "peak": 0.4218
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 8.046,
+          "ending_at": 58
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.758,
+          "ending_at": 256
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.78,
+          "ending_at": 256
+        },
+        "Finger": {
+          "bone": "Finger.5.1.R",
+          "degrees": 6.98,
+          "ending_at": 89
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 15.952,
+          "ending_at": 185
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.873,
+          "ending_at": 256
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.54,
+          "ending_at": 98
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.029,
+          "ending_at": 290
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 4.556,
+          "ending_at": 98
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 8.621,
+          "ending_at": 185
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 5.26,
+          "ending_at": 89
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            100.5,
+            123.1
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 27.9
+        },
+        ".R": {
+          "elbow_deg": [
+            94.7,
+            114.9
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 23.5
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 152,
+          "peak": 27.9385
+        },
+        ".R": {
+          "frame": 256,
+          "peak": 23.4938
+        }
+      }
+    },
+    "Senior": {
+      "clap_probe_min_mm": 9.79,
+      "finger_speed_mps": {
+        "frame": 243,
+        "peak": 0.8405
+      },
+      "head_speed_mps": {
+        "frame": 203,
+        "peak": 0.536
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 13.511,
+          "ending_at": 277
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.714,
+          "ending_at": 183
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.736,
+          "ending_at": 183
+        },
+        "Finger": {
+          "bone": "Finger.2.1.R",
+          "degrees": 7.434,
+          "ending_at": 2
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 16.991,
+          "ending_at": 277
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.85,
+          "ending_at": 183
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.335,
+          "ending_at": 124
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.012,
+          "ending_at": 139
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.888,
+          "ending_at": 124
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 8.373,
+          "ending_at": 276
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 5.84,
+          "ending_at": 2
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            117.0,
+            149.3
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 35.8
+        },
+        ".R": {
+          "elbow_deg": [
+            90.0,
+            126.2
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 31.9
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 278,
+          "peak": 35.8278
+        },
+        ".R": {
+          "frame": 98,
+          "peak": 31.9138
+        }
+      }
+    }
+  },
+  "28a": {
+    "Bob": {
+      "finger_speed_mps": {
+        "frame": 6,
+        "peak": 0.6504
+      },
+      "head_speed_mps": {
+        "frame": 7,
+        "peak": 0.5209
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 5.045,
+          "ending_at": 6
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.943,
+          "ending_at": 7
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 2.888,
+          "ending_at": 7
+        },
+        "Finger": {
+          "bone": "Finger.5.2.L",
+          "degrees": 4.54,
+          "ending_at": 13
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 3.282,
+          "ending_at": 13
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 1.692,
+          "ending_at": 7
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 1.613,
+          "ending_at": 7
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.662,
+          "ending_at": 7
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 1.733,
+          "ending_at": 19
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 3.316,
+          "ending_at": 13
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 1.058,
+          "ending_at": 7
+        }
+      },
+      "solves": {},
+      "wrist_degrees": {
+        ".L": {
+          "frame": 90,
+          "peak": 16.5785
+        },
+        ".R": {
+          "frame": 60,
+          "peak": 30.7815
+        }
+      }
+    },
+    "Host": {
+      "finger_speed_mps": {
+        "frame": 18,
+        "peak": 0.3484
+      },
+      "head_speed_mps": {
+        "frame": 11,
+        "peak": 0.1421
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 2.151,
+          "ending_at": 19
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 0.969,
+          "ending_at": 11
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.607,
+          "ending_at": 12
+        },
+        "Finger": {
+          "bone": "Finger.5.2.L",
+          "degrees": 3.959,
+          "ending_at": 15
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 0.0,
+          "ending_at": 2
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 1.93,
+          "ending_at": 6
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.78,
+          "ending_at": 11
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 0.663,
+          "ending_at": 12
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.485,
+          "ending_at": 11
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 0.388,
+          "ending_at": 12
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 0.807,
+          "ending_at": 34
+        },
+        "Thigh": {
+          "bone": "Thigh.L",
+          "degrees": 0.413,
+          "ending_at": 5
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 1.9,
+          "ending_at": 6
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 1.185,
+          "ending_at": 6
+        }
+      },
+      "solves": {},
+      "wrist_degrees": {
+        ".L": {
+          "frame": 10,
+          "peak": 16.3918
+        },
+        ".R": {
+          "frame": 117,
+          "peak": 17.3998
+        }
+      }
+    },
+    "Junior": {
+      "finger_speed_mps": {
+        "frame": 6,
+        "peak": 0.7892
+      },
+      "head_speed_mps": {
+        "frame": 8,
+        "peak": 0.5491
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 3.835,
+          "ending_at": 6
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.96,
+          "ending_at": 8
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 3.272,
+          "ending_at": 7
+        },
+        "Finger": {
+          "bone": "Finger.4.3.R",
+          "degrees": 5.509,
+          "ending_at": 14
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 3.736,
+          "ending_at": 6
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 1.383,
+          "ending_at": 8
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 1.405,
+          "ending_at": 5
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.522,
+          "ending_at": 5
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 2.092,
+          "ending_at": 5
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 3.904,
+          "ending_at": 6
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 2.903,
+          "ending_at": 8
+        }
+      },
+      "solves": {},
+      "wrist_degrees": {
+        ".L": {
+          "frame": 15,
+          "peak": 32.2757
+        },
+        ".R": {
+          "frame": 52,
+          "peak": 34.0822
+        }
+      }
+    },
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 6,
+        "peak": 0.5614
+      },
+      "head_speed_mps": {
+        "frame": 14,
+        "peak": 0.3592
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 2.508,
+          "ending_at": 6
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.008,
+          "ending_at": 14
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.989,
+          "ending_at": 5
+        },
+        "Finger": {
+          "bone": "Finger.3.3.L",
+          "degrees": 4.346,
+          "ending_at": 14
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 1.786,
+          "ending_at": 5
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.718,
+          "ending_at": 14
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 1.143,
+          "ending_at": 6
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.563,
+          "ending_at": 6
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 1.808,
+          "ending_at": 7
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 1.785,
+          "ending_at": 5
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 0.645,
+          "ending_at": 8
+        }
+      },
+      "solves": {},
+      "wrist_degrees": {
+        ".L": {
+          "frame": 50,
+          "peak": 26.6809
+        },
+        ".R": {
+          "frame": 19,
+          "peak": 32.0926
+        }
+      }
+    },
+    "Pony": {
+      "finger_speed_mps": {
+        "frame": 6,
+        "peak": 0.6446
+      },
+      "head_speed_mps": {
+        "frame": 9,
+        "peak": 0.4824
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 3.921,
+          "ending_at": 7
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.813,
+          "ending_at": 8
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 2.995,
+          "ending_at": 7
+        },
+        "Finger": {
+          "bone": "Finger.4.3.R",
+          "degrees": 4.108,
+          "ending_at": 18
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 3.02,
+          "ending_at": 12
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 1.364,
+          "ending_at": 8
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 1.097,
+          "ending_at": 5
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.48,
+          "ending_at": 7
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 1.775,
+          "ending_at": 6
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 3.035,
+          "ending_at": 12
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 1.242,
+          "ending_at": 8
+        }
+      },
+      "solves": {},
+      "wrist_degrees": {
+        ".L": {
+          "frame": 20,
+          "peak": 30.1517
+        },
+        ".R": {
+          "frame": 46,
+          "peak": 14.7043
+        }
+      }
+    },
+    "Senior": {
+      "finger_speed_mps": {
+        "frame": 6,
+        "peak": 1.0195
+      },
+      "head_speed_mps": {
+        "frame": 7,
+        "peak": 0.6502
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 3.233,
+          "ending_at": 7
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 2.421,
+          "ending_at": 8
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 4.879,
+          "ending_at": 6
+        },
+        "Finger": {
+          "bone": "Finger.5.2.L",
+          "degrees": 4.755,
+          "ending_at": 13
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 3.664,
+          "ending_at": 6
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 1.945,
+          "ending_at": 8
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.258,
+          "ending_at": 8
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.891,
+          "ending_at": 8
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 2.939,
+          "ending_at": 8
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 3.85,
+          "ending_at": 6
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 2.855,
+          "ending_at": 8
+        }
+      },
+      "solves": {},
+      "wrist_degrees": {
+        ".L": {
+          "frame": 96,
+          "peak": 19.189
+        },
+        ".R": {
+          "frame": 100,
+          "peak": 28.2427
+        }
+      }
+    }
+  },
+  "28b": {
+    "Junior": {
+      "finger_speed_mps": {
+        "frame": 114,
+        "peak": 0.1203
+      },
+      "head_speed_mps": {
+        "frame": 109,
+        "peak": 0.4707
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 2.563,
+          "ending_at": 80
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.7,
+          "ending_at": 90
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.695,
+          "ending_at": 90
+        },
+        "Finger": {
+          "bone": "Finger.1.3.R",
+          "degrees": 3.854,
+          "ending_at": 114
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 2.278,
+          "ending_at": 109
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.879,
+          "ending_at": 90
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.302,
+          "ending_at": 109
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.061,
+          "ending_at": 116
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.3,
+          "ending_at": 89
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 2.316,
+          "ending_at": 109
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 1.015,
+          "ending_at": 55
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            51.5,
+            91.3
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 26.1
+        },
+        ".R": {
+          "elbow_deg": [
+            78.8,
+            97.6
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 21.9
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 112,
+          "peak": 26.059
+        },
+        ".R": {
+          "frame": 103,
+          "peak": 21.9374
+        }
+      }
+    },
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 50,
+        "peak": 0.5794
+      },
+      "head_speed_mps": {
+        "frame": 7,
+        "peak": 0.1846
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 4.142,
+          "ending_at": 46
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 0.83,
+          "ending_at": 8
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 1.399,
+          "ending_at": 62
+        },
+        "Finger": {
+          "bone": "Finger.3.3.R",
+          "degrees": 10.711,
+          "ending_at": 48
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 2.805,
+          "ending_at": 85
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.399,
+          "ending_at": 8
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 0.872,
+          "ending_at": 8
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.023,
+          "ending_at": 116
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 1.446,
+          "ending_at": 85
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 3.654,
+          "ending_at": 9
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 6.908,
+          "ending_at": 50
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            87.7,
+            123.9
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 31.4
+        },
+        ".R": {
+          "elbow_deg": [
+            53.5,
+            108.4
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 31.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 63,
+          "peak": 31.4232
+        },
+        ".R": {
+          "frame": 51,
+          "peak": 31.0
+        }
+      }
+    },
+    "Senior": {
+      "finger_speed_mps": {
+        "frame": 116,
+        "peak": 0.1549
+      },
+      "head_speed_mps": {
+        "frame": 45,
+        "peak": 0.5329
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 2.893,
+          "ending_at": 25
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.713,
+          "ending_at": 84
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.762,
+          "ending_at": 84
+        },
+        "Finger": {
+          "bone": "Finger.1.3.R",
+          "degrees": 4.779,
+          "ending_at": 116
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 2.248,
+          "ending_at": 104
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.861,
+          "ending_at": 84
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.329,
+          "ending_at": 45
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.031,
+          "ending_at": 57
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.864,
+          "ending_at": 45
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 2.242,
+          "ending_at": 104
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 0.557,
+          "ending_at": 5
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            88.3,
+            105.2
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        },
+        ".R": {
+          "elbow_deg": [
+            57.4,
+            82.8
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 31.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 41,
+          "peak": 34.0
+        },
+        ".R": {
+          "frame": 10,
+          "peak": 31.0387
+        }
+      }
+    }
+  },
+  "28c": {
+    "Junior": {
+      "finger_speed_mps": {
+        "frame": 114,
+        "peak": 0.1203
+      },
+      "head_speed_mps": {
+        "frame": 109,
+        "peak": 0.4707
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 2.563,
+          "ending_at": 80
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.7,
+          "ending_at": 90
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.695,
+          "ending_at": 90
+        },
+        "Finger": {
+          "bone": "Finger.1.3.R",
+          "degrees": 3.854,
+          "ending_at": 114
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 2.278,
+          "ending_at": 109
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.879,
+          "ending_at": 90
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.302,
+          "ending_at": 109
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.061,
+          "ending_at": 116
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.3,
+          "ending_at": 89
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 2.316,
+          "ending_at": 109
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 1.015,
+          "ending_at": 55
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            51.5,
+            91.3
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 26.1
+        },
+        ".R": {
+          "elbow_deg": [
+            78.8,
+            97.6
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 21.9
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 112,
+          "peak": 26.059
+        },
+        ".R": {
+          "frame": 103,
+          "peak": 21.9374
+        }
+      }
+    },
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 116,
+        "peak": 0.116
+      },
+      "head_speed_mps": {
+        "frame": 62,
+        "peak": 0.179
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 1.703,
+          "ending_at": 63
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.213,
+          "ending_at": 61
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 1.222,
+          "ending_at": 61
+        },
+        "Finger": {
+          "bone": "Finger.1.3.L",
+          "degrees": 4.376,
+          "ending_at": 116
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 1.41,
+          "ending_at": 65
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.599,
+          "ending_at": 61
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 1.918,
+          "ending_at": 61
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.042,
+          "ending_at": 111
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.098,
+          "ending_at": 61
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 1.438,
+          "ending_at": 65
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 0.588,
+          "ending_at": 66
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            31.2,
+            104.1
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 20.8
+        },
+        ".R": {
+          "elbow_deg": [
+            94.2,
+            117.6
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 20.4
+        }
+      },
+      "window_turn": {
+        "end_yaw_degrees": 112.13,
+        "frames_checked": 25,
+        "min_depth_past_senior_mm": 324.0
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 1,
+          "peak": 20.7571
+        },
+        ".R": {
+          "frame": 12,
+          "peak": 20.3996
+        }
+      }
+    },
+    "Senior": {
+      "finger_speed_mps": {
+        "frame": 116,
+        "peak": 0.1549
+      },
+      "head_speed_mps": {
+        "frame": 45,
+        "peak": 0.5329
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 2.893,
+          "ending_at": 25
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.713,
+          "ending_at": 84
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 1.762,
+          "ending_at": 84
+        },
+        "Finger": {
+          "bone": "Finger.1.3.R",
+          "degrees": 4.779,
+          "ending_at": 116
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 2.248,
+          "ending_at": 104
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.861,
+          "ending_at": 84
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.329,
+          "ending_at": 45
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.031,
+          "ending_at": 57
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.864,
+          "ending_at": 45
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 2.242,
+          "ending_at": 104
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 0.557,
+          "ending_at": 5
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            88.3,
+            105.2
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        },
+        ".R": {
+          "elbow_deg": [
+            57.4,
+            82.8
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 31.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 41,
+          "peak": 34.0
+        },
+        ".R": {
+          "frame": 10,
+          "peak": 31.0387
+        }
+      }
+    }
+  },
+  "29a": {
+    "Bob": {
+      "clap_probe_min_mm": 4.63,
+      "finger_speed_mps": {
+        "frame": 87,
+        "peak": 1.1541
+      },
+      "head_speed_mps": {
+        "frame": 63,
+        "peak": 0.2362
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 7.758,
+          "ending_at": 87
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 0.858,
+          "ending_at": 119
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 1.149,
+          "ending_at": 90
+        },
+        "Finger": {
+          "bone": "Finger.5.1.R",
+          "degrees": 6.855,
+          "ending_at": 86
+        },
+        "Foot": {
+          "bone": "Foot.L",
+          "degrees": 0.0,
+          "ending_at": 2
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 14.511,
+          "ending_at": 90
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.436,
+          "ending_at": 126
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 1.499,
+          "ending_at": 63
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.043,
+          "ending_at": 83
+        },
+        "Shin": {
+          "bone": "Shin.R",
+          "degrees": 0.134,
+          "ending_at": 63
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 2.675,
+          "ending_at": 63
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 0.104,
+          "ending_at": 50
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 10.46,
+          "ending_at": 90
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 5.115,
+          "ending_at": 86
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            59.6,
+            122.8
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 24.8
+        },
+        ".R": {
+          "elbow_deg": [
+            59.6,
+            111.7
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 29.6
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 5,
+          "peak": 24.8104
+        },
+        ".R": {
+          "frame": 143,
+          "peak": 29.6128
+        }
+      }
+    },
+    "Host": {
+      "finger_speed_mps": {
+        "frame": 28,
+        "peak": 0.2698
+      },
+      "head_speed_mps": {
+        "frame": 100,
+        "peak": 0.0831
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 2.05,
+          "ending_at": 27
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 0.445,
+          "ending_at": 26
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 0.644,
+          "ending_at": 25
+        },
+        "Finger": {
+          "bone": "Finger.5.3.R",
+          "degrees": 4.068,
+          "ending_at": 36
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 0.0,
+          "ending_at": 2
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 1.554,
+          "ending_at": 21
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.225,
+          "ending_at": 26
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 0.479,
+          "ending_at": 99
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.037,
+          "ending_at": 14
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 0.15,
+          "ending_at": 82
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 1.059,
+          "ending_at": 99
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 0.135,
+          "ending_at": 172
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 1.554,
+          "ending_at": 21
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 1.242,
+          "ending_at": 28
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            81.2,
+            115.9
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 31.7
+        },
+        ".R": {
+          "elbow_deg": [
+            45.7,
+            79.4
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 1,
+          "peak": 31.6557
+        },
+        ".R": {
+          "frame": 54,
+          "peak": 34.0
+        }
+      }
+    },
+    "Junior": {
+      "clap_probe_min_mm": 8.942,
+      "finger_speed_mps": {
+        "frame": 72,
+        "peak": 0.9592
+      },
+      "head_speed_mps": {
+        "frame": 63,
+        "peak": 0.3063
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 6.483,
+          "ending_at": 99
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 1.017,
+          "ending_at": 63
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 1.313,
+          "ending_at": 65
+        },
+        "Finger": {
+          "bone": "Finger.5.1.R",
+          "degrees": 6.694,
+          "ending_at": 71
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 0.0,
+          "ending_at": 2
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 11.358,
+          "ending_at": 159
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.507,
+          "ending_at": 63
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 1.62,
+          "ending_at": 63
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.074,
+          "ending_at": 108
+        },
+        "Shin": {
+          "bone": "Shin.R",
+          "degrees": 0.098,
+          "ending_at": 174
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 2.821,
+          "ending_at": 63
+        },
+        "Thigh": {
+          "bone": "Thigh.L",
+          "degrees": 0.109,
+          "ending_at": 91
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 6.417,
+          "ending_at": 75
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 5.339,
+          "ending_at": 72
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            81.1,
+            126.5
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 22.5
+        },
+        ".R": {
+          "elbow_deg": [
+            81.1,
+            126.7
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 30.8
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 145,
+          "peak": 22.4835
+        },
+        ".R": {
+          "frame": 157,
+          "peak": 30.8212
+        }
+      }
+    },
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 84,
+        "peak": 1.2938
+      },
+      "head_speed_mps": {
+        "frame": 79,
+        "peak": 0.7157
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 3.847,
+          "ending_at": 80
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 3.075,
+          "ending_at": 78
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 3.351,
+          "ending_at": 78
+        },
+        "Finger": {
+          "bone": "Finger.3.3.R",
+          "degrees": 16.62,
+          "ending_at": 80
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 0.0,
+          "ending_at": 2
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 8.988,
+          "ending_at": 78
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 1.491,
+          "ending_at": 78
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 3.45,
+          "ending_at": 78
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.07,
+          "ending_at": 167
+        },
+        "Shin": {
+          "bone": "Shin.R",
+          "degrees": 0.124,
+          "ending_at": 19
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 4.24,
+          "ending_at": 79
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 0.115,
+          "ending_at": 18
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 18.45,
+          "ending_at": 87
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 11.034,
+          "ending_at": 80
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            43.6,
+            78.0
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        },
+        ".R": {
+          "elbow_deg": [
+            53.3,
+            126.6
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 31.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 121,
+          "peak": 34.0
+        },
+        ".R": {
+          "frame": 90,
+          "peak": 31.0
+        }
+      }
+    },
+    "Pony": {
+      "clap_probe_min_mm": 6.532,
+      "finger_speed_mps": {
+        "frame": 93,
+        "peak": 1.0562
+      },
+      "head_speed_mps": {
+        "frame": 63,
+        "peak": 0.2805
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.L",
+          "degrees": 8.524,
+          "ending_at": 100
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 0.906,
+          "ending_at": 169
+        },
+        "Clavicle": {
+          "bone": "Clavicle.L",
+          "degrees": 1.108,
+          "ending_at": 89
+        },
+        "Finger": {
+          "bone": "Finger.5.1.R",
+          "degrees": 7.969,
+          "ending_at": 89
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 0.0,
+          "ending_at": 2
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 17.33,
+          "ending_at": 165
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 0.442,
+          "ending_at": 169
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 1.602,
+          "ending_at": 63
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 0.035,
+          "ending_at": 117
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 0.104,
+          "ending_at": 4
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 2.826,
+          "ending_at": 63
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 0.116,
+          "ending_at": 113
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 10.491,
+          "ending_at": 93
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 6.2,
+          "ending_at": 89
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            54.4,
+            129.7
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 27.2
+        },
+        ".R": {
+          "elbow_deg": [
+            50.2,
+            90.0
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 33.8
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 14,
+          "peak": 27.1829
+        },
+        ".R": {
+          "frame": 111,
+          "peak": 33.7868
+        }
+      }
+    }
+  },
+  "30a": {
+    "Bob": {
+      "finger_speed_mps": {
+        "frame": 9,
+        "peak": 2.5235
+      },
+      "head_speed_mps": {
+        "frame": 37,
+        "peak": 1.1816
+      },
+      "join_error_mm": 0.0,
+      "minimum_foot_joint_to_step_mm": 236.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 10.388,
+          "ending_at": 14
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 2.807,
+          "ending_at": 46
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 4.282,
+          "ending_at": 9
+        },
+        "Finger": {
+          "bone": "Finger.5.3.L",
+          "degrees": 11.555,
+          "ending_at": 18
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 7.589,
+          "ending_at": 45
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 8.204,
+          "ending_at": 63
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 2.448,
+          "ending_at": 46
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 3.31,
+          "ending_at": 10
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 1.602,
+          "ending_at": 46
+        },
+        "Shin": {
+          "bone": "Shin.R",
+          "degrees": 12.531,
+          "ending_at": 47
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 4.456,
+          "ending_at": 10
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 10.646,
+          "ending_at": 43
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 8.159,
+          "ending_at": 63
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 10.072,
+          "ending_at": 6
+        }
+      },
+      "solves": {
+        ".L": {
+          "elbow_deg": [
+            34.8,
+            98.0
+          ],
+          "peak_target_error_mm": 0.0,
+          "peak_wrist_deg": 34.0
+        }
+      },
+      "wrist_degrees": {
+        ".L": {
+          "frame": 6,
+          "peak": 34.0
+        },
+        ".R": {
+          "frame": 59,
+          "peak": 18.3996
+        }
+      }
+    },
+    "Junior": {
+      "finger_speed_mps": {
+        "frame": 16,
+        "peak": 2.6956
+      },
+      "head_speed_mps": {
+        "frame": 70,
+        "peak": 1.253
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 10.271,
+          "ending_at": 70
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 2.391,
+          "ending_at": 41
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 4.2,
+          "ending_at": 40
+        },
+        "Finger": {
+          "bone": "Finger.4.3.L",
+          "degrees": 10.563,
+          "ending_at": 21
+        },
+        "Foot": {
+          "bone": "Foot.L",
+          "degrees": 7.225,
+          "ending_at": 66
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 8.479,
+          "ending_at": 24
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 2.204,
+          "ending_at": 41
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.408,
+          "ending_at": 41
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 1.548,
+          "ending_at": 42
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 10.897,
+          "ending_at": 68
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 2.52,
+          "ending_at": 17
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 10.868,
+          "ending_at": 52
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 8.501,
+          "ending_at": 24
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 4.473,
+          "ending_at": 24
+        }
+      },
+      "solves": {},
+      "wrist_degrees": {
+        ".L": {
+          "frame": 34,
+          "peak": 16.0065
+        },
+        ".R": {
+          "frame": 45,
+          "peak": 17.4183
+        }
+      }
+    },
+    "Lead": {
+      "finger_speed_mps": {
+        "frame": 54,
+        "peak": 2.6443
+      },
+      "head_speed_mps": {
+        "frame": 59,
+        "peak": 1.1761
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 9.763,
+          "ending_at": 35
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 2.43,
+          "ending_at": 31
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 4.199,
+          "ending_at": 30
+        },
+        "Finger": {
+          "bone": "Finger.4.3.L",
+          "degrees": 10.522,
+          "ending_at": 10
+        },
+        "Foot": {
+          "bone": "Foot.L",
+          "degrees": 7.233,
+          "ending_at": 6
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 8.396,
+          "ending_at": 13
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 2.215,
+          "ending_at": 31
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.447,
+          "ending_at": 31
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 1.531,
+          "ending_at": 31
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 10.921,
+          "ending_at": 33
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 2.572,
+          "ending_at": 56
+        },
+        "Thigh": {
+          "bone": "Thigh.L",
+          "degrees": 10.844,
+          "ending_at": 4
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 8.383,
+          "ending_at": 13
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 4.457,
+          "ending_at": 13
+        }
+      },
+      "solves": {},
+      "wrist_degrees": {
+        ".L": {
+          "frame": 72,
+          "peak": 19.7595
+        },
+        ".R": {
+          "frame": 35,
+          "peak": 20.5466
+        }
+      }
+    },
+    "Pony": {
+      "finger_speed_mps": {
+        "frame": 18,
+        "peak": 2.5055
+      },
+      "head_speed_mps": {
+        "frame": 46,
+        "peak": 1.1985
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 10.324,
+          "ending_at": 23
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 2.788,
+          "ending_at": 19
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 4.704,
+          "ending_at": 18
+        },
+        "Finger": {
+          "bone": "Finger.4.3.L",
+          "degrees": 10.881,
+          "ending_at": 46
+        },
+        "Foot": {
+          "bone": "Foot.L",
+          "degrees": 7.626,
+          "ending_at": 19
+        },
+        "Forearm": {
+          "bone": "Forearm.R",
+          "degrees": 8.628,
+          "ending_at": 49
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 2.458,
+          "ending_at": 19
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 3.024,
+          "ending_at": 19
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 1.626,
+          "ending_at": 19
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 11.881,
+          "ending_at": 21
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.413,
+          "ending_at": 18
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 11.298,
+          "ending_at": 52
+        },
+        "Twist": {
+          "bone": "Twist.R",
+          "degrees": 8.641,
+          "ending_at": 49
+        },
+        "Wrist": {
+          "bone": "Wrist.R",
+          "degrees": 4.614,
+          "ending_at": 49
+        }
+      },
+      "solves": {},
+      "wrist_degrees": {
+        ".L": {
+          "frame": 58,
+          "peak": 16.2549
+        },
+        ".R": {
+          "frame": 23,
+          "peak": 17.0063
+        }
+      }
+    },
+    "Senior": {
+      "finger_speed_mps": {
+        "frame": 24,
+        "peak": 2.4513
+      },
+      "head_speed_mps": {
+        "frame": 55,
+        "peak": 1.02
+      },
+      "join_error_mm": 0.0,
+      "peaks": {
+        "Arm": {
+          "bone": "Arm.R",
+          "degrees": 9.953,
+          "ending_at": 5
+        },
+        "Chest": {
+          "bone": "Chest",
+          "degrees": 2.603,
+          "ending_at": 2
+        },
+        "Clavicle": {
+          "bone": "Clavicle.R",
+          "degrees": 3.642,
+          "ending_at": 2
+        },
+        "Finger": {
+          "bone": "Finger.5.3.R",
+          "degrees": 10.24,
+          "ending_at": 66
+        },
+        "Foot": {
+          "bone": "Foot.R",
+          "degrees": 7.09,
+          "ending_at": 38
+        },
+        "Forearm": {
+          "bone": "Forearm.L",
+          "degrees": 8.624,
+          "ending_at": 70
+        },
+        "Lumbar": {
+          "bone": "Lumbar",
+          "degrees": 2.286,
+          "ending_at": 2
+        },
+        "Neck": {
+          "bone": "Neck",
+          "degrees": 2.827,
+          "ending_at": 2
+        },
+        "Pelvis": {
+          "bone": "Pelvis",
+          "degrees": 1.504,
+          "ending_at": 2
+        },
+        "Shin": {
+          "bone": "Shin.L",
+          "degrees": 11.882,
+          "ending_at": 28
+        },
+        "Skull": {
+          "bone": "Skull",
+          "degrees": 3.235,
+          "ending_at": 64
+        },
+        "Thigh": {
+          "bone": "Thigh.R",
+          "degrees": 10.336,
+          "ending_at": 61
+        },
+        "Twist": {
+          "bone": "Twist.L",
+          "degrees": 8.68,
+          "ending_at": 70
+        },
+        "Wrist": {
+          "bone": "Wrist.L",
+          "degrees": 4.637,
+          "ending_at": 70
+        }
+      },
+      "solves": {},
+      "wrist_degrees": {
+        ".L": {
+          "frame": 42,
+          "peak": 24.531
+        },
+        ".R": {
+          "frame": 5,
+          "peak": 25.8001
+        }
+      }
+    }
+  }
+}

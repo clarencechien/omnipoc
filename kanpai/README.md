@@ -1,12 +1,20 @@
 # 乾杯クエスト（Kanpai Quest）MV：腳本與工具
 
-[**36 鏡全曲 3D 製作中**](blender/anime/casting/quest/) · [四天混合算圖排程](blender/anime/casting/quest/#排程與驗收) · [舉杯前後站位對照](blender/anime/casting/quest/framing.jpg)
+[**下載全曲 · 47.3 MB**](blender/anime/casting/quest/kanpai-quest-3d-small.mp4) · [高畫質母版 · 147.5 MB](blender/anime/casting/quest/kanpai-quest-3d.mp4) · [36 鏡總覽](blender/anime/casting/quest/kanpai-quest-3d.jpg) · [分鏡與成片](blender/anime/casting/quest/comparison.jpg)
+
+[![乾杯クエスト，從黃昏的橫丁到雪夜歸途](blender/anime/casting/quest/cover.jpg)](blender/anime/casting/quest/kanpai-quest-3d-small.mp4)
+
+**36 鏡全曲動畫，共 3 分 17.60 秒。** 以 Blender Cycles 原生 1280 × 720、25 fps 製作。32 鏡新拍，4 鏡沿用 Casting 演出。兩個版本都有原曲、章節和可開關的日文與繁中歌詞。到影片頁選 **Download raw file** 下載。
+
+[逐格對照網頁](blender/anime/casting/quest/screening.html) · [剪輯時間與費用表](blender/anime/casting/quest/cuts.csv) · [製作與實測](blender/anime/casting/quest/README.md#成片與實測) · [四套開源工具試拍](blender/anime/casting/quest/lab/)
+
+要看動作和原圖的差異，將上面的逐格對照網頁和影片存到同一個資料夾，用瀏覽器開啟 HTML。
 
 [從零開始做角色與動畫 · Rigify 和 IK 實作](../guide.md)
 
-[**四段 3D 演出 · 20.92 秒**](blender/anime/casting/four.mp4) · [**四鏡加圖像分鏡的全曲版 · 3 分 17.6 秒**](blender/anime/casting/mv.mp4) · [16 個鏡位](blender/anime/casting/cuts.jpg) · [六人設定與片中畫面](blender/anime/casting/on-film.jpg)
+**前版 Casting**　[四段 3D 演出 · 20.92 秒](blender/anime/casting/four.mp4) · [四鏡加圖像分鏡的全曲版 · 3 分 17.6 秒](blender/anime/casting/mv.mp4) · [16 個鏡位](blender/anime/casting/cuts.jpg) · [六人設定與片中畫面](blender/anime/casting/on-film.jpg)
 
-Casting 版採用修訂後的臉型和身形。四段以 Cycles 原生 720p 拍攝。全曲依原曲位置穿插這四段和 32 段圖像分鏡，含可開關的日文與繁中字幕。選影片頁的 **Download raw file** 可下載 MP4。
+前版用四段動畫檢查新臉型與身形，另外 32 鏡沿用圖像分鏡。
 
 [最新臉型和身形 · 五秒有聲試片](blender/anime/casting/study/five.mp4) · [手指與骨架逐格檢視、重建程式](blender/anime/casting/study/) · [前後版笑容比較](blender/anime/casting/smiles.jpg)
 
@@ -39,6 +47,7 @@ Atelier　[六人造型與場景](blender/anime/atelier/README.md) · [四鏡連
 | `v1/` | 第一輪（12/16，被退件）：歌詞對齊、生圖、生影片、剪接、字幕 |
 | `v2/` | 第二輪（12/17）：Nano Banana 3 分鏡（`nb3.py`、`shot_prompts*.py`）、Omni 生影片（`gen_v2.py`、`jobs.py`）、剪接與字幕（`edit_v2*.py`）、Colab 升頻（`esr.py`、`worker.py`、`runbatch.sh`） |
 | `3d-pilot/` | three.js 灰模試做：道具庫、灰模上色、深度圖、2.5D 視差 |
+| `blender/anime/casting/quest/` | [36 鏡全曲動畫、製作程式與驗片](blender/anime/casting/quest/) · [雙人試拍](blender/anime/casting/quest/lab/) |
 | `blender/anime/native/` | [原生 720p 四鏡與全曲](blender/anime/native/) · [3D 實驗版本索引](blender/anime/VERSIONS.md) |
 | `blender/anime/` | [日系 3D 人物與場景](blender/anime/) · [四鏡短片](blender/anime/kanpai-anime.mp4) · [全曲試剪](blender/anime/kanpai-anime-context.mp4) |
 | `blender/full/` | [全片灰模](blender/full/README.md) · [36 個可編輯 Blender 檔](blender/full/shots/) · [分鏡總覽](blender/full/board.jpg)，不需另抓素材 |

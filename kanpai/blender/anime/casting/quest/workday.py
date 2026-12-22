@@ -197,12 +197,11 @@ def sortie(w,who):
     return t
 
 
-def palm_pass(t,clearance,remember):
+def palm_pass(t,clearance,remember,finish=False):
     """Solve the paired high-five in a shared plane in front of the board."""
     s=t.sign
     tag=side(s)
     u=t.u
-    q=t.open
     meet=t.hit
     R=T(t.world[:,:3,:3])
     sh=t.at('Arm'+tag)
@@ -210,10 +209,29 @@ def palm_pass(t,clearance,remember):
     near=mul(R,grab-t.world[:,:3,3])
     prep=sh+vec(s*.007,-.199,.072+.082*t.open)
     here=cross(cross(t.initial,prep,t.raise_up),near,meet)
+    elbow=[s*.593,.038,-.893]
+    if finish:
+        # Separate the elbows before the palms meet. Change the pole in
+        # world space while each torso turns, with an earlier start than
+        # the wrist approach. The two partners keep a shared contact plane.
+        place=sweep(np.arange(1,t.F+1),66,92)
+        right_pair=t.who in ('Pony','Senior')
+        plane=-.038 if right_pair else .037
+        recoil=.037 if right_pair else .021
+        lift=.003 if right_pair else .005
+        offset={'Bob':.015,'Junior':.016,'Pony':.0145,'Senior':.0175}[t.who]
+        d=(plane-s*(offset+recoil*(1.-meet)))*place
+        here+=mul(R,vec(d,-.124*place,lift*place))
+        elbow=cross(elbow,mul(R,vec(-.53*s,.148,-.893)),place)
+        t.contact_plane=t.mid+plane*place
     v=unit(vec(-s*.117,-.581,.811))
     rest=frame(-v,[-s,.249,.471])
     slap=R@frame([0.,0.,-1.],[0.,-1.,0.])
     orient=partial(slap@rest.T,t.raise_up)@rest
+    if finish:
+        # Use the heel of the palm instead of striking with a cuff.
+        pitch=.152 if right_pair else .143
+        orient=R@yr(s*pitch*place*meet)@T(R)@orient
     h=Hand(t.who,s,'welcome',t.F).perform(gesture=True)
     for digit in range(5):
         path=h.paths[:,digit]
@@ -223,7 +241,7 @@ def palm_pass(t,clearance,remember):
             path[:,k+1]=path[:,k]+unit(ray)*span
     poses={k:orient@v for k,v in h.rotations().items()}
     swiv=yr(-s*.12*t.raise_up)@zr(-s*.171*t.raise_up)
-    t.solve_arm(s,here,pole=[s*.593,.038,-.893],shoulder=swiv@remember,
+    t.solve_arm(s,here,pole=elbow,shoulder=swiv@remember,
                 palm=poses['Wrist'+tag],hand_map=poses,twirl=-s*13.*t.raise_up)
     wri=t.at('Wrist'+tag)
     fore=unit(wri-t.at('Forearm'+tag))
@@ -250,14 +268,18 @@ def team(w):
         pair=people[j:j+2]
         bases=[t.R['Clavicle'+side(t.sign)] for t in pair]
         gap=[np.full(pair[0].F,.027) for _ in pair]
-        for _ in range(5):
+        for step in range(5):
             for k,t in enumerate(pair):
                 # Keep the clavicle in its bind-relative starting pose on
                 # each iteration. The forearm and fingers are solved anew.
                 bone='Clavicle'+side(t.sign)
                 t.place(bone,bases[k])
-                limit=palm_pass(t,gap[k],np.eye(3))
-                miss=limit-t.sign*t.mid
-                gap[k]+=np.clip(miss-.0023,-.015,.019)*sweep(t.hit,.71,.998)
-                t.hit_error=miss
+                limit=palm_pass(t,gap[k],np.eye(3),finish=step==4)
+                if step==4:
+                    # This is only the skeletal probe. inspect_fives.py uses
+                    # the evaluated hands, sleeves and both cuff surfaces.
+                    t.hit_error=limit-t.sign*t.contact_plane
+                else:
+                    miss=limit-t.sign*t.mid
+                    gap[k]+=np.clip(miss-.0023,-.015,.019)*sweep(t.hit,.71,.998)
     return people

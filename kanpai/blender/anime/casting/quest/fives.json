@@ -1,0 +1,51 @@
+{
+  "Bob-Junior": {
+    "frames": 124,
+    "surfaces": {
+      "Bob": [
+        "Arm",
+        "Lantern",
+        "Smocked cuff",
+        "Cuff return"
+      ],
+      "Junior": [
+        "Arm",
+        "Set sleeve",
+        "Sleeve hem",
+        "Barrel cuff",
+        "Shirt sleeve lining"
+      ]
+    },
+    "pairs": 2480,
+    "contact_frame_upper_bound_mm": {
+      "98": 0.26,
+      "99": 0.258,
+      "100": 0.258
+    },
+    "intersections": []
+  },
+  "Pony-Senior": {
+    "frames": 124,
+    "surfaces": {
+      "Pony": [
+        "Arm",
+        "Bunched sleeve",
+        "Smocked cuff",
+        "Cuff return"
+      ],
+      "Senior": [
+        "Arm",
+        "Set sleeve",
+        "Sleeve hem",
+        "Barrel cuff",
+        "Shirt sleeve lining"
+      ]
+    },
+    "pairs": 2480,
+    "contact_frame_upper_bound_mm": {
+      "105": 0.779,
+      "106": 0.779
+    },
+    "intersections": []
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "09": {
+    "Junior": {
+      "frames": 116,
+      "nearest_sample": {
+        "frame": 67,
+        "upper_bound_mm": 0.374
+      },
+      "intersections": []
+    }
+  },
+  "10": {
+    "Junior": {
+      "frames": 218,
+      "nearest_sample": {
+        "frame": 170,
+        "upper_bound_mm": 0.371
+      },
+      "intersections": []
+    },
+    "Senior": {
+      "frames": 218,
+      "nearest_sample": {
+        "frame": 76,
+        "upper_bound_mm": 0.549
+      },
+      "intersections": []
+    }
+  },
+  "26": {
+    "Lead": {
+      "frames": 233,
+      "nearest_sample": {
+        "frame": 93,
+        "upper_bound_mm": 0.19
+      },
+      "intersections": []
+    },
+    "Junior": {
+      "frames": 233,
+      "nearest_sample": {
+        "frame": 215,
+        "upper_bound_mm": 0.373
+      },
+      "intersections": []
+    },
+    "Senior": {
+      "frames": 233,
+      "nearest_sample": {
+        "frame": 229,
+        "upper_bound_mm": 0.549
+      },
+      "intersections": []
+    }
+  },
+  "27": {
+    "Lead": {
+      "frames": 290,
+      "nearest_sample": {
+        "frame": 141,
+        "upper_bound_mm": 0.669
+      },
+      "intersections": []
+    },
+    "Junior": {
+      "frames": 290,
+      "nearest_sample": {
+        "frame": 11,
+        "upper_bound_mm": 0.37
+      },
+      "intersections": []
+    },
+    "Senior": {
+      "frames": 290,
+      "nearest_sample": {
+        "frame": 10,
+        "upper_bound_mm": 0.546
+      },
+      "intersections": []
+    },
+    "Bob": {
+      "frames": 290,
+      "nearest_sample": {
+        "frame": 264,
+        "upper_bound_mm": 0.7
+      },
+      "intersections": []
+    },
+    "Pony": {
+      "frames": 290,
+      "nearest_sample": {
+        "frame": 7,
+        "upper_bound_mm": 0.487
+      },
+      "intersections": []
+    }
+  },
+  "29a": {
+    "Junior": {
+      "frames": 174,
+      "nearest_sample": {
+        "frame": 157,
+        "upper_bound_mm": 0.368
+      },
+      "intersections": []
+    },
+    "Bob": {
+      "frames": 174,
+      "nearest_sample": {
+        "frame": 143,
+        "upper_bound_mm": 0.699
+      },
+      "intersections": []
+    },
+    "Pony": {
+      "frames": 174,
+      "nearest_sample": {
+        "frame": 101,
+        "upper_bound_mm": 0.475
+      },
+      "intersections": []
+    }
+  }
+}

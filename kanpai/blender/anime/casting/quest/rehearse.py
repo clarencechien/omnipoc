@@ -118,10 +118,10 @@ def check(t, shot):
         if len(v) != t.F or not np.isfinite(v).all():
             raise ValueError((shot, t.who, key, "facial channel"))
     if hasattr(t, "clap_gap"):
-        result["clap_min_mm"] = round(float(t.clap_gap.min() * 1000), 3)
+        result["clap_probe_min_mm"] = round(float(t.clap_gap.min() * 1000), 3)
     if hasattr(t, "hit_error"):
         i = int(np.argmax(t.hit))
-        result["palm_plane_mm"] = round(float(t.hit_error[i] * 1000), 3)
+        result["palm_probe_to_plane_mm"] = round(float(t.hit_error[i] * 1000), 3)
     return result
 
 

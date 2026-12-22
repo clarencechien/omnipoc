@@ -166,6 +166,10 @@ def applaud(t, weight, rate=2.36, phase=0.0, hold=False):
     a = tau * rate * t.t + phase
     open_ = np.zeros_like(u) if hold else (0.5 - 0.5 * np.cos(a)) ** 0.869
     lift = np.broadcast_to(weight, (t.F,))
+    # At 25 fps a clap can fall between two exposures. Give it a short
+    # closed interval, without slowing the rest of the hand arc.
+    posed = sweep(lift, 0.45, 0.87)
+    open_ *= 1.0 - posed * (1.0 - sweep(open_, 0.046, 0.161))
     focus = t.at("Chest", 1) + vec(
         0.019 * np.sin(t.phase), -0.266 + 0.012 * np.sin(a), 0.014 + 0.012 * np.cos(a * 0.5)
     )
@@ -209,6 +213,14 @@ def applaud(t, weight, rate=2.36, phase=0.0, hold=False):
         t.place(clav, zr(-s * 0.207 * lift) @ yr(-s * 0.07 * lift) @ t.R[clav])
         calls.append((s, here, poses))
     for step in range(4):
+        if step == 3:
+            # Measured extra width across both evaluated hands in mm.
+            # The early clap while lifting Senior's thumbs needs more
+            # clearance. Split the offset equally between the two wrists.
+            pad = {"Junior": 5.04, "Lead": 5.28, "Senior": 6.72, "Pony": 3.66, "Bob": 2.86}[t.who]
+            if t.who == "Senior":
+                pad += 2.35 * sweep(lift, 1.0, 0.99)
+            near += pad * 0.0005 * posed * sweep(open_, 0.41, 0.056)
         for s, here, poses in calls:
             t.solve_arm(
                 s,

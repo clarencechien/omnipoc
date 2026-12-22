@@ -47,7 +47,7 @@
     "Senior": {
       "frames": 233,
       "nearest_sample": {
-        "frame": 229,
+        "frame": 207,
         "upper_bound_mm": 0.573
       },
       "intersections": []

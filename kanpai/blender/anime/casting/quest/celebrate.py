@@ -25,6 +25,9 @@ from handpose import Hand, sizes
 from players import Performance, sweep, pulse, blink, deg, track, cross, ortho
 from gestures import hang, pinch
 
+# Shared by the serving hands, the pedestal, its mat and both return shots.
+CAKE_POSITION = np.array([0.0, 0.126, 0.72557])
+
 
 def pinch_grip(t, s, wrist, orientation, pole=None, limit=29.0, shoulder=None, twirl=0):
     """Place a closed fist, retaining the clasp after limiting wrist extension."""
@@ -195,6 +198,13 @@ def applaud(t, weight, rate=2.36, phase=0.0, hold=False):
             if t.seated
             else t.at("Arm" + side(s)) + [s * 0.062, -0.161, -0.312]
         )
+        # Keep the senior guest's resting fingertips off the tabletop,
+        # then blend back into the shared contact pose for the first clap.
+        if t.who == "Senior" and t.shot in ("10", "26"):
+            rest[:, 2] += 0.038
+            # Leave an open channel between the two neighbours' palms.
+            if s < 0:
+                rest += mul(T(t.world[:, :3, :3]), [0.064, 0.0, 0.0])
         here = cross(rest, p, lift)
         here[:, 1] -= 0.079 * np.sin(pi * lift)
         out = unit(
@@ -367,14 +377,30 @@ def delivery(w):
     land = sweep(u, 0.101, 0.209)
     free = sweep(u, 0.207, 0.273)
     back = sweep(u, 0.224, 0.371)
-    center = vec(
-        -0.053 * (1.0 - carry), 0.324 - 0.554 * (1.0 - carry), 0.72557 + 0.142 * (1.0 - land)
+    center = CAKE_POSITION + vec(
+        -0.053 * (1.0 - carry), -0.554 * (1.0 - carry), 0.142 * (1.0 - land)
     )
-    t.locate(center + vec(0.0, -0.574 - 0.446 * back, -1.079 + 0.087 * back), 180.0)
+    # Orient the server toward the centre of the platter. Cancel the
+    # asymmetric shoulder turn from the standing toast, so each forearm
+    # approaches the plate at the same height and clears the table.
+    midplane = (t.at("Arm.L") + t.at("Arm.R")) * 0.5
+    across = unit(t.at("Arm.L") - t.at("Arm.R"))
+    forward = np.cross([0.0, 0.0, 1.0], across)
+    spine = frame(forward, np.cross(across, forward))
+    basis = zr(pi) @ T(spine)
+    relative = vec(0.0, -0.566 - 0.446 * back, 0.266 + 0.087 * back)
+    t.world = rigid(basis, center + relative - mul(basis, midplane))
     t.platter = center
     for sign in (-1, 1):
         h = Hand("Host", sign, "offer", t.F).perform(gesture=True)
-        wrist = vec(sign * (0.164 + 0.095 * free), -0.392 + 0.018 * back, 1.118 - 0.004 * free)
+        offset = vec(
+            -sign * (0.166 + 0.093 * free),
+            -0.194 + 0.012 * free - 0.464 * back,
+            0.03545 - 0.00045 * free + 0.087 * back,
+        )
+        wrist = midplane + mul(T(basis), offset - relative)
+        guide = vec(-sign * (0.259 + 0.058 * free), -0.397 - 0.446 * back, 0.09 + 0.087 * back)
+        pole = mul(T(basis), guide - relative) + midplane - t.at("Arm" + side(sign))
         # The thumb curls over the outer lip. Four fingers support the
         # footed plate from below. Clear the rim before pulling back.
         for d in range(5):
@@ -382,22 +408,35 @@ def delivery(w):
             for j, L in enumerate(length(np.diff(h.p[d], axis=0))):
                 if d == 0:
                     axis = vec(
-                        -sign * ((0.759, 0.318, -0.328)[j] + 0.089 * free),
+                        -sign * ((0.759, 0.318, -0.328)[j] + 0.089 * free - 0.041 * (1.0 - free)),
                         -1.0,
                         (0.667, -0.147, -0.783)[j],
                     )
                 else:
                     axis = vec(
-                        -sign * ((-0.017, 0.079, 0.14)[j] + 0.027 * back), -1.0, (2.46 - d) * 0.022
+                        -sign
+                        * (
+                            (-0.017, 0.079, 0.14)[j]
+                            + 0.027 * back
+                            + (0.0057, 0.028, 0.039, 0.002)[d - 1] * (1.0 - free)
+                        ),
+                        -1.0,
+                        (2.46 - d) * 0.022,
                     )
                 path[:, j + 1] = path[:, j] + unit(axis) * L
-        tilt = zr(-sign * (0.064 + 0.138 * back)) @ yr(sign * (pi * 0.5 - 0.112 * free))
+        tilt = (
+            T(basis)
+            @ zr(pi)
+            @ xr(-0.037 * (1.0 - free))
+            @ zr(-sign * (0.064 + 0.138 * back))
+            @ yr(sign * (pi * 0.5 - 0.112 * free))
+        )
         r = {k: tilt @ v for k, v in h.rotations().items()}
         t.solve_arm(
             sign,
             wrist,
             palm=r["Wrist" + side(sign)],
-            pole=[sign * 0.459, 0.712, -0.186],
+            pole=pole,
             hand_map=r,
             twirl=-9 * sign,
         )

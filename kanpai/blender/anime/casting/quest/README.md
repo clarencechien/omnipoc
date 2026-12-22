@@ -240,3 +240,19 @@ blender -b --factory-startup --python-exit-code 1 -P inspect_chorus.py -- "$work
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P inspect_till.py -- "$work" "$work/till.json"
 ```
+
+### 送上生日蛋糕
+
+[![端盤、放下、鬆手的六格試拍](service.jpg)](service.jpg)
+
+第 10 鏡原來的端盤動作會碰到桌上的壽司。現將兩碟握壽司往兩側挪，店長的肩線對齊瓷盤，兩肘帶動手腕。手指從下方托住盤子，拇指扣在盤緣，放穩才鬆手。攝影機跟著蛋糕略往下拍，避免畫面下緣看到切開的袖口。第 10、26、27 鏡的蛋糕落點一起移向桌心 19.8 公分，讓主角許願、揮手和鼓掌時能避開奶油和蠟燭。前輩開始鼓掌前先抬起手腕，右手往自己身旁讓出 6.4 公分，避免擦進主角左手。
+
+[端盤和餐桌檢查](inspect_service.py)以成片網格計算手部與餐具之間的交會，並沿用[正式攝影機和杯墊](party.py)、[蛋糕與燭芯](confection.py)、[壽司和小菜](../snacks.py)。[檢查結果](service.json)涵蓋店長入鏡的 61 格和 11 段賓客演出，共 244,852 組手臂或衣袖與道具的表面比對，也檢查了不同角色之間 17,744 組手臂，都未檢出相交。
+
+- 端盤時的 45 格逐指量測取樣點到瓷盤的距離，每指最短距離的上界都小於 0.6 毫米。檢查範圍不含指腹受力時的壓縮量。
+- 店長兩臂及袖口離桌板最少 2.17 毫米。按針孔攝影機計算，近裁切面與手臂、衣袖的交線都在畫框外，最小餘量 12.49 毫米。
+- 賓客部分檢查的是兩臂和手指與食物、餐具的幾何關係。火焰、煙和賓客的衣袖不在這組比對內。
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P inspect_service.py -- "$work" "$work/service.json"
+```

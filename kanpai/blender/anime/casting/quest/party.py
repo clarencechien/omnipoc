@@ -74,9 +74,40 @@ def uchiwa():
     return root
 
 
+BIRTHDAY_MUGS = ((-0.436, 0.266, 3.0), (0.434, 0.256, 0.06))
+LAST_SERVICE_FRAME = 61
+
+
+def service_lens(i, pos):
+    """Pitch down enough to keep both forearms under the frame at the near plane."""
+    v = ease((i - 1) / (LAST_SERVICE_FRAME - 1), 0.08, 0.94)
+    y = cast.CAKE_POSITION[1] - 1.661 + 0.231 * v
+    target = pos + [0.0, 0.0, 0.217]
+    eye = np.array([-0.043, y, target[2] + 0.50 * (pos[1] - y)])
+    near = float(np.linalg.norm(target - eye)) - 0.245
+    return eye, target, 61.43 + 7.61 * v, near
+
+
+def birthday_mats():
+    """Seat the serving stand and beer glasses on thin round wood mats."""
+    p = Parts()
+    cork = wood("Toasted cork", "773d28", "cc925c", (61.0, 35.0, 14.0), 0.61)
+    for x, y, height, r in [(*cast.CAKE_POSITION, 0.104)] + [
+        (x, y, 0.728, 0.069) for x, y, _ in BIRTHDAY_MUGS
+    ]:
+        p.lathe(
+            cork,
+            [(0.721, r - 0.001), (0.722, r), (height - 0.001, r), (height, r - 0.001)],
+            (x, y, 0.0),
+            n=84,
+        )
+    return p.bake("Birthday setting")
+
+
 class Party:
     def __init__(self, shot, work, preview=False):
         self.shot = shot
+        self.birthday_service = shot in ("10", "26", "27")
         s = self.s = load("11")
         s.frame_end = LENGTH[shot]
         release_cameras(s)
@@ -100,11 +131,11 @@ class Party:
         elif shot in ("13", "28c"):
             lead = cast.sip(work, shot)
             self.mugs = [(-0.47, 0.218, 3.094), (0.474, 0.255, 0.11)]
-        elif shot in ("10", "26", "27"):
+        elif self.birthday_service:
             lead = cast.birthday(work, shot)
             if shot == "27":
                 group += ["Bob", "Pony"]
-            self.mugs = [(-0.436, 0.266, 3.0), (0.434, 0.256, 0.06)]
+            self.mugs = BIRTHDAY_MUGS
         else:
             raise ValueError(shot)
         drink = shot in ("13", "28c")
@@ -126,15 +157,24 @@ class Party:
         self.head = {k: head_pos(a.take) for k, a in self.actors.items()}
         for x, y, a in self.mugs:
             pour((x, y, 0.817), a)
-        if shot in ("10", "26", "27"):
+        if self.birthday_service:
             from confection import Cake
+
+            birthday_mats()
 
             positions = None
             if shot == "10":
                 server = cast.delivery(work)
                 visible = set(s.objects)
-                self.players.add(server, sleeve=True, drinks=False)
+                host = self.players.add(server, sleeve=True, drinks=False)
                 self.serving = [o for o in set(s.objects) - visible if not o.hide_render]
+                # In this insert the body is between the lens and the tray.
+                # Retain the caster and reflected sleeves without exposing
+                # their backs at the edge of the camera aperture.
+                hands = {o for k, o in host.surfaces.items() if k.startswith(("Arm.", "Nail "))}
+                for ob in self.serving:
+                    if ob.type == "MESH" and ob not in hands:
+                        ob.visible_camera = False
                 positions = server.platter
             self.effects.append(Cake(s, shot, positions))
         s.render.image_settings.compression = 12
@@ -164,20 +204,12 @@ class Party:
             # The close shot only builds the two serving arms. Keep the
             # cropped rig out of the reverse angle, including garment meshes.
             for part in self.serving:
-                part.hide_render = i >= 62
-            if i < 62:
-                t = (i - 1) / 60.0
-                v = ease(t, 0.08, 0.94)
+                part.hide_render = i > LAST_SERVICE_FRAME
+            if i <= LAST_SERVICE_FRAME:
                 pos = self.effects[0].positions[i - 1]
-                cam.data.clip_start = 1.104 + pos[1] - 0.319 * v
-                point_camera(
-                    cam,
-                    (-0.043, -1.337 + 0.231 * v, 1.244 - 0.128 * v),
-                    pos + [0.0, 0.0, 0.222],
-                    61.43 + 7.61 * v,
-                    4.171,
-                    pos + [0.0, -0.031, 0.271],
-                )
+                eye, target, lens, near = service_lens(i, pos)
+                cam.data.clip_start = near
+                point_camera(cam, eye, target, lens, 4.171, pos + [0.0, -0.031, 0.271])
             else:
                 cam.data.clip_start = 1.271
                 v = (i - 62) / 156.0

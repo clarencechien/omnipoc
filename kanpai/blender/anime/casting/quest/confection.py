@@ -1,5 +1,6 @@
 """Strawberry shortcake, piped Chantilly, individually timed flames and cooling wicks."""
 from stage import *
+from celebrate import CAKE_POSITION
 
 
 def cream(p,finish,place,angle,width=.022,height=.038):
@@ -132,7 +133,7 @@ class Cake:
 
     def __call__(self,i,u):
         if self.positions is not None:self.root.location=self.positions[i-1]
-        else:self.root.location=(0.,.324,.72557)
+        else:self.root.location=CAKE_POSITION
         n=i/25.
         phase=u if self.shot=='26' else (.917+n/9.28 if self.shot=='27' else -.13)
         energy=0.

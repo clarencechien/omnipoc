@@ -174,6 +174,8 @@ def service(s, company):
     shiso = material("Shiso", "507628", 0.343, 0.247)
     pod = material("Edamame", "7fb32d", 0.451, 0.27, sheen=0.123, bump=(44.0, 0.244, 0.00088))
     soy = material("Shoyu", "331120", 0.146, 0.476, coat=0.68)
+    # Leave a clear lane for the server's two arms and the cake stand.
+    birthday = getattr(company, "birthday_service", False)
     # Clearances measured at 0.759, 0.798 and 0.844 m for all five wrists.
     for sign in [-1, 1]:
         p.local([0.938 * sign, 0.013, 0.7254], zr(0.432 * sign))
@@ -185,7 +187,10 @@ def service(s, company):
         p.local([0.545 * sign, 0.007, 0.7254])
         h = plate(p, 0.077, False, ice, indigo, indigo, 1.31)
         p.lathe(soy, [(h, 0.043), (h + 0.005, 0.056)], n=42)
-        p.local([-0.199 if sign < 0 else 0.184, 0.067 if sign < 0 else 0.016, 0.7254], zr(0.242 * sign))
+        if birthday:
+            p.local([0.659 * sign, -0.253, 0.7254], zr(0.242 * sign))
+        else:
+            p.local([-0.199 if sign < 0 else 0.184, 0.067 if sign < 0 else 0.016, 0.7254], zr(0.242 * sign))
         h = plate(p, 0.147, False, ice, indigo, indigo)
         nigiri(p, rng, h, flesh, rice, sign == 1)
     p.local([-0.006, -0.266, 0.7254])
@@ -197,7 +202,7 @@ def service(s, company):
         (0.368, -0.481, 0.0),
         (-1.078, -0.32, pi / 2),
         (1.077, -0.318, pi / 2),
-        (-0.295, 0.361, pi / 2),
+        (-0.72 if birthday else -0.295, 0.361, pi / 2),
     ]:
         p.local([x, y, 0.7253], zr(theta))
         p.oval(ice, [-0.072, 0.0, 0.00641], [0.014, 0.027, 0.0075], 16, 8)

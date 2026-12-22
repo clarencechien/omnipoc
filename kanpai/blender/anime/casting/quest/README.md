@@ -171,3 +171,7 @@ python3 pickup.py "$work" 09 fan "$work/fan-review.mp4" --apply
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P inspect_coats.py -- "$work" "$work/coats15.json" 15
 ```
+
+[![第 15 鏡同一格的坐姿調整，白袍及西裝各保留兩層布料](coats.jpg)](coats.jpg)
+
+上圖和下圖都來自第 1 格的原生 720p 局部。上圖是原拍，下圖是重新計算的版本。遠景分別在第 1 到 24 格、第 74 到 116 格，分布在三個批次內，因此重拍了全鏡。以同一份動作和布料設定算完，再用 `pickup.py` 核對採用的三個分段。

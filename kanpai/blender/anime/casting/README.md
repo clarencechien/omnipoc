@@ -94,6 +94,8 @@
 
 [四段影片檢查紀錄](quality.json)與[全曲檢查紀錄](mv.json)分別驗證 523 格與 4,940 格。四段取自同一版六人模型，畫面以 1280 × 720、每秒 25 格拍攝。[本機和 Modal 的分工與實測](../../../../guide.md#同一台機器開兩個-blender-會更快嗎)列出各段算圖耗時和估費方法。
 
+[下載 36 鏡算圖預算表](study/budget-36.xlsx)。表內依雪夜和辦公室的 Modal 實測推估全片，可調整並行卡數、效率、費率和重算比例。這份試算只涵蓋 GPU 算圖方案。
+
 [修臉前的首鏡試片](ref/first-cut.mp4)取自 [Casting 初版](https://github.com/clarencechien/omnipoc/tree/eff1c8078a68c53bd80b657272aeb7eb2901b780/kanpai/blender/anime/casting)。這段居酒屋有 116 格畫面，原生 1920 × 1080。要對照舊版動作、骨架投影與全曲，可從[試片列表](../../../../guide.md#先看哪些影片)開始。
 
 | 連剪（秒） | 全曲（秒） | 段落 | 畫面 |

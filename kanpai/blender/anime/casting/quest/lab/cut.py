@@ -39,6 +39,7 @@ def cut(takes, dest, *, reference=False):
             samples = samples or row["spp"]
             if (
                 row["base"] != reference
+                or row.get("only") is not None
                 or row["variant"] != variants.setdefault(actor, row["variant"])
                 or row["actor"] != actor
                 or samples < 10

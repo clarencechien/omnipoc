@@ -82,6 +82,41 @@ python3 cut.py "$study/takes" "$study/welcome.mp4"
 
 算圖中斷後可以在同一份場景和動作資料上用 `--resume` 接著拍。只有序號、影像雜湊、角色、拍攝選項與試拍模組都符合才沿用已完成的格。若修改 Casting 底層角色或場景，請改用新資料夾。需要整段原始對照組時，兩個角色都使用 `--base` 並輸出到另一個資料夾，再用 `cut.py --reference` 剪輯。
 
+## 每次只開一項
+
+[控制器測試](inspect_controls.py)把每人的第 1 到 102 格分別套用五種調整，再核對每個控制器和關節。前四套工具各有一個選項，另把手調笑容獨立放在 `laugh`。每一組都從同一個原始動作開始。測試會拒絕動到軀幹或手腕的結果。
+
+| 鏡頭 | 拇指與食指指骨末端距離 | 眨眼控制量 | 下顎開度控制量 |
+|---|---|---|---|
+| 短髮，第 36 格 | 65.5 → 84.0 毫米 | 0 → 1 | 0.36 → 0.67 |
+| 馬尾，第 61 格 | 61.9 → 90.7 毫米 | 0.34 → 1 | 0.86 → 0.93 |
+
+[實測資料](controls.json)裡的距離在骨架座標計算，未扣掉指腹厚度。眨眼和下顎以 0 到 1 的控制值表示，1 代表該項變形全開。單開 `humanoit` 會改變眼神、眨眼和少量臉頰，保留下顎開度。單開 `laugh` 會動下顎、臉頰、眉毛與嘴角，眨眼仍用原始時間。單開 `handcraft` 只動揮手的 15 節指骨。`charbaby` 和 `mesh2hair` 改動網格和曲線，直接看控制量看不到它們的效果。
+
+先完成上面的 `takes` 和 `base` 拍攝，或只用 `--frames` 在這兩個資料夾各拍出短髮第 36 格、馬尾第 61 格。再單獨拍攝五種版本。可在 Bash 執行以下指令。
+
+```bash
+blender -b --factory-startup -t 4 --python-exit-code 1 -P inspect_controls.py -- \
+  "$work" "$study" "$study/controls.json"
+for who in Bob Pony
+do
+  frame=36
+  if [ "$who" = Pony ]
+  then
+    frame=61
+  fi
+  for change in humanoit laugh handcraft mesh2hair charbaby
+  do
+    blender -b --factory-startup -t 4 --python-exit-code 1 -P audition.py -- \
+      "$work" "$study" "$study/solo/$change/$who" --who "$who" \
+      --frames "$frame" --only "$change" --samples 16
+  done
+done
+python3 isolate.py "$study" "$study/isolation.png"
+```
+
+[對照圖程式](isolate.py)驗證兩人各七張原始 PNG，同一列對左右畫面取相同像素範圍。只看短髮同事時可在最後一行加 `--who Bob`。分項測試圖會被 `cut.py` 擋下，避免不小心混進雙人演出的影片。
+
 ## 把近景放回原來的鏡頭
 
 [左右比較程式](duo.py)將兩個版本的相同區域裁成 4 比 3，並排輸出 720p。畫面右下角的格號從 1 起算。原始和新版影片必須包含同一段音訊與相同取樣設定。

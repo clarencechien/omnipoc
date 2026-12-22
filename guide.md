@@ -325,6 +325,12 @@ bash casting/make.sh "$work" still 28d 112
 
 圖上的百分比是上半身側面輪廓和設定圖的交集面積除以聯集面積。短髮同事從 85.3% 升到 89.5%，馬尾同事從 76.7% 升到 79.1%。設定圖裡的長髮也會占掉一部分面積。要判斷臉像不像，仍要比眼距、嘴角、臉頰和下巴。[六人量測表](kanpai/blender/anime/casting/quest/lab/results.json)保留正、側、背面和第一次失敗的數字。
 
+### 怎麼分辨是哪一項起作用
+
+[每次只開一項](kanpai/blender/anime/casting/quest/lab/README.md#每次只開一項)，比只看整組修改前後更容易決定要用哪套工具。短髮同事第 36 格，單開 Handcraft 就讓拇指與食指兩根指骨的末端距離從 65.5 增至 84.0 毫米，腕骨沒移動。單開 Humanoit 會讓她在這格閉眼，下顎開度仍是 0.36。張嘴笑到 0.67 是另外調整的表情。這兩個數字是 0 到 1 的控制器數值。
+
+可對照[兩人逐項測試結果](kanpai/blender/anime/casting/quest/lab/controls.json)。排練時先試 `--only humanoit` 和 `--only handcraft`，等眨眼、手勢和切鏡時機確定，再用 `--only charbaby`、`--only mesh2hair` 比對上衣外形與頭髮高光。若只需要一個眨眼，能保留已對準歌詞的嘴形。
+
 ### 從一隻空手開始試
 
 [![圖鑑中的短髮同事右手，Wave 第 18 格](kanpai/blender/anime/casting/quest/lab/hands.png)](kanpai/blender/anime/casting/quest/lab/hands.html)

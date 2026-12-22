@@ -1,0 +1,206 @@
+{
+  "Bob": {
+    "frames": 102,
+    "peak": 36,
+    "side": ".R",
+    "variants": {
+      "base": {
+        "face_channels": [],
+        "finger_joints": 0,
+        "at_peak": {
+          "thumb_to_index_mm": 65.486,
+          "blink": 0.0,
+          "cheek": 0.5947,
+          "smile": 0.8389,
+          "jaw": 0.3626
+        }
+      },
+      "humanoit": {
+        "face_channels": [
+          "blink",
+          "cheek",
+          "look_up",
+          "look_x"
+        ],
+        "finger_joints": 0,
+        "at_peak": {
+          "thumb_to_index_mm": 65.486,
+          "blink": 1.0,
+          "cheek": 0.6358,
+          "smile": 0.8389,
+          "jaw": 0.3626
+        }
+      },
+      "laugh": {
+        "face_channels": [
+          "brows",
+          "cheek",
+          "jaw",
+          "smile"
+        ],
+        "finger_joints": 0,
+        "at_peak": {
+          "thumb_to_index_mm": 65.486,
+          "blink": 0.0,
+          "cheek": 0.8865,
+          "smile": 0.9468,
+          "jaw": 0.6685
+        }
+      },
+      "charbaby": {
+        "face_channels": [],
+        "finger_joints": 0,
+        "at_peak": {
+          "thumb_to_index_mm": 65.486,
+          "blink": 0.0,
+          "cheek": 0.5947,
+          "smile": 0.8389,
+          "jaw": 0.3626
+        }
+      },
+      "mesh2hair": {
+        "face_channels": [],
+        "finger_joints": 0,
+        "at_peak": {
+          "thumb_to_index_mm": 65.486,
+          "blink": 0.0,
+          "cheek": 0.5947,
+          "smile": 0.8389,
+          "jaw": 0.3626
+        }
+      },
+      "handcraft": {
+        "face_channels": [],
+        "finger_joints": 15,
+        "at_peak": {
+          "thumb_to_index_mm": 83.97,
+          "blink": 0.0,
+          "cheek": 0.5947,
+          "smile": 0.8389,
+          "jaw": 0.3626
+        }
+      },
+      "takes": {
+        "face_channels": [
+          "blink",
+          "brows",
+          "cheek",
+          "jaw",
+          "look_up",
+          "look_x",
+          "smile"
+        ],
+        "finger_joints": 15,
+        "at_peak": {
+          "thumb_to_index_mm": 83.97,
+          "blink": 1.0,
+          "cheek": 0.9276,
+          "smile": 0.9468,
+          "jaw": 0.6685
+        }
+      }
+    }
+  },
+  "Pony": {
+    "frames": 102,
+    "peak": 61,
+    "side": ".L",
+    "variants": {
+      "base": {
+        "face_channels": [],
+        "finger_joints": 0,
+        "at_peak": {
+          "thumb_to_index_mm": 61.924,
+          "blink": 0.343,
+          "cheek": 0.6043,
+          "smile": 0.9919,
+          "jaw": 0.8639
+        }
+      },
+      "humanoit": {
+        "face_channels": [
+          "blink",
+          "cheek",
+          "look_up",
+          "look_x"
+        ],
+        "finger_joints": 0,
+        "at_peak": {
+          "thumb_to_index_mm": 61.924,
+          "blink": 1.0,
+          "cheek": 0.6513,
+          "smile": 0.9919,
+          "jaw": 0.8639
+        }
+      },
+      "laugh": {
+        "face_channels": [
+          "brows",
+          "cheek",
+          "jaw",
+          "smile"
+        ],
+        "finger_joints": 0,
+        "at_peak": {
+          "thumb_to_index_mm": 61.924,
+          "blink": 0.343,
+          "cheek": 0.8892,
+          "smile": 0.9973,
+          "jaw": 0.9292
+        }
+      },
+      "charbaby": {
+        "face_channels": [],
+        "finger_joints": 0,
+        "at_peak": {
+          "thumb_to_index_mm": 61.924,
+          "blink": 0.343,
+          "cheek": 0.6043,
+          "smile": 0.9919,
+          "jaw": 0.8639
+        }
+      },
+      "mesh2hair": {
+        "face_channels": [],
+        "finger_joints": 0,
+        "at_peak": {
+          "thumb_to_index_mm": 61.924,
+          "blink": 0.343,
+          "cheek": 0.6043,
+          "smile": 0.9919,
+          "jaw": 0.8639
+        }
+      },
+      "handcraft": {
+        "face_channels": [],
+        "finger_joints": 15,
+        "at_peak": {
+          "thumb_to_index_mm": 90.687,
+          "blink": 0.343,
+          "cheek": 0.6043,
+          "smile": 0.9919,
+          "jaw": 0.8639
+        }
+      },
+      "takes": {
+        "face_channels": [
+          "blink",
+          "brows",
+          "cheek",
+          "jaw",
+          "look_up",
+          "look_x",
+          "smile"
+        ],
+        "finger_joints": 15,
+        "at_peak": {
+          "thumb_to_index_mm": 90.687,
+          "blink": 1.0,
+          "cheek": 0.9362,
+          "smile": 0.9973,
+          "jaw": 0.9292
+        }
+      }
+    }
+  }
+}

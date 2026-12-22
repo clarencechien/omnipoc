@@ -127,6 +127,29 @@ class AdapterTest(unittest.TestCase):
                 v = np.frombuffer(buf, "<i2").astype(float).reshape(clip["n"], 5, 3, 3)
                 self.assertLess(np.max(abs(np.linalg.norm(v, axis=3) - 32767)), 1)
 
+    def test_control_isolation(self):
+        from isolate import PEAKS, LOOKS
+
+        rows = json.loads(Path(__file__).with_name("controls.json").read_bytes())
+        for who, (frame, _) in PEAKS.items():
+            actor = rows[who]
+            self.assertEqual((actor["frames"], actor["peak"]), (102, frame))
+            variants = actor["variants"]
+            self.assertEqual(set(variants), set(LOOKS) | {"base"})
+            base = variants["base"]["at_peak"]
+            full = variants["takes"]["at_peak"]
+            for k in ("mesh2hair", "charbaby"):
+                self.assertEqual(variants[k], variants["base"])
+            self.assertEqual(variants["handcraft"]["finger_joints"], 15)
+            self.assertFalse(variants["handcraft"]["face_channels"])
+            self.assertEqual(variants["humanoit"]["at_peak"]["jaw"], base["jaw"])
+            self.assertEqual(variants["laugh"]["at_peak"]["blink"], base["blink"])
+            self.assertEqual(variants["humanoit"]["at_peak"]["blink"], full["blink"])
+            self.assertEqual(variants["laugh"]["at_peak"]["jaw"], full["jaw"])
+            self.assertGreater(full["thumb_to_index_mm"], base["thumb_to_index_mm"])
+            self.assertGreater(full["blink"], base["blink"])
+            self.assertGreater(full["jaw"], base["jaw"])
+
     def test_refuse_incomplete_or_mixed_cut(self):
         from cut import cut
 
@@ -138,6 +161,11 @@ class AdapterTest(unittest.TestCase):
                 cut(path, dest)
             (path / "Bob" / "0001.json").write_text(
                 json.dumps(dict(base=True, spp=16, hair=dict(Bob={})))
+            )
+            with self.assertRaisesRegex(ValueError, "Review Bob 1"):
+                cut(path, dest)
+            (path / "Bob" / "0001.json").write_text(
+                json.dumps(dict(base=False, only="humanoit", spp=16, hair=dict(Bob={})))
             )
             with self.assertRaisesRegex(ValueError, "Review Bob 1"):
                 cut(path, dest)

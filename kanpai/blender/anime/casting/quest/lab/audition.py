@@ -30,10 +30,28 @@ import field
 import roots
 
 
-def layer(t, folder):
+OPTIONS = ("humanoit", "laugh", "charbaby", "mesh2hair", "handcraft")
+
+
+def components(base, only):
+    if base and only:
+        raise ValueError("A reference cannot include an isolated control")
+    if only and only not in OPTIONS:
+        raise ValueError(only)
+    return () if base else (only,) if only else OPTIONS
+
+
+def layer(t, folder, enabled=OPTIONS):
+    info = {}
+    if "humanoit" in enabled or "laugh" in enabled:
+        info.update(expression(t, folder, "humanoit" in enabled, "laugh" in enabled))
+    if "handcraft" in enabled:
+        info.update(gesture(t, folder))
+    return info
+
+
+def expression(t, folder, use_clock, use_laugh):
     # Authorial gaze and expression remain dominant during the gesture.
-    eyes = np.array(json.loads((folder / t.who / "eyes.json").read_bytes()))
-    x, y = eyes[: t.F, :2].T
     # Give each reaction its own beat, away from the cut at 49. Time the
     # eyelids independently of the saccades, just as in the upstream clock.
     index = np.arange(1, t.F + 1)
@@ -43,7 +61,14 @@ def layer(t, folder):
     else:
         beat = np.interp(index, [1, 51, 59, 63, 70, 102], [1, 44, 52, 54, 61, 93])
         laugh = pulse(index, 51, 59, 64, 74)
-    blink, squeeze = [np.interp(beat, np.arange(1, len(eyes) + 1), v) for v in eyes[:, 2:4].T]
+    if use_clock:
+        eyes = np.array(json.loads((folder / t.who / "eyes.json").read_bytes()))
+        x, y = eyes[: t.F, :2].T
+        blink, squeeze = [np.interp(beat, np.arange(1, len(eyes) + 1), v) for v in eyes[:, 2:4].T]
+    else:
+        x = y = blink = squeeze = np.zeros(t.F)
+    if not use_laugh:
+        laugh = np.zeros(t.F)
     ctrl = t.controls
     opening = (1.0 - ctrl["blink"]) * (1.0 - blink)
     t.acting(
@@ -56,6 +81,10 @@ def layer(t, folder):
         look_x=ctrl["look_x"] + 0.56 * opening * x,
         look_up=ctrl["look_up"] + 0.52 * opening * (y - 0.055 * blink),
     )
+    return dict(added_blink=int(blink.argmax()) + 1 if use_clock else None)
+
+
+def gesture(t, folder):
     tag, side, first = (".R", "r", 2) if t.who == "Bob" else (".L", "l", 30)
     if tag not in t.free_hands or tag in t.props:
         raise ValueError("Keep IK / contact on occupied hands")
@@ -73,7 +102,6 @@ def layer(t, folder):
         t.place(k, ortho(cross(t.R[k], proposed, 0.91 * weight)))
     assert np.allclose(old, t.at(wrist))
     return dict(
-        added_blink=int(blink.argmax()) + 1,
         action="Wave",
         side=side,
         wrist_delta_mm=float(length(old - t.at(wrist)).max() * 1000),
@@ -81,7 +109,7 @@ def layer(t, folder):
 
 
 class Audition:
-    def __init__(self, work, study, name, base, draft):
+    def __init__(self, work, study, name, base, draft, only=None):
         self.name = name
         self.s = s = load("11")
         self.shot = "03"
@@ -94,14 +122,16 @@ class Audition:
         actor = Actor(name, detail=1.0, shot=self.shot).setup()
         bpy.context.view_layer.update()
         t = welcome(work, self.shot, name)
-        self.metrics = dict(actor=name, base=base, draft=draft)
-        if not base:
-            self.metrics.update(layer(t, study))
-            root = study / name
+        enabled = components(base, only)
+        self.metrics = dict(actor=name, base=base, draft=draft, only=only)
+        self.metrics.update(layer(t, study, enabled))
+        root = study / name
+        if "charbaby" in enabled:
             fit_report = json.loads((root / "fit.json").read_bytes())
             results = fit_report["upper_body_iou"]
             if all(b >= a for a, b in results.values()):
                 self.metrics["shift_mm"] = round(1000 * field.apply(actor, root / "field.npz"), 4)
+        if "mesh2hair" in enabled:
             self.metrics["additional_strands"] = roots.attach(actor, root)
         t.audit()
         bake(actor, t, props=False)
@@ -162,6 +192,7 @@ def fingerprint(args):
         )
         src.append(args.study / "hands" / "Wave.npz")
     parts = [args.who, str(args.base), str(args.draft), str(args.width), str(args.samples)]
+    parts += list(components(args.base, args.only))
     parts += [digest(p) for p in src]
     return hashlib.sha256(" ".join(parts).encode()).hexdigest()
 
@@ -190,7 +221,7 @@ def run(args):
     if len(keep) == len(indices):
         print("Verified", len(keep), "previous frames")
         return
-    scene = Audition(args.work, args.study, args.who, args.base, args.draft)
+    scene = Audition(args.work, args.study, args.who, args.base, args.draft, args.only)
     scene.s.cycles.samples = args.samples
     try:
         record = []
@@ -210,6 +241,7 @@ def run(args):
                 actor=args.who,
                 variant=variant,
                 base=args.base,
+                only=args.only,
                 draft=args.draft,
                 width=args.width,
                 spp=args.samples,
@@ -237,7 +269,9 @@ if __name__ == "__main__":
     group = p.add_mutually_exclusive_group()
     group.add_argument("--frames", type=int, nargs="+")
     group.add_argument("--span", type=int, nargs=2, metavar=("FIRST", "LAST"))
-    p.add_argument("--base", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--base", action="store_true")
+    mode.add_argument("--only", choices=OPTIONS, help="Diagnostic stills with a single change")
     p.add_argument("--resume", action="store_true", help="Check and keep matching complete pairs")
     p.add_argument("--draft", action="store_true")
     p.add_argument("--samples", type=int, default=16)

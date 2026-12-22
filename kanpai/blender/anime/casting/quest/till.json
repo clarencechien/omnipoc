@@ -1,0 +1,36 @@
+{
+  "shot": "29a",
+  "host": {
+    "frames": 174,
+    "maximum_pad_gap_upper_bound_mm": {
+      "thumb": 0.145,
+      "index": 0.152
+    },
+    "minimum_height_mm": {
+      "slip": 1.485,
+      "roll": 2.042
+    },
+    "intersections": []
+  },
+  "lead": {
+    "frames": 174,
+    "panels": [
+      "Breast welt",
+      "Coat forepart.L",
+      "Coat forepart.R",
+      "Keeper",
+      "Leather belt",
+      "Placket",
+      "Pocket flap.L",
+      "Pocket flap.R",
+      "Puff",
+      "Rolled lapel.L",
+      "Rolled lapel.R",
+      "Shirt front.L",
+      "Shirt front.R",
+      "Trousers"
+    ],
+    "hand_panel_tests": 4872,
+    "intersections": []
+  }
+}

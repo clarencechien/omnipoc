@@ -86,23 +86,28 @@ def delegate(w):
     return t
 
 
-def number_one(t,s,reach,dir_,weight=1.,pole=None,twist=0.,roll=0.):
+def number_one(t,s,reach,dir_,weight=1.,pole=None,twist=0.,roll=0.,*,self_point=False):
     """Curl three fingers sequentially around the thumb, leaving a readable index."""
     u=t.u
     h=Hand(t.who,s,'order',t.F).perform(gesture=True)
     w=np.broadcast_to(weight,(t.F,))
+    # At the till the thumb rests beside the middle finger as the actor
+    # points back at himself, with a softer bend at the last two joints.
+    thumb_x=(.932,.92,.72) if self_point else (.72,.51,.331)
+    thumb_z=(.592,-.132,-.411) if self_point else (.622,-.381,-.851)
+    curl=(37.,97.,147.) if self_point else (41.,105.,164.)
     for d in range(5):
         path=h.paths[:,d]
         before=np.diff(path.copy(),axis=1)
         for j,L in enumerate(length(np.diff(h.p[d],axis=0))):
             rest=unit(before[:,j])
             if d==0:
-                fwd=unit(vec(-s*(.72,.51,.331)[j],-.776,(.622,-.381,-.851)[j]))
+                fwd=unit(vec(-s*thumb_x[j],-.776,thumb_z[j]))
             elif d==1:
                 a=deg((2.,6.,11.)[j]+2.56*np.sin(19*u+j))
                 fwd=unit(vec(-s*np.sin(a),-np.cos(a),.034+.041*np.sin(t.phase)))
             else:
-                a=deg((41.,105.,164.)[j]+(d-2)*4.316+2.61*np.sin(9*u+.47*j))
+                a=deg(curl[j]+(d-2)*4.316+2.61*np.sin(9*u+.47*j))
                 fwd=unit(vec(-s*np.sin(a),-np.cos(a),.093*(2.67-d)))
             if d<2:ray=unit(cross(rest,fwd,w))
             else:
@@ -123,7 +128,7 @@ def number_one(t,s,reach,dir_,weight=1.,pole=None,twist=0.,roll=0.):
     t.solve_log[side(s)]['peak_wrist_deg']=round(float(np.max(np.rad2deg(angle(mul(r,axis),arm)))),1)
 
 
-def sheet_grip(t,s,margin,rotation,roll=0.,pole=None,twirl=0.,shoulder=None):
+def sheet_grip(t,s,margin,rotation,roll=0.,pole=None,twirl=0.,shoulder=None,*,receipt=False):
     """Keep a paper edge between the distal pads, with three fingers behind it.
 
     'margin' is a desired point on the paper edge, just under the thumb.
@@ -131,16 +136,19 @@ def sheet_grip(t,s,margin,rotation,roll=0.,pole=None,twirl=0.,shoulder=None):
     """
     h=Hand(t.who,s,'paper',t.F).perform(gesture=True)
     # Wrist space. The leading edge of the sheet is at -75 mm.
-    mid=-.041
+    # The cashier has wider finger pads than the lead. Match the two
+    # contact surfaces to the thickness of the thermal paper.
+    thumb_x=(.79,.408,-.327) if receipt else (.79,.477,-.294)
     base=np.asarray([-s*.041,-.075,.028])*h.unit
     for digit in range(5):
         path=h.paths[:,digit]
         for j,L in enumerate(length(np.diff(h.p[digit],axis=0))):
             if digit==0:
-                ray=vec(-s*(.79,.477,-.294)[j],-(.49,1.,1.)[j],(.29,-.225,-.173)[j])
+                ray=vec(-s*thumb_x[j],-(.49,1.,1.)[j],(.29,-.225,-.173)[j])
             else:
                 # A light curve away from the paper at the MCP and back at DIP.
                 a=(.247,.435,.507)[j]*(1.-.083*(digit-1))
+                if receipt and digit==1:a+=.0448
                 ray=vec(-s*np.sin(a),-np.cos(a),.057*(2.17-digit))
             path[:,j+1]=path[:,j]+unit(ray)*L
     B=rotation@zr(s*np.pi*.5)

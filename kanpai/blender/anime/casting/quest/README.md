@@ -228,3 +228,15 @@ blender -b --factory-startup --python-exit-code 1 -P inspect_scarf.py -- "$work"
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P inspect_chorus.py -- "$work" "$work/chorus.json"
 ```
+
+### 誰來結帳
+
+[![第 29a 鏡第 106 格的左手，左為調整前，右為調整後](till.jpg)](till.jpg)
+
+第 29a 鏡，主角看到整卷帳單時後仰，用右手指自己。原先左手會陷進外套、皮帶和褲子，右手的拇指又會跟中指交疊。現在左臂有額外的擺動空間，右手減少握拳時的彎曲。老闆手上的熱感紙前 10 公分跟著手指走，往下才逐漸開始擺動，捲到地面後消去手腕傾斜造成的高度差。
+
+[結帳檢查](inspect_till.py)在 174 格逐一比對主角雙手與 14 片衣物和配件，另查雙臂各自的網格，老闆持紙的左手和帳單也有獨立檢查。[檢查結果](till.json)中，4,872 組手和衣物的比對都未檢出相交。每格從拇指和食指末節取樣，量到的紙面距離上界分別都在 0.145 和 0.152 毫米以內。紙面與紙捲的最低點也都在地板之上。
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P inspect_till.py -- "$work" "$work/till.json"
+```

@@ -114,10 +114,18 @@ class Bill:
             excess=released-down
             b=excess/.054
             c=np.minimum(pi/2,b)
-            sway=down**1.147
-            return vec(x+.041*sway*np.cos(7.19*t-6.71*down)*(.558+.46*(1.-run)),
-                       .024*sway*np.sin(11.31*down-6.1*t)-.054*(1-np.cos(c))-np.maximum(0.,excess-.08482)-bias,
-                       -down-.033*np.sin(c))
+            # Hold the first 10 cm rigid against the two pads. Motion from
+            # the wrist is already accounted for by the parent matrix.
+            free=np.clip((down-.10)/.13,0.,1.)
+            sway=down**1.147*free*free*(3.-2.*free)
+            across=x+.041*sway*np.cos(7.19*t-6.71*down)*(.558+.46*(1.-run))
+            drift=(.024*sway*np.sin(11.31*down-6.1*t)-.054*(1-np.cos(c))
+                   -np.maximum(0.,excess-.08482)-bias)
+            vertical=-down-.033*np.sin(c)
+            # Fade out the vertical component of the wrist tilt at the floor.
+            settle=np.clip((.236-(vertical+z))/.192,0.,1.)
+            correction=(vertical*(1.-m[2,2])-drift*m[2,1]-across*m[2,0])/m[2,2]
+            return vec(across,drift,vertical+settle*settle*(3.-2.*settle)*correction)
         for ob,coords,depth in self.meshes:
             d=coords[:,2]
             live=d<printed

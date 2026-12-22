@@ -2,7 +2,9 @@
 
 **從 Stitch 到 Casting，最大的改變是讓每個人的體型、關節、手的接觸位置和衣服，都從同一份角色尺寸開始。** 前版已經有真人動捕、IK 和兩層衣服。把同一把杯子放在同一張桌上，短臂和長臂角色要各自決定肩膀往前多少、肘往哪裡彎、杯把離掌心多遠。等比例縮小人物很容易讓手碰不到杯子。
 
-**從上一輪 Casting 到這次，重點是笑起來的臉。** 圓潤感主要來自臉頰往前、往上托住下眼瞼，下顎仍往下巴收。讓視線先移動，頭再轉，兩側的嘴角也稍微錯開。看[同一個角度、同一組燈的三欄對照](kanpai/blender/anime/casting/smiles.jpg)，左邊是設定，中間是前版，右邊是這次算出的模型。
+**Casting 的第二輪修改集中在笑起來的臉。** 圓潤感主要來自臉頰往前、往上托住下眼瞼，下顎仍往下巴收。讓視線先移動，頭再轉，兩側的嘴角也稍微錯開。看[同一個角度、同一組燈的三欄對照](kanpai/blender/anime/casting/smiles.jpg)，左邊是設定，中間是前版，右邊是改完的模型。
+
+**Quest 把同一批演員帶進全曲。** [從四鏡接成全曲](#從四鏡接成全曲)說明換鏡後如何繼續使用角色和動作。想改善眼神、衣服側面、髮束或空手手勢，可直接看[四套開源工具怎麼接進角色](#四套開源工具怎麼接進角色)，裡面有試拍數據和[商用授權範圍](#商用與散布時要留什麼)。
 
 第一次做，先從[左手練習](#左手練習)試兩套骨架。想知道為什麼手腕明明到位、手肘還是怪，先看[真人抬手練習](#真人抬手練習)的第 25 格。已有角色的人可以直接看[如何換模型](#換成自己的模型)和[如何接動捕](#接上真人動捕)。
 
@@ -212,7 +214,7 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 | 轉頭、低頭 | 髮際是否像硬帽、側髮是否穿過耳環 | 先調[髮根與髮流](kanpai/blender/anime/casting/groom3.py)，再算[導引髮束](kanpai/blender/anime/casting/wisp.py)和[細絲接觸](kanpai/blender/anime/casting/strand.cpp)。先看大輪廓，再看高光有沒有跳 |
 | 舉杯、坐下、打字 | 袖口、腋下、翻領、裙褲與椅面 | 先修人體與接觸位置，再改[裁片](kanpai/blender/anime/casting/data/patterns.svg)、袖窿和[裡外層間距](kanpai/blender/anime/casting/cloth.cpp)。骨架改過後重算快取 |
 
-臉部靠形狀鍵與組合變形，歌聲對嘴靠人工標記的[音節時間](kanpai/blender/anime/voice.py)。這套作法沒有求解皮下肌肉組織。髮絲與布料檢查涵蓋指定的接觸對和取樣時刻。鏡頭間的快動作、衣服內側和未列出的配件仍需要逐格看片。
+臉部靠形狀鍵與組合變形。Casting 用人工標記的[音節時間](kanpai/blender/anime/voice.py)，Quest 新拍的段落另用[日文讀音與混音頻譜估時](kanpai/blender/anime/casting/quest/vowels.py)。需要逐字校對時，先看閉唇的格號。這套作法沒有求解皮下肌肉組織。髮絲與布料檢查涵蓋指定的接觸對和取樣時刻。鏡頭間的快動作、衣服內側和未列出的配件仍需要逐格看片。
 
 ### Google GNM 可以幫哪一段
 
@@ -301,6 +303,55 @@ bash casting/make.sh "$work" still 28d 112
 4. **算完一小段就驗片。** [分段工具](kanpai/blender/anime/casting/quest/spool.py)每批最多 48 格。收回後檢查格號、雜湊、實際解碼內容與畫面變化。[剪輯工具](kanpai/blender/anime/casting/quest/edit.py)對照每格解碼像素、歌曲音訊封包與字幕。最後以[接點檢查](kanpai/blender/anime/casting/quest/continuity.py)找出急變、停格或單格閃動，人工查看前後幾格。先保留已驗收影片和檢查檔，再決定哪些中間圖可以清理。
 
 [![第 21 鏡的第 51 與 63 格，前排酒杯與後排的臉](kanpai/blender/anime/casting/quest/framing.jpg)](kanpai/blender/anime/casting/quest/framing.jpg)
+
+## 四套開源工具怎麼接進角色
+
+先用[第 03 鏡的雙人招手試拍](kanpai/blender/anime/casting/quest/lab/)測試。第 36 格看短髮同事的笑眼，第 49 格換機位，第 61 格看馬尾同事笑著回應。這是獨立試拍，全曲的第 03 鏡仍保留五人同框和預留的那杯酒。
+
+| 畫面有什麼問題 | 先用哪個工具 | 在這個專案怎麼接 | 怎麼驗證 |
+| --- | --- | --- | --- |
+| 笑時眼神僵硬，幾個人同時眨眼 | [Humanoit](https://github.com/azakhary/humanoit) | 從 [eyeMotion](kanpai/blender/anime/casting/quest/lab/groom.mjs) 取得每人不同的微小轉眼和眼瞼閉合。保留角色要看的對象，讓臉頰托起下眼瞼，眨眼跟著笑聲調時間 | 用相同機位檢查笑前、笑到閉眼和睜眼三個姿勢。眼睛閉合時減弱眼球移動，睜眼後仍要看向進門的人 |
+| 正面像，轉到側面胸背和衣服差很多 | [charbaby](https://github.com/directed-games/charbaby) | [正側面擬合](kanpai/blender/anime/casting/quest/lab/contours.py)後，對皮膚、衣服、裡布和紙樣套用[同一個位移](kanpai/blender/anime/casting/quest/lab/field.py)。每點最多移 9 毫米，肩、肘、腕、髖的定位點不動 | 先留背面複查。後輩和前輩的背面第一次有退步，改用三面共同擬合，再混回一半原解。這兩個背面已參與調整 |
+| 髮束像一整頂假髮 | [Mesh2Hair](https://github.com/vibegameengine/mesh-2-hair) | 在[現有髮型](kanpai/blender/anime/casting/quest/lab/sample.py)追蹤曲線，按長度、生長方向與髮束距離篩選，再[綁回會動的髮束](kanpai/blender/anime/casting/quest/lab/roots.py) | 轉頭看分線、鬢角和髮尾。六人共追出 21,374 條候選線，選用 3,601 條。碰撞仍交給原有的髮絲求解器 |
+| 揮手時五指像一塊板 | [Handcraft](https://github.com/kevintngo/handcraft) | [讀取 GLB](kanpai/blender/anime/casting/quest/lab/fingers.py) 的局部旋轉，將 60 fps 轉成 25 fps。用自己的指骨長度重建方向，再把 Wave 疊到空手的 15 節指骨。肩、肘和腕繼續跟著原有 IK | 64 組手勢 × 左右手 × 六人共 768 次骨長檢查。只有 Wave 另做[逐格手部檢查](kanpai/blender/anime/casting/quest/lab/inspect_wave.py)。握杯與端盤仍以道具接觸點為準 |
+
+[![六位角色加上衣物輪廓修正前後及新增髮絲走向](kanpai/blender/anime/casting/quest/lab/fit.jpg)](kanpai/blender/anime/casting/quest/lab/fit.jpg)
+
+圖上的百分比是上半身側面輪廓和設定圖的交集面積除以聯集面積。短髮同事從 85.3% 升到 89.5%，馬尾同事從 76.7% 升到 79.1%。設定圖裡的長髮也會占掉一部分面積。要判斷臉像不像，仍要比眼距、嘴角、臉頰和下巴。[六人量測表](kanpai/blender/anime/casting/quest/lab/results.json)保留正、側、背面和第一次失敗的數字。
+
+### 從一隻空手開始試
+
+如果已準備好 Casting 的 Python 環境，在專案根目錄執行以下幾行，就能單獨轉換 Handcraft 的 64 組手勢。資料放在自己的快取目錄，不需要啟動 Blender 或雲端 GPU。
+
+```bash
+cd kanpai/blender/anime/casting/quest/lab
+work="$HOME/kanpai-casting"
+study="$work/portrait"
+python3 sources.py "$work/upstream" --only handcraft --fetch
+python3 fingers.py "$work/upstream" "$study"
+python3 -m unittest -v test_adapters
+```
+
+轉換後看 `$study/hands/catalog.json` 裡的動作名稱和事件。以 Wave 為例，原始 155 格轉成 65 格。`Wave.npz` 中的 `l` 與 `r` 各存五指、每指三節的局部方向，事件從第 0 格起算。要套上有臉、有衣服的角色，再依序做以下三步。
+
+1. 先依[重建說明](kanpai/blender/anime/casting/quest/lab/README.md#重建)準備角色和動作。在獨立資料夾下載[指定版本](kanpai/blender/anime/casting/quest/lab/upstream.json)並核對雜湊。只想用手勢時，重建手勢庫後呼叫 `fingers.fit`，不需要先求髮絲和衣服。
+2. [原本的手腕路徑](kanpai/blender/anime/casting/quest/dining.py)先解好，檢查這隻手沒有拿杯子，再把手勢變換到手腕局部座標。[疊加動作](kanpai/blender/anime/casting/quest/lab/audition.py)時在兩端逐漸淡入、淡出。保留原圖裡兩人左右相望的構圖。
+3. 在 `kanpai/blender/anime/casting/quest/lab` 目錄裡，沿用準備階段的 `work`、`study` 路徑，對準第 36 格各拍一次。兩張圖用同一盞燈、同一台相機、同一套布料和髮絲模擬。對照組用 `--base` 同時關掉四項調整。
+
+```bash
+blender -b --factory-startup -t 4 --python-exit-code 1 -P audition.py -- \
+  "$work" "$study" "$study/before" --who Bob --frames 36 --base
+blender -b --factory-startup -t 4 --python-exit-code 1 -P audition.py -- \
+  "$work" "$study" "$study/after" --who Bob --frames 36
+```
+
+### 商用與散布時要留什麼
+
+- **Humanoit** 的[授權清單](https://github.com/azakhary/humanoit/blob/ab8ca9cfab35c1709d89a0311c297e76a0df8811/LICENSES.md)把原創程式、文件和 Soft Porcelain v1 三張指定貼圖列為 MIT。角色、綁定和其他素材須逐項確認。SAFE-Hair 照片生髮組合限內部非商業研究。此處只用眼神程式和相依數學函式。
+- **Mesh2Hair** 的[主程式和外掛](https://github.com/vibegameengine/mesh-2-hair/blob/c60789fc63832fad98aeb936698229a21e87273e/README.md#-license)採 MIT。另附的 `studio-engine` 編輯器用 GPL-3.0-only，散布整合該編輯器的應用程式要遵守 GPLv3。這裡只跑外掛的髮絲模組。
+- **charbaby** 只引入 MIT 的幾何擬合，其他模型權重請另查[個別條款](https://github.com/directed-games/charbaby/blob/cc93f6225e5e929a9e40f76e92c49c9fb28e04a9/LICENSES.md)。**Handcraft** 的手勢使用專案的 [MIT 授權](https://github.com/kevintngo/handcraft/blob/af2c578e6489afe88bf5dcc092a5da5cac11be68/LICENSE)，並保留 NOTICE。這是動畫庫，和前面使用的真人手指動捕來源不同。
+
+MIT 允許商用與修改。散布程式副本或重要部分時，保留[著作權和完整授權聲明](kanpai/blender/anime/casting/quest/lab/NOTICES.md)。單獨發行自有角色渲染的影片，這些 MIT 授權沒有要求公開程式或在片尾署名。音樂、外部角色與素材要分別取得所需權利。
 
 ## 資源可以怎麼重用
 

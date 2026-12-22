@@ -23,7 +23,10 @@ def targets(revision):
 
 def check():
     current = targets("")
-    names = {"README.md", "VERSIONS.md", "guide.md", "BUILD.md", "SOURCES.md", "POSING.md", "STAGE.md"}
+    names = {
+        "README.md", "VERSIONS.md", "guide.md", "BUILD.md", "SOURCES.md",
+        "POSING.md", "STAGE.md", "NOTICES.md",
+    }
     readmes = sorted(f for f in current if PurePosixPath(f).name in names)
     errors, links = [], 0
     for f in readmes:

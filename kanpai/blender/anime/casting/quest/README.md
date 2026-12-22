@@ -2,6 +2,10 @@
 
 以 [25 fps 有聲剪輯](../../../../results/gpt-image/mv/camera.txt) 的第一格為零，終點為下一鏡的第一格。全曲 197.60 秒，4,940 格。新場景以公尺建模，Blender Cycles 原生 1280 × 720 算圖。重用 [Casting](../README.md) 已驗證的 11、19、28d、30b 四段，共 523 格。其餘 32 鏡需另拍 4,417 格。原圖用於查構圖與氛圍。
 
+## 雙人招手試拍
+
+[第 03 鏡的兩個近景](lab/README.md)另接了 Humanoit 的眼神、charbaby 的衣服輪廓修正、Mesh2Hair 的細髮，以及 Handcraft 的手指動作。可以看[六人輪廓和髮絲圖](lab/fit.jpg)、[逐格檢查數據](lab/results.json)和[適用的授權條款](lab/NOTICES.md)。全曲的同一處保留原來五人替主角留座位的構圖。
+
 ## 排程與驗收
 
 | 目標 | 主要工作 | 驗收依據 |

@@ -1,0 +1,50 @@
+[
+  {
+    "repository": "azakhary/humanoit",
+    "commit": "ab8ca9cfab35c1709d89a0311c297e76a0df8811",
+    "files": {
+      "LICENSE": "9383f48cce69ddbcb58f54a24a61bb4b6a9602b239a4b60c7ef98a276a7b7a5e",
+      "LICENSES.md": "964dee37bb68d0cc9de6f3bf456d737b585a495cf2244827b1d0dd29ce8b2039",
+      "src/portrait/eye-motion.js": "dc4f35489b66b0df843a4dc82b5eea4efda61657c67215f25fe11a698ce2de2c",
+      "src/portrait/surface.js": "ad7e1bb064a5da9b2e243c92dde4ec4d692376465a14ae0b5832c1083ecf43ca"
+    }
+  },
+  {
+    "repository": "directed-games/charbaby",
+    "commit": "cc93f6225e5e929a9e40f76e92c49c9fb28e04a9",
+    "files": {
+      "LICENSE": "32d86da288d1125e281b9fda516734a3b05ed1b9753e54084bb7f15e58f7f112",
+      "LICENSES.md": "f88802a7d3bb9ec6e65a869041e9b215c8afeaa38ce743bb86458af4628b73b0",
+      "src/charbaby/fit3d/body_fit.py": "8071962ae2186bb11692b4f65f2238e59a38150f9a57686331c6caf9c5bc5a53"
+    }
+  },
+  {
+    "repository": "vibegameengine/mesh-2-hair",
+    "commit": "c60789fc63832fad98aeb936698229a21e87273e",
+    "files": {
+      "LICENSE": "f68857e647ffc95b4021aab2d3c7e81256972418807d2ddc4dd732c069b8ce06",
+      "packages/plugin-mesh2hair/src/mesh2hair/strandFrameMath.ts": "a13e5952fd71dd839d43405fa86677dc057ae5f83748ccb97e88ef8c3ab24697",
+      "packages/plugin-mesh2hair/src/mesh2hair/presets.ts": "0dc11c745e5de632d67aa4617b9a40b734333c5e65df83b1372948fce5ee82c4",
+      "packages/plugin-mesh2hair/src/mesh2hair/types.ts": "6a14861241c4880d92373bdb4b1f273e2432f226bac2cafb0af874adbe81b958",
+      "packages/plugin-mesh2hair/src/mesh2hair/stages/1_surfaceExtractor.ts": "17451ade139f902ad2ee6133603d245ecb51e09fe106328e893ab671616d0ccc",
+      "packages/plugin-mesh2hair/src/mesh2hair/stages/2_flowFieldSolver.ts": "66332acc7b9b2490ce848fa3b2bebf106abc496f00a3dcb9c6d5396db103089a",
+      "packages/plugin-mesh2hair/src/mesh2hair/stages/3_regionSegmenter.ts": "32b998c43e2dce2eee0548b2f336ecd36e2f7a3ebb0f6ac544d880d8bd459d28",
+      "packages/plugin-mesh2hair/src/mesh2hair/stages/3a_semanticClassifier.ts": "1464b396e31bac72cce3cd07a93f295278384207b5c2d404b7a1f5208c517316",
+      "packages/plugin-mesh2hair/src/mesh2hair/stages/3b_macroLockAnalyzer.ts": "afaeb537c48fd01fcbcc91f7129cf3baa8df4f48e910e318f1c166cadef76494",
+      "packages/plugin-mesh2hair/src/mesh2hair/stages/4_strandTracer.ts": "3536256e8afa90fc71d0f881f46502412989d76556a176402e48d5f595ef50d7",
+      "packages/plugin-mesh2hair/src/mesh2hair/stages/4b_interiorCleanup.ts": "9cdedcf2b1517b0b4e15c15f9e9952779f0367d44807f40751531f8ac628c0a0",
+      "packages/plugin-mesh2hair/src/mesh2hair/stages/4c_facialHairModel.ts": "f13d5f486a7558b1c09a3ea4b275230dd4103e65d9dd058b79022ba19d2ecce1"
+    }
+  },
+  {
+    "repository": "kevintngo/handcraft",
+    "commit": "af2c578e6489afe88bf5dcc092a5da5cac11be68",
+    "files": {
+      "LICENSE": "1e6715c67bb5ccf2e0e5d28ed8f1d2877ab07d1fe1ce365f55a698c211521e11",
+      "NOTICE": "e98394f31244016764173c52fd27867d884e6a22e7d11bfa92f4970137937484",
+      "library/bindings.json": "76c1328ff6c065acff273ef82dfefe9a0359480a149b9202245b2e43bf5bf24f",
+      "library/catalog.json": "fde4720fff9b3dd937f0702ebabb0c2e6115a7c4b0e2b136fafac6ff898cf24a",
+      "library/hands.glb": "def547a76b6e7d81ea7b1f3398cc8ddcebcc2723f71b480d3b2833252cd6893a"
+    }
+  }
+]

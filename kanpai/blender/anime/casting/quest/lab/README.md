@@ -1,0 +1,68 @@
+# 「這邊！」雙人招手試拍
+
+把[第 03 鏡](../../../../../results/gpt-image/frames/03.png)改拍成兩個近景。短髮同事先認出進門的人，馬尾同事稍晚才跟著笑。第 49 格換鏡，兩人笑到閉眼的時間分別在第 36 和 61 格。兩段合計 102 格，沿用原曲裡同一個 4.08 秒區間。
+
+這條試拍流程與[全曲](../README.md)分開。全曲保留五人替主角留座位的遠景和桌上酒杯的特寫。以下四套工具都讀取原有角色、動作或設定圖。三視圖和動作庫用於比對與解算，畫面由 Blender Cycles 重新渲染。
+
+[![六人靜止上半身與設定稿的重疊區域與新增髮絲](fit.jpg)](fit.jpg)
+
+## 四個專案如何接上同一個角色
+
+| 來源 | 實際用到的部分 | 保留的原始資料 |
+|---|---|---|
+| [Humanoit](https://github.com/azakhary/humanoit) | [眼球移動和眨眼](groom.mjs)共用雙眼時鐘。眼皮閉合時減弱眼球移動，跟著笑聲抬起臉頰與嘴角。[演出](audition.py)把兩人的眨眼錯開 | 原有的臉部拓撲、鼻唇、視線目標和表情控制器 |
+| [charbaby](https://github.com/directed-games/charbaby) | [body_fit](contours.py)以設定稿的正、側面投影求上半身形變。套用到[皮膚、衣物、內襯與紙樣](field.py)，再解布料 | 肩、肘、腕、髖固定，形變上限 9 毫米。沒有把照片上傳給外部服務 |
+| [Mesh2Hair](https://github.com/vibegameengine/mesh-2-hair) | 由雕好的髮束擷取曲面、估流向、分區、追蹤髮絲。[重新綁定](roots.py)先核對長度和生長方向，再將曲線的方位與離面距離轉到可動的髮束 | 原有髮型輪廓、髮根與[髮絲求解器](../../wisp.py)。不把所有候選線直接鋪上頭皮 |
+| [Handcraft](https://github.com/kevintngo/handcraft) | [解析 GLB](fingers.py)並球面插值到每秒 25 格，雙手各取 15 個指節。此次用 Wave 的右手給短髮、左手給馬尾 | 肩肘、手腕與指根位置、每人的骨長。只讓空手疊加動作，握杯的手繼續用接觸約束 |
+
+## 量測範圍
+
+[六人結果](results.json)記錄了每人的三個角度、眼神樣本、手指及髮絲的實際數值。上半身重疊率是靜止姿勢中模型與設定稿投影交集面積除以聯集面積（IoU）。設定圖遮住衣物的頭髮也可能落在遮罩內。這個指標無法評分五官、表情或動作。
+
+- 先保留背面檢查。後輩與前輩的第一次測試讓背面略差，重新用三面解算，與原解各取一半。六個人的 18 個投影重疊率都沒有降低。這兩人的背面參與第二輪擬合，不能再當作獨立驗證資料。
+- 六人共追出 21,374 條候選線，選用 3,601 條。右圖投影以取樣髮束示意，渲染則使用原始細分曲面。只在試拍兩人的動畫中驗證動態碰撞。
+- 64 組手勢、每組左右兩手、六套手型合計 768 次骨長檢查。動作庫來源是 60 fps 的手部動畫，沒有將全部動作當作真人動捕。只有 Wave 另做逐格表面檢查。
+- [揮手檢查](inspect_wave.py)在兩個角色各 102 格的骨架與細分網格上量測。每隻揮動的手有 15 節發生變化，手腕位置保持不動。檢查手臂自相交、左右臂交會，以及攝影機到兩個瞳孔的連線是否被手臂遮住。最後採用前 48 格短髮與後 54 格馬尾。
+
+## 重建
+
+先依 [Casting 環境](../../BUILD.md#環境)及 [Quest 動作準備](../README.md#角色動作與檢查)產生 `$work/motion`，在本目錄執行下列指令。使用可寫的獨立絕對路徑。沿用 Casting 的 Python，另備 Node.js 24.22 和 npm。OpenCV 供輪廓擬合使用，與 Blender 自帶的 NumPy 隔離。
+
+```bash
+cache="$work/upstream"
+study="$work/portrait"
+mkdir -p "$cache" "$study"
+python3 sources.py "$cache" --fetch
+python3 sources.py "$cache"
+npm install --prefix "$cache" --ignore-scripts --no-audit --no-fund --no-save --package-lock=false three@0.180.0
+python3 -m venv "$study/fit-venv"
+"$study/fit-venv/bin/python" -m pip install numpy==2.2.6 scipy==1.17.0 Pillow==13.0.0 opencv-python-headless==4.12.0.88
+
+actors=(Bob Pony Lead Junior Senior Host)
+blender -b --factory-startup -t 4 --python-exit-code 1 -P sample.py -- "$study"
+node groom.mjs "$cache" "$study" "${actors[@]}"
+python3 roots.py "$study"/{Bob,Pony,Lead,Junior,Senior,Host}
+"$study/fit-venv/bin/python" contours.py "$cache" "$study"
+python3 fingers.py "$cache" "$study"
+blender -b --factory-startup -t 4 --python-exit-code 1 -P inspect_wave.py -- "$work" "$study" "$study/wave.json"
+blender -b --factory-startup -t 4 --python-exit-code 1 -P inspect_costume.py -- "$work" "$study" "$study/costume.json"
+python3 report.py "$cache" "$study" "$study/results.json"
+python3 layout.py "$study" "$study/results.json" "$study/fit.jpg"
+python3 -m unittest -v test_adapters
+```
+
+`sources.py --fetch` 只下載 [24 份指定檔案](upstream.json)，每份都核對 SHA-256。已下載的檔案若有變動會停止。快取在 Git 之外，原始 GLB、上游程式、瀏覽器編輯器與第三方人物素材都未納入這個目錄。請閱讀[授權聲明](NOTICES.md)，各專案其他素材的授權可能不同。
+
+## 拍攝與剪輯
+
+將 `--span 1 48` 改為 `--frames 23 36 45` 並換一個輸出資料夾，可先拍三格。加 `--base` 可保持同一機位、取樣與照明，關閉四個新模組拍攝對照圖。兩份畫面都會執行原本的布料與髮絲模擬。草稿可用 `--draft` 跳過動態求解。
+
+```bash
+blender -b --factory-startup -t 4 --python-exit-code 1 -P audition.py -- \
+  "$work" "$study" "$study/takes/Bob" --who Bob --span 1 48 --samples 16
+blender -b --factory-startup -t 4 --python-exit-code 1 -P audition.py -- \
+  "$work" "$study" "$study/takes/Pony" --who Pony --span 49 102 --samples 16
+python3 cut.py "$study/takes" "$study/welcome.mp4"
+```
+
+[剪輯程式](cut.py)逐格核對角色、序號、解析度、取樣、檔案雜湊與髮絲報告。畫面必須通過全曲的分段檢查，無法把草稿、對照組或低解析度畫面混進成片。

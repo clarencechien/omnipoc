@@ -1,0 +1,345 @@
+{
+  "handcraft": {
+    "actions": 64,
+    "actors": [
+      "Bob",
+      "Pony",
+      "Lead",
+      "Junior",
+      "Senior",
+      "Host"
+    ],
+    "source_fps": 60,
+    "fps": 25,
+    "hand_tracks": 128,
+    "max_segment_drift_m": 1.9622907743155338e-09,
+    "fittings": 768,
+    "wave": {
+      "frames": 65,
+      "source_frames": 155,
+      "events": [
+        [
+          11,
+          "Raise"
+        ],
+        [
+          18,
+          "First arc"
+        ],
+        [
+          35,
+          "Return"
+        ],
+        [
+          52,
+          "Lower"
+        ]
+      ]
+    }
+  },
+  "actors": {
+    "Bob": {
+      "humanoit": {
+        "fps": 25,
+        "samples": 125,
+        "closed_at": [
+          47,
+          48,
+          49
+        ]
+      },
+      "charbaby": {
+        "actor": "Bob",
+        "vertices": 30013,
+        "upper_body_iou": {
+          "front": [
+            0.950766,
+            0.957535
+          ],
+          "profile": [
+            0.853209,
+            0.895218
+          ],
+          "back": [
+            0.951893,
+            0.953487
+          ]
+        },
+        "views_used": 2,
+        "passes_all": true,
+        "max_shift_mm": 9.0,
+        "max_anchor_shift_mm": 0.0
+      },
+      "mesh2hair": {
+        "traced": 3631,
+        "length_pass": 1875,
+        "bound": 469,
+        "active_locks": 166,
+        "input_locks": 241
+      }
+    },
+    "Pony": {
+      "humanoit": {
+        "fps": 25,
+        "samples": 125,
+        "closed_at": [
+          52,
+          53,
+          54
+        ]
+      },
+      "charbaby": {
+        "actor": "Pony",
+        "vertices": 32210,
+        "upper_body_iou": {
+          "front": [
+            0.938107,
+            0.941547
+          ],
+          "profile": [
+            0.767095,
+            0.791034
+          ],
+          "back": [
+            0.942324,
+            0.946892
+          ]
+        },
+        "views_used": 2,
+        "passes_all": true,
+        "max_shift_mm": 8.984,
+        "max_anchor_shift_mm": 0.0
+      },
+      "mesh2hair": {
+        "traced": 3493,
+        "length_pass": 1796,
+        "bound": 387,
+        "active_locks": 128,
+        "input_locks": 197
+      }
+    },
+    "Lead": {
+      "humanoit": {
+        "fps": 25,
+        "samples": 125,
+        "closed_at": [
+          61,
+          62
+        ]
+      },
+      "charbaby": {
+        "actor": "Lead",
+        "vertices": 56366,
+        "upper_body_iou": {
+          "front": [
+            0.949286,
+            0.951222
+          ],
+          "profile": [
+            0.893185,
+            0.929532
+          ],
+          "back": [
+            0.945313,
+            0.949381
+          ]
+        },
+        "views_used": 2,
+        "passes_all": true,
+        "max_shift_mm": 9.0,
+        "max_anchor_shift_mm": 0.0
+      },
+      "mesh2hair": {
+        "traced": 3568,
+        "length_pass": 1841,
+        "bound": 680,
+        "active_locks": 206,
+        "input_locks": 260
+      }
+    },
+    "Junior": {
+      "humanoit": {
+        "fps": 25,
+        "samples": 125,
+        "closed_at": [
+          50,
+          51
+        ]
+      },
+      "charbaby": {
+        "actor": "Junior",
+        "vertices": 51484,
+        "upper_body_iou": {
+          "front": [
+            0.973254,
+            0.973377
+          ],
+          "profile": [
+            0.802442,
+            0.846915
+          ],
+          "back": [
+            0.948323,
+            0.949867
+          ]
+        },
+        "views_used": 3,
+        "three_view_share": 0.5,
+        "passes_all": true,
+        "max_shift_mm": 9.0,
+        "max_anchor_shift_mm": 0.0,
+        "two_view_trial": {
+          "front": [
+            0.973254,
+            0.973789
+          ],
+          "profile": [
+            0.802442,
+            0.84757
+          ],
+          "back": [
+            0.948323,
+            0.948203
+          ]
+        }
+      },
+      "mesh2hair": {
+        "traced": 3501,
+        "length_pass": 1886,
+        "bound": 786,
+        "active_locks": 271,
+        "input_locks": 331
+      }
+    },
+    "Senior": {
+      "humanoit": {
+        "fps": 25,
+        "samples": 125,
+        "closed_at": [
+          58,
+          59
+        ]
+      },
+      "charbaby": {
+        "actor": "Senior",
+        "vertices": 62796,
+        "upper_body_iou": {
+          "front": [
+            0.952327,
+            0.953746
+          ],
+          "profile": [
+            0.948992,
+            0.960622
+          ],
+          "back": [
+            0.947456,
+            0.947514
+          ]
+        },
+        "views_used": 3,
+        "three_view_share": 0.5,
+        "passes_all": true,
+        "max_shift_mm": 8.358,
+        "max_anchor_shift_mm": 0.0,
+        "two_view_trial": {
+          "front": [
+            0.952327,
+            0.954674
+          ],
+          "profile": [
+            0.948992,
+            0.962669
+          ],
+          "back": [
+            0.947456,
+            0.94486
+          ]
+        }
+      },
+      "mesh2hair": {
+        "traced": 3597,
+        "length_pass": 2142,
+        "bound": 548,
+        "active_locks": 125,
+        "input_locks": 133
+      }
+    },
+    "Host": {
+      "humanoit": {
+        "fps": 25,
+        "samples": 125,
+        "closed_at": [
+          51,
+          52,
+          53
+        ]
+      },
+      "charbaby": {
+        "actor": "Host",
+        "vertices": 43137,
+        "upper_body_iou": {
+          "front": [
+            0.92941,
+            0.937923
+          ],
+          "profile": [
+            0.882233,
+            0.90385
+          ],
+          "back": [
+            0.929184,
+            0.936047
+          ]
+        },
+        "views_used": 2,
+        "passes_all": true,
+        "max_shift_mm": 9.0,
+        "max_anchor_shift_mm": 0.0
+      },
+      "mesh2hair": {
+        "traced": 3584,
+        "length_pass": 1801,
+        "bound": 731,
+        "active_locks": 285,
+        "input_locks": 433
+      }
+    }
+  },
+  "gesture": {
+    "Bob": {
+      "added_blink": 36,
+      "action": "Wave",
+      "side": "r",
+      "wrist_delta_mm": 0.0,
+      "frames": 102,
+      "changed_bones": 15,
+      "peak_joint_shift_mm": 44.056,
+      "join_error_mm": 0.0,
+      "peak_finger": {
+        "bone": "Finger.5.3.R",
+        "degrees": 11.502,
+        "ending_at": 11
+      },
+      "events": [],
+      "arms_block_eye": []
+    },
+    "Pony": {
+      "added_blink": 61,
+      "action": "Wave",
+      "side": "l",
+      "wrist_delta_mm": 0.0,
+      "frames": 102,
+      "changed_bones": 15,
+      "peak_joint_shift_mm": 44.097,
+      "join_error_mm": 0.0,
+      "peak_finger": {
+        "bone": "Finger.5.3.L",
+        "degrees": 9.637,
+        "ending_at": 38
+      },
+      "events": [],
+      "arms_block_eye": []
+    }
+  }
+}

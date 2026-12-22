@@ -1,0 +1,26 @@
+{
+  "28b": {
+    "frames": 116,
+    "watch_meshes": 7,
+    "watch_vs_arms_and_sleeves": 8120,
+    "left_vs_right": 2900,
+    "arm_self_checks": 232,
+    "closest_gap_upper_bound_mm": [
+      0.5595,
+      0.6105
+    ],
+    "intersections": []
+  },
+  "12": {
+    "frames": 117,
+    "watch_meshes": 7,
+    "watch_vs_arms_and_sleeves": 8190,
+    "left_vs_right": 2925,
+    "arm_self_checks": 234,
+    "closest_gap_upper_bound_mm": [
+      0.5619,
+      0.6043
+    ],
+    "intersections": []
+  }
+}

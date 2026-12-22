@@ -159,7 +159,7 @@ def spectacles(a):
     return [o for o in a.rig.children_recursive if o.name.startswith(names)]
 
 
-def turn_cuff(a,weight):
+def turn_cuff(a,weight,distance=.0372):
     """Compress the lower sleeve, its lining, cuff, seam and buttons in rest space.
 
     Adjacent rings bunch into three folds. The animated shape is applied
@@ -189,7 +189,7 @@ def turn_cuff(a,weight):
         wave=np.sin(192.*along+.713*np.sin(d[:,0]*42.))
         gather=smooth((along-.035)/.045)*influence
         fold=gather*(.0049+.0041*wave)
-        pushed=v+unit(d)*fold[:,None]-f*(.0372*influence-.0021*gather*wave)[:,None]
+        pushed=v+unit(d)*fold[:,None]-f*(distance*influence-.0021*gather*wave)[:,None]
         ob.shape_key_add(name='Cuff at rest',from_mix=False)
         key=ob.shape_key_add(name='Gather',from_mix=False)
         key.data.foreach_set('co',np.asarray(pushed,'f').ravel())

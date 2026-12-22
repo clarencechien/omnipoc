@@ -396,7 +396,7 @@ def till(w, name):
         here[:, 1] -= 0.13 * np.sin(me * pi)
         axis = unit(vec(0.134 + 0.846 * me, -0.893 + 1.27 * me, -0.41 + 0.419 * me))
         number_one(
-            t, -1, here, axis, me, [-0.719, 0.223, -0.633], 17.1 * me, 12.5 * me, self_point=True
+            t, -1, here, axis, me, [-0.719, 0.223, -0.633], 17.1 * me, 12.5 * me, relaxed=True
         )
         # Let the other hand hover outside the jacket as the torso recoils.
         sh = t.at("Arm.L")

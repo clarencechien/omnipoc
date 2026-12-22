@@ -86,16 +86,16 @@ def delegate(w):
     return t
 
 
-def number_one(t,s,reach,dir_,weight=1.,pole=None,twist=0.,roll=0.,*,self_point=False):
+def number_one(t,s,reach,dir_,weight=1.,pole=None,twist=0.,roll=0.,*,relaxed=False):
     """Curl three fingers sequentially around the thumb, leaving a readable index."""
     u=t.u
     h=Hand(t.who,s,'order',t.F).perform(gesture=True)
     w=np.broadcast_to(weight,(t.F,))
-    # At the till the thumb rests beside the middle finger as the actor
-    # points back at himself, with a softer bend at the last two joints.
-    thumb_x=(.932,.92,.72) if self_point else (.72,.51,.331)
-    thumb_z=(.592,-.132,-.411) if self_point else (.622,-.381,-.851)
-    curl=(37.,97.,147.) if self_point else (41.,105.,164.)
+    # At the till and while checking the time, keep the thumb beside
+    # the middle finger, with a softer bend at the last two joints.
+    thumb_x=(.932,.92,.72) if relaxed else (.72,.51,.331)
+    thumb_z=(.592,-.132,-.411) if relaxed else (.622,-.381,-.851)
+    curl=(37.,97.,147.) if relaxed else (41.,105.,164.)
     for d in range(5):
         path=h.paths[:,d]
         before=np.diff(path.copy(),axis=1)

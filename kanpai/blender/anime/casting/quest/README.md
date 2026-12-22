@@ -256,3 +256,17 @@ blender -b --factory-startup --python-exit-code 1 -P inspect_till.py -- "$work" 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P inspect_service.py -- "$work" "$work/service.json"
 ```
+
+### 再來一杯與末班車的時間
+
+[![看錶到舉手點餐、錶面特寫與指錶動作的六格試拍](watch.jpg)](watch.jpg)
+
+第 12 鏡的錶面停在 23 時 51 分。第 28b 鏡顯示 23 時 58 分，第 28 到 53 格切到錶面特寫。秒針繞軸掃過，鏡頭沿著手臂短距離移動。原先錶帶跟著腕骨走，抬起手掌時皮帶穿進拇指根部。再看錶時，右手食指還會撞進左手。
+
+[抬腕動作](celebrate.py)把錶帶的中心往前臂移，抬起右手時兩手分開。[錶殼和錶帶](party.py)各自跟著手腕轉。錶殼保持固定形狀，錶帶每格取 9 個截面，每一圈用 80 條射線量出變形後的手腕輪廓。皮帶內側按各角度最寬的截面彎曲，外側在錶耳處加厚，兩道縫線跟著彎曲。[衣袖](stage.py)把袖口、內襯和鈕釦一起往肘部推，讓出錶冠轉動的空間。
+
+[看錶檢查](inspect_watch.py)逐格比對主角兩臂和兩側衣袖，另查非相鄰的手臂三角形。[233 格結果](watch.json)包含 16,310 組手錶與衣袖或皮膚、5,825 組左右兩側的表面比對，以及 466 次單臂自相交檢查，均未檢出相交。每格從皮帶頂點找最近的皮膚三角形，最短距離的上界都小於 0.62 毫米。這項取樣可檢出手錶整體懸空，無法推算整圈貼合壓力。
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P inspect_watch.py -- "$work" "$work/watch.json"
+```

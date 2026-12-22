@@ -126,7 +126,6 @@ class Party:
             self.mugs = [(-0.421, 0.243, 3.0), (0.426, 0.227, 0.11), (-0.012, 0.332, 0.11)]
         elif shot in ("12", "28b"):
             lead = cast.encore(work, shot)
-            wristwatch(self.drivers, lead)
             self.mugs = [(-0.452, 0.213, 3.11), (0.457, 0.241, -0.03)]
         elif shot in ("13", "28c"):
             lead = cast.sip(work, shot)
@@ -143,7 +142,7 @@ class Party:
             lead, detail=1.0 if drink or shot in ("12", "28b") else 0.916, drinks=drink
         )
         if shot in ("12", "28b"):
-            turn_cuff(hero, np.full(lead.F, 0.408))
+            self.effects.append(wristwatch(self.drivers, lead, hero))
         if drink:
             drawdown(hero)
         for name in group:
@@ -273,13 +272,18 @@ class Party:
             if shot == "28b" and 28 <= i <= 53:
                 m = self.lead.watch[i - 1]
                 z = m[:3, 2]
-                focus = m[:3, 3] + 0.045 * z
+                focus = m[:3, 3] + 0.0427 * z
+                # Track the dial with a short arc so the highlight travels
+                # across the crystal even during the held wrist pose.
+                v = (i - 28) / 25
+                aim = focus + (0.004 - 0.007 * v) * m[:3, 0]
                 pos = focus + 0.377 * z + np.array([-0.071, -0.091, 0.0])
-                point_camera(cam, pos, focus, 74.21, 7.32, focus)
+                pos += (0.027 - 0.081 * v) * m[:3, 0] + (0.008 + 0.009 * v) * m[:3, 1]
+                point_camera(cam, pos, aim, 85.6 + 3.4 * v, 7.32, focus)
                 # Keep the optical axis on the face of the watch while
                 # rolling with the lower arm, clear of the wearer's hair.
                 cam.data.clip_start = 0.144
-                axis = unit(pos - focus)
+                axis = unit(pos - aim)
                 y = unit(np.cross(axis, m[:3, 0]))
                 basis = np.stack((np.cross(y, axis), y, axis), -1)
                 cam.rotation_quaternion = Matrix(basis.tolist()).to_quaternion()
@@ -321,8 +325,89 @@ class Party:
         self.players.close()
 
 
-def wristwatch(drivers, t):
-    root = blank("23:51 | kinetic wristwatch")
+def leather(drivers, t, arm, band, thread):
+    """Follow the evaluated wrist, including the stitches on both rolled edges."""
+    root = blank("Fitted wrist strap")
+    drivers.append((root, t.watch))
+    for m in arm.modifiers:
+        if m.type == "SUBSURF":
+            m.levels = m.render_levels
+    # Open-ended shell. Never cap the passage occupied by the forearm.
+    p = Parts()
+    p.local((0, 0, 0), yr(pi / 2))
+    p.lathe(
+        band,
+        [
+            (-0.0106, 0.03),
+            (-0.0106, 0.0326),
+            (-0.0099, 0.0334),
+            (0.0099, 0.0334),
+            (0.0106, 0.0326),
+            (0.0106, 0.03),
+            (-0.0106, 0.03),
+        ],
+        n=80,
+        cap=False,
+    )
+    for x in [0.0084, -0.0084]:
+        for a in np.arange(0, tau, tau / 40):
+            b = a + tau * 0.0158
+            p.rod(
+                thread,
+                [0.0334 * cos(a), 0.0334 * sin(a), x],
+                [0.0334 * cos(b), 0.0334 * sin(b), x],
+                0.00032,
+                5,
+            )
+    parts = []
+    for ob in p.bake("Buckle strap", root):
+        v = np.empty((len(ob.data.vertices), 3), "f")
+        ob.data.vertices.foreach_get("co", v.ravel())
+        r = np.linalg.norm(v[:, 1:], axis=1)
+        theta = np.arctan2(v[:, 2], v[:, 1])
+        parts.append((ob, v, r, theta))
+    angles = np.linspace(0, tau, 80, endpoint=False)
+    normals = [Vector((0, cos(a), sin(a))) for a in angles]
+    cross_sections = [Vector((x, 0, 0)) for x in np.linspace(-0.01075, 0.01075, 9)]
+
+    def fit(i, u):
+        # Work in arm space so ray tests also work on a translated rig.
+        g = bpy.context.evaluated_depsgraph_get()
+        skin = arm.evaluated_get(g)
+        m = skin.matrix_world.inverted() @ Matrix(t.watch[i - 1].tolist())
+        starts = [m @ v for v in cross_sections]
+        support = []
+        for normal in normals:
+            d = m.to_3x3() @ normal
+            radius = 0.0
+            for origin in starts:
+                hit, pos, _, _ = skin.ray_cast(origin, d, distance=0.08)
+                if not hit:
+                    raise ValueError(("Watch centre outside wrist", t.shot, i))
+                radius = max(radius, (pos - origin).length / d.length)
+            support.append(radius)
+        # Use the widest of the nine sections along each ray. The
+        # strap bends around the arm and a raised saddle seats the case.
+        inner = np.asarray(support) + 0.00065
+        smooth_r = (np.roll(inner, 1) + 2 * inner + np.roll(inner, -1)) * 0.25
+        inner = np.maximum(inner, smooth_r)
+        for ob, rest, r, theta in parts:
+            inside = np.interp(theta, angles, inner, period=tau)
+            # Padded ends taper from the two spring bars into the strap.
+            bridge = 0.0316 + 0.014 * (1 - np.sin(theta)) - 0.019 * (1 - np.sin(theta)) ** 2
+            outer = np.maximum(inside + 0.0034, bridge)
+            radius = inside + (r - 0.03) * (outer - inside) / 0.0034
+            v = rest.copy()
+            v[:, 1:] *= (radius / r)[:, None]
+            setco(ob.data.vertices, v)
+            ob.data.update()
+
+    return fit
+
+
+def wristwatch(drivers, t, actor):
+    turn_cuff(actor, np.ones(t.F), distance=0.058)
+    root = blank("23:51" if t.shot == "12" else "23:58")
     # The base is aligned to the ulna. Local +Z is the normal of the dial.
     band = surface("Calfskin | strap", "392421", 0.432, amp=0.000173, scale=48)
     steel = mat("Brushed case", "ece6cc", 0.231, 0.54, metal=0.831)
@@ -330,32 +415,8 @@ def wristwatch(drivers, t):
     edge = mat("Rose gold", "dda156", 0.191, 0.54, metal=0.734)
     light = lit("Enamel", "feefc8", 0.524)
     ruby = mat("Seconds", "ed4938", 0.213, 0.485, metal=0.514, emit=0.071)
+    fit = leather(drivers, t, actor.surfaces["Arm.L"], band, edge)
     p = Parts()
-    p.local((0, 0, 0), yr(pi / 2))
-    p.lathe(
-        band,
-        [
-            (-0.015, 0.031),
-            (-0.015, 0.035),
-            (-0.014, 0.0361),
-            (0.014, 0.0361),
-            (0.015, 0.035),
-            (0.015, 0.031),
-            (-0.015, 0.031),
-        ],
-        n=51,
-    )
-    for a in [0.012, -0.012]:
-        z = np.linspace(0, 2 * pi, 96)
-        for i in range(0, len(z) - 1, 2):
-            p.rod(
-                edge,
-                [0.0361 * cos(z[i]), 0.0361 * sin(z[i]), a],
-                [0.0361 * cos(z[i + 1]), 0.0361 * sin(z[i + 1]), a],
-                0.00039,
-                5,
-            )
-    p.local()
     p.lathe(
         steel,
         [
@@ -369,11 +430,24 @@ def wristwatch(drivers, t):
         n=79,
     )
     p.ring(edge, (0.0, 0.0, 0.0456), 0.0294, 0.00136, 72)
+    # The paired horns support the case on the band. Each spring bar
+    # passes through a padded leather end, under the brushed shoulders.
+    for sign in (-1.0, 1.0):
+        y = sign * 0.0324
+        p.rod(steel, (-0.015, y, 0.0213), (0.015, y, 0.0213), 0.0015, 12)
+        for x in (-0.0146, 0.0146):
+            p.rod(steel, (x, sign * 0.0254, 0.0384), (x, y, 0.0213), [0.003, 0.0022], 16)
+            p.oval(edge, (x, y, 0.0213), (0.00243, 0.00236, 0.00236))
     p.lathe(dark, [(0.0451, 0.028), (0.0461, 0.0286)], n=78)
+    p.ring(edge, (0.0, 0.0, 0.04617), 0.0193, 0.000114, 84)
     for i in range(60):
         a = i * tau / 60
         r = 0.0237 if i % 5 == 0 else 0.0257
         p.local((r * sin(a), r * cos(a), 0.0463), zr(-a))
+        if i == 0:
+            for x in (-0.00132, 0.00132):
+                p.box(light, (x, 0.0, 0.0), (0.00158, 0.00641, 0.00046))
+            continue
         p.box(
             light if i % 5 == 0 else edge,
             (0.0, 0.0, 0.0),
@@ -396,8 +470,12 @@ def wristwatch(drivers, t):
     p.bake("Seconds", tick)
     from joints import rigid
 
-    drivers.append((root, t.watch))
-    drivers.append((tick, t.watch @ rigid(zr(-0.10472 * (24 + t.t)), [0.0, 0.0, 0.0])))
+    case = t.watch.copy()
+    case[:, :3, 3] += 0.0058 * t.watch[:, :3, 2]
+    case[:, :3, :3] *= 0.80
+    drivers.append((root, case))
+    drivers.append((tick, case @ rigid(zr(-tau * (24 + t.t) / 60), [0.0, 0.0, 0.0])))
+    return fit
 
 
 def drawdown(a):

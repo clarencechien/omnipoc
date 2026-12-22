@@ -637,8 +637,10 @@ def encore(w, shot):
         look_up=-0.123 - 0.374 * time + 0.22 * smile,
         asym=0.223 * dip,
     )
+    # In the reprise both hands are up at the same time. Bring the
+    # watch toward its own elbow as the other index rises to point at it.
     target = vec(
-        0.194 - 0.16 * time,
+        0.194 - 0.16 * time + (0.036 * up * time if second else 0.0),
         -0.284 - 0.053 * time - 0.017 * np.sin(9.0 * u),
         0.842 + 0.187 * time + 0.024 * shrug,
     )
@@ -659,9 +661,11 @@ def encore(w, shot):
     z = unit(vec(0.0, -0.713 + 0.92 * time, 0.859))
     y = unit(np.cross(z, x))
     rot = np.stack((x, y, np.cross(x, y)), -1)
-    t.watch = t.world @ rigid(rot, wrist - 0.0132 * x + 0.0049 * rot[:, :, 2])
+    # Centre the leather on the narrow forearm, clear of the thumb base
+    # even when the wrist bends back to read the dial.
+    t.watch = t.world @ rigid(rot, wrist + 0.022 * x)
     if second:
-        high = vec(-0.133, -0.37, 1.001 + 0.018 * dip)
+        high = vec(-0.17, -0.37, 1.001 + 0.018 * dip)
         out = unit(vec(0.84, -0.12, 0.531 + 0.14 * dip))
     else:
         high = t.at("Arm.R") + vec(
@@ -672,7 +676,17 @@ def encore(w, shot):
     dest = cross(low, high, up)
     dest[:, 1] -= 0.093 * np.sin(pi * up)
     direction = unit(cross(np.broadcast_to([0.2, -0.97, -0.183], out.shape), out, up))
-    number_one(t, -1, dest, direction, up, [-0.651, 0.177, -0.78], 17.0 * up, 13.0 + 31 * up)
+    number_one(
+        t,
+        -1,
+        dest,
+        direction,
+        up,
+        [-0.651, 0.177, -0.78],
+        17.0 * up,
+        13.0 + 31 * up,
+        relaxed=True,
+    )
     t.vocal = 0.879
     return t
 

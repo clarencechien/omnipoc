@@ -97,8 +97,11 @@ def captain(w):
         asym=0.33 * np.sin(8 * u),
     )
     sh = t.at("Arm.R")
+    # Lift the fan before sweeping left. In projection the earlier arc
+    # crossed Junior's eyes for the first beat of his reaction.
+    vertical = pulse(u, 0.012, 0.117, 0.142, 0.242)
     wrist = sh + vec(
-        -0.094 - 0.177 * left + 0.039 * push,
+        -0.094 + 0.071 * vertical - 0.177 * left + 0.039 * push,
         -0.324 - 0.083 * push - 0.037 * left,
         -0.268 + 0.462 * up + 0.027 * np.sin(28 * u),
     )
@@ -107,7 +110,7 @@ def captain(w):
         -1,
         wrist,
         zr(deg(-9 - 17 * left + 12 * push))
-        @ yr(deg(-17 - 20 * left + 12 * push))
+        @ yr(deg(-17 + 15.8 * vertical - 20 * left + 12 * push))
         @ xr(deg(9.0 - 16 * up + 13 * push)),
         [-0.786, 0.25, -0.704],
         28.0,

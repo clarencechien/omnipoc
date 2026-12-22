@@ -147,3 +147,17 @@ python3 portable.py kanpai-quest-3d.mp4 "$work/kanpai-quest-3d-small.mp4"
 ```
 
 程式會尋找原版旁的同名 JSON，請保留兩個檔案。下載版和它的檢查紀錄需要使用尚未存在的檔名。
+
+## 重拍單一分段
+
+第 09 鏡原先揮扇時，扇面會從左側同事眼前掃過。修改[手腕的抬起時間](celebrate.py)後，可只重拍第 1 到 38 格。原來的 116 格要先完整，重拍使用同一份工作目錄和費用紀錄。下方第一個指令只離線打包。加上 `--render` 會產生 Modal 費用。
+
+```sh
+python3 gpu.py "$work" 09 --starts 1 --retake fan --timeout 1430 --cores 6 --ram 21 --samples 20
+# 重拍的分段交回後，跟原來的第 39 至 116 格接在一起驗片
+python3 pickup.py "$work" 09 fan "$work/fan-review.mp4"
+# 看過接點並決定採用這版後
+python3 pickup.py "$work" 09 fan "$work/fan-review.mp4" --apply
+```
+
+[重拍工具](pickup.py)會在 `retakes/fan/parts` 單獨保存重拍檔案，只有採用後才更新主剪輯。合併前比對試片雜湊和各分段來源，並在 `retakes/fan/previous/09` 留存原片和檢查資料。替換後重新執行 `edit.py` 匯出影片。重拍不會增加總驗收格數。

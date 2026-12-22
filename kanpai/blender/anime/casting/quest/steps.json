@@ -1,0 +1,71 @@
+{
+  "22": {
+    "Lead": {
+      "frames": 117,
+      "minimum_clearance_mm": 0.399,
+      "peak_lower_shoe_gap_mm": 19.872,
+      "frames_with_both_shoes_above_3mm": 22,
+      "adjacent_planted_samples": 131,
+      "planted_motion_p95_mm": 0.224,
+      "peak_planted_motion_mm": 0.357
+    }
+  },
+  "23": {
+    "Lead": {
+      "frames": 116,
+      "minimum_clearance_mm": 0.169,
+      "peak_lower_shoe_gap_mm": 1.664,
+      "frames_with_both_shoes_above_3mm": 0,
+      "adjacent_planted_samples": 149,
+      "planted_motion_p95_mm": 0.211,
+      "peak_planted_motion_mm": 0.755
+    }
+  },
+  "30a": {
+    "Lead": {
+      "frames": 72,
+      "minimum_clearance_mm": 0.289,
+      "peak_lower_shoe_gap_mm": 2.247,
+      "frames_with_both_shoes_above_3mm": 0,
+      "adjacent_planted_samples": 67,
+      "planted_motion_p95_mm": 0.659,
+      "peak_planted_motion_mm": 1.746
+    },
+    "Junior": {
+      "frames": 72,
+      "minimum_clearance_mm": 0.327,
+      "peak_lower_shoe_gap_mm": 2.368,
+      "frames_with_both_shoes_above_3mm": 0,
+      "adjacent_planted_samples": 66,
+      "planted_motion_p95_mm": 0.324,
+      "peak_planted_motion_mm": 1.94
+    },
+    "Senior": {
+      "frames": 72,
+      "minimum_clearance_mm": 0.785,
+      "peak_lower_shoe_gap_mm": 1.435,
+      "frames_with_both_shoes_above_3mm": 0,
+      "adjacent_planted_samples": 67,
+      "planted_motion_p95_mm": 0.756,
+      "peak_planted_motion_mm": 2.387
+    },
+    "Bob": {
+      "frames": 72,
+      "minimum_clearance_mm": 0.423,
+      "peak_lower_shoe_gap_mm": 2.615,
+      "frames_with_both_shoes_above_3mm": 0,
+      "adjacent_planted_samples": 65,
+      "planted_motion_p95_mm": 1.048,
+      "peak_planted_motion_mm": 1.901
+    },
+    "Pony": {
+      "frames": 72,
+      "minimum_clearance_mm": 1.328,
+      "peak_lower_shoe_gap_mm": 2.849,
+      "frames_with_both_shoes_above_3mm": 0,
+      "adjacent_planted_samples": 65,
+      "planted_motion_p95_mm": 0.937,
+      "peak_planted_motion_mm": 1.494
+    }
+  }
+}

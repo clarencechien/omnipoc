@@ -190,3 +190,13 @@ blender -b --factory-startup --python-exit-code 1 -P inspect_coats.py -- "$work"
 blender -b --factory-startup --python-exit-code 1 -P inspect_fives.py -- "$work" "$work/fives.json"
 blender -b --factory-startup --python-exit-code 1 -P inspect_applause.py -- "$work" "$work/applause.json"
 ```
+
+### 末班車、河堤與散場的腳步
+
+第 22 鏡的主角跑到月台邊再彎腰喘氣。原本骨盆下沉時也帶著鞋底往下，會陷進導盲磚。[通勤動作](commute.py)將呼吸的起伏留給身體，從腳跟到鞋尖取接觸輪廓，依月台、導盲磚高度及鞋底傾角重解膝蓋。河堤和雪夜散場的[步伐](gait.py)依兩腳在地面的移動速度，抬起換步較快的腳，讓支撐腳繼續承重。散場時也微調了走位，讓高跟鞋避開門口的排水柵。
+
+[鞋底檢查](inspect_steps.py)量測細分後的鞋跟與鞋底頂點，和石板、柵欄與導盲磚的高度上界比對。相鄰兩格同一隻鞋都距離地面上界不到 3 毫米時，追蹤前一格最低點的頂點，記錄它相對地面的水平位移。[第 22、23、30a 鏡檢查](steps.json)涵蓋 7 段表演共 593 個角色影格。沒有頂點低於高度上界，610 組連續著地取樣的最大位移為 2.387 毫米。月台跑步保留短暫騰空。這項測量只涵蓋鞋底與鞋跟的頂點，沒有逐一求解磚縫和凸點的接觸力。
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P inspect_steps.py -- "$work" "$work/steps.json"
+```

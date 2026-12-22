@@ -50,6 +50,15 @@ def walk(w, shot, who, action=None):
     for sign in [-1, 1]:
         thigh, shin, shoe = [k + side(sign) for k in ("Thigh", "Shin", "Foot")]
         target = donor.at(shoe) * scale + vec(0.0, 0.0, dz - scale * dz0)
+        if who == "Senior" and shot == "30a":
+            # Keep the longer toe box clear as the back foot swings forward.
+            shoe_profile = (
+                np.array([[94.4, -120.8], [-159.0, -120.45], [-170.0, -119.85], [-244.4, -112.66]])
+                * 0.001
+            )
+            floor = -(donor.R[shoe][:, 2, 1:] @ shoe_profile.T).min(1)
+            speed = length(np.gradient(donor.world_at(shoe), axis=0))
+            target[:, 2] = np.maximum(target[:, 2], floor + 0.005 * sweep(speed, 0.004, 0.058))
         root = t.joint(thigh)
         delta = root[:, 0] - donor.at(thigh)[:, 0] * scale
         target[:, 0] += np.median(delta)
@@ -66,6 +75,32 @@ def walk(w, shot, who, action=None):
         t.place(shin, aim(mul(a, t.bone(shin)), end - knee) @ a)
         t.place(shoe, donor.R[shoe])
     return t
+
+
+def toe_off(t):
+    """Separate the departing or landing shoe from the ground during travel."""
+    # The planted shoe stays still in world space while the hip advances.
+    # During a transfer only lift the faster foot. The other shoe keeps
+    # its captured support pose and its heel or toe pivot.
+    speeds = {}
+    for sign in (-1, 1):
+        xy = t.world_at("Foot" + side(sign))[:, :2]
+        step = length(np.diff(xy, axis=0))
+        speeds[sign] = np.maximum(np.r_[0.0, step], np.r_[step, 0.0])
+    for sign in (-1, 1):
+        thigh, shin, shoe = [k + side(sign) for k in ("Thigh", "Shin", "Foot")]
+        speed = speeds[sign]
+        gain = sweep(speed, 0.004, 0.022) * sweep(speed - speeds[-sign], 0.0, 0.012)
+        target = t.at(shoe) + vec(0.0, 0.0, 0.0042 * gain)
+        hip = t.joint(thigh)
+        joint = t.joint(shin)
+        knee, end = triangle(hip, target, t.L(thigh), t.L(shin), joint - hip, 0.99999)
+        upper = aim(joint - hip, knee - hip) @ t.R[thigh]
+        lower = aim(t.at(shoe) - joint, end - knee) @ t.R[shin]
+        moving = (gain > 0.0)[:, None, None]
+        t.place(thigh, np.where(moving, upper, t.R[thigh]))
+        t.place(shin, np.where(moving, lower, t.R[shin]))
+        t.place(shoe, t.R[shoe])
 
 
 def travel(t, start, heading=90.0):
@@ -155,15 +190,18 @@ def homeward(w, name):
     rate = (0.486, 0.509, 0.48, 0.478, 0.511)[j]
     t = walk(w, "30a", name, lambda u: phase + rate * u)
     u = t.u
+    # Paving tops vary by 6 mm. Bob takes the last step to the left
+    # of the raised grate beside the threshold.
     start = [
-        (-0.011, 1.312, 0.008),
-        (0.525, 0.591, 0.01),
-        (1.071, 0.013, 0.011),
-        (0.867, -0.77, 0.008),
-        (1.978, -0.875, 0.013),
+        (-0.011, 1.312, 0.0046),
+        (0.525, 0.591, 0.0055),
+        (1.071, 0.013, 0.0046),
+        (0.867, -0.77, 0.0043),
+        (1.908, -0.875, 0.0046),
     ][j]
     heading = (-155.1, -152.3, -148.7, -155.7, -154.9)[j]
     travel(t, start, heading)
+    toe_off(t)
     lift = pulse(u, -0.119, 0.371, 0.554, 1.113)
     smile = sweep(u, 0.126, 0.569)
     home = name == "Lead"

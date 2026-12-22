@@ -115,23 +115,38 @@ def last_train(w):
     reach=pulse(u,.222,.43,.566,.714)
     slump=sweep(u,.558,.746)
     pant=np.sin(8.3*n)*slump
+    dip=-.017*running-.023*slump+.007*pant
     t.sway(3.61*running+19.27*reach+8.72*slump,12.41*running+6.79*reach+21.63*slump+2.57*pant,
-           1.27*np.sin(n*11.2)*running+2.14*slump,vec(0,0,-.017*running-.023*slump+.007*pant))
+           1.27*np.sin(n*11.2)*running+2.14*slump,vec(0,0,dip))
     for s in (-1,1):
         tag='.R' if s==-1 else '.L'
         thigh,shin,foot=[k+tag for k in ('Thigh','Shin','Foot')]
         target=t.at(foot).copy()
+        # The pelvis follows the breath. The shoes keep the captured
+        # support height, independent of that vertical motion.
+        target[:,2]-=dip
         target[:,1]*=stretch
         airborne=sweep(target[:,2],.129,.203)*running
         target[:,2]=lowpass(target[:,2]+.071*airborne,4)
-        # The calibrated stance foot stays on the platform throughout
-        # braking. Do not scale the actor's leg or the foot itself.
+        R=xr(deg(13.14*airborne))@t.R[foot]
+        # The strip is raised above the stone. Use the actual width of
+        # the sole and blend into the higher target at its edges.
+        ankle_y=point(t.world,target)[:,1]
+        face=ankle_y+.016*s
+        tile=pulse(face,-.509,-.455,-.034,.012)
+        z=-.0025+.0131*tile
+        # Contact profile of the Lead shoe, heel to toe (mm from ankle).
+        profile=np.array([[59.2,-128.92],[-31.6,-128.92],[-143.,-128.65],
+                          [-150.,-128.48],[-157.,-127.98],[-218.,-121.45]])*.001
+        floor=z-(R[:,2,1:]@profile.T).min(1)
+        # Keep the swing while rolling onto the front of the shoe.
+        target[:,2]=np.maximum(floor+.00045,target[:,2]+z)
         root=t.joint(thigh)
         knee,ankle=triangle(root,target,t.L(thigh),t.L(shin),np.array([s*.057,-1.,.0]),.99993)
         turn=aim(t.bone(thigh),knee-root)
         t.place(thigh,turn)
         t.place(shin,aim(mul(turn,t.bone(shin)),ankle-knee)@turn)
-        t.place(foot,xr(deg(13.14*airborne))@t.R[foot])
+        t.place(foot,R)
     t.head(12.14*running+18.2*reach+26.*sweep(u,.68,.981),13.*running+14.113*reach-2.43*slump-5.97*pant,
            -4.1*reach+1.63*pant,.218)
     t.acting(brows=.234+.341*reach-.526*slump,smile=.117+.221*sweep(u,.784,.98),
@@ -156,12 +171,12 @@ def last_train(w):
 
 
 def riverwalk(w):
-    from gait import walk,travel
+    from gait import walk,travel,toe_off
     t=walk(w,'23','Lead',lambda u:.582*coast(u*4.6,2.156,3.27)[0])
     u=t.u
     _,speed=coast(t.t,2.156,3.27)
-    travel(t,(-2.176,-.039,0.),90.)
-    stop=1.-speed
+    travel(t,(-2.176,-.039,-.001),90.)
+    toe_off(t)
     smile=sweep(u,.688,.968)
     look=sweep(u,.446,.827)
     t.sway(22.43*look,3.39*speed-6.574*look,.975*np.cos(t.phase))

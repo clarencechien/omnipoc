@@ -48,6 +48,10 @@ def inspect(take):
         scene.frame_set(i)
         graph = bpy.context.evaluated_depsgraph_get()
         left, right = (Surface(ob, tri, graph) for ob, tri in arms)
+        for name, hand in (("left", left), ("right", right)):
+            fold = hand.self_hits()
+            if fold:
+                events.append(dict(frame=i, arm=name, self_intersections=fold))
         hits = left.overlaps(right)
         if hits:
             events.append(dict(frame=i, triangle_pairs=hits))

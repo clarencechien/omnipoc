@@ -30,6 +30,17 @@ def pinch_grip(t, s, wrist, orientation, pole=None, limit=29.0, shoulder=None, t
     """Place a closed fist, retaining the clasp after limiting wrist extension."""
     tag = side(s)
     h = Hand(t.who, s, t.origin, t.F).perform(holding=True)
+    if t.shot == "20":
+        # No handle in this gesture. Keep the thumb outside the bent
+        # fingers as the actor pumps his fists, retaining the captured
+        # changes in joint angles and preserving each phalanx length.
+        thumb = h.paths[:, 0]
+        segments = np.diff(thumb, axis=1)
+        for j, correction in enumerate(
+            [(-0.16 * s, 0.044, 0.34), (0.12 * s, -0.22, 0.036), (-0.17 * s, 0.03, -0.12)]
+        ):
+            axis = unit(unit(segments[:, j]) + correction)
+            thumb[:, j + 1] = thumb[:, j] + axis * length(segments[:, j])[:, None]
     name = "Wrist" + tag
     poses = h.rotations()
     intended = orientation @ poses[name]
@@ -199,11 +210,22 @@ def applaud(t, weight, rate=2.36, phase=0.0, hold=False):
         B = frame(-aimdir, vec(0.024 * s, 0.571 + 0.098 * open_, 0.921))
         # Keep thumb pads to the outside, and articulate relaxed, nearly
         # straight fingers during contact. Preserve each measured length.
+        # Give the web between index and thumb room to fold. Bob's
+        # narrower palm needs a little more outward rotation at the base.
+        thumb_x, thumb_z = (
+            ((-0.112, 0.08, 0.24), (1.36, 0.714, 0.284))
+            if t.who == "Bob"
+            else ((-0.068, 0.142, 0.302), (1.28, 0.714, 0.284))
+        )
         for digit in range(5):
             path = h.paths[:, digit]
             for j, span in enumerate(length(np.diff(h.p[digit], axis=0))):
                 if digit == 0:
-                    axis = vec(s * (0.126 - 0.18 * open_), -0.91, (0.76, 0.426, 0.117)[j])
+                    axis = vec(
+                        s * (thumb_x[j] - 0.073 * open_),
+                        -1.0,
+                        thumb_z[j],
+                    )
                 else:
                     flex = (0.009, 0.057, 0.096)[j] + 0.008 * digit + 0.101 * open_
                     axis = vec(-s * flex, -1.0, (2.37 - digit) * (0.033 + 0.035 * open_))
@@ -217,7 +239,9 @@ def applaud(t, weight, rate=2.36, phase=0.0, hold=False):
             # Measured extra width across both evaluated hands in mm.
             # The early clap while lifting Senior's thumbs needs more
             # clearance. Split the offset equally between the two wrists.
-            pad = {"Junior": 5.04, "Lead": 5.28, "Senior": 6.72, "Pony": 3.66, "Bob": 2.86}[t.who]
+            pad = {"Junior": 8.15, "Lead": 8.39, "Senior": 8.85, "Pony": 5.60, "Bob": 3.69}[t.who]
+            if t.who == "Lead" and hold:
+                pad += 0.94 * sweep(lift, 1.0, 0.985) + 0.26
             if t.who == "Senior":
                 pad += 2.35 * sweep(lift, 1.0, 0.99)
             near += pad * 0.0005 * posed * sweep(open_, 0.41, 0.056)

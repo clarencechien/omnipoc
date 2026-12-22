@@ -219,7 +219,7 @@ def palm_pass(t,clearance,remember,finish=False):
         plane=-.038 if right_pair else .037
         recoil=.037 if right_pair else .021
         lift=.003 if right_pair else .005
-        offset={'Bob':.015,'Junior':.016,'Pony':.0145,'Senior':.0175}[t.who]
+        offset={'Bob':.01197,'Junior':.01297,'Pony':.012,'Senior':.015}[t.who]
         d=(plane-s*(offset+recoil*(1.-meet)))*place
         here+=mul(R,vec(d,-.124*place,lift*place))
         elbow=cross(elbow,mul(R,vec(-.53*s,.148,-.893)),place)
@@ -236,7 +236,8 @@ def palm_pass(t,clearance,remember,finish=False):
     for digit in range(5):
         path=h.paths[:,digit]
         for k,span in enumerate(length(np.diff(h.p[digit],axis=0))):
-            if digit==0:ray=vec(.122*s,-1.,(.711,.459,.277)[k])
+            if digit==0:
+                ray=vec(s*(-.112,.08,.24)[k],-1.,(1.36,.714,.284)[k])
             else:ray=vec(-s*(.028+.132*(1-meet)),-1.,(.024+.066*meet)*(2.51-digit))
             path[:,k+1]=path[:,k]+unit(ray)*span
     poses={k:orient@v for k,v in h.rotations().items()}

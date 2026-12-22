@@ -6,7 +6,7 @@ from handpose import Hand
 from players import Performance, cross, sweep, track, pulse, deg, blink, ortho, retime
 
 
-def pinch(t,s,tip,direction,opened=0.,roll=0.,pole=None,twirl=0.,shoulder=None,up=(0.,0.,1.)):
+def pinch(t,s,tip,direction,opened=0.,roll=0.,pole=None,twirl=0.,shoulder=None,up=(0.,0.,1.),*,strand=False):
     """Contact the opposite faces of a thin sheet. Return its local pinch centre."""
     tag=side(s)
     n=t.F
@@ -27,6 +27,13 @@ def pinch(t,s,tip,direction,opened=0.,roll=0.,pole=None,twirl=0.,shoulder=None,u
             tiplocal=vec(-s*(.046-.039*spread),-.104-.051*spread,.033+.011*spread)*k
             last=unit(vec(-s*(.836-.61*spread),.447-1.471*spread,.046))
             lead=vec(.646*s,-1.,.098)
+        if strand:
+            # Give the index joint room to unfold during the approach.
+            # Grip a thread between the skin surfaces of the distal pads.
+            if d:
+                tiplocal[:,1] -= .011*np.sin(np.pi*spread)
+            normal=np.array([s*.75,-.56,-.35])
+            tiplocal+=normal*.0026*(1 if not d else -1)*(1.-spread)[:,None]
         joint=tiplocal-last*L[2]
         p1,p2=triangle(np.broadcast_to(p0,(n,3)),joint,L[0],L[1],lead,straight=.991,flex=.125)
         h.paths[:,d,1]=p1

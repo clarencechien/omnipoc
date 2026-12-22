@@ -63,6 +63,12 @@ class Surface:
             self._tree = self.tri.tree(self.vertices)
         return self._tree
 
+    def self_hits(self):
+        """Count intersecting triangle pairs that share no mesh vertex."""
+        tree = self.tree()
+        faces = self.tri.polys
+        return sum(m < n and set(faces[m]).isdisjoint(faces[n]) for m, n in tree.overlap(tree))
+
     def overlaps(self, other):
         if (self.hi < other.lo).any() or (self.lo > other.hi).any():
             return 0
@@ -112,6 +118,31 @@ def inspect(work, pair):
     )
 
 
+def hand_folds(take):
+    scene = clear()
+    scene.frame_end = take.F
+    take.audit()
+    actor = Actor(take.who, detail=0, shot=take.shot).setup(["skin"])
+    bake(actor, take, props=False)
+    arms = []
+    for name in ("Arm.L", "Arm.R"):
+        ob = actor.surfaces[name]
+        for mod in ob.modifiers:
+            if mod.type == "SUBSURF":
+                mod.levels = mod.render_levels
+        arms.append((ob, Triangles()))
+    errors = []
+    for i in range(1, take.F + 1):
+        scene.frame_set(i)
+        graph = bpy.context.evaluated_depsgraph_get()
+        for ob, tri in arms:
+            hits = Surface(ob, tri, graph).self_hits()
+            if hits:
+                errors.append(dict(frame=i, arm=ob.name, triangle_pairs=hits))
+    print("HANDS", take.who, len(errors), flush=True)
+    return dict(arms=2, frames=take.F, self_intersections=errors)
+
+
 def run(work, dest):
     takes = team(work)
     data = {}
@@ -127,8 +158,12 @@ def run(work, dest):
             result["contact_frame_upper_bound_mm"],
             flush=True,
         )
+    hands = {t.who: hand_folds(t) for t in takes}
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
+    dest.write_text(json.dumps(dict(pairs=data, hands=hands), indent=2, allow_nan=False) + "\n")
+    for name, row in hands.items():
+        if row["self_intersections"]:
+            raise ValueError("Review hand in " + name)
     for name, info in data.items():
         gaps = info["contact_frame_upper_bound_mm"]
         if info["intersections"] or not gaps or any(v is None or v > 1.0 for v in gaps.values()):

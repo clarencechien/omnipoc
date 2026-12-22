@@ -1,0 +1,10 @@
+{
+  "shot": "24",
+  "frames": 116,
+  "closed_frames": 77,
+  "peak_pad_gap_upper_bound_mm": {
+    "thumb": 0.214,
+    "index": 0.222
+  },
+  "intersections": []
+}

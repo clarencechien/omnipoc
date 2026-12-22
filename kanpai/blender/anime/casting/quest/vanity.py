@@ -40,14 +40,17 @@ def silver(w):
     focus=pulse(u,.132,.291,.412,.583)
     direction=unit(vec(-.161-.402*focus+.084*pull,-.632-.384*(1.-raised)+.491*focus+.291*pull,.362+.609*raised))
     heard=sweep(u,.403,.425)
-    grip=1.-pulse(u,.212,.336,.947,1.106)
+    grip=1.-sweep(u,.212,.336)
     pos,r=pinch(t,1,here,direction,grip,21.-6*finger,[.782,.329,-.62],-12.*raised,
-                yr(-.211*raised)@zr(-.144*raised),[.192,.978,0.])
-    # Pinch exactly between thumb and index, with a short free end.
+                yr(-.211*raised)@zr(-.144*raised),[.192,.978,0.],strand=True)
+    # The two pads have different radii. Offset from the joint midpoint to
+    # the closest pair of surface points, measured in the moving hand frame.
+    t.grip_axes=t.world[:,:3,:3]@r
     tips=(t.at('Finger.1.3.L',1)+t.at('Finger.2.3.L',1))*.5
+    tips+=mul(r,[.003966,.000899,.001385])
     t.tip=point(t.world,tips)
     t.base=point(t.world,hair+mul(t.R['Skull'],[-.023,.026,-.016]))
-    t.catch=sweep(u,.267,.331)
+    t.catch=sweep(u,.246,.309)
     t.out=heard
     t.read=eye
     return t

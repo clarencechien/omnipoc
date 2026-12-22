@@ -1,51 +1,80 @@
 {
-  "Bob-Junior": {
-    "frames": 124,
-    "surfaces": {
-      "Bob": [
-        "Arm",
-        "Lantern",
-        "Smocked cuff",
-        "Cuff return"
-      ],
-      "Junior": [
-        "Arm",
-        "Set sleeve",
-        "Sleeve hem",
-        "Barrel cuff",
-        "Shirt sleeve lining"
-      ]
+  "pairs": {
+    "Bob-Junior": {
+      "frames": 124,
+      "surfaces": {
+        "Bob": [
+          "Arm",
+          "Lantern",
+          "Smocked cuff",
+          "Cuff return"
+        ],
+        "Junior": [
+          "Arm",
+          "Set sleeve",
+          "Sleeve hem",
+          "Barrel cuff",
+          "Shirt sleeve lining"
+        ]
+      },
+      "pairs": 2480,
+      "contact_frame_upper_bound_mm": {
+        "98": 0.625,
+        "99": 0.623,
+        "100": 0.624
+      },
+      "intersections": []
     },
-    "pairs": 2480,
-    "contact_frame_upper_bound_mm": {
-      "98": 0.26,
-      "99": 0.258,
-      "100": 0.258
-    },
-    "intersections": []
+    "Pony-Senior": {
+      "frames": 124,
+      "surfaces": {
+        "Pony": [
+          "Arm",
+          "Bunched sleeve",
+          "Smocked cuff",
+          "Cuff return"
+        ],
+        "Senior": [
+          "Arm",
+          "Set sleeve",
+          "Sleeve hem",
+          "Barrel cuff",
+          "Shirt sleeve lining"
+        ]
+      },
+      "pairs": 2480,
+      "contact_frame_upper_bound_mm": {
+        "105": 0.581,
+        "106": 0.581
+      },
+      "intersections": []
+    }
   },
-  "Pony-Senior": {
-    "frames": 124,
-    "surfaces": {
-      "Pony": [
-        "Arm",
-        "Bunched sleeve",
-        "Smocked cuff",
-        "Cuff return"
-      ],
-      "Senior": [
-        "Arm",
-        "Set sleeve",
-        "Sleeve hem",
-        "Barrel cuff",
-        "Shirt sleeve lining"
-      ]
+  "hands": {
+    "Bob": {
+      "arms": 2,
+      "frames": 124,
+      "self_intersections": []
     },
-    "pairs": 2480,
-    "contact_frame_upper_bound_mm": {
-      "105": 0.779,
-      "106": 0.779
+    "Junior": {
+      "arms": 2,
+      "frames": 124,
+      "self_intersections": []
     },
-    "intersections": []
+    "Lead": {
+      "arms": 2,
+      "frames": 124,
+      "self_intersections": []
+    },
+    "Pony": {
+      "arms": 2,
+      "frames": 124,
+      "self_intersections": []
+    },
+    "Senior": {
+      "arms": 2,
+      "frames": 124,
+      "self_intersections": []
+    }
   }
 }

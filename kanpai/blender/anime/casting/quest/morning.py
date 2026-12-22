@@ -140,6 +140,21 @@ class WhiteHair:
         path=root+(ends-root)*abs(v)[:,None]
         path+=vec(-.012*np.sin(v*pi)+.011*v*v*np.sin(v*6.371+age*4.31),
                   -.009*np.sin(v*pi),.006*np.sin(v*4.639))
+        if t.catch[i] > 0.:
+            # Guide the section trapped between the pads along their common
+            # tangent. Let the ends curve away without driving the shaft
+            # through the tips when the hand changes orientation.
+            T=t.grip_axes[i]
+            tangent=T@unit(np.array([.012,-.43,.903]))
+            free=root+np.array([.026-.068*h-.011*r,.01,.079+.008*r])
+            bottom=lerp(base,root-tangent*.045+np.array([-.022+.006*r,.009,-.011]),relax)
+            dv=abs(v)[:,None]
+            extension=np.where((v<=0.)[:,None],bottom-root,free-root)
+            length=np.where(v<=0.,.052,.087)
+            straight=(v*length)[:,None]*tangent
+            curve=root+straight+dv**2.6*(extension-np.sign(v)[:,None]*length[:,None]*tangent)
+            curve+=np.array([.010,-.006,.002])*(v*v*np.sin(v*pi))[:,None]
+            path=lerp(path,curve,smooth(t.catch[i]/.72))
         return tube(path,self.r,8,(0.,1.,0.))
     def goto(self,i):
         setco(self.mesh.data.vertices,self.shape(i))

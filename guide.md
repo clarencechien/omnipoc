@@ -308,6 +308,10 @@ bash casting/make.sh "$work" still 28d 112
 
 先用[第 03 鏡的雙人招手試拍](kanpai/blender/anime/casting/quest/lab/)測試。第 36 格看短髮同事的笑眼，第 49 格換機位，第 61 格看馬尾同事笑著回應。這是獨立試拍，全曲的第 03 鏡仍保留五人同框和預留的那杯酒。
 
+[![短髮同事同一機位第 36 格的表演對照](kanpai/blender/anime/casting/quest/lab/smile36.jpg)](kanpai/blender/anime/casting/quest/lab/smile36.jpg)
+
+同一格裡，右邊的拇指和食指分開得更明顯，眼瞼閉合時臉頰也跟著上提。這裡保留手腕路徑，除了四個模組也改過笑容時機與下顎開度。髮絲和衣服的輪廓改動較小，應另外對照下方的投影圖。
+
 | 畫面有什麼問題 | 先用哪個工具 | 在這個專案怎麼接 | 怎麼驗證 |
 | --- | --- | --- | --- |
 | 笑時眼神僵硬，幾個人同時眨眼 | [Humanoit](https://github.com/azakhary/humanoit) | 從 [eyeMotion](kanpai/blender/anime/casting/quest/lab/groom.mjs) 取得每人不同的微小轉眼和眼瞼閉合。保留角色要看的對象，讓臉頰托起下眼瞼，眨眼跟著笑聲調時間 | 用相同機位檢查笑前、笑到閉眼和睜眼三個姿勢。眼睛閉合時減弱眼球移動，睜眼後仍要看向進門的人 |

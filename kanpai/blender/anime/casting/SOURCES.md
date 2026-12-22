@@ -6,6 +6,10 @@
 
 ## 可重用的資料
 
+### 招手試拍與手指動作圖鑑
+
+[Quest 的招手試拍](quest/lab/)採用 Humanoit 的眼神、charbaby 的輪廓擬合、Mesh2Hair 的髮絲追蹤和 Handcraft 的手指動畫。這裡的四個模組以各自的 [Git 版本和檔案雜湊](quest/lab/upstream.json)為準。[使用範圍與授權原文](quest/lab/NOTICES.md)區分了 Humanoit 的程式與素材，亦說明 Mesh2Hair 外掛和編輯器的授權差異。[離線圖鑑](quest/lab/hands.html)含重新取樣的手勢資料，檔案中保留 Handcraft 的著作權、MIT 與 NOTICE。
+
 ### MakeHuman
 
 [MakeHuman Community](https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data) 的三份資料各自標記為 [CC0](https://creativecommons.org/publicdomain/zero/1.0/)。原始著作權人為 Data Collection AB、Joel Palmius、Jonas Hauquier。基礎人體與骨架標示 2020，權重標示 2021。

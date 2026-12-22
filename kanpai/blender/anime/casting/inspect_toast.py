@@ -48,15 +48,25 @@ class Body:
         return self.tree
 
 
-def inspect(work, shot, step, sew):
+def inspect(work, shot, step, sew, *, performances=None):
+    """Check the original edit or a cast already retimed to output frames.
+
+    The new chorus shots also include the bartender's empty hands and
+    sleeves. Keep the original Casting edit map when no cast is supplied.
+    """
+    retimed = performances is not None
+    if not retimed:
+        performances = (Take(work / "motion", shot, who) for who in CAST)
     scene = clear()
     scene.name = shot
     items = []
     glasses = {}
-    for who in CAST:
-        t = Take(work / "motion", shot, who)
+    for t in performances:
+        who = t.who
+        if retimed:
+            t.audit()
         scene.frame_end = t.F
-        if not t.props:
+        if not retimed and not t.props:
             continue
         a = Actor(who, shot=shot).setup(["skin", "clothes"] if sew else ["skin"])
         bake(a, t)
@@ -95,12 +105,21 @@ def inspect(work, shot, step, sew):
             r, h, w = post_size(who)
             off = (STEIN_RADIUS + w) * (0.001 if tag == ".R" else -0.001)
             glasses[who] = (glass, [off, 0.0, max(89.0, h + 21.2) * 0.001])
+    if retimed:
+        for item in items:
+            for ob, _ in item.items:
+                for mod in ob.modifiers:
+                    if mod.type == "SUBSURF":
+                        mod.levels = mod.render_levels
     stats = {}
     minrim = 10.0
     checks = 0
     frames = list(range(1, t.output + 1, step))
     for j in frames:
-        before(scene, j)
+        if retimed:
+            scene.frame_set(j)
+        else:
+            before(scene, j)
         graph = bpy.context.evaluated_depsgraph_get()
         for element in items:
             element.update(graph)
@@ -146,7 +165,9 @@ def inspect(work, shot, step, sew):
         intersections=stats,
     )
     print("TOAST", shot, results, flush=True)
-    (work / ("mugs-" + shot + ".json")).write_text(json.dumps(results, indent=2) + "\n")
+    if not retimed:
+        (work / ("mugs-" + shot + ".json")).write_text(json.dumps(results, indent=2) + "\n")
+    return results
 
 
 if __name__ == "__main__":

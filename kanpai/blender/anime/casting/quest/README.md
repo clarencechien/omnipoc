@@ -218,3 +218,13 @@ blender -b --factory-startup --python-exit-code 1 -P inspect_strand.py -- "$work
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P inspect_scarf.py -- "$work" "$work/scarf.json"
 ```
+
+### 跳起乾杯與碰杯前一刻
+
+第 21 鏡落地時，主角左袖與前輩右袖連續兩格相交，第 74 格最明顯。讓兩人的空手在落地前收向身體，站穩後再放鬆。第 46 到 90 格重拍，前後兩段沿用同一組人物、道具和攝影機動畫。
+
+[副歌檢查](inspect_chorus.py)使用成片時間軸與算圖時的細分層級。每格比對六人之間的雙臂、衣袖及五只酒杯，也檢查每人的衣袖與自己的杯子。第 21、28a 鏡合計 [342 格、123,120 組表面](chorus.json)。報表中的 `min_rim_distance_mm` 是兩個杯口中心的最短距離，單位為毫米。杯口外緣的距離和手指握住自己杯柄的位置需另查。
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P inspect_chorus.py -- "$work" "$work/chorus.json"
+```

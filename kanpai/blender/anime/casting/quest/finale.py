@@ -251,9 +251,13 @@ def jump(w, name):
     pole = vec(s * (0.62 + 0.098 * rising), 0.189 + 0.636 * rising, -0.742 + 1.39 * rising)
     pinch_grip(t, s, sh + reach, orientation, pole, 33.0, clavicle, -s * 16.84 * rising)
     # Empty hand folds into a second fist under the elbow.
+    # The two adjacent elbows tuck inward as the rear pair land.
+    tuck = (
+        pulse(np.arange(1, t.F + 1), 58.0, 70.0, 76.0, 84.0) if name in ("Lead", "Senior") else 0.0
+    )
     sh = t.at("Arm" + side(-s))
     dst = sh + vec(
-        -s * (0.083 + 0.037 * np.sin(t.phase)),
+        -s * (0.083 + 0.037 * np.sin(t.phase) - 0.016 * tuck),
         -0.251 + 0.074 * rising,
         -0.211 + 0.237 * rising + 0.054 * np.sin(t.phase * 1.46),
     )
@@ -262,7 +266,7 @@ def jump(w, name):
         -s,
         dst,
         yr(deg(-s * 28.0)) @ xr(deg(-32.0 + 13 * rising)),
-        [-s * 0.72, 0.324, -0.76],
+        vec(-s * (0.72 - 0.11 * tuck), 0.324, -0.76),
         28.0,
     )
     t.props.pop(side(-s))

@@ -1,0 +1,18 @@
+{
+  "28a": {
+    "frames": 117,
+    "checks": 42120,
+    "participants": 5,
+    "sleeves": true,
+    "min_rim_distance_mm": 112.161,
+    "intersections": {}
+  },
+  "21": {
+    "frames": 225,
+    "checks": 81000,
+    "participants": 5,
+    "sleeves": true,
+    "min_rim_distance_mm": 607.6747,
+    "intersections": {}
+  }
+}

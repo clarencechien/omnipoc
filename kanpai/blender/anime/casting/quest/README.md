@@ -108,3 +108,28 @@ blender -b --factory-startup --python-exit-code 1 -P rehearse.py -- "$work" "$wo
 | 21、28a、29a | [副歌與結帳](finale.py)、[收據](checkout.py) | 跳起和落地時的膝蓋、酒杯、長收據展開 |
 | 24 | [早晨](morning.py)、[手部動作](vanity.py) | 圓領衫、拇指和食指，白髮由頭部轉交給手指 |
 | 11、19、28d、30b | [Casting 的四段成片](../four.mp4) | 從 H.264 關鍵格分切，成片解碼後逐格比對 |
+
+## 進度圖與前後格檢查
+
+[分鏡總覽](board.py) 可以從已交回的分段產生 6 × 6 聯絡表。試拍對照檔是以鏡號為鍵、相對於工作目錄內 `qa/` 的 PNG 路徑為值的 JSON，例如 `{"07":"job3/0054.png"}`。程式會核對同名 JSON 的鏡號與雜湊。只要該鏡有真正交回的分段，就優先使用分段畫面。未帶 `--proofs` 時，空格會保留為「待拍」。成片模式則依據有聲 MP4 和同名 JSON 抽圖。
+
+```sh
+python3 board.py "$work" progress.jpg --proofs "$work/proofs.json"
+python3 board.py "$work" overview.jpg --master kanpai-quest-3d.mp4
+python3 continuity.py kanpai-quest-3d.mp4 --out transitions.json
+```
+
+[前後格檢查](continuity.py) 使用 NumPy 和 FFmpeg 逐格分析亮度。每一鏡獨立計算，涵蓋鏡內所有分段接點，事件中的號碼從該鏡第 1 格起算。用 `review.py --frames` 查看事件前後幾格。
+
+| 標記 | 核對的畫面 |
+|---|---|
+| `hold` | 幾乎沒有變化的一對相鄰格，可檢查停格或意外重複 |
+| `cut` | 相鄰變化顯著高於周圍的格，與設計的運鏡、正反打、跳接逐一對照 |
+| `pulse` | 亮度在一格內急變又回復，末兩個座標是最大變化區域左上角的像素位置，每區 80 × 80 像素 |
+
+雪花、甩鏡和反光都可能觸發提醒。這些統計只協助定位，畫面仍需人工確認。
+
+### 兩個容易漏看的角度
+
+- 第 21 鏡共 180 格廣角。排演工具和渲染共用 `jump_lens` 的機位。在 720p 畫面上把前排杯心投影到後排頭部附近，半徑 63 × 70 像素的橢圓範圍內列入 `check_frames`。最靠近的格號仍要看實拍，手指和泡沫都有可能超出杯緣。
+- 第 30a 鏡離店時，門檻伸至場景的 X = 2.125 公尺處。排演記錄最後一人的左右腳骨端點與前緣的最小水平距離，低於 100 mm 時列入複查。需再核對鞋跟、腳尖和裙擺。

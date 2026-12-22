@@ -8,6 +8,27 @@ from score import LENGTH, CASTING, BOUNDS
 from studio import shoot
 
 def make(shot,work,preview=False):
+    if shot=="29a":
+        from checkout import Register
+        return Register(shot,work,preview)
+    if shot=="24":
+        from morning import Washroom
+        return Washroom(shot,work,preview)
+    if shot in ("21","28a"):
+        from party import Chorus
+        return Chorus(shot,work,preview)
+    if shot=="20":
+        from launch import Wall
+        return Wall(shot,work,preview)
+    if shot=="18":
+        from launch import Break
+        return Break(shot,work,preview)
+    if shot=="17":
+        from launch import Badge
+        return Badge(shot,work,preview)
+    if shot in ("22","23"):
+        from line import Yesterday
+        return Yesterday(shot,work,preview)
     if shot=="16":
         from line import RushHour
         return RushHour(shot,work,preview)

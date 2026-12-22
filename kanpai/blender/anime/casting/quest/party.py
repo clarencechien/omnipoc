@@ -3,6 +3,7 @@ from stage import *
 from location import load
 from art import dress
 from players import Troupe
+from joints import T
 from dining import head_pos,pour
 import celebrate as cast
 
@@ -73,6 +74,7 @@ class Party:
             raise ValueError(shot)
         drink=shot in ('13','28c')
         hero=self.players.add(lead,detail=1. if drink or shot in ('12','28b') else .916,drinks=drink)
+        if shot in ("12","28b"):turn_cuff(hero,np.full(lead.F,.408))
         if drink:drawdown(hero)
         for name in group:
             t=cast.neighbours(work,shot,name)
@@ -141,10 +143,17 @@ class Party:
                 m=self.lead.watch[i-1]
                 z=m[:3,2]
                 focus=m[:3,3]+.045*z
-                point_camera(cam,focus+.365*z+np.array([.043,-.069,.0]),focus,73.21,7.32,focus)
-                # Over the wearer's shoulder, 12 o'clock toward the fingers.
-                cam.rotation_quaternion.rotate(Quaternion(Vector(z),pi))
+                pos=focus+.377*z+np.array([-.071,-.091,.0])
+                point_camera(cam,pos,focus,74.21,7.32,focus)
+                # Keep the optical axis on the face of the watch while
+                # rolling with the lower arm, clear of the wearer's hair.
+                cam.data.clip_start=.144
+                axis=unit(pos-focus)
+                y=unit(np.cross(axis,m[:3,0]))
+                basis=np.stack((np.cross(y,axis),y,axis),-1)
+                cam.rotation_quaternion=Matrix(basis.tolist()).to_quaternion()
             else:
+                cam.data.clip_start=.043
                 push=.0 if shot=='12' else u
                 point_camera(cam,(-.117+.16*push,-1.716,1.332),(-.021,.661,1.19),61.2+3.16*push,4.183,
                              (0.,.697,1.264))
@@ -230,3 +239,105 @@ def drawdown(a):
             key=ob.shape_key_add(name='Foam settles',from_mix=False)
             key.data.foreach_set('co',flat.ravel())
             keys(ob.data.shape_keys,'value',smooth((t.u-.06)/.187)*(1.-t.swallow),'Cooling drink',key)
+
+
+class Confetti:
+    """Two showers of paper foil, between and behind the raised hands."""
+    def __init__(self):
+        rng=np.random.default_rng(441)
+        self.items=[]
+        n=87
+        for j,color in enumerate(['ed5834','fbba34','ffef93','fff1cd','ff7232','daa046']):
+            poly=np.array([[-.5,-.42,.04],[-.5,.42,-.11],[.5,.51,.07],[.5,-.42,.24]])
+            shapes=poly[None]*rng.uniform([.036,.019,.014],[.085,.045,.027],(n,1,3))
+            finish=mat('Paper | '+color,color,.244,.578,metal=.533,coat=.327,emit=.433)
+            mesh=geom('Foil in the light',shapes,(np.arange(n*4).reshape(n,4)).tolist(),finish,recalc=False)
+            mesh.visible_shadow=False
+            x,y,z=rng.uniform([-2.2,-.176,2.32],[2.21,.29,3.3],(n,3)).T
+            y[:48]+=1.258
+            v=rng.uniform(.59,1.001,n)
+            az=rng.uniform(.01,tau,n)
+            tumble=rng.uniform(3.1,6.31,n)*np.sign(x)
+            t0=rng.uniform(1.353,2.773,n)
+            t0[:33]+=3.76
+            self.items.append((mesh,x,y,z,shapes,v,az,tumble,t0))
+    def pose(self,i):
+        t=(i-1)/25.
+        count=0
+        for obj,x,y,z,sc,vel,az,tumble,t0 in self.items:
+            age=np.maximum(0.,t-t0)
+            d=age*vel
+            point=vec(x+.291*np.sin(d*4.76+az),y+.12*np.sin(d*4.6+az),z-d+.071*np.cos(d*7.1+az))
+            matrix=zr(az+age*tumble*.638)@yr(az+age*tumble)@xr(age*3.57)
+            factor=np.clip((point[:,2]-.861)/.206,0.,1.)
+            factor*=np.clip(7.27*(t-t0),0.,1.)
+            coords=(sc@T(matrix))*factor[:,None,None]+point[:,None,:]
+            setco(obj.data.vertices,coords)
+            obj.data.update()
+
+
+class Chorus:
+    def __init__(self,shot,w,preview=False):
+        from finale import jump,reprise
+        from location import label as set_name
+        self.shot=shot
+        s=self.s=load('11')
+        s.frame_end=LENGTH[shot]
+        release_cameras(s)
+        self.old=set(s.objects)
+        self.cam=camera(s,'A place at the table | '+shot)
+        self.players=Troupe(s,w,preview)
+        self.actors=self.players.actors
+        action=jump if shot=='21' else reprise
+        for actor in ['Lead','Senior','Junior','Bob','Pony','Host']:
+            t=action(w,actor)
+            self.players.add(t,detail=.817 if actor=='Lead' else (.47 if actor=='Host' else .578))
+        self.new=set(s.objects)-self.old
+        self.art=dress(s,self)
+        if shot=='21':
+            for ob in self.old:
+                if set_name(ob)=='Stool' and abs(ob.location.x)<1.151:
+                    for o in [ob,*ob.children_recursive]:o.hide_render=True
+            self.stream=Confetti()
+        self.hero=self.actors['Lead'].take.world_at('Skull',1)
+        s.cycles.max_bounces=5
+        s.cycles.diffuse_bounces=2
+        s.cycles.seed=50631
+        s['glow']=1.013
+        if preview:
+            s.render.use_simplify=True
+            s.render.simplify_subdivision_render=1
+    def goto(self,i,u):
+        self.players.pose(i)
+        self.art.pose(i,i)
+        cam=self.cam
+        hero=self.hero[i-1]
+        if self.shot=='21':
+            self.stream.pose(i)
+            up=ease(u,.119,.21)-ease(u,.286,.426)
+            if i<=97:
+                cam.data.clip_start=1.274
+                point_camera(cam,(-.23+.411*u,-3.677-.142*up,1.681-.371*up),
+                          (0.,.531,1.389+.118*up),38.62-1.51*up,8.7,(0.,.217,1.541))
+            elif i<=142:
+                cam.data.clip_start=.743
+                point_camera(cam,(-.231,-1.169,1.463),hero+[-.021,-.083,-.041],50.23,5.2,hero)
+            else:
+                cam.data.clip_start=1.27
+                v=(i-143)/82.
+                point_camera(cam,(.817-1.173*v,-3.591-.213*v,1.371+.796*v),(.014,.268,1.38),
+                             37.31+2.613*v,7.8,(.0,.586,1.451))
+        else:
+            if i<49:
+                # Wide low angle between the near actors. Set the focus
+                # on the five glass rims as the palms arrive.
+                v=ease(i,1.,46.)
+                cam.data.clip_start=.089
+                point_camera(cam,(-.144+.19*v,-.966+.176*v,1.236-.153*v),(.0,.02,1.029),
+                             41.3+7.29*v,6.7,(.0,.063,1.022))
+            else:
+                v=(i-49.)/68.
+                cam.data.clip_start=1.235
+                point_camera(cam,(.484-.626*v,-3.539-.091*v,1.789+.471*v),(.0,.163,1.104),
+                             40.39+1.67*v,7.51,(0.,.351,1.201))
+    def close(self):self.players.close()

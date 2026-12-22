@@ -308,7 +308,7 @@ def encore(w,shot):
     z=unit(vec(0.,-.713+.92*time,.859))
     y=unit(np.cross(z,x))
     rot=np.stack((x,y,np.cross(x,y)),-1)
-    t.watch=t.world@rigid(rot,wrist+.0054*x)
+    t.watch=t.world@rigid(rot,wrist-.0132*x+.0049*rot[:,:,2])
     if second:
         high=vec(-.133,-.37,1.001+.018*dip)
         out=unit(vec(.84,-.12,.531+.14*dip))

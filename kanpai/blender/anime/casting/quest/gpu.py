@@ -53,6 +53,34 @@ def assets(shot,work):
     elif shot=='04':
         sources+=['players','workplace']
         take('19','Lead')
+    elif shot=="29a":
+        sources+=["players","checkout","finale","gestures","celebrate"]
+        take("28d","Lead","Junior","Bob","Pony","Host")
+        layout("28d")
+    elif shot=="24":
+        sources+=["players","morning","vanity","gestures"]
+        take("28d","Lead")
+    elif shot in ("21","28a"):
+        sources+=["players","dining","celebrate","party","gestures","finale"]
+        if shot=="21":
+            take("28d","Bob","Junior","Lead","Pony","Senior")
+            take("11","Host")
+        else:take("11","Bob","Junior","Lead","Pony","Senior","Host")
+        layout("11")
+    elif shot=="20":
+        sources+=["players","workplace","workday","gait","launch","companion","gestures","celebrate"]
+        take("28d","Bob","Junior","Lead","Pony","Senior")
+    elif shot=="18":
+        sources+=["players","workplace","workday","gait","launch","companion","gestures","celebrate","counter"]
+        take("28d","Lead","Junior")
+        take("30b","Lead")
+    elif shot=="17":
+        sources+=["players","workplace","workday","gait","launch","companion","gestures","celebrate"]
+        take("30b","Lead")
+        take("28d","Junior","Pony")
+    elif shot in ("22","23"):
+        sources+=["players","workplace","line","commute","gestures","celebrate","gait"]
+        take("30b","Lead")
     elif shot=="16":
         sources+=["players","workplace","line","commute","gestures","celebrate"]
         take("28d","Lead")

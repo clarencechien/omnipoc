@@ -157,3 +157,43 @@ def memories(s):
 def spectacles(a):
     names=('Wire rim','Acetate rim','Lens','Acetate end piece','Hinge and temple','Silicone pad','Rivet','Bridge')
     return [o for o in a.rig.children_recursive if o.name.startswith(names)]
+
+
+def turn_cuff(a,weight):
+    """Compress the lower sleeve, its lining, cuff, seam and buttons in rest space.
+
+    Adjacent rings bunch into three folds. The animated shape is applied
+    before armature deformation and the two-layer simulation displacements.
+    """
+    from performer import keys
+    w=a.take.rest['Wrist.L'][0]
+    e=a.take.rest['Forearm.L'][0]
+    f=unit(w-e)
+    found=[]
+    for ob in a.rig.children_recursive:
+        if ob.type!='MESH' or ob.data.shape_keys or ob.hide_render:continue
+        if ob.name.startswith(('Arm','Nail','Form','Skin','Body')):continue
+        verts=ob.data.vertices
+        if not verts:continue
+        v=np.empty((len(verts),3),'f')
+        verts.foreach_get('co',v.ravel())
+        along=(w-v)@f
+        d=v-w+along[:,None]*f
+        r=np.linalg.norm(d,axis=1)
+        influence=smooth((.195-along)/.117)*smooth((.116-r)/.027)*smooth((along+.039)/.022)
+        if np.max(influence)<.012:continue
+        # The jacket is separate from the hand. Exclude the shirt fronts
+        # and trouser panels which can lie near the wrist in the bind pose.
+        if not ob.name.startswith(('Set sleeve','Sleeve hem','Barrel cuff','Shirt sleeve','Lining | Set sleeve',
+                                   'Hem','Shirt edge','Working','Cuff','Kissing button','Button','Seam','Welt','Crown','Hole')):continue
+        wave=np.sin(192.*along+.713*np.sin(d[:,0]*42.))
+        gather=smooth((along-.035)/.045)*influence
+        fold=gather*(.0049+.0041*wave)
+        pushed=v+unit(d)*fold[:,None]-f*(.0372*influence-.0021*gather*wave)[:,None]
+        ob.shape_key_add(name='Cuff at rest',from_mix=False)
+        key=ob.shape_key_add(name='Gather',from_mix=False)
+        key.data.foreach_set('co',np.asarray(pushed,'f').ravel())
+        keys(ob.data.shape_keys,'value',weight,'Working sleeves',key)
+        found.append(ob.name)
+    print('SLEEVES',found,flush=True)
+    if not any('sleeve' in n for n in found):raise ValueError('Missing sleeve mesh')

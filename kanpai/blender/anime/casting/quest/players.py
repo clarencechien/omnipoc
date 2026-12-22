@@ -225,7 +225,7 @@ class Troupe:
         self.prepared={}
         self.pool=ThreadPoolExecutor(max_workers=5)
 
-    def add(self,t,*,winter=False,hair=True,drape=True,detail=1.,sleeve=False,drinks=True):
+    def add(self,t,*,winter=False,hair=True,drape=True,detail=1.,sleeve=False,drinks=True,wardrobe=None):
         import bpy
         from actor import Actor
         from performer import bake,check
@@ -238,7 +238,11 @@ class Troupe:
         if hasattr(t,'singing'):t.diagnostics['singing']=t.singing
         then=time.monotonic()
         a=Actor(t.who,detail=0 if self.preview else detail,shot='30b' if winter else t.shot)
-        if sleeve:
+        if wardrobe is not None:
+            a.setup(parts=('skin',))
+            wardrobe(a)
+            a.setup(parts=('face','groom'))
+        elif sleeve:
             a.setup(parts=('skin','clothes'))
             hair=False
         else:

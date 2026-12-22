@@ -166,7 +166,12 @@ class Clinic:
             if who=='Senior':
                 old=tailor.STYLE[who]
                 tailor.STYLE[who]=('f2f7ff','a2c4d7',*old[2:-1],'ece6ce')
-                try:self.players.add(t,detail=.728)
+                try:
+                    doctor=self.players.add(t,detail=.728)
+                    # The doctor wears a lab coat over blue poplin. Leave the
+                    # business suit's gold wristwatch off the exam sleeve.
+                    for ob in doctor.rig.children_recursive:
+                        if ob.name.startswith("Watch"):ob.hide_render=True
                 finally:tailor.STYLE[who]=old
                 self.drivers=[(chart(),t.report),(stethoscope(),t.scope)]
                 self.paper=t.report[:,:3,3]

@@ -7,7 +7,22 @@ import bpy
 from score import LENGTH, CASTING, BOUNDS
 from studio import shoot
 
-def make(shot,work):
+def make(shot,work,preview=False):
+    if shot=='08':
+        from counter import LastCall
+        return LastCall(shot,work,preview)
+    if shot=='05':
+        from counter import Draft
+        return Draft(shot,work,preview)
+    if shot=='04':
+        from workplace import Overtime
+        return Overtime(shot,work,preview)
+    if shot in ('03',):
+        from dining import Meal
+        return Meal(shot,work,preview)
+    if shot=="02":
+        from doorway import Arrival
+        return Arrival(shot,work,preview)
     if shot in ('01','14','29b','30c'):
         from alley import Alley
         return Alley(shot)
@@ -30,7 +45,7 @@ def main():
     frames=args.frames or list(range(1,LENGTH[shot]+1))
     assert frames and all(1<=i<=LENGTH[shot] for i in frames)
     start=time.monotonic()
-    stage=make(shot,args.work)
+    stage=make(shot,args.work,args.draft)
     s=stage.s
     if args.gpu:
         from five import device
@@ -50,13 +65,15 @@ def main():
             sub=time.monotonic()-t
             dest=folder/f'{i:04d}.png'
             tmp=dest.with_suffix('.partial.png')
-            shoot(s,tmp,args.width,args.width*9//16,denoise=not args.draft)
+            shoot(s,tmp,args.width,args.width*9//16,denoise=not args.draft or args.samples>=4)
             assert tmp.stat().st_size>512
             tmp.replace(dest)
             row=dict(shot=shot,index=i,master=BOUNDS[shot][0]+i,width=args.width,spp=args.samples,
                      draft=args.draft,device='gpu' if args.gpu else 'cpu',
                      seconds=round(time.monotonic()-t,3),pose=round(sub,3),
                      bytes=dest.stat().st_size,sha256=hashlib.sha256(dest.read_bytes()).hexdigest())
+            if hasattr(stage,'players'):
+                row['hair']=stage.players.contacts
             meta=dest.with_suffix('.json')
             meta.write_text(json.dumps(row)+'\n')
             print('KFRAME',json.dumps(row),flush=True)

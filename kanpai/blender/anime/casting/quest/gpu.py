@@ -24,9 +24,32 @@ BASE = """actor armscye art blocking blocks bones capture contact cuts deform de
 
 
 def assets(shot,work):
-    if shot not in ('01','14','29b','30c'):raise ValueError('No pack list for '+shot)
-    sources=['score','stage','shoot','spool','alley']
+    sources=['score','stage','shoot','spool']
     files={'anime/casting/'+name+'.py':CAST/(name+'.py') for name in BASE}
+    def take(origin,*actors):
+        for actor in actors:
+            name=f'motion/{origin}-{actor}.npz'
+            files['work/'+name]=work/name
+    def layout(origin):
+        name=f'atelier/shots/{origin}.blend'
+        files['anime/'+name]=CAST.parent/name
+    if shot in ('01','14','29b','30c'):
+        sources+=['alley']
+    elif shot=='02':
+        sources+=['alley','players','doorway']
+        take('30b','Lead')
+    elif shot in ('05','08'):
+        sources+=['players','counter']
+        take('28d','Host')
+    elif shot=='04':
+        sources+=['players','workplace']
+        take('19','Lead')
+    elif shot=='03':
+        sources+=['players','dining']
+        take('11','Bob','Pony','Junior','Senior','Host')
+        layout('11')
+    else:
+        raise ValueError('No pack list for '+shot)
     for name in sources:
         files['anime/casting/quest/'+name+'.py']=D/(name+'.py')
     for name in ('voice.py','stitch/tracking.py','stitch/fingers.npy'):
@@ -198,7 +221,7 @@ def main():
     receipts.mkdir(parents=True,exist_ok=True)
     (a.work/'parts').mkdir(exist_ok=True)
     with (receipts/'budget.lock').open('a') as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        if a.render:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         assigned=sum(read_spend(receipts).values(),Decimal('0'))
         reserve=compute_bound(a.gpu,a.cores,a.ram,a.timeout+65)
         if reserve+assigned>LIMIT:raise SystemExit('Insufficient budget for the proposed timeout')

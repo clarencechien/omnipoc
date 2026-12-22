@@ -50,6 +50,8 @@ class Alley:
         self.right=mat('Lacquer lettering','23111c',.62,.21)
         self.lamps=[]
         self.noren=[]
+        self.entrance=[]
+        self.sliders=[]
         self.snowy=shot not in ('01','02')
         self.build_street()
         for side in (1,-1):
@@ -137,11 +139,43 @@ class Alley:
         base=np.array((2.70*side,5.47*i+(.37 if side==-1 else 0),0.))
         def world(pt):return base+rot@pt
         for group in (b,p,e):group.local(base,rot)
-        b.box(self.wall,(0,1.17,2.91),(5.46,2.128,5.82))
-        b.box(self.beam,(0,.052,.385),(5.46,.112,.778))
+        entry=focus and self.shot in ('02','30a')
+        if entry:
+            b.box(self.wall,(0,1.17,4.112),(5.46,2.128,3.416))
+            for sign in (-1,1):
+                b.box(self.wall,(1.93*sign,1.422,1.17),(1.59,2.03,2.39))
+                b.box(self.beam,(1.82*sign,.052,.385),(1.816,.112,.778))
+                door=blank('Shoji | rail',loc=base)
+                self.sliders.append((door,sign))
+                q=Parts().local((0,0,0),rot)
+                x=.448*sign
+                q.box(self.glass[1],(x,.041,.995),(.896,.021,2.49))
+                for j in range(6):
+                    q.box(self.beam,(x+.896*(j/5-.5),-.014,1.177),(.031,.053,2.23))
+                for j in range(8):
+                    q.box(self.rail,(x,-.04,.222+.291*j),(.895,.046,.029))
+                q.box(self.beam,(sign*.023,-.065,1.161),(.048,.103,2.099))
+                q.bake('Sliding shoji',door,edge=.004)
+            b.box(self.beam,(0,2.82,.089),(7.,5.66,.24))
+            b.box(self.wall,(0,5.46,1.334),(10.,.131,4.74))
+            for h in [.87,1.24,1.61,1.98,2.35]:
+                b.box(self.beam,(0,4.89,h),(7.,.37,.055))
+                for k in range(-12,13):
+                    x=k*.193
+                    p.lathe([self.glaze,self.rail,self.leaf][k%3],[(0,.066),(.16,.061),(.199,.027),(.28,.024)],(x,4.73,h+.03),10)
+                    p.lathe(self.seal,[(.055,.066),(.126,.064)],(x,4.73,h+.03),10)
+            for j in range(-7,8):
+                p.rod(self.pole,(j*.3,3.71,2.74),(j*.3,3.71,2.09+.1*sin(j)),.009,5)
+                p.oval(self.sparks,(j*.3,3.71,2.061+.1*sin(j)),(.045,.045,.056))
+            lamp(self.s,'Bar glow',world([0,2.4,2.53]),world([0,5.31,1.44]),235,2.1,(1,.41,.082))
+            lamp(self.s,'Gathering',world([0,1.53,2.05]),world([0,-.9,1.34]),92,1.27,(1,.55,.27))
+        else:
+            b.box(self.wall,(0,1.17,2.91),(5.46,2.128,5.82))
+            b.box(self.beam,(0,.052,.385),(5.46,.112,.778))
         for x in (-2.67,-.95,.95,2.67):
             e.box(self.beam,(x,-.094,2.673),(.136,.198,5.34))
         for z in (.203,.724,2.31,2.59,3.01,4.95,5.22,5.64):
+            if entry and z<2.3:continue
             b.box(self.rail if z<2.3 else self.beam,(0,-.038,z),(5.46,.192,.136))
         for z,h in ((2.77,.693),(5.64,.521)):
             b.box(self.tile,(0,-h*.49,z),(5.45,h+.12,.075),xr(.21))
@@ -154,6 +188,7 @@ class Alley:
         for g,(x,width) in enumerate(((-1.81,1.61),(0,1.74),(1.81,1.61))):
             c=r.integers(4)
             for up in [0,1]:
+                if entry and g==1 and not up:continue
                 lo,hi=(3.36,4.87) if up else (.77,2.255)
                 if g==1 and not up:lo=.22
                 h=hi-lo
@@ -177,6 +212,7 @@ class Alley:
                 o=blank('Noren | breeze',loc=world(((j-2)*.389,-.393,2.35)))
                 o.rotation_euler.z=ang
                 self.noren.append((o,j))
+                if entry:self.entrance.append(o)
                 u=np.linspace(-.191,.191,31)[None]
                 v=np.linspace(-.619,0,12)[:,None]
                 coords=vec(u,.021*np.sin(u*21+j)+.013*np.sin(33*u-j*2+v*6),v+.009*np.cos(u*13+j))

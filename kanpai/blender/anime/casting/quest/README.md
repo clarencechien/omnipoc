@@ -210,3 +210,11 @@ blender -b --factory-startup --python-exit-code 1 -P inspect_steps.py -- "$work"
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P inspect_strand.py -- "$work" "$work/strand.json"
 ```
+
+### 散場時圍巾和另一個人的衣袖
+
+第 30a 鏡最初的走位讓主角的圍巾流蘇在第 2、3 格擦進前輩的右袖。前輩的起點沿行進方向往後移約 12 公分，保留走路節奏和轉頭時機。[圍巾檢查](inspect_scarf.py)重新計算毛織圍巾和西裝的動態，逐格比對兩片圍巾、兩組流蘇和前輩的 29 組手臂、衣物與配件表面。[72 格共 8,352 組表面](scarf.json)均未檢出相交。這項檢查不涵蓋頭髮，也只比較這兩位角色。
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P inspect_scarf.py -- "$work" "$work/scarf.json"
+```

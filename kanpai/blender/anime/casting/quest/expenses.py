@@ -34,7 +34,11 @@ def collect(w,online):
         for r in rows:
             if r.object_id in ids:usage[ids[r.object_id]]+=Decimal(str(r.cost))
         by_job={k:str(v) for k,v in usage.items()}
-        output.write_text(json.dumps({'at':now.isoformat(),'jobs':by_job},indent=2)+'\n')
+        pending=output.with_suffix('.pending')
+        pending.write_text(json.dumps({'at':now.isoformat(),'jobs':by_job},indent=2)+'\n')
+        pending.replace(output)
+        estimates=read_spend(receipts)
+        for key in tasks:tasks[key]['provision_usd']=str(estimates[key])
     elif output.exists():
         usage.update({k:Decimal(v) for k,v in json.loads(output.read_bytes())['jobs'].items()})
     for k,r in tasks.items():r['posted_usd']=str(usage[k]) if k in usage else None

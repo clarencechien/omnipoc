@@ -312,3 +312,117 @@ class Overtime:
                          self.h[i-1]+[.044,-.079,.012],52+1*a,2.71,self.head[i-1]+[.065,-.085,.006])
 
     def close(self):self.players.close()
+
+
+class Archive:
+    """Individually bound reports flex as a stack around the moving support."""
+    def __init__(self,height=9):
+        self.root=blank('Client folders')
+        p=Parts()
+        rng=np.random.default_rng(717)
+        self.volumes=[]
+        linen=surface('Book linen','d89957',.354,scale=55,amp=.0003)
+        paper=mat('Ivory paper','fff1d6',.601)
+        ruled=mat('Page edge','866e58',.51)
+        tab=mat('Tabs','ffffff',.561,paint=True)
+        steel=mat('Staple','9d8b75',.251,metal=.74)
+        ink=mat('Shorthand','746e61',.68)
+        for j in range(height):
+            height=rng.uniform(.024,.046) if j else .027
+            root=blank('Account '+str(j),self.root)
+            skew=0 if j==0 else rng.uniform(-.137,.137)
+            x,y=rng.normal(0,.009,2) if j else (0.,0.)
+            self.volumes.append((root,x,y,skew,height))
+            hue=col(('17415d','b28c67','995549','497070','aba98d','a26345','5c637c','766357','497980')[j%9])
+            p=Parts()
+            p.box(paper,[0.,0.,height*.5],[.314,.224,height-.003])
+            for z in rng.uniform(.0017,height-.0017,8):
+                p.box(ruled,[.0,0.,z],[.31416,.22413,.00019])
+            p.box(tab,[0.,0.,.0007],[.327,.233,.0014],color=hue)
+            p.box(tab,[0.,0.,height-.001],[.327,.233,.002],color=hue)
+            p.box(tab,[0.,-.1158,height*.5],[.327,.0022,height],color=hue)
+            p.box(paper,[.037,-.117,height*.5],[.127,.0008,height*.591])
+            for k in range(11):
+                p.box(ink,[.089-k*.009,-.11758,height*.5],[.005,.0004,rng.uniform(.0014,.007)])
+            p.box(linen,[0.,-.116,height-.0008],[.326,.004,.0035])
+            for dx in [-.138,-.122]:
+                p.box(steel,[dx,-.117,height*.5],[.003,.0024,height*.63])
+            p.box(tab,[-.147,-.087,height*.48],[.118,.079,.0006],color=col('eaa54b' if j%2==0 else 'cb6354'))
+            p.box(paper,[.015,.02,height+.0003],[.237,.126,.001])
+            for k in range(5):
+                p.box(ink,[-.016,.044-.015*k,height+.001],[.143-.03*(k%3),.0013,.0002])
+            p.bake('Paper | binder',root,edge=.00039)
+
+    def pose(self,M,v,lag=1.,limit=99):
+        self.root.matrix_world=Matrix(M.tolist())
+        z=0.
+        for j,(o,x,y,angle,h) in enumerate(self.volumes):
+            for ob in o.children:ob.hide_render=j>=limit
+            o.location=(x+lag*(j*.0011)*sin(v*2.7-j*.234),y+lag*(j*.00176)*cos(v*4.07-j*.269),z)
+            o.rotation_euler.z=angle+lag*.051*sin(v*2.96-.384*j)
+            z+=h
+
+
+class Years:
+    """A continuous lateral track. A passing pillar masks the match between eras."""
+    def __init__(self,shot,work,preview=False):
+        from gait import steady
+        self.s,self.cam=studio(True,shot)
+        self.s['glow']=1.234
+        windows(True,0.,2.433,(-.147,0.,0.),pitch=1.401)
+        memories(self.s)
+        self.players=Troupe(self.s,work,preview)
+        self.t=t=steady(work)
+        lead=self.players.add(t)
+        self.glasses=spectacles(lead)
+        self.path=t.world[:,0,3]
+        self.stack=Archive()
+        self.head=t.world_at('Skull',1)
+        self.head_smooth=lowpass(self.head,26)
+        self.transition=74
+        self.pillar=self.path[self.transition-1]+1.391
+        p=Parts()
+        desk=Desk(self.s,True)
+        for k in range(-3,4):
+            desk.table((2.3*k,1.68,0.),2.246,.636)
+            plant((2.3*k+.631,1.749,.741),1.164,k+34)
+            for j in range(7):
+                p.box(desk.paper,[2.3*k-.558,1.587,.751+.024*j],[.321,.237,.022],zr(.13*sin(4.*j+k)))
+                p.box(desk.denim,[2.3*k-.558,1.587,.763+.024*j],[.324,.24,.002],zr(.13*sin(4.*j+k)))
+            p.box(desk.nib,(2.3*k,1.654,.94),(.123,.024,.396))
+            pad(p,desk.dark,(2.3*k,1.647,1.127),(.632,.378,.028),.023,.003,xr(pi/2))
+            pad(p,desk.nib,(2.3*k,1.641,.744),(.227,.193,.012))
+            lamp(self.s,'Reading light',(2.3*k+1.,1.229,1.797),(2.3*k+.441,1.618,.747),16,.557,(1.,.543,.204))
+        p.bake('Third floor')
+        metal=mat('Window stile','3b3442',.299,metal=.62)
+        glaze=wood('Divider','3c1821','bc7957',(16.,69.,1.9),.235)
+        amber=lit('Gap in wall','ffe1b7',5.27)
+        p.local([self.pillar,-1.213,1.492])
+        p.box(glaze,[0.,0.,0.],[.447,.184,3.106])
+        for sign in [-1,1]:
+            p.box(metal,[sign*.202,-.098,0.],[.024,.036,3.11])
+            p.box(amber,[sign*.156,-.096,0.],[.011,.007,3.11])
+        for j in range(-3,4):
+            p.box(metal,[j*.037,-.098,0.],[.003,.019,3.11])
+        p.bake('Time column',edge=.002)
+        self.key=lamp(self.s,'Key',(.88,-.825,2.21),(0,0,1.47),47,.776,(1.,.816,.691))
+        self.rim=lamp(self.s,'Neon',(-.68,.419,1.87),(0.,0.,1.47),81,(.162,.936),(.264,.674,1.))
+        self.soft=lamp(self.s,'Lift',(-.581,-.713,1.323),(0.,0.,1.334),6.01,.903,(1.,.542,.183))
+
+    def goto(self,i,u):
+        self.players.pose(i)
+        k=i-1
+        now=i>=self.transition
+        for ob in self.glasses:ob.hide_render=not now
+        x=self.path[k]
+        self.s['print_tone']=.814*(1.-ease(i,67,83))
+        self.s.view_settings.exposure=-.463+.182*ease(i,67,87)
+        self.stack.pose(self.t.stack[k],self.t.t[k],1.-.79*ease(u,.39,.633),1 if now else 9)
+        self.key.delta_location.x=x
+        self.rim.delta_location.x=x
+        self.soft.delta_location.x=x
+        closer=ease(i,82,129)
+        camera1=[x+1.81-.526*closer,-1.639+.494*closer,1.419+.121*closer]
+        target=[x+.216-.156*closer,.0,1.302+.218*closer]
+        point_camera(self.cam,camera1,target,46.7+7*closer,3.81,self.head[k]+[.099,-.061,0.])
+    def close(self):self.players.close()

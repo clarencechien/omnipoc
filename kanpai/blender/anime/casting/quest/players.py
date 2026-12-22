@@ -195,7 +195,21 @@ class Performance(Take):
             if not np.isfinite(self.D[k]).all():raise ValueError(k)
             if np.max(abs(np.linalg.det(self.R[k])-1.))>1.e-5:raise ValueError(k)
         if err>1.e-6:raise ValueError(('Broken joint',self.who,err))
+        # Full matrix displacement includes roll about an otherwise motionless bone.
+        peaks={}
+        for k in self.R:
+            if k.startswith(('Thigh','Shin','Foot','Toe')) and self.seated: continue
+            orient=self.world[:,:3,:3]@self.R[k]
+            change=T(orient[:-1])@orient[1:]
+            delta=np.rad2deg(np.arccos(np.clip(.5*(np.trace(change,axis1=1,axis2=2)-1),-1,1)))
+            peak=int(np.argmax(delta))
+            group='Finger' if k.startswith('Finger') else k.split('.')[0]
+            if group not in peaks or delta[peak]>peaks[group]['degrees']:
+                peaks[group]=dict(bone=k,degrees=round(float(delta[peak]),3),ending_at=peak+2)
+        self.diagnostics=dict(join_error_mm=round(err*1e3,7),solves=self.solve_log,peaks=peaks)
         print('RIG',self.shot,self.who,round(err*1000,6),self.solve_log,flush=True)
+        for group,row in peaks.items():
+            if row['degrees']>19.:print('ROTATION',self.shot,self.who,row,flush=True)
 
 
 class Troupe:

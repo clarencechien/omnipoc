@@ -38,9 +38,18 @@ def assets(shot,work):
     elif shot=='02':
         sources+=['alley','players','doorway']
         take('30b','Lead')
+    elif shot=='25':
+        sources+=['players','counter']
+        take('28d','Lead')
     elif shot in ('05','08'):
         sources+=['players','counter']
         take('28d','Host')
+    elif shot=='07':
+        sources+=['players','workplace','gestures','companion']
+        take('19','Lead')
+    elif shot=='06':
+        sources+=['players','workplace','gait']
+        take('30b','Lead')
     elif shot=='04':
         sources+=['players','workplace']
         take('19','Lead')
@@ -151,15 +160,27 @@ def remote(length,checksum,shot,segments,spp,threads):
 def read_spend(receipts):
     """Price an interrupted run at its full reserved allowance until reconciled."""
     costs={}
+    summary=receipts/'costs.json'
+    bill=json.loads(summary.read_bytes()) if summary.exists() else {'jobs':{}}
     for f in sorted(receipts.glob('render-*.jsonl')):
         rows=[json.loads(x) for x in f.read_text().splitlines() if x.strip()]
         if not rows:raise ValueError('Review empty receipt '+str(f))
         r=rows[0]
         v=Decimal(r['reserved'])
         closed=[x for x in rows if x.get('closed')]
+        posted=Decimal(bill['jobs'].get(f.stem,'0'))
         if closed:
-            v=min(v,compute_bound(r['gpu'],r['cores'],r['ram'],int(closed[-1]['wall'])+16))
-        costs[f.stem]=v
+            elapsed=int(closed[-1]['wall'])+16
+            v=min(v,compute_bound(r['gpu'],r['cores'],r['ram'],elapsed))
+            if posted>0:
+                age=(datetime.fromisoformat(bill['at'])-datetime.fromisoformat(r['start'])).total_seconds()-elapsed
+                tariff={'L4':Decimal('.000206'),'L40S':Decimal('.000553')}[r['gpu']]
+                # Only reconcile a closed job after a subsequent billing report covers it.
+                # Keep 15 percent over the greater of applied rates and posted total.
+                if age>=1800 and posted>=tariff*elapsed*Decimal('.85'):
+                    rate=tariff+Decimal('.0000131')*r['cores']+Decimal('.00000222')*r['ram']
+                    v=min(v,max(rate*elapsed,posted)*Decimal('1.15'))
+        costs[f.stem]=max(v,posted)
     return costs
 
 

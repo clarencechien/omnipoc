@@ -136,3 +136,24 @@ def snow(seed,bounds,count=2700,speed=1.,tint='d6e6ff'):
         for o,rate,vel,phase in out:
             o.location=(vel*sec+.116*sin(2.2*sec+phase),.17*sin(sec*1.6+phase),-rate*sec+.044*sin(2.16*sec+phase))
     return fall
+
+
+def memories(s):
+    """Mix an old silver print in scene-linear light, before AgX on CPU and GPU."""
+    import light
+    base=light.glow
+    def grade(rgb,exposure,amount):
+        rgb=base(rgb,exposure,amount)
+        mix=float(s.get('print_tone',0.))
+        if mix<.001:return rgb
+        # Retain the brightest halation and very deep shadows in the print.
+        y=.2126*rgb[...,0]+.7152*rgb[...,1]+.0722*rgb[...,2]
+        v=.018+.812*np.maximum(0.,y)**.891
+        return rgb*(1.-mix)+v[...,None]*(np.array([1.302,.961,.624],dtype='f')*mix)
+    light.glow=grade
+    s['print_tone']=.74
+
+
+def spectacles(a):
+    names=('Wire rim','Acetate rim','Lens','Acetate end piece','Hinge and temple','Silicone pad','Rivet','Bridge')
+    return [o for o in a.rig.children_recursive if o.name.startswith(names)]

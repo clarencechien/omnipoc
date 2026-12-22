@@ -62,3 +62,17 @@ bash casting/make.sh "$work" prepare
 python3 edit.py "$work" "$work/preview.mp4" --excerpt 11 14 19 28d 29b 30b
 python3 edit.py "$work" "$work/kanpai-quest-3d.mp4"
 ```
+
+[第 06 鏡的身體動作](gait.py)以雙手托住的文件底板為準，資料夾的上層有不同的擺動幅度。柱子掠過鏡頭時換景，主角的步伐連續。[第 07 鏡的手指](gestures.py)在紙卡兩面形成接觸點，[提燈助手](companion.py)接穩另一端後再放手。第 08 鏡分別依手指長度調整指腹落點，讓布巾隨手掌移動。第 25 鏡以壺口為旋轉中心，手腕和手指跟著握持點。
+
+### 檢查表
+
+[驗片工具](review.py)可輸出逐鏡統計和指定影格的聯絡表。格號從 1 開始。`--deep` 會重新解碼所有已交回的分段。髮絲的數值以微米計，只有實際加入碰撞求解的毛髮會列入。骨架紀錄會標示轉動幅度最大的相鄰格，供人工檢查。手腕與目標間的距離不等於皮膚到道具的間距。
+
+```sh
+python3 review.py "$work" 14 --deep --image "$work/snow.jpg"
+python3 review.py "$work" --deep --save "$work/checks.json"
+python3 expenses.py "$work" --online --out "$work/summary.json"
+```
+
+[帳目核對工具](expenses.py)只加總工作目錄內可對應到這次製作的 Modal 容器與應用程式。未入帳的已關閉批次按保守費率與實際時長估算，尚未證實關閉的保留整批上限。已關閉且至少半小時後有足額帳務資料時，取入帳金額與公開費率乘實際時長的較大值，加 15% 餘額重新估算。預估會受到目前的單批預留上限影響。重新開機後請繼續保留原有的 receipts 以維持預算紀錄。

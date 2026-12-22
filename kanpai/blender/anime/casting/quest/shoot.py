@@ -8,12 +8,21 @@ from score import LENGTH, CASTING, BOUNDS
 from studio import shoot
 
 def make(shot,work,preview=False):
+    if shot=='25':
+        from counter import Sake
+        return Sake(shot,work,preview)
     if shot=='08':
         from counter import LastCall
         return LastCall(shot,work,preview)
     if shot=='05':
         from counter import Draft
         return Draft(shot,work,preview)
+    if shot=='07':
+        from companion import Transfer
+        return Transfer(shot,work,preview)
+    if shot=='06':
+        from workplace import Years
+        return Years(shot,work,preview)
     if shot=='04':
         from workplace import Overtime
         return Overtime(shot,work,preview)
@@ -74,6 +83,8 @@ def main():
                      bytes=dest.stat().st_size,sha256=hashlib.sha256(dest.read_bytes()).hexdigest())
             if hasattr(stage,'players'):
                 row['hair']=stage.players.contacts
+                if i==frames[0]:
+                    row['rigs']={who:a.take.diagnostics for who,a in stage.players.actors.items()}
             meta=dest.with_suffix('.json')
             meta.write_text(json.dumps(row)+'\n')
             print('KFRAME',json.dumps(row),flush=True)

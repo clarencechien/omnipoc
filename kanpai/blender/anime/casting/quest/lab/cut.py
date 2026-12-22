@@ -16,7 +16,7 @@ from continuity import inspect
 CUT = 49
 
 
-def cut(takes, dest):
+def cut(takes, dest, *, reference=False):
     if dest.suffix != ".mp4" or dest.exists() or dest.with_suffix(".json").exists():
         raise ValueError("Choose a new MP4 name")
     n = LENGTH["03"]
@@ -29,6 +29,7 @@ def cut(takes, dest):
         elapsed = 0.0
         peak = 0.0
         pairs = 0
+        variants = {}
         for j in range(1, n + 1):
             actor = "Bob" if j < CUT else "Pony"
             src = (takes / actor / f"{j:04d}.png").resolve()
@@ -37,7 +38,8 @@ def cut(takes, dest):
             contacts = row["hair"][actor]
             samples = samples or row["spp"]
             if (
-                row["base"]
+                row["base"] != reference
+                or row["variant"] != variants.setdefault(actor, row["variant"])
                 or row["actor"] != actor
                 or samples < 10
                 or row["spp"] != samples
@@ -66,6 +68,8 @@ def cut(takes, dest):
         info = dict(
             **meta,
             samples=samples,
+            variants=variants,
+            reference=reference,
             local_frame_seconds=round(elapsed, 3),
             first_pony_frame=CUT,
             hair_pairs=pairs,
@@ -85,5 +89,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("takes", type=Path)
     p.add_argument("dest", type=Path)
+    p.add_argument("--reference", action="store_true", help="Require the matching --base takes")
     opt = p.parse_args()
-    cut(opt.takes.resolve(), opt.dest.resolve())
+    cut(opt.takes.resolve(), opt.dest.resolve(), reference=opt.reference)

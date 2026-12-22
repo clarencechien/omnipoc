@@ -321,6 +321,16 @@ bash casting/make.sh "$work" still 28d 112
 
 ### 從一隻空手開始試
 
+[![圖鑑中的短髮同事右手，Wave 第 18 格](kanpai/blender/anime/casting/quest/lab/hands.png)](kanpai/blender/anime/casting/quest/lab/hands.html)
+
+[開啟手指動作圖鑑](kanpai/blender/anime/casting/quest/lab/hands.html)可試 64 組動作。從 GitHub 選 **Download raw file**，把 HTML 存到電腦上再開啟，可以離線使用。拖曳骨架轉視角，按左右方向鍵逐格前進或倒退。畫面右上角量的是兩個指尖骨端的距離，沒有扣掉皮膚厚度。
+
+| 想拍的動作 | 在圖鑑裡看哪裡 | 套回場景前要調整什麼 |
+| --- | --- | --- |
+| 招呼剛進門的人 | 打招呼 → 揮手 `Wave`，跳到第 18 格，切換短髮同事的右手和馬尾同事的左手 | 用手腕控制揮動弧線，確認手指不會遮住臉 |
+| 傳遞紙卡 | 握持 → 拿卡片 `Card`，從側面看拇指與食指的間隙 | 用紙卡兩面約束指腹。接手的人夾穩再讓原來的手鬆開 |
+| 拿起酒杯 | 握持 → 緊握把手 `Handle`，比較主角和店長 | 先固定杯把尺寸，再配指根和手掌朝向。檢查手背是否撞上桌面 |
+
 如果已準備好 Casting 的 Python 環境，在專案根目錄執行以下幾行，就能單獨轉換 Handcraft 的 64 組手勢。資料放在自己的快取目錄，不需要啟動 Blender 或雲端 GPU。
 
 ```bash
@@ -329,6 +339,7 @@ work="$HOME/kanpai-casting"
 study="$work/portrait"
 python3 sources.py "$work/upstream" --only handcraft --fetch
 python3 fingers.py "$work/upstream" "$study"
+python3 handbook.py "$work/upstream" "$study" "$study/hands.html"
 python3 -m unittest -v test_adapters
 ```
 

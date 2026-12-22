@@ -8,6 +8,12 @@
 
 ## 四個專案如何接上同一個角色
 
+[手指動作圖鑑](hands.html)有 64 組動作、左右手與六人的手型。下載 HTML 後直接開啟，用滑鼠或手指轉動骨架。金色標示拇指與食指，軌跡線顯示兩指在整段動作中的位置。圖鑑將腕骨固定以便比較指節，試拍再把指節動作接回手臂。
+
+[![手勢切換、時間軸與關節量測](hands.png)](hands.html)
+
+[打包程式](handbook.py)把手指方向量化成 16 位元有號數，再套用各角色的骨長。六人各兩手一共 57,768 個姿勢。對照原始浮點方向，量化造成的關節位移最大約 0.0021 毫米。每個動作事件都有[繁中名稱](events.json)，游標停在時間軸下方的事件按鈕可看英文原文。手勢庫事件從第 0 格起算，試拍影片從第 1 格起算。
+
 | 來源 | 實際用到的部分 | 保留的原始資料 |
 |---|---|---|
 | [Humanoit](https://github.com/azakhary/humanoit) | [眼球移動和眨眼](groom.mjs)共用雙眼時鐘。眼皮閉合時減弱眼球移動，跟著笑聲抬起臉頰與嘴角。[演出](audition.py)把兩人的眨眼錯開 | 原有的臉部拓撲、鼻唇、視線目標和表情控制器 |
@@ -23,6 +29,8 @@
 - 六人共追出 21,374 條候選線，選用 3,601 條。右圖投影以取樣髮束示意，渲染則使用原始細分曲面。只在試拍兩人的動畫中驗證動態碰撞。
 - 64 組手勢、每組左右兩手、六套手型合計 768 次骨長檢查。動作庫來源是 60 fps 的手部動畫，沒有將全部動作當作真人動捕。只有 Wave 另做逐格表面檢查。
 - [揮手檢查](inspect_wave.py)在兩個角色各 102 格的骨架與細分網格上量測。每隻揮動的手有 15 節發生變化，手腕位置保持不動。檢查手臂自相交、左右臂交會，以及攝影機到兩個瞳孔的連線是否被手臂遮住。最後採用前 48 格短髮與後 54 格馬尾。
+
+[成衣檢查](inspect_costume.py)在骨架、布料和細分都套用後，將左右手臂對照衣服各部位與四張內襯網格。短髮同事測 2,856 組，馬尾同事測 3,060 組。[兩人的量測結果](costume.json)都未檢出交會。這裡只量手臂對服裝，沒有涵蓋全部衣物彼此之間的接觸。
 
 ## 重建
 
@@ -44,6 +52,7 @@ node groom.mjs "$cache" "$study" "${actors[@]}"
 python3 roots.py "$study"/{Bob,Pony,Lead,Junior,Senior,Host}
 "$study/fit-venv/bin/python" contours.py "$cache" "$study"
 python3 fingers.py "$cache" "$study"
+python3 handbook.py "$cache" "$study" "$study/hands.html"
 blender -b --factory-startup -t 4 --python-exit-code 1 -P inspect_wave.py -- "$work" "$study" "$study/wave.json"
 blender -b --factory-startup -t 4 --python-exit-code 1 -P inspect_costume.py -- "$work" "$study" "$study/costume.json"
 python3 report.py "$cache" "$study" "$study/results.json"
@@ -51,7 +60,7 @@ python3 layout.py "$study" "$study/results.json" "$study/fit.jpg"
 python3 -m unittest -v test_adapters
 ```
 
-`sources.py --fetch` 只下載 [24 份指定檔案](upstream.json)，每份都核對 SHA-256。已下載的檔案若有變動會停止。快取在 Git 之外，原始 GLB、上游程式、瀏覽器編輯器與第三方人物素材都未納入這個目錄。請閱讀[授權聲明](NOTICES.md)，各專案其他素材的授權可能不同。
+`sources.py --fetch` 只下載 [24 份指定檔案](upstream.json)，每份都核對 SHA-256。已下載的檔案若有變動會停止。快取在 Git 之外，原始 GLB、上游程式、瀏覽器編輯器與第三方人物網格都未納入這個目錄。圖鑑內含重新取樣並量化的指節方向、事件、目標手型尺寸及 Handcraft 的 MIT 和 NOTICE 全文。請閱讀[授權聲明](NOTICES.md)，各專案其他素材的授權可能不同。
 
 ## 拍攝與剪輯
 
@@ -66,3 +75,5 @@ python3 cut.py "$study/takes" "$study/welcome.mp4"
 ```
 
 [剪輯程式](cut.py)逐格核對角色、序號、解析度、取樣、檔案雜湊與髮絲報告。畫面必須通過全曲的分段檢查，無法把草稿、對照組或低解析度畫面混進成片。
+
+算圖中斷後可以在同一份場景和動作資料上用 `--resume` 接著拍。只有序號、影像雜湊、角色、拍攝選項與試拍模組都符合才沿用已完成的格。若修改 Casting 底層角色或場景，請改用新資料夾。需要整段原始對照組時，兩個角色都使用 `--base` 並輸出到另一個資料夾，再用 `cut.py --reference` 剪輯。

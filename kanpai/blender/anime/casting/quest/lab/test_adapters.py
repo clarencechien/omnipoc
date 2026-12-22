@@ -1,6 +1,8 @@
 """Offline guards for the lab extensions. Requires the Casting checkout, not upstream files."""
 
 from pathlib import Path
+import base64
+import html
 import json
 import tempfile
 import unittest
@@ -94,6 +96,52 @@ class AdapterTest(unittest.TestCase):
             self.assertEqual((take["changed_bones"], take["frames"]), (15, 102))
             self.assertEqual(take["events"], [])
             self.assertEqual(take["arms_block_eye"], [])
+
+    def test_postsolve_wardrobe(self):
+        rows = json.loads(Path(__file__).with_name("costume.json").read_bytes())
+        self.assertEqual(set(rows), {"Bob", "Pony"})
+        for name, row in rows.items():
+            self.assertFalse(row["base"])
+            self.assertEqual((row["frames"], row["events"]), (102, {}))
+            self.assertIn("Smocked cuff.R" if name == "Bob" else "Smocked cuff.L", row["surfaces"])
+            self.assertEqual(len(row["lining"]), 4)
+            self.assertEqual(
+                row["pairs"], 2 * row["frames"] * (len(row["lining"]) + len(row["surfaces"]))
+            )
+
+    def test_offline_catalog(self):
+        page = Path(__file__).with_name("hands.html").read_text()
+        raw = page.split('<script type="application/json" id="data">')[1].split("</script>")[0]
+        data = json.loads(raw)
+        self.assertEqual(set(data["rigs"]), set(CHART))
+        self.assertEqual(len({c["key"] for c in data["clips"]}), 64)
+        self.assertEqual(sum(c["n"] for c in data["clips"]), 4814)
+        self.assertIn("Copyright (c) 2026 Kevin Ngo", html.unescape(page))
+        self.assertNotIn("<script src=", page)
+        for clip in data["clips"]:
+            self.assertTrue(
+                all(0 <= i < clip["n"] and label and ref for i, label, ref in clip["beats"])
+            )
+            for side in ("l", "r"):
+                buf = base64.b64decode(clip[side], validate=True)
+                v = np.frombuffer(buf, "<i2").astype(float).reshape(clip["n"], 5, 3, 3)
+                self.assertLess(np.max(abs(np.linalg.norm(v, axis=3) - 32767)), 1)
+
+    def test_refuse_incomplete_or_mixed_cut(self):
+        from cut import cut
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            dest = path / "out.mp4"
+            (path / "Bob").mkdir()
+            with self.assertRaises(FileNotFoundError):
+                cut(path, dest)
+            (path / "Bob" / "0001.json").write_text(
+                json.dumps(dict(base=True, spp=16, hair=dict(Bob={})))
+            )
+            with self.assertRaisesRegex(ValueError, "Review Bob 1"):
+                cut(path, dest)
+            self.assertFalse(dest.exists())
 
 
 if __name__ == "__main__":

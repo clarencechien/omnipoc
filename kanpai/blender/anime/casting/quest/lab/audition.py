@@ -1,6 +1,7 @@
 """A/B camera for the welcome gesture. The 36-shot conform never imports this file."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -151,17 +152,52 @@ def framing(name, index):
     )
 
 
+def fingerprint(args):
+    """Keep the two variants and the derived, actor-specific data separate."""
+    src = [D / f for f in ("audition.py", "field.py", "roots.py", "fingers.py")]
+    src.append(D.parent / "dining.py")
+    if not args.base:
+        src.extend(
+            args.study / args.who / f for f in ("eyes.json", "field.npz", "links.npz", "fit.json")
+        )
+        src.append(args.study / "hands" / "Wave.npz")
+    parts = [args.who, str(args.base), str(args.draft), str(args.width), str(args.samples)]
+    parts += [digest(p) for p in src]
+    return hashlib.sha256(" ".join(parts).encode()).hexdigest()
+
+
 def run(args):
     folder = args.out
     folder.mkdir(exist_ok=True, parents=True)
+    variant = fingerprint(args)
+    indices = args.frames or (
+        range(args.span[0], args.span[1] + 1) if args.span else range(1, LENGTH["03"] + 1)
+    )
+    if len(set(indices)) != len(indices):
+        raise ValueError("Duplicate frame request")
+    keep = {}
+    for i in indices:
+        file = folder / f"{i:04d}.png"
+        side = file.with_suffix(".json")
+        if not (file.exists() or side.exists()):
+            continue
+        if not args.resume or not file.is_file() or not side.is_file():
+            raise FileExistsError(f"Use a fresh folder or --resume for verified pairs: {file}")
+        data = json.loads(side.read_bytes())
+        if data.get("variant") != variant or data["index"] != i or digest(file) != data["sha256"]:
+            raise ValueError(f"Previous render or model differs: {file}")
+        keep[i] = data
+    if len(keep) == len(indices):
+        print("Verified", len(keep), "previous frames")
+        return
     scene = Audition(args.work, args.study, args.who, args.base, args.draft)
     scene.s.cycles.samples = args.samples
     try:
         record = []
-        indices = args.frames or (
-            range(args.span[0], args.span[1] + 1) if args.span else range(1, LENGTH["03"] + 1)
-        )
         for i in indices:
+            if i in keep:
+                record.append(keep[i])
+                continue
             now = time.monotonic()
             scene.at(i)
             bpy.context.view_layer.update()
@@ -172,6 +208,7 @@ def run(args):
                 index=i,
                 master=BOUNDS["03"][0] + i,
                 actor=args.who,
+                variant=variant,
                 base=args.base,
                 draft=args.draft,
                 width=args.width,
@@ -201,6 +238,7 @@ if __name__ == "__main__":
     group.add_argument("--frames", type=int, nargs="+")
     group.add_argument("--span", type=int, nargs=2, metavar=("FIRST", "LAST"))
     p.add_argument("--base", action="store_true")
+    p.add_argument("--resume", action="store_true", help="Check and keep matching complete pairs")
     p.add_argument("--draft", action="store_true")
     p.add_argument("--samples", type=int, default=16)
     p.add_argument("--width", type=int, default=1280)

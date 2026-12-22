@@ -1,0 +1,51 @@
+{
+  "Bob": {
+    "frames": 102,
+    "base": false,
+    "surfaces": [
+      "Gathered blouse",
+      "Bound neckline",
+      "Lantern.R",
+      "Smocked cuff.R",
+      "Cuff return.R",
+      "Lantern.L",
+      "Smocked cuff.L",
+      "Cuff return.L",
+      "Eight gore skirt",
+      "Leather belt"
+    ],
+    "lining": [
+      "Lining | Gathered blouse | Bob",
+      "Lining | Lantern.R | Bob",
+      "Lining | Lantern.L | Bob",
+      "Lining | Eight gore skirt | Bob"
+    ],
+    "pairs": 2856,
+    "events": {}
+  },
+  "Pony": {
+    "frames": 102,
+    "base": false,
+    "surfaces": [
+      "Cardigan",
+      "Bound neckline",
+      "Button stand",
+      "Bunched sleeve.R",
+      "Smocked cuff.R",
+      "Cuff return.R",
+      "Bunched sleeve.L",
+      "Smocked cuff.L",
+      "Cuff return.L",
+      "Trousers",
+      "Leather belt"
+    ],
+    "lining": [
+      "Lining | Cardigan | Pony",
+      "Lining | Bunched sleeve.R | Pony",
+      "Lining | Bunched sleeve.L | Pony",
+      "Lining | Trouser fronts and backs | Pony"
+    ],
+    "pairs": 3060,
+    "events": {}
+  }
+}

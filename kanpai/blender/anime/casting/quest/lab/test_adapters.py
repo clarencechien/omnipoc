@@ -162,6 +162,54 @@ class AdapterTest(unittest.TestCase):
             self.assertGreater(full["blink"], base["blink"])
             self.assertGreater(full["jaw"], base["jaw"])
 
+    def test_actor_cut_and_timing(self):
+        from curves import timing, read
+
+        controls = read("controls.json")
+        curves = timing(controls)
+        self.assertEqual((curves["frames"], curves["fps"], curves["first_pony_frame"]), (102, 25, 49))
+        for who, peaks in (("Bob", (30, 40, 42)), ("Pony", (58, 63, 61))):
+            track = curves["actors"][who]
+            for field, expected in zip(("thumb_to_index_mm", "cheek", "jaw"), peaks):
+                series = track["takes"][field]
+                self.assertEqual(track["first"] + int(np.argmax(series)), expected)
+        curves["actors"]["Pony"]["takes"]["blink"].pop()
+        with mock.patch("curves.read", return_value=curves):
+            with self.assertRaisesRegex(ValueError, "Wrong samples"):
+                timing(controls)
+
+    def test_alternate_chapter(self):
+        from curves import read
+        from recut import FIRST, LAST, TAG
+        from score import LENGTH
+
+        master = read("../kanpai-quest-3d.json")
+        take = read("welcome.json")
+        alt = read("alternate.json")
+        small = read("kanpai-quest-3d-alt-small.json")
+        self.assertFalse(take["reference"])
+        self.assertEqual((take["shots"], take["frames"]), ([TAG], LENGTH[TAG]))
+        self.assertEqual(take["first_pony_frame"], 49)
+        self.assertEqual([(e[0], e[1]) for e in take["events"]], [(49, "cut")])
+        for key in ("shots", "frames", "soundtrack", "cues"):
+            self.assertEqual(master[key], alt[key])
+        def keep(movie):
+            return [s for s in movie["sources"] if s["shot"] != TAG]
+
+        self.assertEqual(keep(master), keep(alt))
+        extra = alt["alternate"]
+        self.assertEqual(extra["untouched_chapter_frames"], sum(s["frames"] for s in keep(master)))
+        self.assertEqual(extra["insert_frames_inclusive"], [FIRST, LAST])
+        self.assertEqual((FIRST, LAST), (20, 72))
+        self.assertLessEqual(extra["max_frame_mean_luma_error_192x108"], 3.0)
+        self.assertEqual(extra["original"], master["sha256"])
+        self.assertEqual(extra["welcome"], take["sha256"])
+        self.assertEqual(small["source_sha256"], alt["sha256"])
+        self.assertLess(small["bytes"], 50_000_000)
+        self.assertEqual(small["chapters"], len(master["shots"]))
+        for key in ("frames", "soundtrack", "cues"):
+            self.assertEqual(master[key], small[key])
+
     def test_refuse_incomplete_or_mixed_cut(self):
         from cut import cut
 

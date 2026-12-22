@@ -2,7 +2,9 @@
 
 把[第 03 鏡](../../../../../results/gpt-image/frames/03.png)改拍成兩個近景。短髮同事先認出進門的人，馬尾同事稍晚才跟著笑。第 49 格換鏡，兩人笑到閉眼的時間分別在第 36 和 61 格。兩段合計 102 格，沿用原曲裡同一個 4.08 秒區間。
 
-這條試拍流程與[全曲](../README.md)分開。全曲保留五人替主角留座位的遠景和桌上酒杯的特寫。以下四套工具都讀取原有角色、動作或設定圖。三視圖和動作庫用於比對與解算，畫面由 Blender Cycles 重新渲染。
+[**雙人招手，4.08 秒**](welcome.mp4) · [近景剪輯版全曲](kanpai-quest-3d-alt-small.mp4) · [八個姿勢與指距](timing.jpg) · [全曲主版](../README.md)
+
+主版保留五人替主角留座位的遠景和桌上酒杯的特寫。近景剪輯版在 00:16.32 到 00:18.44 之間換成兩人先後招手。四套工具讀取原有角色、動作或設定圖。三視圖和動作庫用於比對與解算，畫面由 Blender Cycles 重新渲染。
 
 [![同一機位、同一盞燈的短髮同事第 36 格](smile36.jpg)](smile36.jpg)
 
@@ -99,11 +101,13 @@ python3 cut.py "$study/takes" "$study/welcome.mp4"
 
 [實測資料](controls.json)裡的距離在骨架座標計算，未扣掉指腹厚度。眨眼和下顎以 0 到 1 的控制值表示，1 代表該項變形全開。單開 `humanoit` 會改變眼神、眨眼和少量臉頰，保留下顎開度。單開 `laugh` 會動下顎、臉頰、眉毛與嘴角，眨眼仍用原始時間。單開 `handcraft` 只動揮手的 15 節指骨。`charbaby` 和 `mesh2hair` 改動網格和曲線，直接看控制量看不到它們的效果。
 
+[動作曲線](motion.json)在第 49 格換人。每位演員都有原始版本 `base` 和合併版本 `takes`。查詢第 `i` 格時，選出 `first <= i <= last` 的演員，讀取陣列中 `i - first` 的位置。這些數值來自動作控制器與指骨，還沒套用網格、材質與燈光。兩人的指距最大值分別在第 30、58 格，稍後才笑到閉眼。換鏡時曲線分開繪製。
+
 先完成上面的 `takes` 和 `base` 拍攝，或只用 `--frames` 在這兩個資料夾各拍出短髮第 36 格、馬尾第 61 格。再單獨拍攝五種版本。可在 Bash 執行以下指令。
 
 ```bash
 blender -b --factory-startup -t 4 --python-exit-code 1 -P inspect_controls.py -- \
-  "$work" "$study" "$study/controls.json"
+  "$work" "$study" "$study/controls.json" --motion "$study/motion.json"
 for who in Bob Pony
 do
   frame=36
@@ -130,6 +134,16 @@ python3 isolate.py "$study" "$study/isolation.png"
 [左右比較程式](duo.py)將兩個版本的相同區域裁成 4 比 3，並排輸出 720p。畫面右下角的格號從 1 起算。原始和新版影片必須包含同一段音訊與相同取樣設定。
 
 [全曲替換程式](recut.py)會另存新檔。只需全曲母版、雙人試拍影片，以及兩個同檔名的 JSON。第 03 鏡前 19 格仍是五人入鏡，第 20–48 格切到短髮同事，第 49–72 格換馬尾同事，最後 30 格回到桌上的啤酒。只有這一鏡重新編碼，其他 35 鏡解碼後的像素須逐格相同。節目音軌、章節和雙語歌詞也會比對。
+
+想直接重剪高畫質版，可從 Git LFS 下載[母版](../kanpai-quest-3d.mp4)和[試拍](welcome.mp4)，在本目錄執行下列指令。輸出路徑要選新檔，程式會保留原片。這一步只需要系統 Python、NumPy 和 FFmpeg，無須再次渲染或使用雲端帳號。
+
+```bash
+python3 recut.py ../kanpai-quest-3d.mp4 welcome.mp4 "$HOME/kanpai-welcome.mp4"
+```
+
+[剪輯紀錄](alternate.json)裡有兩份輸入和輸出影片的雜湊。使用同一套 FFmpeg 重剪時，可比對高畫質版。這次核對了保留的 4,838 格和全曲 57 段歌詞。另為下載製作的[小檔](kanpai-quest-3d-alt-small.mp4)經過全曲壓縮，另有[檔案資訊](kanpai-quest-3d-alt-small.json)。專案保留這份小檔和重建高畫質版的素材。
+
+若要用自己拍的兩組素材，請接續上方 `study` 流程。
 
 ```bash
 python3 cut.py "$study/base" "$study/original.mp4" --reference

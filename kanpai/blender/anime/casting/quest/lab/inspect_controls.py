@@ -11,6 +11,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from audition import OPTIONS, components, layer, welcome
+from curves import timeline
 
 
 def measure(take, f, tag):
@@ -23,7 +24,7 @@ def measure(take, f, tag):
     return result
 
 
-def verify(work, study, who, f):
+def verify(work, study, who, f, curves=None):
     take = welcome(work, "03", who)
     tag = ".R" if who == "Bob" else ".L"
     channels = {
@@ -56,6 +57,11 @@ def verify(work, study, who, f):
         observed[label] = dict(
             face_channels=sorted(changes), finger_joints=len(bones), at_peak=measure(probe, f, tag)
         )
+        if curves is not None and label in ("base", "takes"):
+            # Keep the whole action for tests, then only export the visible take.
+            curves[label] = [measure(probe, i, tag) for i in range(1, probe.F + 1)]
+            if curves[label][f - 1] != observed[label]["at_peak"]:
+                raise ValueError("Peak does not match curve")
     return dict(frames=take.F, peak=f, side=tag, variants=observed)
 
 
@@ -64,8 +70,16 @@ if __name__ == "__main__":
     p.add_argument("work", type=Path)
     p.add_argument("study", type=Path)
     p.add_argument("dest", type=Path)
+    p.add_argument("--motion", type=Path, help="Write A/B curves at the actual edit points")
     opt = p.parse_args(sys.argv[sys.argv.index("--") + 1 :])
-    rows = {name: verify(opt.work, opt.study, name, f) for name, f in (("Bob", 36), ("Pony", 61))}
+    curves, rows = {}, {}
+    for name, f in (("Bob", 36), ("Pony", 61)):
+        curves[name] = {}
+        rows[name] = verify(opt.work, opt.study, name, f, curves[name] if opt.motion else None)
+    if opt.motion:
+        if opt.dest.resolve() == opt.motion.resolve():
+            raise ValueError("Choose two different paths")
+        opt.motion.write_text(json.dumps(timeline(curves), indent=2, allow_nan=False) + "\n")
     opt.dest.write_text(json.dumps(rows, indent=2) + "\n")
     for name, record in rows.items():
         print(name, {k: record["variants"][k]["at_peak"] for k in ("base", "takes")})

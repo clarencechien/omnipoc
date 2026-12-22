@@ -1,0 +1,17 @@
+{
+  "source_sha256": "1e821078143cf9c27500cf4f33213329cb36f419601c7473952ad08e7ed26022",
+  "sha256": "717f9a670fdc49bb5dccbddcf8ff3c7eaa972a542f87920fd5f66ce5fbebe31c",
+  "bytes": 47277407,
+  "video_kbps_target": 1710,
+  "ssim": {
+    "frames": 4940,
+    "mean": 0.978437,
+    "minimum": 0.943389,
+    "lowest_at": 1937
+  },
+  "frames": 4940,
+  "fps": 25,
+  "chapters": 36,
+  "cues": 57,
+  "soundtrack": "SHA256=d897fe2e341536db7b50f7514239289b295128476988c21606a0f259edf199cb"
+}

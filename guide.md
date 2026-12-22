@@ -29,6 +29,7 @@
 | 想看什麼 | 影片 | 看片時留意 |
 | --- | --- | --- |
 | 最新全曲 3D | [Quest，3 分 17.60 秒](kanpai/blender/anime/casting/quest/kanpai-quest-3d-small.mp4) · [母版](kanpai/blender/anime/casting/quest/kanpai-quest-3d.mp4) | 36 鏡全動畫。先看[圖像分鏡與成片對照](kanpai/blender/anime/casting/quest/comparison.jpg)，再下載[逐格對照頁](kanpai/blender/anime/casting/quest/screening.html)和影片，一起放在同一個資料夾 |
+| 四套角色工具的效果 | [雙人招手，4.08 秒](kanpai/blender/anime/casting/quest/lab/welcome.mp4) · [近景剪輯版全曲](kanpai/blender/anime/casting/quest/lab/kanpai-quest-3d-alt-small.mp4) | 全曲從 00:15.56 看第 03 鏡。對照[八個姿勢](kanpai/blender/anime/casting/quest/lab/timing.jpg)和[四套工具的接法](#四套開源工具怎麼接進角色) |
 | 先看四段演出 | [Casting 四段，20.92 秒](kanpai/blender/anime/casting/four.mp4) · [16 個鏡位](kanpai/blender/anime/casting/cuts.jpg) | 看碰杯、敲鍵、舉杯和河岸步態。[把六位演員和設定並排](kanpai/blender/anime/casting/on-film.jpg) |
 | 前版四段加圖像分鏡 | [Casting MV，3 分 17.6 秒](kanpai/blender/anime/casting/mv.mp4) | 四段原生 720p 動畫和 32 段圖像分鏡。日文與繁中字幕可開關 |
 | 目前的臉與身型 | [暖簾下的笑聲，5 秒](kanpai/blender/anime/casting/study/five.mp4) · [逐格播放器與重建](kanpai/blender/anime/casting/study/) | 先看腳跟和重心。第 41 格切近景，馬尾先笑，短髮才跟著笑 |
@@ -39,10 +40,11 @@
 | 關節在什麼位置 | [Atelier 骨架疊圖](kanpai/blender/anime/atelier/bones.mp4) · [同一版四鏡](kanpai/blender/anime/atelier/four.mp4) | 各 20.92 秒。對照肩、肘與手腕如何連起來 |
 | 整首歌的節奏 | [Atelier 全曲，3 分 17.6 秒](kanpai/blender/anime/atelier/mv.mp4) | 4 段 3D 加 32 段圖像分鏡，有歌與雙語字幕 |
 
-GitHub 以 Git LFS 儲存影片。從上面的檔案頁選 **Download raw file** 可以取回 MP4。若已照下方步驟以 `GIT_LFS_SKIP_SMUDGE=1` 下載專案，工作目錄裡的影片一開始只是文字指標。要單獨取回 Quest 全曲、Casting 演出、五秒試片或 Atelier 全曲，在專案根目錄執行對應的那一行。
+GitHub 以 Git LFS 儲存影片。從上面的檔案頁選 **Download raw file** 可以取回 MP4。若已照下方步驟以 `GIT_LFS_SKIP_SMUDGE=1` 下載專案，工作目錄裡的影片一開始只是文字指標。要單獨取回 Quest 全曲、雙人招手與近景剪輯版、Casting 演出、五秒試片或 Atelier 全曲，在專案根目錄執行對應的那一行。
 
 ```bash
 git lfs pull --include="kanpai/blender/anime/casting/quest/*.mp4" --exclude=""
+git lfs pull --include="kanpai/blender/anime/casting/quest/lab/*.mp4" --exclude=""
 git lfs pull --include="kanpai/blender/anime/casting/four.mp4,kanpai/blender/anime/casting/mv.mp4" --exclude=""
 git lfs pull --include="kanpai/blender/anime/casting/study/five.mp4" --exclude=""
 git lfs pull --include="kanpai/blender/anime/atelier/mv.mp4" --exclude=""
@@ -314,7 +316,9 @@ bash casting/make.sh "$work" still 28d 112
 
 ## 四套開源工具怎麼接進角色
 
-先用[第 03 鏡的雙人招手試拍](kanpai/blender/anime/casting/quest/lab/)測試。第 36 格看短髮同事的笑眼，第 49 格換機位，第 61 格看馬尾同事笑著回應。這是獨立試拍，全曲的第 03 鏡仍保留五人同框和預留的那杯酒。
+先看[第 03 鏡的雙人招手試拍](kanpai/blender/anime/casting/quest/lab/welcome.mp4)。第 36 格看短髮同事的笑眼，第 49 格換機位，第 61 格看馬尾同事笑著回應。初次接這四套工具，建議先試 Humanoit 和 Handcraft，最容易在播放時看出改變。
+
+[全曲主版](kanpai/blender/anime/casting/quest/kanpai-quest-3d-small.mp4)保留五人同框和預留的那杯酒。[近景剪輯版](kanpai/blender/anime/casting/quest/lab/kanpai-quest-3d-alt-small.mp4)把兩者中間的 53 格換成試拍的第 20 到 72 格，長 2.12 秒，沿用原本的音樂和歌詞。四套工具只在這兩個近景合併演出。[剪輯方法](kanpai/blender/anime/casting/quest/lab/README.md#把近景放回原來的鏡頭)
 
 [![短髮同事同一機位第 36 格的表演對照](kanpai/blender/anime/casting/quest/lab/smile36.jpg)](kanpai/blender/anime/casting/quest/lab/smile36.jpg)
 
@@ -338,6 +342,19 @@ bash casting/make.sh "$work" still 28d 112
 [每次只開一項](kanpai/blender/anime/casting/quest/lab/README.md#每次只開一項)，比只看整組修改前後更容易決定要用哪套工具。短髮同事第 36 格，單開 Handcraft 就讓拇指與食指兩根指骨的末端距離從 65.5 增至 84.0 毫米，腕骨沒移動。單開 Humanoit 會讓她在這格閉眼，下顎開度仍是 0.36。張嘴笑到 0.67 是另外調整的表情。這兩個數字是 0 到 1 的控制器數值。
 
 可對照[兩人逐項測試結果](kanpai/blender/anime/casting/quest/lab/controls.json)。排練時先試 `--only humanoit` 和 `--only handcraft`，等眨眼、手勢和切鏡時機確定，再用 `--only charbaby`、`--only mesh2hair` 比對上衣外形與頭髮高光。若只需要一個眨眼，能保留已對準歌詞的嘴形。
+
+### 讓兩人笑得不一樣
+
+[![揮手時的指距與閉眼時機，兩人各四格](kanpai/blender/anime/casting/quest/lab/timing.jpg)](kanpai/blender/anime/casting/quest/lab/timing.jpg)
+
+先找出手勢最清楚的那一格，再安排眼睛、臉頰和嘴的先後。這裡每格是 0.04 秒，格號從試拍的第 1 格算起。[逐格控制量](kanpai/blender/anime/casting/quest/lab/motion.json)可以用來重排時機。
+
+| 演員 | 拇指與食指張最開 | 這次笑到閉眼 | 臉頰抬最高 | 下顎張最開 |
+| --- | --- | --- | --- | --- |
+| 短髮同事 | 第 30 格，89.6 毫米 | 第 36 格 | 第 40 格 | 第 42 格 |
+| 馬尾同事 | 第 58 格，92.7 毫米 | 第 61 格 | 第 63 格 | 第 61 格 |
+
+短髮同事先張開手迎接來客，過 0.24 秒笑到閉眼，睜眼時嘴還在張開。馬尾同事已經在笑，手張開後只過 0.12 秒就閉眼，嘴也同時張到最大。若換成別的角色，先決定他何時認出來客，再試著把手勢提前或延後幾格。保留自己的視線目標、手腕路徑和下顎開度，測試哪個時機最好讀。
 
 ### 從一隻空手開始試
 
@@ -367,7 +384,7 @@ python3 -m unittest -v test_adapters
 
 1. 先依[重建說明](kanpai/blender/anime/casting/quest/lab/README.md#重建)準備角色和動作。在獨立資料夾下載[指定版本](kanpai/blender/anime/casting/quest/lab/upstream.json)並核對雜湊。只想用手勢時，重建手勢庫後呼叫 `fingers.fit`，不需要先求髮絲和衣服。
 2. [原本的手腕路徑](kanpai/blender/anime/casting/quest/dining.py)先解好，檢查這隻手沒有拿杯子，再把手勢變換到手腕局部座標。[疊加動作](kanpai/blender/anime/casting/quest/lab/audition.py)時在兩端逐漸淡入、淡出。保留原圖裡兩人左右相望的構圖。
-3. 在 `kanpai/blender/anime/casting/quest/lab` 目錄裡，沿用準備階段的 `work`、`study` 路徑，對準第 36 格各拍一次。兩張圖用同一盞燈、同一台相機、同一套布料和髮絲模擬。對照組用 `--base` 同時關掉四項調整。
+3. 在 `kanpai/blender/anime/casting/quest/lab` 目錄裡，沿用準備階段的 `work`、`study` 路徑，對準第 36 格各拍一次。兩張圖用同一盞燈、同一台相機、同一套布料和髮絲求解器。對照組用 `--base` 關掉四套工具和另外手調的笑容。
 
 ```bash
 blender -b --factory-startup -t 4 --python-exit-code 1 -P audition.py -- \

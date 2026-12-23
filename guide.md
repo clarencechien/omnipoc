@@ -225,6 +225,8 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 | 頭髮成塊、身形偏離設定圖 | [Mesh2Hair、charbaby](#怎麼分辨是哪一項起作用) | **局部有用。** 試拍採用髮絲與輪廓擬合模組。髮根分區、肩線和裁片需要先定好。保留原來的骨長與關節，避免為了貼合單張投影改壞側面。 |
 | 臉部反應太一致 | [Google GNM](#google-gnm-可以幫哪一段) | **有臉部表演參考再試。** 先拆開眉眼和嘴角的左右控制。這版沒有用 GNM 推算身體或臉部。 |
 
+找 NVIDIA 的布料工具時，先看要改哪一層。**布面紋理和反光**選 SimReady Materials。**遊戲裡衣服的變形和碰撞**可評估 [NvCloth](https://github.com/NVIDIAGameWorks/NvCloth)，這部片已有雙層解算器，為了換布紋不需要移植它。[RTXCR Material Library](https://github.com/NVIDIA-RTX/RTXCR-Material-Library) 提供皮膚次表面散射與毛髮著色，[NVlabs/Fabrics](https://github.com/NVlabs/Fabrics) 用於機器人控制。後三者都沒有用在這次試拍。
+
 ### 肩膀和拍手先修哪裡
 
 [![第 27 鏡右肩，原版、修袖山與換牛津布貼圖](kanpai/blender/anime/casting/quest/motionlab/kanpai-shoulder.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-shoulder.jpg)
@@ -246,6 +248,8 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 主角停下時兩腳踝的前後距離從 52.0 公分縮到 12.5 公分。後兩欄的結果相同，這項改善來自重新設計收步。只比較後兩欄，模型使手腕位置平均改變約 3.9 公分。數據描述動作差異，仍需看片判斷節奏、重量感與表演是否合適。其餘角色可查[逐人量測](kanpai/blender/anime/casting/quest/motionlab/assessment.json)。
 
+**換完步態要再看取景。** [第 23 鏡第 96 格的並排畫面](kanpai/blender/anime/casting/quest/motionlab/kanpai-23-shoulder.jpg)中，右邊的主角併步站直，頭部骨骼末端升高 39.7 mm。沿用原本的推鏡會切到髮頂，所以在第 64 至 91 格間[逐漸把取景範圍往上移](kanpai/blender/anime/casting/quest/motionlab/apply_take.py)，在 1280 × 720 畫面上最多移動 49 像素。這組對照同時改了步態、袖山、材質和取景。只想比較動作可看上面的三欄版本。
+
 ### 開拍前要準備什麼
 
 - **有骨架和動作片段**　MotionBricks 有預訓練模型。在這次做法中，以 [CMU 02_01](kanpai/blender/anime/mocap/clips.json) 和原分鏡當引導，按 SOMA 的中立關節軸轉成 30 fps。每次給四格起始與四格目標姿勢，生成中段，再回到 25 fps 驗腳底、提包和圍巾。先留一份只做 IK 的版本，才能判斷模型增加了什麼。
@@ -256,7 +260,7 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 - **MotionBricks**　[程式採 Apache 2.0，SOMA 權重適用 NVIDIA Open Model Agreement](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/docs/soma_model.md#license-and-terms-of-use)。官方列出的 [Bones 衍生 BVH 和 CSV 範例](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/assets/motions/README.md)限內部評估，商用流程排除這批動作及其衍生內容。[CMU 動捕使用說明](https://github.com/una-dinosauria/cmu-mocap/blob/09a07f54f3bbb58797325f009282d0b2048a2871/READMEFIRST.txt#L169-L183)和 Ultraleap 的聲明隨 BVH 包保留。
 - **RGB MoCap 與 GEM-X**　[RGB MoCap 程式為 MIT](https://github.com/toyxyz/toyxyz_RGBMocap/blob/02d07f104cec54d2896d242fb2f6acb262263ecd/LICENSE)。各後端另有條款。GEM-X 的預設程式為 Apache 2.0，另查[第三方模組清單](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df171deff4f293c08e643eb450981e/ATTRIBUTIONS.md)。[這次採用的 NVIDIA 權重](https://huggingface.co/nvidia/GEM-X/tree/b111f2dcf3ebcf57965fd53499cb645dfa5ba25c)適用 [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/)。只取單人身體所需元件，手動指定裁切區域。新增偵測、分割、手部或攝影機模型時，先逐項核對權重和用途。
-- **SimReady Materials**　[官方說明](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/blob/v0.2.0/README.md#license)明列材質和貼圖使用 [MIT-0](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/blob/v0.2.0/LICENSE.md)，可商用、改作、散布且無強制署名。保留來源和版本方便重製。[NVlabs/Fabrics](https://github.com/NVlabs/Fabrics) 是機器人控制工具，搜尋布料時很容易找錯。
+- **SimReady Materials**　[官方說明](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/blob/v0.2.0/README.md#license)明列材質和貼圖使用 [MIT-0](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/blob/v0.2.0/LICENSE.md)，可商用、改作、散布且無強制署名。保留來源和版本方便重製。
 
 發行前另查角色、真人表演、歌詞、作詞作曲、錄音和歌聲的授權範圍。散布渲染影片、提供可編輯角色包、將模型權重包進產品，三者要分別評估。
 

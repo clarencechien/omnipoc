@@ -63,6 +63,23 @@ def install():
     gait.homeward = lambda work, who: load(exit_group(work, who), work)
 
 
+def compose_riverwalk():
+    """The new stop lifts the head by 40 mm. Keep the full hairline in frame."""
+    from line import Yesterday
+    from stage import ease
+
+    original = Yesterday.goto
+
+    def compose(self, index, phase):
+        original(self, index, phase)
+        if self.shot == "23":
+            # Blender's horizontal sensor fit expresses lens shift as a
+            # fraction of the picture width. Ease in 49 px over the push.
+            self.cam.data.shift_y = (49.0 / 1280) * ease(index, 64, 91)
+
+    Yesterday.goto = compose
+
+
 def treatment(work, *, materials=True):
     """Install the performance and garment changes for one Blender process."""
     import applause
@@ -73,6 +90,7 @@ def treatment(work, *, materials=True):
     applause.install()
     tailoring.install()
     if materials:
+        compose_riverwalk()
         textiles.install(work / "textiles")
 
 

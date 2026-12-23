@@ -1,0 +1,279 @@
+{
+  "revision": "54fc563aeaaf819a753d72cc9fdc6713989cdd43",
+  "onnx_sha256": "6c9f78e23decbda8e1cfd1b0cc96980ea4b24b3ca2c808d03b058f48f82fc9ef",
+  "joints_sha256": "57add41fb635ad9b43e85478954c05087b07d57184676ebb5cfe3c5864b5daac",
+  "bind_sha256": "5829af4a5333abdba5ad449360b868faacee99d395971e62f35c0e7169432b63",
+  "runtime": "1.23.2",
+  "provider": "CPUExecutionProvider",
+  "actors": {
+    "Lead": {
+      "shot": "23",
+      "who": "Lead",
+      "frames": 116,
+      "directed_step": true,
+      "source": "cdf98fd1b06261187373e27f6d0ce5d1772be5a408eebaaf325a495ec4347eb6",
+      "leg_gain": 0.2,
+      "candidates": [
+        {
+          "tokens": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "cost": 0.26604,
+          "mean_contact_disagreement": 0.1585,
+          "mean_pelvis_offset_mm": 20.847
+        },
+        {
+          "tokens": [
+            10,
+            9,
+            12,
+            9
+          ],
+          "cost": 0.26685,
+          "mean_contact_disagreement": 0.1508,
+          "mean_pelvis_offset_mm": 24.417
+        },
+        {
+          "tokens": [
+            9,
+            10,
+            11,
+            10
+          ],
+          "cost": 0.26858,
+          "mean_contact_disagreement": 0.1517,
+          "mean_pelvis_offset_mm": 25.334
+        },
+        {
+          "tokens": [
+            11,
+            9,
+            11,
+            9
+          ],
+          "cost": 0.27701,
+          "mean_contact_disagreement": 0.1657,
+          "mean_pelvis_offset_mm": 23.687
+        },
+        {
+          "tokens": [
+            9,
+            11,
+            12,
+            8
+          ],
+          "cost": 0.28519,
+          "mean_contact_disagreement": 0.166,
+          "mean_pelvis_offset_mm": 24.786
+        },
+        {
+          "tokens": [
+            10,
+            11,
+            11,
+            8
+          ],
+          "cost": 0.28767,
+          "mean_contact_disagreement": 0.1804,
+          "mean_pelvis_offset_mm": 19.104
+        },
+        {
+          "tokens": [
+            12,
+            9,
+            11,
+            8
+          ],
+          "cost": 0.29585,
+          "mean_contact_disagreement": 0.1763,
+          "mean_pelvis_offset_mm": 23.812
+        },
+        {
+          "tokens": [
+            11,
+            11,
+            10,
+            8
+          ],
+          "cost": 0.31472,
+          "mean_contact_disagreement": 0.1967,
+          "mean_pelvis_offset_mm": 24.986
+        }
+      ],
+      "selected": [
+        {
+          "tokens": 10,
+          "steps": 33,
+          "seconds": 0.1494,
+          "unpinned_root_error_mm": [
+            6.079,
+            16.928
+          ],
+          "guide_keys_30hz": [
+            0,
+            1,
+            2,
+            3,
+            36,
+            37,
+            38,
+            39
+          ]
+        },
+        {
+          "tokens": 10,
+          "steps": 33,
+          "seconds": 0.1791,
+          "unpinned_root_error_mm": [
+            8.424,
+            10.483
+          ],
+          "guide_keys_30hz": [
+            33,
+            34,
+            35,
+            36,
+            69,
+            70,
+            71,
+            72
+          ]
+        },
+        {
+          "tokens": 10,
+          "steps": 33,
+          "seconds": 0.3692,
+          "unpinned_root_error_mm": [
+            13.427,
+            13.689
+          ],
+          "guide_keys_30hz": [
+            66,
+            67,
+            68,
+            69,
+            102,
+            103,
+            104,
+            105
+          ]
+        },
+        {
+          "tokens": 10,
+          "steps": 33,
+          "seconds": 0.2018,
+          "unpinned_root_error_mm": [
+            5.349,
+            3.851
+          ],
+          "guide_keys_30hz": [
+            99,
+            100,
+            101,
+            102,
+            135,
+            136,
+            137,
+            138
+          ]
+        }
+      ],
+      "diagnostics": {
+        "join_error_mm": 0.0,
+        "solves": {
+          ".R": {
+            "elbow_deg": [
+              27.13,
+              51.19
+            ],
+            "peak_wrist_deg": 26.71
+          },
+          ".L": {
+            "elbow_deg": [
+              21.82,
+              53.33
+            ],
+            "peak_wrist_deg": 16.62
+          }
+        },
+        "peaks": {
+          "Pelvis": {
+            "bone": "Pelvis",
+            "degrees": 1.75,
+            "ending_at": 35
+          },
+          "Lumbar": {
+            "bone": "Lumbar",
+            "degrees": 2.212,
+            "ending_at": 56
+          },
+          "Chest": {
+            "bone": "Chest",
+            "degrees": 2.83,
+            "ending_at": 55
+          },
+          "Neck": {
+            "bone": "Neck",
+            "degrees": 2.709,
+            "ending_at": 35
+          },
+          "Skull": {
+            "bone": "Skull",
+            "degrees": 2.744,
+            "ending_at": 36
+          },
+          "Thigh": {
+            "bone": "Thigh.L",
+            "degrees": 7.929,
+            "ending_at": 34
+          },
+          "Shin": {
+            "bone": "Shin.R",
+            "degrees": 9.34,
+            "ending_at": 27
+          },
+          "Foot": {
+            "bone": "Foot.L",
+            "degrees": 6.234,
+            "ending_at": 55
+          },
+          "Clavicle": {
+            "bone": "Clavicle.R",
+            "degrees": 4.71,
+            "ending_at": 35
+          },
+          "Arm": {
+            "bone": "Arm.L",
+            "degrees": 7.517,
+            "ending_at": 2
+          },
+          "Forearm": {
+            "bone": "Forearm.L",
+            "degrees": 5.739,
+            "ending_at": 13
+          },
+          "Twist": {
+            "bone": "Twist.L",
+            "degrees": 5.591,
+            "ending_at": 13
+          },
+          "Wrist": {
+            "bone": "Wrist.L",
+            "degrees": 5.213,
+            "ending_at": 19
+          },
+          "Finger": {
+            "bone": "Finger.1.3.L",
+            "degrees": 12.71,
+            "ending_at": 19
+          }
+        }
+      },
+      "seconds": 7.99,
+      "max_grip_change_mm": 0.0
+    }
+  }
+}

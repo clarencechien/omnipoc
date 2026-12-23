@@ -343,6 +343,11 @@ def compute(a, work, sub=3, iters=4):
                 if len(p.chunks) == 1
                 else np.concatenate([xyz[:, :, l:r].reshape(t.F, -1, 3) for l, r in p.chunks], axis=1)
             )
+            # A shot may tailor its sleeve cap in the posed arm frame.
+            # Keep the original skinned baseline for both playback layers.
+            fit = getattr(t, "fit_sleeve", None)
+            if p.sleeve and fit is not None:
+                xyz = world(t, fit(t, p, raw))
             if legs and p.name.startswith("Coat forepart"):
                 xyz = world(t, (seated_lap if t.seated else standing_lap)(a, p, raw, legs))
             direction = normals(p, xyz)

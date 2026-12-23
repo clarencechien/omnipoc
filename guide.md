@@ -216,14 +216,24 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 | 畫面問題 | 工具與用途 | 本片的判斷 |
 |---|---|---|
-| 西裝肩膀和上臂有一圈凸起 | [袖山與袖窿](kanpai/blender/anime/casting/armscye.py)、[蒙皮](kanpai/blender/anime/casting/actor.py)、[雙層布料](kanpai/blender/anime/casting/drape.py) | **先修形狀。** 主角西裝的上臂輪廓由袖片形成。固定第 27 鏡的姿勢，先看只套骨架的袖子，再開布料。若兩者都有凸起，先調袖山輪廓與權重。 |
+| 西裝肩膀和上臂有一圈凸起 | [袖山與袖窿](kanpai/blender/anime/casting/armscye.py)、[蒙皮](kanpai/blender/anime/casting/actor.py)、[雙層布料](kanpai/blender/anime/casting/drape.py) | **先修形狀。** 同一姿勢下，蒙皮階段已出現凸起。[袖山修正](#肩膀和拍手先修哪裡)收窄了輪廓，手臂骨長和袖窿保持不變。 |
 | 拍手像兩片板子同時開合 | [原拍手控制](kanpai/blender/anime/casting/quest/celebrate.py)、[手掌網格檢查](kanpai/blender/anime/casting/quest/inspect_applause.py) | **先改表演。** 一手主拍，一手承接。分開控制開度、速度、接觸後讓位及回彈，連手指一起查穿模。對掌時的遮擋會讓單機位動捕漏掉接觸細節。 |
 | 走路擺臂與收步 | [MotionBricks SOMA](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/docs/soma_model.md) | **值得用在上半身插補。** 六段試演的上臂單格最大轉角都比只做動作校正小。小腿的同一個指標反而都略高，著地和停步仍交給腳底約束。 |
 | 從自己的影片取動作 | [RGB MoCap](https://github.com/toyxyz/toyxyz_RGBMocap/blob/02d07f104cec54d2896d242fb2f6acb262263ecd/README.md) 搭配 [GEM-X](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df171deff4f293c08e643eb450981e/README.md) | **有合適的原始影片才值得投入。** 適合先取身體節奏，換上角色骨長後重算肩、肘、手和腳。只把現有瑕疵動畫丟回去，很可能連原來的姿勢問題也留下來。 |
-| 西裝反光平坦、襯衫和針織衫看起來一樣 | [NVIDIA SimReady Materials](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/releases/tag/v0.2.0) | **值得先試特寫。** 下載並核對了 Fabric.zip 的 13 款材質。Oxford 是細織紋，Wool Fuzzy 呈 V 形針織紋，Cotton White 適合做襯衫。織紋與光澤貼圖無法改變袖子的外輪廓。 |
+| 西裝反光平坦、襯衫和針織衫看起來一樣 | [NVIDIA SimReady Materials](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/releases/tag/v0.2.0) | **近景有用。** 從 13 款布料選了 Oxford、Wool Fuzzy 和 Cotton White，分給西裝、針織衫與襯衫。採用[原裁片的平面座標](kanpai/blender/anime/casting/quest/motionlab/textiles.py)，讓織紋跟著衣服動。遠景先看實際像素能否分出差別。 |
 | 打招呼、對望、手型生硬 | [Humanoit、Handcraft](#四套開源工具怎麼接進角色) | **特寫有用。** 第 03 鏡用前者控制眼神，後者提供 64 組手勢。空手可以換指形，握杯和拍手仍需量測實際接觸。 |
 | 頭髮成塊、身形偏離設定圖 | [Mesh2Hair、charbaby](#怎麼分辨是哪一項起作用) | **局部有用。** 試拍採用髮絲與輪廓擬合模組。髮根分區、肩線和裁片需要先定好。保留原來的骨長與關節，避免為了貼合單張投影改壞側面。 |
 | 臉部反應太一致 | [Google GNM](#google-gnm-可以幫哪一段) | **有臉部表演參考再試。** 先拆開眉眼和嘴角的左右控制。這版沒有用 GNM 推算身體或臉部。 |
+
+### 肩膀和拍手先修哪裡
+
+[![第 27 鏡右肩，原版、修袖山與換牛津布貼圖](kanpai/blender/anime/casting/quest/motionlab/kanpai-shoulder.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-shoulder.jpg)
+
+下載[五層滑動對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-shoulder.html)後用瀏覽器開啟。這是第 27 鏡第 185 格，保留原拍手姿勢，另架一台近攝相機。選「調整袖山」，拖曳分界線看肩頭到上臂的弧度。再選「換上 Oxford」，看反光和織紋。兩邊的肩線重合，因為換材質時共用同一份網格。
+
+**肩膀先調袖型。** 用肩肘連線當軸，量 18 個姿勢的右袖外側。袖山區域每格最大半徑的平均值從 54.36 降到 49.35 mm，袖窿縫合位置保持不變。這是[這件西裝的試衣紀錄](kanpai/blender/anime/casting/quest/motionlab/fit-check.json)。換人時依該角色的肩寬和上臂重算，避免把固定的縮小量套到所有人。
+
+**拍手先調哪隻手主動。** 第 27 鏡的主角在拍合前 4 格，右腕平均移動 92.15 mm，左腕移動 44.38 mm。左右手分別負責主拍與承接，再加上讓位、回彈和手指的時間差。這段[拍手控制](kanpai/blender/anime/casting/quest/motionlab/applause.py)沒有使用 GEM-X。五鏡共檢查 3,223 個角色影格，左右手外露網格和各自的自交檢查均無命中。181 次完整拍合的最近距離估計上界落在 0.47 至 0.68 mm。動作的節奏仍需看片判斷。可查[逐次拍合紀錄](kanpai/blender/anime/casting/quest/motionlab/clap-check.json)、[桌面與鄰座檢查](kanpai/blender/anime/casting/quest/motionlab/service-check.json)及[重做方法](kanpai/blender/anime/casting/quest/motionlab/README.md)。
 
 ### 走路的改善來自哪裡
 

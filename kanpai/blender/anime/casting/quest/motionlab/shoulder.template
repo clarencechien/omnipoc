@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;">
+<title>乾杯クエスト ｜ 比較一件西裝</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.65 system-ui,sans-serif;background:#0c1920;color:#f7f3ec;color-scheme:dark}
+body{max-width:1230px;margin:0 auto;padding:30px 26px 44px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #32434a;padding-bottom:16px}
+h1{font-size:clamp(23px,3vw,34px);margin:0;letter-spacing:.03em}
+aside,small{color:#a8c0c7}
+small{font-size:14px}
+strong,.warm{color:#ffce8a}
+main{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(290px,1fr);gap:28px;align-items:start;margin-top:22px}
+section{min-width:0}
+#pane{aspect-ratio:864/720;position:relative;overflow:hidden;user-select:none;touch-action:pan-y;cursor:ew-resize;border-radius:8px}
+#pane img{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#bar{height:100%;width:2px;position:absolute;left:50%;background:#fffc;box-shadow:0 0 6px #15313d7a;pointer-events:none}
+#bar::before{display:grid;place-items:center;content:'‹  ›';font-size:23px;line-height:1;position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);border-radius:50%;width:37px;height:37px;background:#fcfbf3;color:#142632}
+input{width:100%;height:28px;accent-color:#ffce8a;cursor:ew-resize;margin:10px 0 0}
+.labels{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:9px;font-weight:550}
+#r{color:#87e3d2}
+nav{display:grid;gap:8px}
+button,select{font:inherit;color:inherit;border:1px solid #39535c;background:transparent;border-radius:8px;text-align:left;cursor:pointer;transition:background .2s}
+button{padding:9px 13px;display:flex;gap:14px;align-items:center}
+button:hover,button[aria-pressed=true]{border-color:#6eaea7;background:#203b42}
+button b{font-weight:500;letter-spacing:.06em;color:#87e3d2;font-variant-numeric:tabular-nums}
+#explain{font-size:17px;min-height:3.3em}
+h2{color:#ffce8a;font-size:17px;margin:.3em 0 .8em}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:7px 2px;border-bottom:1px solid #31434d}
+th:first-child,td:first-child{text-align:left}
+td:last-child,th:last-child{color:#87e3d2}
+th{font-weight:500}
+aside p{margin:.75em 0 0;font-size:14px}
+footer{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}
+select{padding:5px;max-width:48%;background:#12252d;flex:auto}
+:focus-visible{outline:3px solid #ffce8a;outline-offset:3px}
+@media(max-width:800px){body{padding:15px 13px}main{display:block;margin-top:16px}section+section{margin-top:26px}nav{grid-template-columns:1fr 1fr}button{font-size:14px;padding:7px;gap:7px}.labels{font-size:14px}#explain{font-size:16px}header{gap:4px}small{font-size:13px}}
+</style>
+<header><h1>乾杯クエスト　<span class="warm">西裝試衣間</span></h1>
+<small>第 27 鏡　/　主角右肩　/　第 185 格　/　Cycles</small></header>
+<main>
+<section>
+<div class="labels"><span id="l" class="warm"></span><span id="r"></span></div>
+<div id="pane">
+<img id="right" draggable="false" alt=""><img id="left" draggable="false" alt=""><div id="bar"></div>
+</div>
+<input id="split" aria-label="左圖佔畫面的百分比" type="range" value="41" min="0" max="100" step="1">
+<small>拖曳畫面或用方向鍵移動分界，往最左或最右可看完整單張。</small>
+<footer>
+<select id="from" aria-label="左圖"></select>
+<select id="to" aria-label="右圖"></select>
+</footer>
+</section>
+<section>
+<h2>一次換一個條件</h2>
+<nav aria-label="選擇比較項目"></nav>
+<p id="explain" aria-live="polite"></p>
+<h2>右袖峰值半徑 <small>　mm</small></h2>
+<table><thead><tr><th>位置</th><th>蒙皮</th><th>原模擬</th><th>修袖山</th></tr></thead>
+<tbody></tbody></table>
+<aside><p>沿右袖三條縱線，量袖面到上臂骨軸的距離。每格取袖山區域的最大值，再對 18 個姿勢取平均。此處量的是模擬網格，尚未加厚或細分。</p>
+<p>畫面固定原始拍手姿勢、燈光、曝光與鏡位。Oxford 測試套用 NVIDIA SimReady Materials 的貼圖，保留角色的西裝配色。翻領和縫線沿用原材質。</p></aside>
+</section></main>
+<script>
+const data=__IMAGES__;
+const $=id=>document.getElementById(id);
+const pairs=[
+ ['form','skinned','人台與蒙皮','人台供碰撞參考。套上西裝後，即使還沒模擬布料，肩頭也已經鼓起。'],
+ ['skinned','simulated','啟用布料','看腋下和手肘的折痕。雙層布料改變了皺褶，肩頭的弧度仍接近原來的蒙皮。'],
+ ['simulated','tailored','調整袖山','從畫面左側的肩線往下看。原來的凸起收窄了，袖窿縫合位置保持不變。'],
+ ['tailored','simready','換上 Oxford','觀察袖面和前胸的細織紋。材質改變光澤，外輪廓由同一份網格決定。']
+];
+const split=$('split'), pane=$('pane'), from=$('from'), to=$('to');
+function move(){
+ const x=split.value+'%';
+ $('left').style.clipPath='inset(0 '+(100-Number(split.value))+'% 0 0)';
+ $('bar').style.left=x;
+ split.setAttribute('aria-valuetext',x);
+}
+function display(){
+ for(const [key,el,tag] of [[from.value,'left','l'],[to.value,'right','r']]){
+  $(el).src=data[key].src;
+  $(el).alt=data[key].title;
+  $(tag).textContent=data[key].title;
+ }
+ const which=pairs.findIndex(arr=>arr[0]===from.value && arr[1]===to.value);
+ document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===which?'true':'false'));
+ $('explain').textContent=which===-1?(from.value===to.value?'兩邊是同一張畫面。可以換一個條件再看。':'這組自選比較可能同時改了幾個條件。可切換上方的四組對照，逐一辨認差異。'):pairs[which][3];
+ move();
+}
+function preset(i){from.value=pairs[i][0];to.value=pairs[i][1];split.value=31;display()}
+for(const [name,val] of Object.entries(data)){
+ if(name==='values')continue;
+ for(const s of [from,to])s.add(new Option(val.title,name));
+}
+for(const s of [from,to])s.onchange=display;
+for(const [i,pair] of pairs.entries()){
+ const b=document.createElement('button'), n=document.createElement('b');
+ n.textContent='0'+(i+1);b.append(n,pair[2]);b.onclick=()=>preset(i);document.querySelector('nav').append(b);
+}
+for(const [key,name] of [['outside','外側'],['rear_quarter','後外側'],['back','後側']]){
+ let row=document.querySelector('tbody').insertRow();
+ row.insertCell().textContent=name;
+ for(const key2 of ['skinned','simulation','tailored']) row.insertCell().textContent=data.values[key2][key].toFixed(1);
+}
+split.addEventListener('input', move);
+function drag(e){
+ const b=pane.getBoundingClientRect();
+ split.value=(e.clientX-b.left)*100/b.width;move();
+}
+pane.onpointerdown=e=>{pane.setPointerCapture(e.pointerId);drag(e)};
+pane.onpointermove=e=>{if(pane.hasPointerCapture(e.pointerId))drag(e)};
+preset(2);
+</script>
+</html>

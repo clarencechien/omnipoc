@@ -1,0 +1,44 @@
+{
+  "23-Lead": {
+    "frames": 116,
+    "bones": 51,
+    "worst_frame": 1,
+    "bone": "Foot.L",
+    "max_position_difference_mm": 0.0008907
+  },
+  "30a-Junior": {
+    "frames": 72,
+    "bones": 51,
+    "worst_frame": 72,
+    "bone": "Foot.L",
+    "max_position_difference_mm": 0.0024252
+  },
+  "30a-Pony": {
+    "frames": 72,
+    "bones": 51,
+    "worst_frame": 12,
+    "bone": "Foot.R",
+    "max_position_difference_mm": 0.0017239
+  },
+  "30a-Lead": {
+    "frames": 72,
+    "bones": 51,
+    "worst_frame": 71,
+    "bone": "Foot.R",
+    "max_position_difference_mm": 0.0010855
+  },
+  "30a-Senior": {
+    "frames": 72,
+    "bones": 51,
+    "worst_frame": 18,
+    "bone": "Foot.R",
+    "max_position_difference_mm": 0.0027988
+  },
+  "30a-Bob": {
+    "frames": 72,
+    "bones": 51,
+    "worst_frame": 72,
+    "bone": "Foot.R",
+    "max_position_difference_mm": 0.0037372
+  }
+}

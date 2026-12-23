@@ -1,0 +1,17 @@
+{
+  "source": "https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/releases/download/v0.2.0/Fabric.zip",
+  "license": "MIT-0",
+  "archive_sha256": "a68ca7376ed4abd6160ff7fed234cd1012bded73fd17f1588adcd34a91fe7d42",
+  "files": {
+    "Fabric_Oxford_diffuse.jpg": "dcf42cb003095a8b33db40821306a513540310c85cb75e5fad335c7c3eeb5b4c",
+    "Fabric_Oxford_normal.jpg": "6abdfef232ba5ea2fab09a20662ac567ccee7430da3e3a242bf382de116ac950",
+    "Fabric_Oxford_glossy_roughness.jpg": "455d5d6373141a538e2ba39ec369073335f9c40065bdc1d37ea5ba39e3c982e3",
+    "Fabric_Wool_Fuzzy_diffuse.jpg": "1f0bc62db2d98809dbf8e3ceae48a7e8d4ea36e31a8f5ee5a7c81b2938c49f02",
+    "Fabric_Wool_Fuzzy_normal.jpg": "fcd02216d496ea42a34248624858a6650fcbc261ef691b679e812a1f6c8695d8",
+    "Fabric_Wool_Fuzzy_glossy_roughness.jpg": "c3d9a369e44f9b2ad084e6fce76e0afc8352e94be400982f9a1db9ed7359e3f6",
+    "Fabric_Cotton_White_diffuse.jpg": "f70cb4a86a4e4c835c2ef92387b85e816f0df4da8ec9cbc7b6d8b04f5dfb04ff",
+    "Fabric_Cotton_White_normal.jpg": "ecc2898bcda156b8884003216e6497fc9e9c8287f90ce4955b7621a691cad94c",
+    "Fabric_Cotton_White_glossy_roughness.jpg": "1832b6996083bd57b2237cc3f78df9afac1bbe953bfd13c4989b831c339427d8",
+    "Fabric_Cotton_White_glossy_weight.jpg": "434b2a2f9886f251a86fe6c659a524858667945b5213fbc74c724848d0c2d860"
+  }
+}

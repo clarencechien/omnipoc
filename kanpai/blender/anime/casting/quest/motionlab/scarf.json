@@ -1,0 +1,43 @@
+{
+  "shot": "30a",
+  "frames": 72,
+  "pairs": 8352,
+  "lead": [
+    "Knotted tassels 0",
+    "Knotted tassels 1",
+    "Trailing muffler 0",
+    "Trailing muffler 1"
+  ],
+  "senior": [
+    "Arm.L",
+    "Arm.R",
+    "Barrel cuff.L",
+    "Barrel cuff.R",
+    "Breast welt",
+    "Coat forepart.L",
+    "Coat forepart.R",
+    "Collar stand",
+    "Jacket collar",
+    "Keeper",
+    "Leather belt",
+    "Placket",
+    "Pocket flap.L",
+    "Pocket flap.R",
+    "Puff",
+    "Rolled lapel.L",
+    "Rolled lapel.R",
+    "Set sleeve.L",
+    "Set sleeve.R",
+    "Shirt front.L",
+    "Shirt front.R",
+    "Shirt sleeve lining.L",
+    "Shirt sleeve lining.R",
+    "Sleeve hem.L",
+    "Sleeve hem.R",
+    "Trousers",
+    "Turn down collar.L",
+    "Turn down collar.R",
+    "Watch band.L"
+  ],
+  "intersections": []
+}

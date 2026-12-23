@@ -1,0 +1,113 @@
+{
+  "shot": "10",
+  "visible": 61,
+  "carried": 45,
+  "checks": 15006,
+  "near_plane_margin_mm": 12.494,
+  "lowest_clearance_over_boards_mm": 2.173,
+  "maximum_digit_gap_upper_bounds_mm": {
+    "Arm.L": [
+      0.479,
+      0.578,
+      0.282,
+      0.309,
+      0.176
+    ],
+    "Arm.R": [
+      0.479,
+      0.578,
+      0.282,
+      0.309,
+      0.176
+    ]
+  },
+  "intersections": [],
+  "guests": {
+    "10": {
+      "Lead": {
+        "frames": 218,
+        "checks": 17876,
+        "lowest_sample_over_boards_mm": 26.325,
+        "intersections": []
+      },
+      "Junior": {
+        "frames": 218,
+        "checks": 17876,
+        "lowest_sample_over_boards_mm": 54.007,
+        "intersections": []
+      },
+      "Senior": {
+        "frames": 218,
+        "checks": 17876,
+        "lowest_sample_over_boards_mm": 17.558,
+        "intersections": []
+      }
+    },
+    "26": {
+      "Lead": {
+        "frames": 233,
+        "checks": 19106,
+        "lowest_sample_over_boards_mm": 39.632,
+        "intersections": []
+      },
+      "Junior": {
+        "frames": 233,
+        "checks": 19106,
+        "lowest_sample_over_boards_mm": 46.609,
+        "intersections": []
+      },
+      "Senior": {
+        "frames": 233,
+        "checks": 19106,
+        "lowest_sample_over_boards_mm": 16.695,
+        "intersections": []
+      }
+    },
+    "27": {
+      "Lead": {
+        "frames": 290,
+        "checks": 23780,
+        "lowest_sample_over_boards_mm": 37.327,
+        "intersections": []
+      },
+      "Junior": {
+        "frames": 290,
+        "checks": 23780,
+        "lowest_sample_over_boards_mm": 177.744,
+        "intersections": []
+      },
+      "Senior": {
+        "frames": 290,
+        "checks": 23780,
+        "lowest_sample_over_boards_mm": 131.773,
+        "intersections": []
+      },
+      "Bob": {
+        "frames": 290,
+        "checks": 23780,
+        "lowest_sample_over_boards_mm": 9.626,
+        "intersections": []
+      },
+      "Pony": {
+        "frames": 290,
+        "checks": 23780,
+        "lowest_sample_over_boards_mm": 65.716,
+        "intersections": []
+      }
+    }
+  },
+  "arm_pairs": {
+    "10": {
+      "checks": 3348,
+      "intersections": []
+    },
+    "26": {
+      "checks": 2796,
+      "intersections": []
+    },
+    "27": {
+      "checks": 11600,
+      "intersections": []
+    }
+  }
+}

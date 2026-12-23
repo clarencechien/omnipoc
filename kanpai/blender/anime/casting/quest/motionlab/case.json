@@ -1,0 +1,42 @@
+{
+  "frames": 116,
+  "pairs": 12876,
+  "case": [
+    "Briefcase | Binding",
+    "Briefcase | Brass | brushed",
+    "Briefcase | Full grain cowhide",
+    "Briefcase | Worn edge"
+  ],
+  "surfaces": [
+    "Arm.L",
+    "Arm.R",
+    "Shirt front.R",
+    "Shirt front.L",
+    "Placket",
+    "Jacket collar",
+    "Collar stand",
+    "Turn down collar.R",
+    "Turn down collar.L",
+    "Coat forepart.R",
+    "Rolled lapel.R",
+    "Pocket flap.R",
+    "Set sleeve.R",
+    "Sleeve hem.R",
+    "Barrel cuff.R",
+    "Shirt sleeve lining.R",
+    "Coat forepart.L",
+    "Rolled lapel.L",
+    "Pocket flap.L",
+    "Breast welt",
+    "Puff",
+    "Set sleeve.L",
+    "Sleeve hem.L",
+    "Barrel cuff.L",
+    "Shirt sleeve lining.L",
+    "Trousers",
+    "Leather belt",
+    "Keeper"
+  ],
+  "excluded": "Arm.R against Full grain leather, includes grip",
+  "intersections": []
+}

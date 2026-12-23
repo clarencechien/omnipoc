@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>乾杯クエスト · 步態比較</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101a23;color:#f5eee3;font:15px/1.55 system-ui,"Noto Sans CJK TC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(100% - 52px,1250px);margin:30px auto 38px}header,.row,.controls,.right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}
+h1{margin:3px 0 0;line-height:1.25;letter-spacing:.025em;font-size:clamp(24px,3.3vw,39px)}.brand{color:#f6bd73;letter-spacing:.17em;font-size:12px;font-weight:700}p{margin:0;color:#b2c4cd}
+select,button{font:inherit;color:#e5eff4;background:#172735;border:1px solid #364752;border-radius:7px;padding:8px 13px;cursor:pointer}button:hover,select:hover{background:#273c4b}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #f6bd73;outline-offset:3px}
+#play{background:#f5bf75;color:#122131;border-color:#f5bf75;font-weight:700;min-width:75px}
+.deck{margin:24px 0 14px;display:grid;grid-template-columns:repeat(3,1fr);background:#1a2b38;border:1px solid #314250;border-radius:12px;overflow:hidden}
+article{min-width:0;position:relative;--tone:#c5dcea}
+article+article{border-left:1px solid #384a57}article:nth-child(2){--tone:#f4bc72}article:nth-child(3){--tone:#67e1c8}
+h2{font-size:clamp(14px,1.8vw,21px);font-weight:630;line-height:1.3;color:var(--tone);margin:17px 19px 3px}small{font-size:13px;color:#afc2cd}
+article small{display:block;min-height:26px;padding:0 19px}
+canvas{width:100%;display:block;aspect-ratio:1/1;cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}
+.readout{padding:12px 18px 14px;background:#142431;display:flex;justify-content:space-between;gap:7px;font-size:13px;flex-wrap:wrap;color:#b0c2cd}
+strong{color:#f1f6f9;font-weight:550}.grounds{display:flex;gap:7px;font-size:13px;position:absolute;top:0;left:0}
+.controls{margin-top:16px;display:grid;grid-template-columns:auto auto auto minmax(70px,1fr) auto auto;gap:9px}#scrub{width:100%;accent-color:#f5bf75;cursor:pointer}#counter{min-width:80px;text-align:center}
+label{display:flex;gap:6px;align-items:center;font-size:13px;color:#bed0db}
+input[type=checkbox]{accent-color:#78deca;width:16px;height:16px}
+.info{border-top:1px solid #344652;margin-top:20px;padding-top:18px;display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
+.info strong{display:block;margin-bottom:3px}.gold{color:#f5bf75}output{color:#c7d6df}#hint{font-size:13px}#mid{color:#67e1c8}
+@media(max-width:840px){main{width:calc(100% - 24px);margin:19px auto}.deck{margin-top:17px}
+article small{display:none}h2{margin:12px 7px 2px;font-size:clamp(10px,2.9vw,16px)}canvas{aspect-ratio:3/5}.readout{padding:8px;font-size:12px;display:grid;grid-template-columns:auto;gap:0}
+.controls{grid-template-columns:auto auto auto 1fr auto;gap:6px}#scrub{grid-row:1;grid-column:1/-1}select,button{font-size:14px;padding:8px}
+.info{grid-template-columns:auto;gap:12px;font-size:14px}.right{gap:6px}#hint{font-size:12px}#counter{min-width:60px}#play{min-width:63px}}
+</style></head><body>
+<main>
+<header><section><div class="brand">乾杯クエスト　/　MOTION STUDY</div><h1>同一場戲，三種走法</h1></section>
+<div class="right"><select id="shot" aria-label="選擇角色與分鏡">
+<option value="23-Lead">23　河岸 · Lead</option>
+<option value="30a-Junior">30a　雪夜 · Junior</option>
+<option value="30a-Pony">30a　雪夜 · Pony</option>
+<option value="30a-Lead">30a　雪夜 · Lead</option>
+<option value="30a-Senior">30a　雪夜 · Senior</option>
+<option value="30a-Bob">30a　雪夜 · Bob</option>
+</select><button id="angle">正側面</button></div></header>
+<section class="deck" aria-label="三種版本同步播放">
+<article><h2>01　原版</h2><small>原片的動捕與既有 IK</small><canvas aria-label="原版關節軌跡"></canvas><div class="readout"></div></article>
+<article><h2>02　動作校正</h2><small>調整姿勢、重心與落腳</small><canvas aria-label="動作校正後的關節軌跡"></canvas><div class="readout"></div></article>
+<article><h2>03　加上模型</h2><small>MotionBricks 補間與同一套校正</small><canvas aria-label="模型補間與接觸校正後的關節軌跡"></canvas><div class="readout"></div></article>
+</section>
+<div class="row"><p id="hint">拖曳人物旋轉視角。鞋底亮點表示離地小於 3 毫米。</p>
+<label><input type="checkbox" checked id="trail">手腕軌跡</label></div>
+<div class="controls">
+<button id="play">暫停</button><button aria-label="前一格" id="prev">❮</button><button aria-label="下一格" id="next">❯</button>
+<input id="scrub" type="range" min="0" value="0" max="115" step="1" aria-label="時間軸">
+<output id="counter">1 / 116</output>
+<select id="speed" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option></select></div>
+<section class="info"><div><strong id="focus"></strong><p id="detail"></p></div>
+<div><strong id="mid"></strong><p>比較 02 和 03 的兩手腕，取全鏡平均位置差。差異大小不能直接代表好壞。上臂、小腿讀數是全鏡相鄰兩格間的最大轉角。</p></div></section>
+</main>
+<script>
+"use strict";
+const data=__POSE_DATA__;
+const by=id=>document.getElementById(id), panels=Array.from(document.querySelectorAll("canvas"));
+const colors=["#c5dcea","#f4bc72","#67e1c8"];
+let row, frame=0, time=0, yaw=.48, running=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+const shade=(hex,b)=>"rgb("+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*b)).join(",")+")";
+function paint(c,idx) {
+ const box=c.getBoundingClientRect(), w=box.width,h=box.height, dpr=Math.min(2.5,window.devicePixelRatio||1);
+ if(c.width!==Math.round(dpr*w)||c.height!==Math.round(dpr*h)){c.width=Math.round(dpr*w);c.height=Math.round(dpr*h)}
+ const g=c.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+ const take=row.takes[idx], p=take.p[frame], tone=colors[idx], near=Math.cos(yaw), side=Math.sin(yaw);
+ const center=by("shot").value.startsWith("23")?95:0;
+ const base=Math.min(w/1260,h/2110);
+ function project(v){
+   const x=v[0]-center,y=v[1],z=v[2]-846;
+   const u=x*near+y*side,vv=y*near-x*side;
+   const depth=vv*.985-z*.17, k=base*4900/(4900+depth);
+   return [w*.5+u*k,h*.49-(z*.985+vv*.17)*k,depth,k];
+ }
+ function line(a,b,col,r){
+   g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.strokeStyle=col;g.lineWidth=r;g.lineCap="round";g.stroke()
+ }
+ function circle(a,r,col){g.beginPath();g.arc(a[0],a[1],Math.max(.3,r),0,Math.PI*2);g.fillStyle=col;g.fill()}
+ function poly(q,col){g.beginPath();q.forEach((a,i)=>i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1]));g.closePath();g.fillStyle=col;g.fill()}
+ const grad=g.createLinearGradient(0,0,0,h);
+ grad.addColorStop(0,"#1a2b38");grad.addColorStop(.76,"#203947");grad.addColorStop(1,"#152630");g.fillStyle=grad;g.fillRect(0,0,w,h);
+ const travel=row.travel[frame];
+ for(let i=-6;i<=6;i++){
+   const t=250*i-travel%250;
+   line(project([t,-1060,0]),project([t,1060,0]),"#38505c",.65);
+   line(project([-1350,i*200,0]),project([1350,i*200,0]),i?"#364c58":"#4a6372",i ? .65 : 1);
+ }
+ if(by("trail").checked){
+  [9,18].forEach(j=>{
+   let last;
+   for(let f=Math.max(0,frame-12); f<=frame; f++){
+     const v=project(take.p[f][j]);if(last)line(last,v,shade(tone,.64),.65+1.7*(1-(frame-f)/12));last=v;
+   }
+  })
+ }
+ const a=p.map(project), paintQueue=[];
+ function item(order,fn){paintQueue.push([order,fn])}
+ function limb(i,j,r,light=1){
+   const pos=(a[i][2]+a[j][2])/2, k=(a[i][3]+a[j][3])/2;
+   item(pos,()=>{
+    const thickness=2*r*k, b=light*Math.max(.56,Math.min(1.04,.91-pos/1400));
+    line(a[i],a[j],"#10202b",thickness+2);
+    line(a[i],a[j],shade(tone,b),thickness);
+    line(a[i],a[j],shade(tone,b*.76),thickness*.48);
+    circle(a[i],Math.max(1.4,r*k*.92),shade(tone,b));
+    circle(a[j],Math.max(1.4,r*k*.86),shade(tone,b*1.04))
+   })
+ }
+ limb(0,1,59);limb(1,2,66);limb(2,3,72);limb(3,4,34);
+ limb(7,16,44);limb(11,20,48);
+ item(a[5][2],()=>{
+  const rad=116*a[5][3];circle(a[5],rad+1,"#122634");circle(a[5],rad,tone);
+  line(a[5],a[6],shade(tone,.56),rad*.25);circle(a[6],rad*.16,"#fff1d4")
+ });
+ for(let s=0;s<2;s++){
+  const j=7+s*9;
+  limb(j,j+1,37);limb(j+1,j+2,29);limb(j+2,j+3,24);
+  limb(j+4,j+5,47);limb(j+5,j+6,36);limb(j+6,j+8,28);limb(j+8,j+7,27);
+  if(take.ground[frame][s]){
+    const v=p[j+6];const mark=project([v[0],v[1],0]);
+    item(-5000,()=>{
+       mark[1]+=base*35;
+       circle(mark,Math.max(3,base*51),"#6df7bd55");
+       circle(mark,Math.max(1.8,base*23),"#a6ffdf")
+    })
+  }
+ }
+ if(a.length>25){
+   item(a[25][2]-10,()=>{
+    poly(a.slice(26),"#855338");line(a[26],a[27],"#e3ac72",2.1);
+    line(a[25],a[26],"#dda675",1.3);line(a[25],a[27],"#dda675",1.3);
+   })
+ }
+ paintQueue.sort((x,y)=>y[0]-x[0]).forEach(el=>el[1]());
+}
+function draw(){
+ by("scrub").value=frame;by("counter").textContent=(frame+1)+" / "+row.travel.length;
+ by("play").textContent=running?"暫停":"播放";
+ panels.forEach(paint)
+}
+function select(){
+ row=data[by("shot").value];frame=0;time=0;by("scrub").max=row.travel.length-1;
+ const river=by("shot").value==="23-Lead";
+ by("focus").textContent=river?"看第 72 至 91 格的收步":"看擺臂和支撐腳的交替";
+ by("detail").textContent=river?"原版停步時，兩腳踝沿行進方向相距 52 公分。加入後腳跟進後，距離縮至約 12.5 公分。":"每人保留原片的行走路線、起步時機和視線。切換角色可查看不同體型下的肩肘與膝蓋。";
+ by("mid").textContent="兩版的手腕位置平均相差 "+(row.wrist/10).toFixed(1)+" 公分";
+ document.querySelectorAll(".readout").forEach((el,i)=>{el.innerHTML="<span>上臂 <strong>"+row.peaks[i][0].toFixed(1)+"°</strong></span><span>小腿 <strong>"+row.peaks[i][1].toFixed(1)+"°</strong></span>"});draw()
+}
+let previous=0;
+function go(f){running=false;frame=(f+row.travel.length)%row.travel.length;time=0;draw()}
+by("play").onclick=()=>{running=!running;previous=0;draw()};
+by("prev").onclick=()=>go(frame-1);by("next").onclick=()=>go(frame+1);
+by("shot").onchange=select;by("scrub").oninput=e=>go(Number(e.target.value));
+by("angle").onclick=()=>{yaw=Math.abs(yaw) < .01 ? .48 : 0;by("angle").textContent=yaw?"正側面":"斜前方";draw()};
+by("trail").onchange=draw;
+addEventListener("resize",draw);
+addEventListener("keydown",e=>{
+ if(["INPUT","SELECT","BUTTON"].includes(e.target.tagName))return;
+ if(e.code==="Space"){e.preventDefault();by("play").click()}
+ if(e.key==="ArrowLeft")go(frame-1);if(e.key==="ArrowRight")go(frame+1)
+});
+for(const c of panels){
+ let start=null;
+ c.onpointerdown=e=>{start=[e.clientX,yaw];c.setPointerCapture(e.pointerId)};
+ c.onpointermove=e=>{if(start){yaw=start[1]+(e.clientX-start[0])*.012;by("angle").textContent="正側面";draw()}};
+ c.onpointercancel=c.onpointerup=()=>{start=null}
+}
+function tick(now){
+ if(running&&previous){
+  time+=Math.min(250,now-previous)*Number(by("speed").value);
+  if(time>=40){frame=(frame+Math.floor(time/40))%row.travel.length;time%=40;draw()}
+ }
+ previous=now;requestAnimationFrame(tick)
+}
+select();requestAnimationFrame(tick)
+</script>
+</body></html>

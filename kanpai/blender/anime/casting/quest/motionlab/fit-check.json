@@ -1,0 +1,609 @@
+{
+  "shot": "27",
+  "actor": "Lead",
+  "pose": "original",
+  "frames": [
+    2,
+    101,
+    121,
+    124,
+    127,
+    129,
+    131,
+    134,
+    144,
+    162,
+    172,
+    185,
+    188,
+    209,
+    220,
+    238,
+    268,
+    289
+  ],
+  "method": "Distance from upper-arm axis on simulated surface before solidify and subdivision",
+  "rows_inclusive": [
+    5,
+    20
+  ],
+  "columns": {
+    "outside": 51,
+    "back": 0,
+    "rear_quarter": 58
+  },
+  "sleeves": {
+    "R": {
+      "seam_max_change_mm": 0.0,
+      "mean_peak_mm": {
+        "skinned": {
+          "outside": 57.465,
+          "back": 79.494,
+          "rear_quarter": 68.244
+        },
+        "simulation": {
+          "outside": 54.361,
+          "back": 79.136,
+          "rear_quarter": 65.688
+        },
+        "tailored": {
+          "outside": 49.35,
+          "back": 67.38,
+          "rear_quarter": 57.609
+        }
+      },
+      "peak_mm": {
+        "skinned": {
+          "outside": [
+            55.2321,
+            55.2048,
+            57.5654,
+            55.4184,
+            56.823,
+            59.0683,
+            59.5991,
+            57.059,
+            57.7627,
+            57.4939,
+            57.1941,
+            59.7155,
+            58.2606,
+            57.8605,
+            58.0109,
+            59.6973,
+            55.8128,
+            56.588
+          ],
+          "back": [
+            66.1917,
+            73.5862,
+            80.0871,
+            80.4872,
+            82.8156,
+            83.3016,
+            82.5427,
+            80.1159,
+            78.9089,
+            82.2586,
+            85.0825,
+            83.6108,
+            83.0122,
+            79.5766,
+            81.4787,
+            83.2875,
+            75.0645,
+            69.4863
+          ],
+          "rear_quarter": [
+            63.1967,
+            65.8027,
+            68.2235,
+            66.9636,
+            68.7538,
+            70.311,
+            70.3044,
+            67.8852,
+            67.9677,
+            68.9831,
+            70.1122,
+            70.8068,
+            69.6876,
+            68.3059,
+            68.8932,
+            70.4556,
+            66.3882,
+            65.349
+          ]
+        },
+        "simulation": {
+          "outside": [
+            52.8898,
+            52.8918,
+            54.3971,
+            52.5165,
+            53.7644,
+            55.7271,
+            56.2046,
+            53.9805,
+            54.5932,
+            54.3275,
+            54.05,
+            56.3534,
+            54.9374,
+            54.5868,
+            54.6888,
+            56.2321,
+            53.0096,
+            53.3516
+          ],
+          "back": [
+            66.4731,
+            73.1978,
+            79.6816,
+            80.1003,
+            82.4335,
+            82.9146,
+            82.1524,
+            79.7167,
+            78.5131,
+            81.8772,
+            84.558,
+            83.1475,
+            82.6318,
+            79.1477,
+            81.0829,
+            82.9034,
+            74.6275,
+            69.2883
+          ],
+          "rear_quarter": [
+            62.4061,
+            63.4154,
+            65.5399,
+            64.4414,
+            66.0902,
+            67.5374,
+            67.5726,
+            65.2839,
+            65.4065,
+            66.3943,
+            67.2882,
+            67.8916,
+            66.995,
+            65.5982,
+            66.2239,
+            67.5375,
+            63.7317,
+            63.036
+          ]
+        },
+        "tailored": {
+          "outside": [
+            49.903,
+            50.0974,
+            48.1957,
+            48.7767,
+            49.6618,
+            49.8456,
+            49.0523,
+            48.4701,
+            48.3558,
+            49.5558,
+            50.218,
+            48.875,
+            49.452,
+            48.7197,
+            49.0907,
+            50.0592,
+            50.1206,
+            49.8419
+          ],
+          "back": [
+            66.6133,
+            67.0708,
+            66.7021,
+            66.9812,
+            68.2261,
+            68.3007,
+            67.5034,
+            66.555,
+            66.2039,
+            67.5494,
+            68.848,
+            68.193,
+            67.9318,
+            67.1864,
+            67.6952,
+            68.7177,
+            66.7943,
+            65.765
+          ],
+          "rear_quarter": [
+            58.6432,
+            59.1363,
+            56.7648,
+            57.6479,
+            57.6557,
+            57.3352,
+            56.8143,
+            56.8408,
+            56.3783,
+            57.4176,
+            57.7958,
+            56.6308,
+            57.3257,
+            57.3627,
+            57.6621,
+            58.1495,
+            58.9677,
+            58.4307
+          ]
+        }
+      }
+    },
+    "L": {
+      "seam_max_change_mm": 0.0,
+      "mean_peak_mm": {
+        "skinned": {
+          "outside": 57.943,
+          "back": 78.23,
+          "rear_quarter": 68.208
+        },
+        "simulation": {
+          "outside": 55.096,
+          "back": 77.796,
+          "rear_quarter": 65.549
+        },
+        "tailored": {
+          "outside": 50.527,
+          "back": 67.766,
+          "rear_quarter": 58.232
+        }
+      },
+      "peak_mm": {
+        "skinned": {
+          "outside": [
+            54.5051,
+            54.2452,
+            59.7581,
+            56.9957,
+            58.0014,
+            60.1021,
+            60.39,
+            56.5798,
+            57.7669,
+            61.3727,
+            60.8779,
+            60.1101,
+            57.513,
+            58.734,
+            59.4417,
+            58.3524,
+            54.1421,
+            54.0846
+          ],
+          "back": [
+            66.2497,
+            69.8954,
+            79.2771,
+            80.5461,
+            82.2983,
+            82.37,
+            81.7291,
+            81.191,
+            80.7843,
+            82.0445,
+            83.4395,
+            82.4308,
+            82.5331,
+            77.7015,
+            79.741,
+            80.3913,
+            69.2765,
+            66.2496
+          ],
+          "rear_quarter": [
+            61.8718,
+            63.5511,
+            69.2043,
+            67.9332,
+            69.4453,
+            70.6329,
+            70.5517,
+            68.137,
+            68.6979,
+            71.1574,
+            71.7995,
+            70.959,
+            69.8552,
+            68.2903,
+            69.652,
+            69.5825,
+            63.8698,
+            62.5575
+          ]
+        },
+        "simulation": {
+          "outside": [
+            52.999,
+            52.0836,
+            56.2686,
+            53.931,
+            54.9106,
+            56.8917,
+            57.0473,
+            53.6247,
+            54.6876,
+            58.0693,
+            57.9137,
+            56.9569,
+            54.8583,
+            55.4713,
+            56.0524,
+            55.2407,
+            52.0276,
+            52.6991
+          ],
+          "back": [
+            66.99,
+            69.5283,
+            78.8624,
+            80.189,
+            81.6995,
+            81.7318,
+            81.1005,
+            80.655,
+            80.3531,
+            81.4257,
+            82.9056,
+            81.799,
+            81.9525,
+            77.3143,
+            79.1605,
+            79.8756,
+            68.8954,
+            65.8891
+          ],
+          "rear_quarter": [
+            61.2801,
+            61.672,
+            66.3917,
+            65.1386,
+            66.4204,
+            67.4485,
+            67.363,
+            65.2727,
+            65.7969,
+            68.0446,
+            68.6946,
+            67.8455,
+            66.6455,
+            65.5941,
+            66.6859,
+            66.5593,
+            61.8661,
+            61.1702
+          ]
+        },
+        "tailored": {
+          "outside": [
+            50.4255,
+            49.7217,
+            49.2702,
+            50.0842,
+            51.1189,
+            51.2651,
+            50.6958,
+            50.4704,
+            50.9779,
+            51.3555,
+            51.9527,
+            50.7908,
+            51.7163,
+            49.0466,
+            49.6387,
+            50.8302,
+            49.7721,
+            50.357
+          ],
+          "back": [
+            67.2855,
+            66.8713,
+            67.341,
+            67.783,
+            68.6012,
+            68.5547,
+            68.1531,
+            68.076,
+            67.9892,
+            68.3741,
+            68.9461,
+            68.5203,
+            68.5361,
+            67.9059,
+            67.1991,
+            66.543,
+            66.7378,
+            66.3685
+          ],
+          "rear_quarter": [
+            58.5301,
+            57.6549,
+            57.1069,
+            58.453,
+            58.6566,
+            58.3368,
+            58.0657,
+            58.8094,
+            58.6674,
+            58.4453,
+            58.8383,
+            58.4852,
+            59.3195,
+            57.2743,
+            57.5343,
+            58.0702,
+            57.8253,
+            58.0943
+          ]
+        }
+      }
+    }
+  },
+  "charts": {
+    "Junior": {
+      "Shirt front.R": {
+        "material": "Cotton_White",
+        "quads": 6035,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.05067
+      },
+      "Shirt front.L": {
+        "material": "Cotton_White",
+        "quads": 6035,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.05067
+      },
+      "Coat forepart.R": {
+        "material": "Oxford",
+        "quads": 8896,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.05927
+      },
+      "Set sleeve.R": {
+        "material": "Oxford",
+        "quads": 5440,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.02857
+      },
+      "Coat forepart.L": {
+        "material": "Oxford",
+        "quads": 8896,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.05927
+      },
+      "Set sleeve.L": {
+        "material": "Oxford",
+        "quads": 5440,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.02721
+      }
+    },
+    "Pony": {
+      "Cardigan": {
+        "material": "Wool_Fuzzy",
+        "quads": 20316,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.05874
+      },
+      "Bunched sleeve.R": {
+        "material": "Wool_Fuzzy",
+        "quads": 12160,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.04085
+      },
+      "Bunched sleeve.L": {
+        "material": "Wool_Fuzzy",
+        "quads": 12160,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.03977
+      }
+    },
+    "Lead": {
+      "Shirt front.R": {
+        "material": "Cotton_White",
+        "quads": 6035,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.03946
+      },
+      "Shirt front.L": {
+        "material": "Cotton_White",
+        "quads": 6035,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.03946
+      },
+      "Coat forepart.R": {
+        "material": "Oxford",
+        "quads": 8844,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.05617
+      },
+      "Set sleeve.R": {
+        "material": "Oxford",
+        "quads": 5440,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.028
+      },
+      "Coat forepart.L": {
+        "material": "Oxford",
+        "quads": 8844,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.05614
+      },
+      "Set sleeve.L": {
+        "material": "Oxford",
+        "quads": 5440,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.02806
+      }
+    },
+    "Senior": {
+      "Shirt front.R": {
+        "material": "Cotton_White",
+        "quads": 6035,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.05776
+      },
+      "Shirt front.L": {
+        "material": "Cotton_White",
+        "quads": 6035,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.05776
+      },
+      "Coat forepart.R": {
+        "material": "Oxford",
+        "quads": 8740,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.07721
+      },
+      "Set sleeve.R": {
+        "material": "Oxford",
+        "quads": 5440,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.04785
+      },
+      "Coat forepart.L": {
+        "material": "Oxford",
+        "quads": 8740,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.07721
+      },
+      "Set sleeve.L": {
+        "material": "Oxford",
+        "quads": 5440,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.04873
+      }
+    },
+    "Bob": {
+      "Gathered blouse": {
+        "material": "Cotton_White",
+        "quads": 14300,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.02697
+      },
+      "Lantern.R": {
+        "material": "Cotton_White",
+        "quads": 9120,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.02172
+      },
+      "Lantern.L": {
+        "material": "Cotton_White",
+        "quads": 9120,
+        "degenerate_or_folded_quads": 0,
+        "max_axis_step_tiles": 0.0219
+      }
+    }
+  }
+}

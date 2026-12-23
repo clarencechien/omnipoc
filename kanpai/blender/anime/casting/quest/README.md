@@ -1,8 +1,10 @@
 # 乾杯クエスト ｜ 全曲 3D 製作
 
-[**下載全曲 · 47.3 MB**](kanpai-quest-3d-small.mp4) · [高畫質母版 · 147.5 MB](kanpai-quest-3d.mp4) · [36 鏡總覽](kanpai-quest-3d.jpg) · [分鏡與成片](comparison.jpg)
+[**下載全曲，日文與正體中文歌詞已燒入畫面 · 49.2 MB**](kanpai-quest-3d-lyrics.mp4) · [可切換字幕版 · 47.3 MB](kanpai-quest-3d-small.mp4) · [高畫質母版 · 147.5 MB](kanpai-quest-3d.mp4)
 
-[![乾杯クエスト，從黃昏的橫丁到雪夜歸途](cover.jpg)](kanpai-quest-3d-small.mp4)
+[![乾杯クエスト，從黃昏的橫丁到雪夜歸途](cover.jpg)](kanpai-quest-3d-lyrics.mp4)
+
+[36 鏡總覽](kanpai-quest-3d.jpg) · [分鏡與成片](comparison.jpg) · [雙語歌詞製作及驗證](#雙語歌詞燒入畫面)
 
 [下載逐格對照頁](screening.html) · [操作說明](#離線逐格對照) · [剪輯時間與費用表](cuts.csv) · [下載檢查](#下載檢查與剪輯表) · [四套工具的試拍](lab/)
 
@@ -175,6 +177,20 @@ python3 compare.py kanpai-quest-3d.mp4 comparison.jpg
 
 - 第 21 鏡共 180 格廣角。排演工具和渲染共用 `jump_lens` 的機位。在 720p 畫面上把前排杯心投影到後排頭部附近，半徑 63 × 70 像素的橢圓範圍內列入 `check_frames`。最靠近的格號仍要看實拍，手指和泡沫都有可能超出杯緣。
 - 第 30a 鏡離店時，門檻伸至場景的 X = 2.125 公尺處。排演記錄最後一人的左右腳骨端點與前緣的最小水平距離，低於 100 mm 時列入複查。需再核對鞋跟、腳尖和裙擺。
+
+## 雙語歌詞燒入畫面
+
+[全曲固定歌詞版](kanpai-quest-3d-lyrics.mp4)沿用[原版的 57 組歌詞及時間碼](../../../../results/gpt-image/mv/kanpai-lyrics.srt)。日文用白色 Noto Sans CJK JP，正體中文用暖黃色 Noto Sans CJK TC。兩行文字直接畫在影片裡，播放器關閉字幕也能看到。音樂間奏保留乾淨畫面。要關閉歌詞或使用離線逐格對照頁，請下載下方的可切換字幕版。
+
+[燒字工具](burn_lyrics.py)需要 FFmpeg 的 libass 濾鏡、Fontconfig、Noto Sans CJK 粗體與 NumPy。以本目錄為起點，輸出檔名需尚未使用。小檔和高畫質版都從高畫質母版直接製作，`--small` 指定 1,710 kbps 目標，省略時使用 CRF 15。
+
+```sh
+python3 burn_lyrics.py kanpai-quest-3d.mp4 "$work/kanpai-quest-3d-lyrics.mp4" --small
+python3 burn_lyrics.py kanpai-quest-3d.mp4 "$work/kanpai-quest-3d-lyrics-hq.mp4"
+python3 -m unittest -v test_burn_lyrics
+```
+
+[驗證紀錄](kanpai-quest-3d-lyrics.json)比對原始 AAC 封包、36 章的時間及名稱、各章起點的關鍵格和 4,940 格的播放時間。逐句抽查首格、中間格與末格，分開量測日文與正體中文筆畫區域的亮度偏差，並檢查相鄰的無字畫面。輸出檔不含額外的字幕軌，可避免重複顯示。
 
 ## 小容量下載版
 

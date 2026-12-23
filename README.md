@@ -2,11 +2,13 @@
 
 ## 乾杯クエスト｜36 鏡 3D MV
 
-[**下載全曲 · 47.3 MB**](kanpai/blender/anime/casting/quest/kanpai-quest-3d-small.mp4) · [高畫質母版 · 147.5 MB](kanpai/blender/anime/casting/quest/kanpai-quest-3d.mp4) · [36 鏡總覽](kanpai/blender/anime/casting/quest/kanpai-quest-3d.jpg) · [分鏡與成片](kanpai/blender/anime/casting/quest/comparison.jpg)
+[**下載全曲，日文與正體中文歌詞已燒入畫面 · 49.2 MB**](kanpai/blender/anime/casting/quest/kanpai-quest-3d-lyrics.mp4) · [可切換字幕版 · 47.3 MB](kanpai/blender/anime/casting/quest/kanpai-quest-3d-small.mp4) · [高畫質母版 · 147.5 MB](kanpai/blender/anime/casting/quest/kanpai-quest-3d.mp4)
 
-[![乾杯クエスト，從黃昏的橫丁到雪夜歸途](kanpai/blender/anime/casting/quest/cover.jpg)](kanpai/blender/anime/casting/quest/kanpai-quest-3d-small.mp4)
+[![乾杯クエスト，從黃昏的橫丁到雪夜歸途](kanpai/blender/anime/casting/quest/cover.jpg)](kanpai/blender/anime/casting/quest/kanpai-quest-3d-lyrics.mp4)
 
-**36 鏡全曲動畫，共 3 分 17.60 秒。** 以 Blender Cycles 原生 1280 × 720、25 fps 製作。32 鏡新拍，4 鏡沿用 Casting 演出。兩個版本都有原曲、章節和可開關的日文與繁中歌詞。到影片頁選 **Download raw file** 下載。
+[36 鏡總覽](kanpai/blender/anime/casting/quest/kanpai-quest-3d.jpg) · [分鏡與成片](kanpai/blender/anime/casting/quest/comparison.jpg) · [雙語歌詞製作及驗證](kanpai/blender/anime/casting/quest/README.md#雙語歌詞燒入畫面)
+
+**36 鏡全曲動畫，共 3 分 17.60 秒。** 以 Blender Cycles 原生 1280 × 720、25 fps 製作。32 鏡新拍，4 鏡沿用 Casting 演出。點封面下載雙語歌詞版，日文在上、正體中文在下，不必開字幕。需要無字畫面或逐格對照時，選可切換字幕版或母版。到影片頁選 **Download raw file** 下載。
 
 [逐格對照網頁](kanpai/blender/anime/casting/quest/screening.html) · [剪輯時間與費用表](kanpai/blender/anime/casting/quest/cuts.csv) · [製作與實測](kanpai/blender/anime/casting/quest/README.md#成片與實測) · [四套開源工具試拍](kanpai/blender/anime/casting/quest/lab/)
 

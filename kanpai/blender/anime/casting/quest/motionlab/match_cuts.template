@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>乾杯クエスト｜原版與試拍逐格對照</title>
+<style>
+:root{color-scheme:dark;--ink:#101c23;--dim:#afc4cd;--mint:#80e8cb;--honey:#ffd697}
+*{box-sizing:border-box}body{margin:0;background:#09141b;color:#f7f4ea;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1080px,100%);margin:auto;padding:14px 22px 32px}
+h1{margin:0;font-size:clamp(19px,2.6vw,26px);font-weight:650;letter-spacing:.05em}
+small,output{color:var(--dim);font-size:14px}output{font-variant-numeric:tabular-nums}
+header,nav,.bar,.tools,section{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,nav{margin-bottom:12px}
+button,select{padding:7px 13px;min-height:39px;border:1px solid #3a505b;background:#152730;color:inherit;border-radius:8px;font:inherit;cursor:pointer}
+button:hover,select:hover{background:#223c46}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+button[aria-pressed=true],#play{color:#10202a;background:var(--mint);border-color:var(--mint);font-weight:650}
+#old[aria-pressed=true]{background:var(--honey);border-color:var(--honey)}
+#old[aria-pressed=false]{color:var(--honey)}#new[aria-pressed=false],#impact{color:var(--mint)}
+#stage{position:relative;margin:0;aspect-ratio:16/9;background:#030809;overflow:hidden;border-radius:5px}
+canvas{display:block;width:100%;height:100%}
+#slider{position:absolute;inset:0;touch-action:pan-y;cursor:ew-resize}#slider:focus-visible{outline:3px solid var(--honey);outline-offset:-3px}
+#line{position:absolute;top:0;bottom:0;width:2px;background:white;left:50%;transform:translateX(-50%);box-shadow:0 0 4px #10202a}
+#line:after{content:'‹  ›';white-space:pre;position:absolute;bottom:5%;left:50%;transform:translateX(-50%);font:bold 20px/32px sans-serif;background:white;color:var(--ink);border-radius:18px;padding:0 8px}
+video{position:absolute;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.tools{gap:6px}#seek{width:100%;accent-color:var(--mint);margin:4px 0;height:28px;cursor:pointer}
+section{border-top:1px solid #2c424c;padding-top:13px;margin-top:15px}#points button{font-size:14px;min-height:36px}
+p{font-size:15px;color:var(--dim);margin:9px 0}#error{color:#ffb49d}#error:empty{display:none}
+#status{font-variant-numeric:tabular-nums}#impact{min-width:4em}
+@media(max-width:720px){main{padding:12px}header{gap:2px}small,output{font-size:13px}.bar{gap:8px}nav{gap:8px}
+button,select{font-size:14px;padding:7px 9px}#points button{font-size:13px}#line:after{font-size:16px;line-height:25px}
+#shots,#modes{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;width:100%}#status{font-size:14px}p{font-size:14px}}
+</style>
+<main>
+ <header><h1>乾杯クエスト</h1><small>原版與試拍逐格對照　25 格／秒</small></header>
+ <nav aria-label="分鏡與顯示方式">
+  <div class="tools" id="shots"></div>
+  <div class="tools" id="modes">
+   <button id="old">原版</button><button id="both">左右對照</button><button id="new">試拍</button>
+  </div>
+ </nav>
+ <figure id="stage">
+  <video preload="auto" playsinline></video>
+  <canvas width="1280" height="720" aria-label="同時間的兩版畫面"></canvas>
+  <div id="slider" role="slider" tabindex="0" aria-label="原版寬度百分比" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+   <div id="line"></div>
+  </div>
+ </figure>
+ <p id="error" role="alert"></p>
+ <input id="seek" aria-label="影片影格" type="range" min="1" value="1">
+ <div class="bar">
+  <div class="tools">
+   <button id="play">播放</button>
+   <button id="prev">前一格</button><button id="next">後一格</button>
+   <select id="speed" aria-label="播放速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">¼ 速</option></select>
+   <button id="mute">靜音</button>
+  </div>
+  <div id="status"><span id="impact"></span> <span id="frame"></span>　<output id="tc"></output></div>
+ </div>
+ <section>
+  <strong id="topic"></strong><div class="tools" id="points"></div>
+ </section>
+ <p id="detail"></p>
+ <small>按住畫面左右拖曳。空白鍵播放或暫停，方向鍵逐格查看，A 看原版，B 看試拍，C 回到左右對照。全曲時間碼依序為分、秒、格。</small>
+</main>
+<script id="movie" type="application/octet-stream">__MOVIE__</script>
+<script>
+'use strict';
+const data=__TAKES__, shots=data.timeline, fps=data.fps, total=data.frames;
+const $=id=>document.getElementById(id), video=document.querySelector('video');
+const ctx=document.querySelector('canvas').getContext('2d',{alpha:false});
+const [w,h]=data.size, [topY,lowerY]=data.y_offsets;
+const detail={
+ '23':'先看右手帶動提包，再看最後一步如何放慢。試拍也在後半段調整構圖，讓髮頂留在畫框內。',
+ '27':'拍合格以試拍主角的掌面接觸為準。留意左右手準備和回彈的幅度，再聽掌心合起來的時機。',
+ '30a':'看五個人的落腳時間、揮別與擺臂。第 63 格主角的左手避開衣襬，這個修正在遠景只有幾個像素。'
+};
+let split=50, frame=0, active, requested=null;
+const clamp=i=>Math.min(total-1,Math.max(0,i));
+const fmt=(i,n=2)=>String(i).padStart(n,'0');
+const tc=f=>[Math.floor(f/fps/60),Math.floor(f/fps)%60,f%fps].map(i=>fmt(i)).join(':');
+const pressed=(item,on)=>item.setAttribute('aria-pressed',String(on));
+function makeButton(parent,text,run){
+ const button=document.createElement('button');
+ button.textContent=text; button.onclick=run; $(parent).appendChild(button); return button;
+}
+const chapters=shots.map(t=>makeButton('shots',t.shot+' '+t.name,()=>seek(t.first)));
+function display(i){
+ frame=clamp(i);
+ const t=shots.find(x=>frame<x.first+x.frames), local=frame-t.first+1;
+ if(active!==t){
+   active=t; chapters.forEach((b,k)=>pressed(b,shots[k]===t));
+   $('topic').textContent=t.change; $('detail').textContent=detail[t.shot];
+   $('points').replaceChildren();
+   for(const [at,title] of t.points) makeButton('points',at+' '+title,()=>seek(t.first+at-1));
+ }
+ const count=t.claps.filter(i=>i<=local).length;
+ $('impact').textContent=t.claps.length&&local>=t.claps[0]-16&&local<=t.claps[t.claps.length-1]+16
+     ?'拍合 '+fmt(count)+' / '+t.claps.length+'　':'';
+ $('frame').textContent=fmt(local,3)+' / '+fmt(t.frames,3)+' 格';
+ $('tc').textContent='全曲 '+tc(t.source+local-1);
+ $('seek').value=frame+1;
+}
+function draw(){
+ if(video.readyState<2) return;
+ const cut=Math.round(w*split/100);
+ if(cut)ctx.drawImage(video,0,topY,cut,h,0,0,cut,h);
+ if(cut<w)ctx.drawImage(video,cut,lowerY,w-cut,h,cut,0,w-cut,h);
+}
+function wipe(x){
+ split=Math.round(Math.max(0,Math.min(100,x)));
+ $('line').style.left=split+'%'; $('line').hidden=split===0||split===100;
+ $('slider').setAttribute('aria-valuenow',split);
+ pressed($('old'),split===100);pressed($('new'),split===0);pressed($('both'),split>0&&split<100);
+ draw();
+}
+function drag(e){
+ const r=$('slider').getBoundingClientRect(); wipe(100*(e.clientX-r.left)/r.width);
+}
+$('slider').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);drag(e)};
+$('slider').onpointermove=e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))drag(e)};
+$('slider').onkeydown=e=>{
+ if(!['Home','End','ArrowLeft','ArrowRight'].includes(e.key)) return;
+ e.preventDefault();e.stopPropagation();
+ wipe(e.key==='Home'?0:e.key==='End'?100:split+(e.key==='ArrowLeft'?-1:1));
+};
+$('old').onclick=()=>wipe(100);$('new').onclick=()=>wipe(0);$('both').onclick=()=>wipe(50);
+function seek(i){
+ video.pause(); requested=clamp(i); display(requested);
+ if(video.readyState)video.currentTime=(requested+.25)/fps;
+}
+function refresh(){
+ if(!video.seeking&&video.readyState>=2){
+   draw();
+   if(requested==null)display(Math.floor(video.currentTime*fps+1e-5));
+ }
+}
+video.onloadedmetadata=()=>{if(requested!=null)seek(requested)};
+video.onloadeddata=refresh;
+video.onseeked=()=>{
+ if(requested!==null && Math.floor(video.currentTime*fps)!==requested)return;
+ requested=null; refresh();
+};
+video.onerror=()=>$('error').textContent='無法讀取內嵌影片，請下載完整 HTML 後用支援 H.264 的瀏覽器開啟。';
+if('requestVideoFrameCallback' in video){
+ function paint(_,meta){
+  if(!video.paused&&!video.seeking&&requested===null){draw();display(Math.round(meta.mediaTime*fps))}
+  video.requestVideoFrameCallback(paint);
+ }
+ video.requestVideoFrameCallback(paint);
+}else{
+ const paint=()=>{if(!video.paused)refresh();requestAnimationFrame(paint)};paint();
+}
+video.onplay=()=>$('play').textContent='暫停';
+video.onpause=()=>{$('play').textContent='播放';refresh()};
+video.onended=()=>{draw();display(total-1)};
+$('play').onclick=async()=>{
+ if(!video.paused){video.pause();return}
+ if(frame===total-1)seek(0);
+ try{await video.play()}catch(e){if(e.name!=='AbortError')video.onerror()}
+};
+$('prev').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);
+$('seek').max=total;$('seek').oninput=e=>seek(Number(e.target.value)-1);
+$('speed').onchange=e=>video.playbackRate=Number(e.target.value);
+$('mute').onclick=()=>{video.muted=!video.muted;$('mute').textContent=video.muted?'開聲音':'靜音'};
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select'))return;
+ if(e.code==='Space'&&e.target.matches('button'))return;
+ const id={ArrowLeft:'prev',ArrowRight:'next',Space:'play',KeyA:'old',KeyB:'new',KeyC:'both'}[e.code];
+ if(id){e.preventDefault();$(id).click()}
+});
+display(0);wipe(50);
+// One seekable object for the whole comparison. Do not keep a very large
+// data URL on the element or parse it again for every single-frame seek.
+function attachMovie(){
+ const source=$('movie').textContent, parts=[];
+ $('movie').remove();
+ if(Uint8Array.fromBase64)parts.push(Uint8Array.fromBase64(source));
+ else {
+  for(let i=0;i<source.length;i+=65536){
+   const s=atob(source.slice(i,i+65536)), bytes=new Uint8Array(s.length);
+   for(let j=0;j<s.length;j++)bytes[j]=s.charCodeAt(j);
+   parts.push(bytes);
+  }
+ }
+ video.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
+}
+try{attachMovie()}catch(e){video.onerror()}
+</script>
+</html>

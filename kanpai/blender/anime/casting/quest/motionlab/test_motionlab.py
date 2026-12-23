@@ -25,6 +25,7 @@ from leg_labels import consistent_sides
 from tailoring import cap_delta, round_rings
 from cut_motion import SPP, lyrics_for_edit, music, replay
 from clap_movie import schedule
+from match_cuts import clock, timeline, offline
 from beat_check import HZ, attacks, relative
 from applause import BIRTHDAY_BEATS, rhythm
 from score import LENGTH, BOUNDS
@@ -35,6 +36,44 @@ from wrist_review import area
 from rgb_feet import counts, ground_track
 from fabric_panel import footprint
 from motion_layers import audit as audit_layers, compose, motion
+
+
+class Comparison(unittest.TestCase):
+    def test_shot_clock(self):
+        takes = timeline(SPP)
+        self.assertEqual([t["first"] for t in takes], [0, 116, 406])
+        self.assertEqual(takes[-1]["first"] + takes[-1]["frames"], 478)
+        self.assertEqual([len(t["claps"]) for t in takes], [0, 11, 0])
+        self.assertEqual(clock(takes[1]["source"] + takes[1]["claps"][0] - 1), "02:30:06")
+        self.assertEqual(clock(25 * 60 - 1), "00:59:24")
+        for take in takes:
+            self.assertTrue(all(1 <= f <= take["frames"] for f, _ in take["points"]))
+        self.assertEqual(timeline(["27"])[0]["first"], 0)
+        for order in [[], ["27", "27"], ["30a", "23"], ["08"]]:
+            with self.assertRaises(ValueError):
+                timeline(order)
+
+    def test_viewer_requires_matched_movie(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "review.mp4"
+            src.write_bytes(b"test")
+            data = dict(
+                sha256=hashlib.sha256(b"test").hexdigest(),
+                fps=25,
+                frames=116,
+                timeline=timeline(["23"]),
+                y_offsets=[64, 848],
+                size=[1280, 720],
+            )
+            src.with_suffix(".json").write_text(json.dumps(data))
+            dest = src.with_suffix(".html")
+            offline(src, dest)
+            page = dest.read_text()
+            self.assertIn('type="application/octet-stream">dGVzdA==</script>', page)
+            self.assertNotIn("__TAKES__", page)
+            src.write_bytes(b"wrong")
+            with self.assertRaises(ValueError):
+                offline(src, src.with_name("bad.html"))
 
 
 class ExportedWalks(unittest.TestCase):

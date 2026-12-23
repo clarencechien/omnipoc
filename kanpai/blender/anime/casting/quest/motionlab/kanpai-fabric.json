@@ -1,0 +1,83 @@
+{
+  "order": [
+    "stock",
+    "simready"
+  ],
+  "pixels_per_frame": 921600,
+  "measure": "Count full-frame pixels with absolute luma code change >= threshold. Y' = 0.2126 R' + 0.7152 G' + 0.0722 B', 8-bit sRGB.",
+  "cases": [
+    {
+      "shot": "23",
+      "frame": 30,
+      "crop": [
+        218,
+        74,
+        512,
+        384
+      ],
+      "sha256": [
+        "f79fabcb8fe4a4c2548bd5830fd3d6e1fe8359942248d2130d1600cb2de67631",
+        "1de38b3aee4a5323b06cced4787778338789fd56a305b4554b6bb762682b91b5"
+      ],
+      "changed_pixels": {
+        "at_least_3": 15642,
+        "at_least_8": 361
+      }
+    },
+    {
+      "shot": "23",
+      "frame": 96,
+      "crop": [
+        113,
+        150,
+        512,
+        384
+      ],
+      "sha256": [
+        "906d33d8006ef3c9923964b778db47da6828edce348bf5dddc0b37310aeb1018",
+        "9c725e416bab43841d720101cc6a4733ed8938d43d1dfe2985847b15cb42111a"
+      ],
+      "changed_pixels": {
+        "at_least_3": 73552,
+        "at_least_8": 13960
+      }
+    },
+    {
+      "shot": "27",
+      "frame": 63,
+      "crop": [
+        32,
+        226,
+        512,
+        384
+      ],
+      "sha256": [
+        "fe9efd675ccc807da9b8df0dd6d4050e88fa75faeb945739f877ecbf80fc552d",
+        "2dbc58e174d417c7cee1cc1070789d742b334b506812401baf0428aad0ffd97b"
+      ],
+      "changed_pixels": {
+        "at_least_3": 32137,
+        "at_least_8": 12572
+      }
+    },
+    {
+      "shot": "27",
+      "frame": 185,
+      "crop": [
+        400,
+        227,
+        512,
+        384
+      ],
+      "sha256": [
+        "94ce6e0bacb8d6e80758342ce315ca7662024b2a57f7a4c5f58dec444048e2af",
+        "361945a6d791593b268c50f53d8addcf636fa2d9f99acb1cf04874ee6a954af9"
+      ],
+      "changed_pixels": {
+        "at_least_3": 73088,
+        "at_least_8": 21970
+      }
+    }
+  ],
+  "panel_sha256": "6fd36f0a2c17d0832d23babd4b8e138e626876d03a64103a999bda541714221f"
+}

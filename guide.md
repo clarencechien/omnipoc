@@ -220,7 +220,7 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 | 拍手像兩片板子同時開合 | [原拍手控制](kanpai/blender/anime/casting/quest/celebrate.py)、[手掌網格檢查](kanpai/blender/anime/casting/quest/inspect_applause.py) | **先改表演。** 一手主拍，一手承接。分開控制開度、速度、接觸後讓位及回彈，連手指一起查穿模。對掌時的遮擋會讓單機位動捕漏掉接觸細節。 |
 | 走路擺臂與收步 | [MotionBricks SOMA](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/docs/soma_model.md) | **值得用在上半身插補。** 六段試演的上臂單格最大轉角都比只做動作校正小。小腿的同一個指標反而都略高，著地和停步仍交給腳底約束。 |
 | 從自己的影片取動作 | [RGB MoCap](https://github.com/toyxyz/toyxyz_RGBMocap/blob/02d07f104cec54d2896d242fb2f6acb262263ecd/README.md) 搭配 [GEM-X](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df171deff4f293c08e643eb450981e/README.md) | **取節拍有用。** [第 27 鏡三次拍點](#gem-x-能找對拍點嗎)全抓到，開合幅度偏小。配合角色的肩寬和 IK 才接近原動作。輸出 BVH 和從影片解出骨架是兩個步驟。 |
-| 西裝反光平坦、襯衫和針織衫看起來一樣 | [NVIDIA SimReady Materials](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/releases/tag/v0.2.0) | **近景有用。** 從 13 款布料選了 Oxford、Wool Fuzzy 和 Cotton White，分給西裝、針織衫與襯衫。採用[原裁片的平面座標](kanpai/blender/anime/casting/quest/motionlab/textiles.py)，讓織紋跟著衣服動。遠景先看實際像素能否分出差別。 |
+| 西裝反光平坦、襯衫和針織衫看起來一樣 | [NVIDIA SimReady Materials](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/releases/tag/v0.2.0) | **西裝近景值得用。** 從 13 款布料選了 Oxford、Wool Fuzzy 和 Cotton White，分給西裝、針織衫與襯衫。用[裁片座標](kanpai/blender/anime/casting/quest/motionlab/textiles.py)讓織紋跟著衣服動。[同姿勢的四組對照](#布料換到正片裡差多少)裡，針織衫的原材質反而更容易看出織紋。 |
 | 打招呼、對望、手型生硬 | [Humanoit、Handcraft](#四套開源工具怎麼接進角色) | **特寫有用。** 第 03 鏡用前者控制眼神，後者提供 64 組手勢。空手可以換指形，握杯和拍手仍需量測實際接觸。 |
 | 頭髮成塊、身形偏離設定圖 | [Mesh2Hair、charbaby](#怎麼分辨是哪一項起作用) | **局部有用。** 試拍採用髮絲與輪廓擬合模組。髮根分區、肩線和裁片需要先定好。保留原來的骨長與關節，避免為了貼合單張投影改壞側面。 |
 | 轉腕時變細，或換骨架後雙手對不準 | [Google GNM Body](#google-gnm-可以幫哪一段) | **適合核對骨長和學習分段扭轉。** 片中已有保體積蒙皮和前臂扭轉骨。測試後保留六人的骨長，校正動作時用 IK 固定手掌。 |
@@ -243,6 +243,17 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 **已有音樂可以先對拍。** 在第 27 鏡的原曲中，主要脈動約每 0.58 秒一次。把主角的 11 次拍合移到選定的音樂起音，快拍時縮短揮手距離，其他四人的節奏不動。相對於先前自由拍手的試演，拍合格距最近起音的平均時間差從 80 降到 10 毫秒，手腕單格最大位移從 41.98 降到 32.63 mm。這是[用同一段音樂選拍點並核對的結果](kanpai/blender/anime/casting/quest/motionlab/beat-check.json)，用來查剪輯同步。動作是否自然仍要看回放。
 
 **換了拍手動作要重新試衣。** 在第 27 鏡[新版全部 290 格](kanpai/blender/anime/casting/quest/motionlab/fit-applause.json)各做兩次布料模擬。逐格用完全相同的姿勢比較有無修袖山，右袖外側平均最大半徑從 53.36 降到 49.92 mm，左袖從 54.11 降到 50.40 mm。兩側每一格都有縮小，袖窿接縫未移位。這項量測檢查上臂輪廓，完整衣服仍須查內裡、腋下、手肘與桌面。
+
+### 布料換到正片裡差多少
+
+[看四組原尺寸對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-fabric.png) · [各格雜湊與亮度變化](kanpai/blender/anime/casting/quest/motionlab/kanpai-fabric.json) · [重拍方法](kanpai/blender/anime/casting/quest/motionlab/README.md#在正片裡比較材質)
+
+左右兩欄都已修過袖山。角色、動作、裁片、機位與光線相同，左欄用原材質，右欄改用 SimReady。看圖時放到原尺寸，先比第二排西裝肩頭的光，再看第三排針織衫的直紋。
+
+- **西裝**　在河岸全景，換布料只讓全畫面約 1.70% 的像素亮度差達 3 階。推到近景後是 7.98%，肩頭亮面和翻領邊緣比較容易分辨。生日近景則留意白襯衫和深色西裝的反光差別。
+- **針織衫**　馬尾同事的袖口和前襟，原材質的細紋比較清楚。試拍保留 Wool Fuzzy 的結果。若想保留原先的編織感，可以保留原本的紋理與凹凸，單獨試新版粗糙度。
+
+以上比較的是 8 位元畫面的亮度變化。間接照明和降噪也會影響統計，變動範圍大並不能判斷哪個版本比較好。肩形、腋下摺痕和穿模仍要分開處理。
 
 ### GEM-X 能找對拍點嗎
 

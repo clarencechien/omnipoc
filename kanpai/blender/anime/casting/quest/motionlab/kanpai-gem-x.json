@@ -1,0 +1,4294 @@
+{
+  "code": "4aef1452e5df171deff4f293c08e643eb450981e",
+  "weights": "b111f2dcf3ebcf57965fd53499cb645dfa5ba25c",
+  "checkpoints": {
+    "body_s240000.ckpt": "e244d27f2834eb6382c5f6b9cbf2a38681b685514a1b2e86f8f3d2592d614959",
+    "vitpose.pth": "8e3eec71dbd6bb745eba8c6debe3e4b97bcfd1d01f300099f2eedf50b9a80c8e",
+    "motion_native77_e774_s292175.ckpt": "c7790f4587e518bcea40cb8281c9be2233d37f6caa668835462542760dcf82aa",
+    "motion_stats_raw.npz": "b7719b634e0fc1f001005605d117d77448c8d4a110923149df58529c68112ed6"
+  },
+  "original_fps": 25,
+  "model_fps": 30,
+  "distinct_images": 206,
+  "notes": [
+    "Known lens and rotation. No pose or depth input.",
+    "Clap IK reuses the original detections, pose and motion. It was developed on this shot.",
+    "The two views of the walk share animation frames 1 through 50.",
+    "Fixed paired reuses the image features and exchanges selected 2D side labels.",
+    "Stage times are wall seconds on shared CPUs, with concurrent rendering."
+  ],
+  "takes": {
+    "clap": {
+      "conditions": {
+        "hand_set_boxes": [
+          [
+            1.0,
+            613.0,
+            397.0,
+            750.0
+          ],
+          [
+            20.0,
+            646.0,
+            390.0,
+            771.0
+          ],
+          [
+            40.0,
+            637.0,
+            385.0,
+            802.0
+          ]
+        ],
+        "lower_leg_swap_frames_25hz": [],
+        "keypoints": {
+          "device": "cpu",
+          "torch": "2.10.0+cpu",
+          "batch": 4,
+          "seconds": 782.663,
+          "fields": {
+            "points": [
+              48,
+              77,
+              3
+            ]
+          }
+        },
+        "pose": {
+          "device": "cpu",
+          "torch": "2.10.0+cpu",
+          "batch": 2,
+          "seconds": 544.85,
+          "fields": {
+            "tokens": [
+              48,
+              1024
+            ]
+          }
+        },
+        "motion": {
+          "device": "cpu",
+          "torch": "2.10.0+cpu",
+          "batch": 2,
+          "seconds": 2.396,
+          "fields": {
+            "body_pose": [
+              48,
+              228
+            ],
+            "identity_coeffs": [
+              48,
+              128
+            ],
+            "scale_params": [
+              48,
+              57
+            ],
+            "global_orient": [
+              48,
+              3
+            ],
+            "transl": [
+              48,
+              3
+            ],
+            "contact_logits": [
+              48,
+              6
+            ]
+          }
+        }
+      },
+      "shot": "27",
+      "frames": 40,
+      "first": 121,
+      "samples_30hz": 48,
+      "source_rgb_sha256": "c9dce9ad31b55448aa78bc808317f2fd1de4ea709cc0976dbfea128e22b250b3",
+      "landmarks": [
+        "Arm.L",
+        "Arm.R",
+        "Forearm.L",
+        "Forearm.R",
+        "Wrist.L",
+        "Wrist.R"
+      ],
+      "error_px": {
+        "all": {
+          "mean": 11.57,
+          "median": 10.88,
+          "p95": 23.99,
+          "peak": 33.18
+        },
+        "by_joint": {
+          "shoulder": {
+            "mean": 12.84,
+            "median": 13.39,
+            "p95": 18.28,
+            "peak": 20.61
+          },
+          "elbow": {
+            "mean": 15.74,
+            "median": 15.64,
+            "p95": 27.81,
+            "peak": 33.18
+          },
+          "wrist": {
+            "mean": 6.13,
+            "median": 5.6,
+            "p95": 11.74,
+            "peak": 15.62
+          }
+        },
+        "by_side": {
+          "Arm.L": {
+            "mean": 12.37,
+            "median": 13.2,
+            "p95": 18.28,
+            "peak": 20.61
+          },
+          "Arm.R": {
+            "mean": 13.32,
+            "median": 13.81,
+            "p95": 17.76,
+            "peak": 19.51
+          },
+          "Forearm.L": {
+            "mean": 17.56,
+            "median": 17.98,
+            "p95": 26.69,
+            "peak": 29.2
+          },
+          "Forearm.R": {
+            "mean": 13.91,
+            "median": 10.02,
+            "p95": 28.88,
+            "peak": 33.18
+          },
+          "Wrist.L": {
+            "mean": 7.22,
+            "median": 6.67,
+            "p95": 13.17,
+            "peak": 15.62
+          },
+          "Wrist.R": {
+            "mean": 5.04,
+            "median": 4.58,
+            "p95": 8.31,
+            "peak": 8.91
+          }
+        }
+      },
+      "wrist_spread_2d": {
+        "units": "px",
+        "estimated_local_minima": [
+          130,
+          141,
+          152
+        ],
+        "mean_absolute_error": 3.344,
+        "reference_separation": [
+          109.866,
+          157.268,
+          203.394,
+          235.316,
+          244.489,
+          228.079,
+          190.035,
+          140.674,
+          83.761,
+          59.684,
+          60.287,
+          115.931,
+          163.397,
+          209.599,
+          240.532,
+          248.042,
+          229.859,
+          190.43,
+          140.386,
+          82.954,
+          61.23,
+          62.97,
+          122.003,
+          170.734,
+          217.477,
+          247.759,
+          253.646,
+          233.421,
+          192.172,
+          141.111,
+          82.052,
+          63.243,
+          66.732,
+          128.799,
+          180.154,
+          228.387,
+          258.915,
+          263.705,
+          241.391,
+          197.74
+        ],
+        "estimate_separation": [
+          116.163,
+          158.64,
+          204.842,
+          241.606,
+          247.951,
+          230.321,
+          194.021,
+          141.118,
+          82.314,
+          62.349,
+          62.44,
+          118.046,
+          171.482,
+          214.829,
+          239.429,
+          251.947,
+          228.668,
+          191.713,
+          144.549,
+          89.533,
+          66.34,
+          66.473,
+          127.544,
+          175.374,
+          212.698,
+          250.261,
+          256.966,
+          232.603,
+          195.742,
+          146.475,
+          83.865,
+          67.804,
+          67.937,
+          134.154,
+          178.444,
+          229.973,
+          261.525,
+          268.391,
+          244.759,
+          199.994
+        ],
+        "minima": [
+          {
+            "truth_frame": 130,
+            "estimated_nearby_minimum": 130,
+            "local_minimum": true,
+            "offset_frames": 0,
+            "actual": 59.684,
+            "estimate_at_true_minimum": 62.349,
+            "minimum_estimate": 62.349
+          },
+          {
+            "truth_frame": 141,
+            "estimated_nearby_minimum": 141,
+            "local_minimum": true,
+            "offset_frames": 0,
+            "actual": 61.23,
+            "estimate_at_true_minimum": 66.34,
+            "minimum_estimate": 66.34
+          },
+          {
+            "truth_frame": 152,
+            "estimated_nearby_minimum": 152,
+            "local_minimum": true,
+            "offset_frames": 0,
+            "actual": 63.243,
+            "estimate_at_true_minimum": 67.804,
+            "minimum_estimate": 67.804
+          }
+        ]
+      },
+      "fingertips_2d": {
+        "source": "native77 detector only, not the separate EgoHand model",
+        "reference": "Projected terminal bone endpoints, not outer skin",
+        "worst": {
+          "frame": 151,
+          "side": "L",
+          "digit": "Thumb",
+          "pixels": 48.47
+        },
+        "all": {
+          "frame_count": 40,
+          "mean_px": 11.42,
+          "wrist_aligned_mean_px": 9.57,
+          "mean_px_by_digit": {
+            "Thumb": 19.99,
+            "Index": 9.31,
+            "Middle": 10.52,
+            "Ring": 8.7,
+            "Pinky": 8.58
+          },
+          "mean_detector_score": 0.883
+        },
+        "wrists_below_100mm": {
+          "frame_count": 9,
+          "mean_px": 15.79,
+          "wrist_aligned_mean_px": 13.35,
+          "mean_px_by_digit": {
+            "Thumb": 32.86,
+            "Index": 12.65,
+            "Middle": 12.44,
+            "Ring": 10.19,
+            "Pinky": 10.83
+          },
+          "mean_detector_score": 0.843
+        },
+        "wrists_above_200mm": {
+          "frame_count": 20,
+          "mean_px": 9.72,
+          "wrist_aligned_mean_px": 7.72,
+          "mean_px_by_digit": {
+            "Thumb": 12.36,
+            "Index": 8.46,
+            "Middle": 10.67,
+            "Ring": 8.61,
+            "Pinky": 8.48
+          },
+          "mean_detector_score": 0.897
+        }
+      },
+      "root_relative_error_mm": {
+        "all": {
+          "mean": 69.57,
+          "median": 70.38,
+          "p95": 91.78,
+          "peak": 106.37
+        },
+        "by_joint": {
+          "shoulder": {
+            "mean": 71.27,
+            "median": 70.65,
+            "p95": 76.76,
+            "peak": 79.45
+          },
+          "elbow": {
+            "mean": 70.01,
+            "median": 69.78,
+            "p95": 84.92,
+            "peak": 91.49
+          },
+          "wrist": {
+            "mean": 67.42,
+            "median": 68.21,
+            "p95": 102.41,
+            "peak": 106.37
+          }
+        },
+        "by_side": {
+          "Arm.L": {
+            "mean": 72.05,
+            "median": 71.35,
+            "p95": 77.43,
+            "peak": 79.45
+          },
+          "Arm.R": {
+            "mean": 70.5,
+            "median": 69.89,
+            "p95": 76.01,
+            "peak": 77.69
+          },
+          "Forearm.L": {
+            "mean": 71.48,
+            "median": 71.42,
+            "p95": 84.61,
+            "peak": 84.88
+          },
+          "Forearm.R": {
+            "mean": 68.53,
+            "median": 65.65,
+            "p95": 86.25,
+            "peak": 91.49
+          },
+          "Wrist.L": {
+            "mean": 80.73,
+            "median": 83.75,
+            "p95": 105.39,
+            "peak": 106.37
+          },
+          "Wrist.R": {
+            "mean": 54.12,
+            "median": 53.79,
+            "p95": 76.35,
+            "peak": 85.1
+          }
+        }
+      },
+      "shoulder_centered_error_mm": {
+        "all": {
+          "mean": 40.96,
+          "median": 39.01,
+          "p95": 63.87,
+          "peak": 69.83
+        },
+        "by_joint": {
+          "shoulder": {
+            "mean": 28.02,
+            "median": 27.8,
+            "p95": 31.47,
+            "peak": 32.0
+          },
+          "elbow": {
+            "mean": 44.08,
+            "median": 43.47,
+            "p95": 57.01,
+            "peak": 59.17
+          },
+          "wrist": {
+            "mean": 50.79,
+            "median": 51.57,
+            "p95": 66.24,
+            "peak": 69.83
+          }
+        },
+        "by_side": {
+          "Arm.L": {
+            "mean": 28.02,
+            "median": 27.8,
+            "p95": 31.47,
+            "peak": 32.0
+          },
+          "Arm.R": {
+            "mean": 28.02,
+            "median": 27.8,
+            "p95": 31.47,
+            "peak": 32.0
+          },
+          "Forearm.L": {
+            "mean": 42.92,
+            "median": 43.16,
+            "p95": 50.4,
+            "peak": 54.6
+          },
+          "Forearm.R": {
+            "mean": 45.24,
+            "median": 45.58,
+            "p95": 57.7,
+            "peak": 59.17
+          },
+          "Wrist.L": {
+            "mean": 51.5,
+            "median": 52.39,
+            "p95": 65.22,
+            "peak": 66.0
+          },
+          "Wrist.R": {
+            "mean": 50.07,
+            "median": 49.95,
+            "p95": 67.74,
+            "peak": 69.83
+          }
+        }
+      },
+      "wrist_spread_3d": {
+        "units": "mm",
+        "estimated_local_minima": [
+          130,
+          141,
+          152
+        ],
+        "mean_absolute_error": 81.496,
+        "reference_separation": [
+          129.064,
+          182.141,
+          233.411,
+          267.802,
+          276.007,
+          255.838,
+          212.695,
+          158.412,
+          97.344,
+          72.344,
+          73.208,
+          132.945,
+          185.132,
+          235.822,
+          268.973,
+          275.624,
+          254.004,
+          209.904,
+          155.461,
+          94.647,
+          72.344,
+          74.171,
+          135.947,
+          188.113,
+          238.181,
+          270.064,
+          275.157,
+          252.102,
+          207.08,
+          152.601,
+          91.323,
+          72.344,
+          75.609,
+          138.332,
+          191.082,
+          240.485,
+          271.074,
+          274.604,
+          250.133,
+          204.228
+        ],
+        "estimate_separation": [
+          86.037,
+          109.187,
+          131.545,
+          149.425,
+          149.638,
+          137.862,
+          116.465,
+          88.697,
+          49.643,
+          37.171,
+          40.006,
+          69.901,
+          99.496,
+          133.609,
+          149.022,
+          153.189,
+          142.228,
+          119.683,
+          82.434,
+          52.228,
+          40.267,
+          42.803,
+          71.563,
+          106.993,
+          134.464,
+          151.947,
+          157.78,
+          148.182,
+          112.561,
+          80.941,
+          49.584,
+          36.606,
+          38.475,
+          74.424,
+          106.259,
+          135.487,
+          152.495,
+          157.893,
+          152.316,
+          137.415
+        ],
+        "minima": [
+          {
+            "truth_frame": 130,
+            "estimated_nearby_minimum": 130,
+            "local_minimum": true,
+            "offset_frames": 0,
+            "actual": 72.344,
+            "estimate_at_true_minimum": 37.171,
+            "minimum_estimate": 37.171
+          },
+          {
+            "truth_frame": 141,
+            "estimated_nearby_minimum": 141,
+            "local_minimum": true,
+            "offset_frames": 0,
+            "actual": 72.344,
+            "estimate_at_true_minimum": 40.267,
+            "minimum_estimate": 40.267
+          },
+          {
+            "truth_frame": 152,
+            "estimated_nearby_minimum": 152,
+            "local_minimum": true,
+            "offset_frames": 0,
+            "actual": 72.344,
+            "estimate_at_true_minimum": 36.606,
+            "minimum_estimate": 36.606
+          }
+        ]
+      },
+      "shoulder_to_wrist_error_mean_mm": 35.01
+    },
+    "clap_ik": {
+      "shot": "27",
+      "frames": 40,
+      "first": 121,
+      "samples_30hz": 48,
+      "source_rgb_sha256": "c9dce9ad31b55448aa78bc808317f2fd1de4ea709cc0976dbfea128e22b250b3",
+      "landmarks": [
+        "Arm.L",
+        "Arm.R",
+        "Forearm.L",
+        "Forearm.R",
+        "Wrist.L",
+        "Wrist.R"
+      ],
+      "error_px": {
+        "all": {
+          "mean": 11.57,
+          "median": 10.88,
+          "p95": 23.99,
+          "peak": 33.18
+        },
+        "by_joint": {
+          "shoulder": {
+            "mean": 12.84,
+            "median": 13.39,
+            "p95": 18.28,
+            "peak": 20.61
+          },
+          "elbow": {
+            "mean": 15.74,
+            "median": 15.64,
+            "p95": 27.81,
+            "peak": 33.18
+          },
+          "wrist": {
+            "mean": 6.13,
+            "median": 5.6,
+            "p95": 11.74,
+            "peak": 15.62
+          }
+        },
+        "by_side": {
+          "Arm.L": {
+            "mean": 12.37,
+            "median": 13.2,
+            "p95": 18.28,
+            "peak": 20.61
+          },
+          "Arm.R": {
+            "mean": 13.32,
+            "median": 13.81,
+            "p95": 17.76,
+            "peak": 19.51
+          },
+          "Forearm.L": {
+            "mean": 17.56,
+            "median": 17.98,
+            "p95": 26.69,
+            "peak": 29.2
+          },
+          "Forearm.R": {
+            "mean": 13.91,
+            "median": 10.02,
+            "p95": 28.88,
+            "peak": 33.18
+          },
+          "Wrist.L": {
+            "mean": 7.22,
+            "median": 6.67,
+            "p95": 13.17,
+            "peak": 15.62
+          },
+          "Wrist.R": {
+            "mean": 5.04,
+            "median": 4.58,
+            "p95": 8.31,
+            "peak": 8.91
+          }
+        }
+      },
+      "wrist_spread_2d": {
+        "units": "px",
+        "estimated_local_minima": [
+          130,
+          141,
+          152
+        ],
+        "mean_absolute_error": 3.344,
+        "reference_separation": [
+          109.866,
+          157.268,
+          203.394,
+          235.316,
+          244.489,
+          228.079,
+          190.035,
+          140.674,
+          83.761,
+          59.684,
+          60.287,
+          115.931,
+          163.397,
+          209.599,
+          240.532,
+          248.042,
+          229.859,
+          190.43,
+          140.386,
+          82.954,
+          61.23,
+          62.97,
+          122.003,
+          170.734,
+          217.477,
+          247.759,
+          253.646,
+          233.421,
+          192.172,
+          141.111,
+          82.052,
+          63.243,
+          66.732,
+          128.799,
+          180.154,
+          228.387,
+          258.915,
+          263.705,
+          241.391,
+          197.74
+        ],
+        "estimate_separation": [
+          116.163,
+          158.64,
+          204.842,
+          241.606,
+          247.951,
+          230.321,
+          194.021,
+          141.118,
+          82.314,
+          62.349,
+          62.44,
+          118.046,
+          171.482,
+          214.829,
+          239.429,
+          251.947,
+          228.668,
+          191.713,
+          144.549,
+          89.533,
+          66.34,
+          66.473,
+          127.544,
+          175.374,
+          212.698,
+          250.261,
+          256.966,
+          232.603,
+          195.742,
+          146.475,
+          83.865,
+          67.804,
+          67.937,
+          134.154,
+          178.444,
+          229.973,
+          261.525,
+          268.391,
+          244.759,
+          199.994
+        ],
+        "minima": [
+          {
+            "truth_frame": 130,
+            "estimated_nearby_minimum": 130,
+            "local_minimum": true,
+            "offset_frames": 0,
+            "actual": 59.684,
+            "estimate_at_true_minimum": 62.349,
+            "minimum_estimate": 62.349
+          },
+          {
+            "truth_frame": 141,
+            "estimated_nearby_minimum": 141,
+            "local_minimum": true,
+            "offset_frames": 0,
+            "actual": 61.23,
+            "estimate_at_true_minimum": 66.34,
+            "minimum_estimate": 66.34
+          },
+          {
+            "truth_frame": 152,
+            "estimated_nearby_minimum": 152,
+            "local_minimum": true,
+            "offset_frames": 0,
+            "actual": 63.243,
+            "estimate_at_true_minimum": 67.804,
+            "minimum_estimate": 67.804
+          }
+        ]
+      },
+      "fingertips_2d": {
+        "source": "native77 detector only, not the separate EgoHand model",
+        "reference": "Projected terminal bone endpoints, not outer skin",
+        "worst": {
+          "frame": 151,
+          "side": "L",
+          "digit": "Thumb",
+          "pixels": 48.47
+        },
+        "all": {
+          "frame_count": 40,
+          "mean_px": 11.42,
+          "wrist_aligned_mean_px": 9.57,
+          "mean_px_by_digit": {
+            "Thumb": 19.99,
+            "Index": 9.31,
+            "Middle": 10.52,
+            "Ring": 8.7,
+            "Pinky": 8.58
+          },
+          "mean_detector_score": 0.883
+        },
+        "wrists_below_100mm": {
+          "frame_count": 9,
+          "mean_px": 15.79,
+          "wrist_aligned_mean_px": 13.35,
+          "mean_px_by_digit": {
+            "Thumb": 32.86,
+            "Index": 12.65,
+            "Middle": 12.44,
+            "Ring": 10.19,
+            "Pinky": 10.83
+          },
+          "mean_detector_score": 0.843
+        },
+        "wrists_above_200mm": {
+          "frame_count": 20,
+          "mean_px": 9.72,
+          "wrist_aligned_mean_px": 7.72,
+          "mean_px_by_digit": {
+            "Thumb": 12.36,
+            "Index": 8.46,
+            "Middle": 10.67,
+            "Ring": 8.61,
+            "Pinky": 8.48
+          },
+          "mean_detector_score": 0.897
+        }
+      },
+      "ik": {
+        "method": "Half clavicle rotation, calibrated shoulder scale and two-link IK",
+        "raw_shoulder_span_mean_mm": 255.04,
+        "adjusted_shoulder_span_mean_mm": 290.19,
+        "peak_length_change_mm": 0.0,
+        "mean_camera_offset_m": [
+          -0.0076,
+          0.5235,
+          2.193
+        ]
+      },
+      "root_relative_error_mm": {
+        "all": {
+          "mean": 54.86,
+          "median": 52.8,
+          "p95": 76.45,
+          "peak": 84.15
+        },
+        "by_joint": {
+          "shoulder": {
+            "mean": 47.6,
+            "median": 47.9,
+            "p95": 53.63,
+            "peak": 55.48
+          },
+          "elbow": {
+            "mean": 49.91,
+            "median": 49.65,
+            "p95": 59.59,
+            "peak": 63.14
+          },
+          "wrist": {
+            "mean": 67.08,
+            "median": 64.72,
+            "p95": 81.05,
+            "peak": 84.15
+          }
+        },
+        "by_side": {
+          "Arm.L": {
+            "mean": 44.4,
+            "median": 43.49,
+            "p95": 50.49,
+            "peak": 51.17
+          },
+          "Arm.R": {
+            "mean": 50.8,
+            "median": 50.21,
+            "p95": 54.4,
+            "peak": 55.48
+          },
+          "Forearm.L": {
+            "mean": 45.9,
+            "median": 45.7,
+            "p95": 52.06,
+            "peak": 53.59
+          },
+          "Forearm.R": {
+            "mean": 53.92,
+            "median": 54.12,
+            "p95": 59.78,
+            "peak": 63.14
+          },
+          "Wrist.L": {
+            "mean": 71.3,
+            "median": 72.06,
+            "p95": 82.34,
+            "peak": 84.15
+          },
+          "Wrist.R": {
+            "mean": 62.86,
+            "median": 62.75,
+            "p95": 71.93,
+            "peak": 75.63
+          }
+        }
+      },
+      "shoulder_centered_error_mm": {
+        "all": {
+          "mean": 17.97,
+          "median": 15.2,
+          "p95": 38.0,
+          "peak": 46.28
+        },
+        "by_joint": {
+          "shoulder": {
+            "mean": 12.99,
+            "median": 12.62,
+            "p95": 17.95,
+            "peak": 18.68
+          },
+          "elbow": {
+            "mean": 13.73,
+            "median": 13.11,
+            "p95": 23.31,
+            "peak": 28.39
+          },
+          "wrist": {
+            "mean": 27.18,
+            "median": 25.01,
+            "p95": 42.22,
+            "peak": 46.28
+          }
+        },
+        "by_side": {
+          "Arm.L": {
+            "mean": 12.99,
+            "median": 12.62,
+            "p95": 17.95,
+            "peak": 18.68
+          },
+          "Arm.R": {
+            "mean": 12.99,
+            "median": 12.62,
+            "p95": 17.95,
+            "peak": 18.68
+          },
+          "Forearm.L": {
+            "mean": 13.76,
+            "median": 12.98,
+            "p95": 20.72,
+            "peak": 25.73
+          },
+          "Forearm.R": {
+            "mean": 13.7,
+            "median": 13.33,
+            "p95": 24.91,
+            "peak": 28.39
+          },
+          "Wrist.L": {
+            "mean": 32.99,
+            "median": 32.9,
+            "p95": 45.37,
+            "peak": 46.28
+          },
+          "Wrist.R": {
+            "mean": 21.36,
+            "median": 22.0,
+            "p95": 25.28,
+            "peak": 28.4
+          }
+        }
+      },
+      "wrist_spread_3d": {
+        "units": "mm",
+        "estimated_local_minima": [
+          131,
+          141,
+          153
+        ],
+        "mean_absolute_error": 11.592,
+        "reference_separation": [
+          129.064,
+          182.141,
+          233.411,
+          267.802,
+          276.007,
+          255.838,
+          212.695,
+          158.412,
+          97.344,
+          72.344,
+          73.208,
+          132.945,
+          185.132,
+          235.822,
+          268.973,
+          275.624,
+          254.004,
+          209.904,
+          155.461,
+          94.647,
+          72.344,
+          74.171,
+          135.947,
+          188.113,
+          238.181,
+          270.064,
+          275.157,
+          252.102,
+          207.08,
+          152.601,
+          91.323,
+          72.344,
+          75.609,
+          138.332,
+          191.082,
+          240.485,
+          271.074,
+          274.604,
+          250.133,
+          204.228
+        ],
+        "estimate_separation": [
+          119.77,
+          166.623,
+          218.724,
+          259.004,
+          264.191,
+          245.428,
+          203.913,
+          144.428,
+          83.032,
+          62.194,
+          62.093,
+          119.383,
+          178.025,
+          226.251,
+          253.147,
+          265.942,
+          236.452,
+          195.412,
+          144.423,
+          88.137,
+          65.243,
+          65.881,
+          125.467,
+          174.97,
+          215.393,
+          258.895,
+          268.137,
+          242.696,
+          201.195,
+          147.552,
+          81.742,
+          64.861,
+          64.214,
+          127.929,
+          173.333,
+          224.073,
+          254.322,
+          260.599,
+          237.043,
+          191.934
+        ],
+        "minima": [
+          {
+            "truth_frame": 130,
+            "estimated_nearby_minimum": 131,
+            "local_minimum": true,
+            "offset_frames": 1,
+            "actual": 72.344,
+            "estimate_at_true_minimum": 62.194,
+            "minimum_estimate": 62.093
+          },
+          {
+            "truth_frame": 141,
+            "estimated_nearby_minimum": 141,
+            "local_minimum": true,
+            "offset_frames": 0,
+            "actual": 72.344,
+            "estimate_at_true_minimum": 65.243,
+            "minimum_estimate": 65.243
+          },
+          {
+            "truth_frame": 152,
+            "estimated_nearby_minimum": 153,
+            "local_minimum": true,
+            "offset_frames": 1,
+            "actual": 72.344,
+            "estimate_at_true_minimum": 64.861,
+            "minimum_estimate": 64.214
+          }
+        ]
+      },
+      "shoulder_to_wrist_error_mean_mm": 25.95
+    },
+    "follow": {
+      "conditions": {
+        "hand_set_boxes": [
+          320.0,
+          360.0,
+          646.0
+        ],
+        "lower_leg_swap_frames_25hz": [],
+        "keypoints": {
+          "device": "cpu",
+          "torch": "2.10.0+cpu",
+          "batch": 4,
+          "seconds": 2436.542,
+          "fields": {
+            "points": [
+              139,
+              77,
+              3
+            ]
+          }
+        },
+        "pose": {
+          "device": "cpu",
+          "torch": "2.10.0+cpu",
+          "batch": 2,
+          "seconds": 1740.507,
+          "fields": {
+            "tokens": [
+              139,
+              1024
+            ]
+          }
+        },
+        "motion": {
+          "device": "cpu",
+          "torch": "2.10.0+cpu",
+          "batch": 2,
+          "seconds": 2.594,
+          "fields": {
+            "body_pose": [
+              139,
+              228
+            ],
+            "identity_coeffs": [
+              139,
+              128
+            ],
+            "scale_params": [
+              139,
+              57
+            ],
+            "global_orient": [
+              139,
+              3
+            ],
+            "transl": [
+              139,
+              3
+            ],
+            "contact_logits": [
+              139,
+              6
+            ]
+          }
+        }
+      },
+      "frames": 116,
+      "samples_30hz": 139,
+      "source_rgb_sha256": "90989ddc90b12c899fad4d88a393aeef17c4903acd64ea745b84da5b73b47ea1",
+      "fixed": false,
+      "landmarks": [
+        "Arm.L",
+        "Arm.R",
+        "Forearm.L",
+        "Forearm.R",
+        "Wrist.L",
+        "Wrist.R",
+        "Thigh.L",
+        "Thigh.R",
+        "Shin.L",
+        "Shin.R",
+        "Foot.L",
+        "Foot.R"
+      ],
+      "error_px": {
+        "all": {
+          "mean": 9.18,
+          "median": 8.05,
+          "p95": 19.73,
+          "peak": 25.51
+        },
+        "by_joint": {
+          "shoulder": {
+            "mean": 13.56,
+            "median": 12.94,
+            "p95": 18.5,
+            "peak": 19.03
+          },
+          "elbow": {
+            "mean": 5.22,
+            "median": 3.64,
+            "p95": 11.28,
+            "peak": 19.95
+          },
+          "wrist": {
+            "mean": 2.64,
+            "median": 2.41,
+            "p95": 4.96,
+            "peak": 12.76
+          },
+          "hip": {
+            "mean": 18.62,
+            "median": 18.45,
+            "p95": 23.22,
+            "peak": 25.51
+          },
+          "knee": {
+            "mean": 6.46,
+            "median": 6.13,
+            "p95": 11.67,
+            "peak": 16.88
+          },
+          "ankle": {
+            "mean": 8.58,
+            "median": 8.29,
+            "p95": 13.06,
+            "peak": 14.85
+          }
+        },
+        "by_side": {
+          "Arm.L": {
+            "mean": 13.98,
+            "median": 14.62,
+            "p95": 18.79,
+            "peak": 19.03
+          },
+          "Arm.R": {
+            "mean": 13.14,
+            "median": 12.56,
+            "p95": 18.15,
+            "peak": 18.54
+          },
+          "Forearm.L": {
+            "mean": 7.97,
+            "median": 8.46,
+            "p95": 12.3,
+            "peak": 19.95
+          },
+          "Forearm.R": {
+            "mean": 2.47,
+            "median": 2.34,
+            "p95": 4.23,
+            "peak": 7.31
+          },
+          "Wrist.L": {
+            "mean": 2.64,
+            "median": 2.05,
+            "p95": 5.23,
+            "peak": 12.76
+          },
+          "Wrist.R": {
+            "mean": 2.64,
+            "median": 2.53,
+            "p95": 4.72,
+            "peak": 5.37
+          },
+          "Thigh.L": {
+            "mean": 18.27,
+            "median": 18.99,
+            "p95": 21.13,
+            "peak": 23.73
+          },
+          "Thigh.R": {
+            "mean": 18.98,
+            "median": 18.43,
+            "p95": 23.49,
+            "peak": 25.51
+          },
+          "Shin.L": {
+            "mean": 5.71,
+            "median": 6.13,
+            "p95": 8.7,
+            "peak": 11.91
+          },
+          "Shin.R": {
+            "mean": 7.21,
+            "median": 7.3,
+            "p95": 11.88,
+            "peak": 16.88
+          },
+          "Foot.L": {
+            "mean": 8.02,
+            "median": 7.85,
+            "p95": 11.12,
+            "peak": 12.51
+          },
+          "Foot.R": {
+            "mean": 9.14,
+            "median": 8.59,
+            "p95": 13.06,
+            "peak": 14.85
+          }
+        }
+      },
+      "foot_cues": {
+        "intervals": 115,
+        "static_mps": 0.15,
+        "support_mm": 3.0,
+        "slow_ankles": {
+          "total": 230,
+          "positive": 150,
+          "proposed": 140,
+          "correct_positive": 140,
+          "false_positive": 0,
+          "missed": 10,
+          "precision": 1.0,
+          "recall": 0.93333
+        },
+        "slow_ankles_and_toe_proxies": {
+          "total": 460,
+          "positive": 299,
+          "proposed": 291,
+          "correct_positive": 285,
+          "false_positive": 6,
+          "missed": 14,
+          "precision": 0.97938,
+          "recall": 0.95318
+        },
+        "near_ground": {
+          "total": 230,
+          "positive": 155,
+          "proposed": 153,
+          "correct_positive": 151,
+          "false_positive": 2,
+          "missed": 4,
+          "precision": 0.98693,
+          "recall": 0.97419
+        },
+        "contact_test_mm": {
+          "1": {
+            "total": 230,
+            "positive": 79,
+            "proposed": 153,
+            "correct_positive": 77,
+            "false_positive": 76,
+            "missed": 2,
+            "precision": 0.50327,
+            "recall": 0.97468
+          },
+          "3": {
+            "total": 230,
+            "positive": 155,
+            "proposed": 153,
+            "correct_positive": 151,
+            "false_positive": 2,
+            "missed": 4,
+            "precision": 0.98693,
+            "recall": 0.97419
+          },
+          "5": {
+            "total": 230,
+            "positive": 156,
+            "proposed": 153,
+            "correct_positive": 152,
+            "false_positive": 1,
+            "missed": 4,
+            "precision": 0.99346,
+            "recall": 0.97436
+          },
+          "10": {
+            "total": 230,
+            "positive": 168,
+            "proposed": 153,
+            "correct_positive": 153,
+            "false_positive": 0,
+            "missed": 15,
+            "precision": 1.0,
+            "recall": 0.91071
+          }
+        },
+        "ambiguous_intervals": [
+          11,
+          30,
+          40
+        ],
+        "timeline": {
+          "observed": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "estimated": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "displacement_xy_m": {
+          "reference": [
+            3.6592,
+            -0.0214
+          ],
+          "estimated": [
+            3.2288,
+            0.1571
+          ],
+          "mean_error": 0.3233,
+          "endpoint_error": 0.466,
+          "peak_error": 0.4748,
+          "peak_frame": 68
+        }
+      },
+      "root_relative_error_mm": {
+        "all": {
+          "mean": 62.32,
+          "median": 64.54,
+          "p95": 115.48,
+          "peak": 148.11
+        },
+        "by_joint": {
+          "shoulder": {
+            "mean": 61.34,
+            "median": 59.58,
+            "p95": 83.07,
+            "peak": 91.47
+          },
+          "elbow": {
+            "mean": 61.91,
+            "median": 55.08,
+            "p95": 98.14,
+            "peak": 110.44
+          },
+          "wrist": {
+            "mean": 101.11,
+            "median": 102.65,
+            "p95": 136.71,
+            "peak": 148.11
+          },
+          "hip": {
+            "mean": 9.45,
+            "median": 8.01,
+            "p95": 16.18,
+            "peak": 16.28
+          },
+          "knee": {
+            "mean": 67.14,
+            "median": 65.31,
+            "p95": 92.81,
+            "peak": 109.46
+          },
+          "ankle": {
+            "mean": 72.99,
+            "median": 74.34,
+            "p95": 93.46,
+            "peak": 111.95
+          }
+        },
+        "by_side": {
+          "Arm.L": {
+            "mean": 67.77,
+            "median": 64.56,
+            "p95": 87.38,
+            "peak": 91.47
+          },
+          "Arm.R": {
+            "mean": 54.91,
+            "median": 54.87,
+            "p95": 66.24,
+            "peak": 72.73
+          },
+          "Forearm.L": {
+            "mean": 75.38,
+            "median": 71.06,
+            "p95": 104.72,
+            "peak": 110.44
+          },
+          "Forearm.R": {
+            "mean": 48.44,
+            "median": 49.29,
+            "p95": 53.99,
+            "peak": 56.18
+          },
+          "Wrist.L": {
+            "mean": 112.29,
+            "median": 113.08,
+            "p95": 141.59,
+            "peak": 148.11
+          },
+          "Wrist.R": {
+            "mean": 89.93,
+            "median": 87.93,
+            "p95": 131.91,
+            "peak": 138.31
+          },
+          "Thigh.L": {
+            "mean": 9.45,
+            "median": 8.01,
+            "p95": 16.18,
+            "peak": 16.28
+          },
+          "Thigh.R": {
+            "mean": 9.45,
+            "median": 8.01,
+            "p95": 16.18,
+            "peak": 16.28
+          },
+          "Shin.L": {
+            "mean": 70.45,
+            "median": 66.99,
+            "p95": 90.93,
+            "peak": 98.95
+          },
+          "Shin.R": {
+            "mean": 63.83,
+            "median": 63.54,
+            "p95": 97.82,
+            "peak": 109.46
+          },
+          "Foot.L": {
+            "mean": 78.48,
+            "median": 77.67,
+            "p95": 94.08,
+            "peak": 111.95
+          },
+          "Foot.R": {
+            "mean": 67.49,
+            "median": 69.99,
+            "p95": 91.72,
+            "peak": 96.85
+          }
+        }
+      },
+      "same_times": {
+        "frames": [
+          1,
+          50
+        ],
+        "px": {
+          "all": 8.83,
+          "wrists": 2.85,
+          "ankles": 8.44,
+          "left_ankle_47_to_50": 7.62
+        },
+        "mm": {
+          "all": 64.45,
+          "wrists": 110.78,
+          "ankles": 72.52,
+          "left_ankle_47_to_50": 81.02
+        }
+      },
+      "angle_mean_deg": {
+        "upper_arm": 5.94,
+        "forearm": 12.9,
+        "thigh": 9.81,
+        "shin": 3.04
+      }
+    },
+    "fixed": {
+      "conditions": {
+        "hand_set_boxes": [
+          [
+            1.0,
+            240.0,
+            290.0,
+            480.0
+          ],
+          [
+            13.0,
+            359.0,
+            289.0,
+            508.0
+          ],
+          [
+            26.0,
+            523.0,
+            284.0,
+            522.0
+          ],
+          [
+            38.0,
+            687.0,
+            292.0,
+            540.0
+          ],
+          [
+            50.0,
+            835.0,
+            298.0,
+            562.0
+          ]
+        ],
+        "lower_leg_swap_frames_25hz": [],
+        "keypoints": {
+          "device": "cpu",
+          "torch": "2.10.0+cpu",
+          "batch": 4,
+          "seconds": 962.195,
+          "fields": {
+            "points": [
+              60,
+              77,
+              3
+            ]
+          }
+        },
+        "pose": {
+          "device": "cpu",
+          "torch": "2.10.0+cpu",
+          "batch": 2,
+          "seconds": 728.686,
+          "fields": {
+            "tokens": [
+              60,
+              1024
+            ]
+          }
+        },
+        "motion": {
+          "device": "cpu",
+          "torch": "2.10.0+cpu",
+          "batch": 2,
+          "seconds": 2.826,
+          "fields": {
+            "body_pose": [
+              60,
+              228
+            ],
+            "identity_coeffs": [
+              60,
+              128
+            ],
+            "scale_params": [
+              60,
+              57
+            ],
+            "global_orient": [
+              60,
+              3
+            ],
+            "transl": [
+              60,
+              3
+            ],
+            "contact_logits": [
+              60,
+              6
+            ]
+          }
+        }
+      },
+      "frames": 50,
+      "samples_30hz": 60,
+      "source_rgb_sha256": "f404849510004f91c9881fc212761f6d9da9866867752b6c6f617c5cb916742c",
+      "fixed": true,
+      "landmarks": [
+        "Arm.L",
+        "Arm.R",
+        "Forearm.L",
+        "Forearm.R",
+        "Wrist.L",
+        "Wrist.R",
+        "Thigh.L",
+        "Thigh.R",
+        "Shin.L",
+        "Shin.R",
+        "Foot.L",
+        "Foot.R"
+      ],
+      "error_px": {
+        "all": {
+          "mean": 11.21,
+          "median": 8.22,
+          "p95": 21.25,
+          "peak": 128.6
+        },
+        "by_joint": {
+          "shoulder": {
+            "mean": 12.69,
+            "median": 12.63,
+            "p95": 17.27,
+            "peak": 21.93
+          },
+          "elbow": {
+            "mean": 6.3,
+            "median": 4.12,
+            "p95": 16.34,
+            "peak": 20.03
+          },
+          "wrist": {
+            "mean": 3.48,
+            "median": 2.54,
+            "p95": 10.35,
+            "peak": 17.46
+          },
+          "hip": {
+            "mean": 18.5,
+            "median": 18.79,
+            "p95": 22.48,
+            "peak": 24.47
+          },
+          "knee": {
+            "mean": 11.7,
+            "median": 7.77,
+            "p95": 55.07,
+            "peak": 69.05
+          },
+          "ankle": {
+            "mean": 14.58,
+            "median": 6.18,
+            "p95": 106.49,
+            "peak": 128.6
+          }
+        },
+        "by_side": {
+          "Arm.L": {
+            "mean": 12.07,
+            "median": 11.08,
+            "p95": 20.72,
+            "peak": 21.93
+          },
+          "Arm.R": {
+            "mean": 13.31,
+            "median": 12.8,
+            "p95": 17.03,
+            "peak": 18.16
+          },
+          "Forearm.L": {
+            "mean": 10.24,
+            "median": 9.65,
+            "p95": 17.54,
+            "peak": 20.03
+          },
+          "Forearm.R": {
+            "mean": 2.37,
+            "median": 2.41,
+            "p95": 4.03,
+            "peak": 5.05
+          },
+          "Wrist.L": {
+            "mean": 4.64,
+            "median": 2.64,
+            "p95": 14.99,
+            "peak": 17.46
+          },
+          "Wrist.R": {
+            "mean": 2.33,
+            "median": 2.5,
+            "p95": 4.0,
+            "peak": 4.82
+          },
+          "Thigh.L": {
+            "mean": 17.05,
+            "median": 16.97,
+            "p95": 20.15,
+            "peak": 21.35
+          },
+          "Thigh.R": {
+            "mean": 19.95,
+            "median": 20.56,
+            "p95": 23.65,
+            "peak": 24.47
+          },
+          "Shin.L": {
+            "mean": 10.93,
+            "median": 7.81,
+            "p95": 48.25,
+            "peak": 57.32
+          },
+          "Shin.R": {
+            "mean": 12.48,
+            "median": 7.77,
+            "p95": 59.69,
+            "peak": 69.05
+          },
+          "Foot.L": {
+            "mean": 14.94,
+            "median": 6.78,
+            "p95": 99.59,
+            "peak": 128.6
+          },
+          "Foot.R": {
+            "mean": 14.21,
+            "median": 5.9,
+            "p95": 93.09,
+            "peak": 124.29
+          }
+        }
+      },
+      "last_four_frames": [
+        {
+          "frame": 47,
+          "left_ankle_px": 82.53,
+          "left_ankle_confidence": 0.791,
+          "left_ankle_mm": 32.79
+        },
+        {
+          "frame": 48,
+          "left_ankle_px": 113.55,
+          "left_ankle_confidence": 0.597,
+          "left_ankle_mm": 59.62
+        },
+        {
+          "frame": 49,
+          "left_ankle_px": 126.69,
+          "left_ankle_confidence": 0.889,
+          "left_ankle_mm": 103.9
+        },
+        {
+          "frame": 50,
+          "left_ankle_px": 128.6,
+          "left_ankle_confidence": 0.948,
+          "left_ankle_mm": 129.24
+        }
+      ],
+      "foot_cues": {
+        "intervals": 49,
+        "static_mps": 0.15,
+        "support_mm": 3.0,
+        "slow_ankles": {
+          "total": 98,
+          "positive": 44,
+          "proposed": 37,
+          "correct_positive": 36,
+          "false_positive": 1,
+          "missed": 8,
+          "precision": 0.97297,
+          "recall": 0.81818
+        },
+        "slow_ankles_and_toe_proxies": {
+          "total": 196,
+          "positive": 88,
+          "proposed": 83,
+          "correct_positive": 77,
+          "false_positive": 6,
+          "missed": 11,
+          "precision": 0.92771,
+          "recall": 0.875
+        },
+        "near_ground": {
+          "total": 98,
+          "positive": 49,
+          "proposed": 47,
+          "correct_positive": 46,
+          "false_positive": 1,
+          "missed": 3,
+          "precision": 0.97872,
+          "recall": 0.93878
+        },
+        "contact_test_mm": {
+          "1": {
+            "total": 98,
+            "positive": 47,
+            "proposed": 47,
+            "correct_positive": 46,
+            "false_positive": 1,
+            "missed": 1,
+            "precision": 0.97872,
+            "recall": 0.97872
+          },
+          "3": {
+            "total": 98,
+            "positive": 49,
+            "proposed": 47,
+            "correct_positive": 46,
+            "false_positive": 1,
+            "missed": 3,
+            "precision": 0.97872,
+            "recall": 0.93878
+          },
+          "5": {
+            "total": 98,
+            "positive": 49,
+            "proposed": 47,
+            "correct_positive": 46,
+            "false_positive": 1,
+            "missed": 3,
+            "precision": 0.97872,
+            "recall": 0.93878
+          },
+          "10": {
+            "total": 98,
+            "positive": 58,
+            "proposed": 47,
+            "correct_positive": 47,
+            "false_positive": 0,
+            "missed": 11,
+            "precision": 1.0,
+            "recall": 0.81034
+          }
+        },
+        "ambiguous_intervals": [
+          11,
+          30,
+          40
+        ],
+        "timeline": {
+          "observed": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "estimated": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "displacement_xy_m": {
+          "reference": [
+            2.6433,
+            -0.0261
+          ],
+          "estimated": [
+            2.3059,
+            0.0166
+          ],
+          "mean_error": 0.1221,
+          "endpoint_error": 0.3401,
+          "peak_error": 0.3401,
+          "peak_frame": 50
+        }
+      },
+      "root_relative_error_mm": {
+        "all": {
+          "mean": 55.33,
+          "median": 56.7,
+          "p95": 104.59,
+          "peak": 171.03
+        },
+        "by_joint": {
+          "shoulder": {
+            "mean": 51.54,
+            "median": 49.54,
+            "p95": 68.47,
+            "peak": 72.1
+          },
+          "elbow": {
+            "mean": 56.94,
+            "median": 54.52,
+            "p95": 77.12,
+            "peak": 94.25
+          },
+          "wrist": {
+            "mean": 88.58,
+            "median": 89.29,
+            "p95": 125.73,
+            "peak": 131.61
+          },
+          "hip": {
+            "mean": 5.5,
+            "median": 5.91,
+            "p95": 8.72,
+            "peak": 9.04
+          },
+          "knee": {
+            "mean": 61.22,
+            "median": 62.44,
+            "p95": 93.64,
+            "peak": 111.57
+          },
+          "ankle": {
+            "mean": 68.19,
+            "median": 65.87,
+            "p95": 108.31,
+            "peak": 171.03
+          }
+        },
+        "by_side": {
+          "Arm.L": {
+            "mean": 55.29,
+            "median": 55.74,
+            "p95": 70.37,
+            "peak": 72.1
+          },
+          "Arm.R": {
+            "mean": 47.79,
+            "median": 47.09,
+            "p95": 58.05,
+            "peak": 59.63
+          },
+          "Forearm.L": {
+            "mean": 59.57,
+            "median": 56.2,
+            "p95": 78.0,
+            "peak": 94.25
+          },
+          "Forearm.R": {
+            "mean": 54.31,
+            "median": 54.51,
+            "p95": 66.01,
+            "peak": 73.15
+          },
+          "Wrist.L": {
+            "mean": 86.27,
+            "median": 88.59,
+            "p95": 128.19,
+            "peak": 131.61
+          },
+          "Wrist.R": {
+            "mean": 90.89,
+            "median": 89.36,
+            "p95": 118.66,
+            "peak": 122.13
+          },
+          "Thigh.L": {
+            "mean": 5.5,
+            "median": 5.91,
+            "p95": 8.54,
+            "peak": 9.04
+          },
+          "Thigh.R": {
+            "mean": 5.5,
+            "median": 5.91,
+            "p95": 8.54,
+            "peak": 9.04
+          },
+          "Shin.L": {
+            "mean": 65.93,
+            "median": 65.55,
+            "p95": 80.98,
+            "peak": 86.47
+          },
+          "Shin.R": {
+            "mean": 56.51,
+            "median": 53.46,
+            "p95": 103.02,
+            "peak": 111.57
+          },
+          "Foot.L": {
+            "mean": 71.06,
+            "median": 70.15,
+            "p95": 97.12,
+            "peak": 129.24
+          },
+          "Foot.R": {
+            "mean": 65.32,
+            "median": 59.99,
+            "p95": 144.59,
+            "peak": 171.03
+          }
+        }
+      },
+      "same_times": {
+        "frames": [
+          1,
+          50
+        ],
+        "px": {
+          "all": 11.21,
+          "wrists": 3.48,
+          "ankles": 14.58,
+          "left_ankle_47_to_50": 112.84
+        },
+        "mm": {
+          "all": 55.33,
+          "wrists": 88.58,
+          "ankles": 68.19,
+          "left_ankle_47_to_50": 81.39
+        }
+      },
+      "angle_mean_deg": {
+        "upper_arm": 8.43,
+        "forearm": 10.29,
+        "thigh": 8.84,
+        "shin": 3.21
+      },
+      "end_minus_start_camera_translation_m": {
+        "actual": [
+          2.6433,
+          -0.0261,
+          0.0127
+        ],
+        "estimated": [
+          2.5043,
+          -0.0867,
+          0.012
+        ]
+      }
+    },
+    "fixed_paired": {
+      "conditions": {
+        "hand_set_boxes": [
+          [
+            1.0,
+            240.0,
+            290.0,
+            480.0
+          ],
+          [
+            13.0,
+            359.0,
+            289.0,
+            508.0
+          ],
+          [
+            26.0,
+            523.0,
+            284.0,
+            522.0
+          ],
+          [
+            38.0,
+            687.0,
+            292.0,
+            540.0
+          ],
+          [
+            50.0,
+            835.0,
+            298.0,
+            562.0
+          ]
+        ],
+        "lower_leg_swap_frames_25hz": [
+          47,
+          48,
+          49,
+          50
+        ],
+        "motion": {
+          "device": "cpu",
+          "torch": "2.10.0+cpu",
+          "batch": 2,
+          "seconds": 1.897,
+          "fields": {
+            "body_pose": [
+              60,
+              228
+            ],
+            "identity_coeffs": [
+              60,
+              128
+            ],
+            "scale_params": [
+              60,
+              57
+            ],
+            "global_orient": [
+              60,
+              3
+            ],
+            "transl": [
+              60,
+              3
+            ],
+            "contact_logits": [
+              60,
+              6
+            ]
+          }
+        }
+      },
+      "frames": 50,
+      "samples_30hz": 60,
+      "source_rgb_sha256": "f404849510004f91c9881fc212761f6d9da9866867752b6c6f617c5cb916742c",
+      "fixed": true,
+      "landmarks": [
+        "Arm.L",
+        "Arm.R",
+        "Forearm.L",
+        "Forearm.R",
+        "Wrist.L",
+        "Wrist.R",
+        "Thigh.L",
+        "Thigh.R",
+        "Shin.L",
+        "Shin.R",
+        "Foot.L",
+        "Foot.R"
+      ],
+      "error_px": {
+        "all": {
+          "mean": 9.18,
+          "median": 7.93,
+          "p95": 20.51,
+          "peak": 24.47
+        },
+        "by_joint": {
+          "shoulder": {
+            "mean": 12.69,
+            "median": 12.63,
+            "p95": 17.27,
+            "peak": 21.93
+          },
+          "elbow": {
+            "mean": 6.3,
+            "median": 4.12,
+            "p95": 16.34,
+            "peak": 20.03
+          },
+          "wrist": {
+            "mean": 3.48,
+            "median": 2.54,
+            "p95": 10.35,
+            "peak": 17.46
+          },
+          "hip": {
+            "mean": 18.5,
+            "median": 18.79,
+            "p95": 22.48,
+            "peak": 24.47
+          },
+          "knee": {
+            "mean": 7.74,
+            "median": 7.67,
+            "p95": 12.64,
+            "peak": 14.25
+          },
+          "ankle": {
+            "mean": 6.35,
+            "median": 6.17,
+            "p95": 8.99,
+            "peak": 12.95
+          }
+        },
+        "by_side": {
+          "Arm.L": {
+            "mean": 12.07,
+            "median": 11.08,
+            "p95": 20.72,
+            "peak": 21.93
+          },
+          "Arm.R": {
+            "mean": 13.31,
+            "median": 12.8,
+            "p95": 17.03,
+            "peak": 18.16
+          },
+          "Forearm.L": {
+            "mean": 10.24,
+            "median": 9.65,
+            "p95": 17.54,
+            "peak": 20.03
+          },
+          "Forearm.R": {
+            "mean": 2.37,
+            "median": 2.41,
+            "p95": 4.03,
+            "peak": 5.05
+          },
+          "Wrist.L": {
+            "mean": 4.64,
+            "median": 2.64,
+            "p95": 14.99,
+            "peak": 17.46
+          },
+          "Wrist.R": {
+            "mean": 2.33,
+            "median": 2.5,
+            "p95": 4.0,
+            "peak": 4.82
+          },
+          "Thigh.L": {
+            "mean": 17.05,
+            "median": 16.97,
+            "p95": 20.15,
+            "peak": 21.35
+          },
+          "Thigh.R": {
+            "mean": 19.95,
+            "median": 20.56,
+            "p95": 23.65,
+            "peak": 24.47
+          },
+          "Shin.L": {
+            "mean": 7.53,
+            "median": 7.73,
+            "p95": 12.49,
+            "peak": 14.25
+          },
+          "Shin.R": {
+            "mean": 7.96,
+            "median": 7.57,
+            "p95": 12.31,
+            "peak": 14.03
+          },
+          "Foot.L": {
+            "mean": 6.44,
+            "median": 6.18,
+            "p95": 8.86,
+            "peak": 9.07
+          },
+          "Foot.R": {
+            "mean": 6.26,
+            "median": 5.9,
+            "p95": 9.36,
+            "peak": 12.95
+          }
+        }
+      },
+      "last_four_frames": [
+        {
+          "frame": 47,
+          "left_ankle_px": 8.37,
+          "left_ankle_confidence": 0.782,
+          "left_ankle_mm": 54.45
+        },
+        {
+          "frame": 48,
+          "left_ankle_px": 4.89,
+          "left_ankle_confidence": 0.57,
+          "left_ankle_mm": 45.83
+        },
+        {
+          "frame": 49,
+          "left_ankle_px": 5.65,
+          "left_ankle_confidence": 0.852,
+          "left_ankle_mm": 45.96
+        },
+        {
+          "frame": 50,
+          "left_ankle_px": 7.15,
+          "left_ankle_confidence": 0.945,
+          "left_ankle_mm": 47.58
+        }
+      ],
+      "foot_cues": {
+        "intervals": 49,
+        "static_mps": 0.15,
+        "support_mm": 3.0,
+        "slow_ankles": {
+          "total": 98,
+          "positive": 44,
+          "proposed": 36,
+          "correct_positive": 36,
+          "false_positive": 0,
+          "missed": 8,
+          "precision": 1.0,
+          "recall": 0.81818
+        },
+        "slow_ankles_and_toe_proxies": {
+          "total": 196,
+          "positive": 88,
+          "proposed": 82,
+          "correct_positive": 77,
+          "false_positive": 5,
+          "missed": 11,
+          "precision": 0.93902,
+          "recall": 0.875
+        },
+        "near_ground": {
+          "total": 98,
+          "positive": 49,
+          "proposed": 47,
+          "correct_positive": 46,
+          "false_positive": 1,
+          "missed": 3,
+          "precision": 0.97872,
+          "recall": 0.93878
+        },
+        "contact_test_mm": {
+          "1": {
+            "total": 98,
+            "positive": 47,
+            "proposed": 47,
+            "correct_positive": 46,
+            "false_positive": 1,
+            "missed": 1,
+            "precision": 0.97872,
+            "recall": 0.97872
+          },
+          "3": {
+            "total": 98,
+            "positive": 49,
+            "proposed": 47,
+            "correct_positive": 46,
+            "false_positive": 1,
+            "missed": 3,
+            "precision": 0.97872,
+            "recall": 0.93878
+          },
+          "5": {
+            "total": 98,
+            "positive": 49,
+            "proposed": 47,
+            "correct_positive": 46,
+            "false_positive": 1,
+            "missed": 3,
+            "precision": 0.97872,
+            "recall": 0.93878
+          },
+          "10": {
+            "total": 98,
+            "positive": 58,
+            "proposed": 47,
+            "correct_positive": 47,
+            "false_positive": 0,
+            "missed": 11,
+            "precision": 1.0,
+            "recall": 0.81034
+          }
+        },
+        "ambiguous_intervals": [
+          11,
+          30,
+          40
+        ],
+        "timeline": {
+          "observed": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "estimated": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "displacement_xy_m": {
+          "reference": [
+            2.6433,
+            -0.0261
+          ],
+          "estimated": [
+            2.4298,
+            -0.0046
+          ],
+          "mean_error": 0.1132,
+          "endpoint_error": 0.2146,
+          "peak_error": 0.2146,
+          "peak_frame": 50
+        }
+      },
+      "root_relative_error_mm": {
+        "all": {
+          "mean": 54.26,
+          "median": 56.51,
+          "p95": 99.17,
+          "peak": 131.34
+        },
+        "by_joint": {
+          "shoulder": {
+            "mean": 51.32,
+            "median": 49.17,
+            "p95": 68.44,
+            "peak": 71.99
+          },
+          "elbow": {
+            "mean": 56.82,
+            "median": 54.41,
+            "p95": 76.94,
+            "peak": 93.97
+          },
+          "wrist": {
+            "mean": 88.64,
+            "median": 89.16,
+            "p95": 125.36,
+            "peak": 131.34
+          },
+          "hip": {
+            "mean": 5.49,
+            "median": 5.94,
+            "p95": 8.84,
+            "peak": 9.14
+          },
+          "knee": {
+            "mean": 59.21,
+            "median": 61.57,
+            "p95": 77.51,
+            "peak": 89.89
+          },
+          "ankle": {
+            "mean": 64.07,
+            "median": 64.75,
+            "p95": 85.03,
+            "peak": 106.69
+          }
+        },
+        "by_side": {
+          "Arm.L": {
+            "mean": 54.8,
+            "median": 54.82,
+            "p95": 70.26,
+            "peak": 71.99
+          },
+          "Arm.R": {
+            "mean": 47.84,
+            "median": 46.95,
+            "p95": 58.06,
+            "peak": 59.68
+          },
+          "Forearm.L": {
+            "mean": 59.08,
+            "median": 55.51,
+            "p95": 77.58,
+            "peak": 93.97
+          },
+          "Forearm.R": {
+            "mean": 54.56,
+            "median": 54.41,
+            "p95": 67.62,
+            "peak": 73.67
+          },
+          "Wrist.L": {
+            "mean": 86.06,
+            "median": 88.25,
+            "p95": 127.88,
+            "peak": 131.34
+          },
+          "Wrist.R": {
+            "mean": 91.22,
+            "median": 89.88,
+            "p95": 118.7,
+            "peak": 122.18
+          },
+          "Thigh.L": {
+            "mean": 5.49,
+            "median": 5.94,
+            "p95": 8.61,
+            "peak": 9.14
+          },
+          "Thigh.R": {
+            "mean": 5.49,
+            "median": 5.94,
+            "p95": 8.61,
+            "peak": 9.14
+          },
+          "Shin.L": {
+            "mean": 66.11,
+            "median": 65.57,
+            "p95": 80.48,
+            "peak": 85.79
+          },
+          "Shin.R": {
+            "mean": 52.31,
+            "median": 53.26,
+            "p95": 75.5,
+            "peak": 89.89
+          },
+          "Foot.L": {
+            "mean": 68.52,
+            "median": 68.24,
+            "p95": 85.38,
+            "peak": 106.69
+          },
+          "Foot.R": {
+            "mean": 59.62,
+            "median": 60.64,
+            "p95": 81.37,
+            "peak": 87.54
+          }
+        }
+      },
+      "same_times": {
+        "frames": [
+          1,
+          50
+        ],
+        "px": {
+          "all": 9.18,
+          "wrists": 3.48,
+          "ankles": 6.35,
+          "left_ankle_47_to_50": 6.51
+        },
+        "mm": {
+          "all": 54.26,
+          "wrists": 88.64,
+          "ankles": 64.07,
+          "left_ankle_47_to_50": 48.45
+        }
+      },
+      "angle_mean_deg": {
+        "upper_arm": 8.46,
+        "forearm": 10.31,
+        "thigh": 8.54,
+        "shin": 2.69
+      },
+      "end_minus_start_camera_translation_m": {
+        "actual": [
+          2.6433,
+          -0.0261,
+          0.0127
+        ],
+        "estimated": [
+          2.5064,
+          -0.1055,
+          0.0104
+        ]
+      }
+    }
+  }
+}

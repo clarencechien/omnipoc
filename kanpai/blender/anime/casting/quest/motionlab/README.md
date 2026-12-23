@@ -19,6 +19,13 @@
 
 在第 27 鏡取 18 個原版姿勢，先關閉最後的細分和加厚。沿袖片第 5 到第 20 列取到肩肘軸的最大垂直距離，再跨姿勢平均。左袖外側由 55.10 變為 50.53 mm，右袖由 54.36 變為 49.35 mm。兩側第 0 列接縫都沒移位。五位演員共 24 個有貼圖的面板，198,986 個四邊形都通過無塌陷和無翻折的局部 UV 檢查。UV 結果無法判定整件衣服的碰撞情形。
 
+[重排音樂拍點後的逐格試衣](fit-applause.json)涵蓋主角第 27 鏡全部 290 格。兩次重算使用相同的骨架及蒙皮，兩側袖窿縫線最大移動量均為 0 mm。用袖山外側相同一條布紋線量半徑。
+
+| 290 格 | 原裁片模擬平均 | 修袖山後平均 | 單格最大值的變化 |
+|---|---:|---:|---:|
+| 主角右袖 | 53.36 mm | 49.92 mm | 56.43 → 51.31 mm |
+| 主角左袖 | 54.11 mm | 50.40 mm | 58.21 → 52.16 mm |
+
 ## 拍手的節奏和接觸
 
 [表演程式](applause.py) · [逐次拍合與手指網格檢查](clap-check.json) · [蛋糕和餐桌檢查](service-check.json)
@@ -66,6 +73,7 @@ python3 textiles.py "$work/Fabric.zip" "$work/textiles"
 blender_run fitting.py "$work" "$work/shoulder" original
 blender_run fitting.py "$work" "$work/shoulder" tailored
 blender_run check_fit.py "$work" "$work/fit-check.json"
+blender_run check_fit.py "$work" "$work/fit-applause.json" --applause
 python3 shoulder.py "$work/shoulder" "$work/kanpai-shoulder" --metrics "$work/fit-check.json"
 blender_run check_claps.py "$work" "$work/clap-check.json"
 blender_run check_props.py "$work" table
@@ -138,6 +146,8 @@ python3 package_bvh.py "$work" "$rgb" "$work/kanpai-walk-bvh.zip"
 
 ### 用畫面回推骨架
 
+[五段對照影片](kanpai-gem-x.mp4) · [逐格切換鏡位和校正結果](kanpai-gem-x.html) · [模型版本、推論時間與誤差](kanpai-gem-x.json)
+
 **先確認要還原哪一種動作。** 第 27 鏡的舊拍手測試用第 121 至 160 格，原始腕距低點是第 130、141、152 格。GEM-X 的 2D 偵測和 3D 身體模型都找到了這三格。改拍版的 11 個拍點另依音樂編排。兩者不可混在同一組誤差裡。
 
 [拍手評分](clap_score.py)先換成同一角色骨長，再統計每格的雙腕間距和個別手腕偏移。近景沒有拍到骨盆，個別手腕以兩肩中點對齊。[手臂 IK](wrist_ik.py)將鎖骨相對胸腔轉角減半，結合已知肩寬、相機內參、2D 手腕位置和模型深度重解兩節手臂。在這 40 格，腕距平均絕對誤差從 81.50 降到 11.59 mm，個別手腕平均偏移從 50.79 降到 27.18 mm。第一次和第三次的 3D 腕距低點各晚一格，所以保留 2D 偵測的拍點。這組參數在同一段上調整。沒有將推回來的動作套進 MV。
@@ -185,9 +195,11 @@ do
 done
 for part in keypoints pose motion
 do
-  TORCH_FORCE_WEIGHTS_ONLY_LOAD=1 "$py" rgb_motion.py "$work/old" "$work/weights" "$work/rgb" --part "$part" --count 116 || exit 1
-  TORCH_FORCE_WEIGHTS_ONLY_LOAD=1 "$py" rgb_motion.py "$work/clap-source" "$work/weights" "$work/rgb-clap" --part "$part" --count 40 --clap || exit 1
-  TORCH_FORCE_WEIGHTS_ONLY_LOAD=1 "$py" rgb_motion.py "$work/fixed" "$work/weights" "$work/rgb-fixed" --part "$part" --count 50 --fixed || exit 1
+  batch=2
+  if [ "$part" = keypoints ]; then batch=4; fi
+  TORCH_FORCE_WEIGHTS_ONLY_LOAD=1 "$py" rgb_motion.py "$work/old" "$work/weights" "$work/rgb" --part "$part" --batch "$batch" --threads 2 --count 116 || exit 1
+  TORCH_FORCE_WEIGHTS_ONLY_LOAD=1 "$py" rgb_motion.py "$work/clap-source" "$work/weights" "$work/rgb-clap" --part "$part" --batch "$batch" --threads 2 --count 40 --clap || exit 1
+  TORCH_FORCE_WEIGHTS_ONLY_LOAD=1 "$py" rgb_motion.py "$work/fixed" "$work/weights" "$work/rgb-fixed" --part "$part" --batch "$batch" --threads 2 --count 50 --fixed || exit 1
 done
 python3 rgb_check.py "$work" "$work/rgb"
 python3 clap_score.py "$work" "$work/rgb-clap"
@@ -205,7 +217,7 @@ python3 rgb_review.py "$work" "$work/kanpai-gem-x-ik.html" --clap-only
 ```bash
 python3 leg_labels.py "$work"
 TORCH_FORCE_WEIGHTS_ONLY_LOAD=1 "$py" rgb_motion.py "$work/fixed" "$work/weights" \
-  "$work/rgb-fixed-paired" --part motion --count 50 --fixed
+  "$work/rgb-fixed-paired" --part motion --threads 2 --count 50 --fixed
 python3 rgb_check.py "$work" "$work/rgb-fixed-paired" --fixed
 python3 rgb_review.py "$work" "$work/kanpai-gem-x.html"
 ```
@@ -219,6 +231,26 @@ python3 -m pip install playwright
 command -v chromium >/dev/null || python3 -m playwright install chromium
 python3 rgb_movie.py "$work/kanpai-gem-x.html" "$work/kanpai-gem-x.mp4"
 ```
+
+#### 同一段動作換鏡位
+
+只比對兩個鏡位都有的前 50 格。套回主角骨長、對齊骨盆後，計算各關節的平均 3D 位置誤差。跟拍和定機的構圖、焦距、像素尺寸及輸入長度也有不同，表中差異無法單獨歸因於相機移動。
+
+| 第 23 鏡，第 1 至 50 格 | 12 個關節 | 兩腕 | 兩踝 |
+|---|---:|---:|---:|
+| 跟拍 | 64.45 mm | 110.78 mm | 72.52 mm |
+| 定機 | 55.33 mm | 88.58 mm | 68.19 mm |
+| 定機，交換第 47 至 50 格的左右小腿標記 | 54.26 mm | 88.64 mm | 64.07 mm |
+
+最後四格左踝的平均 2D 誤差從 112.84 降到 6.51 像素，3D 誤差從 81.39 降到 48.45 mm。單看第 47 格，畫面上更準，3D 誤差卻從 32.79 增到 54.45 mm。建議先用標記跳動挑出可疑影格，再看側面、腳底和兩腳的前後關係。
+
+### 哪一腳是支撐腳
+
+GEM-X 的 [六個關節分數](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df171deff4f293c08e643eb450981e/gem/motion/postprocess/contact.py#L26)針對左右腳踝、趾根和手腕的靜止狀態。官方[訓練標籤](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df171deff4f293c08e643eb450981e/gem/motion/training/video_losses.py#L257-L271)依關節速度產生，[說明中的參考門檻](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df171deff4f293c08e643eb450981e/gem/motion/training/root_supervision.py#L75-L79)為 0.15 m/s。影片中的人物可以抬腳不動，或踏地時抬起腳跟。因此分開檢查腳踝速度及鞋底高度。
+
+1. 先由上面的 `check_motion.py` 建立 `soles.npz`。有這份檔案時，[評分程式](rgb_check.py)會另算[支撐和水平路線](rgb_feet.py)。每個 25 fps 影格取第一個對應的 30 Hz 樣本，末格沒有下一格，跳過。跟拍共有 115 個區間，左右腳分開算，共 230 筆。
+2. 單看腳踝，預測靜止的 140 筆都符合原骨架的慢速條件，另漏掉 10 筆。若腳踝或趾根有一個靜止分數大於零，就給這隻腳一個支撐提示。拿這些提示對照[原專案](plant.py)的鞋底離地 3 mm 條件，命中 151 筆、誤報 2 筆、漏掉 4 筆。改用 1 mm 時，提示中符合門檻的比例從 98.7% 降至 50.3%。第 1 格還會認錯左右腳。交付前仍須用鞋底網格校正。
+3. 試算走了多遠時，先把預測姿勢套用角色骨長，依已知的鏡頭朝向換回場景軸。假設支撐點固定在地面，腳相對骨盆在水平方向後退多少，骨盆就前進多少。只使用正分數，以 softmax 分配權重，無提示時內插鄰近速度。一路累加，不用原版位移或終點修正。跟拍末格的水平位置仍差 46.6 公分。這是本片自行測試的估法，沒有使用完整的相機追蹤或官方全域軌跡流程。
 
 ### 套回分鏡
 

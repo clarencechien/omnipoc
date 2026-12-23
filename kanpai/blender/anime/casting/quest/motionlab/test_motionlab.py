@@ -30,6 +30,35 @@ from soma_bridge import SOMA_NAMES, decode, encode, fk, pin, skeleton
 from joints import T
 from gnm_arms import section, substitute
 from wrist_review import area
+from rgb_feet import counts, ground_track
+
+
+class FootCues(unittest.TestCase):
+    def test_stationary_alternating_feet(self):
+        # L is quiet for the first step, R for the last, and the middle
+        # interval uses a linearly interpolated velocity.
+        feet = np.zeros((4, 4, 3))
+        feet[:, 0, 0] = [0.0, -0.06, 0.18, 0.25]
+        feet[:, 3, 0] = [0.04, 0.14, 0.27, 0.17]
+        logits = -np.ones((4, 4))
+        logits[0, 0] = logits[2, 3] = 5.0
+        path, valid = ground_track(feet, logits)
+        np.testing.assert_allclose(path[:, 0], [0, 0.06, 0.14, 0.24])
+        np.testing.assert_array_equal(valid, [True, False, True])
+        np.testing.assert_allclose(path[:, 1], 0)
+        with self.assertRaisesRegex(ValueError, "No usable"):
+            ground_track(feet, -np.ones_like(logits))
+        with self.assertRaisesRegex(ValueError, "Nonfinite"):
+            ground_track(feet, np.full_like(logits, np.nan))
+
+    def test_separate_missed_and_spurious(self):
+        actual = np.array([1, 0, 0, 1, 1], bool)
+        proposed = np.array([1, 0, 1, 0, 0], bool)
+        c = counts(proposed, actual)
+        self.assertEqual((c["false_positive"], c["missed"]), (1, 2))
+        self.assertEqual(c["precision"], 0.5)
+        self.assertEqual(c["recall"], 0.33333)
+        self.assertIsNone(counts(proposed & False, actual)["precision"])
 
 
 class ArmStudy(unittest.TestCase):

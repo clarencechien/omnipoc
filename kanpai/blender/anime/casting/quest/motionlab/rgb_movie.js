@@ -85,7 +85,16 @@ function drawTake([i,f,speed]) {
   path(pen,[1344,788],[1866,788],rule,2);
   words(one,1344,864,30,white,500,"left",532);
   words(two,1344,919,30,white,500,"left",532);
-  words(i<2?"左圖裁切原片中央，推論使用完整影格。":"兩種拍法使用相同角色和步態。",52,1030,27,steel);
+  if (take.feet && f<take.feet.intervals) {
+    const {observed,estimated}=take.feet.timeline;
+    const side=([l,r])=>l?(r?"雙腳":"左腳"):(r?"右腳":"無");
+    const a=side(observed[f]), b=side(estimated[f]);
+    words("鞋底距地面 ≤ 3 mm　"+a,52,1030,27,colors[0],500,"left",440);
+    words("模型支撐提示　"+b,514,1030,27,colors[1],500,"left",375);
+    if(a!==b) words("需檢查",900,1030,26,"#ff9783",600,"left",130);
+  } else {
+    words(i<2?"左圖裁切原片中央，推論使用完整影格。":"兩種拍法使用相同角色和步態。",52,1030,27,steel);
+  }
   words("自製動畫回推    /    已知鏡頭參數    /    25 fps",1866,1030,25,steel,500,"right");
   return reel.toDataURL("image/jpeg",.96).split(",")[1];
 }

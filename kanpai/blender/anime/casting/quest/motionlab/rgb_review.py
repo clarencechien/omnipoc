@@ -105,6 +105,8 @@ def pack(view, title, shot, first, report, arrays, seq):
         if abs(float(diff.mean()) - report["fingertips_2d"]["all"]["mean_px"]) > 0.0051:
             raise ValueError("Finger endpoints disagree")
         packet.update(tips=arr(tips), observedTips=arr(fingers), tipErrors=arr(diff))
+    if "foot_cues" in report:
+        packet["feet"] = report["foot_cues"]
     return packet
 
 

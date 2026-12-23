@@ -35,6 +35,11 @@ thead th{padding-top:5px}tr:last-child td{border-bottom:0}td:last-child{color:va
 #play{background:var(--b);color:#0d252c;font-weight:700;border:0;min-width:76px}
 #graph{width:100%;height:90px;display:block;cursor:crosshair;touch-action:pan-y}
 input[type=range]{accent-color:var(--b);width:100%;margin:0;cursor:pointer}
+#feet{border-top:1px solid var(--edge);margin-top:15px;padding-top:12px;color:#c7d8dc;font-size:14px}
+#feet h2{color:#fff7e8}#feet button{padding:7px 11px;min-height:40px}
+#footBar{display:block;width:100%;height:68px;cursor:crosshair;touch-action:pan-y}
+#footLabel{font-size:14px}#footHelp{margin-top:8px;max-width:76em}
+#feet .row{flex-wrap:wrap;justify-content:start}
 #barlabel{color:var(--dim);font-size:14px;margin:12px 0 0}
 output{color:#f6ecce}#gap{display:block;margin:.7em 0 0;font-size:14px}
 footer{margin-top:10px;font-size:14px;color:var(--dim)}
@@ -95,6 +100,11 @@ footer{margin-top:10px;font-size:14px;color:var(--dim)}
 </div>
 <canvas id="graph" width="1280" height="100" aria-label="沿時間的三維關節位置誤差"></canvas>
 <input type="range" min="1" max="40" value="1" id="scrub" aria-label="當前影格">
+<section id="feet" hidden>
+<div class="row"><h2>哪一腳在支撐？</h2><button id="miss">下一處差異</button><output id="footLabel"></output></div>
+<canvas id="footBar" width="1280" height="136" aria-label="左右腳逐格支撐，金色是原鞋底，青色是模型提示"></canvas>
+<p id="footHelp"></p>
+</section>
 </section>
 <footer><span>原片為 25 fps。兩組骨架使用相同的角色骨長，未調整角度來配合答案。</span><span id="hint">拖曳骨架可旋轉，方向鍵可逐格檢查。</span></footer>
 <script>
@@ -206,6 +216,31 @@ function chart(){
  for(let i=0;i<=2;i++)path(c,[10,26+i*71],[w-10,26+i*71],'#30434d',2);
  for(let i=1;i<errors.length;i++)path(c,xy(i-1),xy(i),colors[1],4);
  const [x,y]=xy(frame);path(c,[x,8],[x,h-6],colors[0],3);dot(c,[x,y],8,colors[0]);
+ footChart();
+}
+function footChart(){
+ if(!s.feet)return;
+ const g=$('footBar'),w=g.width=Math.round(g.getBoundingClientRect().width*2),n=s.feet.intervals;
+ if(!w)return;
+ const c=g.getContext('2d'),dx=(w-92)/n,{observed,estimated}=s.feet.timeline;
+ c.font='500 26px system-ui,sans-serif';c.textBaseline='middle';
+ for(let j=0;j<2;j++){
+   c.fillStyle='#d6e5e7';c.fillText(j?'右腳':'左腳',0,35+68*j);
+   for(let i=0;i<n;i++){
+     const y=11+j*68,x=80+i*dx;
+     for(let k=0;k<2;k++){
+       c.fillStyle=[observed,estimated][k][i][j]?colors[k]:'#243a44';
+       c.fillRect(x,y+k*25,dx+.3,19);
+     }
+     if(observed[i][j]!==estimated[i][j]){
+       c.strokeStyle='#ff9783';c.lineWidth=2;c.strokeRect(x,y-3,dx,50);
+     }
+   }
+ }
+ const x=80+Math.min(n,frame+.5)*dx;
+ path(c,[x,2],[x,134],'#ffffff',3);
+ const side=([l,r])=>l?(r?'雙腳':'左腳'):(r?'右腳':'無');
+ $('footLabel').textContent=frame<n?'第 '+(frame+1)+' → '+(frame+2)+' 格　原鞋底 '+side(observed[frame])+'，預測 '+side(estimated[frame]):'最後一格，沒有往後的移動區間。';
 }
 function current(){
  if(!s)return;
@@ -240,6 +275,12 @@ function change(i){
  $('detail').hidden=!s.tips;$('joints').hidden=!!s.tips;
  if(!same){$('detail').value='body';angle=clap?43:90;$('view').value=angle}
  $('scrub').max=count;
+ $('feet').hidden=!s.feet;
+ if(s.feet){
+   const q=s.feet.near_ground,off=s.feet.displacement_xy_m;
+   $('miss').hidden=!(q.missed+q.false_positive);
+   $('footHelp').textContent='每腳的上排為鞋底離地 '+s.feet.support_mm+' mm 內的時段，下排為 GEM-X 的腳踝或趾根靜止提示。紅框標出差異。在 '+q.positive+' 個單腳支撐時段中，找到 '+q.correct_positive+' 個，漏掉 '+q.missed+' 個，另誤報 '+q.false_positive+' 個。只靠提示和預測腳位還原水平路線，終點相差 '+(off.endpoint_error*100).toFixed(1)+' 公分。';
+ }
  $('subtitle').textContent=s.shot+'　/　'+count+' 格　/　'+(clap?'原片中央裁切顯示，推論用完整畫面':'全身畫面');
  $('summary').textContent=clap?'畫面裡看不到骨盆，所以先對齊兩肩中點，再量手臂。轉到側面觀察雙手的前後距離。腕距接近也無法保證手掌和手指接觸正確。':'兩副骨架都以骨盆為原點，觀察手腳相對軀幹的位置。2D 投影接近時，手的前後位置依然可能偏離。這段是同一個原始動作的兩種拍法。';
  if(s.view==='fixed'){
@@ -297,6 +338,17 @@ pointer('graph',ev=>{
  const b=$('graph').getBoundingClientRect();
  seek((ev.clientX-b.left)/b.width*(errors.length-1));
 });
+pointer('footBar',ev=>{
+ const b=$('footBar').getBoundingClientRect();
+ seek(Math.max(0,Math.min(s.feet.intervals-1,Math.floor((ev.clientX-b.left-40)/(b.width-46)*s.feet.intervals))));
+});
+$('miss').onclick=()=>{
+ const {intervals,timeline}=s.feet;
+ for(let d=1;d<=intervals;d++){
+   const i=(Math.min(frame,intervals-1)+d)%intervals;
+   if(timeline.observed[i].some((a,j)=>a!==timeline.estimated[i][j])){seek(i);break}
+ }
+};
 pointer('space',(ev,x,initial)=>{
  angle=initial+180*(ev.clientX-x)/$('space').getBoundingClientRect().width;
  $('view').value='free';current();

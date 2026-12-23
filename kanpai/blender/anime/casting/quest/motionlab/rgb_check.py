@@ -161,9 +161,28 @@ def observe(work, folder, fixed=False):
                 raise ValueError("RGB inputs differ")
             est, angles = recover(work, t, fixed, z, at)
             translation = z["transl"][at]
+            if (work / "soles.npz").is_file():
+                from rgb_feet import foot_cues
+
+                report["foot_cues"] = foot_cues(work, t, est, angles, z["contact_logits"][at], ids)
         truth = positions(t)[:n]
         error3 = length(est - truth) * 1000
         report["root_relative_error_mm"] = describe(error3)
+        if n >= 50:
+            # The fixed camera ends at frame 50. Compare identical character
+            # times while retaining the native temporal context of each solve.
+            common = {"frames": [1, 50]}
+            for unit, values in (("px", err[:50]), ("mm", error3[:50])):
+                common[unit] = {
+                    key: round(float(np.mean(x)), 2)
+                    for key, x in [
+                        ("all", values),
+                        ("wrists", values[:, 4:6]),
+                        ("ankles", values[:, 10:12]),
+                        ("left_ankle_47_to_50", values[46:50, 10]),
+                    ]
+                }
+            report["same_times"] = common
         for row in report.get("last_four_frames", []):
             row["left_ankle_mm"] = round(float(error3[row["frame"] - 1, 10]), 2)
         report["angle_mean_deg"] = {}

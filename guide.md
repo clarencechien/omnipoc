@@ -240,7 +240,11 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 **已有音樂可以先對拍。** 在第 27 鏡的原曲中，主要脈動約每 0.58 秒一次。把主角的 11 次拍合移到選定的音樂起音，快拍時縮短揮手距離，其他四人的節奏不動。相對於先前自由拍手的試演，拍合格距最近起音的平均時間差從 80 降到 10 毫秒，手腕單格最大位移從 41.98 降到 32.63 mm。這是[用同一段音樂選拍點並核對的結果](kanpai/blender/anime/casting/quest/motionlab/beat-check.json)，用來查剪輯同步。動作是否自然仍要看回放。
 
+**換了拍手動作要重新試衣。** 在第 27 鏡[新版全部 290 格](kanpai/blender/anime/casting/quest/motionlab/fit-applause.json)各做兩次布料模擬。逐格用完全相同的姿勢比較有無修袖山，右袖外側平均最大半徑從 53.36 降到 49.92 mm，左袖從 54.11 降到 50.40 mm。兩側每一格都有縮小，袖窿接縫未移位。這項量測檢查上臂輪廓，完整衣服仍須查內裡、腋下、手肘與桌面。
+
 ### GEM-X 能找對拍點嗎
+
+[看拍手和走路的五段對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-gem-x.mp4) · [下載逐格檢視器](kanpai/blender/anime/casting/quest/motionlab/kanpai-gem-x.html) · [下載量測結果](kanpai/blender/anime/casting/quest/motionlab/kanpai-gem-x.json)
 
 **可以先用它標節拍。** 取原版第 27 鏡第 121 至 160 格，從成片回推中間壽星的動作。2D 偵測和原始 3D 推算都找到第 130、141、152 格的腕距低點。問題出在幅度。原骨架這三格的腕距約 72 mm，模型只給出 37、40、37 mm。
 
@@ -253,6 +257,12 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 [這次的 IK 校正](kanpai/blender/anime/casting/quest/motionlab/wrist_ik.py)把鎖骨相對胸腔的轉角減半，利用角色的肩寬估算距離，再用 2D 手腕位置和模型的深度解兩節手臂。修正後的開合幅度更接近原片。實作時保留 2D 拍點，檢查 3D 動作，再用掌面和手指網格確認接觸。
 
 **合掌時要看拇指。** 用全身模型的 2D 指尖與原版指骨末端投影比較。雙腕相距超過 20 公分的 20 格，左右拇指末端平均偏差為 12.36 像素。相距小於 10 公分的 9 格，偏差升至 32.86 像素。這是已知相機參數的合成畫面，IK 也在同一段上調整。真人、別的鏡位與獨立手部模型要另測。可參考[還原步驟](kanpai/blender/anime/casting/quest/motionlab/README.md#用畫面回推骨架)與[計分方式](kanpai/blender/anime/casting/quest/motionlab/clap_score.py)。
+
+### GEM-X 能幫忙走路嗎
+
+**值得拿來找支撐腳和複查左右腳。** 用第 23 鏡跟拍的 116 格測試。每隻腳分開算，模型給了 153 次支撐提示，151 次符合鞋底離地不超過 3 mm 的條件，另有 4 次漏報。收緊到 1 mm，提示中符合條件的比例只剩一半。把提示和預測姿勢拿來[自行累計整段水平位移](kanpai/blender/anime/casting/quest/motionlab/README.md#哪一腳是支撐腳)，終點差了 46.6 公分。實作時先用這些提示標出該鎖腳的時間，保留場景裡的路線，再用角色鞋底與 IK 解落腳位置。
+
+**畫面上的點重合，深度仍可能有誤。** 打開上面的檢視器，切到「定機」最後四格。左踝的點跳到右鞋上。只[校正左右腳標記](kanpai/blender/anime/casting/quest/motionlab/leg_labels.py)再跑模型，這四格左踝的平均畫面誤差從 112.84 降到 6.51 像素，3D 位置誤差從 81.39 降到 48.45 mm。轉到側面看骨架，才能看出剩下的距離。這組測試使用已知相機參數的自製動畫，真人拍攝要另驗。
 
 ### 走路的改善來自哪裡
 

@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 import numpy as np
@@ -23,7 +24,7 @@ from clap_score import fingertips, timing
 from wrist_ik import solve as solve_wrists, shoulders, joint_pair
 from leg_labels import consistent_sides
 from tailoring import cap_delta, round_rings
-from cut_motion import SPP, lyrics_for_edit, music, replay
+from cut_motion import SPP, inspect as inspect_clip, lyrics_for_edit, music, replay
 from clap_movie import schedule
 from match_cuts import clock, timeline, offline
 from beat_check import HZ, attacks, relative
@@ -39,6 +40,15 @@ from motion_layers import audit as audit_layers, compose, motion
 
 
 class Comparison(unittest.TestCase):
+    def test_clip_rejects_inherited_chapters(self):
+        for extra, chapters in [(["data"], []), ([], [{"end_time": "48.000"}]), (["video"], [])]:
+            payload = json.dumps(
+                {"streams": [{"codec_type": s} for s in ["video", *extra]], "chapters": chapters}
+            )
+            with patch("cut_motion.subprocess.check_output", return_value=payload):
+                with self.assertRaisesRegex(ValueError, "chapters or tracks"):
+                    inspect_clip("clap.mp4", 1600, 1000, 229, audio=False)
+
     def test_shot_clock(self):
         takes = timeline(SPP)
         self.assertEqual([t["first"] for t in takes], [0, 116, 406])

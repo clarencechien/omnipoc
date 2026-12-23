@@ -104,11 +104,15 @@ def lyrics_for_edit(shots, rows):
 
 
 def inspect(path, width, height, frames, audio=True):
+    """Check a standalone clip. Master chapters belong only in the full cut."""
     data = json.loads(
         subprocess.check_output(
-            ["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(path)]
+            ["ffprobe", "-v", "error", "-show_streams", "-show_chapters", "-of", "json", str(path)]
         )
     )
+    expected = ["audio", "video"] if audio else ["video"]
+    if data.get("chapters") or sorted(s["codec_type"] for s in data["streams"]) != expected:
+        raise ValueError(f"Unexpected chapters or tracks in {path}")
     streams = {s["codec_type"]: s for s in data["streams"]}
     v = streams["video"]
     if (v["width"], v["height"], int(v["nb_frames"]), v["pix_fmt"], v["avg_frame_rate"]) != (

@@ -238,6 +238,8 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 **拍手先調哪隻手主動。** 第 27 鏡的主角在拍合前 4 格，右腕平均移動 64.15 mm，左腕移動 32.60 mm。左右手分別負責主拍與承接，再加上讓位、回彈和手指的時間差。這段[拍手控制](kanpai/blender/anime/casting/quest/motionlab/applause.py)沒有使用 GEM-X。五鏡共檢查 3,223 個角色影格，左右手外露網格和各自的自交檢查均無命中。181 次完整拍合的最近距離估計上界落在 0.51 至 0.68 mm。可查[逐次拍合紀錄](kanpai/blender/anime/casting/quest/motionlab/clap-check.json)、[桌面與鄰座檢查](kanpai/blender/anime/casting/quest/motionlab/service-check.json)及[重做方法](kanpai/blender/anime/casting/quest/motionlab/README.md)。
 
+看[原版與試拍版的拍手對照，9.16 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-clap.mp4)。前 4.36 秒按原速播放，後段以三分之一速度重播。注意右欄第 125 格，右手主動拍向左手。畫面下方的曲線量手腕與四格前位置的直線距離，這一格右腕移動約 75 mm、左腕約 12 mm。這支分析片無聲，便於慢放。左右欄是原版和改拍版，下一段的時間統計另用改拍過程中的自由拍手試演作基準。
+
 **已有音樂可以先對拍。** 在第 27 鏡的原曲中，主要脈動約每 0.58 秒一次。把主角的 11 次拍合移到選定的音樂起音，快拍時縮短揮手距離，其他四人的節奏不動。相對於先前自由拍手的試演，拍合格距最近起音的平均時間差從 80 降到 10 毫秒，手腕單格最大位移從 41.98 降到 32.63 mm。這是[用同一段音樂選拍點並核對的結果](kanpai/blender/anime/casting/quest/motionlab/beat-check.json)，用來查剪輯同步。動作是否自然仍要看回放。
 
 **換了拍手動作要重新試衣。** 在第 27 鏡[新版全部 290 格](kanpai/blender/anime/casting/quest/motionlab/fit-applause.json)各做兩次布料模擬。逐格用完全相同的姿勢比較有無修袖山，右袖外側平均最大半徑從 53.36 降到 49.92 mm，左袖從 54.11 降到 50.40 mm。兩側每一格都有縮小，袖窿接縫未移位。這項量測檢查上臂輪廓，完整衣服仍須查內裡、腋下、手肘與桌面。

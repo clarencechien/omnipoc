@@ -1,6 +1,8 @@
 # 乾杯クエスト ｜ 全曲 3D 製作
 
-[**六人表情近景，9.12 秒**](motionlab/kanpai-xr-closeups.mp4) · [短髮與馬尾前後版半速對照](motionlab/kanpai-xr-compare.mp4) · [設定稿與新版 3D](motionlab/kanpai-xr-expressions.jpg) · [試拍說明](motionlab/README.md#六人表情近景)
+[**六人臉型修正，720p 近景 9.12 秒**](motionlab/kanpai-likeness-closeups.mp4) · [六鏡同格慢放](motionlab/kanpai-likeness-compare.mp4) · [女生微笑五角度](motionlab/kanpai-likeness-turns.jpg) · [六人設定與棚拍](motionlab/kanpai-likeness-cast.jpg) · [試拍說明](motionlab/README.md#六人臉型修正)
+
+[上一版六人表情近景](motionlab/kanpai-xr-closeups.mp4) · [短髮與馬尾前後版半速對照](motionlab/kanpai-xr-compare.mp4) · [當時的表情對照](motionlab/kanpai-xr-expressions.jpg) · [試拍說明](motionlab/README.md#六人表情近景)
 
 [**三鏡更新版全曲，日文與正體中文燒字 · 49.2 MB**](motionlab/kanpai-performance-mv.mp4) · [只看新拍的 19.12 秒](motionlab/kanpai-performance-cut.mp4) · [原版與新版同步對照](motionlab/kanpai-performance-sync.mp4)
 

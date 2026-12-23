@@ -21,18 +21,21 @@ MARKS = {
 }
 
 
-def bundle(folder, dest):
-    movie = folder / "kanpai-xr-closeups.mp4"
+def bundle(folder, dest, *, likeness=False):
+    prefix = "kanpai-likeness-" if likeness else "kanpai-xr-"
+    movie = folder / (prefix + "closeups.mp4")
     receipt = json.loads(movie.with_suffix(".json").read_bytes())
     if digest(movie) != receipt["sha256"] or receipt["fps"] != FPS:
         raise ValueError("Review requires the checked close-up film")
     files = {
-        "cast": folder / "kanpai-xr-cast.jpg",
-        "oldCast": CASTING / "cast.jpg",
-        "faces": folder / "kanpai-xr-expressions.jpg",
-        "oldFaces": CASTING / "expression.jpg",
+        "cast": folder / (prefix + "cast.jpg"),
+        "oldCast": HERE / "kanpai-xr-cast.jpg" if likeness else CASTING / "cast.jpg",
+        "faces": folder / (prefix + "expressions.jpg"),
+        "oldFaces": HERE / "kanpai-xr-expressions.jpg" if likeness else CASTING / "expression.jpg",
         "film": movie,
     }
+    if likeness:
+        files["turns"] = folder / "kanpai-likeness-turns.jpg"
     if dest.suffix != ".html" or dest.exists():
         raise ValueError("Choose a new HTML path")
     actors = []
@@ -49,11 +52,18 @@ def bundle(folder, dest):
         )
         start = cut["last"]
     page = (HERE / "portrait_review.html.in").read_text()
+    if likeness:
+        page = page.replace("六人表情試映", "六人修形試映").replace("六人試映", "六人修形試映")
+        page = page.replace("<!-- TURN_SHEET -->", '<img id="turns" src="turns" alt="">')
+        page = page.replace("影片保留", "兩位女生可用「五角度對照」比較前後版的固定微笑。影片保留")
     page = page.replace('"ACTORS"', json.dumps(actors, ensure_ascii=False))
     for name, p in files.items():
         if p.suffix == ".jpg":
             with Image.open(p) as im:
-                if im.size != ((2400, 3233) if "cast" in name.lower() else (2413, 3217)):
+                expected = (2400, 3233) if "cast" in name.lower() else (2413, 3217)
+                if name == "turns":
+                    expected = (2672, 2258)
+                if im.size != expected:
                     raise ValueError("Unexpected sheet size")
         media = "video/mp4" if name == "film" else "image/jpeg"
         data = base64.b64encode(p.read_bytes()).decode("ascii")
@@ -69,5 +79,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument(
+        "--likeness", action="store_true", help="Show the new sculpt and use XR as the baseline"
+    )
     args = p.parse_args()
-    bundle(args.folder, args.out)
+    bundle(args.folder, args.out, likeness=args.likeness)

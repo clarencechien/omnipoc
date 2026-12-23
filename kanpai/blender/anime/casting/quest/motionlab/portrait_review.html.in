@@ -13,7 +13,8 @@ header { border-bottom:1px solid #514448; padding-bottom:14px }
 h1 { font-size:clamp(22px,3vw,35px); margin:0 }
 b,.tag { color:#efba88; font-size:14px; letter-spacing:.12em }
 nav { margin:20px 0 0 }
-#poses { display:flex; flex-wrap:wrap; gap:8px }
+#angles,#poses { display:flex; flex-wrap:wrap; gap:8px }
+[hidden] { display:none !important }
 button { border:1px solid #665452; border-radius:8px; background:#30292b; color:inherit; padding:8px 16px; font:inherit; cursor:pointer }
 button:hover { border-color:#efba88 }
 button[aria-pressed=true] { background:#efba88; color:#24191b; border-color:#efba88 }
@@ -41,9 +42,10 @@ p,footer { color:#d8c7bf;font-size:14px }
 </style>
 <header><h1>乾杯クエスト　六人試映</h1><b>表情研究　/　25 FPS</b></header>
 <nav id="castMenu" aria-label="選角色"></nav>
-<nav aria-label="選表情"><span id="poses"></span><button id="version" aria-pressed="false">看前版棚拍</button></nav>
+<nav aria-label="選表情"><span id="poses"></span><button id="rotate" hidden aria-pressed="false">五角度對照</button><button id="version" aria-pressed="false">看前版棚拍</button></nav>
+<nav id="angles" aria-label="模型朝向" hidden></nav>
 <main>
-  <figure><figcaption>01　設定稿</figcaption><div class="tile"><canvas id="art" width="708" height="708"></canvas></div></figure>
+  <figure><figcaption id="artTitle">01　設定稿</figcaption><div class="tile"><canvas id="art" width="708" height="708"></canvas></div></figure>
   <figure><figcaption id="stillTitle">02　新版棚拍</figcaption><div class="tile"><canvas id="studio" width="708" height="708"></canvas></div></figure>
   <figure><figcaption>03　居酒屋近景</figcaption><div class="tile"><video id="clip" muted playsinline preload="auto" src="film"></video></div></figure>
 </main>
@@ -56,6 +58,7 @@ p,footer { color:#d8c7bf;font-size:14px }
 <p>選角色或表情可跳到對應的演出。左右鍵逐格看眼神和嘴角，切換棚拍版本可看同一個姿勢下的變化。影片保留居酒屋燈光與動作，和設定稿的視角有差異。</p>
 <footer><span>設定稿與棚拍固定，播放時只有居酒屋畫面會動。</span><span>Cycles　/　無聲檢視</span></footer>
 <div hidden>
+<!-- TURN_SHEET -->
 <img id="cast" src="cast" alt=""><img id="oldCast" src="oldCast" alt="">
 <img id="faces" src="faces" alt=""><img id="oldFaces" src="oldFaces" alt="">
 </div>
@@ -72,7 +75,22 @@ function buttons(holder, names, index, set) {
     return b;
   }));
 }
+let rotation=false, angle=2;
+const turnSheet=el("turns"), rotate=el("rotate"), angles=el("angles");
 function portrait() {
+  rotate.hidden=!turnSheet || who>=2;
+  rotate.setAttribute("aria-pressed",rotation);
+  angles.hidden=!rotation; version.hidden=rotation;
+  el("artTitle").textContent=rotation?"01　前版模型":"01　設定稿";
+  if (rotation) {
+    buttons(angles, ["向左 60°","向左 30°","正面","向右 30°","向右 60°"],angle,i=>{angle=i;portrait()});
+    el("stillTitle").textContent="02　本次修形";
+    ["art","studio"].forEach((id,row)=>{
+      const c=el(id), x=210+486*angle, y=193+1008*who+486*row;
+      if (turnSheet.naturalWidth) c.getContext("2d").drawImage(turnSheet,x,y,480,480,0,0,c.width,c.height);
+    });
+    return;
+  }
   const person=people[who], faces=pose>0;
   const col=faces?pose-1:person.index%3, row=faces?who:Math.floor(person.index/3);
   const side=faces?716:708;
@@ -100,6 +118,7 @@ function go(i) {
   if (v.readyState>=1) v.currentTime=(p.start+i-p.lo+.5)/25;
 }
 function select(actor,k) {
+  rotation=rotation && actor<2 && actor!==who;
   who=actor;pose=k;
   const p=people[who];
   buttons(el("castMenu"),people.map(a=>a.name),who,i=>select(i,i<2?1:0));
@@ -125,6 +144,7 @@ el("slow").onclick=()=>{
   rate=rate===.5?1:.5;v.playbackRate=rate;
   el("slow").setAttribute("aria-pressed",rate===.5);
 };
+rotate.onclick=()=>{rotation=!rotation;portrait()};
 version.onclick=()=>{old=!old;portrait()};
 el("back").onclick=()=>go(+range.value-1);
 el("next").onclick=()=>go(+range.value+1);

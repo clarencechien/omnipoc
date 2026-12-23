@@ -8,7 +8,7 @@ import numpy as np
 
 D = Path(__file__).resolve().parent
 sys.path.insert(0, str(D))
-from reaction import CUTS, PortraitHead, blocking, apply, Actor, check, bake
+from reaction import CUTS, LikenessHead, blocking, apply, Actor, check, bake
 from studio import clear
 from inspect_face import borders, mesh_positions, Spectacles
 
@@ -18,7 +18,7 @@ def inspect(work, who):
     lo, hi = CUTS[who]
     t = blocking(work, who)
     apply(t, json.loads((D / "xr-curves.json").read_bytes())["actors"])
-    a = Actor(who, detail=1, shot="03").setup(parts=("face",), head_type=PortraitHead)
+    a = Actor(who, detail=1, shot="03").setup(parts=("face",), head_type=LikenessHead)
     ob, mouth, eyes = borders(a)
     bake(a, t, props=False)
     check(s, a, [lo, (lo + hi) // 2, hi])

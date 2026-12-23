@@ -12,7 +12,7 @@ K = Q.parent
 sys.path[:0] = list(map(str, (ROOT, Q, K, K / "study", Q / "lab")))
 from mathutils import Vector
 from audition import gesture
-from portrait import PortraitHead
+from likeness import LikenessHead
 from xr_acting import CUTS, rising, window
 from dining import welcome, react, park
 from actor import Actor
@@ -158,7 +158,7 @@ class Reaction:
         self.players = Troupe(s, work, preview)
         self.actors = self.players.actors
         t = blocking(work, name)
-        a = Actor(name, detail=1, shot="03").setup(head_type=Head if reference else PortraitHead)
+        a = Actor(name, detail=1, shot="03").setup(head_type=Head if reference else LikenessHead)
         bpy.context.view_layer.update()
         if name in ("Bob", "Pony"):
             study = work / "lab"

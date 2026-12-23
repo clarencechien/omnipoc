@@ -8,15 +8,16 @@ sys.path[:0] = [str(D), str(D.parents[1])]
 import argparse
 from actor import Actor
 from performer import lip_contact
+from likeness import LikenessHead
 from portrait import PortraitHead
-from studio import clear, configure, key, shoot, lamp
+from studio import clear, configure, key, shoot, lamp, point
 from viewer import frames
 
 
-def photograph(folder, who, samples, cast=False):
+def photograph(folder, who, samples, cast=False, turns=False, head=LikenessHead):
     s = clear()
     configure(s, samples)
-    a = Actor(who, detail=1).setup(head_type=PortraitHead)
+    a = Actor(who, detail=1).setup(head_type=head)
     center = a.xyz(a.block.head)
     scale = a.scale * a.block.zoom * 1000
     key(s, center, scale)
@@ -32,6 +33,10 @@ def photograph(folder, who, samples, cast=False):
     lip_contact(a)
     folder.mkdir(parents=True, exist_ok=True)
     poses = ["cast"] if cast else ["soft:0", "open:0", "laugh:-28" if who == "Bob" else "laugh:-27"]
+    if turns:
+        # Use the same pose throughout. Turn the rig under a stationary key,
+        # with the camera centered on the skull instead of the hairstyle.
+        poses = [f"soft:{degree}" for degree in (60, 30, 0, -30, -60)]
     for where in poses:
         frames(s, a, where, 1.0)
         # Reuse the library's smile poses across head sculpts. Light and
@@ -47,7 +52,13 @@ def photograph(folder, who, samples, cast=False):
         ctrl.update_tag()
         s.frame_set(s.frame_current)
         dest = folder / (who + "-" + where.replace(":", "-") + ".jpg")
-        shoot(s, dest, 720, 720, quality=98)
+        size = 720
+        if turns:
+            c = a.block
+            target = a.xyz((0, 0, c.eye + 44 * c.zoom))
+            point(s, *target, scale=556 * c.zoom * c.unit)
+            size = 480
+        shoot(s, dest, size, size, quality=98)
         print("EXPOSED", dest, flush=True)
 
 
@@ -55,10 +66,16 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("folder", type=Path)
     p.add_argument("samples", type=int)
-    p.add_argument("--cast", action="store_true")
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--cast", action="store_true")
+    group.add_argument("--turns", action="store_true", help="Matched XR and likeness turntables")
     args = p.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     names = ["Bob", "Pony"]
     if args.cast:
         names += ["Lead", "Junior", "Senior", "Host"]
     for name in names:
-        photograph(args.folder, name, args.samples, args.cast)
+        if args.turns:
+            for version, head in [("xr", PortraitHead), ("likeness", LikenessHead)]:
+                photograph(args.folder / version, name, args.samples, turns=True, head=head)
+        else:
+            photograph(args.folder, name, args.samples, args.cast)

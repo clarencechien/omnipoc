@@ -316,6 +316,12 @@ class Groom:
             self.lock_index[k].append(len(self.shells) - 1)
 
     def comb(self, q):
+        shaped = self._comb(q)
+        if hasattr(self.h, "dressed_contour"):
+            return self.h.dressed_contour(shaped, self.tag)
+        return shaped
+
+    def _comb(self, q):
         if self.tag == "Fringe ends":
             return q
         shape = self._sections(q)
@@ -658,6 +664,8 @@ class Groom:
         )
 
     def finish(self):
+        if hasattr(self.h, "comb_locks"):
+            self.h.comb_locks(self)
         vs = []
         colors = []
         fs = []
@@ -3112,6 +3120,8 @@ def fine_fringe(h):
             g.lock(
                 seq, 0.532, (0.35 * sign, 1, -0.11), 0.621 + 0.132 * t, 0.112 * t, fine=2.64, fuzz=0.547
             )
+    if hasattr(h, "parting"):
+        h.parting(g)
     g.finish()
 
 

@@ -26,7 +26,14 @@ def add_assets(files, work, name):
     prefix = "kanpai/blender/anime/casting/quest/"
     for item in [
         "motionlab/" + s
-        for s in ("reaction.py", "portrait.py", "xr_acting.py", "face_signal.py", "xr-curves.json")
+        for s in (
+            "reaction.py",
+            "portrait.py",
+            "likeness.py",
+            "xr_acting.py",
+            "face_signal.py",
+            "xr-curves.json",
+        )
     ] + ["lab/" + s + ".py" for s in ("audition", "field", "roots", "fingers", "sources")]:
         files[prefix + item] = Q / item
     # Send only this actor's authored motion, no sound or model weights.

@@ -6,7 +6,60 @@
 
 [臉部控制與影像回推，12.16 秒](kanpai-face-readback.mp4) · [臉部測試方法](#用-gnm-量眼瞼和嘴唇)
 
+## 六人臉型修正
+
+[**播放居酒屋近景，9.12 秒**](kanpai-likeness-closeups.mp4) · [左舊右新，半速 18.24 秒](kanpai-likeness-compare.mp4) · [六人設定與棚拍](kanpai-likeness-cast.jpg) · [兩位女生的三種表情](kanpai-likeness-expressions.jpg) · [固定微笑的五個角度](kanpai-likeness-turns.jpg)
+
+[![上排是設定圖，下排是修形後的六人，點圖播放近景](kanpai-likeness-cast.jpg)](kanpai-likeness-closeups.mp4)
+
+**先看片頭四秒。** 短髮從側面回頭，馬尾在 1.92 秒接鏡。兩人的[新頭模](likeness.py)把耳下的下顎線提起，收了下巴前緣，調整笑眼、唇形和臉頰。短髮的髮尾向頸後收，額前補了幾束細髮。馬尾讓大髮束互相錯開，保留耳前細捲。後輩在 4.08 秒、前輩在 5.28 秒、店長在 6.48 秒、主角在 7.68 秒接鏡。四人各自重調臉寬、下顎曲率、嘴角及下巴，保留原先的造型和年齡差。主角的變化較小，女生的髮尾和笑容仍比設定圖整齊。
+
+**如何看出修形的效果。** [前一輪](#六人表情近景)已完成六人的表情曲線，當時只調了兩位女生的基礎臉型。本輪沿用六鏡的演出、機位、燈光和原曲 10.80 至 19.92 秒的間奏。這段沒有歌詞，未改動全曲。正片是 1280 × 720、25 fps、Cycles 20 samples，228 格全部重新算圖。[慢放程式](likeness_compare.py)在前後版本各取相同位置的 640 × 600 畫素，保留原尺寸，每格顯示兩次。下緣顯示各自的動作格號。慢放無聲。
+
+| 檢查 | 方法與範圍 |
+|---|---|
+| [髮束厚度](likeness-groom.json) | [量測程式](inspect_likeness.py)以截面各點到中心的最大距離乘二估計直徑。只配對前版直徑至少 8 mm 的同一截面，排除新增的碎髮組。短髮臉周 92 個截面的平均值從 13.14 降至 10.58 mm，馬尾臉周 68 個從 11.66 降至 8.92 mm，後方高馬尾 3,223 個從 23.47 降至 19.21 mm。 |
+| 動態接觸 | 兩位女生共 102 格，取眼周到下巴之間的中央臉部和雙頰，用細分前的三角網格檢查活動髮束外殼，未檢出相交。這項檢查不涵蓋頭皮、髮根和單根細髮。[分段記錄](kanpai-likeness-closeups.json)另列六人的髮絲碰撞抽查。 |
+| [表情與眼鏡](likeness-geometry.json) | [逐格檢查](inspect_reaction.py)覆蓋 456 次眼部，其中 46 次全閉，最大閉眼接縫小於 0.001 mm。唇線、眼瞼和眼鏡檢查未觸發警告。 |
+| [剪輯核對](kanpai-likeness-compare.json) | 對照來源區間、聲軌與畫格雜湊，檢查慢放的 456 格左右兩欄各自與來源畫面的亮度差。 |
+
+六批 L4 工作均已關閉，每批 4 CPU、11 GiB。按時限預留約 2.37 美元，按每批實際經過秒數加 16 秒估計約 1.44 美元。查詢時六批尚未出現在帳單，金額以 Modal 最終入帳為準。本機完成棚拍、網格檢查與剪輯。
+
+### 重建修形試片
+
+本目錄下先用 Git LFS 取回兩版近景。離線審片頁可選角色、切換前後版棚拍、慢放或用方向鍵逐格看。短髮與馬尾另有「五角度對照」，左右各 30°、60° 加正面，第一、二欄為舊版及新版模型。選表情可回到設定稿。
+
+```bash
+python3 portrait_review.py . "$HOME/kanpai-likeness-review.html" --likeness
+python3 -m unittest test_reaction test_likeness
+```
+
+要重算，沿用[近景的準備步驟](#重看與重建近景)與 `xr-curves.json`，保留角色動作、髮束和揮手資料，另建空白輸出目錄。下列棚拍和網格檢查使用本機。五角度棚拍固定表情與燈光，每格 480 × 480，整座模型旋轉。影片中的轉頭則由骨架演出。
+
+```bash
+studio="$work/studio-r2"
+blender -b --factory-startup -t 4 --python-exit-code 1 -P portrait_proofs.py -- "$studio" 24
+blender -b --factory-startup -t 4 --python-exit-code 1 -P portrait_proofs.py -- "$studio" 24 --cast
+blender -b --factory-startup -t 4 --python-exit-code 1 -P portrait_proofs.py -- "$studio" 10 --turns
+python3 ../../proofs.py "$studio" "$work/kanpai-likeness-expressions.jpg"
+python3 ../../proofs.py "$studio" "$work/kanpai-likeness-cast.jpg" --cast
+python3 turn_sheet.py "$studio" "$work/kanpai-likeness-turns.jpg"
+blender -b --factory-startup -t 4 --python-exit-code 1 -P inspect_likeness.py -- "$work" "$work/likeness-groom.json"
+blender -b --factory-startup -t 4 --python-exit-code 1 -P inspect_reaction.py -- "$work" "$work/likeness-geometry.json"
+
+# 本機組包與預算檢查。啟用付費傳送要另外指定 --render。
+for name in Bob Pony Junior Senior Host Lead; do
+  python3 reaction_gpu.py "$work" "$work/parts-r2" "$name"
+done
+# 取得完整的十二段 GPU 影片與收據後，在本機接片
+python3 reaction_cut.py "$work/parts-r2" "$work/kanpai-likeness-closeups.mp4"
+python3 likeness_compare.py "$work/kanpai-likeness-closeups.mp4" "$work/kanpai-likeness-compare.mp4"
+python3 portrait_review.py "$work" "$work/kanpai-likeness-review.html" --likeness
+```
+
 ## 六人表情近景
+
+此節說明前一輪試片。要重算當時的畫面，使用 [b08a506](https://github.com/clarencechien/omnipoc/tree/b08a50649cab49c699cfa45b75996642a1445f1a/kanpai/blender/anime/casting/quest/motionlab) 的程式與素材。目前分支的 `--portrait` 及 `portrait_proofs.py` 已改用上節的新頭模。原片與檢查報告均保留。
 
 [**播放居酒屋近景，9.12 秒**](kanpai-xr-closeups.mp4) · [女生上次試拍與新版，半速 6.88 秒](kanpai-xr-compare.mp4) · [兩位女生的三種表情](kanpai-xr-expressions.jpg) · [六人設定稿與棚拍](kanpai-xr-cast.jpg)
 

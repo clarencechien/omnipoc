@@ -1,0 +1,133 @@
+{
+  "frames": 228,
+  "fps": 25,
+  "music_start_frame": 270,
+  "music_end_exclusive": 498,
+  "cuts": {
+    "Bob": {
+      "take": "Bob",
+      "first": 1,
+      "source": [
+        11,
+        58
+      ],
+      "parts": [
+        "02ff5de636d6c3d7b1afc42e079c03609c059c136f353a539b9823e6b5c9d324",
+        "338bbba5f9a0098a8bcb8480fa116561ce3fbaa682e6f5adf095122a080d8243"
+      ],
+      "spp": 20,
+      "hair_pairs": 23573518,
+      "max_after_um": 0,
+      "above_50um": 0,
+      "bundle": "6a13fd84b7af6052ac6ded1a65a1446b1397ade9b8cb64a462a041c73bf077d3",
+      "last": 48
+    },
+    "Pony": {
+      "take": "Pony",
+      "first": 49,
+      "source": [
+        43,
+        96
+      ],
+      "parts": [
+        "571c82ceb76ffaeed9ec1bd6da0c101449a825720f11afe72f493566084bd6fb",
+        "38c11a216e73227886e6c05e2f8b058dedd392872678373f0b1064b5fb5e4e03"
+      ],
+      "spp": 20,
+      "hair_pairs": 33766373,
+      "max_after_um": 0,
+      "above_50um": 0,
+      "bundle": "433aa36b2c558e02e2f9a0b1f02853a8ccf18cb462802baa27b2a701a94b5e20",
+      "last": 102
+    },
+    "Junior": {
+      "take": "Junior",
+      "first": 103,
+      "source": [
+        19,
+        48
+      ],
+      "parts": [
+        "9037480661d4cf63cd6003296d66ca952516bc963c6d5e0c3c8ae437c5b3d0c5",
+        "2750897b178f22d995614adc7d30c358d3f3bf5f3fca02c64035caab997dbb7d"
+      ],
+      "spp": 20,
+      "hair_pairs": 12417127,
+      "max_after_um": 0,
+      "above_50um": 0,
+      "bundle": "36e0555e22a27a29877eb06a4608507b1dada5ec3890fc8d3ffcdd5dd035e7c9",
+      "last": 132
+    },
+    "Senior": {
+      "take": "Senior",
+      "first": 133,
+      "source": [
+        18,
+        47
+      ],
+      "parts": [
+        "7901bd468bc1c21c0bda6381b591bd0159773ccdfc4cb799545d832847b4a27a",
+        "cb1593082552f09ef639207e87e40bbb65f83bb8a2a92f0d8b2177844b5d2629"
+      ],
+      "spp": 20,
+      "hair_pairs": 3162887,
+      "max_after_um": 0,
+      "above_50um": 0,
+      "bundle": "9c9aa3f15d765bee94e9ba69f3bc26bdb9299512b2033e4a3d893b0b8837d9d8",
+      "last": 162
+    },
+    "Host": {
+      "take": "Host",
+      "first": 163,
+      "source": [
+        25,
+        54
+      ],
+      "parts": [
+        "782b81d93d2e73483321a3f166417d1259d01dbf094ee3f7cb9fd9ceeae08096",
+        "72825bcbdb269f9bdf2f4b2702125fdbd14c2fe7f40fd3cb90b946bdcd866f77"
+      ],
+      "spp": 20,
+      "hair_pairs": 7891075,
+      "max_after_um": 0,
+      "above_50um": 0,
+      "bundle": "a96f638f8cd8b5941dc296f0cf8e16cfec2e57fb890a637ba01ab5fc05a5196f",
+      "last": 192
+    },
+    "Lead": {
+      "take": "Lead",
+      "first": 193,
+      "source": [
+        16,
+        51
+      ],
+      "parts": [
+        "85c6189635a8a1fc37ea5a205dabcbd9d1a948a9b6b92c106e2629cf03676b5d",
+        "74b79a8038b31ef06e7ba8b9c7b2e1135834bce702ec2412adfccc9f053cbced"
+      ],
+      "spp": 20,
+      "hair_pairs": 6007769,
+      "max_after_um": 0,
+      "above_50um": 0,
+      "bundle": "44742700d679529cab792c218799006509666b3d7bc0b29aa358fff44a2579f2",
+      "last": 228
+    }
+  },
+  "sound": "SHA256=6ddbbc0f86c19845e3d9b9063f86e2492f44d990a020b8ed2f2b6e0c968da4c0",
+  "keyframes": [
+    0,
+    24,
+    48,
+    75,
+    102,
+    117,
+    132,
+    147,
+    162,
+    177,
+    192,
+    210
+  ],
+  "sha256": "bc5015ed9331e9ccb48a3970ed0f95a86877ea6967a4e830acad88240c1e17c2",
+  "bytes": 7096047
+}

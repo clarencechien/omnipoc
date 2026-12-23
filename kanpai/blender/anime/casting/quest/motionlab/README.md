@@ -38,6 +38,8 @@
 
 ## 走路三版
 
+[全身並排與半速重播](kanpai-walk-body.mp4) · [影片長度與雜湊](kanpai-walk-body.json) · [拍攝程式](witness.py) · [三欄骨架檢視器](kanpai-walk-rig.html)
+
 [逐人量測](assessment.json) · [河岸候選](take-23.json) · [離店候選](take-30a.json) · [提包](case.json) · [圍巾](scarf.json) · [BVH 說明](bvh-notes.md) · [Blender 匯入驗證](bvh-check.json)
 
 1. **原版**沿用原來的分鏡、CMU 步態和人物骨長。
@@ -265,7 +267,23 @@ python3 cut_motion.py "$work" feature "$work/feature.mp4"
 python3 ../burn_lyrics.py "$work/feature.mp4" "$work/feature-lyrics.mp4" --small
 ```
 
-要單獨檢查拍手，在第 27 鏡的第 109 至 217 格完成後執行下列兩步。第一步直接讀取角色的手腕位置，比較當格與四格前的直線位移。第二步用相同的畫面範圍並排原片和試拍，第 121 至 160 格以三分之一速度再播一次。輸出後逐格檢查曲線的游標。此處使用原始骨架資料，不用動捕權重。
+#### 在正片裡比較材質
+
+先用上面的試拍流程取得第 23 鏡第 30、96 格和第 27 鏡第 63、185 格。可加 `--frames 30 96` 或 `--frames 63 185` 只渲染所需的影格。保持同一套步態、拍手、裁片、鏡頭修正和燈光，再用原材質渲染一次。兩組都使用 CPU。對照用的輸出放在 `frames` 以外，避免混入剪輯。
+
+```bash
+blender_run apply_take.py "$work" 23 --samples 18 --treatment --stock-materials \
+  --frames 30 96 --out "$work/stock/23"
+blender_run apply_take.py "$work" 27 --samples 19 --treatment --stock-materials \
+  --frames 63 185 --out "$work/stock/27"
+python3 fabric_panel.py "$work" "$work/kanpai-fabric.png"
+```
+
+[製圖程式](fabric_panel.py)會比對兩邊的影格資料與雜湊，再從原始 PNG 取出 512 × 384 的區域。最後讀回整張圖，確認每一個 RGB 像素都與原來的裁切區相同。量測用的是完整的 1280 × 720 畫面，包含反光、間接照明和降噪影響。
+
+#### 檢查拍手
+
+第 27 鏡第 109 至 217 格完成後，先讀取角色手腕位置，比較當格與四格前的直線位移。再量拍合格距最近音樂起音的時間。最後用相同的畫面範圍並排原片和試拍，第 121 至 160 格以三分之一速度再播一次。輸出後逐格檢查曲線的游標。這裡直接使用角色骨架，無須動捕模型權重。
 
 ```bash
 blender_run clap_camera.py "$work" --compare

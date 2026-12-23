@@ -1,6 +1,7 @@
 """Private shot overrides. Stock shoot.py and the master edit stay unchanged."""
 
 from pathlib import Path
+import argparse
 import hashlib
 import json
 import sys
@@ -89,20 +90,41 @@ def treatment(work, *, materials=True):
     install()
     applause.install()
     tailoring.install()
-    if materials:
+    if work is not None:
         compose_riverwalk()
+    if materials:
         textiles.install(work / "textiles")
+
+
+def options(args):
+    """Keep the stock-material control out of the final frame directory."""
+    parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    parser.add_argument("--stock-materials", action="store_true")
+    parser.add_argument("--treatment", action="store_true")
+    mode, forward = parser.parse_known_args(args)
+    if mode.stock_materials and not mode.treatment:
+        raise ValueError("Use --stock-materials with --treatment")
+    if mode.treatment and (len(forward) < 2 or forward[1] not in ("23", "27", "30a")):
+        raise ValueError("Use a tested shot: 23, 27 or 30a")
+    if mode.stock_materials:
+        check = argparse.ArgumentParser(add_help=False)
+        check.add_argument("--out", type=Path, action="append")
+        output = check.parse_known_args(forward)[0].out
+        if not output or len(output) != 1:
+            raise ValueError("Supply a separate --out for the material control")
+        if output[0].resolve().is_relative_to((Path(forward[0]) / "frames").resolve()):
+            raise ValueError("Use an --out folder outside the final frames")
+    return mode.treatment, not mode.stock_materials, forward
 
 
 if __name__ == "__main__":
     import shoot
 
     start = sys.argv.index("--") + 1
-    if "--treatment" in sys.argv[start:]:
-        sys.argv.pop(sys.argv.index("--treatment", start))
-        if sys.argv[start + 1] not in ("23", "27", "30a"):
-            raise ValueError("Use a tested shot: 23, 27 or 30a")
-        treatment(Path(sys.argv[start]))
+    treated, materials, args = options(sys.argv[start:])
+    sys.argv[start:] = args
+    if treated:
+        treatment(Path(args[0]), materials=materials)
     else:
         install()
     shoot.main()

@@ -11,7 +11,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 from motion_guide import B, CAST, Mapping, source
-from apply_take import load, save, source_digest
+from apply_take import load, options, save, source_digest
 from balance import second, transpose_second
 from rgb_check import camera, neutral_ids, positions, recover, sampling
 from rgb_motion import GEM, REV, framing
@@ -31,6 +31,37 @@ from joints import T
 from gnm_arms import section, substitute
 from wrist_review import area
 from rgb_feet import counts, ground_track
+from fabric_panel import footprint
+
+
+class MaterialControl(unittest.TestCase):
+    def test_luma_coverage(self):
+        a = np.array([0, 3, 8, 255, 202, 17], dtype=np.uint8)[:, None].repeat(3, axis=1)
+        b = np.array([0, 0, 0, 255, 210, 19], dtype=np.uint8)[:, None].repeat(3, axis=1)
+        self.assertEqual(footprint(a, b), {"at_least_3": 3, "at_least_8": 2})
+        self.assertEqual(footprint(a, b), footprint(b, a))
+
+    def test_same_shot(self):
+        render = ["work", "23", "--frames", "30", "96", "--samples", "18"]
+        self.assertEqual(options(render), (False, True, render))
+        self.assertEqual(options(render + ["--treatment"]), (True, True, render))
+        control = render + ["--out", "work/stock/23"]
+        self.assertEqual(
+            options(control + ["--treatment", "--stock-materials"]), (True, False, control)
+        )
+
+    def test_separate_outputs(self):
+        a = ["work", "23", "--treatment", "--stock-materials"]
+        for other in (
+            [],
+            ["--out", "work/frames/23"],
+            ["--out=work/frames"],
+            ["--out", "else", "--out", "work/frames/23"],
+        ):
+            with self.assertRaises(ValueError):
+                options(a + other)
+        with self.assertRaises(ValueError):
+            options(["work", "23", "--stock-materials"])
 
 
 class FootCues(unittest.TestCase):

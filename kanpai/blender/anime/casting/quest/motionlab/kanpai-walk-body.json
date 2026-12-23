@@ -1,0 +1,11 @@
+{
+  "frames": 248,
+  "takes": [
+    "old",
+    "control",
+    "new"
+  ],
+  "slow_motion": "last 66 frames repeated at half speed",
+  "sha256": "3867e966bba94782410ae0a2cb2badb7f905dd537c9bffdbf9e39f2d8797b06f",
+  "bytes": 4565162
+}

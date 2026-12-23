@@ -1,5 +1,8 @@
 """Check the lyric clock, two-line layout and decoded-image verifier."""
 
+from pathlib import Path
+import subprocess
+import sys
 import unittest
 
 import numpy as np
@@ -8,6 +11,20 @@ from burn_lyrics import WORDS, check_lines, samples, subtitle_rows, typeset
 
 
 class Lyrics(unittest.TestCase):
+    def test_screening_after_lyrics(self):
+        # Use a fresh interpreter to avoid a cached module masking collisions.
+        here = Path(__file__).resolve().parent
+        result = subprocess.check_output(
+            [
+                sys.executable,
+                "-c",
+                "import burn_lyrics, screening, compare\nprint(compare.__file__)",
+            ],
+            cwd=here,
+            text=True,
+        )
+        self.assertEqual(Path(result.strip()).resolve(), here / "compare.py")
+
     def test_score(self):
         rows = subtitle_rows(WORDS)
         ass, windows = typeset(rows)

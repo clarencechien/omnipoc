@@ -6,10 +6,19 @@ import argparse, json, subprocess, sys, tempfile, shutil
 from pathlib import Path
 from score import HERE, CASTING, LENGTH, BOUNDS, TOTAL, IDS, NAMES, FPS, MV
 from spool import accepted, digest
-sys.path[:0]=[str(HERE.parent),str(HERE.parent/'study')]
-from song import check_picture, copy_range, subtitle_rows
-from verify import frame_hashes
-from deliver import probe, sound
+
+# The Casting helpers (including song.py) prepend their own directories.
+# Restore the caller's search order so a later Quest import of compare.py
+# still resolves to the 36-shot version after the lyrics editor is loaded.
+_search_path = sys.path.copy()
+try:
+    sys.path[:0] = [str(HERE.parent), str(HERE.parent / "study")]
+    from song import check_picture, copy_range, subtitle_rows
+    from verify import frame_hashes
+    from deliver import probe, sound
+finally:
+    sys.path[:] = _search_path
+    del _search_path
 
 FF=['ffmpeg','-nostdin','-v','error','-xerror','-n','-threads','2']
 CAST=HERE.parent/'four.mp4'

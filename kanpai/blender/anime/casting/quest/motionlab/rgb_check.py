@@ -63,7 +63,7 @@ def positions(t):
     return np.stack([t.at(k) - t.at("Pelvis") for k in KEYS], 1)
 
 
-def recover(work, t, fixed, motion, at):
+def recover(work, t, fixed, motion, at, camera_to_actor=None):
     """Retarget the estimated local rotations to the same bone lengths.
 
     The network's T-pose-relative axes need no extra joint-orient factors.
@@ -81,10 +81,16 @@ def recover(work, t, fixed, motion, at):
             raise ValueError("Non-topological pose")
         global_r[:, j] = global_r[:, parent] @ global_r[:, j]
     mapped = global_r[:, [ids.index(k) for k in SOMA_NAMES]]
-    cv, _, _, _ = camera(t, fixed)
+    if camera_to_actor is None:
+        cv, _, _, _ = camera(t, fixed)
+        camera_to_actor = t.world[0, :3, :3].T @ cv.T
+    else:
+        if camera_to_actor.shape != (len(at), 3, 3):
+            raise ValueError("Require camera rotations at the original presentation time")
+        camera_to_actor = camera_to_actor[:, None]
     mapping = Mapping(t, skeleton(work / "joints.npy"))
     # Columns of R are the rest-relative joint axes in camera coordinates.
-    r = t.world[0, :3, :3].T @ cv.T @ mapped @ B @ T(mapping.offset)
+    r = camera_to_actor @ mapped @ B @ T(mapping.offset)
     by_name = {k: r[:, NAMES.index(k)] for k in set(NAMES)}
     by_name["Chest"] = r[:, 3]
     # Pure FK in character space. A twist segment shares the forearm axis.
@@ -110,8 +116,11 @@ def describe(error):
 
     return dict(
         all=stats(error),
-        by_joint={k: stats(error[:, 2 * i : 2 * i + 2]) for i, k in enumerate(PAIRS)},
-        by_side={k: stats(error[:, i]) for i, k in enumerate(KEYS)},
+        by_joint={
+            k: stats(error[:, 2 * i : 2 * i + 2])
+            for i, k in enumerate(PAIRS[: error.shape[1] // 2])
+        },
+        by_side={k: stats(error[:, i]) for i, k in enumerate(KEYS[: error.shape[1]])},
     )
 
 
@@ -136,6 +145,16 @@ def observe(work, folder, fixed=False):
         error_px=describe(err),
     )
     arrays = dict(xy_truth=uv, xy_detected=kp)
+    if fixed and n == 50:
+        # Inspect the same frames with and without the label correction.
+        report["last_four_frames"] = [
+            dict(
+                frame=i + 1,
+                left_ankle_px=round(float(err[i, 10]), 2),
+                left_ankle_confidence=round(float(kp[i, 10, 2]), 3),
+            )
+            for i in range(46, 50)
+        ]
     if (folder / "motion.npz").is_file():
         with np.load(folder / "motion.npz", allow_pickle=False) as z:
             if digest != str(z["digest"]):
@@ -145,6 +164,8 @@ def observe(work, folder, fixed=False):
         truth = positions(t)[:n]
         error3 = length(est - truth) * 1000
         report["root_relative_error_mm"] = describe(error3)
+        for row in report.get("last_four_frames", []):
+            row["left_ankle_mm"] = round(float(error3[row["frame"] - 1, 10]), 2)
         report["angle_mean_deg"] = {}
         for k, i in [("upper_arm", 0), ("forearm", 2), ("thigh", 6), ("shin", 8)]:
 

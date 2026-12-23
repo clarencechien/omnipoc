@@ -2,8 +2,8 @@
 
 Input is pixels, a manually specified crop track, a 25 Hz clock and the
 witness lens. No pose, depth, mask, Blender metadata, scene or training
-samples are supplied. Both cameras have a static orientation. Only the
-stationary one allows evaluation of translation.
+samples are supplied. The two walk views keep a fixed orientation. The applause
+plate uses a calibrated moving lens. Check translation on the stationary view only.
 """
 
 import argparse
@@ -53,7 +53,7 @@ def verified(path, key):
     return path
 
 
-def read_frames(folder, count, fixed=False):
+def read_frames(folder, count, fixed=False, clap=False):
     # Duplicate frames on the 30 Hz timeline, no optical-flow hallucination.
     for index in range(1, count + 1):
         if not (folder / f"{index:04}.png").is_file():
@@ -82,7 +82,7 @@ def read_frames(folder, count, fixed=False):
             "-",
         ]
     )
-    shape = (576, 1024) if fixed else (720, 640)
+    shape = (720, 1280) if clap else (576, 1024) if fixed else (720, 640)
     frames = np.frombuffer(raw, dtype=np.uint8).reshape(-1, *shape, 3)
     if len(frames) != round(count * 30 / 25):
         raise ValueError(f"Expected {shape[1]}×{shape[0]} witness frames at 25 fps")
@@ -124,7 +124,7 @@ def load_config():
     return load_body_video_config(path)
 
 
-def run(part, frames, config, weight, stats, out, batch, fixed=False):
+def run(part, frames, config, weight, stats, out, batch, fixed=False, clap=False):
     import torch
     from gem.inference.body_video import extract_body_features, body_release
     from gem.common.pose2d import load_native77_detector
@@ -134,7 +134,17 @@ def run(part, frames, config, weight, stats, out, batch, fixed=False):
 
     count = len(frames)
     digest = hashlib.sha256(frames).hexdigest()
-    crop, boxes, camera = framing(count, fixed)
+    if clap:
+        from clap_camera import BOXES, calibration
+
+        index = np.floor((np.arange(count) + 0.5) * 25 / 30).astype(int)
+        _, rotation, camera, boxes = calibration(index)
+        crop = BOXES.tolist()
+        rotation = torch.from_numpy(rotation.astype("f"))
+        camera, boxes = camera.astype("f"), boxes.astype("f")
+    else:
+        crop, boxes, camera = framing(count, fixed)
+        rotation = torch.eye(3).repeat(count, 1, 1)
     K = torch.from_numpy(camera)
     start = time.monotonic()
     out.mkdir(parents=True, exist_ok=True)
@@ -170,9 +180,10 @@ def run(part, frames, config, weight, stats, out, batch, fixed=False):
                 print("Already extracted", part, count)
                 return
             times = info["passes"]
+        cameras = K.expand(count, 3, 3)
         hashes = [
-            (hashlib.sha256(frame).digest(), box.tobytes())
-            for frame, box in zip(frames[done:], boxes[done:], strict=True)
+            (hashlib.sha256(frame).digest(), box.tobytes(), k.numpy().tobytes())
+            for frame, box, k in zip(frames[done:], boxes[done:], cameras[done:], strict=True)
         ]
         unique = {}
         indices = []
@@ -195,7 +206,12 @@ def run(part, frames, config, weight, stats, out, batch, fixed=False):
     elif part == "pose":
         model = load_pose_checkpoint(weight, body_release(config), device="cpu")
         features, version = extract_body_features(
-            net_frames, net_boxes, K, model, batch_size=batch, device="cpu"
+            net_frames,
+            net_boxes,
+            K[done:][indices] if K.ndim == 3 else K,
+            model,
+            batch_size=batch,
+            device="cpu",
         )
         if version != condition["pose_release_id"]:
             raise ValueError("Wrong feature release")
@@ -225,7 +241,7 @@ def run(part, frames, config, weight, stats, out, batch, fixed=False):
             "kp2d_native77": points[None],
             "bbx_xys": torch.from_numpy(boxes)[None],
             "K_fullimg": K.expand(1, count, 3, 3).clone(),
-            "cam_angvel": camera_angular_velocity(torch.eye(3).repeat(count, 1, 1))[None],
+            "cam_angvel": camera_angular_velocity(rotation)[None],
             "frame_times": (torch.arange(count, dtype=torch.float64) / 30)[None],
             "sampling_fps": 30.0,
         }
@@ -275,7 +291,9 @@ def main():
     p.add_argument("out", type=Path)
     p.add_argument("--part", required=True, choices=["keypoints", "pose", "motion"])
     p.add_argument("--count", type=int, default=116)
-    p.add_argument("--fixed", action="store_true")
+    camera_group = p.add_mutually_exclusive_group()
+    camera_group.add_argument("--fixed", action="store_true")
+    camera_group.add_argument("--clap", action="store_true")
     p.add_argument("--threads", type=int, default=3)
     p.add_argument("--batch", type=int, default=2)
     a = p.parse_args()
@@ -286,8 +304,10 @@ def main():
     config = load_config()
     stats = verified(a.weights / FILES["stats"][0], "stats") if a.part == "motion" else None
     weight = verified(a.weights / FILES[a.part][0], a.part)
-    frames = read_frames(a.frames, a.count, a.fixed)
-    run(a.part, frames, config, weight, stats, a.out, a.batch, a.fixed)
+    if a.clap and a.count != 40:
+        p.error("Use --count 40 with --clap")
+    frames = read_frames(a.frames, a.count, a.fixed, a.clap)
+    run(a.part, frames, config, weight, stats, a.out, a.batch, a.fixed, a.clap)
 
 
 if __name__ == "__main__":

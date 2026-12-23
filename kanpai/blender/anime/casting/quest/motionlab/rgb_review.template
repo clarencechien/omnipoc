@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>乾杯クエスト ｜ GEM-X 動作還原</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;color:#f8f6ef;background:#0e1a22;--a:#ffd08b;--b:#65ead3;--dim:#a4bac3;--edge:#30434d}
+*{box-sizing:border-box}body{max-width:1340px;margin:auto;padding:22px 30px 38px;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,2.2vw,32px);letter-spacing:.025em}h2{font-size:17px;font-weight:600}
+header,nav,footer,.group,.line,.row{display:flex;align-items:center;gap:10px}
+header,.line,.row,footer{justify-content:space-between}header,footer,.line{flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid var(--edge)}small,.muted{color:var(--dim);font-size:14px}
+nav{gap:6px;flex-wrap:wrap}button,select{border:1px solid #3e5562;border-radius:7px;font:inherit;color:inherit;cursor:pointer;background:#12232e;padding:8px 14px}
+button:hover,button[aria-pressed=true],select:focus{border-color:#7dbbb6;background:#203d44}
+button[aria-pressed=true]{color:var(--b)}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.line{margin:17px auto}.legend{display:flex;align-items:center;gap:12px;font-size:15px}
+.gold{color:var(--a)}.mint{color:var(--b)}
+.tag:before{content:'';display:inline-block;width:9px;height:9px;margin:0 7px 0 0;background:currentColor;border-radius:50%}
+.gold:before{border:2px solid currentColor;background:transparent}
+main{display:grid;grid-template-columns:1.14fr 1fr minmax(268px,.83fr);gap:16px;align-items:start}
+.block{display:grid;gap:9px}.screen{width:100%;height:auto;display:block;background:#142833;border-radius:8px}
+#space{touch-action:pan-y;cursor:ew-resize}
+#info{padding:15px 16px 13px;border:1px solid var(--edge);border-radius:9px}
+#info h2{margin-bottom:7px}
+table{border-collapse:collapse;width:100%;font-size:15px;text-align:right}
+th:first-child,td:first-child{text-align:left}th{color:var(--dim);font-size:14px;font-weight:500}
+th,td{padding:8px 6px;border-bottom:1px solid var(--edge)}
+thead th{padding-top:5px}tr:last-child td{border-bottom:0}td:last-child{color:var(--b)}
+#summary{font-size:15px;color:#c7d8dc;margin-top:12px;line-height:1.65}
+#view,#detail{font-size:14px;padding:5px 9px}
+#detail{max-width:100%}
+.controls{border-top:1px solid var(--edge);padding-top:14px;margin-top:16px}
+#time{flex:1;min-width:40px;font-family:ui-monospace,monospace;text-align:center;font-size:15px}
+#play{background:var(--b);color:#0d252c;font-weight:700;border:0;min-width:76px}
+#graph{width:100%;height:90px;display:block;cursor:crosshair;touch-action:pan-y}
+input[type=range]{accent-color:var(--b);width:100%;margin:0;cursor:pointer}
+#barlabel{color:var(--dim);font-size:14px;margin:12px 0 0}
+output{color:#f6ecce}#gap{display:block;margin:.7em 0 0;font-size:14px}
+footer{margin-top:10px;font-size:14px;color:var(--dim)}
+@media(max-width:980px){main{grid-template-columns:1.14fr 1fr}#info{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}body{padding:20px}}
+@media(max-width:630px){body{padding:15px 12px}main{gap:9px}.row{flex-wrap:wrap;gap:4px}.block{gap:6px}.block h2{font-size:14px}#info{display:block;padding:13px}#controls{gap:8px}header{padding-bottom:12px}.line{margin:9px 0;gap:5px}.legend{font-size:14px}button,select{font-size:14px;padding:7px 10px}#time{font-size:13px}.group{gap:5px}#view{font-size:12px;padding:2px 4px}#play{min-width:55px}th,td{padding:6px 5px}#notes{grid-row:3}.controls .row{flex-wrap:nowrap}#barlabel{font-size:13px}#space,#image{border-radius:4px}.block .row{min-height:27px}#hint{display:none}}
+@media(max-width:980px){
+ body{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);column-gap:14px}
+ main{display:contents}header,.line,footer,.controls{grid-column:1/-1}
+ #info{grid-row:5;margin-top:12px}
+ .block{align-content:start}#detail{font-size:12px;padding:2px 4px}
+}
+@media(max-width:630px){
+ body{column-gap:9px}nav button{font-size:13px;padding:7px 8px}
+ .controls{margin-top:12px;padding-top:10px}
+ #graph{height:60px}
+ #subtitle{font-size:12px}
+ #time{font-size:12px}
+ #info h2{font-size:16px}
+ .row{min-width:0}
+}
+</style>
+<header><div><small>乾杯クエスト　/　單機位動作測試</small><h1>GEM-X 能還原多少動作？</h1></div>
+<nav aria-label="鏡位"></nav></header>
+<div class="line">
+<div class="legend"><span class="gold tag">原骨架</span><span class="mint tag" id="prediction">模型估計</span></div><small id="subtitle"></small>
+</div>
+<main>
+<section class="block">
+<div class="row"><h2 id="joints">畫面上的關節</h2>
+<select id="detail" aria-label="畫面關節或放大指尖" hidden><option value="body">肩肘腕</option><option value="thumb">放大拇指</option><option value="all">放大十指</option></select>
+<small id="pixel"></small></div>
+<canvas class="screen" width="800" height="900" id="image" aria-label="原畫面、原骨架投影和偵測關節"></canvas>
+</section>
+<section class="block">
+<div class="row"><h2>還原的 3D 動作</h2><select aria-label="觀看方向" id="view"><option value="0">正面</option><option value="43">斜側</option><option value="90">側面</option><option value="free" disabled>自訂</option></select></div>
+<canvas class="screen" width="700" height="900" id="space" aria-label="旋轉骨架比較" tabindex="0"></canvas>
+</section>
+<aside id="info">
+<div>
+<h2>整段平均誤差</h2>
+<table><thead><tr><th>左右平均</th><th>2D / px</th><th>3D / mm</th></tr></thead><tbody></tbody></table>
+</div>
+<div>
+<p id="summary"></p>
+<output id="gap"></output>
+</div>
+</aside>
+</main>
+<section class="controls">
+<div class="row" id="controls">
+<div class="group"><button id="play">播放</button><select id="speed" aria-label="播放速度"><option value=".25">¼×</option><option value=".5" selected>½×</option><option value="1">1×</option></select></div>
+<output id="time"></output>
+<div class="group"><button id="prev" aria-label="上一格">−1</button><button id="next" aria-label="下一格">＋1</button></div>
+</div>
+<div class="row" id="barlabel">
+<label for="scrub">每格 3D 誤差　<output id="distance"></output></label>
+<select id="which" aria-label="挑選要追蹤的關節"></select>
+</div>
+<canvas id="graph" width="1280" height="100" aria-label="沿時間的三維關節位置誤差"></canvas>
+<input type="range" min="1" max="40" value="1" id="scrub" aria-label="當前影格">
+</section>
+<footer><span>原片為 25 fps。兩組骨架使用相同的角色骨長，未調整角度來配合答案。</span><span id="hint">拖曳骨架可旋轉，方向鍵可逐格檢查。</span></footer>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const colors=['#ffd08b','#65ead3'];
+const names=['整體','肩','肘','腕','髖','膝','踝'];
+const average=a=>a.reduce((m,x)=>m+x,0)/a.length;
+const dist=(p,q)=>Math.hypot(...p.map((x,i)=>x-q[i]));
+const center=(p,q)=>p.map((x,i)=>(x+q[i])*.5);
+const panels=[];
+for(const take of data){
+ panels.push(take.paired?panels[take.reuse]:take.pictures.map(raw=>{const pic=new Image();pic.src='data:image/webp;base64,'+raw;return pic}));
+}
+let selected=0,s=data[0],frame=0,angle=43,running=false,last,elapsed=0;
+let errors=[],peak=1;
+function measure(rows,part){
+ return rows.map(row=>average(part?row.slice((part-1)*2,part*2):row));
+}
+function path(c,a,b,color,width=3){
+ c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke();
+}
+function dot(c,[x,y],r,ink,width){
+ c.beginPath();c.arc(x,y,r,0,2*Math.PI);
+ if(width){c.strokeStyle=ink;c.lineWidth=width;c.stroke()}else{c.fillStyle=ink;c.fill()}
+}
+function bones(c,p,kind,overlay=false){
+ const parts=[[0,2],[2,4],[1,3],[3,5],[0,1]];
+ if(p.length===12)parts.push([6,7],[6,8],[8,10],[7,9],[9,11]);
+ const color=colors[kind],w=overlay?3:5;
+ c.save();c.shadowColor='#06181a';c.shadowBlur=3;
+ if(!kind)c.setLineDash([10,7]);
+ for(let [i,j] of parts)path(c,p[i],p[j],color,w);
+ if(p.length===12)path(c,center(p[0],p[1]),center(p[6],p[7]),color,w);
+ c.setLineDash([]);
+ const part=+$('which').value;
+ p.forEach((xy,i)=>{
+  if(part===1+Math.floor(i/2))dot(c,xy,19,'rgba(255,255,255,.22)',3);
+  if(kind===0)dot(c,xy,overlay?8:11,color,3);
+  else{dot(c,xy,overlay?5:7,color);dot(c,xy,overlay?5:7,'#093941',1.8)}
+ });
+ c.restore();
+}
+function label(c,word,x,y,size,col='#d6e5e7'){
+ c.fillStyle=col;c.font='500 '+size+'px system-ui,sans-serif';c.textAlign='center';c.fillText(word,x,y);
+}
+function paintTips(c,take,f,picture,mode){
+ const thumb=mode==='thumb';
+ c.fillStyle='#142833';c.fillRect(0,0,800,900);
+ c.drawImage(picture,140,205,360,360,0,0,800,800);
+ const zoom=([x,y])=>[(x-140)*800/360,(y-205)*800/360];
+ const errors=[];
+ for(let side=0;side<2;side++){
+  for(let j=0;j<(thumb?1:5);j++){
+   const a=zoom(take.tips[f][side][j]),b=zoom(take.observedTips[f][side][j]);
+   path(c,a,b,'#112934',8);path(c,a,b,'#fcf8ed',3);
+   dot(c,a,thumb?18:11,'#0a1e28',8);dot(c,a,thumb?18:11,colors[0],4);
+   dot(c,b,thumb?11:7,colors[1]);dot(c,b,thumb?11:7,'#102633',2);
+   errors.push(take.tipErrors[f][side][j]);
+  }
+ }
+ const avg=average(errors);
+ label(c,(thumb?'左右拇指':'十根手指')+'末端　/　平均偏差 '+avg.toFixed(1)+' px',400,861,33);
+ return avg;
+}
+function paintImage(c,take,f,picture){
+ const fixed=take.view==='fixed';
+ const w=800,h=fixed?450:900,x=0,y=fixed?85:0,scale=fixed?800/1024:1.25;
+ c.fillStyle='#142833';c.fillRect(0,0,800,900);
+ c.drawImage(picture,x,y,w,h);
+ [take.original[f],take.detected[f]].forEach((q,i)=>bones(c,q.map(([a,b])=>[a*scale+x,b*scale+y]),i,true));
+ if(fixed){
+   const ref=take.original[f],det=take.detected[f];
+   const left=ref[10],right=ref[11];
+   const x0=Math.min(1024-416,Math.max(0,.5*(left[0]+right[0])-208)),y0=412;
+   c.drawImage(picture,x0,y0,416,164,0,579,800,315);
+   const zoom=([a,b])=>[(a-x0)*800/416,(b-y0)*315/164+579];
+   const a=zoom(left),b=zoom(det[10]);
+   path(c,a,b,'#0d1c23',9);path(c,a,b,'#eaf5f9',4);
+   dot(c,a,15,colors[0],5);dot(c,b,8,colors[1]);
+   const d=dist(left,det[10]).toFixed(1);
+   c.fillStyle='#142833';c.fillRect(0,0,800,85);
+   label(c,(take.paired?'校正左右標記':'原始偵測')+'　/　左踝偏差 '+d+' px',400,56,34);
+   c.fillStyle='#142833';c.fillRect(0,535,800,55);
+   label(c,'左踝局部放大　/　原圖 1024 × 576',400,571,25,'#b7d2d5');
+ }
+}
+function paintSpace(c,take,f,deg){
+ c.fillStyle='#142833';c.fillRect(0,0,700,900);
+ const clap=take.view==='clap',theta=deg*Math.PI/180;
+ const size=clap?1.15:.485;
+ const project=([x,y,z])=>[350+size*(x*Math.cos(theta)-y*Math.sin(theta)),(clap?338:368)-size*z];
+ const grid=clap?100:200;
+ for(let j=-10;j<=10;j++){
+   const y=(clap?338:368)+j*grid*size,x=350+j*grid*size;
+   const line=j===0?'#3e5964':'#223943';
+   path(c,[0,y],[700,y],line,1.5);path(c,[x,0],[x,900],line,1.5);
+ }
+ const pts=[take.actual[f],take.predicted[f]].map(line=>line.map(project));
+ pts[0].forEach((p,i)=>path(c,p,pts[1][i],'#a8c8d0aa',2));
+ pts.forEach((q,i)=>bones(c,q,i));
+ label(c,(clap?'兩肩中點':'骨盆')+'對齊　/　每格 '+grid/10+' cm',350,861,25,'#afc4ca');
+}
+function chart(){
+ const graph=$('graph'),c=graph.getContext('2d');
+ const w=graph.width=Math.round(graph.getBoundingClientRect().width*2),h=graph.height=180;
+ if(!w)return;
+ const xy=i=>[10+(w-20)*i/(errors.length-1),h-12-(h-38)*errors[i]/peak];
+ for(let i=0;i<=2;i++)path(c,[10,26+i*71],[w-10,26+i*71],'#30434d',2);
+ for(let i=1;i<errors.length;i++)path(c,xy(i-1),xy(i),colors[1],4);
+ const [x,y]=xy(frame);path(c,[x,8],[x,h-6],colors[0],3);dot(c,[x,y],8,colors[0]);
+}
+function current(){
+ if(!s)return;
+ const pic=panels[selected][frame];
+ if(!pic.complete||!pic.naturalWidth){pic.onload=current;return}
+ const zoom=s.tips&&$('detail').value!=='body';
+ const source=$('image').getContext('2d');
+ const pixelError=zoom?paintTips(source,s,frame,pic,$('detail').value):average(s.e2[frame]);
+ if(!zoom)paintImage(source,s,frame,pic);
+ paintSpace($('space').getContext('2d'),s,frame,angle);
+ $('time').textContent=s.shot+' · '+(frame+s.first)+' 格';
+ $('pixel').textContent=pixelError.toFixed(1)+' px';
+ $('distance').textContent=errors[frame].toFixed(1)+' mm';
+ $('scrub').value=frame+1;
+ $('gap').textContent=s.view==='fixed'?'本格兩踝的平均誤差 '+average(s.e3[frame].slice(10,12)).toFixed(1)+' mm':s.view==='clap'?'本格腕距　原版 '+dist(s.actual[frame][4],s.actual[frame][5]).toFixed(0)+' mm，估計 '+dist(s.predicted[frame][4],s.predicted[frame][5]).toFixed(0)+' mm':'本格兩腕的平均誤差 '+average(s.e3[frame].slice(4,6)).toFixed(1)+' mm';
+ chart();
+}
+function metric(){
+ errors=measure(s.e3,+$('which').value);
+ peak=Math.max(5,...errors);
+ current();
+}
+function pause(){
+ running=false;last=undefined;elapsed=0;$('play').textContent='播放';
+}
+function change(i){
+ const same=s.view===data[i].view&&selected!==i;
+ pause();selected=i;s=data[i];
+ if(!same)frame=s.view==='fixed'?48:s.view==='clap'?20:0;
+ const clap=s.view==='clap',count=panels[i].length,parts=s.e3[0].length/2;
+ $('prediction').textContent=s.paired?'校正後':'模型估計';
+ $('detail').hidden=!s.tips;$('joints').hidden=!!s.tips;
+ if(!same){$('detail').value='body';angle=clap?43:90;$('view').value=angle}
+ $('scrub').max=count;
+ $('subtitle').textContent=s.shot+'　/　'+count+' 格　/　'+(clap?'原片中央裁切顯示，推論用完整畫面':'全身畫面');
+ $('summary').textContent=clap?'畫面裡看不到骨盆，所以先對齊兩肩中點，再量手臂。轉到側面觀察雙手的前後距離。腕距接近也無法保證手掌和手指接觸正確。':'兩副骨架都以骨盆為原點，觀察手腳相對軀幹的位置。2D 投影接近時，手的前後位置依然可能偏離。這段是同一個原始動作的兩種拍法。';
+ if(s.view==='fixed'){
+    $('summary').textContent='第 47 至 50 格，原始 2D 偵測把左右小腿認反。切換兩個定機按鈕，檢查交換左右標記後，左踝的 2D 誤差和雙踝 3D 誤差各變多少。';
+ }
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j?'true':'false'));
+ const body=document.querySelector('tbody');body.replaceChildren();
+ $('which').replaceChildren();
+ for(let k=0;k<=parts;k++){
+  const row=body.insertRow();
+  row.insertCell().textContent=names[k];
+  for(let a of [s.e2,s.e3])row.insertCell().textContent=average(measure(a,k)).toFixed(1);
+  $('which').add(new Option(names[k],k));
+ }
+ if(s.tips){
+  for(const [title,values] of [['拇指末端',s.tipErrors.flat().map(x=>x[0])],['十指末端',s.tipErrors.flat(2)]]){
+   const row=body.insertRow();row.insertCell().textContent=title;
+   row.insertCell().textContent=average(values).toFixed(1);row.insertCell().textContent='—';
+  }
+  body.rows[0].cells[0].textContent='肩肘腕';
+  $('summary').textContent=s.paired?
+   '沿用左圖的偵測結果。把鎖骨轉角減半，用肩寬估算距離，再依角色臂長解 IK。右圖只比較肩、肘、腕。切換兩版，觀察第 141 格的腕距。':
+   '切到「拍手＋IK」比較同一格。選「放大拇指」看第 151 格。圓圈是原骨架的指尖，實心點是 2D 偵測。這裡用全身模型，沒有另跑手部模型。';
+ }
+ $('which').value=clap?3:s.view==='fixed'?6:0;metric();
+}
+data.forEach((take,i)=>{let b=document.createElement('button');b.textContent=take.title;b.onclick=()=>change(i);document.querySelector('nav').append(b)});
+function seek(f){
+ pause();frame=Math.max(0,Math.min(errors.length-1,Math.round(f)));current();
+}
+function step(d){seek((frame+d+errors.length)%errors.length)}
+function run(time){
+ if(!running)return;
+ if(last!==undefined)elapsed+=(time-last)*Number($('speed').value);
+ last=time;
+ if(elapsed>=40){
+   frame=(frame+Math.floor(elapsed/40))%errors.length;
+   elapsed%=40;current();
+ }
+ requestAnimationFrame(run);
+}
+$('play').onclick=()=>{if(running)pause();else{running=true;$('play').textContent='暫停';requestAnimationFrame(run)}};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('scrub').oninput=e=>seek(+e.target.value-1);
+$('which').onchange=metric;
+$('detail').onchange=current;
+$('view').onchange=e=>{angle=Number(e.target.value);current()};
+function pointer(id,fn){
+ const node=$(id);
+ let x,value;
+ node.onpointerdown=ev=>{x=ev.clientX;value=angle;node.setPointerCapture(ev.pointerId);fn(ev,x,value)};
+ node.onpointermove=ev=>{if(node.hasPointerCapture(ev.pointerId))fn(ev,x,value)};
+}
+pointer('graph',ev=>{
+ const b=$('graph').getBoundingClientRect();
+ seek((ev.clientX-b.left)/b.width*(errors.length-1));
+});
+pointer('space',(ev,x,initial)=>{
+ angle=initial+180*(ev.clientX-x)/$('space').getBoundingClientRect().width;
+ $('view').value='free';current();
+});
+document.addEventListener('keydown',e=>{
+ if(['INPUT','SELECT'].includes(e.target.tagName))return;
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault();
+    const d=e.key==='ArrowLeft'?-1:1;
+    if(e.target===$('space')){angle+=10*d;$('view').value='free';current()}else step(d);
+ }
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+window.addEventListener('resize',chart);
+change(0);
+</script>
+</html>

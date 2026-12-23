@@ -1,4 +1,27 @@
 {
+  "09": {
+    "Junior": {
+      "frames": 116,
+      "wrist_peak_deg": {
+        ".L": 29.15,
+        ".R": 29.15
+      },
+      "four_frame_approach_mean_mm": {
+        ".L": 61.68,
+        ".R": 106.48
+      },
+      "contacts_mm": {
+        "58": 0.6,
+        "66": 0.599,
+        "75": 0.6,
+        "86": 0.599,
+        "96": 0.598,
+        "107": 0.597
+      },
+      "first_axial_clearance_mm": 0.612,
+      "intersections": []
+    }
+  },
   "10": {
     "Junior": {
       "frames": 218,
@@ -61,31 +84,80 @@
       "intersections": []
     }
   },
+  "26": {
+    "Lead": {
+      "frames": 233,
+      "wrist_peak_deg": {
+        ".L": 28.52,
+        ".R": 31.98
+      },
+      "four_frame_approach_mean_mm": {},
+      "contacts_mm": {},
+      "first_axial_clearance_mm": null,
+      "intersections": []
+    },
+    "Junior": {
+      "frames": 233,
+      "wrist_peak_deg": {
+        ".L": 29.15,
+        ".R": 29.15
+      },
+      "four_frame_approach_mean_mm": {
+        ".L": 55.29,
+        ".R": 116.16
+      },
+      "contacts_mm": {
+        "206": 0.599,
+        "216": 0.598,
+        "226": 0.597
+      },
+      "first_axial_clearance_mm": 0.611,
+      "intersections": []
+    },
+    "Senior": {
+      "frames": 233,
+      "wrist_peak_deg": {
+        ".L": 34.1,
+        ".R": 31.59
+      },
+      "four_frame_approach_mean_mm": {
+        ".L": 94.83,
+        ".R": 59.25
+      },
+      "contacts_mm": {
+        "209": 0.581,
+        "220": 0.581,
+        "230": 0.58
+      },
+      "first_axial_clearance_mm": 0.737,
+      "intersections": []
+    }
+  },
   "27": {
     "Lead": {
       "frames": 290,
       "wrist_peak_deg": {
-        ".L": 35.38,
-        ".R": 32.21
+        ".L": 35.41,
+        ".R": 31.63
       },
       "four_frame_approach_mean_mm": {
-        ".L": 44.38,
-        ".R": 92.15
+        ".L": 32.6,
+        ".R": 64.15
       },
       "contacts_mm": {
-        "129": 0.515,
-        "142": 0.514,
-        "153": 0.515,
-        "164": 0.514,
-        "175": 0.514,
-        "184": 0.515,
-        "194": 0.514,
-        "207": 0.514,
-        "218": 0.514,
-        "230": 0.515,
-        "241": 0.474
+        "125": 0.514,
+        "132": 0.514,
+        "147": 0.514,
+        "154": 0.514,
+        "161": 0.514,
+        "176": 0.514,
+        "190": 0.514,
+        "198": 0.514,
+        "205": 0.514,
+        "220": 0.515,
+        "234": 0.514
       },
-      "first_axial_clearance_mm": 0.549,
+      "first_axial_clearance_mm": 0.548,
       "intersections": []
     },
     "Junior": {
@@ -252,78 +324,6 @@
         "286": 0.593
       },
       "first_axial_clearance_mm": 0.609,
-      "intersections": []
-    }
-  },
-  "09": {
-    "Junior": {
-      "frames": 116,
-      "wrist_peak_deg": {
-        ".L": 29.15,
-        ".R": 29.15
-      },
-      "four_frame_approach_mean_mm": {
-        ".L": 61.68,
-        ".R": 106.48
-      },
-      "contacts_mm": {
-        "58": 0.6,
-        "66": 0.599,
-        "75": 0.6,
-        "86": 0.599,
-        "96": 0.598,
-        "107": 0.597
-      },
-      "first_axial_clearance_mm": 0.612,
-      "intersections": []
-    }
-  },
-  "26": {
-    "Lead": {
-      "frames": 233,
-      "wrist_peak_deg": {
-        ".L": 28.52,
-        ".R": 31.98
-      },
-      "four_frame_approach_mean_mm": {},
-      "contacts_mm": {},
-      "first_axial_clearance_mm": null,
-      "intersections": []
-    },
-    "Junior": {
-      "frames": 233,
-      "wrist_peak_deg": {
-        ".L": 29.15,
-        ".R": 29.15
-      },
-      "four_frame_approach_mean_mm": {
-        ".L": 55.29,
-        ".R": 116.16
-      },
-      "contacts_mm": {
-        "206": 0.599,
-        "216": 0.598,
-        "226": 0.597
-      },
-      "first_axial_clearance_mm": 0.611,
-      "intersections": []
-    },
-    "Senior": {
-      "frames": 233,
-      "wrist_peak_deg": {
-        ".L": 34.1,
-        ".R": 31.59
-      },
-      "four_frame_approach_mean_mm": {
-        ".L": 94.83,
-        ".R": 59.25
-      },
-      "contacts_mm": {
-        "209": 0.581,
-        "220": 0.581,
-        "230": 0.58
-      },
-      "first_axial_clearance_mm": 0.737,
       "intersections": []
     }
   },

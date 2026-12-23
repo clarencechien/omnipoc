@@ -21,13 +21,51 @@ CASTING = {
     "Bob": (1, 0.70, 0.132, 0.157, 2.7),
 }
 
+# Shot-local 25 Hz exposures. The birthday guest answers the main pulse
+# with lighter pickups. The other four people keep independent cadences.
+# Offscreen padding at either end keeps the lift and lowering continuous.
+BIRTHDAY_BEATS = (
+    -13,
+    1,
+    16,
+    30,
+    45,
+    59,
+    74,
+    88,
+    103,
+    117,
+    125,
+    132,
+    147,
+    154,
+    161,
+    176,
+    190,
+    198,
+    205,
+    220,
+    234,
+    249,
+    263,
+    278,
+    292,
+    307,
+)
 
-def rhythm(count, rate, phase, seed):
+
+def rhythm(count, rate, phase, seed, marks=None):
     """Integer contact times, a changing cadence and distinct takeoff and return."""
-    ids = np.arange(-4, int(np.ceil(count * rate / 25)) + 5)
-    ticks = (ids - phase / tau) * 25 / rate
-    ticks += 1.46 * np.sin(0.914 * ids + seed) + 0.49 * np.sin(2.02 * ids + 0.6 * seed)
-    ticks = np.rint(ticks).astype(int)
+    if marks is None:
+        ids = np.arange(-4, int(np.ceil(count * rate / 25)) + 5)
+        ticks = (ids - phase / tau) * 25 / rate
+        ticks += 1.46 * np.sin(0.914 * ids + seed) + 0.49 * np.sin(2.02 * ids + 0.6 * seed)
+        ticks = np.rint(ticks).astype(int)
+    else:
+        ticks = np.asarray(marks, dtype=int) - 1
+        ids = np.arange(len(ticks))
+        if ticks[0] > 0 or ticks[-1] < count:
+            raise ValueError("Beat marks must cover the take")
     if np.min(np.diff(ticks)) < 6:
         raise ValueError("Insufficient samples between strikes")
     frames = np.arange(count)
@@ -36,6 +74,9 @@ def rhythm(count, rate, phase, seed):
     duration = ticks[i + 1] - ticks[i]
     u = elapsed / duration
     accent = 0.943 + 0.154 * np.cos(1.514 * ids[i] + seed) + 0.066 * np.sin(2.751 * ids[i] + seed)
+    if marks is not None:
+        # Short strokes need less travel, not twice the hand speed.
+        accent *= np.minimum(1.0, duration / 12.5)
     # The receiving palm yields a little after impact, reopens later.
     lead = 0.534 + 0.050 * np.sin(1.73 * ids[i] + seed)
 
@@ -86,7 +127,8 @@ def applaud(t, weight, rate=2.36, phase=0.0, hold=False):
         # The birthday wish keeps both palms together.
         return STOCK(t, weight, rate, phase, hold)
     dominant, share, width, yaw, seed = CASTING[t.who]
-    strike, receive, bounce, phase_u, events = rhythm(t.F, rate, phase, seed)
+    marks = BIRTHDAY_BEATS if t.shot == "27" and t.who == "Lead" else None
+    strike, receive, bounce, phase_u, events = rhythm(t.F, rate, phase, seed, marks)
     lift = np.broadcast_to(weight, (t.F,))
     acting = sweep(lift, 0.64, 1.0)
     # Reuse the authored lift and table clearance at the entry and exit.

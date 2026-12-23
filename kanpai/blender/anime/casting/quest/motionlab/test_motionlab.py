@@ -1,7 +1,9 @@
 """Offline tests. KANPAI_TAKE enables the tests that need local work files."""
 
+import json
 import os
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 
@@ -12,12 +14,69 @@ from motion_guide import B, CAST, Mapping, source
 from apply_take import load, save, source_digest
 from balance import second, transpose_second
 from rgb_check import camera, neutral_ids, positions, recover, sampling
-from rgb_motion import framing
+from rgb_motion import GEM, REV, framing
+from rgb_review import audit, pack
+from clap_camera import calibration
+from clap_score import fingertips, timing
+from wrist_ik import solve as solve_wrists, shoulders, joint_pair
+from leg_labels import consistent_sides
 from tailoring import cap_delta, round_rings
-from cut_motion import SPP, lyrics_for_edit, music
+from cut_motion import SPP, lyrics_for_edit, music, replay
+from clap_movie import schedule
+from beat_check import HZ, attacks, relative
+from applause import BIRTHDAY_BEATS, rhythm
 from score import LENGTH, BOUNDS
 from soma_bridge import SOMA_NAMES, decode, encode, fk, pin, skeleton
 from joints import T
+from gnm_arms import section, substitute
+from wrist_review import area
+
+
+class ArmStudy(unittest.TestCase):
+    def test_oblique_section(self):
+        xy = np.array([[-1, -2], [1, -2], [1, 2], [-1, 2]]) * 0.01
+        points = np.column_stack([np.tile(xy, (2, 1)), np.repeat([-0.03, 0.03], 4)])
+        triangles = np.array(
+            [
+                tri
+                for i in range(4)
+                for j in [(i + 1) % 4]
+                for tri in [(i, j, i + 4), (i + 4, j, j + 4)]
+            ]
+        )
+        matrix = Rotation.from_rotvec([0.3, -0.2, 1.3]).as_matrix()
+        center = np.array([0.24, -0.72, 1.18])
+        v = points @ matrix.T + center
+        value, outline = section(v, triangles, center, matrix[:, 2], contour=True)
+        self.assertAlmostEqual(value, 8e-4)
+        self.assertAlmostEqual(area(outline), value)
+        with self.assertRaisesRegex(ValueError, "Open"):
+            section(v, triangles[:-1], center, matrix[:, 2])
+        # Two closed contours at once would give an ambiguous area.
+        with self.assertRaisesRegex(ValueError, "Extra"):
+            section(
+                np.vstack([v, v + 0.035 * matrix[:, 0]]),
+                np.vstack([triangles, triangles + len(v)]),
+                center,
+                matrix[:, 2],
+            )
+
+    def test_swap_arms_without_moving_shoulders(self):
+        arms = {
+            side: dict(
+                shoulder_elbow_wrist_m=[[[s * 0.15, 0, 1], [s * 0.15, 0, 0.8], [s * 0.05, 0, 0.8]]]
+            )
+            for side, s in [("L", 1), ("R", -1)]
+        }
+        profile = dict(Lead=dict(height_m=1.8, cast_mm=[300, 200, 100]))
+        obs = dict(who="Lead", shot="27", impacts=[125], arms=arms)
+        changed = substitute(obs, 1.8, np.array([0.32, 0.20, 0.13]), profile)
+        self.assertEqual(changed["mean_single_wrist_shift_mm"], 30)
+        self.assertEqual(changed["mean_abs_spacing_change_mm"], 60)
+        self.assertEqual(changed["swapped_wrist_spacing_mm"], [40])
+        profile["Lead"]["cast_mm"][-1] = 110
+        with self.assertRaisesRegex(ValueError, "Mismatched"):
+            substitute(obs, 1.8, np.array([0.32, 0.20, 0.13]), profile)
 
 
 class Contract(unittest.TestCase):
@@ -80,6 +139,166 @@ class Contract(unittest.TestCase):
         with self.assertRaises(ValueError):
             framing(139, True)
 
+    def test_birthday_dolly(self):
+        index = np.floor((np.arange(48) + 0.5) * 25 / 30).astype(int)
+        pos, rotation, k, box = calibration(index)
+        np.testing.assert_allclose(
+            rotation @ T(rotation), np.broadcast_to(np.eye(3), rotation.shape), atol=1.0e-11
+        )
+        self.assertGreater(k[-1, 0, 0], k[0, 0, 0])
+        np.testing.assert_allclose(box[sampling(40, 48)][index], box)
+        centre = np.einsum("nij,nj->ni", k @ rotation, [0.0, 0.622, 1.166] - pos)
+        projected = centre[:, :2] / centre[:, 2:]
+        np.testing.assert_allclose(
+            projected, np.broadcast_to([640.0, 360.0], projected.shape), atol=1.0e-10
+        )
+        with self.assertRaises(ValueError):
+            calibration(np.array([40]))
+
+    def test_timing_of_wrist_minima(self):
+        original = 100.0 + 60 * np.cos((np.arange(40) - 2.0) * np.pi / 5.0)
+        delayed = np.roll(original, 2)
+        detail = timing(original, delayed, "mm")
+        self.assertEqual([m["offset_frames"] for m in detail["minima"]], [2, 2, 2, 2])
+        # The fourth delayed minimum is on the very last frame. Its
+        # reopening is invisible, so it is only a window minimum.
+        self.assertEqual([m["local_minimum"] for m in detail["minima"]], [True, True, True, False])
+        flat = timing(original, np.ones_like(original), "mm")
+        self.assertEqual(flat["estimated_local_minima"], [])
+        self.assertFalse(any(m["local_minimum"] for m in flat["minima"]))
+
+    def test_clap_crop_is_display_only(self):
+        xy = np.zeros((2, 6, 2))
+        xy[:] = [625, 350]
+        xyz = np.arange(36).reshape(2, 6, 3) / 1024.0
+        estimate = xyz + [1.0, 2.0, -1.0]
+        estimate[:, 4, 0] += 0.06
+        metrics = {
+            "error_px": {"all": {"mean": 5.0}},
+            "shoulder_centered_error_mm": {"all": {"mean": 10.0}},
+        }
+        arrays = dict(
+            xy_truth=xy, xy_detected=xy + [3.0, 4.0], xyz_truth=xyz, xyz_estimated=estimate
+        )
+        row = pack("clap", "test", "27", 121, metrics, arrays, [])
+        self.assertEqual(row["original"][0][0], [305.0, 350.0])
+        self.assertEqual(xy[0, 0, 0], 625.0)
+        self.assertEqual(row["e3"][1], [0.0, 0.0, 0.0, 0.0, 60.0, 0.0])
+        metrics["error_px"]["all"]["mean"] = 4.9
+        with self.assertRaisesRegex(ValueError, "disagree"):
+            pack("clap", "test", "27", 121, metrics, arrays, [])
+
+    def test_same_camera_and_input_at_all_stages(self):
+        record = {"source_rgb_sha256": "a", "samples_30hz": 48}
+        sample = dict(
+            rgb_sha256="a",
+            frames=48,
+            code=GEM,
+            weights=REV,
+            fps=30,
+            crop=[],
+            intrinsics=[],
+            device="cpu",
+            torch="",
+            batch=2,
+            seconds=0.0,
+            fields={},
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for stage in ("keypoints", "pose", "motion"):
+                (root / f"{stage}.json").write_text(json.dumps(dict(sample, stage=stage)))
+            self.assertIn("pose", audit(root, record)["conditions"])
+            for field, value in [("intrinsics", [1]), ("rgb_sha256", "b"), ("frames", 40)]:
+                (root / "motion.json").write_text(
+                    json.dumps({**sample, "stage": "motion", field: value})
+                )
+                with self.assertRaises(ValueError):
+                    audit(root, record)
+
+    def test_leg_labels_track_crossings_without_sorting_x(self):
+        n = 30
+        t = np.linspace(-0.6, 0.6, n)
+        person = np.full(n, 480.0)
+        left = np.zeros((n, 2, 3))
+        left[:, :, 0] = np.arange(n)[:, None] * 12 + np.sin(3 * t[:, None] + [0.1, -0.2]) * [
+            48.0,
+            88.0,
+        ]
+        left[:, :, 1] = [280.0, 405.0]
+        left[:, :, 2] = 0.96
+        right = left.copy()
+        right[:, :, 0] = np.arange(n)[:, None] * 24 - left[:, :, 0]
+        np.testing.assert_array_equal(consistent_sides(left, right, person), np.zeros(n, bool))
+        for start, end in ((19, 30), (21, 24), (7, 8)):
+            mask = np.zeros(n, bool)
+            mask[start:end] = True
+            a, b = left.copy(), right.copy()
+            a[mask], b[mask] = right[mask], left[mask]
+            np.testing.assert_array_equal(consistent_sides(a, b, person), mask)
+
+    def test_tip_error_separates_wrist_shift(self):
+        uv = np.zeros((40, 6, 2))
+        tips = np.zeros((40, 2, 5, 2))
+        detected = np.broadcast_to([3.0, 4.0, 1.0], (40, 6, 3))
+        markers = np.broadcast_to([3.0, 4.0, 1.0], (40, 2, 5, 3))
+        test = fingertips(uv, tips, detected, markers, np.arange(40) * 7)
+        self.assertEqual(test["all"]["mean_px"], 5.0)
+        self.assertEqual(test["all"]["wrist_aligned_mean_px"], 0.0)
+        self.assertEqual(test["wrists_below_100mm"]["frame_count"], 15)
+        with self.assertRaises(ValueError):
+            fingertips(uv, tips, detected, markers[:, :, :4], np.arange(40) * 7)
+
+    def test_wrist_ik_calibrated_rays(self):
+        source = np.array(
+            [
+                [0.15, 0.0, 0.02],
+                [-0.15, 0.0, -0.02],
+                [0.18, 0.24, -0.07],
+                [-0.18, 0.24, -0.1],
+                [0.07, 0.06, -0.20],
+                [-0.07, 0.06, -0.25],
+            ]
+        )
+        pose = np.repeat(source[None], 10, axis=0)
+        delta = np.tile([-0.078, 0.15, 2.35], (10, 1))
+        delta[:, 2] -= np.arange(10) * 0.021
+        K = np.repeat(np.array([[1712.0, 0, 640], [0, 1712.0, 360], [0, 0, 1]])[None], 10, axis=0)
+        uvw = (pose + delta[:, None]) @ K.transpose(0, 2, 1)
+        observed = uvw / uvw[..., 2:]
+        predicted, position = solve_wrists(pose, observed, K)
+        np.testing.assert_allclose(position, delta, atol=1.0e-11)
+        np.testing.assert_allclose(predicted, pose, atol=1.0e-11)
+        observed[:, 4:, 0] += 17.0
+        moved, _ = solve_wrists(pose, observed, K)
+        self.assertGreater(np.abs(moved[:, 4:] - pose[:, 4:]).max(), 0.015)
+        for i in (0, 2):
+            np.testing.assert_allclose(
+                np.linalg.norm(moved[:, i : i + 2] - moved[:, i + 2 : i + 4], axis=2),
+                np.linalg.norm(pose[:, i : i + 2] - pose[:, i + 2 : i + 4], axis=2),
+                atol=1.0e-12,
+            )
+        observed[:, 1] = observed[:, 0]
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            solve_wrists(pose, observed, K)
+
+    def test_clavicle_and_reach_limits(self):
+        pose = np.zeros((1, 6, 3))
+        neutral = np.array([[[0.16, 0.0, 0], [-0.16, 0.0, 0]]])
+        current = neutral @ Rotation.from_euler("z", 0.24).as_matrix()
+        pose[:, :2] = current
+        adjusted = shoulders(pose, current, neutral)
+        np.testing.assert_allclose(
+            adjusted[:, :2], neutral @ Rotation.from_euler("z", 0.12).as_matrix()
+        )
+        with self.assertRaises(ValueError):
+            shoulders(pose, current, neutral * 0.93)
+        s, e, w = np.array([[0.0, 0.0, 0.0], [0.2, 0.0, 0.0], [0.2, 0.3, 0.0]])
+        a, b = joint_pair(s, e, w, e, np.array([0.12, 2.0, 0.0]))
+        self.assertAlmostEqual(float(np.linalg.norm(a - s)), 0.2)
+        self.assertAlmostEqual(float(np.linalg.norm(b - a)), 0.3)
+        self.assertLess(float(np.linalg.norm(b - s)), 0.5)
+
     def test_sewn_cuff_and_shoulder(self):
         frames = 5
         rows = np.rint(np.linspace(0, 80, 26)) / 80
@@ -109,6 +328,67 @@ class Contract(unittest.TestCase):
         np.testing.assert_allclose(correction @ mat, delta, atol=2.0e-10)
         with self.assertRaises(ValueError):
             round_rings(posed[:, :, :-1], cols[:-1], 1.0)
+
+    def test_replay_frame_clock(self):
+        # Each input carries its own frame index in the luminance channel.
+        for count, start, end, factor in ((109, 12, 52, 3), (116, 50, 116, 2)):
+            pixels = subprocess.check_output(
+                [
+                    "ffmpeg",
+                    "-v",
+                    "error",
+                    "-threads",
+                    "1",
+                    "-f",
+                    "lavfi",
+                    "-i",
+                    f"nullsrc=s=4x4:r=25:d={count/25},format=gray,geq=lum='N'",
+                    "-filter_complex_threads",
+                    "1",
+                    "-filter_complex",
+                    "[0:v]" + replay(start, end, factor),
+                    "-map",
+                    "[out]",
+                    "-threads",
+                    "1",
+                    "-f",
+                    "rawvideo",
+                    "-pix_fmt",
+                    "gray",
+                    "-",
+                ]
+            )
+            indices = list(pixels[::16])
+            if count == 109:
+                self.assertEqual([i + 109 for i in indices], schedule())
+            else:
+                self.assertEqual(
+                    indices, list(range(116)) + np.repeat(np.arange(50, 116), 2).tolist()
+                )
+        with self.assertRaises(ValueError):
+            replay(16, 8, 2)
+
+    def test_personal_beat_marks(self):
+        opening, receiving, _, _, events = rhythm(290, 2.284, 1.2, 0.92, BIRTHDAY_BEATS)
+        np.testing.assert_array_equal(events + 1, [i for i in BIRTHDAY_BEATS if 1 <= i <= 290])
+        np.testing.assert_array_equal(opening[events], 0.0)
+        np.testing.assert_array_equal(receiving[events], 0.0)
+        self.assertLess(opening[124:131].max(), opening[131:146].max())
+        with self.assertRaises(ValueError):
+            rhythm(290, 2.284, 1.2, 0.92, [1, 6, 300])
+        with self.assertRaises(ValueError):
+            rhythm(290, 2.284, 1.2, 0.92, [1, 80])
+
+    def test_reference_audio_grid(self):
+        # A pulse every 0.58 seconds, first attack exactly four seconds into the shot.
+        y = np.zeros(HZ * 8)
+        y[HZ * 4 :: 116] = 1.0
+        peaks, delay, _ = attacks(y, BOUNDS["27"][0] / 25)
+        self.assertAlmostEqual(delay, 0.58)
+        np.testing.assert_allclose(peaks[:3], [101.0, 115.5, 130.0])
+        self.assertEqual(relative([101, 116, 130], peaks)["peak_absolute_ms"], 20.0)
+        with self.assertRaises(ValueError):
+            attacks(np.zeros(400), 145.28)
 
     def test_lyrics_and_sound_at_edit(self):
         from burn_lyrics import typeset
@@ -163,6 +443,11 @@ class Actor(unittest.TestCase):
             axis = Rotation.from_matrix(local.reshape(-1, 3, 3)).as_rotvec().reshape(t.F, 77, 3)
             motion = dict(global_orient=axis[:, 0], body_pose=axis[:, 1:])
             reconstructed, _ = recover(self.work, t, fixed, motion, np.arange(t.F))
+            extrinsics = np.broadcast_to(t.world[0, :3, :3].T @ cv.T, (t.F, 3, 3))
+            dynamic, _ = recover(
+                self.work, t, fixed, motion, np.arange(t.F), camera_to_actor=extrinsics
+            )
+            np.testing.assert_allclose(dynamic, reconstructed, atol=1.0e-12)
             # The 77-joint track has no separate forearm twist bone. Sharing
             # the elbow rotation across this nearly collinear split changes
             # only the wrist, by at most five micrometres in this take.

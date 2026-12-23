@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>乾杯クエスト｜六人的手腕與骨長</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#1d3037;background:#f6f3ec;font:16px/1.55 system-ui,"Noto Sans CJK TC",sans-serif;font-variant-numeric:tabular-nums}
+body{max-width:1170px;margin:auto;padding:clamp(16px,3.4vw,44px)}
+p,h1,h2,h3{margin:0}h1{font-size:clamp(27px,4vw,40px);line-height:1.22;letter-spacing:.02em}
+header{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
+header p,.eyebrow{font-weight:700;letter-spacing:.12em;color:#7e4b33;font-size:13px;margin-bottom:7px}
+p{max-width:54em}section{margin-top:24px;border-top:1px solid #c2c4bb;padding-top:20px}h2{font-size:21px;margin-bottom:7px}
+.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:22px 0 10px}
+label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+select{appearance:auto;border:1px solid #b7c5bb;background:#fffefa;color:#1d3037;border-radius:7px;font:inherit;padding:.45em .65em;cursor:pointer;min-height:42px}
+label:last-child{margin-left:auto}
+select:focus-visible,input:focus-visible{outline:3px solid #187765;outline-offset:3px}
+input{width:18px;height:18px;accent-color:#147065}
+.plots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+article{border:1px solid #d4d6cb;border-radius:12px;background:#fffefa;padding:clamp(10px,1.4vw,18px);color:#344e60}
+article:first-child{color:#a34626}article:last-child{color:#086252;border-color:#88b6a8;background:#f7fff9}
+article h3{font-size:clamp(14px,1.45vw,16px)}article b{font-size:clamp(24px,3vw,36px);line-height:1;letter-spacing:-.02em}
+article span{font-size:13px}svg{display:block;width:100%;height:auto}
+.fine{font-size:14px;color:#536468;margin-top:8px}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:24px}
+.detail section{margin-top:0}
+.measure{display:grid;grid-template-columns:86px auto 63px;align-items:center;margin-top:14px;font-size:14px}
+.bands{display:grid;gap:3px}.bar{height:19px;line-height:19px;font-size:12px;padding-right:5px;color:white;text-align:right;border-radius:0 3px 3px 0}
+.live{background:#147568}.ref{background:#566976}
+.key{display:inline-block;width:.8em;height:.8em;border-radius:2px;margin-right:5px}
+.value{font-weight:600;text-align:right}
+footer{margin-top:22px;padding-top:10px;border-top:1px solid #c2c4bb}
+@media(max-width:850px){.plots{grid-template-columns:repeat(2,minmax(0,1fr))}.detail{grid-template-columns:1fr;gap:20px}label:last-child{margin-left:0}article svg{max-height:210px}}
+@media(max-width:560px){.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}label{font-size:13px;gap:4px}select{padding:6px 4px;min-width:0}
+label:nth-child(3){grid-column:1/-1}label:last-child{grid-column:1/-1}article h3{font-size:13px}article span{display:block}article b{font-size:24px}
+.plots{gap:7px}.measure{grid-template-columns:78px auto 57px;font-size:13px}.bar{font-size:11px}p{font-size:15px}}
+</style></head>
+<body>
+<header><div><p>乾杯クエスト　／　第 27 鏡</p><h1>轉動手腕，截面縮了多少？</h1></div><b id="pose"></b></header>
+<noscript>請用支援 JavaScript 的瀏覽器開啟。六人平均在左腕保留 99.05% 的原截面積。</noscript>
+<div class="controls">
+<label>角色<select id="who"><option value="Lead">主角</option><option value="Bob">短髮同事</option><option value="Pony">馬尾同事</option><option value="Junior">後輩</option><option value="Senior">前輩</option><option value="Host">店長</option></select></label>
+<label>手臂<select id="arm"><option value="L">左手</option><option value="R">右手</option></select></label>
+<label>切面<select id="cut"><option value="2">腕關節中心</option><option value="1">前臂長度 95%</option><option value="0">前臂長度 90%</option></select></label>
+<label><input id="reference" type="checkbox" checked>虛線顯示轉動前</label>
+</div>
+<p id="method" aria-live="polite"></p>
+<div class="plots" id="cards"></div>
+<p class="fine">實線是轉動後的皮膚截面，數字是保留下來的面積比例。每格 10 mm，四欄比例尺相同。只轉動前臂和手，手掌終點保持一致。前臂長度從手肘起算，腕中心為 100%。</p>
+<div class="detail">
+<section><h2>用相同身高比較骨架</h2>
+<p class="fine"><i class="key live"></i>《乾杯》角色　　 <i class="key ref"></i>GNM 平均模型　　單位 mm</p>
+<div id="profiles"></div>
+<p class="fine">肩寬取左右肩關節中心的距離。右側為角色相對模板的差異，保留設定圖的誇張比例。上臂量到手肘，前臂量到腕心。</p></section>
+<section><h2>GNM 的輔助骨有幫助嗎？</h2><p id="gnm"></p>
+<p class="fine">上方四欄使用目前角色的網格。此處另在 Google GNM Body v4 平均模型上做同角度測試。兩組的拓撲和蒙皮不同，各自比較開關前後。</p>
+<p class="fine" id="sub"></p></section></div>
+<footer class="fine">角色用 Blender 4.3.2。分攤時，前臂近端、遠端與手部分別轉到總角度的 29%、88% 和 100%。測的是固定姿勢下的皮膚截面，無法據此判定袖子有沒有凸起或手掌有沒有碰到。</footer>
+<script>
+const data=__SERIES__
+const $=s=>document.getElementById(s)
+const pct=n=>n.toFixed(2)+'%'
+function render(){
+ const who=$('who').value, s=$('arm').value, i=Number($('cut').value)
+ const study=data.results[who][s], loops=data.loops[who][s], a=data.lab.characters[who], g=data.lab.isolated_template_forearm_roll[s]
+ const side=s==='L'?'左':'右'
+ $('pose').textContent='主角第 '+g.peak_frame+' 格　／　'+side+'前臂 '+Math.abs(study.test_roll_deg).toFixed(1)+'°'
+ const title=$('who').selectedOptions[0].text
+ $('method').textContent='選用主角 11 次拍合中'+side+'前臂扭轉角度最大的一格。'+(who==='Lead'?'':'讓'+title+'轉動同樣的角度。')+'比較只轉手腕和讓整段前臂分攤的差別。'
+ const methods=[['linear_wrist','線性・只轉腕'],['linear_split','線性・分攤'],['dual_wrist','保體積・只轉腕'],['dual_split','保體積・分攤']]
+ const dim=Math.ceil(Math.max(...Object.values(loops).flat(3).map(Math.abs))/10)*10+4
+ let grid=''
+ for(let x=10-Math.floor(dim/10)*10;x<dim;x+=10)grid+='M'+x+' -'+dim+'v'+dim*2+' M-'+dim+' '+x+'h'+dim*2+' '
+ const curve=pts=>'M'+pts.map(p=>p.join(' ')).join('L')+'Z'
+ const dashed=$('reference').checked?'<path d="'+curve(loops.rest[i])+'" fill="none" stroke="#697575" stroke-dasharray="4 3" vector-effect="non-scaling-stroke" stroke-width="1.25"/>':''
+ $('cards').innerHTML=methods.map(([id,label])=>{
+ const n=study.retained_area_pct[id][i]
+ return '<article><h3>'+label+'</h3><svg aria-hidden="true" viewBox="'+[-dim,-dim,dim*2,dim*2].join(' ')+'"><path d="'+grid+'" fill="none" stroke="#e4e5dc" stroke-width=".28"/><g transform="scale(1 -1)"><path d="'+curve(loops[id][i])+'" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2.1" vector-effect="non-scaling-stroke"/>'+dashed+'<circle r=".8" fill="#364645"/></g></svg><b>'+pct(n)+'</b> <span>'+(study.neutral_mm2[i]*n/100).toFixed(0)+' mm²</span></article>'
+ }).join('')
+ const max=Math.max(...a.cast_mm,...a.template_at_cast_height_mm)
+ const bar=(mm,cls)=>'<div class="bar '+cls+'" style="width:'+100*mm/max+'%">'+mm.toFixed(1)+'</div>'
+ $('profiles').innerHTML=['肩關節間距','上臂','前臂'].map((name,j)=>'<div class="measure"><span>'+name+'</span><div class="bands">'+bar(a.cast_mm[j],'live')+bar(a.template_at_cast_height_mm[j],'ref')+'</div><span class="value">'+(a.difference_pct[j]>0?'+':'')+a.difference_pct[j].toFixed(1)+'%</span></div>').join('')
+ const samp=g.fractions_from_elbow.indexOf([.9,.95,1][i]), rec=g.retained_area_pct
+ $('gnm').textContent='GNM 在這個切面關掉輔助骨時保留 '+pct(rec.collapsed[1][samp])+'，開啟時保留 '+pct(rec.distributed[1][samp])+'。沿前臂取 19 個切面，面積保留率最低的一處從 '+pct(Math.min(...rec.collapsed[1]))+' 變成 '+pct(Math.min(...rec.distributed[1]))+'。'
+ $('sub').textContent='回到第 27 鏡，固定主角的肩關節及手臂方向，只把上下臂長度換成同身高的 GNM 模板，11 次拍合的單手腕位置平均偏移 '+data.lab.substitute_arm_lengths_only.mean_single_wrist_shift_mm.toFixed(2)+' mm。因此保留原骨長，另用 IK 校正動作。'
+}
+document.querySelectorAll('select,input').forEach(e=>e.addEventListener('change',render))
+render()
+</script>
+</body></html>

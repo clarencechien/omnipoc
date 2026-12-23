@@ -14,7 +14,7 @@ SIDES = (".R", ".L")
 COLUMNS = {"outside": 51, "back": 0, "rear_quarter": 58}
 
 
-def measure(work, fit):
+def measure(work, fit, frames=FRAMES):
     import bpy
     from motion_guide import Q
     from actor import Actor
@@ -34,7 +34,7 @@ def measure(work, fit):
     a = Actor(t.who, detail=0.69, shot=t.shot).setup(["skin", "clothes"])
     a.proxy.hide_set(False)
     bake(a, t, props=False)
-    rec = {"frames": np.asarray(FRAMES)}
+    rec = {"frames": np.asarray(frames)}
     for side in SIDES:
         for k in ("Arm", "Forearm"):
             rec[k + side] = t.world_at(k + side)[rec["frames"] - 1]
@@ -47,7 +47,7 @@ def measure(work, fit):
                 if mod.type in ("SUBSURF", "SOLIDIFY"):
                     mod.show_viewport = False
         tracks = {k: [] for k in SIDES}
-        for i in FRAMES:
+        for i in frames:
             scene.frame_set(i)
             graph = bpy.context.evaluated_depsgraph_get()
             for k, ob in objects.items():
@@ -62,7 +62,7 @@ def measure(work, fit):
 
 
 def profile(x, key, side):
-    mesh = x[key + ".Set sleeve" + side].reshape(len(FRAMES), 81, 68, 3)
+    mesh = x[key + ".Set sleeve" + side].reshape(len(x["frames"]), 81, 68, 3)
     origin = x["Arm" + side]
     axis = x["Forearm" + side] - origin
     axis = axis / np.linalg.norm(axis, axis=1, keepdims=True)
@@ -74,7 +74,8 @@ def profile(x, key, side):
     }
 
 
-def report(a, b):
+def report(a, b, *, revised=False):
+    frames = list(range(1, 291)) if revised else FRAMES
     sections = {}
     for side in SIDES:
         if any(
@@ -82,7 +83,7 @@ def report(a, b):
             for k in ["Arm" + side, "Forearm" + side, "rig.Set sleeve" + side, "frames"]
         ):
             raise ValueError("A/B requires identical poses and skinning")
-        if list(a["frames"]) != FRAMES:
+        if list(a["frames"]) != frames:
             raise ValueError("Wrong sample")
         _, rig = profile(a, "rig", side)
         p, stock = profile(a, "draped", side)
@@ -101,8 +102,8 @@ def report(a, b):
     return dict(
         shot="27",
         actor="Lead",
-        pose="original",
-        frames=FRAMES,
+        pose="revised applause" if revised else "original",
+        frames=frames,
         method="Distance from upper-arm axis on simulated surface before solidify and subdivision",
         rows_inclusive=[5, 20],
         columns=COLUMNS,
@@ -148,8 +149,20 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("work", type=Path)
     p.add_argument("output", type=Path)
+    p.add_argument(
+        "--applause", action="store_true", help="Compare both sleeves on all 290 new poses"
+    )
     args = p.parse_args(sys.argv[sys.argv.index("--") + 1 :])
-    data = report(measure(args.work, False), measure(args.work, True))
-    data["charts"] = charts(args.work)
+    if args.applause:
+        import applause
+
+        applause.install()
+        frames = list(range(1, 291))
+        data = report(
+            measure(args.work, False, frames), measure(args.work, True, frames), revised=True
+        )
+    else:
+        data = report(measure(args.work, False), measure(args.work, True))
+        data["charts"] = charts(args.work)
     args.output.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
     print("FITTING", data["sleeves"]["R"]["mean_peak_mm"], flush=True)

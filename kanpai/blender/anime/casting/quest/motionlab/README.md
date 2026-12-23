@@ -23,7 +23,9 @@
 
 [表演程式](applause.py) · [逐次拍合與手指網格檢查](clap-check.json) · [蛋糕和餐桌檢查](service-check.json)
 
-第 27 鏡的主角用右手主拍，左手稍微讓位。完整拍合前 4 格，右腕到拍點的平均直線位移為 92.15 mm，左腕為 44.38 mm。各人有自己的速度、掌面斜度、收指時間和回彈，吹蠟燭與許願的停頓仍保留。可在 [applause.py](applause.py) 的 `CASTING` 調整每位演員。
+第 27 鏡的主角用右手主拍，左手稍微讓位。完整拍合前 4 格，右腕到拍點的平均直線位移為 64.15 mm，左腕為 32.60 mm。各人有自己的速度、掌面斜度、收指時間和回彈，吹蠟燭與許願的停頓仍保留。可在 [applause.py](applause.py) 的 `CASTING` 調整每位演員。
+
+主角在這一鏡用 `BIRTHDAY_BEATS` 跟著歌曲拍，快拍時減小開度。從第 125 格到 234 格共 11 次完整拍合。其他人保留獨立節奏。[起音分析](beat_check.py)把原曲第 140 至 167 秒分成四個頻帶，每 5 毫秒量一次能量上升，找出突出的起音。在 0.40 至 0.80 秒間搜尋自相關峰值，得到 0.58 秒的主要週期。跟較早的自由拍手試演比較，這 11 次拍合距最近音樂起音的平均時間差從 80 降到 10 毫秒。[測量紀錄](beat-check.json)也列出兩版在第 115 至 247 格的手腕單格位移。同一段音樂用來排動作和驗收，沒有另加拍掌音效。
 
 第 09、10、26、27、29a 鏡共有 14 段角色動作，計入暫停拍手的段落後共 3,223 個角色影格。[檢查器](check_claps.py)逐格比較左右手外露網格和各自的自交，並在 181 次雙手完全抬起的拍合格檢查距離。距離以表面頂點到另一側三角面的最近距離估計，是實際最小距離的上界。這項檢查不涵蓋連續兩格之間或袖子遮住的皮膚。餐具與鄰座手臂另查 10、26、27 三鏡。
 
@@ -67,6 +69,34 @@ blender_run check_fit.py "$work" "$work/fit-check.json"
 python3 shoulder.py "$work/shoulder" "$work/kanpai-shoulder" --metrics "$work/fit-check.json"
 blender_run check_claps.py "$work" "$work/clap-check.json"
 blender_run check_props.py "$work" table
+blender_run clap_camera.py "$work" --compare
+python3 beat_check.py "$work" "$work/beat-check.json"
+```
+
+### 量骨長和手腕截面
+
+[互動檢視器](kanpai-wrist.html) · [靜態對照](kanpai-wrist.jpg) · [GNM Body 與六人骨長](gnm-arms.json) · [六人蒙皮測量](kanpai-twist.json)
+
+取第 27 鏡 11 個拍合格，用 [solve_arm](../players.py) 寫入的前臂兩段相對轉角除以 `0.88 − 0.29`，還原實際分配的軸向扭轉量。左手最大值為第 220 格的 70.34°，右手是第 132 格的 −43.55°。以下把扭轉獨立出來，在中性姿勢套用這兩個角度，避免把屈肘或鏡頭透視算進結果。
+
+- [GNM 測試](gnm_arms.py)以官方 NumPy 模型及 `without_helper_joints()` 對照。同一份 A 姿勢從手肘往腕心的 10% 至 100%，每 5% 切一片。左前臂 19 個切面中，面積保留率的最低值從 67.56% 變成 95.07%。在腕心從 67.56% 變成 97.75%，中段從 100% 變成 95.12%。這顯示轉動分散到前臂。另附正負 90° 壓力測試。
+- [Blender 測試](check_twist.py)讓六位演員的手掌朝向和腕心位置在各組實驗保持相同。比較線性和保體積兩種蒙皮，各自再比較只轉手腕與分段扭轉。在可見的皮膚網格上取 90%、95%、100% 三個切面。左腕中心六人平均從線性單點的 65.69% 變成現行設定的 99.05%。右腕是 85.11% 和 99.46%。這次沒有重綁六人骨架。
+- 兩組都讓切面垂直於前臂軸，取三角網格和切面的交線。只接受單一閉合輪廓。以轉動前截面積為分母，檢視器另由輸出的二維輪廓重算面積。不同網格的數字只宜比較各自修改前後。截面面積不等於整段前臂的體積。
+- 把 GNM 的身高設為各自的設定身高，量雙肩關節距離與上下臂長。只把主角兩段手臂換成模板長度，固定原有肩關節位置及每一段的空間方向，關閉接觸校正。11 次拍合共 22 個腕心位置平均偏移 44.59 mm。左右腕間距平均改變 11.03 mm。
+
+使用 Python 3.12。官方 [程式](https://github.com/google/GNM/tree/69a73d4e70c0daacdb2af9e71cc8e52260868781)和 [v4.0 權重](https://huggingface.co/google/gnm-v4/tree/8d61589a34a9d2edbaf29a36bf280421f3aab632)另取，輸入模型約 79 MB。下列步驟不需要 MotionBricks 或 GEM-X。
+
+```bash
+blender_run gnm_arms.py "$work"
+blender_run check_twist.py "$work" "$work/kanpai-twist.json"
+gnm="$work/gnm-study"
+GIT_LFS_SKIP_SMUDGE=1 git clone --filter=blob:none --no-checkout https://github.com/google/GNM.git "$gnm"
+git -C "$gnm" sparse-checkout set gnm/shape
+git -C "$gnm" checkout 69a73d4e70c0daacdb2af9e71cc8e52260868781
+curl -fL https://huggingface.co/google/gnm-v4/resolve/8d61589a34a9d2edbaf29a36bf280421f3aab632/v4_0/gnm_body.npz -o "$work/body.npz"
+python3 -m pip install -t "$work/gnm-deps" etils==1.15.0 absl-py==2.5.1 immutabledict==4.3.1 jaxtyping==0.3.11 fsspec zipp
+PYTHONPATH="$gnm:$work/gnm-deps" python3 gnm_arms.py "$work" "$work/body.npz" "$work/gnm-arms.json"
+python3 wrist_review.py "$work" "$work/kanpai-wrist.html"
 ```
 
 ### 重建步態
@@ -81,7 +111,7 @@ GIT_LFS_SKIP_SMUDGE=1 git clone --no-checkout https://github.com/NVlabs/motionbr
 git -C "$work/motionbricks" lfs fetch --include="$model" origin "$revision"
 git -C "$work/motionbricks" show "$revision:$model" | git -C "$work/motionbricks" lfs smudge "$model" > "$work/step.onnx"
 curl -fL https://huggingface.co/nvidia/MotionBricks/resolve/3cb362d9b95aa40462abcb4d8cfae9ffb6d97410/soma/soma-v6-nova-4n8g-ea43dd8-fp32-v1/mmm-v6-soma-pose-nova-4n8g-ea43dd8-fp32-v1/version_0/skeleton/joints.npy -o "$work/joints.npy"
-curl -fL https://huggingface.co/nvidia/SOMA-X/resolve/main/SOMA_neutral.npz -o "$work/neutral.npz"
+curl -fL https://huggingface.co/nvidia/SOMA-X/resolve/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_neutral.npz -o "$work/neutral.npz"
 blender_run check_motion.py "$work" soles
 python3 direct.py "$work"
 blender_run check_motion.py "$work" 23
@@ -108,11 +138,20 @@ python3 package_bvh.py "$work" "$rgb" "$work/kanpai-walk-bvh.zip"
 
 ### 用畫面回推骨架
 
-**這是動作還原測試。** 先用原版 3D 動作拍兩種全身畫面，再讓 GEM-X 只看 RGB、手動裁切範圍、時間和鏡頭內參。預測完成後才交給另一個程式與原骨架比較。跟拍共 116 格，固定攝影機取前 50 格，兩者是同一段表演。固定機位用五個手動框內插，其餘時間不餵深度、分割或關節座標。這能量化本角色的還原誤差，不能用來估算所有真人影片的精度。
+**先確認要還原哪一種動作。** 第 27 鏡的舊拍手測試用第 121 至 160 格，原始腕距低點是第 130、141、152 格。GEM-X 的 2D 偵測和 3D 身體模型都找到了這三格。改拍版的 11 個拍點另依音樂編排。兩者不可混在同一組誤差裡。
 
-[讀取條件與預測](rgb_motion.py)使用 NVIDIA GEM-X 的原生 77 關節流程。2D 點來自 ViTPose，影像特徵來自 Body Pose，完整 30 Hz 序列再交給 Motion。以原本 25 Hz 時鐘取回各格。重複的 RGB 畫面只需計算一次特徵。[檢查器](rgb_check.py)比較肩、肘、腕、髖、膝和踝的左右共 12 個關節。3D 部分先套回角色骨長再以骨盆為原點，沒有逐格旋轉或縮放去迎合答案。固定機位另查首尾位移。
+[拍手評分](clap_score.py)先換成同一角色骨長，再統計每格的雙腕間距和個別手腕偏移。近景沒有拍到骨盆，個別手腕以兩肩中點對齊。[手臂 IK](wrist_ik.py)將鎖骨相對胸腔轉角減半，結合已知肩寬、相機內參、2D 手腕位置和模型深度重解兩節手臂。在這 40 格，腕距平均絕對誤差從 81.50 降到 11.59 mm，個別手腕平均偏移從 50.79 降到 27.18 mm。第一次和第三次的 3D 腕距低點各晚一格，所以保留 2D 偵測的拍點。這組參數在同一段上調整。沒有將推回來的動作套進 MV。
 
-先用原來的 Casting 環境拍攝。下面三欄保持同一套舊衣服和光源，方便分辨動作。固定鏡頭只供還原測試。
+近距離遮擋會影響手指。以角色指骨末端投影作參考，雙腕間距超過 200 mm 時，兩側拇指末端平均誤差是 12.36 px，低於 100 mm 時增至 32.86 px。這裡測的是全身偵測器的手部點。沒有執行獨立手部模型，也沒有拍真人。
+
+**這是動作還原測試。** 用《乾杯》自己拍的畫面回推，再與拍攝時的角色骨架比較。GEM-X 取得 RGB、手動裁切範圍、時間、鏡頭內參和相機旋轉，推論時沒有深度、人物遮罩或關節座標。已知攝影機運動會減少一種誤差來源，真人影片還得另外校準相機。這組結果只說明本片三種拍法的表現。
+
+- **河岸走路**用同一段表演重拍兩遍。跟拍共 116 格，用固定的框。定機取前 50 格，用五個手動框內插。
+- **拍手近景**直接從原版 720p 母片解出第 27 鏡第 121 至 160 格。以三個手動框指定中間的人物，沿用[拍攝時的焦距與相機轉動](clap_camera.py)。[近景評分](clap_score.py)記錄肩、肘、腕六個關節。骨盆在畫面外，所以分別列出相對骨盆和對齊兩肩中點的誤差。每次雙腕最靠近時，另找前後四格內預測距離最小的時間。這能比較節拍，無法證明掌面有碰到。
+
+[讀取條件與預測](rgb_motion.py)使用 NVIDIA GEM-X 的原生 77 關節流程。2D 點來自 ViTPose，影像特徵來自 Body Pose，完整 30 Hz 序列再交給 Motion。以原本 25 Hz 時鐘取回各格。重複的 RGB 畫面、裁切範圍與內參只需計算一次特徵。[全身評分](rgb_check.py)比較肩、肘、腕、髖、膝和踝的左右共 12 個關節。3D 部分先套回角色骨長再以骨盆為原點，沒有逐格旋轉或縮放去迎合答案。固定機位另查首尾位移。
+
+先用原來的 Casting 環境拍攝。下面三欄保持同一套舊衣服和光源，方便分辨動作。固定鏡頭只供還原測試。拍手片段要先用 Git LFS 取回[原版母片](../kanpai-quest-3d.mp4)，避免第二次壓縮或歌詞遮擋。
 
 ```bash
 blender_run witness.py "$work" "$work/old" --original --samples 12
@@ -120,6 +159,12 @@ blender_run witness.py "$work" "$work/control" --control --samples 12
 blender_run witness.py "$work" "$work/new" --samples 12
 blender_run witness.py "$work" "$work/fixed" --original --fixed --samples 9
 python3 cut_motion.py "$work" body "$work/walk.mp4"
+python3 cut_motion.py "$work" pair "$work/walk-pair.mp4"
+mkdir -p "$work/clap-source"
+ffmpeg -v error -nostdin -threads 1 -filter_threads 1 -ss 150.08 \
+  -i ../kanpai-quest-3d.mp4 -map 0:v:0 -frames:v 40 -start_number 1 \
+  -threads 1 "$work/clap-source/%04d.png"
+blender_run clap_camera.py "$work" --compare
 ```
 
 GEM-X 使用獨立環境，避免和 Casting 需要的 Pillow 版本衝突。只取 body video 流程的四個檔案，合計約 7.11 GB。腳本依檔案大小和 SHA-256 檢查權重，並檢查快取的影片內容、鏡頭參數及模型版本。若更換輸入，輸出到新的空目錄。
@@ -141,10 +186,38 @@ done
 for part in keypoints pose motion
 do
   TORCH_FORCE_WEIGHTS_ONLY_LOAD=1 "$py" rgb_motion.py "$work/old" "$work/weights" "$work/rgb" --part "$part" --count 116 || exit 1
+  TORCH_FORCE_WEIGHTS_ONLY_LOAD=1 "$py" rgb_motion.py "$work/clap-source" "$work/weights" "$work/rgb-clap" --part "$part" --count 40 --clap || exit 1
   TORCH_FORCE_WEIGHTS_ONLY_LOAD=1 "$py" rgb_motion.py "$work/fixed" "$work/weights" "$work/rgb-fixed" --part "$part" --count 50 --fixed || exit 1
 done
 python3 rgb_check.py "$work" "$work/rgb"
+python3 clap_score.py "$work" "$work/rgb-clap"
 python3 rgb_check.py "$work" "$work/rgb-fixed" --fixed
+```
+
+只測拍手時，可以跳過四次 `witness.py`、兩次 `cut_motion.py` 和上面兩個步行資料夾的推論。仍需準備原版母片、Casting 的基本動作、第 23 鏡主角的中性骨架，以及上面步態小節的 `joints.npy` 和 `neutral.npz`。每一階段都只執行 `--clap` 那一行，再執行 `clap_score.py`。使用下列指令單獨輸出兩個拍手頁籤與同名 JSON。
+
+```bash
+python3 rgb_review.py "$work" "$work/kanpai-gem-x-ik.html" --clap-only
+```
+
+定機最後四格的左右小腿標記互換。再跑一次，只改 2D 標記，沿用原來的影像特徵。[連續性檢查](leg_labels.py)將膝蓋、腳踝和腳趾視為一組，假設第一格的左右正確，用膝踝在畫面上的相對位移估計之後是否需要交換。它沒有改變任何像素座標，也沒有讀取原始 3D 關節。跟拍的標記不需交換。
+
+```bash
+python3 leg_labels.py "$work"
+TORCH_FORCE_WEIGHTS_ONLY_LOAD=1 "$py" rgb_motion.py "$work/fixed" "$work/weights" \
+  "$work/rgb-fixed-paired" --part motion --count 50 --fixed
+python3 rgb_check.py "$work" "$work/rgb-fixed-paired" --fixed
+python3 rgb_review.py "$work" "$work/kanpai-gem-x.html"
+```
+
+[檢視器產生程式](rgb_review.py)在封裝前會核對三階段的模型版本、鏡位、原始畫面雜湊及平均誤差，同時寫出同名 JSON 報告。網頁內的 WebP 影像供瀏覽用。拍手近景只顯示原圖中間 640 像素，推論仍使用 1280 × 720 畫面。
+
+需要分享影片時，可選用 [Playwright 和 FFmpeg](rgb_movie.py) 在離線瀏覽器裡[畫出同一組量測](rgb_movie.js)。有系統版 Chromium 就會優先使用。此步驟只讀取上一步的檢視器資料，無須再次下載推論模型。
+
+```bash
+python3 -m pip install playwright
+command -v chromium >/dev/null || python3 -m playwright install chromium
+python3 rgb_movie.py "$work/kanpai-gem-x.html" "$work/kanpai-gem-x.mp4"
 ```
 
 ### 套回分鏡
@@ -160,11 +233,20 @@ python3 cut_motion.py "$work" feature "$work/feature.mp4"
 python3 ../burn_lyrics.py "$work/feature.mp4" "$work/feature-lyrics.mp4" --small
 ```
 
+要單獨檢查拍手，在第 27 鏡的第 109 至 217 格完成後執行下列兩步。第一步直接讀取角色的手腕位置，比較當格與四格前的直線位移。第二步用相同的畫面範圍並排原片和試拍，第 121 至 160 格以三分之一速度再播一次。輸出後逐格檢查曲線的游標。此處使用原始骨架資料，不用動捕權重。
+
+```bash
+blender_run clap_camera.py "$work" --compare
+python3 beat_check.py "$work" "$work/beat-check.json"
+python3 clap_movie.py "$work" "$work/clap.mp4"
+```
+
 剪輯前先用 Git LFS 取回 [原版母片](../kanpai-quest-3d.mp4)。[重新剪輯](cut_motion.py)會驗逐格雜湊、尺寸、取樣、幀率、章節和音訊。`excerpt` 保留乾淨畫面，`lyrics` 將對應段落的兩行歌詞燒在短片裡，切點的原曲有短淡入淡出。`feature` 更換全曲中的指定鏡頭，保留其餘畫面的解碼結果、原 AAC、可切換字幕和章節。最後才用[燒字工具](../burn_lyrics.py)輸出硬字幕版。若想只剪一鏡，可在剪輯指令末端加 `--shots 27`。
 
 ## 授權範圍
 
+- [GNM Body](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/shape/README_BODY.md) 和程式採 [Apache 2.0](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/LICENSE)。測試讀取現成模型，沒有把 GNM 的程式、權重或人體網格打包進電影。六人的手腕圖來自原角色。
 - [MotionBricks 的程式與模型條款](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/docs/soma_model.md#license-and-terms-of-use)和 [Bones 範例動作的限制](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/assets/motions/README.md)分開。這裡用原來的 CMU 步態、自己的導演動作、SOMA 骨架參數和預訓練模型。未取用評估限定的 BVH 或 CSV。BVH 壓縮包內保留來源紀錄。
-- [RGB MoCap](https://github.com/toyxyz/toyxyz_RGBMocap/blob/02d07f104cec54d2896d242fb2f6acb262263ecd/LICENSE) 的 BVH 模組是 MIT。未啟動 Windows UI。單人影像推論直接跑 [GEM-X](https://github.com/NVlabs/GEM-X/tree/4aef1452e5df171deff4f293c08e643eb450981e)，另核對[第三方程式](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df171deff4f293c08e643eb450981e/ATTRIBUTIONS.md)、[模型版本](https://huggingface.co/nvidia/GEM-X/tree/b111f2dcf3ebcf57965fd53499cb645dfa5ba25c)與 [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/)。這裡沒有分發模型權重或伴隨的示例影片。
+- [RGB MoCap](https://github.com/toyxyz/toyxyz_RGBMocap/blob/02d07f104cec54d2896d242fb2f6acb262263ecd/LICENSE) 的 BVH 模組是 MIT。未啟動 Windows UI。單人影像推論直接跑 [GEM-X](https://github.com/NVlabs/GEM-X/tree/4aef1452e5df171deff4f293c08e643eb450981e)，另核對[第三方程式](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df171deff4f293c08e643eb450981e/ATTRIBUTIONS.md)、[模型版本](https://huggingface.co/nvidia/GEM-X/tree/b111f2dcf3ebcf57965fd53499cb645dfa5ba25c)與 [模型卡列明的 NVIDIA Open Model License Agreement](https://huggingface.co/nvidia/GEM-X/blob/b111f2dcf3ebcf57965fd53499cb645dfa5ba25c/README.md)。這裡沒有分發模型權重或伴隨的示例影片。
 - [SimReady Materials v0.2.0](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/blob/v0.2.0/LICENSE.md) 的材質與紋理採 MIT-0。原圖可從官方取得，儲存庫保留來源及對應方式。
 - 對外發行 MV 需另確認歌曲、詞曲、錄音、歌聲和角色的權利。日後使用真人影片或向客戶交付程式、模型、動作檔時，依交付範圍重查出演同意、授權與聲明。

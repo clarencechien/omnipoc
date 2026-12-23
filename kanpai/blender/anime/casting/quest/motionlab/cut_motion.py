@@ -325,12 +325,27 @@ def text(string, x, y, size, color):
     )
 
 
-def body(work, dest):
+def replay(start, stop, factor, *, slow_filter="", after=""):
+    """Append a slow replay and keep a 25 Hz clock even after concat."""
+    if not (0 <= start < stop and isinstance(factor, int) and factor > 1):
+        raise ValueError("Invalid study interval")
+    return (
+        "split=2[fast][part];"
+        f"[part]trim=start_frame={start}:end_frame={stop},setpts={factor}*(PTS-STARTPTS),fps=25"
+        f"{slow_filter}[slow];"
+        f"[fast][slow]concat=n=2:v=1:a=0,settb=1/25,setpts=N{after}[out]"
+    )
+
+
+def body(work, dest, pair=False):
     groups = [
         ("old", "01    原版", "0xc6d8e1"),
         ("control", "02    收步與接觸校正", "0xe7c48d"),
         ("new", "03    加入 MotionBricks", "0x83eadc"),
     ]
+    if pair:
+        groups = [groups[0], ("new", "02    收步、IK 與 MotionBricks", "0x83eadc")]
+    width = 640 * len(groups)
     args = []
     graph = []
     for i, (key, label, color) in enumerate(groups):
@@ -354,15 +369,10 @@ def body(work, dest):
             f"[{i}:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,"
             "pad=640:800:0:80:color=0x101e28," + text(label, 32, 25, 26, color) + f"[v{i}];"
         )
-    graph.append(
-        "[v0][v1][v2]hstack=3,drawbox=640:0:2:800:color=0x101e28:t=fill,"
-        "drawbox=1280:0:2:800:color=0x101e28:t=fill,split=2[normal][slow];"
-        "[normal]setpts=PTS-STARTPTS[a];"
-        "[slow]trim=start_frame=50,setpts=2*(PTS-STARTPTS),fps=25,"
-        + text("0.5×", 1804, 30, 23, "white")
-        + "[b];"
-        "[a][b]concat=n=2:v=1:a=0,setpts=N/25/TB[out]"
-    )
+    graph.append("".join(f"[v{i}]" for i in range(len(groups))) + f"hstack={len(groups)},")
+    for edge in range(640, width, 640):
+        graph.append(f"drawbox={edge}:0:2:800:color=0x101e28:t=fill,")
+    graph.append(replay(50, 116, 2, slow_filter="," + text("0.5×", width - 116, 30, 23, "white")))
     run(
         args
         + [
@@ -393,7 +403,7 @@ def body(work, dest):
             str(dest),
         ]
     )
-    inspect(dest, 1920, 800, 248, audio=False)
+    inspect(dest, width, 800, 248, audio=False)
     note(
         dest,
         frames=248,
@@ -405,7 +415,7 @@ def body(work, dest):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("work", type=Path)
-    p.add_argument("mode", choices=("body", "excerpt", "feature", "lyrics"))
+    p.add_argument("mode", choices=("body", "pair", "excerpt", "feature", "lyrics"))
     p.add_argument("output", type=Path)
     p.add_argument("--base", type=Path, default=BASE)
     p.add_argument("--shots", nargs="+", choices=list(SPP), default=list(SPP))
@@ -414,8 +424,8 @@ if __name__ == "__main__":
     if dest.exists() or dest.with_suffix(".json").exists():
         raise FileExistsError(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    if a.mode == "body":
-        body(a.work, dest)
+    if a.mode in ("body", "pair"):
+        body(a.work, dest, pair=a.mode == "pair")
     else:
         if a.shots != [k for k in SPP if k in a.shots]:
             raise ValueError("Shots must follow screen order, without repeats")

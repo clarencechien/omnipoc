@@ -219,11 +219,12 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 | 西裝肩膀和上臂有一圈凸起 | [袖山與袖窿](kanpai/blender/anime/casting/armscye.py)、[蒙皮](kanpai/blender/anime/casting/actor.py)、[雙層布料](kanpai/blender/anime/casting/drape.py) | **先修形狀。** 同一姿勢下，蒙皮階段已出現凸起。[袖山修正](#肩膀和拍手先修哪裡)收窄了輪廓，手臂骨長和袖窿保持不變。 |
 | 拍手像兩片板子同時開合 | [原拍手控制](kanpai/blender/anime/casting/quest/celebrate.py)、[手掌網格檢查](kanpai/blender/anime/casting/quest/inspect_applause.py) | **先改表演。** 一手主拍，一手承接。分開控制開度、速度、接觸後讓位及回彈，連手指一起查穿模。對掌時的遮擋會讓單機位動捕漏掉接觸細節。 |
 | 走路擺臂與收步 | [MotionBricks SOMA](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/docs/soma_model.md) | **值得用在上半身插補。** 六段試演的上臂單格最大轉角都比只做動作校正小。小腿的同一個指標反而都略高，著地和停步仍交給腳底約束。 |
-| 從自己的影片取動作 | [RGB MoCap](https://github.com/toyxyz/toyxyz_RGBMocap/blob/02d07f104cec54d2896d242fb2f6acb262263ecd/README.md) 搭配 [GEM-X](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df171deff4f293c08e643eb450981e/README.md) | **有合適的原始影片才值得投入。** 適合先取身體節奏，換上角色骨長後重算肩、肘、手和腳。只把現有瑕疵動畫丟回去，很可能連原來的姿勢問題也留下來。 |
+| 從自己的影片取動作 | [RGB MoCap](https://github.com/toyxyz/toyxyz_RGBMocap/blob/02d07f104cec54d2896d242fb2f6acb262263ecd/README.md) 搭配 [GEM-X](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df171deff4f293c08e643eb450981e/README.md) | **取節拍有用。** [第 27 鏡三次拍點](#gem-x-能找對拍點嗎)全抓到，開合幅度偏小。配合角色的肩寬和 IK 才接近原動作。輸出 BVH 和從影片解出骨架是兩個步驟。 |
 | 西裝反光平坦、襯衫和針織衫看起來一樣 | [NVIDIA SimReady Materials](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/releases/tag/v0.2.0) | **近景有用。** 從 13 款布料選了 Oxford、Wool Fuzzy 和 Cotton White，分給西裝、針織衫與襯衫。採用[原裁片的平面座標](kanpai/blender/anime/casting/quest/motionlab/textiles.py)，讓織紋跟著衣服動。遠景先看實際像素能否分出差別。 |
 | 打招呼、對望、手型生硬 | [Humanoit、Handcraft](#四套開源工具怎麼接進角色) | **特寫有用。** 第 03 鏡用前者控制眼神，後者提供 64 組手勢。空手可以換指形，握杯和拍手仍需量測實際接觸。 |
 | 頭髮成塊、身形偏離設定圖 | [Mesh2Hair、charbaby](#怎麼分辨是哪一項起作用) | **局部有用。** 試拍採用髮絲與輪廓擬合模組。髮根分區、肩線和裁片需要先定好。保留原來的骨長與關節，避免為了貼合單張投影改壞側面。 |
-| 臉部反應太一致 | [Google GNM](#google-gnm-可以幫哪一段) | **有臉部表演參考再試。** 先拆開眉眼和嘴角的左右控制。這版沒有用 GNM 推算身體或臉部。 |
+| 轉腕時變細，或換骨架後雙手對不準 | [Google GNM Body](#google-gnm-可以幫哪一段) | **適合核對骨長和學習分段扭轉。** 片中已有保體積蒙皮和前臂扭轉骨。測試後保留六人的骨長，校正動作時用 IK 固定手掌。 |
+| 臉部反應太一致 | [GNM Head 與 Prediction](#用臉部表演帶動眉眼) | **有表演影片再試。** 先拆開眉眼和嘴角的左右控制。這版尚未用 GNM 驅動臉部。 |
 
 找 NVIDIA 的布料工具時，先看要改哪一層。**布面紋理和反光**選 SimReady Materials。**遊戲裡衣服的變形和碰撞**可評估 [NvCloth](https://github.com/NVIDIAGameWorks/NvCloth)，這部片已有雙層解算器，為了換布紋不需要移植它。[RTXCR Material Library](https://github.com/NVIDIA-RTX/RTXCR-Material-Library) 提供皮膚次表面散射與毛髮著色，[NVlabs/Fabrics](https://github.com/NVlabs/Fabrics) 用於機器人控制。後三者都沒有用在這次試拍。
 
@@ -235,7 +236,23 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 **肩膀先調袖型。** 用肩肘連線當軸，量 18 個姿勢的右袖外側。袖山區域每格最大半徑的平均值從 54.36 降到 49.35 mm，袖窿縫合位置保持不變。這是[這件西裝的試衣紀錄](kanpai/blender/anime/casting/quest/motionlab/fit-check.json)。換人時依該角色的肩寬和上臂重算，避免把固定的縮小量套到所有人。
 
-**拍手先調哪隻手主動。** 第 27 鏡的主角在拍合前 4 格，右腕平均移動 92.15 mm，左腕移動 44.38 mm。左右手分別負責主拍與承接，再加上讓位、回彈和手指的時間差。這段[拍手控制](kanpai/blender/anime/casting/quest/motionlab/applause.py)沒有使用 GEM-X。五鏡共檢查 3,223 個角色影格，左右手外露網格和各自的自交檢查均無命中。181 次完整拍合的最近距離估計上界落在 0.47 至 0.68 mm。動作的節奏仍需看片判斷。可查[逐次拍合紀錄](kanpai/blender/anime/casting/quest/motionlab/clap-check.json)、[桌面與鄰座檢查](kanpai/blender/anime/casting/quest/motionlab/service-check.json)及[重做方法](kanpai/blender/anime/casting/quest/motionlab/README.md)。
+**拍手先調哪隻手主動。** 第 27 鏡的主角在拍合前 4 格，右腕平均移動 64.15 mm，左腕移動 32.60 mm。左右手分別負責主拍與承接，再加上讓位、回彈和手指的時間差。這段[拍手控制](kanpai/blender/anime/casting/quest/motionlab/applause.py)沒有使用 GEM-X。五鏡共檢查 3,223 個角色影格，左右手外露網格和各自的自交檢查均無命中。181 次完整拍合的最近距離估計上界落在 0.51 至 0.68 mm。可查[逐次拍合紀錄](kanpai/blender/anime/casting/quest/motionlab/clap-check.json)、[桌面與鄰座檢查](kanpai/blender/anime/casting/quest/motionlab/service-check.json)及[重做方法](kanpai/blender/anime/casting/quest/motionlab/README.md)。
+
+**已有音樂可以先對拍。** 在第 27 鏡的原曲中，主要脈動約每 0.58 秒一次。把主角的 11 次拍合移到選定的音樂起音，快拍時縮短揮手距離，其他四人的節奏不動。相對於先前自由拍手的試演，拍合格距最近起音的平均時間差從 80 降到 10 毫秒，手腕單格最大位移從 41.98 降到 32.63 mm。這是[用同一段音樂選拍點並核對的結果](kanpai/blender/anime/casting/quest/motionlab/beat-check.json)，用來查剪輯同步。動作是否自然仍要看回放。
+
+### GEM-X 能找對拍點嗎
+
+**可以先用它標節拍。** 取原版第 27 鏡第 121 至 160 格，從成片回推中間壽星的動作。2D 偵測和原始 3D 推算都找到第 130、141、152 格的腕距低點。問題出在幅度。原骨架這三格的腕距約 72 mm，模型只給出 37、40、37 mm。
+
+| 同一段 40 格，25 fps | GEM-X 套入角色骨長 | 再修鎖骨與手臂 IK |
+|---|---:|---:|
+| 雙腕間距的平均絕對誤差 | 81.50 mm | 11.59 mm |
+| 對齊兩肩中點後，左右腕平均位置誤差 | 50.79 mm | 27.18 mm |
+| 三次腕距低點相對原版 | 同格、同格、同格 | 慢 1 格、同格、慢 1 格 |
+
+[這次的 IK 校正](kanpai/blender/anime/casting/quest/motionlab/wrist_ik.py)把鎖骨相對胸腔的轉角減半，利用角色的肩寬估算距離，再用 2D 手腕位置和模型的深度解兩節手臂。修正後的開合幅度更接近原片。實作時保留 2D 拍點，檢查 3D 動作，再用掌面和手指網格確認接觸。
+
+**合掌時要看拇指。** 用全身模型的 2D 指尖與原版指骨末端投影比較。雙腕相距超過 20 公分的 20 格，左右拇指末端平均偏差為 12.36 像素。相距小於 10 公分的 9 格，偏差升至 32.86 像素。這是已知相機參數的合成畫面，IK 也在同一段上調整。真人、別的鏡位與獨立手部模型要另測。可參考[還原步驟](kanpai/blender/anime/casting/quest/motionlab/README.md#用畫面回推骨架)與[計分方式](kanpai/blender/anime/casting/quest/motionlab/clap_score.py)。
 
 ### 走路的改善來自哪裡
 
@@ -258,8 +275,10 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 ### 商用時要分開核對的授權
 
+- **Google GNM**　[程式](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/LICENSE)和這次量測用的 [Body v4 模型](https://huggingface.co/google/gnm-v4/tree/8d61589a34a9d2edbaf29a36bf280421f3aab632)採 Apache 2.0。可商用。若隨工具重新散布原始碼、修改版或模型，依授權附上條款、保留適用聲明、標明修改。本專案只附量測程式和結果。
 - **MotionBricks**　[程式採 Apache 2.0，SOMA 權重適用 NVIDIA Open Model Agreement](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/docs/soma_model.md#license-and-terms-of-use)。官方列出的 [Bones 衍生 BVH 和 CSV 範例](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/assets/motions/README.md)限內部評估，商用流程排除這批動作及其衍生內容。[CMU 動捕使用說明](https://github.com/una-dinosauria/cmu-mocap/blob/09a07f54f3bbb58797325f009282d0b2048a2871/READMEFIRST.txt#L169-L183)和 Ultraleap 的聲明隨 BVH 包保留。
-- **RGB MoCap 與 GEM-X**　[RGB MoCap 程式為 MIT](https://github.com/toyxyz/toyxyz_RGBMocap/blob/02d07f104cec54d2896d242fb2f6acb262263ecd/LICENSE)。各後端另有條款。GEM-X 的預設程式為 Apache 2.0，另查[第三方模組清單](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df171deff4f293c08e643eb450981e/ATTRIBUTIONS.md)。[這次採用的 NVIDIA 權重](https://huggingface.co/nvidia/GEM-X/tree/b111f2dcf3ebcf57965fd53499cb645dfa5ba25c)適用 [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/)。只取單人身體所需元件，手動指定裁切區域。新增偵測、分割、手部或攝影機模型時，先逐項核對權重和用途。
+- **RGB MoCap 與 GEM-X**　[RGB MoCap 程式為 MIT](https://github.com/toyxyz/toyxyz_RGBMocap/blob/02d07f104cec54d2896d242fb2f6acb262263ecd/LICENSE)。各後端另有條款。GEM-X 的預設程式為 Apache 2.0，另查[第三方模組清單](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df171deff4f293c08e643eb450981e/ATTRIBUTIONS.md)。[這次採用的 NVIDIA 權重](https://huggingface.co/nvidia/GEM-X/tree/b111f2dcf3ebcf57965fd53499cb645dfa5ba25c)適用 [模型卡列明的 NVIDIA Open Model License Agreement](https://huggingface.co/nvidia/GEM-X/blob/b111f2dcf3ebcf57965fd53499cb645dfa5ba25c/README.md)。官方標為可商用。倉庫的 Apache 2.0 原始碼授權不涵蓋這些權重。只取單人身體所需元件，手動指定裁切區域。新增偵測、分割、手部或攝影機模型時，先逐項核對權重和用途。
+- **骨架和手部權重**　這次用到的 [SOMA-X 中立骨架](https://huggingface.co/nvidia/SOMA-X/blob/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_neutral.npz)採 [Apache 2.0](https://huggingface.co/nvidia/SOMA-X/blob/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/LICENSE)。GEM-X 另有手部流程，須另外取得 [EgoHand v1 權重](https://huggingface.co/nvidia/EgoHand-v1/tree/a153616c5192e6a8b09dbd302f682093080c5b83)，適用 OpenMDW 1.1。這次量的是全身流程提供的指尖。
 - **SimReady Materials**　[官方說明](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/blob/v0.2.0/README.md#license)明列材質和貼圖使用 [MIT-0](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/blob/v0.2.0/LICENSE.md)，可商用、改作、散布且無強制署名。保留來源和版本方便重製。
 
 發行前另查角色、真人表演、歌詞、作詞作曲、錄音和歌聲的授權範圍。散布渲染影片、提供可編輯角色包、將模型權重包進產品，三者要分別評估。
@@ -280,22 +299,40 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 ### Google GNM 可以幫哪一段
 
-[GNM Head](https://github.com/google/GNM/blob/main/gnm/shape/README.md#model-parameters)把頭型、表情和頭眼關節分開。[GNM Prediction](https://github.com/google/GNM/blob/main/gnm/prediction/README.md#pipeline-overview)能從照片或單機位影片估計這些資料。Google 以 Apache 2.0 發布程式和模型。以下是建議的測試方法。本版影片沒有使用 GNM。
+**建新角色時值得研究，現有六人保留原骨架。** Google 在 2026 年 12 月 21 日公布 [GNM Body 預覽版](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/shape/README_BODY.md)。它將全身、臉和手接在一起，用 64 個控制關節和 24 個輔助關節分攤四肢扭轉。有現成模型，可在 CPU 上用 NumPy 試，不需要自己收集訓練資料。初版沒有經訓練的姿勢修形，極端彎曲仍可能塌陷或自交。它不會生成走路節奏、決定手掌接觸位置或計算袖子的皺摺。
+
+[![主角左手腕同角度四種蒙皮的截面圖](kanpai/blender/anime/casting/quest/motionlab/kanpai-wrist.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-wrist.jpg)
+
+下載[六人手腕與骨長對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-wrist.html)，用瀏覽器開啟後選角色、左右手和切面。虛線是轉動前，實線是轉動後。先看第 27 鏡主角第 220 格，左前臂在 11 次拍合中轉得最多，約 70.3°。
+
+| 用同一個角度和手掌終點驗證 | 腕關節中心的截面積保留率 |
+|---|---:|
+| GNM 自己的網格，關閉輔助骨 → 開啟輔助骨 | 67.56% → 97.75% |
+| 《乾杯》六人平均，線性蒙皮，只轉手腕 → 前臂分攤 | 65.69% → 92.42% |
+| 《乾杯》六人平均，保體積蒙皮，只轉手腕 → 前臂分攤 | 95.20% → 99.05% |
+
+這是[分開測兩套網格](kanpai/blender/anime/casting/quest/motionlab/README.md#量骨長和手腕截面)的結果，應橫向看同一列。GNM 的輔助骨減緩腕部變細，但前臂中段的截面也會稍縮。片中已用 [Blender 保體積蒙皮](kanpai/blender/anime/casting/actor.py)，[手臂求解器](kanpai/blender/anime/casting/quest/players.py)將前臂近端、遠端與手部依序轉到總角度的 29%、88%、100%。腕部測量無法判定肩線和袖子的狀況。
+
+**直接換骨長會破壞拍手接觸。** 主角上臂長 225.5 mm，將 GNM 平均模型縮放到主角身高後，上臂約 274.0 mm。固定雙肩位置和手臂方向，只換上下臂骨長，主角 11 次拍合的單隻腕心平均移位 44.59 mm，左右腕間距平均改變 11.03 mm。做動作轉移時先保留[六人的設定比例](kanpai/blender/anime/casting/sizing.py)，再重解肘點、手掌和手指。可查[逐人骨長](kanpai/blender/anime/casting/quest/motionlab/gnm-arms.json)和[六人的截面量測](kanpai/blender/anime/casting/quest/motionlab/kanpai-twist.json)。
+
+#### 用臉部表演帶動眉眼
+
+[GNM Head](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/shape/README_HEAD.md#model-parameters)把頭型、表情和頭眼關節分開。[GNM Prediction](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/prediction/README.md#pipeline-overview)能從照片或單機位臉部影片估計這些資料。Head 和 Body 共用 383 維表情，兩套身分參數不能直接互換。以下是尚待實拍的臉部測試。
 
 **先保留兩個角色的長相，只換表演。** 目前的[臉部控制器](kanpai/blender/anime/casting/face.py)有十個主要輸入，演出再加上[抿唇](kanpai/blender/anime/casting/performer.py)。閉眼和臉頰左右略有時差，但多半由同一條曲線算出。參考[雙人試片的表情對照](kanpai/blender/anime/casting/study/exchange.jpg)，用第 55 格的忍笑和第 68 格的張嘴大笑來測，最容易看出眼周、嘴角和臉頰有沒有互相呼應。
 
 例如[第 68 格](kanpai/blender/anime/casting/study/exchange.jpg)，依[原始曲線](kanpai/blender/anime/casting/study/duet.py)和[五秒版取樣時間](kanpai/blender/anime/casting/study/five.py)，短髮和馬尾的 `smile` 都約為 0.95，`blink` 各約為 0.02 與 0.80。差異本身可以是表演選擇。問題在於同一角色的左右眼無法獨立指定閉合時刻，嘴角高低和眉毛高低還共用 `asym`。若想做「一邊嘴角先揚，眉毛不跟著動」，需要先把這兩個控制拆開。
 
 1. 分別錄下兩位經同意的表演者，先拍中性臉，再做對望、忍笑、笑出聲和收笑。每段影片只追蹤一張臉。用同一組身分參數擬合整段，匯出逐格表情、頭和眼球旋轉。單有歌曲無法還原這些反應。
-2. 用 [OpenXR 轉換器](https://github.com/google/GNM/blob/main/gnm/shape/conversion/README.md)把 383 維表情轉成 68 個控制值，先拆出左右眼瞼、眉、臉頰和嘴角的獨立形狀鍵。每個角色分開校正中性位置和最大幅度。保留原本大眼睛、臉型和嘴寬，試拍後修正眼皮閉合與唇齒接觸。
-3. **另接眼球方向。** [模型卡](https://github.com/google/GNM/blob/main/gnm/shape/conversion/models/cards/v4/openxr_expression_mapper.md#limitations--ethical-considerations)說明原始對映器的八個 `eyes_look_*` 都輸出零。傳入[兩側眼球關節旋轉](https://github.com/google/GNM/blob/main/gnm/shape/conversion/README.md#eye-look-parameters-from-eye-rotations)，或在 Blender 用對方的雙眼中心當目標。先調整胸、頸與頭部朝向，再讓眼睛補足餘角。[第 36 格](kanpai/blender/anime/casting/study/staging.json)兩人的視線控制方向距離彼此眼睛約 51°、54°，走位也會影響對視。
+2. 用 [OpenXR 轉換器](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/shape/conversion/README.md)把 383 維表情轉成 68 個控制值，先拆出左右眼瞼、眉、臉頰和嘴角的獨立形狀鍵。每個角色分開校正中性位置和最大幅度。保留原本大眼睛、臉型和嘴寬，試拍後修正眼皮閉合與唇齒接觸。
+3. **另接眼球方向。** [模型卡](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/shape/conversion/models/cards/v4/openxr_expression_mapper.md#limitations--ethical-considerations)說明原始對映器的八個 `eyes_look_*` 都輸出零。傳入[兩側眼球關節旋轉](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/shape/conversion/README.md#eye-look-parameters-from-eye-rotations)，或在 Blender 用對方的雙眼中心當目標。先調整胸、頸與頭部朝向，再讓眼睛補足餘角。[第 36 格](kanpai/blender/anime/casting/study/staging.json)兩人的視線控制方向距離彼此眼睛約 51°、54°，走位也會影響對視。
 4. 兩版共用相同鏡頭、燈光、身體動作和時間軸，逐格比較視線、眼白、笑容起落和嘴唇能否閉合。唱歌時沿用[音節標記](kanpai/blender/anime/voice.py)校對雙唇音，必要時補拍跟唱。若輪廓在中性表情下就不對，回到基礎網格修正，再綁表情。
 
 GNM 的人體統計資料適合用來檢查眼窩、側臉和嘴部的空間關係。對誇張的卡通比例，官方未提供一鍵重建原畫造型的保證。身體 IK、頭髮、服裝、場景和 Cycles 拍攝仍沿用本專案的流程。
 
 ### 走路像木偶，先檢查哪裡
 
-GNM 能補上走路時的表情和視線。要改善腳步，可從雪夜河岸的 [145 格鞋底檢查](kanpai/blender/anime/casting/study/stride.json)開始。這段取 [CMU 02_01](kanpai/blender/anime/mocap/clips.json) 的一個步態週期，重複取樣來帶動骨盆、胸肩和手臂。[腿部 IK](kanpai/blender/anime/casting/blocking.py)沿用場景安排的腳步位置，所以用了動捕仍可能顯得機械。
+GNM Body 可以檢查腿長和關節旋轉，落腳位置和節奏要另外設計。可從雪夜河岸的 [145 格鞋底檢查](kanpai/blender/anime/casting/study/stride.json)開始。這段取 [CMU 02_01](kanpai/blender/anime/mocap/clips.json) 的一個步態週期，重複取樣來帶動骨盆、胸肩和手臂。[腿部 IK](kanpai/blender/anime/casting/blocking.py)沿用場景安排的腳步位置，所以用了動捕仍可能顯得機械。
 
 | 檢查項目 | 本版觀察到的現象 | 下一輪可以怎麼試 |
 | --- | --- | --- |

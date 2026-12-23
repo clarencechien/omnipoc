@@ -1,0 +1,35 @@
+{
+  "source_sha256": "7ba470470b5b1d34902a6ad862a87ea25e2cee91747ff86a71d33ac8b92c8c71",
+  "lyrics_sha256": "58351e579a0ac8e1b882a439aae27ecd8afd551111781501d84dff3f93bc051e",
+  "ass_sha256": "1ac2f4cad13c192ee33591ba800e10bc4439a1fad29dbf900b3de8d1a67649a6",
+  "sha256": "6a1826a92dccecf593797a6ae3a3c21d888ae2205bda07ac7ba7377dedfc5b51",
+  "bytes": 49203522,
+  "frames": 4940,
+  "fps": 25,
+  "chapters": 36,
+  "cues": 57,
+  "subtitle_streams": 0,
+  "languages": [
+    "ja",
+    "zh-Hant"
+  ],
+  "mode": "burned-in",
+  "soundtrack": "SHA256=d897fe2e341536db7b50f7514239289b295128476988c21606a0f259edf199cb",
+  "lyric_frames": 3545,
+  "pixel_checks": {
+    "cue_frames": 171,
+    "gap_frames": 106,
+    "checked": [
+      "first",
+      "middle",
+      "last",
+      "adjacent pauses"
+    ],
+    "worst_mean_absolute_luma_error_in_pauses": 3.419,
+    "worst_mean_luma_error_over_contrast": {
+      "JP": 0.06379,
+      "TC": 0.05246
+    }
+  },
+  "encoding": "1710 kb/s target"
+}

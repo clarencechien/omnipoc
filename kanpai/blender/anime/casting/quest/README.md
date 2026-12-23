@@ -1,6 +1,10 @@
 # 乾杯クエスト ｜ 全曲 3D 製作
 
-[**下載全曲，日文與正體中文歌詞已燒入畫面 · 49.2 MB**](kanpai-quest-3d-lyrics.mp4) · [可切換字幕版 · 47.3 MB](kanpai-quest-3d-small.mp4) · [高畫質母版 · 147.5 MB](kanpai-quest-3d.mp4)
+[**三鏡更新版全曲，日文與正體中文燒字 · 49.2 MB**](motionlab/kanpai-performance-mv.mp4) · [只看新拍的 19.12 秒](motionlab/kanpai-performance-cut.mp4) · [原版與新版同步對照](motionlab/kanpai-performance-sync.mp4)
+
+這版重拍第 23 鏡河岸提包、第 27 鏡生日拍手與第 30a 鏡五人離店，保留原曲和其餘 33 鏡。從影片檔案頁選 **Download raw file** 下載。可查[更新內容與全曲時間](motionlab/README.md#三鏡更新版)。
+
+[**原版全曲，日文與正體中文歌詞已燒入畫面 · 49.2 MB**](kanpai-quest-3d-lyrics.mp4) · [可切換字幕版 · 47.3 MB](kanpai-quest-3d-small.mp4) · [高畫質母版 · 147.5 MB](kanpai-quest-3d.mp4)
 
 [![乾杯クエスト，從黃昏的橫丁到雪夜歸途](cover.jpg)](kanpai-quest-3d-lyrics.mp4)
 

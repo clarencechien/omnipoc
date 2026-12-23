@@ -1,0 +1,108 @@
+{
+  "frames": 478,
+  "fps": 25,
+  "timeline": [
+    {
+      "shot": "23",
+      "name": "\u6cb3\u5cb8",
+      "change": "\u63d0\u5305\u8207\u6536\u6b65",
+      "points": [
+        [
+          30,
+          "\u80a9\u7dda"
+        ],
+        [
+          71,
+          "\u64fa\u81c2"
+        ],
+        [
+          96,
+          "\u505c\u6b65\u69cb\u5716"
+        ]
+      ],
+      "first": 0,
+      "frames": 116,
+      "source": 3051,
+      "claps": []
+    },
+    {
+      "shot": "27",
+      "name": "\u751f\u65e5",
+      "change": "\u8896\u5c71\u8207\u62cd\u624b",
+      "points": [
+        [
+          63,
+          "\u5169\u4eba\u62cd\u624b"
+        ],
+        [
+          125,
+          "\u4e3b\u89d2\u62cd\u5408"
+        ],
+        [
+          185,
+          "\u56de\u5f48"
+        ]
+      ],
+      "first": 116,
+      "frames": 290,
+      "source": 3632,
+      "claps": [
+        125,
+        132,
+        147,
+        154,
+        161,
+        176,
+        190,
+        198,
+        205,
+        220,
+        234
+      ]
+    },
+    {
+      "shot": "30a",
+      "name": "\u96e2\u5e97",
+      "change": "\u8173\u6b65\u8207\u64fa\u81c2",
+      "points": [
+        [
+          13,
+          "\u6b65\u5e45"
+        ],
+        [
+          40,
+          "\u63ee\u5225"
+        ],
+        [
+          63,
+          "\u624b\u8207\u8863\u896c"
+        ]
+      ],
+      "first": 406,
+      "frames": 72,
+      "source": 4635,
+      "claps": []
+    }
+  ],
+  "master": "2131ed7fa24009896c54ebae19ee1738a862517af779b008b2e1a868828356dc",
+  "inserts": {
+    "23": "516c59f0ba992d64bb16cd7b93b607316b3df94e82544cb8f4d064b75e67a485",
+    "27": "ab93bbf011baf5ad1eae85cefb06034d342e65f45e807819663927224a556767",
+    "30a": "0dbeac2246dc48bc8fb9138e56a129d022a55ea6bc8c08b948e859e910c02ca7"
+  },
+  "y_offsets": [
+    64,
+    848
+  ],
+  "size": [
+    1280,
+    720
+  ],
+  "min_luma_psnr_db": [
+    40.11,
+    40.31
+  ],
+  "audio": "SHA256=03ae4384ab81a46b106d2e65e51011e98cb02c5edb43b84035bdc2b03a7e1d61",
+  "sha256": "4d88065d9fb949a4da0c9dde63d05fdc50861ad5d444b5e3701731918a787bd7",
+  "bytes": 36916720
+}

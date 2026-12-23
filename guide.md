@@ -1,5 +1,11 @@
 # 乾杯クエスト｜從一隻手到六位角色的 3D 動畫製作指南
 
+[**三鏡更新版全曲，日文與正體中文燒字**](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance-mv.mp4) · [試看片段，19.12 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance-cut.mp4) · [原版和試拍同步對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance-sync.mp4)
+
+[![第 23 鏡河岸、第 27 鏡生日和第 30a 鏡離店](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance-cut.mp4)
+
+**這輪重拍了 478 格。** 在全曲 2:02.04 看提包與收步，2:25.28 看壽星與同事拍手，3:05.40 看五人走進雪夜。想分辨動作、衣服和取景各改了什麼，先看[試拍與驗證紀錄](kanpai/blender/anime/casting/quest/motionlab/README.md#三鏡更新版)。臉部回推是另外的量測，片中保留演員原來的臉型。
+
 **從 Stitch 到 Casting，最大的改變是讓每個人的體型、關節、手的接觸位置和衣服，都從同一份角色尺寸開始。** 前版已經有真人動捕、IK 和兩層衣服。把同一把杯子放在同一張桌上，短臂和長臂角色要各自決定肩膀往前多少、肘往哪裡彎、杯把離掌心多遠。等比例縮小人物很容易讓手碰不到杯子。
 
 **Casting 的第二輪修改集中在笑起來的臉。** 圓潤感主要來自臉頰往前、往上托住下眼瞼，下顎仍往下巴收。讓視線先移動，頭再轉，兩側的嘴角也稍微錯開。看[同一個角度、同一組燈的三欄對照](kanpai/blender/anime/casting/smiles.jpg)，左邊是設定，中間是前版，右邊是改完的模型。
@@ -30,7 +36,8 @@
 
 | 想看什麼 | 影片 | 看片時留意 |
 | --- | --- | --- |
-| 最新全曲 3D | [Quest，3 分 17.60 秒](kanpai/blender/anime/casting/quest/kanpai-quest-3d-small.mp4) · [母版](kanpai/blender/anime/casting/quest/kanpai-quest-3d.mp4) | 36 鏡全動畫。先看[圖像分鏡與成片對照](kanpai/blender/anime/casting/quest/comparison.jpg)，再下載[逐格對照頁](kanpai/blender/anime/casting/quest/screening.html)和影片，一起放在同一個資料夾 |
+| 三鏡更新版 | [雙語全曲](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance-mv.mp4) · [同步對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance-sync.mp4) | 河岸提包與停步、生日拍手、離店時的擺臂。上欄是原版，下欄是試拍 |
+| 原版全曲 3D | [Quest，3 分 17.60 秒](kanpai/blender/anime/casting/quest/kanpai-quest-3d-small.mp4) · [母版](kanpai/blender/anime/casting/quest/kanpai-quest-3d.mp4) | 36 鏡全動畫。先看[圖像分鏡與成片對照](kanpai/blender/anime/casting/quest/comparison.jpg)，再下載[逐格對照頁](kanpai/blender/anime/casting/quest/screening.html)和影片，一起放在同一個資料夾 |
 | 四套角色工具的效果 | [雙人招手，4.08 秒](kanpai/blender/anime/casting/quest/lab/welcome.mp4) · [近景剪輯版全曲](kanpai/blender/anime/casting/quest/lab/kanpai-quest-3d-alt-small.mp4) | 全曲從 00:15.56 看第 03 鏡。對照[八個姿勢](kanpai/blender/anime/casting/quest/lab/timing.jpg)和[四套工具的接法](#四套開源工具怎麼接進角色) |
 | 先看四段演出 | [Casting 四段，20.92 秒](kanpai/blender/anime/casting/four.mp4) · [16 個鏡位](kanpai/blender/anime/casting/cuts.jpg) | 看碰杯、敲鍵、舉杯和河岸步態。[把六位演員和設定並排](kanpai/blender/anime/casting/on-film.jpg) |
 | 前版四段加圖像分鏡 | [Casting MV，3 分 17.6 秒](kanpai/blender/anime/casting/mv.mp4) | 四段原生 720p 動畫和 32 段圖像分鏡。日文與繁中字幕可開關 |

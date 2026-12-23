@@ -6,6 +6,32 @@
 
 [臉部控制與影像回推，12.16 秒](kanpai-face-readback.mp4) · [臉部測試方法](#用-gnm-量眼瞼和嘴唇)
 
+## 三鏡更新版
+
+[**下載雙語全曲，3 分 17.60 秒 · 49.2 MB**](kanpai-performance-mv.mp4) · [三鏡合剪，19.12 秒](kanpai-performance-cut.mp4) · [上下同步對照](kanpai-performance-sync.mp4)
+
+[![河岸提包、壽星拍手、雪夜離店](kanpai-performance.jpg)](kanpai-performance-cut.mp4)
+
+| 鏡頭 | 全曲起點 | 短片起點 | 格數 | 試拍採用的修改 |
+|---|---:|---:|---:|---|
+| 23 河岸 | 2:02.04 | 0:00.00 | 116 | 混合步態、提包握點、停步與髮頂留白。第 71 格看空手擺臂 |
+| 27 生日 | 2:25.28 | 0:04.64 | 290 | 重排主角 11 次拍合，右手主拍、左手承接。第 125 格看第一次接觸 |
+| 30a 離店 | 3:05.40 | 0:16.24 | 72 | 五人以足部 IK 配合上半身插補，保留揮手。第 63 格主角左手讓開西裝前片 |
+
+表格的時間單位是分、秒與百分之一秒。這三鏡用 Cycles 在 CPU 上以 1280 × 720、25 fps 輸出，三鏡各為 18、19、20 次取樣。三鏡都套用了袖山處理與 SimReady 材質。臉部特徵點、GEM-X 和 GNM 骨長試驗供量測使用，沒有用推算值覆蓋正片中的臉或雙手。
+
+**怎麼比對。** 上下對照版共用同一段原曲，兩排各保留 1280 × 720，刻意不放歌詞以免遮到手和提包。試拍同時改動好幾項，想單看材質可看[四組同姿勢對照](kanpai-fabric.png)。三鏡合剪保留四段雙語歌詞，三段音樂各自取自原曲並在切點短暫淡入淡出。第 30a 鏡從最後一句歌詞結束處進入尾奏。
+
+**全曲怎麼驗。** 換鏡後、燒字前逐格核對解碼雜湊，其他 33 鏡的 4,462 格和原母片相同。整首原曲保留原 AAC 音軌與 36 個章節。重新壓製雙語版後，對 57 段歌詞逐句驗開頭、中間、末尾，另查 106 個相鄰空檔，共 277 格。壓製完成的影像會因燒字和重新編碼而變化。
+
+[三鏡剪輯紀錄](kanpai-performance-cut.json) · [同步對照紀錄](kanpai-performance-sync.json) · [換鏡母片紀錄](kanpai-performance-source.json) · [雙語全曲驗證](kanpai-performance-mv.json)
+
+從 GitHub 下載時用 **Download raw file**。想逐格拖曳分界線時，取回同步對照 MP4 和同名 JSON，在此目錄執行下列指令。沿用專案的 Python 環境，這一步不需啟動 Blender 或載入動捕模型。也可從[套回分鏡](#套回分鏡)重新算圖。
+
+```bash
+python3 match_cuts.py kanpai-performance-sync.mp4 comparison.html --html
+```
+
 ## 第 27 鏡的右肩
 
 [![同姿勢下的原版、袖山修正、牛津布材質](kanpai-shoulder.jpg)](kanpai-shoulder.jpg)

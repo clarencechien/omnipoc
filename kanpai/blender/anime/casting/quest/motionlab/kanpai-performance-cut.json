@@ -1,0 +1,44 @@
+{
+  "frames": 478,
+  "takes": [
+    "23",
+    "27",
+    "30a"
+  ],
+  "source_frames": {
+    "23": [
+      3051,
+      3167
+    ],
+    "27": [
+      3632,
+      3922
+    ],
+    "30a": [
+      4635,
+      4707
+    ]
+  },
+  "lyrics": "ja, zh-Hant",
+  "windows": [
+    [
+      5,
+      54
+    ],
+    [
+      60,
+      105
+    ],
+    [
+      150,
+      220
+    ],
+    [
+      234,
+      328
+    ]
+  ],
+  "audio": "matching excerpts with short fades",
+  "sha256": "e78d2e4383ffb2084d81a9ba0994731a609cefcd3bdad867f214e256e963c7a2",
+  "bytes": 18774053
+}

@@ -1,0 +1,30 @@
+{
+  "old": "2083c0bfde8c675acd925dfb909f7d8d9b7371b9ef5cfcdd27aaca33b5aefae3",
+  "new": "c53ca1b4256b87418dd14658e54c3d310a179b94b26dbefe047273aebaac549a",
+  "clock": [
+    [
+      10,
+      0,
+      38
+    ],
+    [
+      48,
+      54,
+      48
+    ]
+  ],
+  "crop_filters": [
+    [
+      "scale=1600:900:flags=lanczos,crop=640:572:730:66",
+      "crop=640:572:524:26"
+    ],
+    [
+      "scale=1600:900:flags=lanczos,crop=640:572:180:60",
+      "crop=640:572:68:26"
+    ]
+  ],
+  "fps": 25,
+  "frames": 172,
+  "sha256": "88864bd2994f7e8b39932724559182009eb367abb43e39f4e6af3a556d4cd00f",
+  "bytes": 5347121
+}

@@ -6,6 +6,70 @@
 
 [臉部控制與影像回推，12.16 秒](kanpai-face-readback.mp4) · [臉部測試方法](#用-gnm-量眼瞼和嘴唇)
 
+## 六人表情近景
+
+[**播放居酒屋近景，9.12 秒**](kanpai-xr-closeups.mp4) · [女生上次試拍與新版，半速 6.88 秒](kanpai-xr-compare.mp4) · [兩位女生的三種表情](kanpai-xr-expressions.jpg) · [六人設定稿與棚拍](kanpai-xr-cast.jpg)
+
+[![短髮和馬尾在棚裡的三種表情，點圖播放正片](kanpai-xr-expressions.jpg)](kanpai-xr-closeups.mp4)
+
+六位角色在同一間居酒屋各演一個反應。原生 1280 × 720、25 fps，Cycles 每像素 20 次取樣。228 格全部重新渲染，配樂用原曲 10.80 至 19.92 秒的間奏，這段沒有歌詞。這是第 03 鏡的選角試片，時長超過原鏡，未替換全曲。半速版無聲，只取[上次試拍](../lab/welcome.mp4)和新版都有的動作格，短髮 11 至 48、馬尾 49 至 96。左側舊片固定放大 1.25 倍，讓兩邊臉的大小接近。左右有相同的手勢時間基準，頭部朝向、鏡頭及燈光有調整。
+
+| 片中起點 | 演員 | 動作來源格 | 看哪裡 |
+|---|---|---:|---|
+| 0.00 秒 | 短髮 Bob | 11–58 | 看向門口，短眨後抬手，嘴角先起、下顎再打開 |
+| 1.92 秒 | 馬尾 Pony | 43–96 | 頭跟著視線移動，微笑加深，臉頰跟著托起眼瞼 |
+| 4.08 秒 | 後輩 Junior | 19–48 | 揮手前先眨眼，笑完仍留一點嘴角高度 |
+| 5.28 秒 | 前輩 Senior | 18–47 | 隔著鏡框轉頭，收斂笑容的開口幅度 |
+| 6.48 秒 | 店長 Host | 25–54 | 微微低頭後笑起來，補光避開嘴角的硬影 |
+| 7.68 秒 | 主角 Lead | 16–51 | 低頭、眨眼，再抬眼回應 |
+
+**臉和表演各改了什麼。** [近景頭模](portrait.py)為短髮和馬尾調整眼距、眼裂、虹膜與高光、鼻尖、嘴唇及下顎輪廓。六人都新增左右獨立的閉眼、瞇眼、臉頰、眉頭與眉尾形狀鍵，眼瞼分四段處理閉合與瞇眼的組合。其餘四人保留原本臉型。棚拍是新版頭模搭配舊有定姿，可和[舊版棚拍](../../expression.jpg)看同一個姿勢。短髮的髮尾和馬尾的瀏海仍比設定稿厚，大笑轉頭時鼻尖、臉寬與下巴也還有差距。
+
+[表情設計](xr_acting.py)的六套節奏輸入 GNM OpenXR Head。每人 102 格，共用 21 個 OpenXR 輸入。每格量 68 個標記，產出 15 條[控制曲線](xr-curves.json)，再由[演出程式](reaction.py)把注視目標轉入頭骨座標，調整嘴唇接觸與搖頭時機。只有臉部位移參與校準，GNM 的臉型和模型權重都沒有放入影片或算圖包。這是手排節奏搭配模型求值，與[從影片讀回動作](#用-gnm-量眼瞼和嘴唇)分開。這輪沒用真人臉捕。
+
+**檢查與限制。** [網格紀錄](xr-geometry.json)按拍攝格數逐格檢查，兩眼共 456 次，其中 46 次全閉，眼瞼最大縫隙 0.000030 mm。眼瞼、嘴唇與眼鏡未觸發[檢查程式](inspect_reaction.py)的警告。這是指定邊界和碰撞對的檢測，不能判定像不像設定稿。後期再核對[正片](kanpai-xr-closeups.json)每格解碼後的雜湊、音軌長度及[慢放版](kanpai-xr-compare.json)的來源區間。店長第一輪照明在下巴留下硬影，分開吧台燈和演員補光後，另拍 30 格。成片只使用補光後的版本。看[同一格的燈光差異](kanpai-xr-host-light-proof.jpg)，左邊是初拍，右邊是重拍。
+
+### 重看與重建近景
+
+在本目錄執行。要同時看設定稿、舊版或新版棚拍和片中演出，先透過 Git LFS 取回正片。使用 Python 3.11 以上、NumPy 與 Pillow，[產生器](portrait_review.py)會把素材直接寫入單一離線 HTML。用瀏覽器開啟，選角色、表情或播放這一鏡，左右鍵可逐格看。
+
+```bash
+python3 portrait_review.py . "$HOME/kanpai-xr-review.html"
+python3 -m unittest test_reaction
+```
+
+若要重算，照 [Quest 準備角色動作](../README.md#角色動作與檢查)在獨立工作目錄建立 `$work/motion/11-角色名.npz`，按[上一輪試拍步驟](../lab/README.md#重建)準備女生的身形、髮根和手勢檔。這次在那組指令中指定 `study="$work/lab"`。保留 `Bob` 與 `Pony` 目錄裡的 `field.npz`、`links.npz` 和 `hands/Wave.npz`。準備 [Blender 環境](../../BUILD.md#環境)。使用現有曲線可以跳過下載 GNM。
+
+```bash
+# 選用。依「用 GNM 量眼瞼和嘴唇」準備 gnm、glr 與相依套件，這一步只讀兩份資料。
+PYTHONPATH="$gnm:$work/gnm-deps" python3 xr_acting.py \
+  "$glr/model/gnm_openxr_head.npz" "$glr/head_sparse_68.txt" "$work/curves.json"
+cmp "$work/curves.json" xr-curves.json
+
+# 指定角色和格號試拍。不加 --portrait 時維持原版 03 的行為。
+blender -b --factory-startup -t 4 --python-exit-code 1 -P ../shoot.py -- \
+  "$work" 03 --portrait Bob --frames 34 38 --samples 20
+blender -b --factory-startup -t 4 --python-exit-code 1 -P inspect_reaction.py -- \
+  "$work" "$work/geometry.json"
+
+# 三表情與六人定姿
+blender -b --factory-startup -t 4 --python-exit-code 1 -P portrait_proofs.py -- "$work/studio" 24
+blender -b --factory-startup -t 4 --python-exit-code 1 -P portrait_proofs.py -- "$work/studio" 24 --cast
+python3 ../../proofs.py "$work/studio" "$work/expressions.jpg"
+python3 ../../proofs.py "$work/studio" "$work/cast.jpg" --cast
+```
+
+[遠端算圖](reaction_gpu.py)需要 Modal Python 套件。預設只在本機組包和計算上限，指定 `--render` 才會送出付費工作。六人一人一批，各分兩段傳回。只打包當事人的動作及算圖素材，音樂在本機剪接。以同一輸出目錄的紀錄鎖定累計預留額度，依這次的 L4、4 CPU、11 GiB 配置及時限，六批加店長重拍合計預留 2.5983 美元。七批都已關閉。依各批執行秒數加 16 秒估算，合計約 1.65 美元，含一次重拍。費率和實際帳單以服務商為準。
+
+```bash
+# 本機試組包
+python3 reaction_gpu.py "$work" "$work/parts-xr" Bob
+# 有完整的六人 GPU 分段與收據後，接成正片和比較片。
+# 此次另有 Host-retake。從目前版重算一次的話，店長已使用新版燈光，可省略 --retake Host。
+python3 reaction_cut.py "$work/parts-xr" "$work/kanpai-xr-closeups.mp4" --retake Host
+python3 reaction_cut.py "$work/kanpai-xr-closeups.mp4" "$work/kanpai-xr-compare.mp4" --compare
+```
+
 ## 三鏡更新版
 
 [**下載雙語全曲，3 分 17.60 秒 · 49.2 MB**](kanpai-performance-mv.mp4) · [三鏡合剪，19.12 秒](kanpai-performance-cut.mp4) · [上下同步對照](kanpai-performance-sync.mp4)

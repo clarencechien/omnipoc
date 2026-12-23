@@ -116,7 +116,7 @@ class Actor(Model):
     def art(self, p):
         return np.asarray(p) / self.axes + self.block.ground
 
-    def setup(self, parts=("skin", "clothes", "face", "groom")):
+    def setup(self, parts=("skin", "clothes", "face", "groom"), *, head_type=Head):
         if "skin" in parts:
             self.body()
         if "clothes" in parts:
@@ -127,7 +127,7 @@ class Actor(Model):
             c = self.block
             self.anchor = blank("Head space | " + self.who, loc=self.xyz(c.head))
             attach(self.anchor, self.rig, "Skull")
-            self.head = Head(self.who, self.anchor, c.zoom * c.unit, detail=self.detail)
+            self.head = head_type(self.who, self.anchor, c.zoom * c.unit, detail=self.detail)
             self.ctrl = self.head.setup()
             if "groom" in parts:
                 style(self.head)

@@ -80,14 +80,21 @@ def main():
     a.add_argument('--gpu',action='store_true')
     a.add_argument('--draft',action='store_true')
     a.add_argument('--out',type=Path)
+    a.add_argument('--portrait',choices=['Bob','Pony','Host','Junior','Senior','Lead'])
     args=a.parse_args(sys.argv[sys.argv.index('--')+1:])
     shot=args.shot
-    folder=args.out or args.work/'frames'/shot
+    if args.portrait and shot != '03':
+        a.error('Use the dining setup for a close insert')
+    folder=args.out or (args.work/'portraits'/args.portrait if args.portrait else args.work/'frames'/shot)
     folder.mkdir(parents=True,exist_ok=True)
     frames=args.frames or list(range(1,LENGTH[shot]+1))
     assert frames and all(1<=i<=LENGTH[shot] for i in frames)
     start=time.monotonic()
-    stage=make(shot,args.work,args.draft)
+    if args.portrait:
+        from motionlab.reaction import Reaction
+        stage=Reaction(args.work,args.portrait,args.draft)
+    else:
+        stage=make(shot,args.work,args.draft)
     s=stage.s
     if args.gpu:
         from five import device
@@ -114,6 +121,7 @@ def main():
                      draft=args.draft,device='gpu' if args.gpu else 'cpu',
                      seconds=round(time.monotonic()-t,3),pose=round(sub,3),
                      bytes=dest.stat().st_size,sha256=hashlib.sha256(dest.read_bytes()).hexdigest())
+            if args.portrait:row['portrait']=args.portrait
             if hasattr(stage,'players'):
                 row['hair']=stage.players.contacts
                 if i==frames[0]:

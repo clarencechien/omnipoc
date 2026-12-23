@@ -1,0 +1,64 @@
+"""Reproduce the two three-pose sheets with the same skeleton and the new head."""
+
+import sys
+from pathlib import Path
+
+D = Path(__file__).resolve().parent
+sys.path[:0] = [str(D), str(D.parents[1])]
+import argparse
+from actor import Actor
+from performer import lip_contact
+from portrait import PortraitHead
+from studio import clear, configure, key, shoot, lamp
+from viewer import frames
+
+
+def photograph(folder, who, samples, cast=False):
+    s = clear()
+    configure(s, samples)
+    a = Actor(who, detail=1).setup(head_type=PortraitHead)
+    center = a.xyz(a.block.head)
+    scale = a.scale * a.block.zoom * 1000
+    key(s, center, scale)
+    lamp(
+        s,
+        "Silk",
+        center + [0, -0.56 * scale, 0.13 * scale],
+        center,
+        3.5 * scale**2,
+        0.6 * scale,
+        (1, 0.77, 0.49),
+    )
+    lip_contact(a)
+    folder.mkdir(parents=True, exist_ok=True)
+    poses = ["cast"] if cast else ["soft:0", "open:0", "laugh:-28" if who == "Bob" else "laugh:-27"]
+    for where in poses:
+        frames(s, a, where, 1.0)
+        # Reuse the library's smile poses across head sculpts. Light and
+        # lens remain fixed while the closed pose turns on the neck.
+        ctrl = a.ctrl
+        ctrl["press"] = float(ctrl["jaw"] == 0)
+        for side in ("l", "r"):
+            ctrl["close_" + side] = ctrl["blink"]
+            ctrl["squeeze_" + side] = ctrl["cheek"]
+            ctrl["apple_" + side] = ctrl["cheek"]
+            ctrl["inner_" + side] = 0.06
+            ctrl["outer_" + side] = 0.13
+        ctrl.update_tag()
+        s.frame_set(s.frame_current)
+        dest = folder / (who + "-" + where.replace(":", "-") + ".jpg")
+        shoot(s, dest, 720, 720, quality=98)
+        print("EXPOSED", dest, flush=True)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("folder", type=Path)
+    p.add_argument("samples", type=int)
+    p.add_argument("--cast", action="store_true")
+    args = p.parse_args(sys.argv[sys.argv.index("--") + 1 :])
+    names = ["Bob", "Pony"]
+    if args.cast:
+        names += ["Lead", "Junior", "Senior", "Host"]
+    for name in names:
+        photograph(args.folder, name, args.samples, args.cast)

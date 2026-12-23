@@ -1,0 +1,104 @@
+{
+  "Bob": {
+    "source_frames": [
+      11,
+      58
+    ],
+    "eyes_tested": 96,
+    "eyes_fully_closed": 14,
+    "max_seam_mm": 2.2e-05,
+    "min_open_pupil_clearance_mm": 8.3171,
+    "lip_range_mm": [
+      0.0513,
+      35.4639
+    ],
+    "relaxed_lip_gap_mm": 0.0922,
+    "lid_or_lip_issues": [],
+    "glasses": []
+  },
+  "Pony": {
+    "source_frames": [
+      43,
+      96
+    ],
+    "eyes_tested": 108,
+    "eyes_fully_closed": 12,
+    "max_seam_mm": 2.2e-05,
+    "min_open_pupil_clearance_mm": 6.7182,
+    "lip_range_mm": [
+      0.056,
+      39.0744
+    ],
+    "relaxed_lip_gap_mm": 0.222,
+    "lid_or_lip_issues": [],
+    "glasses": []
+  },
+  "Junior": {
+    "source_frames": [
+      19,
+      48
+    ],
+    "eyes_tested": 60,
+    "eyes_fully_closed": 4,
+    "max_seam_mm": 8e-06,
+    "min_open_pupil_clearance_mm": 8.4165,
+    "lip_range_mm": [
+      0.053,
+      30.9306
+    ],
+    "relaxed_lip_gap_mm": 0.0913,
+    "lid_or_lip_issues": [],
+    "glasses": []
+  },
+  "Senior": {
+    "source_frames": [
+      18,
+      47
+    ],
+    "eyes_tested": 60,
+    "eyes_fully_closed": 6,
+    "max_seam_mm": 3e-05,
+    "min_open_pupil_clearance_mm": 4.8925,
+    "lip_range_mm": [
+      0.0905,
+      27.0514
+    ],
+    "relaxed_lip_gap_mm": 0.1456,
+    "lid_or_lip_issues": [],
+    "glasses": []
+  },
+  "Host": {
+    "source_frames": [
+      25,
+      54
+    ],
+    "eyes_tested": 60,
+    "eyes_fully_closed": 6,
+    "max_seam_mm": 3e-05,
+    "min_open_pupil_clearance_mm": 9.4447,
+    "lip_range_mm": [
+      0.0782,
+      36.9076
+    ],
+    "relaxed_lip_gap_mm": 0.3262,
+    "lid_or_lip_issues": [],
+    "glasses": []
+  },
+  "Lead": {
+    "source_frames": [
+      16,
+      51
+    ],
+    "eyes_tested": 72,
+    "eyes_fully_closed": 4,
+    "max_seam_mm": 8e-06,
+    "min_open_pupil_clearance_mm": 8.287,
+    "lip_range_mm": [
+      0.0592,
+      24.3465
+    ],
+    "relaxed_lip_gap_mm": 0.2405,
+    "lid_or_lip_issues": [],
+    "glasses": []
+  }
+}

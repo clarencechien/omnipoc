@@ -1,10 +1,12 @@
 # 乾杯クエスト｜從一隻手到六位角色的 3D 動畫製作指南
 
+[**六人表情近景與設定稿**](#六人表情近景) · [看 9.12 秒試片](kanpai/blender/anime/casting/quest/motionlab/kanpai-xr-closeups.mp4) · [兩位女生前後版同步慢放](kanpai/blender/anime/casting/quest/motionlab/kanpai-xr-compare.mp4)
+
 [**三鏡更新版全曲，日文與正體中文燒字**](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance-mv.mp4) · [試看片段，19.12 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance-cut.mp4) · [原版和試拍同步對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance-sync.mp4)
 
 [![第 23 鏡河岸、第 27 鏡生日和第 30a 鏡離店](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance-cut.mp4)
 
-**這輪重拍了 478 格。** 在全曲 2:02.04 看提包與收步，2:25.28 看壽星與同事拍手，3:05.40 看五人走進雪夜。想分辨動作、衣服和取景各改了什麼，先看[試拍與驗證紀錄](kanpai/blender/anime/casting/quest/motionlab/README.md#三鏡更新版)。臉部回推是另外的量測，片中保留演員原來的臉型。
+**三鏡更新版重拍了 478 格。** 在全曲 2:02.04 看提包與收步，2:25.28 看壽星與同事拍手，3:05.40 看五人走進雪夜。想分辨動作、衣服和取景各改了什麼，先看[試拍與驗證紀錄](kanpai/blender/anime/casting/quest/motionlab/README.md#三鏡更新版)。臉部回推是另外的量測，片中保留演員原來的臉型。
 
 **從 Stitch 到 Casting，最大的改變是讓每個人的體型、關節、手的接觸位置和衣服，都從同一份角色尺寸開始。** 前版已經有真人動捕、IK 和兩層衣服。把同一把杯子放在同一張桌上，短臂和長臂角色要各自決定肩膀往前多少、肘往哪裡彎、杯把離掌心多遠。等比例縮小人物很容易讓手碰不到杯子。
 
@@ -323,13 +325,28 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 ### 商用時要分開核對的授權
 
-- **Google GNM**　[程式](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/LICENSE)、[GLR Small 程式與權重](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/prediction/models/cards/glr_head_v4_0.md#license)和本次使用的 [Body、Head、OpenXR Head v4 模型](https://huggingface.co/google/gnm-v4/tree/8d61589a34a9d2edbaf29a36bf280421f3aab632)採 Apache 2.0。可商用。若隨工具重新散布原始碼、修改版或模型，依授權附上條款、保留適用聲明、標明修改。本專案只附量測程式和結果。
+- **Google GNM**　[程式](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/LICENSE)、[GLR Small 程式與權重](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/prediction/models/cards/glr_head_v4_0.md#license)和本次使用的 [Body、Head、OpenXR Head v4 模型](https://huggingface.co/google/gnm-v4/tree/8d61589a34a9d2edbaf29a36bf280421f3aab632)採 Apache 2.0。可商用。若隨工具重新散布原始碼、修改版或模型，依授權附上條款、保留適用聲明、標明修改。本專案附量測與表演程式、曲線和驗證結果，沒有附模型權重。
 - **MotionBricks**　[程式採 Apache 2.0，SOMA 權重適用 NVIDIA Open Model Agreement](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/docs/soma_model.md#license-and-terms-of-use)。官方列出的 [Bones 衍生 BVH 和 CSV 範例](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/assets/motions/README.md)限內部評估，商用流程排除這批動作及其衍生內容。[CMU 動捕使用說明](https://github.com/una-dinosauria/cmu-mocap/blob/09a07f54f3bbb58797325f009282d0b2048a2871/READMEFIRST.txt#L169-L183)和 Ultraleap 的聲明隨 BVH 包保留。
 - **RGB MoCap 與 GEM-X**　[RGB MoCap 程式為 MIT](https://github.com/toyxyz/toyxyz_RGBMocap/blob/02d07f104cec54d2896d242fb2f6acb262263ecd/LICENSE)。各後端另有條款。GEM-X 的預設程式為 Apache 2.0，另查[第三方模組清單](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df171deff4f293c08e643eb450981e/ATTRIBUTIONS.md)。[這次採用的 NVIDIA 權重](https://huggingface.co/nvidia/GEM-X/tree/b111f2dcf3ebcf57965fd53499cb645dfa5ba25c)適用 [模型卡列明的 NVIDIA Open Model License Agreement](https://huggingface.co/nvidia/GEM-X/blob/b111f2dcf3ebcf57965fd53499cb645dfa5ba25c/README.md)。官方標為可商用。倉庫的 Apache 2.0 原始碼授權不涵蓋這些權重。只取單人身體所需元件，手動指定裁切區域。新增偵測、分割、手部或攝影機模型時，先逐項核對權重和用途。
 - **骨架和手部權重**　這次用到的 [SOMA-X 中立骨架](https://huggingface.co/nvidia/SOMA-X/blob/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_neutral.npz)採 [Apache 2.0](https://huggingface.co/nvidia/SOMA-X/blob/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/LICENSE)。GEM-X 另有手部流程，須另外取得 [EgoHand v1 權重](https://huggingface.co/nvidia/EgoHand-v1/tree/a153616c5192e6a8b09dbd302f682093080c5b83)，適用 OpenMDW 1.1。這次量的是全身流程提供的指尖。
 - **SimReady Materials**　[官方說明](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/blob/v0.2.0/README.md#license)明列材質和貼圖使用 [MIT-0](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/blob/v0.2.0/LICENSE.md)，可商用、改作、散布且無強制署名。保留來源和版本方便重製。
 
 發行前另查角色、真人表演、歌詞、作詞作曲、錄音和歌聲的授權範圍。散布渲染影片、提供可編輯角色包、將模型權重包進產品，三者要分別評估。
+
+## 六人表情近景
+
+[看居酒屋的六人近景，9.12 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-xr-closeups.mp4) · [女生前後版同步慢放](kanpai/blender/anime/casting/quest/motionlab/kanpai-xr-compare.mp4) · [六人設定與棚拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-xr-cast.jpg) · [製作、重建與檢查](kanpai/blender/anime/casting/quest/motionlab/README.md#六人表情近景)
+
+[![短髮與馬尾的微笑、開口和閉眼笑，每人上排是設定稿，下排是新版 3D](kanpai/blender/anime/casting/quest/motionlab/kanpai-xr-expressions.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-xr-expressions.jpg)
+
+**先分開看長相和演出。** 上圖每位角色的第一排是設定稿，第二排是新頭模在棚內的渲染。和[前版棚拍](kanpai/blender/anime/casting/expression.jpg)對照，先看正面的眼距、鼻尖和嘴角位置，再看大笑時下顎還剩多少厚度。影片中短髮先回頭，眨眼後才笑。馬尾先看向來客，手舉高後才瞇起眼。第 1.92 秒換到馬尾，第 2.72 秒看她笑到閉眼。這是獨立的選角試片，全曲仍使用前版臉部。
+
+1. **依稿修臉。** [近景頭模](kanpai/blender/anime/casting/quest/motionlab/portrait.py)為兩位女生分開調整眼距和眼裂高度，配合眼球曲率調整瞳孔與視線交會。保留下唇到下巴之間的厚度，重塑鼻翼，收斂上唇尖峰。只把虹膜放大，很容易使眼白比例和視線一起跑掉。
+2. **排表演節奏。** [動作曲線](kanpai/blender/anime/casting/quest/motionlab/xr_acting.py)為六個人分別排出注意、微笑、笑開和收笑的時機。用 Google 的 GNM OpenXR Head 實際計算 21 個表情輸入造成的網格變形，從 68 個稀疏標記讀出位移，再用中性臉和單項動作校準到角色。笑的強度、先動哪邊和何時眨眼都由動畫設計決定。這次沒有真人臉捕或重新訓練模型。
+3. **對著角色骨架接回去。** 六人都有左右分開的眼瞼、瞇眼、臉頰、眉頭和眉尾控制。標記沒有直接量到蘋果肌，這部分用設計好的臉頰動作混合下眼瞼位移。兩側嘴角先求平均和落差，再驅動微笑與偏移。[眼神](kanpai/blender/anime/casting/quest/motionlab/reaction.py)由對方位置和轉頭後的頭骨方向另算。檢查閉眼的形狀時，睫毛、眼線和眼瞼邊緣都要跟著動。
+4. **換到真實鏡位再驗收。** [逐格網格檢查](kanpai/blender/anime/casting/quest/motionlab/xr-geometry.json)量眼瞼閉合、眼球中心露出範圍、嘴唇和眼鏡的接觸。還要看實際渲染。店長在棚拍沒有問題，到了吧台，燈在嘴角下方投出一塊硬影。把環境燈限制在場景，再用較寬的面光照演員，重拍他這一鏡。看[店長補光前後的同格對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-xr-host-light-proof.jpg)。
+
+棚拍仍看得出短髮瀏海較厚，馬尾的髮束也比較整齊，轉頭時鼻尖與下巴的輪廓和圖稿有落差。慢放片用同一個動作格號對齊前後版本。左邊舊片固定放大 1.25 倍，方便對照臉部。視角、轉頭和光線有變，無法把整體差異都歸給表情控制。
 
 ## 讓臉、頭髮和衣服跟上動作
 
@@ -380,13 +397,13 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 這裡數的是影格，連續閉眼五格會計五次。把臉框左右移動 4% 或調整邊長 8%，同一套校正會抓到 36 至 38 格，多報 6 至 9 格。第 03 鏡兩版共用角色與機位，主角的生日鏡沒參與校正。這是本片的動畫檢查，不能推論到所有真人表演。
 
-**怎麼決定要不要改。** 先看曲線在哪裡分開，再逐格回到畫面。短髮同事第 35 格提早報閉眼，第 41 格又提早報睜眼。下顎張開的趨勢容易讀到，但回推控制量的平均絕對誤差仍有 0.09 至 0.13。保留原本的歌詞時間和閉唇動作，別用估計值覆蓋。臉型、眼距和臉頰體積仍要對著設定圖修。這輪沒有換臉，也沒有讓 GNM 控制成片的演員。
+**怎麼決定要不要改。** 先看曲線在哪裡分開，再逐格回到畫面。短髮同事第 35 格提早報閉眼，第 41 格又提早報睜眼。下顎張開的趨勢容易讀到，但回推控制量的平均絕對誤差仍有 0.09 至 0.13。保留原本的歌詞時間和閉唇動作，別用估計值覆蓋。臉型、眼距和臉頰體積仍要對著設定圖修。這組回推實驗只量測既有影片。後續的[六人表情近景](#六人表情近景)另用 GNM OpenXR Head 帶動表情。
 
 #### 用臉部表演帶動眉眼
 
 [GNM Head](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/shape/README_HEAD.md#model-parameters)把頭型、表情和頭眼關節分開。[GNM Prediction](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/prediction/README.md#pipeline-overview)能從照片或單機位臉部影片估計這些資料。Head 和 Body 共用 383 維表情，兩套身分參數不能直接互換。前一節測了從動畫讀回眼口動作。以下的真人表演轉移仍待實拍。
 
-**先保留兩個角色的長相，只換表演。** 目前的[臉部控制器](kanpai/blender/anime/casting/face.py)有十個主要輸入，演出再加上[抿唇](kanpai/blender/anime/casting/performer.py)。閉眼和臉頰左右略有時差，但多半由同一條曲線算出。參考[雙人試片的表情對照](kanpai/blender/anime/casting/study/exchange.jpg)，用第 55 格的忍笑和第 68 格的張嘴大笑來測，最容易看出眼周、嘴角和臉頰有沒有互相呼應。
+**先保留兩個角色的長相，只換表演。** 舊版的[臉部控制器](kanpai/blender/anime/casting/face.py)有十個主要輸入，演出再加上[抿唇](kanpai/blender/anime/casting/performer.py)。閉眼和臉頰左右略有時差，但多半由同一條曲線算出。參考[雙人試片的表情對照](kanpai/blender/anime/casting/study/exchange.jpg)，用第 55 格的忍笑和第 68 格的張嘴大笑來測，最容易看出眼周、嘴角和臉頰有沒有互相呼應。
 
 例如[第 68 格](kanpai/blender/anime/casting/study/exchange.jpg)，依[原始曲線](kanpai/blender/anime/casting/study/duet.py)和[五秒版取樣時間](kanpai/blender/anime/casting/study/five.py)，短髮和馬尾的 `smile` 都約為 0.95，`blink` 各約為 0.02 與 0.80。差異本身可以是表演選擇。問題在於同一角色的左右眼無法獨立指定閉合時刻，嘴角高低和眉毛高低還共用 `asym`。若想做「一邊嘴角先揚，眉毛不跟著動」，需要先把這兩個控制拆開。
 

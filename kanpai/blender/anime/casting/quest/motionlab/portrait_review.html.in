@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>乾杯クエスト ｜ 六人表情試映</title>
+<style>
+:root { color-scheme:dark; background:#1b181b; color:#fff6ed; font:16px/1.55 system-ui,sans-serif }
+* { box-sizing:border-box }
+body { margin:0 auto; max-width:1400px; padding:clamp(14px,4vw,52px) }
+header,nav,section,footer { display:flex; align-items:center; flex-wrap:wrap; gap:8px }
+header,footer { justify-content:space-between }
+header { border-bottom:1px solid #514448; padding-bottom:14px }
+h1 { font-size:clamp(22px,3vw,35px); margin:0 }
+b,.tag { color:#efba88; font-size:14px; letter-spacing:.12em }
+nav { margin:20px 0 0 }
+#poses { display:flex; flex-wrap:wrap; gap:8px }
+button { border:1px solid #665452; border-radius:8px; background:#30292b; color:inherit; padding:8px 16px; font:inherit; cursor:pointer }
+button:hover { border-color:#efba88 }
+button[aria-pressed=true] { background:#efba88; color:#24191b; border-color:#efba88 }
+main { display:grid; grid-template-columns:repeat(3,1fr);gap:12px; margin:22px 0 }
+figure { margin:0; min-width:0 }
+figcaption { color:#f4d9c0; font-weight:600; margin-bottom:8px }
+.tile { position:relative; aspect-ratio:1; overflow:hidden; border-radius:6px; background:#2a2426 }
+canvas,video { width:100%;height:100%; display:block; object-fit:cover }
+video { pointer-events:none }
+section { background:#282224; padding:12px; border-radius:10px }
+input { accent-color:#efba88; flex:1; min-width:110px; cursor:pointer }
+output { font-variant-numeric:tabular-nums; color:#9be2c5 }
+p,footer { color:#d8c7bf;font-size:14px }
+#version { margin-left:auto }
+@media (max-width:760px) {
+ body { font-size:14px }
+ button { padding:7px 11px }
+ #version { margin-left:0 }
+ main { grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0 }
+ figure:last-child { grid-column:span 2 }
+ figure:last-child .tile { aspect-ratio:16/9 }
+ nav { margin-top:13px;gap:6px }
+ input { order:5; flex-basis:100% }
+}
+</style>
+<header><h1>乾杯クエスト　六人試映</h1><b>表情研究　/　25 FPS</b></header>
+<nav id="castMenu" aria-label="選角色"></nav>
+<nav aria-label="選表情"><span id="poses"></span><button id="version" aria-pressed="false">看前版棚拍</button></nav>
+<main>
+  <figure><figcaption>01　設定稿</figcaption><div class="tile"><canvas id="art" width="708" height="708"></canvas></div></figure>
+  <figure><figcaption id="stillTitle">02　新版棚拍</figcaption><div class="tile"><canvas id="studio" width="708" height="708"></canvas></div></figure>
+  <figure><figcaption>03　居酒屋近景</figcaption><div class="tile"><video id="clip" muted playsinline preload="auto" src="film"></video></div></figure>
+</main>
+<section>
+  <button id="play">播放這一鏡</button><button id="slow" aria-pressed="true">半速</button>
+  <input type="range" aria-label="來源格數" id="cursor" step="1" min="1" max="102">
+  <button id="back" aria-label="上一格">−1</button><button id="next" aria-label="下一格">+1</button>
+  <output id="time"></output>
+</section>
+<p>選角色或表情可跳到對應的演出。左右鍵逐格看眼神和嘴角，切換棚拍版本可看同一個姿勢下的變化。影片保留居酒屋燈光與動作，和設定稿的視角有差異。</p>
+<footer><span>設定稿與棚拍固定，播放時只有居酒屋畫面會動。</span><span>Cycles　/　無聲檢視</span></footer>
+<div hidden>
+<img id="cast" src="cast" alt=""><img id="oldCast" src="oldCast" alt="">
+<img id="faces" src="faces" alt=""><img id="oldFaces" src="oldFaces" alt="">
+</div>
+<script>
+const people="ACTORS", el=id=>document.getElementById(id);
+const v=el("clip"), range=el("cursor"), version=el("version"), play=el("play");
+let who=0, pose=1, old=false, rate=.5, running=false;
+function buttons(holder, names, index, set) {
+  holder.replaceChildren(...names.map((name,i)=>{
+    const b=document.createElement("button");
+    b.textContent=name;
+    b.setAttribute("aria-pressed",i===index);
+    b.onclick=()=>set(i);
+    return b;
+  }));
+}
+function portrait() {
+  const person=people[who], faces=pose>0;
+  const col=faces?pose-1:person.index%3, row=faces?who:Math.floor(person.index/3);
+  const side=faces?716:708;
+  const x=(faces?214:221)+col*(side+7), y=(faces?187:207)+row*(faces?1508:1518);
+  const src=faces?"faces":"cast", prior=faces?"oldFaces":"oldCast";
+  function paint(id,file,top) {
+    const c=el(id);
+    if (el(file).naturalWidth) c.getContext("2d").drawImage(el(file),x,top,side,side,0,0,c.width,c.height);
+  }
+  paint("art",src,y);
+  paint("studio",old?prior:src,y+side+7);
+  el("stillTitle").textContent=old?"02　前版棚拍":"02　新版棚拍";
+  version.textContent=old?"看新版棚拍":"看前版棚拍";
+  version.setAttribute("aria-pressed",old);
+}
+function stop() {
+  running=false; v.pause(); play.textContent="播放這一鏡";
+}
+function display(i) {
+  range.value=i; el("time").textContent="第 "+String(i).padStart(3,"0")+" 格";
+}
+function go(i) {
+  const p=people[who];
+  stop(); i=Math.max(p.lo,Math.min(i,p.hi)); display(i);
+  if (v.readyState>=1) v.currentTime=(p.start+i-p.lo+.5)/25;
+}
+function select(actor,k) {
+  who=actor;pose=k;
+  const p=people[who];
+  buttons(el("castMenu"),people.map(a=>a.name),who,i=>select(i,i<2?1:0));
+  buttons(el("poses"),["角色設定","微笑","開口","大笑"].slice(0,p.poses.length),pose,i=>select(who,i));
+  v.style.objectPosition=((p.center-360)/560*100)+"% 50%";
+  range.min=p.lo;range.max=p.hi;
+  portrait();go(p.poses[pose]);
+}
+function tick() {
+  if (!running) return;
+  const p=people[who], i=Math.floor(v.currentTime*25)-p.start+p.lo;
+  if (i>=p.hi || v.ended) { go(p.hi);return; }
+  display(Math.max(p.lo,i)); requestAnimationFrame(tick);
+}
+play.onclick=async()=>{
+  if (running) {go(+range.value);return}
+  const p=people[who];
+  go(p.lo);
+  running=true; play.textContent="暫停";v.playbackRate=rate;
+  try {await v.play();tick()} catch {stop()}
+};
+el("slow").onclick=()=>{
+  rate=rate===.5?1:.5;v.playbackRate=rate;
+  el("slow").setAttribute("aria-pressed",rate===.5);
+};
+version.onclick=()=>{old=!old;portrait()};
+el("back").onclick=()=>go(+range.value-1);
+el("next").onclick=()=>go(+range.value+1);
+range.oninput=()=>go(+range.value);
+document.onkeydown=e=>{
+  if (e.key==="ArrowLeft"||e.key==="ArrowRight") {
+    e.preventDefault(); go(+range.value+(e.key==="ArrowLeft"?-1:1));
+  }
+};
+v.onloadedmetadata=()=>go(people[who].poses[pose]);
+for(const im of document.images) im.onload=portrait;
+select(0,1);
+</script>
+</html>

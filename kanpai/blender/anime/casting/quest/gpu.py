@@ -172,10 +172,17 @@ def assets(shot, work):
     }
 
 
-def pack(shot, work):
+def pack(shot, work, *, portrait=None):
+    files = assets(shot, work)
+    if portrait is not None:
+        if shot != "03":
+            raise ValueError("Close inserts require the dining setup")
+        from motionlab.reaction_gpu import add_assets
+
+        add_assets(files, work, portrait)
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w") as z:
-        for name, p in sorted(assets(shot, work).items()):
+        for name, p in sorted(files.items()):
             if (
                 p.resolve(strict=True) != p
                 or not p.is_file()
@@ -205,7 +212,7 @@ def pack(shot, work):
     return payload
 
 
-def remote(length, checksum, shot, segments, spp, threads):
+def remote(length, checksum, shot, segments, spp, threads, portrait=None):
     import collections, concurrent.futures, hashlib, io, json, os, subprocess, sys, tempfile, time, zipfile
     from pathlib import Path
 
@@ -260,6 +267,8 @@ def remote(length, checksum, shot, segments, spp, threads):
             "--frames",
             *map(str, frames),
         ]
+        if portrait is not None:
+            cmd.extend(["--portrait", portrait, "--out", str(work / "frames" / shot)])
         start = time.monotonic()
 
         def send(lo, hi):
@@ -355,7 +364,8 @@ def read_spend(receipts):
 def submit(a, raw, segments, log):
     entry = "\n\n".join(inspect.getsource(fn) for fn in (protect, send_output, remote))
     sha = hashlib.sha256(raw).hexdigest()
-    entry += f"\nremote({len(raw)},{sha!r},{a.shot!r},{segments!r},{a.samples},{a.cores*2})\n"
+    portrait = getattr(a, "portrait", None)
+    entry += f"\nremote({len(raw)},{sha!r},{a.shot!r},{segments!r},{a.samples},{a.cores*2},{portrait!r})\n"
     pwd = secrets.token_hex(32).encode("ascii")
     todo = list(segments)
 

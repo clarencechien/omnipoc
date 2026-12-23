@@ -6,6 +6,8 @@
 
 **Quest 把同一批演員帶進全曲。** [從四鏡接成全曲](#從四鏡接成全曲)說明換鏡後如何繼續使用角色和動作。想改善眼神、衣服側面、髮束或空手手勢，可直接看[四套開源工具怎麼接進角色](#四套開源工具怎麼接進角色)，裡面有試拍數據和[商用授權範圍](#商用與散布時要留什麼)。
 
+想修肩膀、拍手或走路，先看[哪些工具值得用](#哪些工具值得用)。[日文與正體中文燒字全曲](kanpai/blender/anime/casting/quest/kanpai-quest-3d-lyrics.mp4)保留原版動作，適合拿來對照實驗鏡頭。
+
 第一次做，先從[左手練習](#左手練習)試兩套骨架。想知道為什麼手腕明明到位、手肘還是怪，先看[真人抬手練習](#真人抬手練習)的第 25 格。已有角色的人可以直接看[如何換模型](#換成自己的模型)和[如何接動捕](#接上真人動捕)。
 
 ## 先分清這三版
@@ -207,6 +209,46 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 3. **再解手腕與手肘。** [blocking.py](kanpai/blender/anime/casting/blocking.py) 先決定肩點、腕點和肘方向，再用 [joints.triangle](kanpai/blender/anime/casting/joints.py) 依角色的兩段臂長求肘點。這裡的 Pole 參數是方向向量，Blender 的 Pole Target 則指向場景裡的目標骨。若手完全打直，稍微收回腕點，避免彎曲方向突然翻面。
 4. **最後合手指。** [Ultraleap 範例](kanpai/blender/anime/stitch/recording.py)提供雙手各 15 條局部指節旋轉，共 2.8 秒，六人共用。空手可保留張合，握杯則先對準[杯把](kanpai/blender/anime/casting/grip_fit.py)，再給[各節手指](kanpai/blender/anime/casting/handpose.py)少量動捕變化。打字另量[按鍵行程](kanpai/blender/anime/casting/key_fit.py)。這段資料沒有六人各自的完整動捕。
 5. **烘焙動作。** [performer.py](kanpai/blender/anime/casting/performer.py) 將結果寫回局部骨骼關鍵格。這就是成片和自由擺姿檔的分界。改了擺姿檔不會更新電影。要重拍應更新來源動作或接觸目標，依序重建動作、布料和髮絲。
+
+## 哪些工具值得用
+
+**當前最值得先做的是修袖山和拍手接觸。** 同一幀改一件事，才分得出骨架、布料和表面紋理各自的影響。以下優先順序針對《乾杯》的現有角色和鏡頭。
+
+| 畫面問題 | 工具與用途 | 本片的判斷 |
+|---|---|---|
+| 西裝肩膀和上臂有一圈凸起 | [袖山與袖窿](kanpai/blender/anime/casting/armscye.py)、[蒙皮](kanpai/blender/anime/casting/actor.py)、[雙層布料](kanpai/blender/anime/casting/drape.py) | **先修形狀。** 主角西裝的上臂輪廓由袖片形成。固定第 27 鏡的姿勢，先看只套骨架的袖子，再開布料。若兩者都有凸起，先調袖山輪廓與權重。 |
+| 拍手像兩片板子同時開合 | [原拍手控制](kanpai/blender/anime/casting/quest/celebrate.py)、[手掌網格檢查](kanpai/blender/anime/casting/quest/inspect_applause.py) | **先改表演。** 一手主拍，一手承接。分開控制開度、速度、接觸後讓位及回彈，連手指一起查穿模。對掌時的遮擋會讓單機位動捕漏掉接觸細節。 |
+| 走路擺臂與收步 | [MotionBricks SOMA](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/docs/soma_model.md) | **值得用在上半身插補。** 六段試演的上臂單格最大轉角都比只做動作校正小。小腿的同一個指標反而都略高，著地和停步仍交給腳底約束。 |
+| 從自己的影片取動作 | [RGB MoCap](https://github.com/toyxyz/toyxyz_RGBMocap/blob/02d07f104cec54d2896d242fb2f6acb262263ecd/README.md) 搭配 [GEM-X](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df171deff4f293c08e643eb450981e/README.md) | **有合適的原始影片才值得投入。** 適合先取身體節奏，換上角色骨長後重算肩、肘、手和腳。只把現有瑕疵動畫丟回去，很可能連原來的姿勢問題也留下來。 |
+| 西裝反光平坦、襯衫和針織衫看起來一樣 | [NVIDIA SimReady Materials](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/releases/tag/v0.2.0) | **值得先試特寫。** 下載並核對了 Fabric.zip 的 13 款材質。Oxford 是細織紋，Wool Fuzzy 呈 V 形針織紋，Cotton White 適合做襯衫。織紋與光澤貼圖無法改變袖子的外輪廓。 |
+| 打招呼、對望、手型生硬 | [Humanoit、Handcraft](#四套開源工具怎麼接進角色) | **特寫有用。** 第 03 鏡用前者控制眼神，後者提供 64 組手勢。空手可以換指形，握杯和拍手仍需量測實際接觸。 |
+| 頭髮成塊、身形偏離設定圖 | [Mesh2Hair、charbaby](#怎麼分辨是哪一項起作用) | **局部有用。** 試拍採用髮絲與輪廓擬合模組。髮根分區、肩線和裁片需要先定好。保留原來的骨長與關節，避免為了貼合單張投影改壞側面。 |
+| 臉部反應太一致 | [Google GNM](#google-gnm-可以幫哪一段) | **有臉部表演參考再試。** 先拆開眉眼和嘴角的左右控制。這版沒有用 GNM 推算身體或臉部。 |
+
+### 走路的改善來自哪裡
+
+下載[三欄步態檢視器](kanpai/blender/anime/casting/quest/motionlab/kanpai-walk-rig.html)後以瀏覽器開啟。選第 23 鏡，拖到最後半秒看前後腳，再比較三欄手腕的軌跡。要換自己的模型，可以下載[六段 BVH、提包變換和匯入檢查](kanpai/blender/anime/casting/quest/motionlab/kanpai-walk-bvh.zip)。第 23 鏡一人、第 30a 鏡五人，主角出現兩次，共五個不同角色。
+
+| 第 23 鏡，25 fps | 主版 | 收步、動作濾波及 IK | 再加入 MotionBricks |
+|---|---:|---:|---:|
+| 上臂最大轉角，度／格 | 10.19 | 7.83 | 7.52 |
+| 小腿最大轉角，度／格 | 13.73 | 8.70 | 9.34 |
+
+主角停下時兩腳踝的前後距離從 52.0 公分縮到 12.5 公分。後兩欄的結果相同，這項改善來自重新設計收步。只比較後兩欄，模型使手腕位置平均改變約 3.9 公分。數據描述動作差異，仍需看片判斷節奏、重量感與表演是否合適。其餘角色可查[逐人量測](kanpai/blender/anime/casting/quest/motionlab/assessment.json)。
+
+### 開拍前要準備什麼
+
+- **有骨架和動作片段**　MotionBricks 有預訓練模型。在這次做法中，以 [CMU 02_01](kanpai/blender/anime/mocap/clips.json) 和原分鏡當引導，按 SOMA 的中立關節軸轉成 30 fps。每次給四格起始與四格目標姿勢，生成中段，再回到 25 fps 驗腳底、提包和圍巾。先留一份只做 IK 的版本，才能判斷模型增加了什麼。
+- **只有真人影片**　GEM-X 有預訓練權重。取得表演與影像的商用授權，先拍穩定、完整入鏡的正斜側面，拍手時另留一個能看清兩掌的角度做人工參考。RGB MoCap 的 MIT 程式支援匯出。本次直接用它的 [BVH 模組](https://github.com/toyxyz/toyxyz_RGBMocap/blob/02d07f104cec54d2896d242fb2f6acb262263ecd/mocap/source_bvh.py)及 NVIDIA 的獨立推論程式，沒有啟動 Windows 圖形介面。用角色自身的 RGB 畫面做回推，只能測已知動作的還原誤差。
+- **只有布料要換**　下載 [Fabric.zip](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/releases/download/v0.2.0/Fabric.zip)，保留紋理目錄和共用的 USDA 基底。底色讀 sRGB，法線、粗糙度與反光權重讀原始數值。沿展開裁片配置 UV，在同一盞斜光下比較近景，再播一次運動鏡頭檢查有沒有閃爍或紋理漂移。這三條路徑都能從現成資源開始，無須自行訓練。
+
+### 商用時要分開核對的授權
+
+- **MotionBricks**　[程式採 Apache 2.0，SOMA 權重適用 NVIDIA Open Model Agreement](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/docs/soma_model.md#license-and-terms-of-use)。官方列出的 [Bones 衍生 BVH 和 CSV 範例](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/assets/motions/README.md)限內部評估，商用流程排除這批動作及其衍生內容。[CMU 動捕使用說明](https://github.com/una-dinosauria/cmu-mocap/blob/09a07f54f3bbb58797325f009282d0b2048a2871/READMEFIRST.txt#L169-L183)和 Ultraleap 的聲明隨 BVH 包保留。
+- **RGB MoCap 與 GEM-X**　[RGB MoCap 程式為 MIT](https://github.com/toyxyz/toyxyz_RGBMocap/blob/02d07f104cec54d2896d242fb2f6acb262263ecd/LICENSE)。各後端另有條款。GEM-X 的預設程式為 Apache 2.0，另查[第三方模組清單](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df171deff4f293c08e643eb450981e/ATTRIBUTIONS.md)。[這次採用的 NVIDIA 權重](https://huggingface.co/nvidia/GEM-X/tree/b111f2dcf3ebcf57965fd53499cb645dfa5ba25c)適用 [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/)。只取單人身體所需元件，手動指定裁切區域。新增偵測、分割、手部或攝影機模型時，先逐項核對權重和用途。
+- **SimReady Materials**　[官方說明](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/blob/v0.2.0/README.md#license)明列材質和貼圖使用 [MIT-0](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/blob/v0.2.0/LICENSE.md)，可商用、改作、散布且無強制署名。保留來源和版本方便重製。[NVlabs/Fabrics](https://github.com/NVlabs/Fabrics) 是機器人控制工具，搜尋布料時很容易找錯。
+
+發行前另查角色、真人表演、歌詞、作詞作曲、錄音和歌聲的授權範圍。散布渲染影片、提供可編輯角色包、將模型權重包進產品，三者要分別評估。
 
 ## 讓臉、頭髮和衣服跟上動作
 

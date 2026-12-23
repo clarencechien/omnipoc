@@ -1,0 +1,1010 @@
+{
+  "23-Lead": {
+    "original": {
+      "upper_arm": {
+        "peak_deg_per_frame": 10.1945,
+        "p95_speed_change_deg_per_frame2": 3.1168
+      },
+      "forearm": {
+        "peak_deg_per_frame": 10.1878,
+        "p95_speed_change_deg_per_frame2": 3.983
+      },
+      "wrist": {
+        "peak_deg_per_frame": 5.4575,
+        "p95_speed_change_deg_per_frame2": 2.1205
+      },
+      "thigh": {
+        "peak_deg_per_frame": 13.2014,
+        "p95_speed_change_deg_per_frame2": 5.8212
+      },
+      "shin": {
+        "peak_deg_per_frame": 13.7329,
+        "p95_speed_change_deg_per_frame2": 6.0212
+      },
+      "chest": {
+        "peak_deg_per_frame": 3.011,
+        "p95_speed_change_deg_per_frame2": 0.9827
+      },
+      "both_airborne_frames": 0,
+      "peak_sole_lift_mm": 87.8499,
+      "last_ankle_spacing_along_path_mm": 519.6497,
+      "last_ankle_spacing_mm": 546.7378,
+      "peak_join_error_mm": 0.0,
+      "pelvis_height_range_mm": [
+        844.2642,
+        894.2386
+      ]
+    },
+    "control": {
+      "upper_arm": {
+        "peak_deg_per_frame": 7.8338,
+        "p95_speed_change_deg_per_frame2": 2.159
+      },
+      "forearm": {
+        "peak_deg_per_frame": 6.887,
+        "p95_speed_change_deg_per_frame2": 2.1735
+      },
+      "wrist": {
+        "peak_deg_per_frame": 3.4446,
+        "p95_speed_change_deg_per_frame2": 1.087
+      },
+      "thigh": {
+        "peak_deg_per_frame": 8.0877,
+        "p95_speed_change_deg_per_frame2": 2.9846
+      },
+      "shin": {
+        "peak_deg_per_frame": 8.6982,
+        "p95_speed_change_deg_per_frame2": 3.018
+      },
+      "chest": {
+        "peak_deg_per_frame": 2.9588,
+        "p95_speed_change_deg_per_frame2": 0.8589
+      },
+      "both_airborne_frames": 0,
+      "peak_sole_lift_mm": 55.7767,
+      "last_ankle_spacing_along_path_mm": 124.9074,
+      "last_ankle_spacing_mm": 222.3651,
+      "peak_join_error_mm": 0.0,
+      "pelvis_height_range_mm": [
+        849.1901,
+        897.6253
+      ]
+    },
+    "hybrid": {
+      "upper_arm": {
+        "peak_deg_per_frame": 7.517,
+        "p95_speed_change_deg_per_frame2": 1.494
+      },
+      "forearm": {
+        "peak_deg_per_frame": 5.739,
+        "p95_speed_change_deg_per_frame2": 1.7275
+      },
+      "wrist": {
+        "peak_deg_per_frame": 5.2126,
+        "p95_speed_change_deg_per_frame2": 1.6634
+      },
+      "thigh": {
+        "peak_deg_per_frame": 7.9295,
+        "p95_speed_change_deg_per_frame2": 2.8801
+      },
+      "shin": {
+        "peak_deg_per_frame": 9.3398,
+        "p95_speed_change_deg_per_frame2": 3.0329
+      },
+      "chest": {
+        "peak_deg_per_frame": 2.8302,
+        "p95_speed_change_deg_per_frame2": 0.7491
+      },
+      "both_airborne_frames": 0,
+      "peak_sole_lift_mm": 58.7013,
+      "last_ankle_spacing_along_path_mm": 124.9074,
+      "last_ankle_spacing_mm": 222.3651,
+      "peak_join_error_mm": 0.0,
+      "pelvis_height_range_mm": [
+        849.3505,
+        897.1432
+      ]
+    },
+    "blender": {
+      "frames": 116,
+      "minimum_clearance_mm": 0.75,
+      "peak_lower_shoe_gap_mm": 0.75,
+      "frames_with_both_shoes_above_3mm": 0,
+      "adjacent_planted_samples": 140,
+      "planted_motion_p95_mm": 0.0,
+      "peak_planted_motion_mm": 0.011
+    },
+    "original_to_hybrid_mean_max_mm": {
+      "Wrist": [
+        80.0895,
+        185.1616
+      ],
+      "Arm": [
+        74.0572,
+        191.9315
+      ],
+      "Foot": [
+        72.3591,
+        394.9923
+      ],
+      "Shin": [
+        77.2187,
+        293.7909
+      ],
+      "Skull": [
+        77.011,
+        187.3995
+      ],
+      "Pelvis": [
+        72.7243,
+        199.9841
+      ]
+    },
+    "control_to_hybrid_mean_max_mm": {
+      "Wrist": [
+        39.3241,
+        143.1712
+      ],
+      "Arm": [
+        9.9548,
+        30.2037
+      ],
+      "Foot": [
+        3.3938,
+        28.3248
+      ],
+      "Shin": [
+        3.8197,
+        16.3896
+      ],
+      "Skull": [
+        9.2624,
+        24.6644
+      ],
+      "Pelvis": [
+        2.3292,
+        7.7078
+      ]
+    }
+  },
+  "30a-Junior": {
+    "original": {
+      "upper_arm": {
+        "peak_deg_per_frame": 10.2709,
+        "p95_speed_change_deg_per_frame2": 4.8848
+      },
+      "forearm": {
+        "peak_deg_per_frame": 8.4786,
+        "p95_speed_change_deg_per_frame2": 3.2973
+      },
+      "wrist": {
+        "peak_deg_per_frame": 4.4728,
+        "p95_speed_change_deg_per_frame2": 1.7877
+      },
+      "thigh": {
+        "peak_deg_per_frame": 10.8684,
+        "p95_speed_change_deg_per_frame2": 4.6572
+      },
+      "shin": {
+        "peak_deg_per_frame": 10.8967,
+        "p95_speed_change_deg_per_frame2": 5.275
+      },
+      "chest": {
+        "peak_deg_per_frame": 2.3905,
+        "p95_speed_change_deg_per_frame2": 0.7094
+      },
+      "both_airborne_frames": 0,
+      "peak_sole_lift_mm": 90.7568,
+      "last_ankle_spacing_along_path_mm": 527.1275,
+      "last_ankle_spacing_mm": 554.3332,
+      "peak_join_error_mm": 0.0,
+      "pelvis_height_range_mm": [
+        842.2063,
+        892.8719
+      ]
+    },
+    "control": {
+      "upper_arm": {
+        "peak_deg_per_frame": 7.6562,
+        "p95_speed_change_deg_per_frame2": 3.0744
+      },
+      "forearm": {
+        "peak_deg_per_frame": 6.1454,
+        "p95_speed_change_deg_per_frame2": 1.9896
+      },
+      "wrist": {
+        "peak_deg_per_frame": 3.1505,
+        "p95_speed_change_deg_per_frame2": 1.187
+      },
+      "thigh": {
+        "peak_deg_per_frame": 7.1012,
+        "p95_speed_change_deg_per_frame2": 2.5137
+      },
+      "shin": {
+        "peak_deg_per_frame": 7.936,
+        "p95_speed_change_deg_per_frame2": 2.9187
+      },
+      "chest": {
+        "peak_deg_per_frame": 2.3411,
+        "p95_speed_change_deg_per_frame2": 0.6333
+      },
+      "both_airborne_frames": 0,
+      "peak_sole_lift_mm": 42.8148,
+      "last_ankle_spacing_along_path_mm": 523.6842,
+      "last_ankle_spacing_mm": 551.061,
+      "peak_join_error_mm": 0.0,
+      "pelvis_height_range_mm": [
+        851.5086,
+        897.0239
+      ]
+    },
+    "hybrid": {
+      "upper_arm": {
+        "peak_deg_per_frame": 5.3337,
+        "p95_speed_change_deg_per_frame2": 2.0937
+      },
+      "forearm": {
+        "peak_deg_per_frame": 6.3716,
+        "p95_speed_change_deg_per_frame2": 1.8137
+      },
+      "wrist": {
+        "peak_deg_per_frame": 5.023,
+        "p95_speed_change_deg_per_frame2": 2.0384
+      },
+      "thigh": {
+        "peak_deg_per_frame": 6.8503,
+        "p95_speed_change_deg_per_frame2": 2.4984
+      },
+      "shin": {
+        "peak_deg_per_frame": 8.5217,
+        "p95_speed_change_deg_per_frame2": 2.973
+      },
+      "chest": {
+        "peak_deg_per_frame": 1.6292,
+        "p95_speed_change_deg_per_frame2": 0.453
+      },
+      "both_airborne_frames": 0,
+      "peak_sole_lift_mm": 47.0855,
+      "last_ankle_spacing_along_path_mm": 523.6843,
+      "last_ankle_spacing_mm": 551.0611,
+      "peak_join_error_mm": 0.0,
+      "pelvis_height_range_mm": [
+        851.3916,
+        896.6431
+      ]
+    },
+    "blender": {
+      "frames": 72,
+      "minimum_clearance_mm": 0.75,
+      "peak_lower_shoe_gap_mm": 0.751,
+      "frames_with_both_shoes_above_3mm": 0,
+      "adjacent_planted_samples": 66,
+      "planted_motion_p95_mm": 0.001,
+      "peak_planted_motion_mm": 0.001
+    },
+    "original_to_hybrid_mean_max_mm": {
+      "Wrist": [
+        49.5911,
+        112.6873
+      ],
+      "Arm": [
+        18.6538,
+        42.3336
+      ],
+      "Foot": [
+        12.148,
+        54.026
+      ],
+      "Shin": [
+        19.23,
+        72.5338
+      ],
+      "Skull": [
+        21.9354,
+        48.8796
+      ],
+      "Pelvis": [
+        7.9014,
+        18.6424
+      ]
+    },
+    "control_to_hybrid_mean_max_mm": {
+      "Wrist": [
+        28.9324,
+        82.5337
+      ],
+      "Arm": [
+        17.5404,
+        36.3302
+      ],
+      "Foot": [
+        2.8277,
+        17.8764
+      ],
+      "Shin": [
+        2.9021,
+        7.995
+      ],
+      "Skull": [
+        19.0468,
+        46.8987
+      ],
+      "Pelvis": [
+        1.5576,
+        2.9902
+      ]
+    }
+  },
+  "30a-Pony": {
+    "original": {
+      "upper_arm": {
+        "peak_deg_per_frame": 10.3243,
+        "p95_speed_change_deg_per_frame2": 5.4707
+      },
+      "forearm": {
+        "peak_deg_per_frame": 8.6283,
+        "p95_speed_change_deg_per_frame2": 3.8348
+      },
+      "wrist": {
+        "peak_deg_per_frame": 4.6143,
+        "p95_speed_change_deg_per_frame2": 2.0431
+      },
+      "thigh": {
+        "peak_deg_per_frame": 11.2977,
+        "p95_speed_change_deg_per_frame2": 4.9128
+      },
+      "shin": {
+        "peak_deg_per_frame": 11.8811,
+        "p95_speed_change_deg_per_frame2": 5.7581
+      },
+      "chest": {
+        "peak_deg_per_frame": 2.7885,
+        "p95_speed_change_deg_per_frame2": 0.7581
+      },
+      "both_airborne_frames": 0,
+      "peak_sole_lift_mm": 84.6927,
+      "last_ankle_spacing_along_path_mm": 456.697,
+      "last_ankle_spacing_mm": 487.2387,
+      "peak_join_error_mm": 0.0,
+      "pelvis_height_range_mm": [
+        786.1933,
+        832.2956
+      ]
+    },
+    "control": {
+      "upper_arm": {
+        "peak_deg_per_frame": 7.6814,
+        "p95_speed_change_deg_per_frame2": 3.1101
+      },
+      "forearm": {
+        "peak_deg_per_frame": 6.3543,
+        "p95_speed_change_deg_per_frame2": 2.0601
+      },
+      "wrist": {
+        "peak_deg_per_frame": 3.3244,
+        "p95_speed_change_deg_per_frame2": 1.2664
+      },
+      "thigh": {
+        "peak_deg_per_frame": 6.8292,
+        "p95_speed_change_deg_per_frame2": 2.4185
+      },
+      "shin": {
+        "peak_deg_per_frame": 8.1868,
+        "p95_speed_change_deg_per_frame2": 3.0415
+      },
+      "chest": {
+        "peak_deg_per_frame": 2.7433,
+        "p95_speed_change_deg_per_frame2": 0.6726
+      },
+      "both_airborne_frames": 0,
+      "peak_sole_lift_mm": 38.6499,
+      "last_ankle_spacing_along_path_mm": 470.3946,
+      "last_ankle_spacing_mm": 500.0905,
+      "peak_join_error_mm": 0.0,
+      "pelvis_height_range_mm": [
+        792.5727,
+        835.6267
+      ]
+    },
+    "hybrid": {
+      "upper_arm": {
+        "peak_deg_per_frame": 7.1878,
+        "p95_speed_change_deg_per_frame2": 2.3643
+      },
+      "forearm": {
+        "peak_deg_per_frame": 6.7527,
+        "p95_speed_change_deg_per_frame2": 2.2128
+      },
+      "wrist": {
+        "peak_deg_per_frame": 5.527,
+        "p95_speed_change_deg_per_frame2": 2.0843
+      },
+      "thigh": {
+        "peak_deg_per_frame": 6.7852,
+        "p95_speed_change_deg_per_frame2": 2.3384
+      },
+      "shin": {
+        "peak_deg_per_frame": 8.7716,
+        "p95_speed_change_deg_per_frame2": 3.0758
+      },
+      "chest": {
+        "peak_deg_per_frame": 1.914,
+        "p95_speed_change_deg_per_frame2": 0.4927
+      },
+      "both_airborne_frames": 0,
+      "peak_sole_lift_mm": 32.652,
+      "last_ankle_spacing_along_path_mm": 470.3489,
+      "last_ankle_spacing_mm": 500.0374,
+      "peak_join_error_mm": 0.0,
+      "pelvis_height_range_mm": [
+        792.7474,
+        835.2822
+      ]
+    },
+    "blender": {
+      "frames": 72,
+      "minimum_clearance_mm": 0.75,
+      "peak_lower_shoe_gap_mm": 0.75,
+      "frames_with_both_shoes_above_3mm": 0,
+      "adjacent_planted_samples": 68,
+      "planted_motion_p95_mm": 0.0,
+      "peak_planted_motion_mm": 0.0
+    },
+    "original_to_hybrid_mean_max_mm": {
+      "Wrist": [
+        51.2488,
+        124.7036
+      ],
+      "Arm": [
+        13.8676,
+        33.0311
+      ],
+      "Foot": [
+        14.2093,
+        58.1514
+      ],
+      "Shin": [
+        20.9898,
+        78.1336
+      ],
+      "Skull": [
+        15.2002,
+        31.619
+      ],
+      "Pelvis": [
+        8.1812,
+        17.2446
+      ]
+    },
+    "control_to_hybrid_mean_max_mm": {
+      "Wrist": [
+        43.3777,
+        98.762
+      ],
+      "Arm": [
+        10.9021,
+        23.593
+      ],
+      "Foot": [
+        4.461,
+        26.3584
+      ],
+      "Shin": [
+        3.4794,
+        15.3416
+      ],
+      "Skull": [
+        11.3363,
+        28.9449
+      ],
+      "Pelvis": [
+        2.5232,
+        6.6801
+      ]
+    }
+  },
+  "30a-Lead": {
+    "original": {
+      "upper_arm": {
+        "peak_deg_per_frame": 9.7631,
+        "p95_speed_change_deg_per_frame2": 4.8864
+      },
+      "forearm": {
+        "peak_deg_per_frame": 8.3961,
+        "p95_speed_change_deg_per_frame2": 3.3342
+      },
+      "wrist": {
+        "peak_deg_per_frame": 4.4573,
+        "p95_speed_change_deg_per_frame2": 1.7995
+      },
+      "thigh": {
+        "peak_deg_per_frame": 10.8439,
+        "p95_speed_change_deg_per_frame2": 4.5483
+      },
+      "shin": {
+        "peak_deg_per_frame": 10.9211,
+        "p95_speed_change_deg_per_frame2": 5.0974
+      },
+      "chest": {
+        "peak_deg_per_frame": 2.4305,
+        "p95_speed_change_deg_per_frame2": 0.6719
+      },
+      "both_airborne_frames": 0,
+      "peak_sole_lift_mm": 88.8638,
+      "last_ankle_spacing_along_path_mm": 483.878,
+      "last_ankle_spacing_mm": 513.1421,
+      "peak_join_error_mm": 0.0,
+      "pelvis_height_range_mm": [
+        845.8838,
+        894.1962
+      ]
+    },
+    "control": {
+      "upper_arm": {
+        "peak_deg_per_frame": 7.5045,
+        "p95_speed_change_deg_per_frame2": 2.9631
+      },
+      "forearm": {
+        "peak_deg_per_frame": 5.9697,
+        "p95_speed_change_deg_per_frame2": 1.9289
+      },
+      "wrist": {
+        "peak_deg_per_frame": 3.2252,
+        "p95_speed_change_deg_per_frame2": 1.0861
+      },
+      "thigh": {
+        "peak_deg_per_frame": 7.319,
+        "p95_speed_change_deg_per_frame2": 2.4669
+      },
+      "shin": {
+        "peak_deg_per_frame": 7.7627,
+        "p95_speed_change_deg_per_frame2": 2.5699
+      },
+      "chest": {
+        "peak_deg_per_frame": 2.3983,
+        "p95_speed_change_deg_per_frame2": 0.6005
+      },
+      "both_airborne_frames": 0,
+      "peak_sole_lift_mm": 46.1617,
+      "last_ankle_spacing_along_path_mm": 487.5768,
+      "last_ankle_spacing_mm": 516.9037,
+      "peak_join_error_mm": 0.0,
+      "pelvis_height_range_mm": [
+        853.83,
+        898.396
+      ]
+    },
+    "hybrid": {
+      "upper_arm": {
+        "peak_deg_per_frame": 6.7689,
+        "p95_speed_change_deg_per_frame2": 2.3323
+      },
+      "forearm": {
+        "peak_deg_per_frame": 7.514,
+        "p95_speed_change_deg_per_frame2": 2.3293
+      },
+      "wrist": {
+        "peak_deg_per_frame": 6.3126,
+        "p95_speed_change_deg_per_frame2": 2.3237
+      },
+      "thigh": {
+        "peak_deg_per_frame": 7.3536,
+        "p95_speed_change_deg_per_frame2": 2.4384
+      },
+      "shin": {
+        "peak_deg_per_frame": 8.1261,
+        "p95_speed_change_deg_per_frame2": 2.6071
+      },
+      "chest": {
+        "peak_deg_per_frame": 2.1312,
+        "p95_speed_change_deg_per_frame2": 0.356
+      },
+      "both_airborne_frames": 0,
+      "peak_sole_lift_mm": 54.2797,
+      "last_ankle_spacing_along_path_mm": 487.7514,
+      "last_ankle_spacing_mm": 517.075,
+      "peak_join_error_mm": 0.0,
+      "pelvis_height_range_mm": [
+        853.7677,
+        897.9815
+      ]
+    },
+    "blender": {
+      "frames": 72,
+      "minimum_clearance_mm": 0.75,
+      "peak_lower_shoe_gap_mm": 0.75,
+      "frames_with_both_shoes_above_3mm": 0,
+      "adjacent_planted_samples": 68,
+      "planted_motion_p95_mm": 0.0,
+      "peak_planted_motion_mm": 0.0
+    },
+    "original_to_hybrid_mean_max_mm": {
+      "Wrist": [
+        62.5213,
+        162.1653
+      ],
+      "Arm": [
+        14.7498,
+        33.8827
+      ],
+      "Foot": [
+        11.2913,
+        53.796
+      ],
+      "Shin": [
+        17.828,
+        72.0917
+      ],
+      "Skull": [
+        15.4962,
+        38.7467
+      ],
+      "Pelvis": [
+        7.5484,
+        17.8362
+      ]
+    },
+    "control_to_hybrid_mean_max_mm": {
+      "Wrist": [
+        41.7747,
+        127.9372
+      ],
+      "Arm": [
+        13.0182,
+        33.2801
+      ],
+      "Foot": [
+        2.7184,
+        12.8804
+      ],
+      "Shin": [
+        3.9289,
+        14.6379
+      ],
+      "Skull": [
+        12.6874,
+        33.535
+      ],
+      "Pelvis": [
+        2.1578,
+        5.3583
+      ]
+    }
+  },
+  "30a-Senior": {
+    "original": {
+      "upper_arm": {
+        "peak_deg_per_frame": 9.9531,
+        "p95_speed_change_deg_per_frame2": 4.6951
+      },
+      "forearm": {
+        "peak_deg_per_frame": 8.624,
+        "p95_speed_change_deg_per_frame2": 3.7129
+      },
+      "wrist": {
+        "peak_deg_per_frame": 4.6374,
+        "p95_speed_change_deg_per_frame2": 1.9797
+      },
+      "thigh": {
+        "peak_deg_per_frame": 10.3357,
+        "p95_speed_change_deg_per_frame2": 6.1504
+      },
+      "shin": {
+        "peak_deg_per_frame": 11.8821,
+        "p95_speed_change_deg_per_frame2": 6.4133
+      },
+      "chest": {
+        "peak_deg_per_frame": 2.6034,
+        "p95_speed_change_deg_per_frame2": 0.6723
+      },
+      "both_airborne_frames": 0,
+      "peak_sole_lift_mm": 72.8556,
+      "last_ankle_spacing_along_path_mm": 259.3434,
+      "last_ankle_spacing_mm": 353.6832,
+      "peak_join_error_mm": 0.0,
+      "pelvis_height_range_mm": [
+        717.126,
+        757.9614
+      ]
+    },
+    "control": {
+      "upper_arm": {
+        "peak_deg_per_frame": 7.6694,
+        "p95_speed_change_deg_per_frame2": 2.9759
+      },
+      "forearm": {
+        "peak_deg_per_frame": 6.3741,
+        "p95_speed_change_deg_per_frame2": 1.8541
+      },
+      "wrist": {
+        "peak_deg_per_frame": 3.2476,
+        "p95_speed_change_deg_per_frame2": 1.1393
+      },
+      "thigh": {
+        "peak_deg_per_frame": 7.0021,
+        "p95_speed_change_deg_per_frame2": 2.3152
+      },
+      "shin": {
+        "peak_deg_per_frame": 7.8955,
+        "p95_speed_change_deg_per_frame2": 2.5102
+      },
+      "chest": {
+        "peak_deg_per_frame": 2.5801,
+        "p95_speed_change_deg_per_frame2": 0.5958
+      },
+      "both_airborne_frames": 0,
+      "peak_sole_lift_mm": 46.539,
+      "last_ankle_spacing_along_path_mm": 261.7623,
+      "last_ankle_spacing_mm": 355.3654,
+      "peak_join_error_mm": 0.0,
+      "pelvis_height_range_mm": [
+        722.7348,
+        761.8947
+      ]
+    },
+    "hybrid": {
+      "upper_arm": {
+        "peak_deg_per_frame": 5.3129,
+        "p95_speed_change_deg_per_frame2": 2.2029
+      },
+      "forearm": {
+        "peak_deg_per_frame": 7.1993,
+        "p95_speed_change_deg_per_frame2": 1.8016
+      },
+      "wrist": {
+        "peak_deg_per_frame": 5.6989,
+        "p95_speed_change_deg_per_frame2": 2.0009
+      },
+      "thigh": {
+        "peak_deg_per_frame": 6.8193,
+        "p95_speed_change_deg_per_frame2": 2.2908
+      },
+      "shin": {
+        "peak_deg_per_frame": 8.2191,
+        "p95_speed_change_deg_per_frame2": 2.5639
+      },
+      "chest": {
+        "peak_deg_per_frame": 2.3577,
+        "p95_speed_change_deg_per_frame2": 0.6839
+      },
+      "both_airborne_frames": 0,
+      "peak_sole_lift_mm": 46.7363,
+      "last_ankle_spacing_along_path_mm": 261.7627,
+      "last_ankle_spacing_mm": 355.3667,
+      "peak_join_error_mm": 0.0,
+      "pelvis_height_range_mm": [
+        722.7605,
+        761.8982
+      ]
+    },
+    "blender": {
+      "frames": 72,
+      "minimum_clearance_mm": 0.75,
+      "peak_lower_shoe_gap_mm": 0.75,
+      "frames_with_both_shoes_above_3mm": 0,
+      "adjacent_planted_samples": 67,
+      "planted_motion_p95_mm": 0.0,
+      "peak_planted_motion_mm": 0.0
+    },
+    "original_to_hybrid_mean_max_mm": {
+      "Wrist": [
+        68.6424,
+        154.0561
+      ],
+      "Arm": [
+        12.4214,
+        32.8537
+      ],
+      "Foot": [
+        8.7824,
+        41.099
+      ],
+      "Shin": [
+        13.9165,
+        49.4982
+      ],
+      "Skull": [
+        12.882,
+        30.5902
+      ],
+      "Pelvis": [
+        6.1596,
+        13.4244
+      ]
+    },
+    "control_to_hybrid_mean_max_mm": {
+      "Wrist": [
+        50.4713,
+        124.6526
+      ],
+      "Arm": [
+        12.0422,
+        29.9121
+      ],
+      "Foot": [
+        1.3272,
+        8.0577
+      ],
+      "Shin": [
+        2.513,
+        8.524
+      ],
+      "Skull": [
+        10.1172,
+        30.179
+      ],
+      "Pelvis": [
+        1.379,
+        3.5447
+      ]
+    }
+  },
+  "30a-Bob": {
+    "original": {
+      "upper_arm": {
+        "peak_deg_per_frame": 10.3879,
+        "p95_speed_change_deg_per_frame2": 5.4294
+      },
+      "forearm": {
+        "peak_deg_per_frame": 8.2045,
+        "p95_speed_change_deg_per_frame2": 2.7943
+      },
+      "wrist": {
+        "peak_deg_per_frame": 10.0718,
+        "p95_speed_change_deg_per_frame2": 3.9286
+      },
+      "thigh": {
+        "peak_deg_per_frame": 10.6457,
+        "p95_speed_change_deg_per_frame2": 4.5733
+      },
+      "shin": {
+        "peak_deg_per_frame": 12.5312,
+        "p95_speed_change_deg_per_frame2": 6.5469
+      },
+      "chest": {
+        "peak_deg_per_frame": 2.8069,
+        "p95_speed_change_deg_per_frame2": 0.7436
+      },
+      "both_airborne_frames": 0,
+      "peak_sole_lift_mm": 83.1369,
+      "last_ankle_spacing_along_path_mm": 439.0995,
+      "last_ankle_spacing_mm": 465.7043,
+      "peak_join_error_mm": 0.0,
+      "pelvis_height_range_mm": [
+        790.0723,
+        835.6334
+      ]
+    },
+    "control": {
+      "upper_arm": {
+        "peak_deg_per_frame": 7.6107,
+        "p95_speed_change_deg_per_frame2": 3.1371
+      },
+      "forearm": {
+        "peak_deg_per_frame": 6.4332,
+        "p95_speed_change_deg_per_frame2": 1.918
+      },
+      "wrist": {
+        "peak_deg_per_frame": 9.9882,
+        "p95_speed_change_deg_per_frame2": 3.7988
+      },
+      "thigh": {
+        "peak_deg_per_frame": 7.1896,
+        "p95_speed_change_deg_per_frame2": 2.6611
+      },
+      "shin": {
+        "peak_deg_per_frame": 7.4894,
+        "p95_speed_change_deg_per_frame2": 2.559
+      },
+      "chest": {
+        "peak_deg_per_frame": 2.7371,
+        "p95_speed_change_deg_per_frame2": 0.6636
+      },
+      "both_airborne_frames": 0,
+      "peak_sole_lift_mm": 47.1231,
+      "last_ankle_spacing_along_path_mm": 437.9493,
+      "last_ankle_spacing_mm": 465.7833,
+      "peak_join_error_mm": 0.0,
+      "pelvis_height_range_mm": [
+        799.4741,
+        839.8447
+      ]
+    },
+    "hybrid": {
+      "upper_arm": {
+        "peak_deg_per_frame": 5.4274,
+        "p95_speed_change_deg_per_frame2": 2.0734
+      },
+      "forearm": {
+        "peak_deg_per_frame": 5.6581,
+        "p95_speed_change_deg_per_frame2": 1.804
+      },
+      "wrist": {
+        "peak_deg_per_frame": 9.6162,
+        "p95_speed_change_deg_per_frame2": 3.6805
+      },
+      "thigh": {
+        "peak_deg_per_frame": 6.9825,
+        "p95_speed_change_deg_per_frame2": 2.6175
+      },
+      "shin": {
+        "peak_deg_per_frame": 7.8866,
+        "p95_speed_change_deg_per_frame2": 2.7209
+      },
+      "chest": {
+        "peak_deg_per_frame": 2.288,
+        "p95_speed_change_deg_per_frame2": 0.7236
+      },
+      "both_airborne_frames": 0,
+      "peak_sole_lift_mm": 52.4841,
+      "last_ankle_spacing_along_path_mm": 437.8733,
+      "last_ankle_spacing_mm": 465.7464,
+      "peak_join_error_mm": 0.0,
+      "pelvis_height_range_mm": [
+        799.5928,
+        839.3941
+      ]
+    },
+    "blender": {
+      "frames": 72,
+      "minimum_clearance_mm": 0.75,
+      "peak_lower_shoe_gap_mm": 0.751,
+      "frames_with_both_shoes_above_3mm": 0,
+      "adjacent_planted_samples": 66,
+      "planted_motion_p95_mm": 0.001,
+      "peak_planted_motion_mm": 0.001
+    },
+    "original_to_hybrid_mean_max_mm": {
+      "Wrist": [
+        39.4111,
+        126.2604
+      ],
+      "Arm": [
+        15.0118,
+        37.8081
+      ],
+      "Foot": [
+        13.7695,
+        48.4132
+      ],
+      "Shin": [
+        17.9488,
+        60.7449
+      ],
+      "Skull": [
+        11.4177,
+        23.068
+      ],
+      "Pelvis": [
+        6.8676,
+        16.7099
+      ]
+    },
+    "control_to_hybrid_mean_max_mm": {
+      "Wrist": [
+        26.9032,
+        98.8846
+      ],
+      "Arm": [
+        12.602,
+        33.5914
+      ],
+      "Foot": [
+        3.251,
+        21.6772
+      ],
+      "Shin": [
+        3.0226,
+        9.1345
+      ],
+      "Skull": [
+        8.4107,
+        18.0448
+      ],
+      "Pelvis": [
+        2.3939,
+        6.7522
+      ]
+    }
+  }
+}

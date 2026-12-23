@@ -1,0 +1,13 @@
+{
+  "movie": "739f1479cc17acff11d70d12b608a2c96e0a493dad370b00d8863f1183cc8325",
+  "cast": "0149cd1c03d7c501cd8928af7f0ae268ac3a1a0ae20fea5821ef091748d4df69",
+  "fps": 25,
+  "frames": 456,
+  "worst_mean_luma_error": [
+    0.1869,
+    0.1794,
+    0.5137
+  ],
+  "bytes": 4219855,
+  "sha256": "5d03c1020bbc3bfbe535dabb4043d54200b805c93e95e0a25f308fa4a986a83c"
+}

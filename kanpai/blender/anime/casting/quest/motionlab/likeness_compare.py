@@ -50,7 +50,8 @@ def inspect(path):
     return receipt
 
 
-def filters():
+def filters(*, refined=False):
+    basis = "相同機位與格號" if refined else "相同機位與動作"
     codes = []
     panels = []
     for side in (0, 1):
@@ -71,7 +72,7 @@ def filters():
             words("上一版", 34, 17, 28, "0xe8c69d"),
             words("本次修形", 674, 17, 28, "0x99e5bd"),
             words(f"0{i+1}    {label}    /    {note}", 880, 22, 22),
-            words("乾杯クエスト     /     相同機位與動作     ·     0.5 倍速", 32, 680, 20),
+            words(f"乾杯クエスト     /     {basis}     ·     0.5 倍速", 32, 680, 20),
             words("動作格", 1069, 680, 20),
             f"drawtext=fontfile={BASE/'NotoSansCJK-Bold.ttc'}:text='%{{eif\\:n+{lo}\\:d\\:3}}':x=1159:y=677:fontsize=24:fontcolor=0x99e5bd",
         ]
@@ -123,8 +124,8 @@ def verify(source, comparison, side):
     return round(float(error.max()), 4)
 
 
-def compare(new, dest):
-    old = D / "kanpai-xr-closeups.mp4"
+def compare(new, dest, *, refined=False):
+    old = D / ("kanpai-likeness-closeups.mp4" if refined else "kanpai-xr-closeups.mp4")
     a = inspect(old)
     b = inspect(new)
     if a["sound"] != b["sound"] or a["music_start_frame"] != b["music_start_frame"]:
@@ -143,7 +144,7 @@ def compare(new, dest):
                 "-filter_complex_threads",
                 "2",
                 "-filter_complex",
-                filters(),
+                filters(refined=refined),
                 "-map",
                 "[screen]",
                 "-an",
@@ -190,7 +191,10 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("new", type=Path)
     p.add_argument("dest", type=Path)
+    p.add_argument(
+        "--refined", action="store_true", help="Compare the latest edit with the likeness reel"
+    )
     opt = p.parse_args()
     if opt.dest.suffix != ".mp4" or opt.dest.exists() or opt.dest.with_suffix(".json").exists():
         p.error("Choose a new MP4 path")
-    compare(opt.new, opt.dest)
+    compare(opt.new, opt.dest, refined=opt.refined)

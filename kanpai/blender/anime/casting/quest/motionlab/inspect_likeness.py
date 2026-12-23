@@ -9,8 +9,8 @@ import numpy as np
 
 D = Path(__file__).resolve().parent
 sys.path.insert(0, str(D))
-from reaction import Actor, CUTS, LikenessHead, blocking, apply, bake, gesture, Hair, roots
-from portrait import PortraitHead
+from reaction import Actor, CUTS, RefinedHead, blocking, apply, bake, gesture, Hair, roots
+from likeness import LikenessHead
 from studio import clear
 from inspect_face import mesh_positions
 
@@ -51,11 +51,11 @@ def bvh(points, ids):
 def measure(work, output, who):
     clear()
     previous = Actor(who, detail=1, shot="03").setup(
-        parts=("face", "groom"), head_type=PortraitHead
+        parts=("face", "groom"), head_type=LikenessHead
     )
     before = traction(previous.head)
     s = clear()
-    a = Actor(who, detail=1, shot="03").setup(parts=("face", "groom"), head_type=LikenessHead)
+    a = Actor(who, detail=1, shot="03").setup(parts=("face", "groom"), head_type=RefinedHead)
     after = traction(a.head)
     groups = {}
     if before.keys() != after.keys():

@@ -1,6 +1,6 @@
 # 乾杯クエスト｜從一隻手到六位角色的 3D 動畫製作指南
 
-[**六人臉型修正**](#六人臉型修正) · [看 9.12 秒試片](kanpai/blender/anime/casting/quest/motionlab/kanpai-likeness-closeups.mp4) · [六人同機位慢放](kanpai/blender/anime/casting/quest/motionlab/kanpai-likeness-compare.mp4) · [上一版的表情控制](#六人表情近景)
+[**側面髮量與笑眼**](#側面髮量與笑眼) · [看 9.12 秒試片](kanpai/blender/anime/casting/quest/motionlab/kanpai-refined-closeups.mp4) · [對照設計與演出](kanpai/blender/anime/casting/quest/motionlab/kanpai-refined-design.mp4) · [上一輪的臉型修正](#六人臉型修正) · [表情控制](#六人表情近景)
 
 [**三鏡更新版全曲，日文與正體中文燒字**](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance-mv.mp4) · [試看片段，19.12 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance-cut.mp4) · [原版和試拍同步對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance-sync.mp4)
 
@@ -333,7 +333,32 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 發行前另查角色、真人表演、歌詞、作詞作曲、錄音和歌聲的授權範圍。散布渲染影片、提供可編輯角色包、將模型權重包進產品，三者要分別評估。
 
+## 側面髮量與笑眼
+
+[新版六鏡，9.12 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-refined-closeups.mp4) · [設定稿、棚拍、影片三欄同步看](kanpai/blender/anime/casting/quest/motionlab/kanpai-refined-design.mp4) · [上一版和本次逐格對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-refined-compare.mp4) · [重建與驗證步驟](kanpai/blender/anime/casting/quest/motionlab/README.md#側面髮量與笑眼)
+
+[![短髮和馬尾。各組第一排是角色設定，第二排是本次棚拍。](kanpai/blender/anime/casting/quest/motionlab/kanpai-refined-expressions.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-refined-expressions.jpg)
+
+### 髮束都變細了，側面怎麼還是那麼厚
+
+看[固定微笑的五角度對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-refined-turns.jpg)。在接近正面時，瀏海和耳朵旁的空隙最明顯。轉到 60°，後腦、後頸和髮尾之間的相對位置決定外輪廓。上一輪已改了單束截面，這次從兩個方向調。
+
+- **短髮**先在耳朵兩側，把大髮束的中心往頭部靠。第一次試拍時，外層一薄就露出後頸一整片深色。於是把內層一起縮窄、上提，再補上 28 束長度不同的回捲髮尾。看左、右兩個側面，確認收尾仍有層次。
+- **馬尾**固定髮圈附近的根部，往下逐漸收窄長束分布的範圍，錯開彎曲位置和收尾高度。同步移動外殼和附著的細髮，再重新綁定跑動態檢查。只縮外殼，細髮還會留在原位。
+
+[量測紀錄](kanpai/blender/anime/casting/quest/motionlab/refined-groom.json)配對的是上一版直徑至少 8 mm 的同一批粗髮束截面。短髮耳側平均縮小約 26%，馬尾臉側約 27%，馬尾後方長束約 20%。每次都用各自的前版選截面，兩輪取樣不同，不宜把百分比直接相加。整體輪廓請回到圖和影片判斷。
+
+### 笑容要看開始，也要看結束
+
+[眼神和笑容的時間安排](kanpai/blender/anime/casting/quest/motionlab/reaction.py)沿用原來的表情曲線和頭部動作，另外細調兩人的反應。短髮先往來客看，馬尾稍早換視線。嘴角左右拉起的程度不同，臉頰晚約一至兩格才跟上。笑開時下唇變圓，收笑時眼下的肉還停留一下。停在短髮第 31、38、47 格，或馬尾第 53、63、75 格，分別看開口、笑開和收回。
+
+[四位男生的棚拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-refined-cast.jpg)沿用同組設定稿。主角收窄下顎，拉長臉的下半部，保留眼鏡的落點。後輩提高鼻尖和嘴的位置，縮短下巴。前輩保留顴骨寬度，讓下顎往下延伸。店長加厚兩頰和鼻翼，減少下巴前突。各自的修正量都在[頭模程式](kanpai/blender/anime/casting/quest/motionlab/refinement.py)裡。
+
+看三欄片時先比較設定稿和棚拍，再看同一頭模在居酒屋的演出。正片是獨立選角片，沒有替換全曲。前後版本的鏡頭、身體動作和燈光相同，女生另有細調眼神與笑容節奏，因此影片差異也包含表演上的改動。
+
 ## 六人臉型修正
+
+本節保留第二輪修形和當時的試片。
 
 [居酒屋近景，9.12 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-likeness-closeups.mp4) · [上一版和本次修形，同格半速](kanpai/blender/anime/casting/quest/motionlab/kanpai-likeness-compare.mp4) · [六人設定稿與棚拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-likeness-cast.jpg) · [短髮與馬尾的三種表情](kanpai/blender/anime/casting/quest/motionlab/kanpai-likeness-expressions.jpg)
 

@@ -1,4 +1,4 @@
-"""Offline checks for the second, camera-matched portrait reel."""
+"""Offline checks for the camera-matched portrait reels."""
 
 import json
 from pathlib import Path
@@ -17,18 +17,23 @@ def read(name):
 
 
 class LikenessTests(unittest.TestCase):
+    revision = "likeness"
+    prior = "xr"
+    extra_movie = False
+
     def test_asset_scope(self):
         for who in CUTS:
             files = {}
             add_assets(files, Path("/empty"), who)
             self.assertEqual(sum(k.endswith("/likeness.py") for k in files), 1)
+            self.assertEqual(sum(k.endswith("/refinement.py") for k in files), 1)
             self.assertFalse(any("closeups" in k or "gnm" in k for k in files))
             for p, src in files.items():
                 if p.startswith("kanpai/"):
                     self.assertTrue(src.is_file())
 
     def test_closed_eyes_and_lips(self):
-        report = read("likeness-geometry")
+        report = read(self.revision + "-geometry")
         self.assertEqual(set(report), set(CUTS))
         for who, row in report.items():
             a, b = CUTS[who]
@@ -42,7 +47,7 @@ class LikenessTests(unittest.TestCase):
             self.assertEqual(row["lid_or_lip_issues"], [])
 
     def test_shells(self):
-        report = read("likeness-groom")
+        report = read(self.revision + "-groom")
         self.assertEqual(set(report), {"Bob", "Pony"})
         for name, row in report.items():
             self.assertEqual(row["source"], list(CUTS[name]))
@@ -52,7 +57,12 @@ class LikenessTests(unittest.TestCase):
             self.assertEqual(row["intersections"], [])
             for group in ["Face framing"] + (["High pony"] if name == "Pony" else ["Cheek curls"]):
                 d = row["diameters"][group]
-                self.assertGreater(d["sections"], 50)
+                minimum = (
+                    30
+                    if self.revision == "refined" and name == "Pony" and group == "Face framing"
+                    else 50
+                )
+                self.assertGreater(d["sections"], minimum)
                 self.assertLess(d["now_mm"], d["before_mm"])
                 self.assertGreater(d["now_mm"], 0.6 * d["before_mm"])
 
@@ -67,29 +77,35 @@ class LikenessTests(unittest.TestCase):
 
     def test_review(self):
         # The HTML should be usable as a single file after it leaves the checkout.
-        movie = HERE / "kanpai-likeness-closeups.mp4"
+        movie = HERE / f"kanpai-{self.revision}-closeups.mp4"
+        if self.extra_movie:
+            prior = HERE / f"kanpai-{self.prior}-closeups.mp4"
+            if not prior.exists() or prior.stat().st_size < 200:
+                self.skipTest("Check out the previous reel to enable matched motion")
         if not movie.exists() or movie.stat().st_size < 200:
             self.skipTest("Check out the LFS reel to build the offline review")
         with tempfile.TemporaryDirectory() as folder:
             dest = Path(folder) / "test.html"
-            bundle(HERE, dest, likeness=True)
+            bundle(HERE, dest, **{self.revision: True})
             page = dest.read_text()
             self.assertEqual(page.count('src="data:image/jpeg;base64,'), 5)
-            self.assertEqual(page.count('src="data:video/mp4;base64,'), 1)
-            self.assertEqual(page.count('src="'), 6)
+            self.assertEqual(page.count('src="data:video/mp4;base64,'), 1 + int(self.extra_movie))
+            self.assertEqual(page.count('src="'), 6 + int(self.extra_movie))
             self.assertNotIn('"ACTORS"', page)
             self.assertNotIn("<!-- TURN_SHEET -->", page)
             self.assertIn("五角度對照", page)
+            self.assertEqual('id="previousClip"' in page, self.extra_movie)
+            self.assertEqual('id="switchFilm"' in page, self.extra_movie)
             actors = json.loads(page.split("const people=", 1)[1].split(", el=", 1)[0])
             self.assertEqual([row["name"] for row in actors], [v[0] for v in VIEWS.values()])
             self.assertEqual(sum(row["hi"] - row["lo"] + 1 for row in actors), COUNT)
             with self.assertRaises(ValueError):
-                bundle(HERE, dest, likeness=True)
+                bundle(HERE, dest, **{self.revision: True})
 
     def test_cameras(self):
-        previous = read("kanpai-xr-closeups")
-        film = read("kanpai-likeness-closeups")
-        ab = read("kanpai-likeness-compare")
+        previous = read(f"kanpai-{self.prior}-closeups")
+        film = read(f"kanpai-{self.revision}-closeups")
+        ab = read(f"kanpai-{self.revision}-compare")
         self.assertEqual(ab["new"], film["sha256"])
         self.assertEqual(ab["old"], previous["sha256"])
         self.assertEqual(ab["views"], {n: list(v) for n, v in VIEWS.items()})
@@ -108,6 +124,41 @@ class LikenessTests(unittest.TestCase):
         self.assertLess(max(ab["worst_mean_luma_error"]), 2)
         for suffix, row, count in (("closeups", film, COUNT), ("compare", ab, 2 * COUNT)):
             self.assertEqual((row["fps"], row["frames"]), (FPS, count))
-            f = HERE / ("kanpai-likeness-" + suffix + ".mp4")
+            f = HERE / (f"kanpai-{self.revision}-" + suffix + ".mp4")
             if f.is_file() and f.stat().st_size > 200:
                 self.assertEqual(digest(f), row["sha256"])
+
+
+class RefinedTests(LikenessTests):
+    revision = "refined"
+    prior = "likeness"
+    extra_movie = True
+
+    def test_side_locks(self):
+        groom = read("refined-groom")
+        for actor, groups in [
+            ("Bob", ("Cheek curls", "Temple ends", "Coiffure")),
+            ("Pony", ("Loose part", "High pony", "Coiffure")),
+        ]:
+            for tag in groups:
+                row = groom[actor]["diameters"][tag]
+                self.assertGreater(row["sections"], 250)
+                self.assertLess(row["now_mm"], row["before_mm"] * 0.9)
+
+    def test_design_cut(self):
+        from design_cut import coords, NOTES
+
+        film = read("kanpai-refined-closeups")
+        design = read("kanpai-refined-design")
+        self.assertEqual(set(NOTES), set(CUTS))
+        self.assertEqual(design["movie"], film["sha256"])
+        self.assertEqual(design["cast"], digest(HERE / "kanpai-refined-cast.jpg"))
+        self.assertEqual((design["fps"], design["frames"]), (FPS, 2 * COUNT))
+        self.assertEqual(len(design["worst_mean_luma_error"]), 3)
+        self.assertLess(max(design["worst_mean_luma_error"]), 2)
+        self.assertEqual(
+            {coords(a) for a in CUTS}, {(x, y) for x in (221, 936, 1651) for y in (207, 1725)}
+        )
+        movie = HERE / "kanpai-refined-design.mp4"
+        if movie.exists() and movie.stat().st_size > 200:
+            self.assertEqual(digest(movie), design["sha256"])

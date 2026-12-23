@@ -2,9 +2,9 @@
 
 ## 乾杯クエスト｜36 鏡 3D MV
 
-[**六人臉型修正，720p 近景 9.12 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-likeness-closeups.mp4) · [六鏡同格慢放](kanpai/blender/anime/casting/quest/motionlab/kanpai-likeness-compare.mp4) · [女生微笑五角度](kanpai/blender/anime/casting/quest/motionlab/kanpai-likeness-turns.jpg) · [六人設定與棚拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-likeness-cast.jpg) · [試拍說明](kanpai/blender/anime/casting/quest/motionlab/README.md#六人臉型修正)
+[**六人近景，720p・9.12 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-refined-closeups.mp4) · [設定稿、棚拍與演出三欄對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-refined-design.mp4) · [前後版半速](kanpai/blender/anime/casting/quest/motionlab/kanpai-refined-compare.mp4) · [女生五角度](kanpai/blender/anime/casting/quest/motionlab/kanpai-refined-turns.jpg) · [六人新版棚拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-refined-cast.jpg) · [試拍說明](kanpai/blender/anime/casting/quest/motionlab/README.md#側面髮量與笑眼)
 
-[上一版六人表情近景](kanpai/blender/anime/casting/quest/motionlab/kanpai-xr-closeups.mp4) · [短髮與馬尾前後版半速對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-xr-compare.mp4) · [當時的表情對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-xr-expressions.jpg) · [試拍說明](kanpai/blender/anime/casting/quest/motionlab/README.md#六人表情近景)
+前兩輪試片可看[六人臉型修正](kanpai/blender/anime/casting/quest/motionlab/README.md#六人臉型修正)和[六人表情近景](kanpai/blender/anime/casting/quest/motionlab/README.md#六人表情近景)。
 
 [**三鏡更新版全曲，日文與正體中文燒字 · 49.2 MB**](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance-mv.mp4) · [只看新拍的 19.12 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance-cut.mp4) · [原版與新版同步對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance-sync.mp4)
 

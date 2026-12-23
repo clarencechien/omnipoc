@@ -9,12 +9,12 @@ import argparse
 from actor import Actor
 from performer import lip_contact
 from likeness import LikenessHead
-from portrait import PortraitHead
+from refinement import RefinedHead
 from studio import clear, configure, key, shoot, lamp, point
 from viewer import frames
 
 
-def photograph(folder, who, samples, cast=False, turns=False, head=LikenessHead):
+def photograph(folder, who, samples, cast=False, turns=False, head=RefinedHead):
     s = clear()
     configure(s, samples)
     a = Actor(who, detail=1).setup(head_type=head)
@@ -75,7 +75,7 @@ if __name__ == "__main__":
         names += ["Lead", "Junior", "Senior", "Host"]
     for name in names:
         if args.turns:
-            for version, head in [("xr", PortraitHead), ("likeness", LikenessHead)]:
+            for version, head in [("likeness", LikenessHead), ("refined", RefinedHead)]:
                 photograph(args.folder / version, name, args.samples, turns=True, head=head)
         else:
             photograph(args.folder, name, args.samples, args.cast)

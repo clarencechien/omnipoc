@@ -12,7 +12,7 @@ K = Q.parent
 sys.path[:0] = list(map(str, (ROOT, Q, K, K / "study", Q / "lab")))
 from mathutils import Vector
 from audition import gesture
-from likeness import LikenessHead
+from refinement import RefinedHead
 from xr_acting import CUTS, rising, window
 from dining import welcome, react, park
 from actor import Actor
@@ -94,6 +94,13 @@ def gaze(t):
         mark += 0.27 * (1 - rising(x, 6, 9))
     cams[:, 0] += mark
     cams[:, 2] += 0.018 - 0.129 * (1 - rising(x, 2, 5)) - 0.056 * window(x, 21, 23, 27, 29)
+    if n in ("Bob", "Pony"):
+        # Look at the guest, then briefly follow the rising hand and
+        # settle back on the guest while the cheeks are still lifted.
+        beat = 0 if n == "Bob" else -3
+        follow = window(x, 29 + beat, 33 + beat, 36 + beat, 42 + beat)
+        cams[:, 0] += side * (0.102 * follow - 0.065 * window(x, 8, 12, 15, 19))
+        cams[:, 2] += 0.036 * window(x, 6, 11, 15, 18) - 0.11 * follow
     rays = np.einsum("fji,fj->fi", m, cams - pos)
     yaw = np.arctan2(rays[:, 0], -rays[:, 1])
     pitch = np.arctan2(rays[:, 2], np.linalg.norm(rays[:, :2], axis=1))
@@ -109,6 +116,28 @@ def apply(t, curves):
     # Seat the lips during the listening hold. A tiny jaw value alone
     # otherwise exposes a broken line of teeth between two soft smiles.
     ch["jaw"] *= rising(ch["jaw"], 0.058, 0.153)
+    if t.who in ("Bob", "Pony"):
+        # The smile reaches the corners first. Let the pads under the lids
+        # catch up and hold through the breath after the jaw closes.
+        j = np.arange(t.F)
+        phase = j + 1 - CUTS[t.who][0]
+        bob = t.who == "Bob"
+        direction = -1 if bob else 1
+        ch["asym"] *= 0.77
+        ch["asym"] += direction * 0.106 * window(phase, 3, 8, 12, 17)
+        ch["smile"] *= 0.92 + 0.08 * rising(ch["jaw"], 0.06, 0.51)
+        ch["jaw"] *= (0.96 if bob else 0.936) * rising(ch["jaw"], 0.035, 0.124)
+        gx = 0.88 * gx
+        gy = 0.80 * gy - 0.027
+        for sign, side in ((-1, "l"), (1, "r")):
+            delay = 1.25 + 0.54 * sign * direction
+            k = "apple_" + side
+            pad = np.interp(j - delay, j, ch[k])
+            ch[k] = np.clip(0.38 * ch[k] + 0.74 * pad, 0, 1)
+            k = "squeeze_" + side
+            ch[k] = np.clip(0.88 * ch[k] + 0.12 * pad, 0, 1)
+            ch["inner_" + side] *= 0.67
+            ch["outer_" + side] *= 0.8
     ch.update(
         brows=0.038 + 0.14 * (ch["outer_l"] + ch["outer_r"]) - 0.064 * ch["cheek"],
         look_x=gx,
@@ -158,7 +187,7 @@ class Reaction:
         self.players = Troupe(s, work, preview)
         self.actors = self.players.actors
         t = blocking(work, name)
-        a = Actor(name, detail=1, shot="03").setup(head_type=Head if reference else LikenessHead)
+        a = Actor(name, detail=1, shot="03").setup(head_type=Head if reference else RefinedHead)
         bpy.context.view_layer.update()
         if name in ("Bob", "Pony"):
             study = work / "lab"

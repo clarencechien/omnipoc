@@ -6,7 +6,85 @@
 
 [臉部控制與影像回推，12.16 秒](kanpai-face-readback.mp4) · [臉部測試方法](#用-gnm-量眼瞼和嘴唇)
 
+## 側面髮量與笑眼
+
+[**六人近景，720p・9.12 秒**](kanpai-refined-closeups.mp4) · [設定稿、棚拍、居酒屋演出三欄對照](kanpai-refined-design.mp4) · [上一版與本次同格慢放](kanpai-refined-compare.mp4)
+
+[![上排是設定稿，下排是本次六人棚拍。點圖播放三欄對照片。](kanpai-refined-cast.jpg)](kanpai-refined-design.mp4)
+
+[女生三種表情](kanpai-refined-expressions.jpg) · [前後版固定微笑五角度](kanpai-refined-turns.jpg) · [上次近景](kanpai-likeness-closeups.mp4) · [為什麼要調髮束走向和內層](../../../../../../guide.md#側面髮量與笑眼)
+
+**從哪一版看起。** [正片](kanpai-refined-closeups.mp4)沿用原曲 10.80 至 19.92 秒的間奏，這段沒有歌詞。原生 1280 × 720、25 fps，Cycles 每像素 20 次取樣，六人共 228 格。這是一段獨立試片，沒有更換全曲。兩個對照版都無聲、半速、18.24 秒，畫面下方的數字是各自的動作格號。
+
+- [三欄片](kanpai-refined-design.mp4)把[設定稿](../../../atelier/references/heads.png)、本次 Cycles 棚拍和居酒屋影片並排。左中兩欄是定格，右欄是重新算出的動畫。棚拍和正片使用同一套新頭模，燈光、表情、角度和鏡頭不同。
+- [兩欄片](kanpai-refined-compare.mp4)左邊是上一版，右邊是本次修形。固定機位、燈光、身體和頭部動作，兩側同尺寸裁切。女生另調了眼神、嘴角和臉頰的時序。
+- 離線頁可以選人、選表情、逐格檢查或播放單鏡。「看前版動態」停在同一個動作格切換影片，「看前版棚拍」則只切換定姿。女生另有「五角度對照」，固定微笑，從左 60° 到右 60° 檢查臉頰與髮尾。
+
+| 正片起點 | 角色 | 本次調整 | 建議停格 |
+|---|---|---|---|
+| 0.00 秒 | 短髮 | 收耳側髮束、後頸內層和外輪廓，加 28 束捲尾，調整嘴角及眼瞼 | 13、31、38、47 |
+| 1.92 秒 | 馬尾 | 固定髮圈附近的根部，錯開長束末端，讓臉頰在嘴角之後抬起 | 53、63、75 |
+| 4.08 秒 | 後輩 | 提高鼻尖和嘴部，縮短下巴，調上唇遮住牙齒的程度 | 32 |
+| 5.28 秒 | 前輩 | 讓寬臉頰平順過渡到稍長的下巴，配合圓框調眼形 | 28、38 |
+| 6.48 秒 | 店長 | 增加鼻翼和兩頰的體積，收下巴前緣 | 37、43 |
+| 7.68 秒 | 主角 | 收窄下顎並拉長下半臉，保留鏡架位置 | 31、41 |
+
+[角色模型](refinement.py)在產生表情形狀鍵前改基礎網格，並在髮束綁定前同步改中心線、截面和細髮。[表演](reaction.py)保留上一輪的 GNM 求值曲線。女生的眼神先跟來客接觸，再短暫移向抬起的手，兩側臉頰比原曲線晚約一至兩格。使用原有角色和設計圖，這輪沒有額外訓練或採集真人資料。
+
+### 近景驗證
+
+[髮束檢查](inspect_likeness.py)只配對第二輪直徑至少 8 mm 的同一截面，以截面中心到最遠點距離的兩倍作為直徑。排除新增捲尾所在的碎髮組。下表呈現粗髮束的局部變化，整體剪影需另看五角度棚拍。
+
+| 角色與部位 | 截面數 | 前版平均直徑 | 本次平均直徑 |
+|---|---:|---:|---:|
+| 短髮臉頰旁 | 572 | 15.18 mm | 11.92 mm |
+| 短髮耳側 | 787 | 12.50 mm | 9.25 mm |
+| 馬尾臉側 | 673 | 12.21 mm | 8.92 mm |
+| 馬尾長束 | 2,731 | 21.41 mm | 17.16 mm |
+
+兩人的[動態檢查](refined-groom.json)覆蓋 102 格，活動髮束外殼和眼周至下巴的中央臉部及臉頰未檢出交叉。這項檢查以細分前的網格為準，沒有涵蓋髮根、頭皮和每一根細髮。[眼瞼、嘴唇和眼鏡紀錄](refined-geometry.json)來自六鏡實際姿勢，共 456 次眼部檢查。兩類檢查都不能判定角色和設定稿的相似度。
+
+[正片紀錄](kanpai-refined-closeups.json)保留分段雜湊、取樣、髮絲碰撞抽查與音軌資訊。[兩欄](kanpai-refined-compare.json)和[三欄](kanpai-refined-design.json)都在編碼後解碼回讀，逐格與各自來源的亮度比對。
+
+本輪六個 Modal L4 任務均已關閉，每批 4 CPU、11 GiB。依時限預留約 2.37 美元，按各批實際經過秒數加 16 秒估計約 1.49 美元。查詢時六批尚未入帳，最後金額以 Modal 帳單為準。棚拍、剪接與驗證在本機完成。
+
+### 重建這次六鏡
+
+先用 Git LFS 取回本次和上一版正片，在本目錄執行。離線頁含兩個影片和五張圖，瀏覽器開啟後不需連網。
+
+```bash
+python3 portrait_review.py . "$HOME/kanpai-refined-review.html" --refined
+python3 -m unittest test_reaction test_likeness
+```
+
+要重新算圖，依[動作及角色準備](#重看與重建近景)建立 `$work`，準備 Blender、動作和綁定資料。以下用空白的 `studio-r3` 和 `parts-r3`，與前兩輪分開。
+
+```bash
+studio="$work/studio-r3"
+blender -b --factory-startup -t 4 --python-exit-code 1 -P portrait_proofs.py -- "$studio" 24
+blender -b --factory-startup -t 4 --python-exit-code 1 -P portrait_proofs.py -- "$studio" 24 --cast
+blender -b --factory-startup -t 4 --python-exit-code 1 -P portrait_proofs.py -- "$studio" 10 --turns
+python3 ../../proofs.py "$studio" "$work/kanpai-refined-expressions.jpg"
+python3 ../../proofs.py "$studio" "$work/kanpai-refined-cast.jpg" --cast
+python3 turn_sheet.py "$studio" "$work/kanpai-refined-turns.jpg" --refined
+blender -b --factory-startup -t 4 --python-exit-code 1 -P inspect_likeness.py -- "$work" "$work/refined-groom.json"
+blender -b --factory-startup -t 4 --python-exit-code 1 -P inspect_reaction.py -- "$work" "$work/refined-geometry.json"
+
+# 預設僅檢查組包與預算。加入 --render 才會產生付費工作。
+for actor in Bob Pony Junior Senior Host Lead; do
+  python3 reaction_gpu.py "$work" "$work/parts-r3" "$actor"
+done
+# 六人十二段和收據均到齊後
+film="$work/kanpai-refined-closeups.mp4"
+python3 reaction_cut.py "$work/parts-r3" "$film"
+python3 likeness_compare.py "$film" "$work/kanpai-refined-compare.mp4" --refined
+python3 design_cut.py "$film" "$work/kanpai-refined-cast.jpg" "$work/kanpai-refined-design.mp4"
+python3 portrait_review.py "$work" "$work/kanpai-refined-review.html" --refined
+```
+
 ## 六人臉型修正
+
+本節記錄第二輪。要重算這一輪的頭模、棚拍和測量，請使用 [695dce2](https://github.com/clarencechien/omnipoc/tree/695dce2aae3dc06a148a9abb59c3623aeafaf2f9/kanpai/blender/anime/casting/quest/motionlab) 的程式。現行分支的 `--portrait`、棚拍和測量都已套用上節的新版。
 
 [**播放居酒屋近景，9.12 秒**](kanpai-likeness-closeups.mp4) · [左舊右新，半速 18.24 秒](kanpai-likeness-compare.mp4) · [六人設定與棚拍](kanpai-likeness-cast.jpg) · [兩位女生的三種表情](kanpai-likeness-expressions.jpg) · [固定微笑的五個角度](kanpai-likeness-turns.jpg)
 
@@ -59,7 +137,7 @@ python3 portrait_review.py "$work" "$work/kanpai-likeness-review.html" --likenes
 
 ## 六人表情近景
 
-此節說明前一輪試片。要重算當時的畫面，使用 [b08a506](https://github.com/clarencechien/omnipoc/tree/b08a50649cab49c699cfa45b75996642a1445f1a/kanpai/blender/anime/casting/quest/motionlab) 的程式與素材。目前分支的 `--portrait` 及 `portrait_proofs.py` 已改用上節的新頭模。原片與檢查報告均保留。
+此節說明前一輪試片。要重算當時的畫面，使用 [b08a506](https://github.com/clarencechien/omnipoc/tree/b08a50649cab49c699cfa45b75996642a1445f1a/kanpai/blender/anime/casting/quest/motionlab) 的程式與素材。原片與檢查報告均保留。
 
 [**播放居酒屋近景，9.12 秒**](kanpai-xr-closeups.mp4) · [女生上次試拍與新版，半速 6.88 秒](kanpai-xr-compare.mp4) · [兩位女生的三種表情](kanpai-xr-expressions.jpg) · [六人設定稿與棚拍](kanpai-xr-cast.jpg)
 

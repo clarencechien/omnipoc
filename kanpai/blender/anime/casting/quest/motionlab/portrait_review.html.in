@@ -47,10 +47,10 @@ p,footer { color:#d8c7bf;font-size:14px }
 <main>
   <figure><figcaption id="artTitle">01　設定稿</figcaption><div class="tile"><canvas id="art" width="708" height="708"></canvas></div></figure>
   <figure><figcaption id="stillTitle">02　新版棚拍</figcaption><div class="tile"><canvas id="studio" width="708" height="708"></canvas></div></figure>
-  <figure><figcaption>03　居酒屋近景</figcaption><div class="tile"><video id="clip" muted playsinline preload="auto" src="film"></video></div></figure>
+  <figure><figcaption id="filmTitle">03　居酒屋近景</figcaption><div class="tile"><video id="clip" muted playsinline preload="auto" src="film"></video><!-- PRIOR_FILM --></div></figure>
 </main>
 <section>
-  <button id="play">播放這一鏡</button><button id="slow" aria-pressed="true">半速</button>
+  <button id="play">播放這一鏡</button><button id="slow" aria-pressed="true">半速</button><!-- SWITCH_FILM -->
   <input type="range" aria-label="來源格數" id="cursor" step="1" min="1" max="102">
   <button id="back" aria-label="上一格">−1</button><button id="next" aria-label="下一格">+1</button>
   <output id="time"></output>
@@ -64,7 +64,9 @@ p,footer { color:#d8c7bf;font-size:14px }
 </div>
 <script>
 const people="ACTORS", el=id=>document.getElementById(id);
-const v=el("clip"), range=el("cursor"), version=el("version"), play=el("play");
+const current=el("clip"), previous=el("previousClip"), switchFilm=el("switchFilm");
+let v=current;
+const range=el("cursor"), version=el("version"), play=el("play");
 let who=0, pose=1, old=false, rate=.5, running=false;
 function buttons(holder, names, index, set) {
   holder.replaceChildren(...names.map((name,i)=>{
@@ -123,7 +125,8 @@ function select(actor,k) {
   const p=people[who];
   buttons(el("castMenu"),people.map(a=>a.name),who,i=>select(i,i<2?1:0));
   buttons(el("poses"),["角色設定","微笑","開口","大笑"].slice(0,p.poses.length),pose,i=>select(who,i));
-  v.style.objectPosition=((p.center-360)/560*100)+"% 50%";
+  current.style.objectPosition=((p.center-360)/560*100)+"% 50%";
+  if (previous) previous.style.objectPosition=current.style.objectPosition;
   range.min=p.lo;range.max=p.hi;
   portrait();go(p.poses[pose]);
 }
@@ -154,7 +157,27 @@ document.onkeydown=e=>{
     e.preventDefault(); go(+range.value+(e.key==="ArrowLeft"?-1:1));
   }
 };
-v.onloadedmetadata=()=>go(people[who].poses[pose]);
+function filmTitle() {
+  const prior=v!==current;
+  switchFilm.textContent=prior?"看本次動態":"看前版動態";
+  switchFilm.setAttribute("aria-pressed",prior);
+  el("filmTitle").textContent=prior?"03　居酒屋近景　／　前版":"03　居酒屋近景　／　本次";
+}
+if (previous && switchFilm) {
+  filmTitle();
+  switchFilm.onclick=()=>{
+    const target=+range.value;
+    stop();
+    v.hidden=true;
+    v=v===current?previous:current;
+    v.hidden=false;
+    filmTitle();
+    go(target);
+  };
+}
+for(const film of [current,previous]) if(film) {
+  film.onloadedmetadata=()=>{ if(v===film)go(+range.value); };
+}
 for(const im of document.images) im.onload=portrait;
 select(0,1);
 </script>

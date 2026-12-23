@@ -30,6 +30,7 @@ def add_assets(files, work, name):
             "reaction.py",
             "portrait.py",
             "likeness.py",
+            "refinement.py",
             "xr_acting.py",
             "face_signal.py",
             "xr-curves.json",

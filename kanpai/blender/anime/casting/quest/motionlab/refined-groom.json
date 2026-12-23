@@ -1,0 +1,108 @@
+{
+  "Bob": {
+    "source": [
+      11,
+      58
+    ],
+    "diameters": {
+      "Face framing": {
+        "sections": 80,
+        "before_mm": 11.176,
+        "now_mm": 9.162
+      },
+      "Cheek curls": {
+        "sections": 572,
+        "before_mm": 15.18,
+        "now_mm": 11.92
+      },
+      "Temple ends": {
+        "sections": 787,
+        "before_mm": 12.501,
+        "now_mm": 9.247
+      },
+      "Parting": {
+        "sections": 688,
+        "before_mm": 10.472,
+        "now_mm": 9.025
+      },
+      "Root feathering": {
+        "sections": 174,
+        "before_mm": 11.45,
+        "now_mm": 10.196
+      },
+      "Whorl": {
+        "sections": 79,
+        "before_mm": 9.481,
+        "now_mm": 8.349
+      },
+      "Hairline veil": {
+        "sections": 89,
+        "before_mm": 8.872,
+        "now_mm": 7.858
+      },
+      "Coiffure": {
+        "sections": 4826,
+        "before_mm": 27.957,
+        "now_mm": 23.422
+      }
+    },
+    "locks": 481,
+    "strands": 11008,
+    "bound": 469,
+    "minimum_face_triangles": 19610,
+    "intersections": []
+  },
+  "Pony": {
+    "source": [
+      43,
+      96
+    ],
+    "diameters": {
+      "Face framing": {
+        "sections": 33,
+        "before_mm": 10.818,
+        "now_mm": 8.863
+      },
+      "Loose part": {
+        "sections": 673,
+        "before_mm": 12.212,
+        "now_mm": 8.919
+      },
+      "High pony": {
+        "sections": 2731,
+        "before_mm": 21.405,
+        "now_mm": 17.159
+      },
+      "Parting": {
+        "sections": 294,
+        "before_mm": 10.447,
+        "now_mm": 8.812
+      },
+      "Root feathering": {
+        "sections": 69,
+        "before_mm": 9.423,
+        "now_mm": 8.528
+      },
+      "Whorl": {
+        "sections": 55,
+        "before_mm": 9.507,
+        "now_mm": 8.382
+      },
+      "Hairline veil": {
+        "sections": 13,
+        "before_mm": 8.952,
+        "now_mm": 7.871
+      },
+      "Coiffure": {
+        "sections": 4957,
+        "before_mm": 25.978,
+        "now_mm": 22.336
+      }
+    },
+    "locks": 462,
+    "strands": 11757,
+    "bound": 387,
+    "minimum_face_triangles": 20531,
+    "intersections": []
+  }
+}

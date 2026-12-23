@@ -6,7 +6,7 @@
 
 **Quest 把同一批演員帶進全曲。** [從四鏡接成全曲](#從四鏡接成全曲)說明換鏡後如何繼續使用角色和動作。想改善眼神、衣服側面、髮束或空手手勢，可直接看[四套開源工具怎麼接進角色](#四套開源工具怎麼接進角色)，裡面有試拍數據和[商用授權範圍](#商用與散布時要留什麼)。
 
-想修肩膀、拍手或走路，先看[哪些工具值得用](#哪些工具值得用)。[日文與正體中文燒字全曲](kanpai/blender/anime/casting/quest/kanpai-quest-3d-lyrics.mp4)保留原版動作，適合拿來對照實驗鏡頭。
+想修肩膀、拍手或走路，先看[哪些工具值得用](#哪些工具值得用)。想調笑眼，先看[單開 Humanoit 的差別](#怎麼分辨是哪一項起作用)，再看[GNM 能不能從成品讀出眨眼](#動畫裡的眨眼能讀回來嗎)。[日文與正體中文燒字全曲](kanpai/blender/anime/casting/quest/kanpai-quest-3d-lyrics.mp4)保留原版動作，適合拿來對照實驗鏡頭。
 
 第一次做，先從[左手練習](#左手練習)試兩套骨架。想知道為什麼手腕明明到位、手肘還是怪，先看[真人抬手練習](#真人抬手練習)的第 25 格。已有角色的人可以直接看[如何換模型](#換成自己的模型)和[如何接動捕](#接上真人動捕)。
 
@@ -224,7 +224,7 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 | 打招呼、對望、手型生硬 | [Humanoit、Handcraft](#四套開源工具怎麼接進角色) | **特寫有用。** 第 03 鏡用前者控制眼神，後者提供 64 組手勢。空手可以換指形，握杯和拍手仍需量測實際接觸。 |
 | 頭髮成塊、身形偏離設定圖 | [Mesh2Hair、charbaby](#怎麼分辨是哪一項起作用) | **局部有用。** 試拍採用髮絲與輪廓擬合模組。髮根分區、肩線和裁片需要先定好。保留原來的骨長與關節，避免為了貼合單張投影改壞側面。 |
 | 轉腕時變細，或換骨架後雙手對不準 | [Google GNM Body](#google-gnm-可以幫哪一段) | **適合核對骨長和學習分段扭轉。** 片中已有保體積蒙皮和前臂扭轉骨。測試後保留六人的骨長，校正動作時用 IK 固定手掌。 |
-| 臉部反應太一致 | [GNM Head 與 Prediction](#用臉部表演帶動眉眼) | **有表演影片再試。** 先拆開眉眼和嘴角的左右控制。這版尚未用 GNM 驅動臉部。 |
+| 閉眼和開口時機難判斷 | [GNM Head、OpenXR Head 和 GLR Small](#動畫裡的眨眼能讀回來嗎) | **校正後適合檢查表演。** 211 格中有 39 格達到閉眼門檻，抓到 38 格，多報 6 格。若要[讓真人表演帶動眉眼](#用臉部表演帶動眉眼)，還要做左右控制分離和重定向。 |
 
 找 NVIDIA 的布料工具時，先看要改哪一層。**布面紋理和反光**選 SimReady Materials。**遊戲裡衣服的變形和碰撞**可評估 [NvCloth](https://github.com/NVIDIAGameWorks/NvCloth)，這部片已有雙層解算器，為了換布紋不需要移植它。[RTXCR Material Library](https://github.com/NVIDIA-RTX/RTXCR-Material-Library) 提供皮膚次表面散射與毛髮著色，[NVlabs/Fabrics](https://github.com/NVlabs/Fabrics) 用於機器人控制。後三者都沒有用在這次試拍。
 
@@ -305,7 +305,7 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 ### 商用時要分開核對的授權
 
-- **Google GNM**　[程式](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/LICENSE)和這次量測用的 [Body v4 模型](https://huggingface.co/google/gnm-v4/tree/8d61589a34a9d2edbaf29a36bf280421f3aab632)採 Apache 2.0。可商用。若隨工具重新散布原始碼、修改版或模型，依授權附上條款、保留適用聲明、標明修改。本專案只附量測程式和結果。
+- **Google GNM**　[程式](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/LICENSE)、[GLR Small 程式與權重](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/prediction/models/cards/glr_head_v4_0.md#license)和本次使用的 [Body、Head、OpenXR Head v4 模型](https://huggingface.co/google/gnm-v4/tree/8d61589a34a9d2edbaf29a36bf280421f3aab632)採 Apache 2.0。可商用。若隨工具重新散布原始碼、修改版或模型，依授權附上條款、保留適用聲明、標明修改。本專案只附量測程式和結果。
 - **MotionBricks**　[程式採 Apache 2.0，SOMA 權重適用 NVIDIA Open Model Agreement](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/docs/soma_model.md#license-and-terms-of-use)。官方列出的 [Bones 衍生 BVH 和 CSV 範例](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/assets/motions/README.md)限內部評估，商用流程排除這批動作及其衍生內容。[CMU 動捕使用說明](https://github.com/una-dinosauria/cmu-mocap/blob/09a07f54f3bbb58797325f009282d0b2048a2871/READMEFIRST.txt#L169-L183)和 Ultraleap 的聲明隨 BVH 包保留。
 - **RGB MoCap 與 GEM-X**　[RGB MoCap 程式為 MIT](https://github.com/toyxyz/toyxyz_RGBMocap/blob/02d07f104cec54d2896d242fb2f6acb262263ecd/LICENSE)。各後端另有條款。GEM-X 的預設程式為 Apache 2.0，另查[第三方模組清單](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df171deff4f293c08e643eb450981e/ATTRIBUTIONS.md)。[這次採用的 NVIDIA 權重](https://huggingface.co/nvidia/GEM-X/tree/b111f2dcf3ebcf57965fd53499cb645dfa5ba25c)適用 [模型卡列明的 NVIDIA Open Model License Agreement](https://huggingface.co/nvidia/GEM-X/blob/b111f2dcf3ebcf57965fd53499cb645dfa5ba25c/README.md)。官方標為可商用。倉庫的 Apache 2.0 原始碼授權不涵蓋這些權重。只取單人身體所需元件，手動指定裁切區域。新增偵測、分割、手部或攝影機模型時，先逐項核對權重和用途。
 - **骨架和手部權重**　這次用到的 [SOMA-X 中立骨架](https://huggingface.co/nvidia/SOMA-X/blob/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_neutral.npz)採 [Apache 2.0](https://huggingface.co/nvidia/SOMA-X/blob/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/LICENSE)。GEM-X 另有手部流程，須另外取得 [EgoHand v1 權重](https://huggingface.co/nvidia/EgoHand-v1/tree/a153616c5192e6a8b09dbd302f682093080c5b83)，適用 OpenMDW 1.1。這次量的是全身流程提供的指尖。
@@ -345,9 +345,28 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 **直接換骨長會破壞拍手接觸。** 主角上臂長 225.5 mm，將 GNM 平均模型縮放到主角身高後，上臂約 274.0 mm。固定雙肩位置和手臂方向，只換上下臂骨長，主角 11 次拍合的單隻腕心平均移位 44.59 mm，左右腕間距平均改變 11.03 mm。做動作轉移時先保留[六人的設定比例](kanpai/blender/anime/casting/sizing.py)，再重解肘點、手掌和手指。可查[逐人骨長](kanpai/blender/anime/casting/quest/motionlab/gnm-arms.json)和[六人的截面量測](kanpai/blender/anime/casting/quest/motionlab/kanpai-twist.json)。
 
+#### 動畫裡的眨眼能讀回來嗎
+
+[看三個角色的臉部測試，12.16 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-face-readback.mp4) · [逐格控制量](kanpai/blender/anime/casting/quest/motionlab/face-series.csv) · [改變裁切的結果](kanpai/blender/anime/casting/quest/motionlab/face-check.json) · [重做方法](kanpai/blender/anime/casting/quest/motionlab/README.md#用-gnm-量眼瞼和嘴唇)
+
+**做表情和檢查表情分兩步。** [第 03 鏡逐項對照](kanpai/blender/anime/casting/quest/lab/isolation.png)的第一排只開 Humanoit，眼瞼會動。第二排單獨調臉頰、嘴角和下顎，笑容才撐起來。上面的影片再用 Google GNM 的 [GLR Small](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/prediction/models/cards/glr_head_v4_0.md) 從成品回推，看看畫面能不能讀出原來排的動作。中間的點是模型估計的位置，金線是動畫設定，綠線是影像回推。
+
+**大眼睛要先校正。** 短髮同事第 36 格的眼睛已閉上，估出的上下眼瞼間距仍有眼寬的 23.8%。拿正面中性頭的睜眼比例直接換算，閉眼值只有 0.11。用第 03 鏡原版 102 格中的睜眼和閉眼姿勢校正，再取連續三格的中位數，這格得到 0.80。馬尾同事第 61 格從 0.10 到 0.85，戴眼鏡的主角第 132 格從 0.15 到 0.88。三人的原設定都是 1.00。
+
+| 驗證對象 | 總格數 | 閉眼控制值至少 0.70 的格數 | 正確抓到 | 漏掉 | 多報 |
+|---|---:|---:|---:|---:|---:|
+| 第 03 鏡新版，短髮同事 | 48 | 8 | 7 | 1 | 1 |
+| 第 03 鏡新版，馬尾同事 | 54 | 8 | 8 | 0 | 4 |
+| 第 27 鏡主角，第 109 至 217 格 | 109 | 23 | 23 | 0 | 1 |
+| 合計 | 211 | 39 | 38 | 1 | 6 |
+
+這裡數的是影格，連續閉眼五格會計五次。把臉框左右移動 4% 或調整邊長 8%，同一套校正會抓到 36 至 38 格，多報 6 至 9 格。第 03 鏡兩版共用角色與機位，主角的生日鏡沒參與校正。這是本片的動畫檢查，不能推論到所有真人表演。
+
+**怎麼決定要不要改。** 先看曲線在哪裡分開，再逐格回到畫面。短髮同事第 35 格提早報閉眼，第 41 格又提早報睜眼。下顎張開的趨勢容易讀到，但回推控制量的平均絕對誤差仍有 0.09 至 0.13。保留原本的歌詞時間和閉唇動作，別用估計值覆蓋。臉型、眼距和臉頰體積仍要對著設定圖修。這輪沒有換臉，也沒有讓 GNM 控制成片的演員。
+
 #### 用臉部表演帶動眉眼
 
-[GNM Head](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/shape/README_HEAD.md#model-parameters)把頭型、表情和頭眼關節分開。[GNM Prediction](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/prediction/README.md#pipeline-overview)能從照片或單機位臉部影片估計這些資料。Head 和 Body 共用 383 維表情，兩套身分參數不能直接互換。以下是尚待實拍的臉部測試。
+[GNM Head](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/shape/README_HEAD.md#model-parameters)把頭型、表情和頭眼關節分開。[GNM Prediction](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/prediction/README.md#pipeline-overview)能從照片或單機位臉部影片估計這些資料。Head 和 Body 共用 383 維表情，兩套身分參數不能直接互換。前一節測了從動畫讀回眼口動作。以下的真人表演轉移仍待實拍。
 
 **先保留兩個角色的長相，只換表演。** 目前的[臉部控制器](kanpai/blender/anime/casting/face.py)有十個主要輸入，演出再加上[抿唇](kanpai/blender/anime/casting/performer.py)。閉眼和臉頰左右略有時差，但多半由同一條曲線算出。參考[雙人試片的表情對照](kanpai/blender/anime/casting/study/exchange.jpg)，用第 55 格的忍笑和第 68 格的張嘴大笑來測，最容易看出眼周、嘴角和臉頰有沒有互相呼應。
 

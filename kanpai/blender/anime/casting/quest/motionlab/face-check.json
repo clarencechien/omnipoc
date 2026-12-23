@@ -1,0 +1,747 @@
+{
+  "source_rgb_sha256": {
+    "original": "9cdfa4aebfbfa25eaef7b59b79087439c7a6a07379bc19bd9e151bde245032b4",
+    "welcome": "f65e6d9e5127afa07bb1fa71661e838bce04c55f1a30de6616fe9d2708c4058b",
+    "lead": "1219b5f7740165c2e5b9c0ec6651c4592eee063dddeffc804e6a84e4744f28f3"
+  },
+  "model_sha256": {
+    "gnm_head.npz": "89bfb586614cf9baf7afbbe552877d6e96ea9d1877117fb8d01ebca0b0a2fc44",
+    "gnm_openxr_head.npz": "92b12b276fa9612c529ff58ff68847691ba31ec3551f498f8f7e32a5dc544229",
+    "model.tflite": "3bc19356b095dd4973e9781c771eb0838787f7dc5c3e1544b56c7670d01cb174",
+    "metadata.json": "6e3426d4e9d84eeef0fc6fd29b00ed01ce7ea57d7da85e729a00c16bf41102b2",
+    "head_sparse_68.txt": "d8b6066a87ca37c48bcf4d0834542db841709b65cb983e873fa1e441a22219d0"
+  },
+  "runtime": {
+    "ai-edge-litert": "2.5.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "Pillow": "13.0.0"
+  },
+  "input": "hand-framed 448px RGB; single-frame GLR Small v4.0; no identity fitting",
+  "mapping_check": {
+    "unseen_wink": {
+      "mean_mm": 0.2766,
+      "maximum_mm": 1.0567
+    },
+    "unseen_lips": {
+      "mean_mm": 0.2358,
+      "maximum_mm": 0.8655
+    },
+    "neutral_eye_ratio": 0.2676170620451509
+  },
+  "threshold": 0.7,
+  "calibration_source": "original 03, 102 frames, Bob and Pony pooled",
+  "calibration": {
+    "open": 0.3151507299132573,
+    "closed": 0.22667970043143565,
+    "open_frames": 80,
+    "closed_frames": 4,
+    "jaw": [
+      4.285350283057899,
+      -0.506040844307625
+    ]
+  },
+  "controller_labels": "blink and jaw; not physical eyelid or lip distances",
+  "camera_keys": [
+    [
+      [
+        1,
+        778,
+        346,
+        368
+      ],
+      [
+        15,
+        810,
+        339,
+        368
+      ],
+      [
+        36,
+        862,
+        321,
+        368
+      ],
+      [
+        48,
+        900,
+        330,
+        368
+      ]
+    ],
+    [
+      [
+        49,
+        396,
+        317,
+        368
+      ],
+      [
+        102,
+        396,
+        317,
+        368
+      ]
+    ],
+    [
+      [
+        109,
+        591,
+        269,
+        330
+      ],
+      [
+        127,
+        642,
+        257,
+        338
+      ],
+      [
+        144,
+        660,
+        252,
+        352
+      ],
+      [
+        163,
+        690,
+        283,
+        366
+      ],
+      [
+        180,
+        708,
+        313,
+        382
+      ],
+      [
+        194,
+        684,
+        286,
+        382
+      ],
+      [
+        207,
+        631,
+        242,
+        390
+      ],
+      [
+        217,
+        607,
+        247,
+        388
+      ]
+    ]
+  ],
+  "crop_dx_scale": {
+    "main": [
+      0,
+      1
+    ],
+    "left": [
+      -0.04,
+      1
+    ],
+    "right": [
+      0.04,
+      1
+    ],
+    "tighter": [
+      0,
+      0.92
+    ],
+    "wider": [
+      0,
+      1.08
+    ]
+  },
+  "results": {
+    "main": {
+      "Bob": {
+        "first": 1,
+        "frames": 48,
+        "target": [
+          [
+            18,
+            19
+          ],
+          [
+            36,
+            41
+          ]
+        ],
+        "predicted": [
+          [
+            18,
+            19
+          ],
+          [
+            35,
+            40
+          ]
+        ],
+        "uncalibrated_hits": 0,
+        "hits": 7,
+        "missed": [
+          41
+        ],
+        "extra": [
+          35
+        ],
+        "blink_mae": 0.11633,
+        "jaw_mae": 0.12756,
+        "jaw_lip_correlation": 0.94843
+      },
+      "Pony": {
+        "first": 49,
+        "frames": 54,
+        "target": [
+          [
+            59,
+            64
+          ],
+          [
+            79,
+            80
+          ]
+        ],
+        "predicted": [
+          [
+            58,
+            65
+          ],
+          [
+            78,
+            81
+          ]
+        ],
+        "uncalibrated_hits": 0,
+        "hits": 8,
+        "missed": [],
+        "extra": [
+          58,
+          65,
+          78,
+          81
+        ],
+        "blink_mae": 0.16585,
+        "jaw_mae": 0.09289,
+        "jaw_lip_correlation": 0.94681
+      },
+      "Lead": {
+        "first": 109,
+        "frames": 109,
+        "target": [
+          [
+            131,
+            134
+          ],
+          [
+            170,
+            184
+          ],
+          [
+            192,
+            195
+          ]
+        ],
+        "predicted": [
+          [
+            131,
+            134
+          ],
+          [
+            170,
+            184
+          ],
+          [
+            191,
+            195
+          ]
+        ],
+        "uncalibrated_hits": 0,
+        "hits": 23,
+        "missed": [],
+        "extra": [
+          191
+        ],
+        "blink_mae": 0.22165,
+        "jaw_mae": 0.11048,
+        "jaw_lip_correlation": 0.94468
+      }
+    },
+    "left": {
+      "Bob": {
+        "first": 1,
+        "frames": 48,
+        "target": [
+          [
+            18,
+            19
+          ],
+          [
+            36,
+            41
+          ]
+        ],
+        "predicted": [
+          [
+            18,
+            19
+          ],
+          [
+            35,
+            40
+          ]
+        ],
+        "uncalibrated_hits": 0,
+        "hits": 7,
+        "missed": [
+          41
+        ],
+        "extra": [
+          35
+        ],
+        "blink_mae": 0.09293,
+        "jaw_mae": 0.1349,
+        "jaw_lip_correlation": 0.94322
+      },
+      "Pony": {
+        "first": 49,
+        "frames": 54,
+        "target": [
+          [
+            59,
+            64
+          ],
+          [
+            79,
+            80
+          ]
+        ],
+        "predicted": [
+          [
+            59,
+            66
+          ],
+          [
+            78,
+            81
+          ]
+        ],
+        "uncalibrated_hits": 0,
+        "hits": 8,
+        "missed": [],
+        "extra": [
+          65,
+          66,
+          78,
+          81
+        ],
+        "blink_mae": 0.16637,
+        "jaw_mae": 0.09984,
+        "jaw_lip_correlation": 0.94257
+      },
+      "Lead": {
+        "first": 109,
+        "frames": 109,
+        "target": [
+          [
+            131,
+            134
+          ],
+          [
+            170,
+            184
+          ],
+          [
+            192,
+            195
+          ]
+        ],
+        "predicted": [
+          [
+            131,
+            134
+          ],
+          [
+            170,
+            185
+          ],
+          [
+            191,
+            195
+          ]
+        ],
+        "uncalibrated_hits": 0,
+        "hits": 23,
+        "missed": [],
+        "extra": [
+          185,
+          191
+        ],
+        "blink_mae": 0.2251,
+        "jaw_mae": 0.10546,
+        "jaw_lip_correlation": 0.94842
+      }
+    },
+    "right": {
+      "Bob": {
+        "first": 1,
+        "frames": 48,
+        "target": [
+          [
+            18,
+            19
+          ],
+          [
+            36,
+            41
+          ]
+        ],
+        "predicted": [
+          [
+            18,
+            19
+          ],
+          [
+            35,
+            40
+          ]
+        ],
+        "uncalibrated_hits": 0,
+        "hits": 7,
+        "missed": [
+          41
+        ],
+        "extra": [
+          35
+        ],
+        "blink_mae": 0.08949,
+        "jaw_mae": 0.12231,
+        "jaw_lip_correlation": 0.94824
+      },
+      "Pony": {
+        "first": 49,
+        "frames": 54,
+        "target": [
+          [
+            59,
+            64
+          ],
+          [
+            79,
+            80
+          ]
+        ],
+        "predicted": [
+          [
+            58,
+            66
+          ],
+          [
+            69,
+            70
+          ],
+          [
+            78,
+            81
+          ]
+        ],
+        "uncalibrated_hits": 0,
+        "hits": 8,
+        "missed": [],
+        "extra": [
+          58,
+          65,
+          66,
+          69,
+          70,
+          78,
+          81
+        ],
+        "blink_mae": 0.16141,
+        "jaw_mae": 0.08637,
+        "jaw_lip_correlation": 0.96764
+      },
+      "Lead": {
+        "first": 109,
+        "frames": 109,
+        "target": [
+          [
+            131,
+            134
+          ],
+          [
+            170,
+            184
+          ],
+          [
+            192,
+            195
+          ]
+        ],
+        "predicted": [
+          [
+            131,
+            134
+          ],
+          [
+            170,
+            184
+          ],
+          [
+            191,
+            195
+          ]
+        ],
+        "uncalibrated_hits": 0,
+        "hits": 23,
+        "missed": [],
+        "extra": [
+          191
+        ],
+        "blink_mae": 0.20784,
+        "jaw_mae": 0.11259,
+        "jaw_lip_correlation": 0.95319
+      }
+    },
+    "tighter": {
+      "Bob": {
+        "first": 1,
+        "frames": 48,
+        "target": [
+          [
+            18,
+            19
+          ],
+          [
+            36,
+            41
+          ]
+        ],
+        "predicted": [
+          [
+            18,
+            19
+          ],
+          [
+            36,
+            40
+          ]
+        ],
+        "uncalibrated_hits": 0,
+        "hits": 7,
+        "missed": [
+          41
+        ],
+        "extra": [],
+        "blink_mae": 0.08793,
+        "jaw_mae": 0.10892,
+        "jaw_lip_correlation": 0.95607
+      },
+      "Pony": {
+        "first": 49,
+        "frames": 54,
+        "target": [
+          [
+            59,
+            64
+          ],
+          [
+            79,
+            80
+          ]
+        ],
+        "predicted": [
+          [
+            58,
+            65
+          ],
+          [
+            78,
+            81
+          ]
+        ],
+        "uncalibrated_hits": 0,
+        "hits": 8,
+        "missed": [],
+        "extra": [
+          58,
+          65,
+          78,
+          81
+        ],
+        "blink_mae": 0.13924,
+        "jaw_mae": 0.10104,
+        "jaw_lip_correlation": 0.95574
+      },
+      "Lead": {
+        "first": 109,
+        "frames": 109,
+        "target": [
+          [
+            131,
+            134
+          ],
+          [
+            170,
+            184
+          ],
+          [
+            192,
+            195
+          ]
+        ],
+        "predicted": [
+          [
+            131,
+            134
+          ],
+          [
+            169,
+            184
+          ],
+          [
+            191,
+            195
+          ]
+        ],
+        "uncalibrated_hits": 0,
+        "hits": 23,
+        "missed": [],
+        "extra": [
+          169,
+          191
+        ],
+        "blink_mae": 0.21466,
+        "jaw_mae": 0.12002,
+        "jaw_lip_correlation": 0.9491
+      }
+    },
+    "wider": {
+      "Bob": {
+        "first": 1,
+        "frames": 48,
+        "target": [
+          [
+            18,
+            19
+          ],
+          [
+            36,
+            41
+          ]
+        ],
+        "predicted": [
+          [
+            18,
+            19
+          ],
+          [
+            35,
+            40
+          ]
+        ],
+        "uncalibrated_hits": 0,
+        "hits": 7,
+        "missed": [
+          41
+        ],
+        "extra": [
+          35
+        ],
+        "blink_mae": 0.09693,
+        "jaw_mae": 0.16224,
+        "jaw_lip_correlation": 0.9282
+      },
+      "Pony": {
+        "first": 49,
+        "frames": 54,
+        "target": [
+          [
+            59,
+            64
+          ],
+          [
+            79,
+            80
+          ]
+        ],
+        "predicted": [
+          [
+            58,
+            66
+          ],
+          [
+            69,
+            70
+          ],
+          [
+            78,
+            81
+          ]
+        ],
+        "uncalibrated_hits": 0,
+        "hits": 8,
+        "missed": [],
+        "extra": [
+          58,
+          65,
+          66,
+          69,
+          70,
+          78,
+          81
+        ],
+        "blink_mae": 0.15015,
+        "jaw_mae": 0.09513,
+        "jaw_lip_correlation": 0.95865
+      },
+      "Lead": {
+        "first": 109,
+        "frames": 109,
+        "target": [
+          [
+            131,
+            134
+          ],
+          [
+            170,
+            184
+          ],
+          [
+            192,
+            195
+          ]
+        ],
+        "predicted": [
+          [
+            131,
+            132
+          ],
+          [
+            170,
+            184
+          ],
+          [
+            192,
+            195
+          ]
+        ],
+        "uncalibrated_hits": 0,
+        "hits": 21,
+        "missed": [
+          133,
+          134
+        ],
+        "extra": [],
+        "blink_mae": 0.22129,
+        "jaw_mae": 0.1208,
+        "jaw_lip_correlation": 0.95005
+      }
+    }
+  },
+  "measurements_sha256": "6835062f4bdab304c004be22b6e33e47c48afe5edfb135e7e04afc7629e00ff7"
+}

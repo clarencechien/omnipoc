@@ -4,6 +4,8 @@
 
 **先看原片出問題的那一格。** 肩膀的形狀、拍手的接觸、走路的節奏和布料的反光，各有不同的控制方式。下列檢視器可在 GitHub 點「Download raw file」下載後離線開啟。所有測試都使用《乾杯》自己的角色。原版全曲和下列實驗分開保存。
 
+[臉部控制與影像回推，12.16 秒](kanpai-face-readback.mp4) · [臉部測試方法](#用-gnm-量眼瞼和嘴唇)
+
 ## 第 27 鏡的右肩
 
 [![同姿勢下的原版、袖山修正、牛津布材質](kanpai-shoulder.jpg)](kanpai-shoulder.jpg)
@@ -111,6 +113,39 @@ curl -fL https://huggingface.co/google/gnm-v4/resolve/8d61589a34a9d2edbaf29a36bf
 python3 -m pip install -t "$work/gnm-deps" etils==1.15.0 absl-py==2.5.1 immutabledict==4.3.1 jaxtyping==0.3.11 fsspec zipp
 PYTHONPATH="$gnm:$work/gnm-deps" python3 gnm_arms.py "$work" "$work/body.npz" "$work/gnm-arms.json"
 python3 wrist_review.py "$work" "$work/kanpai-wrist.html"
+```
+
+### 用 GNM 量眼瞼和嘴唇
+
+[逐格對照影片](kanpai-face-readback.mp4) · [影片時間與檢查](kanpai-face-readback.json) · [211 格曲線](face-series.csv) · [五組臉框測試](face-check.json) · [如何判讀](../../../../../../guide.md#動畫裡的眨眼能讀回來嗎)
+
+**前 8.44 秒都是原速。** 先看短髮同事和馬尾同事，再看戴眼鏡的主角。最後各選一小段，以三分之一速度重播。影片無聲，兩側的臉來自同一張影格。右邊兩張圖的金線是這部動畫自己的閉眼與下顎設定，綠線從影像回推。
+
+1. [擷取與量測](face_probe.py)先用 [03 原版](../lab/original.mp4)的 102 格搭配[原有曲線](../lab/motion.json)作校正。再另讀 [03 試拍](../lab/welcome.mp4)和第 27 鏡主角 109 格。先手動標出每段臉框的位置和大小，兩位女生的原版和試拍共用同一套框。GLR 只接收每格裁成 448 × 448 的 RGB。第 27 鏡用已算完的 720p PNG，核對時先套上日文口型再讀動畫控制量。
+2. [對應眼瞼和嘴唇](face_signal.py)先驗證 GNM Head 和 OpenXR Head 的中性網格一致，再用中性、閉眼、張嘴與微笑四種三維姿勢比對 729 個特徵點與官方 68 個稀疏點。對各稀疏點，在最近的 12 個候選中做非負加權，權重合計為 1。只用中性姿勢配對時，靠在一起的上唇與下唇容易配反。另用未參與配對的單眼閉合和偏側笑口檢查眼口 32 點，平均偏差 0.28 和 0.24 mm。這是三維網格內插誤差，影像追蹤還有別的誤差。
+3. 左右眼各用兩組上下眼瞼，除以各自眼寬再平均。嘴以三組內唇點除以嘴角間距。量垂直於兩端連線的分量，轉頭和遮擋仍會影響結果。影片左下顯示的比值來自特徵點。中間的未校正值是用 GNM 中性正面頭的眼寬比 0.268 當作全開，間距零當作全閉，線性換算後限制在 0 到 1。這是本片設定的比較基準。
+4. 兩位女生的原版合用一組校正。取閉眼設定不超過 0.25 的 80 格和至少 0.70 的 4 格，取眼瞼間距比的中位數，各為 0.315 和 0.227。把兩頭映到 0 和 1，限制範圍後逐人取三格中位數。下顎另以原版的口部開度比做線性擬合。原版資料不計入 211 格成績。另將驗證用的臉框左移、右移、放大、縮小各測一次，校正參數保持不變。
+5. [分析片](face_movie.py)確認 RGB 雜湊和推論時一樣，再疊上每格的實際取樣點。讀回 304 格，分別核對兩張圖的游標，最大偏差各 1 像素。[測試](test_face_signal.py)可直接用 CSV 驗算各格，無需下載模型。這組實驗沒有用 GMR、身分擬合或真人影片。
+
+準備上節的 GNM 原始碼與 Python 相依套件，另用 Git LFS 取回兩支第 03 鏡的影片。待[第 27 鏡](#套回分鏡)的第 109 至 217 格渲染完畢即可執行。模型和資料放在本機工作目錄，可從官方來源重新下載。[GLR 模型卡](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/prediction/models/cards/glr_head_v4_0.md)列有授權與輸入限制。
+
+```bash
+glr="$work/glr"
+mkdir -p "$glr/model"
+cp "$gnm/gnm/shape/data/landmarks/head_sparse_68.txt" "$glr/"
+head_revision=8d61589a34a9d2edbaf29a36bf280421f3aab632
+glr_revision=e7139c988ea7c1c6f0fc481fc0a5d7198f0f217a
+for file in gnm_head.npz gnm_openxr_head.npz; do
+  curl -fL "https://huggingface.co/google/gnm-v4/resolve/$head_revision/v4_0/$file" -o "$glr/model/$file"
+done
+for file in metadata.json model.tflite; do
+  curl -fL "https://huggingface.co/google/glr-v4/resolve/$glr_revision/v4_0/tflite/glr_head_small/$file" -o "$glr/model/$file"
+done
+python3 -m pip install ai-edge-litert==2.5.0 Pillow==13.0.0
+blender_run face_probe.py "$work" record
+PYTHONPATH="$gnm:$work/gnm-deps" python3 face_probe.py "$work" measure --stress
+python3 face_movie.py "$work" "$work/kanpai-face-readback.mp4"
+python3 -m unittest -v test_face_signal
 ```
 
 ### 重建步態

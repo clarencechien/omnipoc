@@ -1,0 +1,42 @@
+{
+  "frames": 304,
+  "fps": 25,
+  "full_speed": [
+    [
+      "welcome",
+      1,
+      48
+    ],
+    [
+      "welcome",
+      49,
+      102
+    ],
+    [
+      "lead",
+      109,
+      217
+    ]
+  ],
+  "third_speed": {
+    "Bob": [
+      33,
+      43
+    ],
+    "Pony": [
+      56,
+      66
+    ],
+    "Lead": [
+      129,
+      137
+    ]
+  },
+  "peak_cursor_error_px": [
+    1,
+    1
+  ],
+  "study": "461ae04c8e9cfb9f3344c0562a04f332b9f6fca511590627305442f4244c259b",
+  "sha256": "a42dc8a0ac0133b86003d5eecd3c583edc4129f24ab0c198801cc04e7cb8231e",
+  "bytes": 6601755
+}

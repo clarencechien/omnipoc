@@ -1,0 +1,556 @@
+{
+  "shot": "28d",
+  "fps": 25,
+  "paired_frames": 876,
+  "surfaces": true,
+  "measurements": [
+    "Equivalent frame numbers, identical torso, head, legs and world transform.",
+    "Shoulder is relative to the rest clavicle carried by the current chest.",
+    "Elbow flexion is zero at extension. Wrist uses forearm to wrist-bone angle.",
+    "Handle-space excursion measures wrist movement about the post from frame 1.",
+    "All 30 parent-relative finger rotations checked at every frame per actor.",
+    "Bounds and BVH tests cover both arms against the same actor\u2019s rigid glass and handle."
+  ],
+  "actors": {
+    "Lead": {
+      "side": ".R",
+      "frames": 146,
+      "source": {
+        "held": {
+          "peak_shoulder_rise_mm": 76.303,
+          "peak_shoulder_advance_mm": 90.899,
+          "peak_elbow_flex_deg": 102.951,
+          "peak_wrist_bend_deg": 28.469,
+          "peak_wrist_in_handle_space_mm": 78.886,
+          "peak_rim_height_mm": 1659.601,
+          "peak_cup_tilt_deg": 10.695,
+          "peak_rim_acceleration_m_s2": 1.843,
+          "minimum_elbow_flex_deg": 75.4
+        },
+        "free": {
+          "peak_shoulder_rise_mm": 20.778,
+          "peak_shoulder_advance_mm": 49.068,
+          "peak_elbow_flex_deg": 48.116,
+          "peak_wrist_bend_deg": 26.096,
+          "minimum_elbow_flex_deg": 15.591
+        },
+        "join_error_mm": 0.0,
+        "surface": {
+          "frames": 146,
+          "arms": [
+            ".R",
+            ".L"
+          ],
+          "free_arm_box_clearance_mm": 160.5937,
+          "cup_parts": [
+            "Handle seat",
+            "Handle seat.001",
+            "Rim | heavy base",
+            "Rim | rolled",
+            "Tankard | flutes",
+            "Tankard | foot",
+            "Tankard | handle"
+          ],
+          "radial_gap_mm": [
+            0.2889,
+            1.0385
+          ],
+          "intersections": []
+        }
+      },
+      "adjusted": {
+        "held": {
+          "peak_shoulder_rise_mm": 34.273,
+          "peak_shoulder_advance_mm": 62.322,
+          "peak_elbow_flex_deg": 94.872,
+          "peak_wrist_bend_deg": 21.512,
+          "peak_wrist_in_handle_space_mm": 0.0,
+          "peak_rim_height_mm": 1598.535,
+          "peak_cup_tilt_deg": 11.052,
+          "peak_rim_acceleration_m_s2": 1.381,
+          "minimum_elbow_flex_deg": 49.04
+        },
+        "free": {
+          "peak_shoulder_rise_mm": 13.293,
+          "peak_shoulder_advance_mm": 33.323,
+          "peak_elbow_flex_deg": 42.984,
+          "peak_wrist_bend_deg": 18.499,
+          "minimum_elbow_flex_deg": 23.379
+        },
+        "join_error_mm": 0.0,
+        "surface": {
+          "frames": 146,
+          "arms": [
+            ".R",
+            ".L"
+          ],
+          "free_arm_box_clearance_mm": 153.2534,
+          "cup_parts": [
+            "Handle seat",
+            "Handle seat.001",
+            "Rim | heavy base",
+            "Rim | rolled",
+            "Tankard | flutes",
+            "Tankard | foot",
+            "Tankard | handle"
+          ],
+          "radial_gap_mm": [
+            0.2917,
+            0.9833
+          ],
+          "intersections": []
+        }
+      }
+    },
+    "Junior": {
+      "side": ".R",
+      "frames": 146,
+      "source": {
+        "held": {
+          "peak_shoulder_rise_mm": 59.079,
+          "peak_shoulder_advance_mm": 77.759,
+          "peak_elbow_flex_deg": 102.255,
+          "peak_wrist_bend_deg": 27.928,
+          "peak_wrist_in_handle_space_mm": 59.81,
+          "peak_rim_height_mm": 1558.63,
+          "peak_cup_tilt_deg": 10.571,
+          "peak_rim_acceleration_m_s2": 1.384,
+          "minimum_elbow_flex_deg": 65.64
+        },
+        "free": {
+          "peak_shoulder_rise_mm": 23.813,
+          "peak_shoulder_advance_mm": 27.491,
+          "peak_elbow_flex_deg": 57.651,
+          "peak_wrist_bend_deg": 8.13,
+          "minimum_elbow_flex_deg": 15.701
+        },
+        "join_error_mm": 0.0,
+        "surface": {
+          "frames": 146,
+          "arms": [
+            ".R",
+            ".L"
+          ],
+          "free_arm_box_clearance_mm": 290.6684,
+          "cup_parts": [
+            "Handle seat",
+            "Handle seat.001",
+            "Rim | heavy base",
+            "Rim | rolled",
+            "Tankard | flutes",
+            "Tankard | foot",
+            "Tankard | handle"
+          ],
+          "radial_gap_mm": [
+            0.5768,
+            1.0046
+          ],
+          "intersections": []
+        }
+      },
+      "adjusted": {
+        "held": {
+          "peak_shoulder_rise_mm": 28.675,
+          "peak_shoulder_advance_mm": 55.747,
+          "peak_elbow_flex_deg": 94.721,
+          "peak_wrist_bend_deg": 18.071,
+          "peak_wrist_in_handle_space_mm": 0.0,
+          "peak_rim_height_mm": 1545.735,
+          "peak_cup_tilt_deg": 11.185,
+          "peak_rim_acceleration_m_s2": 1.365,
+          "minimum_elbow_flex_deg": 48.855
+        },
+        "free": {
+          "peak_shoulder_rise_mm": 15.746,
+          "peak_shoulder_advance_mm": 18.471,
+          "peak_elbow_flex_deg": 56.746,
+          "peak_wrist_bend_deg": 6.658,
+          "minimum_elbow_flex_deg": 23.68
+        },
+        "join_error_mm": 0.0,
+        "surface": {
+          "frames": 146,
+          "arms": [
+            ".R",
+            ".L"
+          ],
+          "free_arm_box_clearance_mm": 243.7476,
+          "cup_parts": [
+            "Handle seat",
+            "Handle seat.001",
+            "Rim | heavy base",
+            "Rim | rolled",
+            "Tankard | flutes",
+            "Tankard | foot",
+            "Tankard | handle"
+          ],
+          "radial_gap_mm": [
+            0.5789,
+            0.9827
+          ],
+          "intersections": []
+        }
+      }
+    },
+    "Senior": {
+      "side": ".L",
+      "frames": 146,
+      "source": {
+        "held": {
+          "peak_shoulder_rise_mm": 72.168,
+          "peak_shoulder_advance_mm": 104.963,
+          "peak_elbow_flex_deg": 85.73,
+          "peak_wrist_bend_deg": 25.036,
+          "peak_wrist_in_handle_space_mm": 79.116,
+          "peak_rim_height_mm": 1438.688,
+          "peak_cup_tilt_deg": 11.457,
+          "peak_rim_acceleration_m_s2": 1.579,
+          "minimum_elbow_flex_deg": 46.801
+        },
+        "free": {
+          "peak_shoulder_rise_mm": 22.552,
+          "peak_shoulder_advance_mm": 51.2,
+          "peak_elbow_flex_deg": 57.047,
+          "peak_wrist_bend_deg": 35.706,
+          "minimum_elbow_flex_deg": 30.827
+        },
+        "join_error_mm": 0.0,
+        "surface": {
+          "frames": 146,
+          "arms": [
+            ".L",
+            ".R"
+          ],
+          "free_arm_box_clearance_mm": 230.5891,
+          "cup_parts": [
+            "Handle seat",
+            "Handle seat.001",
+            "Rim | heavy base",
+            "Rim | rolled",
+            "Tankard | flutes",
+            "Tankard | foot",
+            "Tankard | handle"
+          ],
+          "radial_gap_mm": [
+            0.3353,
+            1.682
+          ],
+          "intersections": []
+        }
+      },
+      "adjusted": {
+        "held": {
+          "peak_shoulder_rise_mm": 34.108,
+          "peak_shoulder_advance_mm": 71.292,
+          "peak_elbow_flex_deg": 95.024,
+          "peak_wrist_bend_deg": 19.481,
+          "peak_wrist_in_handle_space_mm": 0.0,
+          "peak_rim_height_mm": 1396.215,
+          "peak_cup_tilt_deg": 11.027,
+          "peak_rim_acceleration_m_s2": 1.231,
+          "minimum_elbow_flex_deg": 52.221
+        },
+        "free": {
+          "peak_shoulder_rise_mm": 14.539,
+          "peak_shoulder_advance_mm": 34.915,
+          "peak_elbow_flex_deg": 53.786,
+          "peak_wrist_bend_deg": 26.26,
+          "minimum_elbow_flex_deg": 25.149
+        },
+        "join_error_mm": 0.0,
+        "surface": {
+          "frames": 146,
+          "arms": [
+            ".L",
+            ".R"
+          ],
+          "free_arm_box_clearance_mm": 151.862,
+          "cup_parts": [
+            "Handle seat",
+            "Handle seat.001",
+            "Rim | heavy base",
+            "Rim | rolled",
+            "Tankard | flutes",
+            "Tankard | foot",
+            "Tankard | handle"
+          ],
+          "radial_gap_mm": [
+            0.3355,
+            1.6767
+          ],
+          "intersections": []
+        }
+      }
+    },
+    "Bob": {
+      "side": ".R",
+      "frames": 146,
+      "source": {
+        "held": {
+          "peak_shoulder_rise_mm": 36.111,
+          "peak_shoulder_advance_mm": 56.734,
+          "peak_elbow_flex_deg": 71.293,
+          "peak_wrist_bend_deg": 44.239,
+          "peak_wrist_in_handle_space_mm": 36.56,
+          "peak_rim_height_mm": 1438.732,
+          "peak_cup_tilt_deg": 10.829,
+          "peak_rim_acceleration_m_s2": 1.762,
+          "minimum_elbow_flex_deg": 18.532
+        },
+        "free": {
+          "peak_shoulder_rise_mm": 25.232,
+          "peak_shoulder_advance_mm": 35.61,
+          "peak_elbow_flex_deg": 104.02,
+          "peak_wrist_bend_deg": 29.035,
+          "minimum_elbow_flex_deg": 62.718
+        },
+        "join_error_mm": 0.0,
+        "surface": {
+          "frames": 146,
+          "arms": [
+            ".R",
+            ".L"
+          ],
+          "free_arm_box_clearance_mm": 46.1333,
+          "cup_parts": [
+            "Handle seat",
+            "Handle seat.001",
+            "Rim | heavy base",
+            "Rim | rolled",
+            "Tankard | flutes",
+            "Tankard | foot",
+            "Tankard | handle"
+          ],
+          "radial_gap_mm": [
+            0.3584,
+            0.9251
+          ],
+          "intersections": []
+        }
+      },
+      "adjusted": {
+        "held": {
+          "peak_shoulder_rise_mm": 22.415,
+          "peak_shoulder_advance_mm": 47.154,
+          "peak_elbow_flex_deg": 94.84,
+          "peak_wrist_bend_deg": 19.486,
+          "peak_wrist_in_handle_space_mm": 0.0,
+          "peak_rim_height_mm": 1442.488,
+          "peak_cup_tilt_deg": 11.137,
+          "peak_rim_acceleration_m_s2": 1.375,
+          "minimum_elbow_flex_deg": 39.722
+        },
+        "free": {
+          "peak_shoulder_rise_mm": 16.663,
+          "peak_shoulder_advance_mm": 24.169,
+          "peak_elbow_flex_deg": 101.963,
+          "peak_wrist_bend_deg": 20.073,
+          "minimum_elbow_flex_deg": 60.816
+        },
+        "join_error_mm": 0.0,
+        "surface": {
+          "frames": 146,
+          "arms": [
+            ".R",
+            ".L"
+          ],
+          "free_arm_box_clearance_mm": 2.4732,
+          "cup_parts": [
+            "Handle seat",
+            "Handle seat.001",
+            "Rim | heavy base",
+            "Rim | rolled",
+            "Tankard | flutes",
+            "Tankard | foot",
+            "Tankard | handle"
+          ],
+          "radial_gap_mm": [
+            0.3579,
+            0.9251
+          ],
+          "intersections": []
+        }
+      }
+    },
+    "Pony": {
+      "side": ".L",
+      "frames": 146,
+      "source": {
+        "held": {
+          "peak_shoulder_rise_mm": 54.893,
+          "peak_shoulder_advance_mm": 70.007,
+          "peak_elbow_flex_deg": 77.885,
+          "peak_wrist_bend_deg": 36.712,
+          "peak_wrist_in_handle_space_mm": 44.813,
+          "peak_rim_height_mm": 1506.847,
+          "peak_cup_tilt_deg": 10.456,
+          "peak_rim_acceleration_m_s2": 1.522,
+          "minimum_elbow_flex_deg": 23.516
+        },
+        "free": {
+          "peak_shoulder_rise_mm": 43.432,
+          "peak_shoulder_advance_mm": 43.372,
+          "peak_elbow_flex_deg": 117.018,
+          "peak_wrist_bend_deg": 27.691,
+          "minimum_elbow_flex_deg": 15.992
+        },
+        "join_error_mm": 0.0,
+        "surface": {
+          "frames": 146,
+          "arms": [
+            ".L",
+            ".R"
+          ],
+          "free_arm_box_clearance_mm": 277.532,
+          "cup_parts": [
+            "Handle seat",
+            "Handle seat.001",
+            "Rim | heavy base",
+            "Rim | rolled",
+            "Tankard | flutes",
+            "Tankard | foot",
+            "Tankard | handle"
+          ],
+          "radial_gap_mm": [
+            0.5201,
+            0.9953
+          ],
+          "intersections": []
+        }
+      },
+      "adjusted": {
+        "held": {
+          "peak_shoulder_rise_mm": 24.727,
+          "peak_shoulder_advance_mm": 50.583,
+          "peak_elbow_flex_deg": 94.988,
+          "peak_wrist_bend_deg": 22.174,
+          "peak_wrist_in_handle_space_mm": 0.0,
+          "peak_rim_height_mm": 1473.273,
+          "peak_cup_tilt_deg": 11.185,
+          "peak_rim_acceleration_m_s2": 1.247,
+          "minimum_elbow_flex_deg": 42.513
+        },
+        "free": {
+          "peak_shoulder_rise_mm": 28.376,
+          "peak_shoulder_advance_mm": 29.437,
+          "peak_elbow_flex_deg": 114.102,
+          "peak_wrist_bend_deg": 19.046,
+          "minimum_elbow_flex_deg": 24.429
+        },
+        "join_error_mm": 0.0,
+        "surface": {
+          "frames": 146,
+          "arms": [
+            ".L",
+            ".R"
+          ],
+          "free_arm_box_clearance_mm": 134.8552,
+          "cup_parts": [
+            "Handle seat",
+            "Handle seat.001",
+            "Rim | heavy base",
+            "Rim | rolled",
+            "Tankard | flutes",
+            "Tankard | foot",
+            "Tankard | handle"
+          ],
+          "radial_gap_mm": [
+            0.5202,
+            0.9751
+          ],
+          "intersections": []
+        }
+      }
+    },
+    "Host": {
+      "side": ".L",
+      "frames": 146,
+      "source": {
+        "held": {
+          "peak_shoulder_rise_mm": 58.287,
+          "peak_shoulder_advance_mm": 95.186,
+          "peak_elbow_flex_deg": 109.171,
+          "peak_wrist_bend_deg": 37.921,
+          "peak_wrist_in_handle_space_mm": 99.502,
+          "peak_rim_height_mm": 1548.431,
+          "peak_cup_tilt_deg": 11.425,
+          "peak_rim_acceleration_m_s2": 1.87,
+          "minimum_elbow_flex_deg": 78.773
+        },
+        "free": {
+          "peak_shoulder_rise_mm": 11.125,
+          "peak_shoulder_advance_mm": 50.9,
+          "peak_elbow_flex_deg": 75.948,
+          "peak_wrist_bend_deg": 17.747,
+          "minimum_elbow_flex_deg": 26.551
+        },
+        "join_error_mm": 0.0,
+        "surface": {
+          "frames": 146,
+          "arms": [
+            ".L",
+            ".R"
+          ],
+          "free_arm_box_clearance_mm": 268.5865,
+          "cup_parts": [
+            "Handle seat",
+            "Handle seat.001",
+            "Rim | heavy base",
+            "Rim | rolled",
+            "Tankard | flutes",
+            "Tankard | foot",
+            "Tankard | handle"
+          ],
+          "radial_gap_mm": [
+            0.2391,
+            1.6873
+          ],
+          "intersections": []
+        }
+      },
+      "adjusted": {
+        "held": {
+          "peak_shoulder_rise_mm": 32.019,
+          "peak_shoulder_advance_mm": 69.339,
+          "peak_elbow_flex_deg": 95.078,
+          "peak_wrist_bend_deg": 18.342,
+          "peak_wrist_in_handle_space_mm": 0.0,
+          "peak_rim_height_mm": 1508.045,
+          "peak_cup_tilt_deg": 11.019,
+          "peak_rim_acceleration_m_s2": 1.51,
+          "minimum_elbow_flex_deg": 53.115
+        },
+        "free": {
+          "peak_shoulder_rise_mm": 6.986,
+          "peak_shoulder_advance_mm": 34.185,
+          "peak_elbow_flex_deg": 74.075,
+          "peak_wrist_bend_deg": 13.02,
+          "minimum_elbow_flex_deg": 24.106
+        },
+        "join_error_mm": 0.0,
+        "surface": {
+          "frames": 146,
+          "arms": [
+            ".L",
+            ".R"
+          ],
+          "free_arm_box_clearance_mm": 161.3099,
+          "cup_parts": [
+            "Handle seat",
+            "Handle seat.001",
+            "Rim | heavy base",
+            "Rim | rolled",
+            "Tankard | flutes",
+            "Tankard | foot",
+            "Tankard | handle"
+          ],
+          "radial_gap_mm": [
+            0.2409,
+            1.6869
+          ],
+          "intersections": []
+        }
+      }
+    }
+  }
+}

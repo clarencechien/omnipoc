@@ -6,6 +6,78 @@
 
 [臉部控制與影像回推，12.16 秒](kanpai-face-readback.mp4) · [臉部測試方法](#用-gnm-量眼瞼和嘴唇)
 
+## 六人舉杯與臉型校正
+
+[**六人舉杯，9.12 秒**](kanpai-toast.mp4) · [設定、棚拍與持杯側動作，半速](kanpai-toast-design.mp4) · [同格修正前後](kanpai-toast-compare.jpg) · [可旋轉的骨架檢視器](kanpai-toast-rig.html)
+
+[![六人各自的舉杯高點，點圖開啟同格對照](kanpai-toast-front.jpg)](kanpai-toast-compare.jpg)
+
+[設定稿、上一版與本次棚拍](kanpai-character-compare.jpg) · [六人臉型大圖](kanpai-character-cast.jpg) · [兩位女生的微笑、開口與大笑](kanpai-character-expressions.jpg) · [製作方法和角色差異](../../../../../../guide.md#六人舉杯與臉型校正)
+
+[居酒屋同格四角度](kanpai-toast-location.jpg) · [六人全景](kanpai-toast-ensemble.jpg) · [短髮和後輩](kanpai-toast-bob-junior.jpg) · [馬尾和店長](kanpai-toast-pony-host.jpg) · [主角和前輩](kanpai-toast-lead-senior.jpg)
+
+第 28d 鏡每人有 146 格。原版全曲維持原剪輯，這次在攝影棚單獨拍六個人的舉杯。原速版是 480 × 480、25 fps、每像素 6 次取樣。六人各 38 格共 228 格，全部使用 Cycles CPU 和 CPU 降噪。原曲 10.80 到 19.92 秒是無歌詞間奏。半速版無聲，1280 × 720 畫面左、中兩欄為定格，右欄保留 480 × 480 動畫尺寸，每格顯示兩次。[剪輯紀錄](kanpai-toast.json)保存各人的格號和檔案摘要。
+
+**檢查順序**　先看同格對照左、中兩欄的肩線、手肘和杯柄，再看右欄確認表情和手指。三欄共用新版臉模，左欄沿用原始手臂及杯子動作。短髮原動作會越過補光燈，左中欄以相同的後移燈位另拍一對。其餘五人的中欄直接取自影片。下載骨架 HTML 後離線打開，選角色、拖曳視圖、逐格看完整 146 格。每手保留 15 段手指的原有局部旋轉。此輪只有一人一杯，未驗證多人碰杯或布料動力學。
+
+| 試片順序 | 取自 28d 的格號 | 對照圖格號 | 持杯手 |
+| --- | ---: | ---: | --- |
+| 短髮 | 33–70 | 63 | 右 |
+| 後輩 | 23–60 | 54 | 右 |
+| 前輩 | 37–74 | 66 | 左 |
+| 馬尾 | 25–62 | 54 | 左 |
+| 主角 | 26–63 | 57 | 右 |
+| 店長 | 40–77 | 69 | 左 |
+
+[手臂與杯子](toast-audit.json) · [逐格數據](toast-audit.csv) · [袖山和袖口](toast-sleeves.json) · [相鄰的手臂、衣袖和酒杯](toast-spacing.json) · [眼睛、眼鏡和嘴唇](toast-geometry.json)
+
+### 用 CPU 重建舉杯試片
+
+依[環境準備](#重做這組試驗)取得 Blender 4.3.2、系統 Python、NumPy、Pillow、OIDN、FFmpeg、Noto Sans CJK 和 Git LFS 素材，跑完 `bash casting/make.sh "$work" prepare`。以下從這個目錄執行，`$work` 為絕對路徑，內含 `motion/28d-*.npz`。使用專案已有的表情曲線，無須下載新模型或連接雲端算圖服務。先用新的輸出目錄避免覆蓋其他試拍。
+
+```bash
+out="$work/character-toast"
+mkdir -p "$out"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+export KANPAI_PYTHON="$(command -v python3)"
+render_toast_cpu() {
+  local script="$1"
+  shift
+  blender -b --factory-startup -t 4 --python-exit-code 1 -P "$script" -- "$@"
+}
+render_toast_cpu toast_audit.py "$work" "$out/toast-audit.json" --surfaces --csv "$out/toast-audit.csv"
+render_toast_cpu toast_spacing.py "$work" "$out/toast-spacing.json"
+render_toast_cpu sleeve_audit.py "$work" --output "$out/toast-sleeves.json"
+render_toast_cpu inspect_character.py "$work" "$out/toast-geometry.json"
+python3 toast_view.py "$work" "$out/kanpai-toast-rig.html"
+
+# 選用。先只拍短髮女生預備、中途和舉杯三格
+render_toast_cpu toast_studio.py "$work" "$out/test" Bob --offsets -30 -15 0
+
+render_toast_cpu character_studio.py "$out/plates" --expressions --width 720 --samples 16
+python3 ../../proofs.py "$out/plates" "$out/kanpai-character-cast.jpg" --cast
+python3 toast_cast.py "$out/kanpai-character-cast.jpg" "$out/kanpai-character-compare.jpg"
+python3 ../../proofs.py "$out/plates" "$out/kanpai-character-expressions.jpg"
+render_toast_cpu toast_studio.py "$work" "$out/reel" --front --offsets 0
+render_toast_cpu toast_studio.py "$work" "$out/reel" --pairs
+render_toast_cpu toast_studio.py "$work" "$out/reel"
+python3 toast_cut.py "$out" "$out"
+
+# 保留所有演員在原場景裡的位置。需要 Git LFS 的 atelier/shots/28d.blend
+render_toast_cpu toast_location.py "$work" "$out"
+ffmpeg -nostdin -v error -threads 1 \
+  -i "$out/kanpai-toast-ensemble.jpg" -i "$out/kanpai-toast-bob-junior.jpg" \
+  -i "$out/kanpai-toast-pony-host.jpg" -i "$out/kanpai-toast-lead-senior.jpg" \
+  -filter_complex_threads 1 -filter_complex \
+  '[0:v]scale=960:540:flags=lanczos,setsar=1[a];[a][1:v][2:v][3:v]xstack=inputs=4:layout=0_0|968_0|0_548|968_548:fill=0x211f22[out]' \
+  -map '[out]' -frames:v 1 -q:v 1 -y "$out/kanpai-toast-location.jpg"
+KANPAI_TAKE="$work" python3 -m unittest test_toast
+```
+
+[居酒屋試拍](toast_location.py)固定在第 63 格，使用第 28d 鏡的佈景、燈光和四個機位。全景為 1280 × 720，每像素取樣 12 次。三組雙人鏡為 960 × 540，每像素取樣 8 次。只重拍其中一組時，在命令最後加上 `--views lead-senior` 等機位名稱。更換動作格加 `--frame 54`。各鏡頭都使用同一動作格，方便檢查手臂朝向和杯子的遮擋。只拍定格，未替換全曲。
+
+[表情控制](toast_acting.py)與[舉杯 IK](toast_performance.py)可以單獨匯入。選用 [CharacterHead](character.py)，在骨架烘焙前呼叫 [fit(actor, take)](sleeve_fit.py)。衣袖校正使用獨立的點快取，同一件衣服不要再套用另一份 drape 快取。套回場景前，應重新檢查舞台座標、相鄰演員和杯子距離。
+
 ## 側面髮量與笑眼
 
 [**六人近景，720p・9.12 秒**](kanpai-refined-closeups.mp4) · [設定稿、棚拍、居酒屋演出三欄對照](kanpai-refined-design.mp4) · [上一版與本次同格慢放](kanpai-refined-compare.mp4)

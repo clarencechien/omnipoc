@@ -1,0 +1,781 @@
+{
+  "shot": "28d",
+  "fps": 25,
+  "frames": 146,
+  "actors": [
+    "Lead",
+    "Junior",
+    "Senior",
+    "Bob",
+    "Pony",
+    "Host"
+  ],
+  "method": "Minimum world AABB separation in mm, rounded down. Positive conservative lower bounds at sampled edit frames.",
+  "scope": "Rigid cups and handles vs other rigid cups and other actors' arm skin, fingers and fitted sleeves. Own arms excluded.",
+  "cup_pairs": {
+    "pairs": 15,
+    "checks": 2190,
+    "closest": {
+      "cup": "Senior",
+      "other": "Pony",
+      "target": "cup",
+      "frame": 1,
+      "lower_bound_mm": 305.787
+    },
+    "minima": [
+      {
+        "cup": "Lead",
+        "other": "Junior",
+        "target": "cup",
+        "frame": 50,
+        "lower_bound_mm": 376.569
+      },
+      {
+        "cup": "Lead",
+        "other": "Senior",
+        "target": "cup",
+        "frame": 15,
+        "lower_bound_mm": 677.619
+      },
+      {
+        "cup": "Lead",
+        "other": "Bob",
+        "target": "cup",
+        "frame": 65,
+        "lower_bound_mm": 913.511
+      },
+      {
+        "cup": "Lead",
+        "other": "Pony",
+        "target": "cup",
+        "frame": 13,
+        "lower_bound_mm": 1196.556
+      },
+      {
+        "cup": "Lead",
+        "other": "Host",
+        "target": "cup",
+        "frame": 11,
+        "lower_bound_mm": 1882.559
+      },
+      {
+        "cup": "Junior",
+        "other": "Senior",
+        "target": "cup",
+        "frame": 17,
+        "lower_bound_mm": 1271.24
+      },
+      {
+        "cup": "Junior",
+        "other": "Bob",
+        "target": "cup",
+        "frame": 83,
+        "lower_bound_mm": 321.501
+      },
+      {
+        "cup": "Junior",
+        "other": "Pony",
+        "target": "cup",
+        "frame": 16,
+        "lower_bound_mm": 1791.997
+      },
+      {
+        "cup": "Junior",
+        "other": "Host",
+        "target": "cup",
+        "frame": 14,
+        "lower_bound_mm": 2479.736
+      },
+      {
+        "cup": "Senior",
+        "other": "Bob",
+        "target": "cup",
+        "frame": 67,
+        "lower_bound_mm": 1851.359
+      },
+      {
+        "cup": "Senior",
+        "other": "Pony",
+        "target": "cup",
+        "frame": 1,
+        "lower_bound_mm": 305.787
+      },
+      {
+        "cup": "Senior",
+        "other": "Host",
+        "target": "cup",
+        "frame": 1,
+        "lower_bound_mm": 986.186
+      },
+      {
+        "cup": "Bob",
+        "other": "Pony",
+        "target": "cup",
+        "frame": 20,
+        "lower_bound_mm": 2386.024
+      },
+      {
+        "cup": "Bob",
+        "other": "Host",
+        "target": "cup",
+        "frame": 69,
+        "lower_bound_mm": 3073.163
+      },
+      {
+        "cup": "Pony",
+        "other": "Host",
+        "target": "cup",
+        "frame": 142,
+        "lower_bound_mm": 369.592
+      }
+    ]
+  },
+  "cup_to_other_arm": {
+    "pairs": 60,
+    "checks": 8760,
+    "closest": {
+      "cup": "Pony",
+      "other": "Host",
+      "target": "arm.R",
+      "frame": 139,
+      "lower_bound_mm": 45.921
+    },
+    "minima": [
+      {
+        "cup": "Lead",
+        "other": "Junior",
+        "target": "arm.L",
+        "frame": 42,
+        "lower_bound_mm": 166.584
+      },
+      {
+        "cup": "Lead",
+        "other": "Junior",
+        "target": "arm.R",
+        "frame": 49,
+        "lower_bound_mm": 502.106
+      },
+      {
+        "cup": "Lead",
+        "other": "Senior",
+        "target": "arm.L",
+        "frame": 15,
+        "lower_bound_mm": 801.951
+      },
+      {
+        "cup": "Lead",
+        "other": "Senior",
+        "target": "arm.R",
+        "frame": 15,
+        "lower_bound_mm": 249.594
+      },
+      {
+        "cup": "Lead",
+        "other": "Bob",
+        "target": "arm.L",
+        "frame": 65,
+        "lower_bound_mm": 753.102
+      },
+      {
+        "cup": "Lead",
+        "other": "Bob",
+        "target": "arm.R",
+        "frame": 65,
+        "lower_bound_mm": 1026.039
+      },
+      {
+        "cup": "Lead",
+        "other": "Pony",
+        "target": "arm.L",
+        "frame": 13,
+        "lower_bound_mm": 1324.204
+      },
+      {
+        "cup": "Lead",
+        "other": "Pony",
+        "target": "arm.R",
+        "frame": 15,
+        "lower_bound_mm": 1025.52
+      },
+      {
+        "cup": "Lead",
+        "other": "Host",
+        "target": "arm.L",
+        "frame": 11,
+        "lower_bound_mm": 2011.261
+      },
+      {
+        "cup": "Lead",
+        "other": "Host",
+        "target": "arm.R",
+        "frame": 13,
+        "lower_bound_mm": 1475.858
+      },
+      {
+        "cup": "Junior",
+        "other": "Lead",
+        "target": "arm.L",
+        "frame": 24,
+        "lower_bound_mm": 714.88
+      },
+      {
+        "cup": "Junior",
+        "other": "Lead",
+        "target": "arm.R",
+        "frame": 51,
+        "lower_bound_mm": 285.884
+      },
+      {
+        "cup": "Junior",
+        "other": "Senior",
+        "target": "arm.L",
+        "frame": 17,
+        "lower_bound_mm": 1395.562
+      },
+      {
+        "cup": "Junior",
+        "other": "Senior",
+        "target": "arm.R",
+        "frame": 17,
+        "lower_bound_mm": 844.811
+      },
+      {
+        "cup": "Junior",
+        "other": "Bob",
+        "target": "arm.L",
+        "frame": 144,
+        "lower_bound_mm": 175.943
+      },
+      {
+        "cup": "Junior",
+        "other": "Bob",
+        "target": "arm.R",
+        "frame": 81,
+        "lower_bound_mm": 427.835
+      },
+      {
+        "cup": "Junior",
+        "other": "Pony",
+        "target": "arm.L",
+        "frame": 16,
+        "lower_bound_mm": 1919.609
+      },
+      {
+        "cup": "Junior",
+        "other": "Pony",
+        "target": "arm.R",
+        "frame": 16,
+        "lower_bound_mm": 1620.311
+      },
+      {
+        "cup": "Junior",
+        "other": "Host",
+        "target": "arm.L",
+        "frame": 14,
+        "lower_bound_mm": 2608.416
+      },
+      {
+        "cup": "Junior",
+        "other": "Host",
+        "target": "arm.R",
+        "frame": 14,
+        "lower_bound_mm": 2072.856
+      },
+      {
+        "cup": "Senior",
+        "other": "Lead",
+        "target": "arm.L",
+        "frame": 126,
+        "lower_bound_mm": 389.34
+      },
+      {
+        "cup": "Senior",
+        "other": "Lead",
+        "target": "arm.R",
+        "frame": 15,
+        "lower_bound_mm": 806.779
+      },
+      {
+        "cup": "Senior",
+        "other": "Junior",
+        "target": "arm.L",
+        "frame": 50,
+        "lower_bound_mm": 1054.65
+      },
+      {
+        "cup": "Senior",
+        "other": "Junior",
+        "target": "arm.R",
+        "frame": 17,
+        "lower_bound_mm": 1399.459
+      },
+      {
+        "cup": "Senior",
+        "other": "Bob",
+        "target": "arm.L",
+        "frame": 68,
+        "lower_bound_mm": 1664.858
+      },
+      {
+        "cup": "Senior",
+        "other": "Bob",
+        "target": "arm.R",
+        "frame": 68,
+        "lower_bound_mm": 1963.568
+      },
+      {
+        "cup": "Senior",
+        "other": "Pony",
+        "target": "arm.L",
+        "frame": 1,
+        "lower_bound_mm": 433.385
+      },
+      {
+        "cup": "Senior",
+        "other": "Pony",
+        "target": "arm.R",
+        "frame": 42,
+        "lower_bound_mm": 135.203
+      },
+      {
+        "cup": "Senior",
+        "other": "Host",
+        "target": "arm.L",
+        "frame": 1,
+        "lower_bound_mm": 1114.915
+      },
+      {
+        "cup": "Senior",
+        "other": "Host",
+        "target": "arm.R",
+        "frame": 1,
+        "lower_bound_mm": 595.037
+      },
+      {
+        "cup": "Bob",
+        "other": "Lead",
+        "target": "arm.L",
+        "frame": 65,
+        "lower_bound_mm": 1247.0
+      },
+      {
+        "cup": "Bob",
+        "other": "Lead",
+        "target": "arm.R",
+        "frame": 65,
+        "lower_bound_mm": 819.699
+      },
+      {
+        "cup": "Bob",
+        "other": "Junior",
+        "target": "arm.L",
+        "frame": 139,
+        "lower_bound_mm": 678.075
+      },
+      {
+        "cup": "Bob",
+        "other": "Junior",
+        "target": "arm.R",
+        "frame": 84,
+        "lower_bound_mm": 255.879
+      },
+      {
+        "cup": "Bob",
+        "other": "Senior",
+        "target": "arm.L",
+        "frame": 67,
+        "lower_bound_mm": 1976.292
+      },
+      {
+        "cup": "Bob",
+        "other": "Senior",
+        "target": "arm.R",
+        "frame": 22,
+        "lower_bound_mm": 1430.42
+      },
+      {
+        "cup": "Bob",
+        "other": "Pony",
+        "target": "arm.L",
+        "frame": 20,
+        "lower_bound_mm": 2513.546
+      },
+      {
+        "cup": "Bob",
+        "other": "Pony",
+        "target": "arm.R",
+        "frame": 22,
+        "lower_bound_mm": 2205.168
+      },
+      {
+        "cup": "Bob",
+        "other": "Host",
+        "target": "arm.L",
+        "frame": 21,
+        "lower_bound_mm": 3202.913
+      },
+      {
+        "cup": "Bob",
+        "other": "Host",
+        "target": "arm.R",
+        "frame": 21,
+        "lower_bound_mm": 2665.259
+      },
+      {
+        "cup": "Pony",
+        "other": "Lead",
+        "target": "arm.L",
+        "frame": 21,
+        "lower_bound_mm": 975.585
+      },
+      {
+        "cup": "Pony",
+        "other": "Lead",
+        "target": "arm.R",
+        "frame": 13,
+        "lower_bound_mm": 1325.747
+      },
+      {
+        "cup": "Pony",
+        "other": "Junior",
+        "target": "arm.L",
+        "frame": 19,
+        "lower_bound_mm": 1568.864
+      },
+      {
+        "cup": "Pony",
+        "other": "Junior",
+        "target": "arm.R",
+        "frame": 16,
+        "lower_bound_mm": 1920.255
+      },
+      {
+        "cup": "Pony",
+        "other": "Senior",
+        "target": "arm.L",
+        "frame": 1,
+        "lower_bound_mm": 186.864
+      },
+      {
+        "cup": "Pony",
+        "other": "Senior",
+        "target": "arm.R",
+        "frame": 58,
+        "lower_bound_mm": 632.701
+      },
+      {
+        "cup": "Pony",
+        "other": "Bob",
+        "target": "arm.L",
+        "frame": 21,
+        "lower_bound_mm": 2224.482
+      },
+      {
+        "cup": "Pony",
+        "other": "Bob",
+        "target": "arm.R",
+        "frame": 20,
+        "lower_bound_mm": 2512.751
+      },
+      {
+        "cup": "Pony",
+        "other": "Host",
+        "target": "arm.L",
+        "frame": 142,
+        "lower_bound_mm": 500.934
+      },
+      {
+        "cup": "Pony",
+        "other": "Host",
+        "target": "arm.R",
+        "frame": 139,
+        "lower_bound_mm": 45.921
+      },
+      {
+        "cup": "Host",
+        "other": "Lead",
+        "target": "arm.L",
+        "frame": 127,
+        "lower_bound_mm": 1605.391
+      },
+      {
+        "cup": "Host",
+        "other": "Lead",
+        "target": "arm.R",
+        "frame": 11,
+        "lower_bound_mm": 2011.777
+      },
+      {
+        "cup": "Host",
+        "other": "Junior",
+        "target": "arm.L",
+        "frame": 19,
+        "lower_bound_mm": 2263.322
+      },
+      {
+        "cup": "Host",
+        "other": "Junior",
+        "target": "arm.R",
+        "frame": 15,
+        "lower_bound_mm": 2608.054
+      },
+      {
+        "cup": "Host",
+        "other": "Senior",
+        "target": "arm.L",
+        "frame": 146,
+        "lower_bound_mm": 839.692
+      },
+      {
+        "cup": "Host",
+        "other": "Senior",
+        "target": "arm.R",
+        "frame": 132,
+        "lower_bound_mm": 1201.618
+      },
+      {
+        "cup": "Host",
+        "other": "Bob",
+        "target": "arm.L",
+        "frame": 82,
+        "lower_bound_mm": 2881.998
+      },
+      {
+        "cup": "Host",
+        "other": "Bob",
+        "target": "arm.R",
+        "frame": 82,
+        "lower_bound_mm": 3183.073
+      },
+      {
+        "cup": "Host",
+        "other": "Pony",
+        "target": "arm.L",
+        "frame": 142,
+        "lower_bound_mm": 311.989
+      },
+      {
+        "cup": "Host",
+        "other": "Pony",
+        "target": "arm.R",
+        "frame": 142,
+        "lower_bound_mm": 633.798
+      }
+    ]
+  },
+  "included_meshes": {
+    "Lead": {
+      "cup": [
+        "Handle seat",
+        "Handle seat.001",
+        "Rim | heavy base",
+        "Rim | rolled",
+        "Tankard | flutes",
+        "Tankard | foot",
+        "Tankard | handle"
+      ],
+      "arm.L": [
+        "Arm.L | Lead",
+        "Barrel cuff.L | Lead",
+        "Nail Finger.1.3.L",
+        "Nail Finger.2.3.L",
+        "Nail Finger.3.3.L",
+        "Nail Finger.4.3.L",
+        "Nail Finger.5.3.L",
+        "Set sleeve.L | Lead",
+        "Shirt sleeve lining.L | Lead",
+        "Sleeve hem.L | Lead",
+        "Sleeve seam.L"
+      ],
+      "arm.R": [
+        "Arm.R | Lead",
+        "Barrel cuff.R | Lead",
+        "Nail Finger.1.3.R",
+        "Nail Finger.2.3.R",
+        "Nail Finger.3.3.R",
+        "Nail Finger.4.3.R",
+        "Nail Finger.5.3.R",
+        "Set sleeve.R | Lead",
+        "Shirt sleeve lining.R | Lead",
+        "Sleeve hem.R | Lead",
+        "Sleeve seam.R"
+      ]
+    },
+    "Junior": {
+      "cup": [
+        "Handle seat",
+        "Handle seat.001",
+        "Rim | heavy base",
+        "Rim | rolled",
+        "Tankard | flutes",
+        "Tankard | foot",
+        "Tankard | handle"
+      ],
+      "arm.L": [
+        "Arm.L | Junior",
+        "Barrel cuff.L | Junior",
+        "Nail Finger.1.3.L",
+        "Nail Finger.2.3.L",
+        "Nail Finger.3.3.L",
+        "Nail Finger.4.3.L",
+        "Nail Finger.5.3.L",
+        "Set sleeve.L | Junior",
+        "Shirt sleeve lining.L | Junior",
+        "Sleeve hem.L | Junior",
+        "Sleeve seam.L"
+      ],
+      "arm.R": [
+        "Arm.R | Junior",
+        "Barrel cuff.R | Junior",
+        "Nail Finger.1.3.R",
+        "Nail Finger.2.3.R",
+        "Nail Finger.3.3.R",
+        "Nail Finger.4.3.R",
+        "Nail Finger.5.3.R",
+        "Set sleeve.R | Junior",
+        "Shirt sleeve lining.R | Junior",
+        "Sleeve hem.R | Junior",
+        "Sleeve seam.R"
+      ]
+    },
+    "Senior": {
+      "cup": [
+        "Handle seat",
+        "Handle seat.001",
+        "Rim | heavy base",
+        "Rim | rolled",
+        "Tankard | flutes",
+        "Tankard | foot",
+        "Tankard | handle"
+      ],
+      "arm.L": [
+        "Arm.L | Senior",
+        "Barrel cuff.L | Senior",
+        "Nail Finger.1.3.L",
+        "Nail Finger.2.3.L",
+        "Nail Finger.3.3.L",
+        "Nail Finger.4.3.L",
+        "Nail Finger.5.3.L",
+        "Set sleeve.L | Senior",
+        "Shirt sleeve lining.L | Senior",
+        "Sleeve hem.L | Senior",
+        "Sleeve seam.L",
+        "Watch band.L | Senior"
+      ],
+      "arm.R": [
+        "Arm.R | Senior",
+        "Barrel cuff.R | Senior",
+        "Nail Finger.1.3.R",
+        "Nail Finger.2.3.R",
+        "Nail Finger.3.3.R",
+        "Nail Finger.4.3.R",
+        "Nail Finger.5.3.R",
+        "Set sleeve.R | Senior",
+        "Shirt sleeve lining.R | Senior",
+        "Sleeve hem.R | Senior",
+        "Sleeve seam.R"
+      ]
+    },
+    "Bob": {
+      "cup": [
+        "Handle seat",
+        "Handle seat.001",
+        "Rim | heavy base",
+        "Rim | rolled",
+        "Tankard | flutes",
+        "Tankard | foot",
+        "Tankard | handle"
+      ],
+      "arm.L": [
+        "Arm.L | Bob",
+        "Cuff return.L | Bob",
+        "Lantern.L | Bob",
+        "Nail Finger.1.3.L",
+        "Nail Finger.2.3.L",
+        "Nail Finger.3.3.L",
+        "Nail Finger.4.3.L",
+        "Nail Finger.5.3.L",
+        "Smocked cuff.L | Bob"
+      ],
+      "arm.R": [
+        "Arm.R | Bob",
+        "Cuff return.R | Bob",
+        "Lantern.R | Bob",
+        "Nail Finger.1.3.R",
+        "Nail Finger.2.3.R",
+        "Nail Finger.3.3.R",
+        "Nail Finger.4.3.R",
+        "Nail Finger.5.3.R",
+        "Smocked cuff.R | Bob"
+      ]
+    },
+    "Pony": {
+      "cup": [
+        "Handle seat",
+        "Handle seat.001",
+        "Rim | heavy base",
+        "Rim | rolled",
+        "Tankard | flutes",
+        "Tankard | foot",
+        "Tankard | handle"
+      ],
+      "arm.L": [
+        "Arm.L | Pony",
+        "Bunched sleeve.L | Pony",
+        "Cuff return.L | Pony",
+        "Nail Finger.1.3.L",
+        "Nail Finger.2.3.L",
+        "Nail Finger.3.3.L",
+        "Nail Finger.4.3.L",
+        "Nail Finger.5.3.L",
+        "Smocked cuff.L | Pony"
+      ],
+      "arm.R": [
+        "Arm.R | Pony",
+        "Bunched sleeve.R | Pony",
+        "Cuff return.R | Pony",
+        "Nail Finger.1.3.R",
+        "Nail Finger.2.3.R",
+        "Nail Finger.3.3.R",
+        "Nail Finger.4.3.R",
+        "Nail Finger.5.3.R",
+        "Smocked cuff.R | Pony"
+      ]
+    },
+    "Host": {
+      "cup": [
+        "Handle seat",
+        "Handle seat.001",
+        "Rim | heavy base",
+        "Rim | rolled",
+        "Tankard | flutes",
+        "Tankard | foot",
+        "Tankard | handle"
+      ],
+      "arm.L": [
+        "Arm.L | Host",
+        "Indigo sleeve.L | Host",
+        "Inside turn-up.L | Host",
+        "Kitchen cuff.L | Host",
+        "Nail Finger.1.3.L",
+        "Nail Finger.2.3.L",
+        "Nail Finger.3.3.L",
+        "Nail Finger.4.3.L",
+        "Nail Finger.5.3.L",
+        "Sleeve seam.L"
+      ],
+      "arm.R": [
+        "Arm.R | Host",
+        "Indigo sleeve.R | Host",
+        "Inside turn-up.R | Host",
+        "Kitchen cuff.R | Host",
+        "Nail Finger.1.3.R",
+        "Nail Finger.2.3.R",
+        "Nail Finger.3.3.R",
+        "Nail Finger.4.3.R",
+        "Nail Finger.5.3.R",
+        "Sleeve seam.R"
+      ]
+    }
+  }
+}

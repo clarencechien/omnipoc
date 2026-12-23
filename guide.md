@@ -1,5 +1,7 @@
 # 乾杯クエスト｜從一隻手到六位角色的 3D 動畫製作指南
 
+[**六人舉杯與臉型校正**](#六人舉杯與臉型校正) · [9.12 秒動作試片](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast.mp4) · [舉杯前後對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-compare.jpg) · [居酒屋全景與三組雙人鏡](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-location.jpg) · [六人設定與棚拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-character-cast.jpg) · [離線骨架](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-rig.html)
+
 [**側面髮量與笑眼**](#側面髮量與笑眼) · [看 9.12 秒試片](kanpai/blender/anime/casting/quest/motionlab/kanpai-refined-closeups.mp4) · [對照設計與演出](kanpai/blender/anime/casting/quest/motionlab/kanpai-refined-design.mp4) · [上一輪的臉型修正](#六人臉型修正) · [表情控制](#六人表情近景)
 
 [**三鏡更新版全曲，日文與正體中文燒字**](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance-mv.mp4) · [試看片段，19.12 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance-cut.mp4) · [原版和試拍同步對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance-sync.mp4)
@@ -332,6 +334,60 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 - **SimReady Materials**　[官方說明](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/blob/v0.2.0/README.md#license)明列材質和貼圖使用 [MIT-0](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/blob/v0.2.0/LICENSE.md)，可商用、改作、散布且無強制署名。保留來源和版本方便重製。
 
 發行前另查角色、真人表演、歌詞、作詞作曲、錄音和歌聲的授權範圍。散布渲染影片、提供可編輯角色包、將模型權重包進產品，三者要分別評估。
+
+## 六人舉杯與臉型校正
+
+[原速試片](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast.mp4) · [設定、棚拍與動作半速並排](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-design.mp4) · [同格前後對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-compare.jpg) · [可轉角度的骨架](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-rig.html) · [重建指令](kanpai/blender/anime/casting/quest/motionlab/README.md#六人舉杯與臉型校正)
+
+**先把杯子轉到側面看。** 第 28d 鏡裡六人各拿一杯。正面看，主角的前臂幾乎縮在杯子後面，容易把透視縮短誤認成手腕折斷。下載[骨架檢視器](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-rig.html)，按「舉杯高點」，切換正面、持杯側和俯視。兩欄使用同一個動作格，空心圓是隨胸廓移動的肩關節起點。先看肩膀有沒有衝向耳朵，再看手肘還能不能吸收杯子的重量，最後檢查手指有沒有跟著握把走。
+
+### 六個人分開看
+
+以下比較[原始骨架與修正版](kanpai/blender/anime/casting/quest/motionlab/toast-audit.json)持杯側各 146 格的極值。每人的峰值可能發生在不同格。肩膀抬升量以當格胸廓帶動的靜止鎖骨為基準。手肘伸直是 0°，腕角取前臂和腕骨的夾角。
+
+| 角色 | 原本最明顯的動作問題 | 肩膀最高抬升 mm | 手肘最小彎曲 ° | 手腕最大彎折 ° |
+| --- | --- | ---: | ---: | ---: |
+| 主角 | 聳肩，袖山向後鼓 | 76.3 → 34.3 | 75.4 → 49.0 | 28.5 → 21.5 |
+| 後輩 | 上臂抬高，前臂縮在身前 | 59.1 → 28.7 | 65.6 → 48.9 | 27.9 → 18.1 |
+| 前輩 | 肩膀往前頂，最大前移 105.0 → 71.3 mm | 72.2 → 34.1 | 46.8 → 52.2 | 25.0 → 19.5 |
+| 短髮 | 手肘快打直，靠手腕折回來捧杯 | 36.1 → 22.4 | 18.5 → 39.7 | 44.2 → 19.5 |
+| 馬尾 | 持杯手快伸直，彎肘時袖子起碎摺 | 54.9 → 24.7 | 23.5 → 42.5 | 36.7 → 22.2 |
+| 店長 | 手腕繞著杯柄轉，前臂幾乎立起來 | 58.3 → 32.0 | 78.8 → 53.1 | 37.9 → 18.3 |
+
+**手肘沒有通用的目標角。** 主角、後輩、店長需要把杯子送出去，兩位女生則要在最高點保留多一點彎度。六人的杯口峰值加速度都下降，但後輩只從 1.384 降到 1.365 m/s²。手臂自然度還要配合鏡頭、動作節奏和表情看。[逐格數據](kanpai/blender/anime/casting/quest/motionlab/toast-audit.csv)保留兩版各人的腕角、肘角和杯口路徑量測。
+
+### 怎麼重用已有的動作
+
+1. **先保留演員本來的重心。** 從 Casting 的 28d 讀出 25 fps 全長動作，使用原有 MakeHuman hm08 與 libigl ARAP 身型、腿、胸廓和頭部。記下左右肩、肘、腕、五指骨段及杯柄的座標。先單人試拍，免得把別人的杯子或背景遮擋誤當成關節問題。
+2. **把施力順序拉開。** [動作解算](kanpai/blender/anime/casting/quest/motionlab/toast_performance.py)把原來手腕高度的變化和每個人的預備、舉杯、回應節拍混合。鎖骨跟著胸廓轉，先帶一點前移，再讓上臂、前臂送杯。用既有的 [triangle 雙骨 IK](kanpai/blender/anime/casting/joints.py)和各自臂長解手肘，把前臂旋轉分配到 Forearm 和 Twist。空手側也重新求解，避免另一邊僵住。
+3. **用杯柄做局部座標。** 固定握把軸到手腕的相對位置，保留原來每手 15 段手指的親子旋轉，把杯身繞握把軸偏轉到手指可見的位置。這項改動可以改變杯口位置。原版和新版都要重查皮膚與玻璃。腕骨不滑動仍可能有指尖離杯的空隙，這輪估算離握把軸表面的最小徑向間隙約 0.24 至 1.69 mm。
+4. **把肩關節與袖山分開驗。** 先固定同一版骨架，只開關[衣袖修形](kanpai/blender/anime/casting/quest/motionlab/sleeve_fit.py)。沿布紋保留每一列頂點，在骨架變形後抑制袖山反折，縫線使用相同位移。馬尾的針織袖換純色材質仍有顆粒，最後只在兩袖中下段加權平滑，避開袖窿與袖口。這是逐姿勢網格修形，沒有加入全身多層布料模擬。播放快取不能直接疊在同一件衣服的 drape 快取上。
+5. **比對同一台相機的結果。** [左中兩欄](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-compare.jpg)共用新頭模、燈光與持杯側相機，切換手臂、杯子和衣袖。右欄再換到正面偏側，檢查表情及手指遮擋。[袖口檢查](kanpai/blender/anime/casting/quest/motionlab/toast-sleeves.json)涵蓋六人左右袖各 146 格。袖山相鄰兩段布紋的折角第 95 百分位，主角從 27.0° 降至 5.6°，店長從 40.8° 降至 19.7°。這個角度量的是衣料。
+
+兩版的兩隻手臂都逐格檢查與自己杯子的接觸。短髮女生在側拍看起來像用另一隻手托杯底，實際上空手側和杯子的包圍盒全程相隔至少 2.47 mm。這是距離下限。
+
+這次沿用專案內已備好的骨架、手部動作及 GNM OpenXR 表情曲線。沒有重訓模型、加入新動捕或執行 Modal。需要重新估全身姿態、處理腳滑或換布料材質，再看[工具分工](#哪些工具值得用)。若改成多人碰杯，先在場景座標約束各杯口同一格靠攏，再回解手臂、檢查不同人的杯身與手指。這次六人朝鏡頭舉杯，杯緣沒有相碰。
+
+### 對齊設定稿和笑容
+
+[把設定、上一版和本次棚拍並排](kanpai/blender/anime/casting/quest/motionlab/kanpai-character-compare.jpg)時，可以看到短髮女生的耳後和後頸補上髮量，主角和前輩的臉頰更飽滿。仍有幾處差異。馬尾的額髮比設定集中，後輩的劉海蓋住較多額頭，店長臉頰的轉折也比設定硬。兩次攝影棚的燈光與取景有調整，這張表適合看成像結果。想單獨比較網格，就鎖住同一套表情、燈和相機，再替換頭模。
+
+[六人棚拍對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-character-cast.jpg)每組上排為設定稿，下排為 3D。先比耳朵、瞳心、鼻尖、嘴角和下巴的位置，再比髮型的外輪廓。這是照圖手調，沒有一鍵從設定稿還原背面和遮住的部位。不要把更換鏡頭或燈光帶來的改善都算成建模進步。
+
+- [頭模](kanpai/blender/anime/casting/quest/motionlab/character.py)逐人調整瞳距、虹膜、鼻尖、嘴部位置和下顎。主角保留眼鏡下的臉頰厚度，後輩調整額前髮流和露齒幅度，前輩放寬笑起來的下臉，店長拉開鼻子與笑口的距離。短髮補耳後內層並內收髮尾，馬尾把額髮往眉弓帶。外層髮束和附著細髮一起移動。
+- [女生三種表情](kanpai/blender/anime/casting/quest/motionlab/kanpai-character-expressions.jpg)依序看微笑、開口和大笑。先調眼白露出的範圍，再一起修眉毛、睫毛和閉眼形狀。舌頭基準與張嘴形狀鍵用相同座標，避免笑到一半突然往上跳。
+- [視線與節拍](kanpai/blender/anime/casting/quest/motionlab/toast_acting.py)沿用 [OpenXR 曲線](kanpai/blender/anime/casting/quest/motionlab/xr-curves.json)。先短看杯口，再看對面的人，嘴角先動、臉頰晚一兩格跟上。短眨眼和笑到閉眼分開調時長。店長第 89 格殘留極小的張嘴值，放鬆時唇縫曾達 0.498 mm。加入平順的閉口區間後，最大值降至 0.130 mm。
+- [實際變形網格檢查](kanpai/blender/anime/casting/quest/motionlab/toast-geometry.json)逐格覆蓋 1,752 次單眼狀態和 1,460 次眼鏡檢查。閉眼接縫、瞳心位置、放鬆的唇縫和眼鏡接觸都要檢查。這些測試無法衡量角色討喜程度。仍可見部分髮束連成一片，側轉和笑容需要在正片燈光下繼續確認。
+
+### 從棚拍回到居酒屋
+
+**先驗六人同場的距離。** [檢查程式](kanpai/blender/anime/casting/quest/motionlab/toast_spacing.py)依次算出每人的酒杯、左右手臂與衣袖在舞台座標的包圍盒，再按相同格號比對。這樣做，記憶體只需要容納一個人的變形網格。共 146 格，每格 15 組杯對杯、60 組杯對別人的手臂與衣袖，[10,950 次檢查](kanpai/blender/anime/casting/quest/motionlab/toast-spacing.json)的包圍盒都分開。兩杯最小間距至少 305.787 mm，杯子與另一人的手臂及袖子至少 45.921 mm，後者出現在第 139 格的馬尾與店長右手。這是每格取樣的保守下限，未檢查格與格之間的連續碰撞。
+
+[同一瞬間的四個角度](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-location.jpg)包括[全景](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-ensemble.jpg)、[短髮和後輩](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-bob-junior.jpg)、[馬尾和店長](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-pony-host.jpg)以及[主角和前輩](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-lead-senior.jpg)。[場景腳本](kanpai/blender/anime/casting/quest/motionlab/toast_location.py)讀取 [28d 佈景](kanpai/blender/anime/atelier/shots/28d.blend)，沿用原先從 162 格重採樣到 146 格的表演。把六人的世界座標和燈光固定在表演第 63 格，再切換四個鏡位。這樣可以分辨關節問題、前後遮擋與取景差異。
+
+- **看起來打直的手。** 後輩空著的左手在全景幾乎垂直，骨架裡手肘實際彎了 47.5°。先從側面確認肘彎，再決定是否要改姿勢。若只看正面就繼續彎手，回到側面容易像刻意擺拍。
+- **持杯手突然變黑。** 後輩伸手時，指節越過棚拍補光燈的平面。先核對手臂與玻璃的網格，再把 [Bounce 面光源](kanpai/blender/anime/casting/quest/motionlab/toast_studio.py)沿臉部中心到燈的方向移到原距離 1.44 倍，燈寬也乘 1.44，功率乘 1.44²。看第 54 格的指節和杯頂，然後整段用同一燈位重算，避免亮度跳動。短髮女生只有原動作會跨過燈面。為了公平比對，用 `--pairs` 在後移的燈位各拍一格原動作和改後動作。影片保留原棚燈位置。
+- **手伸出畫面。** 主角與前輩都朝畫面外側伸杯。沿用原來約 44 mm 的雙人鏡會切掉握把和手指。保留機位，把焦距調到 35.5 mm，取景稍微往下移。拍完要檢查兩側邊界、前景杯身和相鄰演員，不能只看眼睛對焦。
 
 ## 側面髮量與笑眼
 

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>乾杯クエスト ｜ 六人舉杯動作檢查</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:26px 3vw;max-width:1160px;background:#151517;color:#fbf2e9;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}h1{font-size:clamp(24px,4vw,38px);margin:0}small{color:#e6b084;letter-spacing:.12em;font-weight:600}p,footer{color:#c9bfba;margin:6px 0 16px}button,select{background:#332e2e;color:inherit;border:1px solid #564a48;border-radius:9px;padding:7px 16px;font:inherit;cursor:pointer}button:hover{border-color:#edb274}button.selected,#play{background:#f1c08d;color:#2d1913;border-color:transparent}nav,.bar{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0;align-items:center}nav button{flex:1;min-width:78px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}article{background:#242428;border-radius:13px;padding:12px;min-width:0}h2{font-size:17px;margin:1px 4px;color:#eea18d}article+article h2{color:#78dcc5}canvas{width:100%;height:auto;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}dl{border-top:1px solid #3d3b3e;padding-top:8px;display:grid;grid-template-columns:repeat(3,1fr);margin:0}dt{color:#bcb7b4;font-size:14px}dd{margin:0;font-size:19px}.clock{margin-left:auto;color:#f5bd84;font-weight:600}input{width:100%;accent-color:#efb47d;cursor:pointer}label{display:flex;align-items:center;gap:9px}label input{width:auto}.stage{display:flex;justify-content:space-between;color:#bdb3ac;font-size:14px}footer{font-size:14px;border-top:1px solid #393637;padding:14px 0}.meta{margin-left:auto;color:#bab5b3}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #7de2ca} @media(max-width:630px){body{padding:14px}button,select{padding:6px 9px;font-size:14px}.pair{gap:5px}article{padding:6px}dt{font-size:12px}dd{font-size:14px}dl{grid-template-columns:1fr}dl div{display:flex;justify-content:space-between;padding:0 5px}.meta{display:none}.clock{width:100%}p{font-size:14px}}
+</style>
+<main>
+<small>KANPAI QUEST　 /　 28D　 /　 25 FPS</small>
+<h1>六人舉杯動作檢查</h1>
+<p>拖曳骨架改變視角。兩欄同步，虛線標示持杯手腕的軌跡，空心圓標示隨胸廓移動的肩關節起點。</p>
+<nav id="people" aria-label="切換角色"></nav>
+<div class="bar"><button id="side">持杯側</button><button id="front">正面</button><button id="top">俯視</button><label><input type="checkbox" checked id="trail">腕部軌跡</label><span class="meta" id="which"></span></div>
+<section class="pair">
+<article><h2>原動作</h2><canvas width="920" height="730" aria-label="原動作三維骨架"></canvas><dl></dl></article>
+<article><h2>調整後</h2><canvas width="920" height="730" aria-label="調整後三維骨架"></canvas><dl></dl></article>
+</section>
+<div class="bar"><button id="play">播放</button><button id="prev" aria-label="上一格">−1 格</button><button id="next" aria-label="下一格">+1 格</button><button id="accent">舉杯高點</button><select id="speed" aria-label="速度"><option value="1">原速</option><option value=".5" selected>半速</option><option value=".25">四分之一速</option></select><output id="stamp" class="clock"></output></div>
+<input aria-label="動作格號" type="range" min="1" max="146" value="63" id="scrub">
+<div class="stage"><span>01　預備</span><span id="section"></span><span>146　收勢</span></div>
+<footer>這是第 28d 鏡 146 格的角色局部座標，單位為毫米。肩膀抬升量以當下胸廓的靜止鎖骨為基準。手肘伸直、前臂與腕骨對齊均為 0°。持杯手顯示五指骨段，圓筒標示杯身位置。判斷袖子皺摺和皮膚接觸請搭配算圖與檢查報告。</footer>
+</main>
+<script>
+const data=__POSE_DATA__;
+const $=id=>document.getElementById(id), views=[...document.querySelectorAll("canvas")];
+let who, take, f=1, yaw=0, el=0, timer=null, tick=0, phase=0;
+const rad=Math.PI/180;
+const fields=[...document.querySelectorAll("dl")].map(dl=>['肩膀抬升','手肘彎曲','手腕彎折'].map(name=>{
+ const box=document.createElement('div'), term=document.createElement('dt'), val=document.createElement('dd');
+ term.textContent=name; box.append(term,val); dl.append(box); return val;
+}));
+function draw(canvas,i){
+ const g=canvas.getContext("2d"), color=i?"#73e3c5":"#f09582", row=take.takes[i];
+ const sy=Math.sin(yaw),cy=Math.cos(yaw),se=Math.sin(el),ce=Math.cos(el);
+ function proj(a){const [x,y,z]=a;return [460+.845*(x*cy+y*sy),349-.845*(z*ce+(y*cy-x*sy)*se)]}
+ const p=row.p[f-1].map(proj);
+ g.clearRect(0,0,920,730);g.lineCap='round';g.lineJoin='round';
+ function path(a,c,w){g.beginPath();a.forEach(([x,y],j)=>j?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+ function bones(ids,c,w){path(ids.map(k=>p[k]),c,w)}
+ function dot(k,w,c,ring=false){let [x,y]=p[k];g.beginPath();g.arc(x,y,w,0,Math.PI*2);g.strokeStyle=c;g.fillStyle=c;g.lineWidth=3;ring?g.stroke():g.fill()}
+ for(let z=-400;z<=400;z+=100)path([proj([-480,180,z]),proj([480,180,z])],"#323137",1.7)
+ bones([0,1,2,3],"#797784",22);bones([10,1,5],"#858593",13);bones([10,11,12,13,14],"#747381",17);
+ for(let j of [1,2,10,11,12,13])dot(j,12,"#a19da5");
+ dot(3,70,"#77748255");dot(3,70,"#ac9d96",true);bones([3,4],"#cec1b9",7);dot(4,6,"#ccc1ac")
+ if($("trail").checked){g.setLineDash([6,10]);path(row.p.map(a=>proj(a[8])),"#e6d4beaa",4);g.setLineDash([])}
+ const a=row.p[f-1],axis=a[39].map((v,j)=>(v-a[37][j])),mag=Math.hypot(...axis);
+ const ring=k=>Array.from({length:33},(_,q)=>{
+   const phi=q*Math.PI/16, c=Math.cos(phi),s=Math.sin(phi);
+   const ux=axis[0]/mag,uy=axis[1]/mag,uz=axis[2]/mag, den=Math.hypot(uy,uz);
+   const v=[den,-ux*uy/den,-ux*uz/den],w=[0,uz/den,-uy/den];
+   return proj(a[k].map((b,j)=>b+55.7*(v[j]*c+w[j]*s)));
+ });
+ const base=ring(37),rim=ring(39);
+ path(base,"#b5854c",3);path(rim,"#edc189",5);
+ for(let j=0;j<32;j++)path([base[j],rim[j]],j%8===0?"#e0ab6d":"#e0ab6d44",j%8===0?4:3);
+ bones([37,36,38,39],"#e8b879",7);
+ bones([5,6,7,8],color,22);bones([8,9],color,14);
+ for(let j=16;j<36;j+=4)bones([8,j,j+1,j+2,j+3],color,5);
+ for(let j of [5,6,7,8]){dot(j,16,color);dot(j,7,"#232329")}
+ dot(15,14,"#ffedb8",true);
+ row.m[f-1].forEach((n,j)=>fields[i][j].textContent=n.toFixed(1)+(j?"°":" mm"))
+}
+function paint(){views.forEach(draw);$("scrub").value=f;$("stamp").textContent=String(f).padStart(3,"0")+" / 146　"+((f-1)/25).toFixed(2)+" 秒";
+ $("section").textContent="試片選用第 "+take.first+" 至 "+(take.first+37)+" 格"}
+function camera(az,h){yaw=az*rad;el=h*rad;paint()}
+function pause(){cancelAnimationFrame(timer);timer=null;$("play").textContent="播放"}
+function seek(n){pause();f=Math.max(1,Math.min(146,n));paint()}
+function step(now){phase+=(now-tick)*.025*Number($("speed").value);tick=now;
+ if(phase>=1){f=1+(f-1+Math.floor(phase))%146;phase%=1;paint()}timer=requestAnimationFrame(step)}
+$("play").onclick=()=>{if(timer!==null)return pause();if(f===take.accent||f===146)f=1;tick=performance.now();phase=0;paint();timer=requestAnimationFrame(step);$("play").textContent="暫停"}
+$("prev").onclick=()=>seek(f-1);$("next").onclick=()=>seek(f+1);$("scrub").oninput=e=>seek(+e.target.value);
+$("accent").onclick=()=>seek(take.accent);$("trail").onchange=paint;
+$("front").onclick=()=>camera(0,2);$("side").onclick=()=>camera(take.side*57,6);$("top").onclick=()=>camera(0,89);
+for(const canvas of views){
+ let last=null;
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY]};
+ canvas.onpointermove=e=>{if(!last)return;yaw+=(e.clientX-last[0])*.012;el=Math.min(1.57,Math.max(-1.57,el+(e.clientY-last[1])*.009));last=[e.clientX,e.clientY];paint()};
+ canvas.onlostpointercapture=()=>last=null
+}
+function pick(n){pause();who=n;take=data[n];f=take.accent;
+ for(const b of $("people").children){b.classList.toggle("selected",b.dataset.id===n);b.setAttribute("aria-pressed",b.dataset.id===n)}
+ $("which").textContent=who+"　"+(take.side>0?"左手":"右手")+"持杯";$("side").click()}
+for(const [name,r] of Object.entries(data)){const b=document.createElement('button');b.textContent=r.name;b.dataset.id=name;b.onclick=()=>pick(name);$("people").append(b)}
+pick('Bob')
+</script>
+</html>

@@ -1,0 +1,218 @@
+{
+  "Bob": {
+    "source_frames": [
+      1,
+      146
+    ],
+    "eyes_tested": 292,
+    "eyes_fully_closed": 16,
+    "max_seam_mm": 2.3e-05,
+    "min_open_pupil_clearance_mm": 7.2916,
+    "lip_range_mm": [
+      0.0507,
+      35.0202
+    ],
+    "relaxed_lip_gap_mm": 0.1357,
+    "lid_or_lip_issues": [],
+    "glasses": [],
+    "max_bake_error": 5.43e-06,
+    "eyes_closed_by_side": {
+      ".L": 8,
+      ".R": 8
+    },
+    "eyes_open_by_side": {
+      ".L": 119,
+      ".R": 120
+    },
+    "max_seam_at": [
+      72,
+      ".R"
+    ],
+    "min_clearance_at": [
+      83,
+      ".R"
+    ],
+    "max_relaxed_gap_at": 93,
+    "glasses_tests": 0
+  },
+  "Pony": {
+    "source_frames": [
+      1,
+      146
+    ],
+    "eyes_tested": 292,
+    "eyes_fully_closed": 18,
+    "max_seam_mm": 2.2e-05,
+    "min_open_pupil_clearance_mm": 4.1175,
+    "lip_range_mm": [
+      0.0492,
+      40.0719
+    ],
+    "relaxed_lip_gap_mm": 0.0911,
+    "lid_or_lip_issues": [],
+    "glasses": [],
+    "max_bake_error": 1.7e-06,
+    "eyes_closed_by_side": {
+      ".L": 9,
+      ".R": 9
+    },
+    "eyes_open_by_side": {
+      ".L": 127,
+      ".R": 126
+    },
+    "max_seam_at": [
+      64,
+      ".R"
+    ],
+    "min_clearance_at": [
+      71,
+      ".L"
+    ],
+    "max_relaxed_gap_at": 45,
+    "glasses_tests": 0
+  },
+  "Junior": {
+    "source_frames": [
+      1,
+      146
+    ],
+    "eyes_tested": 292,
+    "eyes_fully_closed": 2,
+    "max_seam_mm": 8e-06,
+    "min_open_pupil_clearance_mm": 7.331,
+    "lip_range_mm": [
+      0.0584,
+      31.6719
+    ],
+    "relaxed_lip_gap_mm": 0.3191,
+    "lid_or_lip_issues": [],
+    "glasses": [],
+    "max_bake_error": 2.61e-06,
+    "eyes_closed_by_side": {
+      ".L": 1,
+      ".R": 1
+    },
+    "eyes_open_by_side": {
+      ".L": 140,
+      ".R": 138
+    },
+    "max_seam_at": [
+      43,
+      ".R"
+    ],
+    "min_clearance_at": [
+      80,
+      ".L"
+    ],
+    "max_relaxed_gap_at": 83,
+    "glasses_tests": 0
+  },
+  "Senior": {
+    "source_frames": [
+      1,
+      146
+    ],
+    "eyes_tested": 292,
+    "eyes_fully_closed": 8,
+    "max_seam_mm": 3e-05,
+    "min_open_pupil_clearance_mm": 4.8358,
+    "lip_range_mm": [
+      0.0851,
+      31.5794
+    ],
+    "relaxed_lip_gap_mm": 0.1471,
+    "lid_or_lip_issues": [],
+    "glasses": [],
+    "max_bake_error": 1.47e-06,
+    "eyes_closed_by_side": {
+      ".L": 4,
+      ".R": 4
+    },
+    "eyes_open_by_side": {
+      ".L": 130,
+      ".R": 130
+    },
+    "max_seam_at": [
+      68,
+      ".L"
+    ],
+    "min_clearance_at": [
+      88,
+      ".R"
+    ],
+    "max_relaxed_gap_at": 58,
+    "glasses_tests": 730
+  },
+  "Host": {
+    "source_frames": [
+      1,
+      146
+    ],
+    "eyes_tested": 292,
+    "eyes_fully_closed": 8,
+    "max_seam_mm": 3e-05,
+    "min_open_pupil_clearance_mm": 6.3522,
+    "lip_range_mm": [
+      0.0753,
+      43.9465
+    ],
+    "relaxed_lip_gap_mm": 0.1295,
+    "lid_or_lip_issues": [],
+    "glasses": [],
+    "max_bake_error": 2.84e-06,
+    "eyes_closed_by_side": {
+      ".L": 4,
+      ".R": 4
+    },
+    "eyes_open_by_side": {
+      ".L": 126,
+      ".R": 127
+    },
+    "max_seam_at": [
+      76,
+      ".L"
+    ],
+    "min_clearance_at": [
+      89,
+      ".L"
+    ],
+    "max_relaxed_gap_at": 61,
+    "glasses_tests": 0
+  },
+  "Lead": {
+    "source_frames": [
+      1,
+      146
+    ],
+    "eyes_tested": 292,
+    "eyes_fully_closed": 2,
+    "max_seam_mm": 1.5e-05,
+    "min_open_pupil_clearance_mm": 6.2419,
+    "lip_range_mm": [
+      0.0621,
+      22.3646
+    ],
+    "relaxed_lip_gap_mm": 0.1019,
+    "lid_or_lip_issues": [],
+    "glasses": [],
+    "max_bake_error": 1.66e-06,
+    "eyes_closed_by_side": {
+      ".L": 1,
+      ".R": 1
+    },
+    "eyes_open_by_side": {
+      ".L": 138,
+      ".R": 139
+    },
+    "max_seam_at": [
+      40,
+      ".L"
+    ],
+    "min_clearance_at": [
+      68,
+      ".R"
+    ],
+    "max_relaxed_gap_at": 79,
+    "glasses_tests": 730
+  }
+}

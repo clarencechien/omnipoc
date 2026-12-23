@@ -1,0 +1,260 @@
+{
+  "Lead": {
+    "fit_seconds": 1.604,
+    "frames": 146,
+    "dart_error_mm": 0.0003686343745812337,
+    "cache_xyz_bytes": 7663248,
+    "Set sleeve.R": {
+      "max_shift_mm": 49.61484146118164,
+      "seam_shift_mm": 0.0,
+      "armhole_shift_mm": 0.0,
+      "cuff_shift_mm": 0.0,
+      "raw": {
+        "cap_dense_turn_p95_deg": 27.005773544311523,
+        "cap_turn_p95_deg": 59.52414321899414,
+        "elbow_turn_p95_deg": 49.60466384887695,
+        "back_peak_mean_mm": 77.01625848359691
+      },
+      "fitted": {
+        "cap_dense_turn_p95_deg": 5.610578536987305,
+        "cap_turn_p95_deg": 14.959314346313477,
+        "elbow_turn_p95_deg": 25.396638870239258,
+        "back_peak_mean_mm": 69.18327043165678
+      }
+    },
+    "Set sleeve.L": {
+      "max_shift_mm": 32.18730926513672,
+      "seam_shift_mm": 0.0,
+      "armhole_shift_mm": 0.0,
+      "cuff_shift_mm": 0.0,
+      "raw": {
+        "cap_dense_turn_p95_deg": 23.838111877441406,
+        "cap_turn_p95_deg": 51.980472564697266,
+        "elbow_turn_p95_deg": 26.694063186645508,
+        "back_peak_mean_mm": 72.89707731729646
+      },
+      "fitted": {
+        "cap_dense_turn_p95_deg": 4.834979057312012,
+        "cap_turn_p95_deg": 13.42808723449707,
+        "elbow_turn_p95_deg": 23.508010864257812,
+        "back_peak_mean_mm": 68.81667623165511
+      }
+    },
+    "holding": ".R"
+  },
+  "Junior": {
+    "fit_seconds": 1.938,
+    "frames": 146,
+    "dart_error_mm": 0.0003637836982761655,
+    "cache_xyz_bytes": 7663248,
+    "Set sleeve.R": {
+      "max_shift_mm": 48.52359390258789,
+      "seam_shift_mm": 0.0,
+      "armhole_shift_mm": 0.0,
+      "cuff_shift_mm": 0.0,
+      "raw": {
+        "cap_dense_turn_p95_deg": 25.831714630126953,
+        "cap_turn_p95_deg": 56.61451721191406,
+        "elbow_turn_p95_deg": 51.92938232421875,
+        "back_peak_mean_mm": 84.43238420625833
+      },
+      "fitted": {
+        "cap_dense_turn_p95_deg": 4.827122688293457,
+        "cap_turn_p95_deg": 14.141990661621094,
+        "elbow_turn_p95_deg": 27.4863224029541,
+        "back_peak_mean_mm": 72.99662705672769
+      }
+    },
+    "Set sleeve.L": {
+      "max_shift_mm": 15.713129043579102,
+      "seam_shift_mm": 0.0,
+      "armhole_shift_mm": 0.0,
+      "cuff_shift_mm": 0.0,
+      "raw": {
+        "cap_dense_turn_p95_deg": 12.811403274536133,
+        "cap_turn_p95_deg": 28.533266067504883,
+        "elbow_turn_p95_deg": 34.720558166503906,
+        "back_peak_mean_mm": 69.52776872491354
+      },
+      "fitted": {
+        "cap_dense_turn_p95_deg": 1.9500598907470703,
+        "cap_turn_p95_deg": 5.588318824768066,
+        "elbow_turn_p95_deg": 25.977724075317383,
+        "back_peak_mean_mm": 70.58302189338667
+      }
+    },
+    "holding": ".R"
+  },
+  "Senior": {
+    "fit_seconds": 1.236,
+    "frames": 146,
+    "dart_error_mm": 0.00035894481698051095,
+    "cache_xyz_bytes": 7663248,
+    "Set sleeve.R": {
+      "max_shift_mm": 37.85472106933594,
+      "seam_shift_mm": 0.0,
+      "armhole_shift_mm": 0.0,
+      "cuff_shift_mm": 0.0,
+      "raw": {
+        "cap_dense_turn_p95_deg": 19.73297119140625,
+        "cap_turn_p95_deg": 52.82390594482422,
+        "elbow_turn_p95_deg": 36.60563278198242,
+        "back_peak_mean_mm": 96.22980388555958
+      },
+      "fitted": {
+        "cap_dense_turn_p95_deg": 6.751067638397217,
+        "cap_turn_p95_deg": 19.12455940246582,
+        "elbow_turn_p95_deg": 24.21954345703125,
+        "back_peak_mean_mm": 96.09181190642309
+      }
+    },
+    "Set sleeve.L": {
+      "max_shift_mm": 46.517372131347656,
+      "seam_shift_mm": 0.0,
+      "armhole_shift_mm": 0.0,
+      "cuff_shift_mm": 0.0,
+      "raw": {
+        "cap_dense_turn_p95_deg": 26.588897705078125,
+        "cap_turn_p95_deg": 65.93990325927734,
+        "elbow_turn_p95_deg": 62.79560089111328,
+        "back_peak_mean_mm": 99.60866733913076
+      },
+      "fitted": {
+        "cap_dense_turn_p95_deg": 12.223932266235352,
+        "cap_turn_p95_deg": 27.752792358398438,
+        "elbow_turn_p95_deg": 37.788482666015625,
+        "back_peak_mean_mm": 97.86344213705472
+      }
+    },
+    "holding": ".L"
+  },
+  "Bob": {
+    "fit_seconds": 0.967,
+    "frames": 146,
+    "dart_error_mm": null,
+    "cache_xyz_bytes": 7284816,
+    "Lantern.R": {
+      "max_shift_mm": 33.63252639770508,
+      "seam_shift_mm": 0.0,
+      "armhole_shift_mm": 0.0,
+      "cuff_shift_mm": 0.0,
+      "raw": {
+        "cap_dense_turn_p95_deg": 23.675180435180664,
+        "cap_turn_p95_deg": 49.66465759277344,
+        "elbow_turn_p95_deg": 81.1171875,
+        "back_peak_mean_mm": 61.31026139937465
+      },
+      "fitted": {
+        "cap_dense_turn_p95_deg": 7.387148380279541,
+        "cap_turn_p95_deg": 18.233518600463867,
+        "elbow_turn_p95_deg": 73.24915313720703,
+        "back_peak_mean_mm": 60.969427733201556
+      }
+    },
+    "Lantern.L": {
+      "max_shift_mm": 15.817143440246582,
+      "seam_shift_mm": 0.0,
+      "armhole_shift_mm": 0.0,
+      "cuff_shift_mm": 0.0,
+      "raw": {
+        "cap_dense_turn_p95_deg": 26.575143814086914,
+        "cap_turn_p95_deg": 53.35215377807617,
+        "elbow_turn_p95_deg": 114.53086853027344,
+        "back_peak_mean_mm": 58.801435937387
+      },
+      "fitted": {
+        "cap_dense_turn_p95_deg": 6.186025142669678,
+        "cap_turn_p95_deg": 16.572683334350586,
+        "elbow_turn_p95_deg": 105.8349609375,
+        "back_peak_mean_mm": 58.29001281178576
+      }
+    },
+    "holding": ".R"
+  },
+  "Pony": {
+    "fit_seconds": 1.121,
+    "frames": 146,
+    "dart_error_mm": null,
+    "cache_xyz_bytes": 7284816,
+    "Bunched sleeve.R": {
+      "max_shift_mm": 21.999914169311523,
+      "seam_shift_mm": 0.0,
+      "armhole_shift_mm": 0.0,
+      "cuff_shift_mm": 0.0,
+      "raw": {
+        "cap_dense_turn_p95_deg": 20.926185607910156,
+        "cap_turn_p95_deg": 44.648433685302734,
+        "elbow_turn_p95_deg": 123.33430480957031,
+        "back_peak_mean_mm": 43.300487999804716
+      },
+      "fitted": {
+        "cap_dense_turn_p95_deg": 5.792884349822998,
+        "cap_turn_p95_deg": 15.621872901916504,
+        "elbow_turn_p95_deg": 61.335018157958984,
+        "back_peak_mean_mm": 42.86387076453087
+      }
+    },
+    "Bunched sleeve.L": {
+      "max_shift_mm": 39.29031753540039,
+      "seam_shift_mm": 0.0,
+      "armhole_shift_mm": 0.0,
+      "cuff_shift_mm": 0.0,
+      "raw": {
+        "cap_dense_turn_p95_deg": 23.51568603515625,
+        "cap_turn_p95_deg": 51.029449462890625,
+        "elbow_turn_p95_deg": 127.67059326171875,
+        "back_peak_mean_mm": 46.49946195017517
+      },
+      "fitted": {
+        "cap_dense_turn_p95_deg": 8.093180656433105,
+        "cap_turn_p95_deg": 20.38682746887207,
+        "elbow_turn_p95_deg": 53.56653594970703,
+        "back_peak_mean_mm": 46.2207788165788
+      }
+    },
+    "holding": ".L"
+  },
+  "Host": {
+    "fit_seconds": 0.375,
+    "frames": 146,
+    "dart_error_mm": 0.00036010283110954333,
+    "cache_xyz_bytes": 4825008,
+    "Indigo sleeve.R": {
+      "max_shift_mm": 29.23164939880371,
+      "seam_shift_mm": 0.0,
+      "armhole_shift_mm": 0.0,
+      "cuff_shift_mm": 0.0,
+      "raw": {
+        "cap_dense_turn_p95_deg": 34.298954010009766,
+        "cap_turn_p95_deg": 58.82718276977539,
+        "elbow_turn_p95_deg": 20.565753936767578,
+        "back_peak_mean_mm": 106.91780213451075
+      },
+      "fitted": {
+        "cap_dense_turn_p95_deg": 13.887303352355957,
+        "cap_turn_p95_deg": 26.47716522216797,
+        "elbow_turn_p95_deg": 20.565753936767578,
+        "back_peak_mean_mm": 107.4586400073153
+      }
+    },
+    "Indigo sleeve.L": {
+      "max_shift_mm": 54.12003707885742,
+      "seam_shift_mm": 0.0,
+      "armhole_shift_mm": 0.0,
+      "cuff_shift_mm": 0.0,
+      "raw": {
+        "cap_dense_turn_p95_deg": 40.797725677490234,
+        "cap_turn_p95_deg": 71.11356353759766,
+        "elbow_turn_p95_deg": 24.500381469726562,
+        "back_peak_mean_mm": 109.39440936214923
+      },
+      "fitted": {
+        "cap_dense_turn_p95_deg": 19.712984085083008,
+        "cap_turn_p95_deg": 32.74552536010742,
+        "elbow_turn_p95_deg": 24.500381469726562,
+        "back_peak_mean_mm": 110.43529720550684
+      }
+    },
+    "holding": ".L"
+  }
+}

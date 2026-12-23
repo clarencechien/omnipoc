@@ -283,6 +283,18 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 **換完步態要再看取景。** [第 23 鏡第 96 格的並排畫面](kanpai/blender/anime/casting/quest/motionlab/kanpai-23-shoulder.jpg)中，右邊的主角併步站直，頭部骨骼末端升高 39.7 mm。沿用原本的推鏡會切到髮頂，所以在第 64 至 91 格間[逐漸把取景範圍往上移](kanpai/blender/anime/casting/quest/motionlab/apply_take.py)，在 1280 × 720 畫面上最多移動 49 像素。這組對照同時改了步態、袖山、材質和取景。只想比較動作可看上面的三欄版本。
 
+#### 在 720p 成片裡，差異有多大
+
+看三版對照的 **2.8 秒，第 71 格**。中欄的左手還往前伸，右欄已往身體靠攏。把兩副骨架放進第 23 鏡正片的同一台攝影機，[手腕平均相差 16.09 像素](kanpai/blender/anime/casting/quest/motionlab/on-screen.json)，這格的左腕相差 55.60 像素。單獨平滑空手的轉動，指尖骨端點平均只移動 0.58 像素。這些數字表示動作改變多少，沒有判斷遮擋或演得好不好。
+
+要重用可下載[分層版六段 BVH](kanpai/blender/anime/casting/quest/motionlab/kanpai-walk-layers.zip)。保留混合版的上半身，用 IK 校正版的骨盆與雙腿，只平滑空手。提包和揮手另保留原本的手掌角度。排除這兩隻手，逐段計算空手腕轉速變化的第 95 百分位，再把六段等權平均，從 2.05 降到 1.19 度／格²。只有手腕平滑的差別時，優先檢查近景。
+
+**動作檔和衣服要各驗一次。** 第 30a 鏡的主角通過骨架讀回測試後，左手仍在第 62 至 65 格穿進西裝前片。試拍讓左上臂向外轉最多 2.15°，整條手臂跟著移動，手肘與手指的局部角度不變。正片裡腕心只移動了最多 2.58 像素。換衣服時先[重算布料再檢查接觸](kanpai/blender/anime/casting/quest/motionlab/README.md#組合上半身和腳步)，不要照搬這個角度。
+
+[![第 30a 鏡第 63 格的近攝檢查，修正前指尖卡住西裝下襬，修正後手臂自然離開前片](kanpai/blender/anime/casting/quest/motionlab/kanpai-coat-hand.png)](kanpai/blender/anime/casting/quest/motionlab/kanpai-coat-hand.png)
+
+[逐格檢查紀錄](kanpai/blender/anime/casting/quest/motionlab/walk-contacts.json)涵蓋第 23 鏡一人、第 30a 鏡五人，共 476 個角色影格。指定的 16,116 次表面檢查均無相交。這裡查的是外露手臂與雙手、自己的指定衣片和手部自交。提包和旁人的圍巾另外檢查。
+
 ### 開拍前要準備什麼
 
 - **有骨架和動作片段**　MotionBricks 有預訓練模型。在這次做法中，以 [CMU 02_01](kanpai/blender/anime/mocap/clips.json) 和原分鏡當引導，按 SOMA 的中立關節軸轉成 30 fps。每次給四格起始與四格目標姿勢，生成中段，再回到 25 fps 驗腳底、提包和圍巾。先留一份只做 IK 的版本，才能判斷模型增加了什麼。

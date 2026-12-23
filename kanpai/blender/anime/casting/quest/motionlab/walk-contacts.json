@@ -1,0 +1,317 @@
+{
+  "method": "Blender evaluated geometry. Both arms each against every listed non-arm surface, one arm pair and two self checks per frame. Counts include broad phase rejects. No test of other actors here.",
+  "before": {
+    "shot": "30a",
+    "actor": "Lead",
+    "frames": 72,
+    "surfaces": [
+      "Arm.L",
+      "Arm.R",
+      "Barrel cuff.L",
+      "Barrel cuff.R",
+      "Coat forepart.L",
+      "Coat forepart.R",
+      "Leather belt",
+      "Pocket flap.L",
+      "Pocket flap.R",
+      "Rolled lapel.L",
+      "Rolled lapel.R",
+      "Set sleeve.L",
+      "Set sleeve.R",
+      "Shirt front.L",
+      "Shirt front.R",
+      "Shirt sleeve lining.L",
+      "Shirt sleeve lining.R",
+      "Sleeve hem.L",
+      "Sleeve hem.R",
+      "Trousers"
+    ],
+    "checks": 2808,
+    "hits": {
+      "Arm.L / Coat forepart.L": [
+        [
+          62,
+          256
+        ],
+        [
+          63,
+          404
+        ],
+        [
+          64,
+          272
+        ],
+        [
+          65,
+          280
+        ]
+      ]
+    },
+    "take": "8d12985acb6272bac941cd3436a6ce5b0a70ab90488ff0cec54b623db5324449"
+  },
+  "final_takes": {
+    "23-Lead": {
+      "shot": "23",
+      "actor": "Lead",
+      "frames": 116,
+      "surfaces": [
+        "Arm.L",
+        "Arm.R",
+        "Barrel cuff.L",
+        "Barrel cuff.R",
+        "Coat forepart.L",
+        "Coat forepart.R",
+        "Leather belt",
+        "Pocket flap.L",
+        "Pocket flap.R",
+        "Rolled lapel.L",
+        "Rolled lapel.R",
+        "Set sleeve.L",
+        "Set sleeve.R",
+        "Shirt front.L",
+        "Shirt front.R",
+        "Shirt sleeve lining.L",
+        "Shirt sleeve lining.R",
+        "Sleeve hem.L",
+        "Sleeve hem.R",
+        "Trousers"
+      ],
+      "checks": 4524,
+      "hits": {},
+      "take": "9a151e7bdc272e2b3a9094f5966c43f8eee8dfa01bfa92e5ab70fd7dd8d73bd4"
+    },
+    "30a-Junior": {
+      "shot": "30a",
+      "actor": "Junior",
+      "frames": 72,
+      "surfaces": [
+        "Arm.L",
+        "Arm.R",
+        "Barrel cuff.L",
+        "Barrel cuff.R",
+        "Coat forepart.L",
+        "Coat forepart.R",
+        "Leather belt",
+        "Pocket flap.L",
+        "Pocket flap.R",
+        "Rolled lapel.L",
+        "Rolled lapel.R",
+        "Set sleeve.L",
+        "Set sleeve.R",
+        "Shirt front.L",
+        "Shirt front.R",
+        "Shirt sleeve lining.L",
+        "Shirt sleeve lining.R",
+        "Sleeve hem.L",
+        "Sleeve hem.R",
+        "Trousers"
+      ],
+      "checks": 2808,
+      "hits": {},
+      "take": "2c25dcfe98db408b51d8aeab518f8603d8b2a2b04a61ea500b414de3cdedc234"
+    },
+    "30a-Pony": {
+      "shot": "30a",
+      "actor": "Pony",
+      "frames": 72,
+      "surfaces": [
+        "Arm.L",
+        "Arm.R",
+        "Bunched sleeve.L",
+        "Bunched sleeve.R",
+        "Cardigan",
+        "Cuff return.L",
+        "Cuff return.R",
+        "Leather belt",
+        "Smocked cuff.L",
+        "Smocked cuff.R",
+        "Trousers"
+      ],
+      "checks": 1512,
+      "hits": {},
+      "take": "f619b5d74a02cb95e3f0d138bcdda77644465367bf76a3d7ad1e5298c847ad5f"
+    },
+    "30a-Lead": {
+      "shot": "30a",
+      "actor": "Lead",
+      "take": "cd6116e6475dc70bc52e5bacf5628ab4dcd4a738fbb9706156d482a6baa339f9",
+      "frames": 72,
+      "surfaces": [
+        "Arm.L",
+        "Arm.R",
+        "Barrel cuff.L",
+        "Barrel cuff.R",
+        "Coat forepart.L",
+        "Coat forepart.R",
+        "Leather belt",
+        "Pocket flap.L",
+        "Pocket flap.R",
+        "Rolled lapel.L",
+        "Rolled lapel.R",
+        "Set sleeve.L",
+        "Set sleeve.R",
+        "Shirt front.L",
+        "Shirt front.R",
+        "Shirt sleeve lining.L",
+        "Shirt sleeve lining.R",
+        "Sleeve hem.L",
+        "Sleeve hem.R",
+        "Trousers"
+      ],
+      "checks": 2808,
+      "hits": {},
+      "left_hand_to_coat_vertex_sample_mm": {
+        "62": 11.733,
+        "63": 4.503,
+        "64": 4.562,
+        "65": 7.142
+      }
+    },
+    "30a-Senior": {
+      "shot": "30a",
+      "actor": "Senior",
+      "frames": 72,
+      "surfaces": [
+        "Arm.L",
+        "Arm.R",
+        "Barrel cuff.L",
+        "Barrel cuff.R",
+        "Coat forepart.L",
+        "Coat forepart.R",
+        "Leather belt",
+        "Pocket flap.L",
+        "Pocket flap.R",
+        "Rolled lapel.L",
+        "Rolled lapel.R",
+        "Set sleeve.L",
+        "Set sleeve.R",
+        "Shirt front.L",
+        "Shirt front.R",
+        "Shirt sleeve lining.L",
+        "Shirt sleeve lining.R",
+        "Sleeve hem.L",
+        "Sleeve hem.R",
+        "Trousers"
+      ],
+      "checks": 2808,
+      "hits": {},
+      "take": "784bd6005a2de4be3adcd0d9473ee1b07ffdfb21391e2835e7a293ca987ffa28"
+    },
+    "30a-Bob": {
+      "shot": "30a",
+      "actor": "Bob",
+      "frames": 72,
+      "surfaces": [
+        "Arm.L",
+        "Arm.R",
+        "Cuff return.L",
+        "Cuff return.R",
+        "Eight gore skirt",
+        "Gathered blouse",
+        "Lantern.L",
+        "Lantern.R",
+        "Leather belt",
+        "Legs",
+        "Smocked cuff.L",
+        "Smocked cuff.R"
+      ],
+      "checks": 1656,
+      "hits": {},
+      "take": "a611d9a1c23fbc2f12c82d052e8e175dab0c7f9cdecd27a32309b979397b343b"
+    }
+  },
+  "alternate_23": {
+    "shot": "23",
+    "actor": "Lead",
+    "take": "65f5f6de2c6b92065844ce0dd037f815d0a7a5859ba0364ce26e82ccd32ca0b4",
+    "frames": 116,
+    "surfaces": [
+      "Arm.L",
+      "Arm.R",
+      "Barrel cuff.L",
+      "Barrel cuff.R",
+      "Coat forepart.L",
+      "Coat forepart.R",
+      "Leather belt",
+      "Pocket flap.L",
+      "Pocket flap.R",
+      "Rolled lapel.L",
+      "Rolled lapel.R",
+      "Set sleeve.L",
+      "Set sleeve.R",
+      "Shirt front.L",
+      "Shirt front.R",
+      "Shirt sleeve lining.L",
+      "Shirt sleeve lining.R",
+      "Sleeve hem.L",
+      "Sleeve hem.R",
+      "Trousers"
+    ],
+    "checks": 4524,
+    "hits": {},
+    "left_hand_to_coat_vertex_sample_mm": {}
+  },
+  "frames_checked_in_final": 476,
+  "pairs_checked_in_final": 16116,
+  "shoe_contacts": {
+    "river": {
+      "Lead": {
+        "frames": 116,
+        "minimum_clearance_mm": 0.75,
+        "peak_lower_shoe_gap_mm": 0.75,
+        "frames_with_both_shoes_above_3mm": 0,
+        "adjacent_planted_samples": 140,
+        "planted_motion_p95_mm": 0.0,
+        "peak_planted_motion_mm": 0.013
+      }
+    },
+    "departure": {
+      "Junior": {
+        "frames": 72,
+        "minimum_clearance_mm": 0.75,
+        "peak_lower_shoe_gap_mm": 0.751,
+        "frames_with_both_shoes_above_3mm": 0,
+        "adjacent_planted_samples": 66,
+        "planted_motion_p95_mm": 0.001,
+        "peak_planted_motion_mm": 0.001
+      },
+      "Pony": {
+        "frames": 72,
+        "minimum_clearance_mm": 0.75,
+        "peak_lower_shoe_gap_mm": 0.75,
+        "frames_with_both_shoes_above_3mm": 0,
+        "adjacent_planted_samples": 68,
+        "planted_motion_p95_mm": 0.0,
+        "peak_planted_motion_mm": 0.0
+      },
+      "Lead": {
+        "frames": 72,
+        "minimum_clearance_mm": 0.75,
+        "peak_lower_shoe_gap_mm": 0.75,
+        "frames_with_both_shoes_above_3mm": 0,
+        "adjacent_planted_samples": 68,
+        "planted_motion_p95_mm": 0.0,
+        "peak_planted_motion_mm": 0.0
+      },
+      "Senior": {
+        "frames": 72,
+        "minimum_clearance_mm": 0.75,
+        "peak_lower_shoe_gap_mm": 0.75,
+        "frames_with_both_shoes_above_3mm": 0,
+        "adjacent_planted_samples": 67,
+        "planted_motion_p95_mm": 0.0,
+        "peak_planted_motion_mm": 0.0
+      },
+      "Bob": {
+        "frames": 72,
+        "minimum_clearance_mm": 0.75,
+        "peak_lower_shoe_gap_mm": 0.751,
+        "frames_with_both_shoes_above_3mm": 0,
+        "adjacent_planted_samples": 66,
+        "planted_motion_p95_mm": 0.001,
+        "peak_planted_motion_mm": 0.001
+      }
+    }
+  },
+  "shoe_contacts_note": "IK control legs. Layered departure and alternate river. For the actual river shot see assessment.json (hybrid)."
+}

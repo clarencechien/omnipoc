@@ -4,41 +4,71 @@
     "bones": 51,
     "worst_frame": 1,
     "bone": "Foot.L",
-    "max_position_difference_mm": 0.0008907
+    "max_position_difference_mm": 0.0008907,
+    "max_rotation_difference_deg": 5.71e-05,
+    "max_wrist_rotation_difference_deg": 3.95e-05,
+    "max_fingertip_difference_mm": 0.0004809,
+    "sha256": "62bb45f5dfaaa706f87473305ec0321ff09c496a9b6bc4ab19caf10ff1e2aa17",
+    "take": "9a151e7bdc272e2b3a9094f5966c43f8eee8dfa01bfa92e5ab70fd7dd8d73bd4"
   },
   "30a-Junior": {
     "frames": 72,
     "bones": 51,
     "worst_frame": 72,
     "bone": "Foot.L",
-    "max_position_difference_mm": 0.0024252
+    "max_position_difference_mm": 0.0024252,
+    "max_rotation_difference_deg": 0.0001378,
+    "max_wrist_rotation_difference_deg": 2.89e-05,
+    "max_fingertip_difference_mm": 0.001712,
+    "sha256": "9bf5abb7bf28428ba436ba94d197724540ae5ff2a39887dcfd41f76349527b3f",
+    "take": "8b9b9cbf12b868a7afabf504e56110f34c7a3074d6c4dd31497538c180fd5a14"
   },
   "30a-Pony": {
     "frames": 72,
     "bones": 51,
     "worst_frame": 12,
     "bone": "Foot.R",
-    "max_position_difference_mm": 0.0017239
+    "max_position_difference_mm": 0.0017239,
+    "max_rotation_difference_deg": 3.01e-05,
+    "max_wrist_rotation_difference_deg": 2.16e-05,
+    "max_fingertip_difference_mm": 0.0011301,
+    "sha256": "41e167c31bf2952471502880fa4229201d12df2fbd438d956002f47d9cad699d",
+    "take": "0999df5c5a995bc6a729fb9cd76c4dce7c3e35d375c434b055daf27456b41e5d"
   },
   "30a-Lead": {
     "frames": 72,
     "bones": 51,
     "worst_frame": 71,
     "bone": "Foot.R",
-    "max_position_difference_mm": 0.0010855
+    "max_position_difference_mm": 0.0010855,
+    "max_rotation_difference_deg": 6.78e-05,
+    "max_wrist_rotation_difference_deg": 3.43e-05,
+    "max_fingertip_difference_mm": 0.0008597,
+    "sha256": "7ace3d81ef993893e8621ff36dd32895929dcb789684c5090605f66e298c1e54",
+    "take": "4179ebdccbae293f7725fb00c8e81b17392c7f8c38f69b967bb0df9d131dc1af"
   },
   "30a-Senior": {
     "frames": 72,
     "bones": 51,
     "worst_frame": 18,
     "bone": "Foot.R",
-    "max_position_difference_mm": 0.0027988
+    "max_position_difference_mm": 0.0027988,
+    "max_rotation_difference_deg": 0.0003515,
+    "max_wrist_rotation_difference_deg": 2.2e-05,
+    "max_fingertip_difference_mm": 0.0007364,
+    "sha256": "80c730ec975f2ee40070f9ab6b44f35e7cbd753d21ebe400f85f455832251b4e",
+    "take": "15bc29d63826f8a179c2c46f7438a2771e847cbbb9358701e81d2c6eb371ca8c"
   },
   "30a-Bob": {
     "frames": 72,
     "bones": 51,
     "worst_frame": 72,
     "bone": "Foot.R",
-    "max_position_difference_mm": 0.0037372
+    "max_position_difference_mm": 0.0037372,
+    "max_rotation_difference_deg": 0.0001597,
+    "max_wrist_rotation_difference_deg": 3.21e-05,
+    "max_fingertip_difference_mm": 0.0008814,
+    "sha256": "2e84437d67e05dc3272c3925767861f8e58e153248053a7ef4c325015d5951db",
+    "take": "0537f175b12a2727db8c13ebe1ca01b1e23108f96b2d9b144da561bae52995bf"
   }
 }

@@ -1,0 +1,1041 @@
+{
+  "pixels": [
+    1280,
+    720
+  ],
+  "selection": "Joint or fingertip-bone endpoint inside both frusta. No visibility or occlusion test.",
+  "takes": {
+    "23-Lead": {
+      "original_to_control": {
+        "wrists": {
+          "count": 175,
+          "mean_px": 13.443,
+          "p95_px": 41.915,
+          "max_px": 85.621,
+          "peak_frame": 83,
+          "bone": "Wrist.R"
+        },
+        "fingertips": {
+          "count": 824,
+          "mean_px": 13.753,
+          "p95_px": 34.174,
+          "max_px": 61.2,
+          "peak_frame": 80,
+          "bone": "Finger.1.3.R"
+        },
+        "free_fingertips": {
+          "count": 424,
+          "mean_px": 18.375,
+          "p95_px": 34.174,
+          "max_px": 55.226,
+          "peak_frame": 87,
+          "bone": "Finger.1.3.L"
+        },
+        "ankles": {
+          "count": 117,
+          "mean_px": 5.326,
+          "p95_px": 19.373,
+          "max_px": 20.833,
+          "peak_frame": 55,
+          "bone": "Foot.L"
+        }
+      },
+      "control_to_hybrid": {
+        "wrists": {
+          "count": 174,
+          "mean_px": 16.087,
+          "p95_px": 51.034,
+          "max_px": 55.599,
+          "peak_frame": 71,
+          "bone": "Wrist.L"
+        },
+        "fingertips": {
+          "count": 820,
+          "mean_px": 21.049,
+          "p95_px": 73.752,
+          "max_px": 82.044,
+          "peak_frame": 73,
+          "bone": "Finger.3.3.L"
+        },
+        "free_fingertips": {
+          "count": 420,
+          "mean_px": 32.819,
+          "p95_px": 77.174,
+          "max_px": 82.044,
+          "peak_frame": 73,
+          "bone": "Finger.3.3.L"
+        },
+        "ankles": {
+          "count": 118,
+          "mean_px": 1.738,
+          "p95_px": 7.89,
+          "max_px": 9.458,
+          "peak_frame": 26,
+          "bone": "Foot.R"
+        }
+      },
+      "hybrid_to_layers": {
+        "wrists": {
+          "count": 174,
+          "mean_px": 0.459,
+          "p95_px": 0.859,
+          "max_px": 1.027,
+          "peak_frame": 14,
+          "bone": "Wrist.R"
+        },
+        "fingertips": {
+          "count": 820,
+          "mean_px": 0.669,
+          "p95_px": 1.563,
+          "max_px": 2.934,
+          "peak_frame": 31,
+          "bone": "Finger.3.3.L"
+        },
+        "free_fingertips": {
+          "count": 420,
+          "mean_px": 0.804,
+          "p95_px": 1.843,
+          "max_px": 2.934,
+          "peak_frame": 31,
+          "bone": "Finger.3.3.L"
+        },
+        "ankles": {
+          "count": 118,
+          "mean_px": 1.738,
+          "p95_px": 7.89,
+          "max_px": 9.458,
+          "peak_frame": 26,
+          "bone": "Foot.R"
+        }
+      },
+      "wrist_filter_only": {
+        "wrists": {
+          "count": 174,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 4,
+          "bone": "Wrist.L"
+        },
+        "fingertips": {
+          "count": 820,
+          "mean_px": 0.299,
+          "p95_px": 1.212,
+          "max_px": 2.881,
+          "peak_frame": 31,
+          "bone": "Finger.3.3.L"
+        },
+        "free_fingertips": {
+          "count": 420,
+          "mean_px": 0.583,
+          "p95_px": 1.405,
+          "max_px": 2.881,
+          "peak_frame": 31,
+          "bone": "Finger.3.3.L"
+        },
+        "ankles": {
+          "count": 118,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 1,
+          "bone": "Foot.L"
+        }
+      },
+      "coat_clearance_only": {
+        "wrists": {
+          "count": 174,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 29,
+          "bone": "Wrist.L"
+        },
+        "fingertips": {
+          "count": 820,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 3,
+          "bone": "Finger.3.3.L"
+        },
+        "free_fingertips": {
+          "count": 420,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 3,
+          "bone": "Finger.3.3.L"
+        },
+        "ankles": {
+          "count": 118,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 1,
+          "bone": "Foot.L"
+        }
+      }
+    },
+    "30a-Junior": {
+      "original_to_control": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 5.149,
+          "p95_px": 7.314,
+          "max_px": 8.102,
+          "peak_frame": 48,
+          "bone": "Wrist.R"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 6.935,
+          "p95_px": 10.131,
+          "max_px": 11.789,
+          "peak_frame": 47,
+          "bone": "Finger.2.3.R"
+        },
+        "free_fingertips": {
+          "count": 720,
+          "mean_px": 6.935,
+          "p95_px": 10.131,
+          "max_px": 11.789,
+          "peak_frame": 47,
+          "bone": "Finger.2.3.R"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 2.369,
+          "p95_px": 9.285,
+          "max_px": 10.642,
+          "peak_frame": 17,
+          "bone": "Foot.L"
+        }
+      },
+      "control_to_hybrid": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 4.797,
+          "p95_px": 14.151,
+          "max_px": 17.793,
+          "peak_frame": 18,
+          "bone": "Wrist.R"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 7.135,
+          "p95_px": 21.903,
+          "max_px": 26.519,
+          "peak_frame": 17,
+          "bone": "Finger.4.3.R"
+        },
+        "free_fingertips": {
+          "count": 720,
+          "mean_px": 7.135,
+          "p95_px": 21.903,
+          "max_px": 26.519,
+          "peak_frame": 17,
+          "bone": "Finger.4.3.R"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 0.479,
+          "p95_px": 2.212,
+          "max_px": 2.998,
+          "peak_frame": 16,
+          "bone": "Foot.L"
+        }
+      },
+      "hybrid_to_layers": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 0.228,
+          "p95_px": 0.503,
+          "max_px": 0.611,
+          "peak_frame": 13,
+          "bone": "Wrist.L"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 0.392,
+          "p95_px": 0.865,
+          "max_px": 1.249,
+          "peak_frame": 69,
+          "bone": "Finger.3.3.R"
+        },
+        "free_fingertips": {
+          "count": 720,
+          "mean_px": 0.392,
+          "p95_px": 0.865,
+          "max_px": 1.249,
+          "peak_frame": 69,
+          "bone": "Finger.3.3.R"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 0.479,
+          "p95_px": 2.212,
+          "max_px": 2.998,
+          "peak_frame": 16,
+          "bone": "Foot.L"
+        }
+      },
+      "wrist_filter_only": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 3,
+          "bone": "Wrist.L"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 0.352,
+          "p95_px": 0.699,
+          "max_px": 1.161,
+          "peak_frame": 69,
+          "bone": "Finger.3.3.R"
+        },
+        "free_fingertips": {
+          "count": 720,
+          "mean_px": 0.352,
+          "p95_px": 0.699,
+          "max_px": 1.161,
+          "peak_frame": 69,
+          "bone": "Finger.3.3.R"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 1,
+          "bone": "Foot.L"
+        }
+      },
+      "coat_clearance_only": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 1,
+          "bone": "Wrist.L"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 64,
+          "bone": "Finger.5.3.L"
+        },
+        "free_fingertips": {
+          "count": 720,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 64,
+          "bone": "Finger.5.3.L"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 1,
+          "bone": "Foot.L"
+        }
+      }
+    },
+    "30a-Pony": {
+      "original_to_control": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 5.134,
+          "p95_px": 7.327,
+          "max_px": 8.665,
+          "peak_frame": 25,
+          "bone": "Wrist.R"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 7.139,
+          "p95_px": 10.578,
+          "max_px": 12.518,
+          "peak_frame": 24,
+          "bone": "Finger.3.3.R"
+        },
+        "free_fingertips": {
+          "count": 720,
+          "mean_px": 7.139,
+          "p95_px": 10.578,
+          "max_px": 12.518,
+          "peak_frame": 24,
+          "bone": "Finger.3.3.R"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 3.182,
+          "p95_px": 11.121,
+          "max_px": 12.734,
+          "peak_frame": 19,
+          "bone": "Foot.L"
+        }
+      },
+      "control_to_hybrid": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 8.338,
+          "p95_px": 20.451,
+          "max_px": 22.869,
+          "peak_frame": 49,
+          "bone": "Wrist.L"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 11.366,
+          "p95_px": 29.403,
+          "max_px": 32.113,
+          "peak_frame": 29,
+          "bone": "Finger.3.3.L"
+        },
+        "free_fingertips": {
+          "count": 720,
+          "mean_px": 11.366,
+          "p95_px": 29.403,
+          "max_px": 32.113,
+          "peak_frame": 29,
+          "bone": "Finger.3.3.L"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 0.909,
+          "p95_px": 3.943,
+          "max_px": 5.077,
+          "peak_frame": 30,
+          "bone": "Foot.R"
+        }
+      },
+      "hybrid_to_layers": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 0.388,
+          "p95_px": 1.087,
+          "max_px": 1.222,
+          "peak_frame": 49,
+          "bone": "Wrist.L"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 0.578,
+          "p95_px": 1.411,
+          "max_px": 1.72,
+          "peak_frame": 46,
+          "bone": "Finger.3.3.L"
+        },
+        "free_fingertips": {
+          "count": 720,
+          "mean_px": 0.578,
+          "p95_px": 1.411,
+          "max_px": 1.72,
+          "peak_frame": 46,
+          "bone": "Finger.3.3.L"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 0.909,
+          "p95_px": 3.943,
+          "max_px": 5.077,
+          "peak_frame": 30,
+          "bone": "Foot.R"
+        }
+      },
+      "wrist_filter_only": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 3,
+          "bone": "Wrist.R"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 0.37,
+          "p95_px": 0.806,
+          "max_px": 1.378,
+          "peak_frame": 37,
+          "bone": "Finger.3.3.L"
+        },
+        "free_fingertips": {
+          "count": 720,
+          "mean_px": 0.37,
+          "p95_px": 0.806,
+          "max_px": 1.378,
+          "peak_frame": 37,
+          "bone": "Finger.3.3.L"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 1,
+          "bone": "Foot.L"
+        }
+      },
+      "coat_clearance_only": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 3,
+          "bone": "Wrist.R"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 38,
+          "bone": "Finger.3.3.L"
+        },
+        "free_fingertips": {
+          "count": 720,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 38,
+          "bone": "Finger.3.3.L"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 1,
+          "bone": "Foot.L"
+        }
+      }
+    },
+    "30a-Lead": {
+      "original_to_control": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 7.664,
+          "p95_px": 10.175,
+          "max_px": 11.363,
+          "peak_frame": 38,
+          "bone": "Wrist.R"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 10.147,
+          "p95_px": 13.888,
+          "max_px": 15.664,
+          "peak_frame": 36,
+          "bone": "Finger.2.3.R"
+        },
+        "free_fingertips": {
+          "count": 720,
+          "mean_px": 10.147,
+          "p95_px": 13.888,
+          "max_px": 15.664,
+          "peak_frame": 36,
+          "bone": "Finger.2.3.R"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 2.763,
+          "p95_px": 10.367,
+          "max_px": 11.535,
+          "peak_frame": 18,
+          "bone": "Foot.R"
+        }
+      },
+      "control_to_hybrid": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 9.162,
+          "p95_px": 27.34,
+          "max_px": 29.823,
+          "peak_frame": 62,
+          "bone": "Wrist.L"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 12.252,
+          "p95_px": 36.566,
+          "max_px": 42.899,
+          "peak_frame": 40,
+          "bone": "Finger.3.3.L"
+        },
+        "free_fingertips": {
+          "count": 720,
+          "mean_px": 12.252,
+          "p95_px": 36.566,
+          "max_px": 42.899,
+          "peak_frame": 40,
+          "bone": "Finger.3.3.L"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 0.573,
+          "p95_px": 2.296,
+          "max_px": 2.69,
+          "peak_frame": 66,
+          "bone": "Foot.R"
+        }
+      },
+      "hybrid_to_layers": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 0.431,
+          "p95_px": 1.867,
+          "max_px": 2.83,
+          "peak_frame": 63,
+          "bone": "Wrist.L"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 0.75,
+          "p95_px": 2.469,
+          "max_px": 4.221,
+          "peak_frame": 63,
+          "bone": "Finger.3.3.L"
+        },
+        "free_fingertips": {
+          "count": 720,
+          "mean_px": 0.75,
+          "p95_px": 2.469,
+          "max_px": 4.221,
+          "peak_frame": 63,
+          "bone": "Finger.3.3.L"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 0.573,
+          "p95_px": 2.296,
+          "max_px": 2.69,
+          "peak_frame": 66,
+          "bone": "Foot.R"
+        }
+      },
+      "wrist_filter_only": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 18,
+          "bone": "Wrist.R"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 0.515,
+          "p95_px": 1.16,
+          "max_px": 1.726,
+          "peak_frame": 31,
+          "bone": "Finger.4.3.R"
+        },
+        "free_fingertips": {
+          "count": 720,
+          "mean_px": 0.515,
+          "p95_px": 1.16,
+          "max_px": 1.726,
+          "peak_frame": 31,
+          "bone": "Finger.4.3.R"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 1,
+          "bone": "Foot.L"
+        }
+      },
+      "coat_clearance_only": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 0.156,
+          "p95_px": 1.647,
+          "max_px": 2.579,
+          "peak_frame": 64,
+          "bone": "Wrist.L"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 0.197,
+          "p95_px": 2.178,
+          "max_px": 3.378,
+          "peak_frame": 64,
+          "bone": "Finger.3.3.L"
+        },
+        "free_fingertips": {
+          "count": 720,
+          "mean_px": 0.197,
+          "p95_px": 2.178,
+          "max_px": 3.378,
+          "peak_frame": 64,
+          "bone": "Finger.3.3.L"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 1,
+          "bone": "Foot.L"
+        }
+      }
+    },
+    "30a-Senior": {
+      "original_to_control": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 9.669,
+          "p95_px": 12.371,
+          "max_px": 13.162,
+          "peak_frame": 19,
+          "bone": "Wrist.L"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 13.178,
+          "p95_px": 16.904,
+          "max_px": 19.791,
+          "peak_frame": 19,
+          "bone": "Finger.2.3.L"
+        },
+        "free_fingertips": {
+          "count": 720,
+          "mean_px": 13.178,
+          "p95_px": 16.904,
+          "max_px": 19.791,
+          "peak_frame": 19,
+          "bone": "Finger.2.3.L"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 2.699,
+          "p95_px": 10.591,
+          "max_px": 11.924,
+          "peak_frame": 1,
+          "bone": "Foot.L"
+        }
+      },
+      "control_to_hybrid": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 13.436,
+          "p95_px": 36.725,
+          "max_px": 40.488,
+          "peak_frame": 59,
+          "bone": "Wrist.L"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 19.185,
+          "p95_px": 53.296,
+          "max_px": 61.058,
+          "peak_frame": 35,
+          "bone": "Finger.3.3.L"
+        },
+        "free_fingertips": {
+          "count": 720,
+          "mean_px": 19.185,
+          "p95_px": 53.296,
+          "max_px": 61.058,
+          "peak_frame": 35,
+          "bone": "Finger.3.3.L"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 0.364,
+          "p95_px": 1.74,
+          "max_px": 2.16,
+          "peak_frame": 12,
+          "bone": "Foot.R"
+        }
+      },
+      "hybrid_to_layers": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 0.263,
+          "p95_px": 0.575,
+          "max_px": 0.708,
+          "peak_frame": 55,
+          "bone": "Wrist.L"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 0.713,
+          "p95_px": 1.668,
+          "max_px": 2.287,
+          "peak_frame": 28,
+          "bone": "Finger.3.3.L"
+        },
+        "free_fingertips": {
+          "count": 720,
+          "mean_px": 0.713,
+          "p95_px": 1.668,
+          "max_px": 2.287,
+          "peak_frame": 28,
+          "bone": "Finger.3.3.L"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 0.364,
+          "p95_px": 1.74,
+          "max_px": 2.16,
+          "peak_frame": 12,
+          "bone": "Foot.R"
+        }
+      },
+      "wrist_filter_only": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 24,
+          "bone": "Wrist.R"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 0.665,
+          "p95_px": 1.593,
+          "max_px": 2.1,
+          "peak_frame": 4,
+          "bone": "Finger.3.3.R"
+        },
+        "free_fingertips": {
+          "count": 720,
+          "mean_px": 0.665,
+          "p95_px": 1.593,
+          "max_px": 2.1,
+          "peak_frame": 4,
+          "bone": "Finger.3.3.R"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 1,
+          "bone": "Foot.L"
+        }
+      },
+      "coat_clearance_only": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 1,
+          "bone": "Wrist.L"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 14,
+          "bone": "Finger.1.3.R"
+        },
+        "free_fingertips": {
+          "count": 720,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 14,
+          "bone": "Finger.1.3.R"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 1,
+          "bone": "Foot.L"
+        }
+      }
+    },
+    "30a-Bob": {
+      "original_to_control": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 4.214,
+          "p95_px": 8.232,
+          "max_px": 8.798,
+          "peak_frame": 64,
+          "bone": "Wrist.R"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 5.441,
+          "p95_px": 11.164,
+          "max_px": 12.715,
+          "peak_frame": 61,
+          "bone": "Finger.3.3.R"
+        },
+        "free_fingertips": {
+          "count": 360,
+          "mean_px": 9.17,
+          "p95_px": 11.513,
+          "max_px": 12.715,
+          "peak_frame": 61,
+          "bone": "Finger.3.3.R"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 3.413,
+          "p95_px": 9.971,
+          "max_px": 10.806,
+          "peak_frame": 56,
+          "bone": "Foot.L"
+        }
+      },
+      "control_to_hybrid": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 4.749,
+          "p95_px": 15.896,
+          "max_px": 19.805,
+          "peak_frame": 11,
+          "bone": "Wrist.R"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 5.863,
+          "p95_px": 20.234,
+          "max_px": 27.144,
+          "peak_frame": 11,
+          "bone": "Finger.4.3.R"
+        },
+        "free_fingertips": {
+          "count": 360,
+          "mean_px": 9.19,
+          "p95_px": 22.792,
+          "max_px": 27.144,
+          "peak_frame": 11,
+          "bone": "Finger.4.3.R"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 0.801,
+          "p95_px": 4.024,
+          "max_px": 5.388,
+          "peak_frame": 45,
+          "bone": "Foot.R"
+        }
+      },
+      "hybrid_to_layers": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 0.271,
+          "p95_px": 0.775,
+          "max_px": 0.914,
+          "peak_frame": 36,
+          "bone": "Wrist.L"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 0.354,
+          "p95_px": 0.894,
+          "max_px": 1.669,
+          "peak_frame": 46,
+          "bone": "Finger.3.3.R"
+        },
+        "free_fingertips": {
+          "count": 360,
+          "mean_px": 0.408,
+          "p95_px": 1.207,
+          "max_px": 1.669,
+          "peak_frame": 46,
+          "bone": "Finger.3.3.R"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 0.801,
+          "p95_px": 4.024,
+          "max_px": 5.388,
+          "peak_frame": 45,
+          "bone": "Foot.R"
+        }
+      },
+      "wrist_filter_only": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 37,
+          "bone": "Wrist.R"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 0.182,
+          "p95_px": 0.768,
+          "max_px": 1.236,
+          "peak_frame": 46,
+          "bone": "Finger.3.3.R"
+        },
+        "free_fingertips": {
+          "count": 360,
+          "mean_px": 0.365,
+          "p95_px": 0.925,
+          "max_px": 1.236,
+          "peak_frame": 46,
+          "bone": "Finger.3.3.R"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 1,
+          "bone": "Foot.L"
+        }
+      },
+      "coat_clearance_only": {
+        "wrists": {
+          "count": 144,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 37,
+          "bone": "Wrist.R"
+        },
+        "fingertips": {
+          "count": 720,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 13,
+          "bone": "Finger.4.3.R"
+        },
+        "free_fingertips": {
+          "count": 360,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 13,
+          "bone": "Finger.4.3.R"
+        },
+        "ankles": {
+          "count": 144,
+          "mean_px": 0.0,
+          "p95_px": 0.0,
+          "max_px": 0.0,
+          "peak_frame": 1,
+          "bone": "Foot.L"
+        }
+      }
+    }
+  }
+}

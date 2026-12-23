@@ -1,11 +1,13 @@
 """Offline tests. KANPAI_TAKE enables the tests that need local work files."""
 
+import hashlib
 import json
 import os
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from zipfile import ZipFile
 
 import numpy as np
 from scipy.spatial.transform import Rotation
@@ -32,6 +34,58 @@ from gnm_arms import section, substitute
 from wrist_review import area
 from rgb_feet import counts, ground_track
 from fabric_panel import footprint
+from motion_layers import audit as audit_layers, compose, motion
+
+
+class ExportedWalks(unittest.TestCase):
+    def test_checked_walks_match_the_animation(self):
+        folder = Path(__file__).resolve().parent
+        checks = json.loads((folder / "walk-contacts.json").read_text())
+        screen = json.loads((folder / "on-screen.json").read_text())["takes"]
+        layered = json.loads((folder / "motion-layers.json").read_text())["takes"]
+        hybrid = json.loads((folder / "bvh-check.json").read_text())
+        self.assertEqual(checks["frames_checked_in_final"], 116 + 5 * 72)
+        self.assertEqual(set(checks["final_takes"]), set(layered))
+        self.assertEqual(set(screen), set(layered))
+        count = 0
+        for key, row in checks["final_takes"].items():
+            variant = hybrid if key == "23-Lead" else layered
+            self.assertEqual(row["take"], variant[key]["take"])
+            self.assertFalse(row["hits"])
+            self.assertEqual(row["checks"], row["frames"] * (2 * len(row["surfaces"]) - 1))
+            count += row["checks"]
+            for name in ("wrists", "ankles"):
+                self.assertEqual(screen[key]["wrist_filter_only"][name]["max_px"], 0)
+        self.assertEqual(checks["pairs_checked_in_final"], count)
+        self.assertEqual(checks["alternate_23"]["take"], layered["23-Lead"]["take"])
+        self.assertFalse(checks["alternate_23"]["hits"])
+        before = checks["before"]["hits"]["Arm.L / Coat forepart.L"]
+        self.assertEqual([f for f, n in before if n > 0], [62, 63, 64, 65])
+
+    def test_bvh_packages(self):
+        folder = Path(__file__).resolve().parent
+        layered = json.loads((folder / "motion-layers.json").read_text())["takes"]
+        expected = {shot + "-" + who for shot in CAST for who in CAST[shot]}
+        for name in ("bvh", "layers"):
+            with self.subTest(name=name), ZipFile(folder / ("kanpai-walk-" + name + ".zip")) as z:
+                self.assertIsNone(z.testzip())
+                report = json.loads(z.read("blender-check.json"))
+                self.assertEqual(set(report), expected)
+                self.assertEqual(json.loads(z.read("23-case.json"))["fps"], 25)
+                self.assertEqual("分層版" in z.read("README.md").decode(), name == "layers")
+                for key, v in report.items():
+                    file = z.read(key + ".bvh")
+                    self.assertEqual(hashlib.sha256(file).hexdigest(), v["sha256"])
+                    self.assertEqual(v["bones"], 51)
+                    self.assertEqual(v["frames"], LENGTH[key.split("-")[0]])
+                    self.assertEqual(v["take"] == layered[key]["take"], name == "layers")
+                    for label in (
+                        "max_position_difference_mm",
+                        "max_fingertip_difference_mm",
+                        "max_rotation_difference_deg",
+                        "max_wrist_rotation_difference_deg",
+                    ):
+                        self.assertLess(v[label], 0.01)
 
 
 class MaterialControl(unittest.TestCase):
@@ -525,6 +579,40 @@ class Actor(unittest.TestCase):
             t.world[0, 0, 3] += 0.001
             with self.assertRaisesRegex(ValueError, "Stale performance"):
                 load(t, folder)
+
+    def test_layered_walks(self):
+        with np.load(self.work / "soles.npz") as data:
+            soles = dict(data)
+        for shot, cast in CAST.items():
+            for who in cast:
+                with self.subTest(shot=shot, who=who):
+                    h = load(source(self.work, shot, who), self.work)
+                    c = load(source(self.work, shot, who), self.work / "control")
+                    old = source_digest(h)
+                    layered = compose(c, h)
+                    self.assertEqual(source_digest(h), old)
+                    checks = audit_layers(c, h, layered)
+                    if (shot, who) == ("30a", "Lead"):
+                        before = compose(c, h, clearance=False)
+                        swing = np.linalg.norm(layered.at("Wrist.L") - before.at("Wrist.L"), axis=1)
+                        self.assertAlmostEqual(float(swing[:55].max()), 0.0, places=8)
+                        self.assertGreater(swing[62], 0.015)
+                        self.assertLess(swing.max(), 0.020)
+                        self.assertLess(swing[-1], 1.0e-9)
+                        np.testing.assert_allclose(layered.D["Wrist.R"], before.D["Wrist.R"])
+                    else:
+                        self.assertLess(checks["max_finger_endpoint_shift_mm"], 10)
+                    self.assertLess(
+                        motion(layered, soles)["free_wrist_p95"], motion(h, soles)["free_wrist_p95"]
+                    )
+                    for side in (".L", ".R"):
+                        k = "Wrist" + side
+                        np.testing.assert_allclose(
+                            layered.R[k][[0, -1]], h.R[k][[0, -1]], atol=1e-7
+                        )
+                        np.testing.assert_allclose(
+                            layered.D["Foot" + side], c.D["Foot" + side], atol=1e-7
+                        )
 
     def test_all_bakes(self):
         for shot, roles in CAST.items():

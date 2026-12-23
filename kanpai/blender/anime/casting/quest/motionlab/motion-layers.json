@@ -1,0 +1,191 @@
+{
+  "fps": 25,
+  "units": "peak in deg/frame, p95 in deg/frame^2",
+  "reference": "hybrid upper body, IK control pelvis and legs",
+  "free_wrist_filter_passes": 6,
+  "takes": {
+    "23-Lead": {
+      "frames": 116,
+      "take": "65f5f6de2c6b92065844ce0dd037f815d0a7a5859ba0364ce26e82ccd32ca0b4",
+      "control": {
+        "free_wrist_p95": 1.2718,
+        "all_wrists_p95": 1.087,
+        "upper_arm_peak": 7.8338,
+        "shin_peak": 8.6982
+      },
+      "hybrid": {
+        "free_wrist_p95": 1.955,
+        "all_wrists_p95": 1.6634,
+        "upper_arm_peak": 7.517,
+        "shin_peak": 9.3398
+      },
+      "layered": {
+        "free_wrist_p95": 1.1352,
+        "all_wrists_p95": 0.9743,
+        "upper_arm_peak": 7.517,
+        "shin_peak": 8.6982
+      },
+      "max_finger_endpoint_shift_mm": 9.478032977942947,
+      "max_matrix_entry_error": {
+        "foot_matrix": 0.0,
+        "finger_local_rotation": 1.7763568394002505e-15,
+        "elbow_local_rotation": 0.0,
+        "upper_arm.L": 0.0,
+        "upper_arm.R": 0.0,
+        "held_or_waving_hand_rotation": 0.0,
+        "hand_to_case": 4.440892098500626e-16
+      }
+    },
+    "30a-Junior": {
+      "frames": 72,
+      "take": "2c25dcfe98db408b51d8aeab518f8603d8b2a2b04a61ea500b414de3cdedc234",
+      "control": {
+        "free_wrist_p95": 1.187,
+        "all_wrists_p95": 1.187,
+        "upper_arm_peak": 7.6562,
+        "shin_peak": 7.936
+      },
+      "hybrid": {
+        "free_wrist_p95": 2.0384,
+        "all_wrists_p95": 2.0384,
+        "upper_arm_peak": 5.3337,
+        "shin_peak": 8.5217
+      },
+      "layered": {
+        "free_wrist_p95": 1.2047,
+        "all_wrists_p95": 1.2047,
+        "upper_arm_peak": 5.3337,
+        "shin_peak": 7.936
+      },
+      "max_finger_endpoint_shift_mm": 9.32476934149944,
+      "max_matrix_entry_error": {
+        "foot_matrix": 0.0,
+        "finger_local_rotation": 1.9984014443252818e-15,
+        "elbow_local_rotation": 0.0,
+        "upper_arm.L": 0.0,
+        "upper_arm.R": 0.0
+      }
+    },
+    "30a-Pony": {
+      "frames": 72,
+      "take": "f619b5d74a02cb95e3f0d138bcdda77644465367bf76a3d7ad1e5298c847ad5f",
+      "control": {
+        "free_wrist_p95": 1.2664,
+        "all_wrists_p95": 1.2664,
+        "upper_arm_peak": 7.6814,
+        "shin_peak": 8.1868
+      },
+      "hybrid": {
+        "free_wrist_p95": 2.0843,
+        "all_wrists_p95": 2.0843,
+        "upper_arm_peak": 7.1878,
+        "shin_peak": 8.7716
+      },
+      "layered": {
+        "free_wrist_p95": 1.1999,
+        "all_wrists_p95": 1.1999,
+        "upper_arm_peak": 7.1878,
+        "shin_peak": 8.1868
+      },
+      "max_finger_endpoint_shift_mm": 8.855971840890625,
+      "max_matrix_entry_error": {
+        "foot_matrix": 0.0,
+        "finger_local_rotation": 2.4424906541753444e-15,
+        "elbow_local_rotation": 0.0,
+        "upper_arm.L": 0.0,
+        "upper_arm.R": 0.0
+      }
+    },
+    "30a-Lead": {
+      "frames": 72,
+      "take": "cd6116e6475dc70bc52e5bacf5628ab4dcd4a738fbb9706156d482a6baa339f9",
+      "control": {
+        "free_wrist_p95": 1.0861,
+        "all_wrists_p95": 1.0861,
+        "upper_arm_peak": 7.5045,
+        "shin_peak": 7.7627
+      },
+      "hybrid": {
+        "free_wrist_p95": 2.3237,
+        "all_wrists_p95": 2.3237,
+        "upper_arm_peak": 6.7689,
+        "shin_peak": 8.1261
+      },
+      "layered": {
+        "free_wrist_p95": 1.334,
+        "all_wrists_p95": 1.334,
+        "upper_arm_peak": 6.7689,
+        "shin_peak": 7.7627
+      },
+      "max_finger_endpoint_shift_mm": 27.51976883174664,
+      "max_matrix_entry_error": {
+        "foot_matrix": 0.0,
+        "finger_local_rotation": 2.1094237467877974e-15,
+        "elbow_local_rotation": 2.220446049250313e-16,
+        "upper_arm.L": 0.0,
+        "upper_arm.R": 0.0
+      }
+    },
+    "30a-Senior": {
+      "frames": 72,
+      "take": "784bd6005a2de4be3adcd0d9473ee1b07ffdfb21391e2835e7a293ca987ffa28",
+      "control": {
+        "free_wrist_p95": 1.1393,
+        "all_wrists_p95": 1.1393,
+        "upper_arm_peak": 7.6694,
+        "shin_peak": 7.8955
+      },
+      "hybrid": {
+        "free_wrist_p95": 2.0009,
+        "all_wrists_p95": 2.0009,
+        "upper_arm_peak": 5.3129,
+        "shin_peak": 8.2191
+      },
+      "layered": {
+        "free_wrist_p95": 1.1348,
+        "all_wrists_p95": 1.1348,
+        "upper_arm_peak": 5.3129,
+        "shin_peak": 7.8955
+      },
+      "max_finger_endpoint_shift_mm": 8.210085617193753,
+      "max_matrix_entry_error": {
+        "foot_matrix": 0.0,
+        "finger_local_rotation": 2.55351295663786e-15,
+        "elbow_local_rotation": 0.0,
+        "upper_arm.L": 0.0,
+        "upper_arm.R": 0.0
+      }
+    },
+    "30a-Bob": {
+      "frames": 72,
+      "take": "a611d9a1c23fbc2f12c82d052e8e175dab0c7f9cdecd27a32309b979397b343b",
+      "control": {
+        "free_wrist_p95": 1.3481,
+        "all_wrists_p95": 3.7988,
+        "upper_arm_peak": 7.6107,
+        "shin_peak": 7.4894
+      },
+      "hybrid": {
+        "free_wrist_p95": 1.9026,
+        "all_wrists_p95": 3.6805,
+        "upper_arm_peak": 5.4274,
+        "shin_peak": 7.8866
+      },
+      "layered": {
+        "free_wrist_p95": 1.1194,
+        "all_wrists_p95": 3.6805,
+        "upper_arm_peak": 5.4274,
+        "shin_peak": 7.4894
+      },
+      "max_finger_endpoint_shift_mm": 8.014520880974043,
+      "max_matrix_entry_error": {
+        "foot_matrix": 0.0,
+        "finger_local_rotation": 1.7763568394002505e-15,
+        "elbow_local_rotation": 0.0,
+        "upper_arm.L": 0.0,
+        "held_or_waving_hand_rotation": 0.0,
+        "upper_arm.R": 0.0
+      }
+    }
+  }
+}

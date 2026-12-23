@@ -133,6 +133,52 @@ python3 rig_view.py "$work" "$work/kanpai-walk-rig.html"
 KANPAI_TAKE="$work" python3 -m unittest -v test_motionlab
 ```
 
+### 組合上半身和腳步
+
+[分層版六段 BVH](kanpai-walk-layers.zip) · [逐人關節量測](motion-layers.json) · [720p 投影差異](on-screen.json)
+
+1. [組合動作](motion_layers.py)讀入兩套已驗證的動作。用校正版的骨盆與雙腿、混合版的上半身，依骨架從父節點往下重建。每個關節仍用該角色的尺寸。提包跟著握把移動，手與握把的相對變換不變。
+2. 只對放鬆的手腕做六次對稱濾波。相鄰格的權重各為 0.23，當格為 0.54。保留抬手揮別和提包的掌心方向，沿用 34° 手腕彎曲限制。手指跟手掌一起旋轉，指節原來的局部動作不變。
+3. [回到正片的鏡位](on_screen.py)檢查差別。每一格都呼叫原分鏡的相機函式，再用 Blender 的投影交叉驗算。只有兩版都在畫框內的關節才計入。沒有排除擋在身後的手。第 23 鏡採用已留髮頂空間的構圖。
+4. [服裝檢查](check_swing.py)讀回細分後的網格，檢查雙手、外露前臂、軀幹衣物、袖口和下身。先看相交的格數與位置，再調整有問題的擺臂。第 30a 鏡只改主角左臂，第 55 到 63 格漸漸讓開前片，保持到第 64 格，回到第 72 格時已完全解除。再次模擬後要複查整段。
+
+| 動作 | 加入 MotionBricks 後雙腕的平均投影差 | 只平滑空手後指尖的平均投影差 |
+|---|---:|---:|
+| 河岸主角 | 16.09 px | 0.58 px |
+| 離店年輕同事 | 4.80 px | 0.35 px |
+| 離店馬尾同事 | 8.34 px | 0.37 px |
+| 離店主角 | 9.16 px | 0.52 px |
+| 離店前輩 | 13.44 px | 0.67 px |
+| 離店短髮同事 | 4.75 px | 0.36 px |
+
+前一欄比較校正版與混合版。後一欄固定腳步和讓開前片的修正，比較手腕濾波前後。單位都是 1280 × 720 畫面中的像素。指尖取最後一節指骨的末端。
+
+[![第 30a 鏡第 63 格的左手特寫](kanpai-coat-hand.png)](kanpai-coat-hand.png)
+
+**怎麼看相交紀錄。** [第 30a 鏡的主角](walk-contacts.json)在第 62、63、64、65 格，左手和西裝左前片各有 256、404、272、280 對三角面相交。把上臂向外轉最多 2.15°，重算兩層布後四格都為零。用手部頂點對衣服三角面取樣，四格中最小的距離估計為 4.50 mm，這是上界。上圖是[另架相機的特寫](coat_view.py)，正片鏡位的腕心最大移動量只有 2.58 像素。
+
+正片試拍用第 23 鏡混合版與第 30a 鏡分層版。總計 16,116 次檢查，包含外框就能排除的組合。左右手各對列出的衣片、雙手互相、每隻手各自的非相鄰三角面都要查。分層版的第 23 鏡另測 4,524 次。[提包](case.json)排除握把與握住它的右手所在的皮革組件。[圍巾](scarf.json)只檢查主角外露的圍巾末端與流蘇對前輩的表面。
+
+完成前面的步態校正和布料準備後，在新的子目錄重做分層版。原始的混合版與校正版會保留。
+
+```bash
+python3 motion_layers.py "$work"
+layers="$work/layers"
+cp -R "$work/motion" "$work/textiles" "$layers/"
+blender_run on_screen.py "$work"
+blender_run check_motion.py "$layers" 23
+blender_run check_motion.py "$layers" 30a
+blender_run check_props.py "$layers" case
+blender_run check_props.py "$layers" scarf
+blender_run check_swing.py "$work" 30a Lead --before
+blender_run check_swing.py "$work" 23 Lead
+blender_run check_swing.py "$layers" 23 Lead
+for actor in Junior Pony Lead Senior Bob; do
+  blender_run check_swing.py "$layers" 30a "$actor"
+done
+blender_run coat_view.py "$work" "$work/kanpai-coat-hand.png" --offset 0.32 --samples 22
+```
+
 ### 匯出可編輯的動作
 
 RGB MoCap 在這一步提供 BVH 角度連續化和通道寫入。下載指定版本的程式和授權後執行。由 [Blender](import_check.py) 讀回六段，確認關節位置的最大差距低於 0.01 mm，才會建立 ZIP。
@@ -145,6 +191,16 @@ python3 export_bvh.py "$work" "$rgb" "$work/bvh"
 blender_run import_check.py "$work" "$work/bvh"
 python3 package_bvh.py "$work" "$rgb" "$work/kanpai-walk-bvh.zip"
 ```
+
+匯出分層版時，把上述三個 Python 指令中用到的工作目錄及輸出目錄改為分層版路徑，保留同一份 RGB MoCap 程式。
+
+```bash
+python3 export_bvh.py "$layers" "$rgb" "$layers/bvh"
+blender_run import_check.py "$layers" "$layers/bvh"
+python3 package_bvh.py "$layers" "$rgb" "$layers/kanpai-walk-layers.zip"
+```
+
+只檢查關節起點可能漏掉轉腕和指尖的錯誤。兩組動作都要在 Blender 重新匯入，逐格比較每根骨骼的旋轉、關節位置和十個指尖骨端點。每包的 `blender-check.json` 都有實際誤差和 BVH 雜湊。這項測試確認交換檔案時的精度，服裝需套到角色後另測。
 
 ### 用畫面回推骨架
 
@@ -261,7 +317,7 @@ GEM-X 的 [六個關節分數](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df
 ```bash
 blender_run apply_take.py "$work" 23  --samples 18 --treatment
 blender_run apply_take.py "$work" 27  --samples 19 --treatment
-blender_run apply_take.py "$work" 30a --samples 20 --treatment
+blender_run apply_take.py "$layers" 30a --samples 20 --treatment --out "$work/frames/30a"
 python3 cut_motion.py "$work" lyrics "$work/excerpt.mp4"
 python3 cut_motion.py "$work" feature "$work/feature.mp4"
 python3 ../burn_lyrics.py "$work/feature.mp4" "$work/feature-lyrics.mp4" --small

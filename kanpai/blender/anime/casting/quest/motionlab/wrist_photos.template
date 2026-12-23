@@ -1,0 +1,137 @@
+<style>
+#angles {display:flex;flex-wrap:wrap;gap:.5rem;padding:4px 0 1px;border-top:1px solid #413939;padding-top:12px}
+#angles button {flex:1;white-space:nowrap}
+#angles button[aria-pressed=true]{color:#221d1c;background:var(--new);border-color:var(--new)}
+#explain{color:var(--fg2);font-size:14px;margin:.54rem 0}
+figure{margin:10px 0;position:relative;overflow:hidden;border-radius:9px;aspect-ratio:16/9;background:#161519}
+figure img{display:block;width:100%;height:100%;object-fit:contain}
+figure button{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:92%;color:var(--amber)}
+figure button:hover{background:#493536}
+main:not(.bones) article canvas,main:not(.bones) .joint,main.bones figure,main.bones .camera,[hidden]{display:none}
+main:not(.bones) .skeletonControls{display:none}
+main.dual article{--ink:var(--new)}
+main.dual article:first-of-type{--ink:var(--amber)}
+article .camera b {font-size:1.09rem;line-height:2rem}
+@media(max-width:660px){
+ #angles{gap:6px}#angles button{min-width:40%;padding:.42rem}#explain{font-size:13px}
+ main:not(.bones) section{grid-template-columns:1fr}figure{margin:2px 0 0}
+ main:not(.bones) article .facts{display:none}
+ article .camera b{font-size:14px;line-height:1.56rem}
+}
+</style>
+<script>
+(() => {
+ const source=__MOVIE_FRAMES__;
+ const main=document.querySelector("main");
+ $("side").parentNode.classList.add("skeletonControls");
+ const footer=document.querySelector("footer");
+ footer.textContent=footer.textContent.split("這個檢查器")[0]+"畫面取自 CPU 渲染的原格，縮小後嵌入，離線播放時不含音軌。";
+ const menu=document.createElement("div");
+ menu.id="angles";
+ menu.setAttribute("role","group");menu.setAttribute("aria-label","影像比較模式");
+ const hint=document.createElement("div");hint.id="explain";
+ $("people").after(menu,hint);
+ main.querySelector("p").textContent="切換角色，對照同一個瞬間的手腕和握法。拖動時間軸可逐格檢查原鏡與側拍。";
+ const modes=["前後對照","手背與虎口","居酒屋與側拍","轉動骨架"];
+ const captions=[
+   "兩張都是第一次舉高的側拍。鏡頭跟著手腕走，角度量自三維骨架。",
+   "同一格的新版手背和俯視角度。看拇指指腹怎麼收向食指，掌根怎麼貼住杯把。",
+   "第一張看居酒屋，第二張看持杯手。播放時兩個角度對齊同一格。",
+   "拖曳骨架可轉動視角。白線連接手肘、腕心和四指指根中心，虛線延伸前臂方向。"
+ ];
+ let mode=0;
+ const views=pair.map(panel=>{
+   panel.querySelector("h2").classList.add("joint");
+   panel.querySelector(".facts").classList.add("joint");
+   const title=document.createElement("h2");title.className="camera";
+   const label=document.createElement("span"),metric=document.createElement("b");
+   title.append(label,metric);
+   const fig=document.createElement("figure"),image=document.createElement("img");
+   const jump=document.createElement("button");jump.hidden=true;
+   image.width=832;image.height=468;
+   fig.append(image,jump);
+   const facts=document.createElement("div");facts.className="facts camera";
+   panel.append(title,fig,facts);
+   return {label,metric,jump,image,facts};
+ });
+ function photo(n,label,metric,info,picture) {
+   const v=views[n];
+   v.label.textContent=label;v.metric.textContent=metric;v.facts.textContent=info;
+   v.image.alt=take.name+"　"+label+"　原鏡第 "+f+" 格";
+   if(v.last!==picture){
+     if(picture)v.image.src="data:image/webp;base64,"+picture;
+     else v.image.removeAttribute("src");
+     v.last=picture;
+   }
+   v.jump.hidden=!!picture;v.image.hidden=!picture;
+   if(!picture){
+     v.jump.textContent="跳到側拍第 "+(take.accent+source.start)+" 格";
+     v.jump.onclick=()=>seek(take.accent+source.start);
+   }
+ }
+ function show(){
+   if(mode<2&&f!==take.accent)mode=2;
+   main.classList.toggle("bones",mode===3);main.classList.toggle("dual",mode===2||mode===1);
+   Array.from(menu.children).forEach((b,i)=>b.setAttribute("aria-pressed",String(i===mode)));
+   const id=$("people").querySelector('[aria-pressed="true"]').dataset.id;
+   const reel=source.players[id],s=take.accent+source.start;
+   const end=s+reel.side.length-1;
+   hint.textContent=captions[mode]+(mode===2?"　"+take.name+"側拍第 "+s+"～"+end+" 格。":"");
+   if(mode===3)return;
+   const a=i=>take.takes[i].m[f-1][2].toFixed(1)+"°";
+   const side=reel.side[f-s],which=take.name+"　・　第 "+f+" 格";
+   if(mode===0){
+     photo(0,"上一版",a(0),which,reel.old);photo(1,"本次",a(1),which,side);
+   }else if(mode===1){
+     photo(0,"手背",a(1),which,side);photo(1,"虎口",a(1),which,reel.top);
+   }else{
+     const visible=Object.values(data).filter(x=>x.cuts.some(([lo,hi])=>lo<=f&&f<=hi));
+     const actors=visible.length===6?"六人全景":visible.map(x=>x.name).join("、");
+     photo(0,"居酒屋",actors,"原鏡第 "+f+" 格　・　"+take.name+(visible.includes(take)?"在鏡內":"在鏡外"),source.stage[f-1]);
+     photo(1,take.name+"側拍",side?a(1):"鏡頭範圍外",side?which:"側拍只涵蓋這次舉杯的 45 格",side);
+   }
+ }
+ modes.forEach((label,index)=>{
+   const b=document.createElement("button");b.textContent=label;
+   b.onclick=()=>{mode=index;seek(index<2?take.accent:f)};
+   menu.append(b);
+ });
+ const span=document.createElement("button");
+ span.textContent="循環舉杯";
+ span.setAttribute("aria-pressed","false");
+ $("speed").before(span);
+ function playingRange(){
+   const reel=source.players[$("people").querySelector('[aria-pressed="true"]').dataset.id];
+   return [take.accent+source.start,reel.side.length];
+ }
+ const repeat=()=>span.getAttribute("aria-pressed")==="true";
+ span.onclick=()=>{
+   const on=!repeat();
+   span.setAttribute("aria-pressed",String(on));
+   if(on){
+     const [start]=playingRange();
+     if(mode<2)mode=2;
+     seek(start);$("play").click();
+   }
+ };
+ const drawFrame=paint;
+ paint=()=>{
+   if(timer!==null&&repeat()){
+     const [start,count]=playingRange();
+     if(f<start||f>=start+count)f=start+((f-start)%count+count)%count;
+   }
+   drawFrame();show()
+ };
+
+ const playFrame=$("play").onclick;
+ $("play").onclick=()=>{
+  if(mode<2)mode=2;
+  if(timer===null&&repeat()){
+    const [start,count]=playingRange();
+    if(f<start||f>=start+count)seek(start);
+  }
+  playFrame();paint()
+ };
+ show()
+})();
+</script>

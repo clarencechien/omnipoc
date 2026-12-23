@@ -1,0 +1,179 @@
+"""Regress the 28d CPU performance, contact proofs and editorial invariants."""
+
+from copy import deepcopy
+import json
+import os
+from pathlib import Path
+import tempfile
+import unittest
+
+import numpy as np
+
+import izakaya_audit as audit
+from cut_motion import BOUNDS, FPS
+from izakaya_edit import COUNT, START, END, receipts, STILL_HEADER
+from izakaya_lens import ALL, CUTS, mark, path, project
+from izakaya_motion import take, wrist_angles, THUMB_SUPPORT
+from izakaya_thumb_fit import calibrate
+from toast_acting import ACCENT, acting
+from toast_replay import ORDER
+import wrist_inspector
+
+D = Path(__file__).resolve().parent
+
+
+def checked(name):
+    return json.loads((D / (name + ".json")).read_bytes())
+
+
+def viewer():
+    body = (D / "kanpai-izakaya-rig.html").read_text(encoding="utf-8")
+    return json.loads(body.split("const data=", 1)[1].split(";\n", 1)[0])
+
+
+class WristTests(unittest.TestCase):
+    def test_editorial_clock(self):
+        self.assertEqual((START, END, COUNT, FPS), (4271, 4417, 146, 25))
+        self.assertEqual((START, END), BOUNDS["28d"])
+        ticks = [i for _, a, b, _ in CUTS for i in range(a, b + 1)]
+        self.assertEqual(ticks, list(range(1, 147)))
+        self.assertEqual([len(c[3]) for c in CUTS], [6, 2, 2, 2, 6])
+        self.assertEqual(tuple(n for _, _, _, cast in CUTS[1:-1] for n in cast), ORDER)
+        for i in ticks:
+            # Even on the cut, the entire 126 degree shutter stays in this composition.
+            for dt in (-0.175, 0.0, 0.175):
+                self.assertEqual(mark(i), mark(i + dt))
+                eye, aim, mm, stop = path(i + dt)
+                self.assertTrue(mm > 0 and stop > 0 and np.linalg.norm(eye - aim) > 0.8)
+                np.testing.assert_allclose(project(i + dt, aim), [0.5, 0.5], atol=1e-9)
+
+    def test_six_performances(self):
+        data = viewer()
+        self.assertEqual(set(data), set(ALL))
+        for name, actor in data.items():
+            self.assertEqual(actor["accent"], ACCENT[name])
+            self.assertEqual(actor["cuts"], [[i, j] for _, i, j, cast in CUTS if name in cast])
+            old, new = actor["takes"]
+            angles = np.array(new["m"])[:, -1]
+            self.assertEqual(len(angles), COUNT)
+            self.assertEqual(int(angles.argmax()) + 1, new["peak"])
+            self.assertLess(angles.max(), 10, name)
+            self.assertGreater(np.ptp(angles), 4, name)
+            self.assertLess(abs(np.diff(angles)).max(), 0.54, name)
+            self.assertLess(angles.max(), 0.45 * np.array(old["m"])[:, -1].max(), name)
+            self.assertLess(abs(np.diff(angles, 2)).max(), 0.14, name)
+
+    @unittest.skipUnless(os.environ.get("KANPAI_TAKE"), "Needs the source motion cache")
+    def test_retarget_and_viewer(self):
+        src = Path(os.environ["KANPAI_TAKE"])
+        data = viewer()
+        for name in ALL:
+            t = take(src, name)
+            old = acting(src, name)
+            (tag,) = t.props
+            original = wrist_angles(old, tag)[0]
+            revised = wrist_angles(t, tag)[0]
+            # Both curves advance in the original audio clock and still have a load response.
+            self.assertLess(float(revised.max()), 0.45 * float(original.max()))
+            np.testing.assert_array_equal(t.t, old.t)
+            np.testing.assert_array_equal(t.world, old.world)
+            for k in ("Arm", "Forearm", "Twist"):
+                for s in (".R", ".L"):
+                    self.assertAlmostEqual(t.L(k + s), old.L(k + s), delta=1e-10)
+            for j, version in enumerate((old, t)):
+                record = data[name]["takes"][j]
+                rebuilt = wrist_inspector.axes(version)
+                np.testing.assert_allclose(rebuilt["p"], record["p"], atol=1)
+                np.testing.assert_allclose(rebuilt["m"], record["m"], atol=0.002)
+            free = ".R" if tag == ".L" else ".L"
+            for side in (tag, free):
+                stats = audit.movement(t, side)
+                self.assertLess(stats["peak_twist_step_deg"], 0.62, (name, side))
+                self.assertLess(stats["peak_camera_fixed_second_difference_px"], 1.45, (name, side))
+
+    def test_opposition_calibration(self):
+        fitted = checked("izakaya-thumb")["actors"]
+        self.assertEqual(set(fitted), set(ALL))
+        for name, record in fitted.items():
+            rows = record["points"]
+            self.assertEqual(len(rows), 73)
+            self.assertEqual(record["used"], sum(x["crossings"] == 0 for x in rows))
+            self.assertLess(record["worst_error_mm"], 0.21, name)
+            np.testing.assert_allclose(record["anchors"], THUMB_SUPPORT[name], rtol=0, atol=0.0001)
+            if os.environ.get("KANPAI_TAKE"):
+                fit = calibrate(Path(os.environ["KANPAI_TAKE"]), name, rows)
+                np.testing.assert_allclose(fit["anchors"], record["anchors"], rtol=0, atol=0.0003)
+                self.assertLess(fit["rms_mm"], 0.06, name)
+
+    def test_bad_envelopes_fail(self):
+        separate = {}
+        for j, n in enumerate(ALL):
+            item = np.full((146, 3, 2, 3), float(j))
+            item[:, :, 1, :] += 0.4
+            separate[n] = item
+        self.assertEqual(audit.spacing(separate, True)["checks"], 60 * COUNT)
+        separate[ALL[1]][81, 2] = separate[ALL[0]][81, 0]
+        with self.assertRaises(ValueError):
+            audit.spacing(separate, True)
+
+    def test_changed_pixels_fail(self):
+        with tempfile.TemporaryDirectory() as root:
+            q = Path(root)
+            s = dict(
+                engine="CYCLES",
+                device="CPU",
+                shot="28d",
+                width=1280,
+                height=720,
+                fps=25,
+                motion=dict.fromkeys(ALL),
+                passes=10,
+                samples=40,
+            )
+            (q / "production.json").write_text(json.dumps(dict(settings=s)))
+            image = q / "0001.png"
+            image.write_bytes(STILL_HEADER)
+            image.with_suffix(".json").write_text(
+                json.dumps(dict(frame=1, view=mark(1)[0], settings=s, sha256="0" * 64))
+            )
+            with self.assertRaisesRegex(ValueError, "Changed or duplicate"):
+                receipts(q)
+
+
+class DeliveryTests(unittest.TestCase):
+    def test_grip_and_contact(self):
+        data = checked("izakaya-geometry")
+        self.assertEqual(data["actor_frames"], 876)
+        self.assertEqual(data["section_count"], 12264)
+        self.assertEqual(data["lining_tests"], 37 * COUNT)
+        self.assertEqual(data["cups"]["checks"] + data["cups_vs_arms"]["checks"], 10950)
+        self.assertGreater(data["cups_vs_arms"]["closest"]["lower_bound_mm"], 0)
+        self.assertEqual(set(data["actors"]), set(ALL))
+        for n, a in data["actors"].items():
+            audit.validate(a, a["face"])
+            self.assertEqual(len(a["surface"]["groups"]), 6)
+            gap_min, gap_max = a["surface"]["distal_thumb_to_index_mm"]
+            self.assertGreater(gap_min, 0, n)
+            self.assertLessEqual(gap_min, gap_max, n)
+            self.assertLess(gap_max, 1.0, n)
+            for key in ("grip", "free"):
+                section = a["sections"][key]
+                self.assertEqual(section["samples"], COUNT)
+                for dim in ("peak_depth_change_mm", "peak_width_change_mm"):
+                    self.assertLess(section[dim], 0.06 if key == "grip" else 0.15, n)
+            self.assertLess(a["hands"]["grip"]["peak_twist_deg"], 10)
+            self.assertLess(a["hands"]["grip"]["peak_bend_deg"], 10)
+            self.assertLess(a["revised"]["peak_shoulder_rise_mm"], 30)
+            self.assertLess(a["revised"]["peak_wrist_in_handle_space_mm"], 0.001)
+            self.assertLess(
+                a["revised"]["peak_rim_acceleration_m_s2"],
+                a["original"]["peak_rim_acceleration_m_s2"],
+            )
+            invalid = deepcopy(a)
+            invalid["surface"]["sheet_intersections"] = {"sleeve": 1}
+            with self.assertRaises(ValueError):
+                audit.validate(invalid, a["face"])
+
+
+if __name__ == "__main__":
+    unittest.main()

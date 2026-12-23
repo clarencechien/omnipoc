@@ -394,6 +394,14 @@ def sleeve(a, s, material, trim):
                 3.51 * np.sin(p + 1.7 * s + t * 18) + 1.96 * np.sin(2 * p + 3.51 * s + t * 14)
             )
         q = vec(s * (x + (w + off) * u), d + (r + off) * f, v + offset)
+        # Optional extra cloth below the elbow. Alter the paper pattern
+        # before cutting, skinning and sewing the return and both cuffs.
+        extension = getattr(a, "cuff_drop_m", 0.0)
+        if extension:
+            forearm = (a.block.wrist - a.block.elbow) * np.array([s, 1.0, 1.0])
+            advance = extension / a.scale / np.linalg.norm(forearm)
+            ease = 1.0 if trimming else smooth((t - 0.425) / 0.558)[..., None]
+            q += (advance * ease) * forearm
         return q
 
     def arm(q):
@@ -418,6 +426,8 @@ def sleeve(a, s, material, trim):
     # above the wrist bones instead of leaving an open cylinder.
     end = q[-1]
     q = surface(cuff, True)
+    if hasattr(a, "shape_band"):
+        q = a.shape_band(a, s, q)
     facing(a, "Smocked cuff" + side(s), q, trim, arm, sub=1, thickness=1.31, flip=s > 0)
     for j in (0, -1):
         edge = np.concatenate((q[j], q[j, :1]))

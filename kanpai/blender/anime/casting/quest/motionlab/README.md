@@ -6,6 +6,71 @@
 
 [臉部控制與影像回推，12.16 秒](kanpai-face-readback.mp4) · [臉部測試方法](#用-gnm-量眼瞼和嘴唇)
 
+## 居酒屋的六人握杯
+
+[關節檢視器](kanpai-izakaya-rig.html) · [截圖](kanpai-izakaya-rig.jpg) · [拇指校正前後](kanpai-izakaya-thumb.jpg) · [驗證紀錄](izakaya-geometry.json) · [製作指南](../../../../../../guide.md#居酒屋握杯時的手腕)
+
+下載 HTML 離線開啟，切換角色再按「原本最彎處」，觀察掌背與前臂的夾角。切換側面與俯視看拇指如何繞過杯把。要看衣袖和手掌受壓後的表面，請按以下流程進行渲染。
+
+### 重建居酒屋
+
+先按[環境準備](#重做這組試驗)建立 `$work/motion/28d-*.npz`。要有 Git LFS 的居酒屋場景、人物基礎資產及 `kanpai-performance-mv.mp4`。用 Blender 4.3.2、C++ 編譯器、Noto Sans CJK、FFmpeg、系統 Python、NumPy、SciPy、Pillow 與 OIDN。在這個目錄使用絕對路徑的 `$work`。新算圖請給獨立資料夾。
+
+```bash
+out="$work/izakaya"
+cache="$out/cache"
+mkdir -p "$cache" "$out/export"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+export KANPAI_PYTHON="$(command -v python3)"
+render_izakaya_cpu() {
+  local script="$1"
+  shift
+  blender -b --factory-startup -t 4 --python-exit-code 1 -P "$script" -- "$@"
+}
+render_izakaya_cpu izakaya_palm.py "$work" "$cache"
+render_izakaya_cpu izakaya_probe.py "$work" "$cache" --face
+render_izakaya_cpu izakaya_probe.py "$work" "$cache" --cloth
+render_izakaya_cpu izakaya_section.py "$work" "$cache"
+python3 izakaya_audit.py "$work" "$cache" "$out/check.json"
+python3 wrist_inspector.py "$work" "$out/export/kanpai-izakaya-rig.html"
+
+# 可選。先試兩個人和兩個時間點
+render_izakaya_cpu toast_detail.py "$work" "$cache" "$out/look" Bob Senior \
+  --samples 10 --width 832 --offsets -28 0
+
+# 整段、兩種短片、全曲，再檢查實際算圖
+render_izakaya_cpu izakaya_stage.py "$work" "$cache" "$out/stage" \
+  --samples 48 --shutter 126 --passes 10 --review-first
+python3 izakaya_edit.py "$out/stage" "$out/export"
+python3 izakaya_audit.py "$work" "$cache" "$out/export/izakaya-geometry.json" \
+  --photography "$out/stage"
+
+# 六人各自的側拍，以及同一格的前版與俯拍
+render_izakaya_cpu toast_detail.py "$work" "$cache" "$out/hands" --samples 28
+render_izakaya_cpu toast_detail.py "$work" "$cache" "$out/older" --before --samples 22 --offsets 0
+render_izakaya_cpu toast_detail.py "$work" "$cache" "$out/top" --overhead --samples 22
+python3 toast_replay.py "$out/hands" "$out/stage" "$out/export/kanpai-izakaya-hands.mp4"
+python3 toast_proof.py "$out/older" "$out/hands" "$out/stage" "$out/export/kanpai-izakaya-wrist.jpg"
+python3 toast_proof.py "$out/hands" "$out/top" "$out/stage" "$out/export/kanpai-izakaya-palms.jpg" --overhead
+# 圖像版離線檢視器需要 Pillow 支援 WebP
+python3 wrist_inspector.py "$work" "$out/export/kanpai-izakaya-review.html" \
+  --photos "$out/stage" "$out/hands" "$out/older" "$out/top"
+KANPAI_TAKE="$work" python3 -m unittest test_izakaya
+```
+
+[攝影程式](izakaya_stage.py)會為每格寫下 PNG 和 JSON。可先加 `--frames 12 52 67 90 114` 算一格全景、三格雙人和一格收勢，再移除這個參數續算。程式會核對檔案、動作、手掌快取、場景和算圖參數。改手臂或手指時先重做接觸快取，改材質或機位也要換算圖目錄，避免混用。導出前，[合成程式](izakaya_edit.py)會檢查 146 格的原生解析度、重複格、字幕像素及全曲接點。[特寫程式](toast_replay.py)另檢查 270 格，逐人確認演出和場景的來源相符。
+
+### 換手型或換把手時
+
+[拇指校正程式](izakaya_thumb_fit.py)只在換手模、手勢或杯把時才需要。下列命令掃過六人的 438 個姿勢，留下 73 個採樣點給每個角色。部分姿勢會故意彎過頭，讓程式找出交叉的邊界。擬合時排除交叉點。[本次校正資料](izakaya-thumb.json)可與自己的結果對照。
+
+```bash
+render_izakaya_cpu izakaya_thumb_fit.py "$work" "$out/sweep"
+python3 izakaya_thumb_fit.py "$work" "$out/sweep" --report "$out/fit.json"
+```
+
+`anchors` 的前兩個係數是兩根末節骨上的比例位置，後兩個係數把錨點的距離換算成皮膚間隙。把合適的數值放到 [THUMB_SUPPORT](izakaya_motion.py)，重算 `izakaya_palm.py` 再跑檢查。若新姿勢的指根交叉，先固定拇指掌骨，把彎曲分配到後面兩節。只有間距正確還不夠，指甲、杯柄、袖口和手錶都要再看一次。每輪只對應同一套程式和快取。
+
 ## 六人舉杯與臉型校正
 
 [**六人舉杯，9.12 秒**](kanpai-toast.mp4) · [設定、棚拍與持杯側動作，半速](kanpai-toast-design.mp4) · [同格修正前後](kanpai-toast-compare.jpg) · [可旋轉的骨架檢視器](kanpai-toast-rig.html)
@@ -16,7 +81,7 @@
 
 [居酒屋同格四角度](kanpai-toast-location.jpg) · [六人全景](kanpai-toast-ensemble.jpg) · [短髮和後輩](kanpai-toast-bob-junior.jpg) · [馬尾和店長](kanpai-toast-pony-host.jpg) · [主角和前輩](kanpai-toast-lead-senior.jpg)
 
-第 28d 鏡每人有 146 格。原版全曲維持原剪輯，這次在攝影棚單獨拍六個人的舉杯。原速版是 480 × 480、25 fps、每像素 6 次取樣。六人各 38 格共 228 格，全部使用 Cycles CPU 和 CPU 降噪。原曲 10.80 到 19.92 秒是無歌詞間奏。半速版無聲，1280 × 720 畫面左、中兩欄為定格，右欄保留 480 × 480 動畫尺寸，每格顯示兩次。[剪輯紀錄](kanpai-toast.json)保存各人的格號和檔案摘要。
+第 28d 鏡每人有 146 格。這支舊版棚拍保留當時的全曲剪輯，單獨拍六個人的舉杯。原速版是 480 × 480、25 fps、每像素 6 次取樣。六人各 38 格共 228 格，全部使用 Cycles CPU 和 CPU 降噪。原曲 10.80 到 19.92 秒是無歌詞間奏。半速版無聲，1280 × 720 畫面左、中兩欄為定格，右欄保留 480 × 480 動畫尺寸，每格顯示兩次。[剪輯紀錄](kanpai-toast.json)保存各人的格號和檔案摘要。
 
 **檢查順序**　先看同格對照左、中兩欄的肩線、手肘和杯柄，再看右欄確認表情和手指。三欄共用新版臉模，左欄沿用原始手臂及杯子動作。短髮原動作會越過補光燈，左中欄以相同的後移燈位另拍一對。其餘五人的中欄直接取自影片。下載骨架 HTML 後離線打開，選角色、拖曳視圖、逐格看完整 146 格。每手保留 15 段手指的原有局部旋轉。此輪只有一人一杯，未驗證多人碰杯或布料動力學。
 

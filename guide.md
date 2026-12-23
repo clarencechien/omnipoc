@@ -335,6 +335,49 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 發行前另查角色、真人表演、歌詞、作詞作曲、錄音和歌聲的授權範圍。散布渲染影片、提供可編輯角色包、將模型權重包進產品，三者要分別評估。
 
+## 居酒屋握杯時的手腕
+
+[手腕檢視器](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-rig.html) · [六人檢查結果](kanpai/blender/anime/casting/quest/motionlab/izakaya-geometry.json) · [CPU 重建步驟](kanpai/blender/anime/casting/quest/motionlab/README.md#重建居酒屋)
+
+**把影片停在短髮女生剛舉高杯子的那一格。** 在檢視器選短髮、第 63 格，先沿手臂看向杯子，再轉到側面。上一輪肩膀已經放低，手腕到四個指根的方向仍然偏離前臂約 24.8°。這次同格約 6.8°。看完整段時，還要留意手腕有沒有突然變細、杯把有沒有在掌心滑動，或袖口轉得比前臂快。
+
+### 怎麼量手腕
+
+用肘心到腕心作第一條線，腕心到食指、中指、無名指和小指掌指關節的平均位置作第二條線。算兩個單位向量內積的反餘弦，得到掌背相對前臂的偏角。拇指對握時朝向不同，單獨檢查接觸。前臂旋轉要先扣除彎曲，再量繞前臂長軸剩下的扭轉。換骨架時，可以先找這些位置再做骨名對應。
+
+下表把[前一輪舉杯](kanpai/blender/anime/casting/quest/motionlab/toast_acting.py)和[這次演出](kanpai/blender/anime/casting/quest/motionlab/izakaya_motion.py)用相同方式重算，取各人 146 格中的最大值。舊章節「手腕最大彎折」量到腕骨尾端，兩種角度的終點不同。量杯柄接觸時，將手掌和五指分成六區。每格分別找各區距杯柄最近的網格頂點，最後一欄列出這些距離的最大值。
+
+| 角色 | 上輪掌背偏角 | 本次掌背偏角 | 本次肩膀抬升 | 杯柄接觸間隙上限 |
+| --- | ---: | ---: | ---: | ---: |
+| 短髮 | 24.8° | 7.9° | 16.3 mm | 0.220 mm |
+| 後輩 | 24.0° | 9.5° | 22.6 mm | 0.261 mm |
+| 馬尾 | 27.5° | 8.6° | 18.5 mm | 0.227 mm |
+| 店長 | 25.5° | 8.1° | 23.6 mm | 0.360 mm |
+| 主角 | 27.4° | 8.4° | 25.9 mm | 0.264 mm |
+| 前輩 | 26.7° | 9.5° | 25.5 mm | 0.284 mm |
+
+這些數字描述這場戲，換杯型、負重和持物方式時要重新試。手指貼得近只能說明接觸位置，不能由此推算摩擦力或杯子多重。
+
+### 為什麼手腕拉直了，手還是沒握緊
+
+![短髮第 63 格，調整拇指前後的虎口](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-thumb.jpg)
+
+第一輪試拍已經通過杯柄距離檢查。從另一側俯拍才看到，短髮的拇指根部貼著把手，指腹離食指還有 5.75 mm。前輩那一格有 9.24 mm。上圖左右是短髮同一格的局部放大，右圖重拍時也拉開取景，讓杯口完整入鏡。
+
+[校正工具](kanpai/blender/anime/casting/quest/motionlab/izakaya_thumb_fit.py)讓同一隻手試握一系列角度，量細分後的兩個指腹，用[沒有互穿的姿勢](kanpai/blender/anime/casting/quest/motionlab/izakaya-thumb.json)估算指骨位置和皮膚間隙的關係。每格用二分法求拇指要再彎多少。主角和後輩的虎口較短，從拇指根部硬轉會把掌心擠到一起。這兩人改從掌指關節開始彎，讓拇指末節分擔更多角度。
+
+最後要用成品皮膚重新量一次。六人的拇指末端到食指間距落在 0.34～0.78 mm。持杯手腕心的截面，前後兩格的寬度最多相差 0.019 mm，厚度最多相差 0.0492 mm。這三個量分別用來查指尖懸空、蒙皮收窄和手腕扁塌。[換手型時的步驟](kanpai/blender/anime/casting/quest/motionlab/README.md#換手型或換把手時)會重做同一組檢查。
+
+### 從哪裡改
+
+1. **先排大動作。** 保留原來的站位、手指表演和表情曲線。讓胸口和鎖骨先向前，手肘沿弧線送杯，停下時肩膀回落，空手晚一點跟上。[兩節 IK](kanpai/blender/anime/casting/joints.py)固定上臂和前臂長度。用食指到小指的方向約束握姿，讓前臂的兩段分擔旋轉。握住時把杯柄掛在相同的局部座標，杯口的傾斜可以獨立微調。這裡是向鏡頭敬酒，杯子彼此有距離。
+2. **再看指節和虎口。** [手掌形狀](kanpai/blender/anime/casting/quest/motionlab/izakaya_palm.py)在綁定姿勢修掌根、大魚際、指腹與指節，指甲各自保留硬面。在細分後的手上按杯柄形狀做局部壓平，讓周圍皮膚略微鼓起，將校正值記在穩定的材質座標上。這樣換 Blender 執行緒數，細分點重新排序也能找到原本的地方。[掌背的色澤和凹凸](kanpai/blender/anime/casting/quest/motionlab/izakaya_finish.py)跟著手指走，不改碰撞面。這是接觸形變和著色，沒有解算肌肉、骨骼和脂肪組成的軟組織。
+3. **檢查骨架外面的輪廓。** [切面工具](kanpai/blender/anime/casting/quest/motionlab/izakaya_section.py)在每人雙腕各切七個截面，量細分、蒙皮及握杯變形之後的寬度、厚度和中心位置。左右手合計 12,264 個截面。前輩的[錶帶與錶面](kanpai/blender/anime/casting/quest/motionlab/izakaya_watch.py)也要跟著前臂轉，另測錶面、袖口和皮膚的相對位置。
+4. **袖口和內襯一起試。** 把短髮和馬尾的袖子分別放長 49 mm 和 44 mm，按前臂重裁袖口，保留鬆緊帶的細褶。這場戲共用 88 塊模擬裁片，每塊分表布和內層，各自有位置和速度。[XPBD 布料求解器](kanpai/blender/anime/casting/cloth.cpp)每格走四小步，每小步迭代六次。粗網格上的間距足夠，細分後的袖山仍可能反折。[袖子修整](kanpai/blender/anime/casting/quest/motionlab/izakaya_layers.py)固定肩縫和袖口，按布面方向分散局部壓縮，再以表布法線限制裡布的深度和滑動。店長的短袖在腋下收緊時，開口邊緣會吸進遠處的布。這裡把袖口附近的接觸搜尋範圍縮到 16 mm，重測抬手和收手。最後檢查成品表布和裡布的實際三角面。裁片會合併成物件，37 對成品表面共檢查 5,402 次。
+5. **最後打側光看頭髮。** [髮型修整](kanpai/blender/anime/casting/quest/motionlab/izakaya_hair.py)把厚髮束的輪廓打散，保留較暗的髮根，讓不同長度的髮尾沿切線分開。用[髮絲求解器](kanpai/blender/anime/casting/strand.cpp)檢查各角色自己髮型內有機會碰到的線段，再回居酒屋看轉頭時輪廓和高光會不會一起硬梆梆地移動。
+
+[驗證紀錄](kanpai/blender/anime/casting/quest/motionlab/izakaya-geometry.json)分開列出人物、手腕截面、持杯接觸、袖口、內襯、臉部和攝影機。衣物檢查只涵蓋列出的物件配對，髮絲在每格曝光中點取樣，兩者都不能保證任意兩格之間絕無穿透。六人使用既有動捕、手勢和 GNM 表情資源，這次沒有另外拍動捕、訓練模型或叫用付費 GPU。
+
 ## 六人舉杯與臉型校正
 
 [原速試片](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast.mp4) · [設定、棚拍與動作半速並排](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-design.mp4) · [同格前後對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-compare.jpg) · [可轉角度的骨架](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-rig.html) · [重建指令](kanpai/blender/anime/casting/quest/motionlab/README.md#六人舉杯與臉型校正)

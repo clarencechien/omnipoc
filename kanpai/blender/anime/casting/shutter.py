@@ -16,6 +16,7 @@ def camera_motion(stage):
     step = s.frame_end / stage.F
     data = {}
     stamps = []
+    frame_camera = getattr(stage, "expose", expose)
 
     def add(obj, key, value):
         data.setdefault((obj, key), []).append(value)
@@ -24,7 +25,7 @@ def camera_motion(stage):
         for u in (j - 0.481, float(j), j + 0.481):
             sample = 1.0 + (u - 1.0) * step
             stamps.append(sample)
-            expose(s, cam, stage.actors, u, sample)
+            frame_camera(s, cam, stage.actors, u, sample)
             add(cam, "location", tuple(cam.location))
             add(cam, "rotation_quaternion", tuple(cam.rotation_quaternion))
             add(cam.data, "clip_start", cam.data.clip_start)

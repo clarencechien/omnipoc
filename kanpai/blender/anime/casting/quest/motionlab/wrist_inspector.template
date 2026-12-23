@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>乾杯クエスト ｜ 手腕與握杯</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--fg:#fff6e8;--fg2:#c4b8af;--dim:#9e9693;--amber:#f8cb8e;--old:#ffa286;--new:#70e0c2}
+body{margin:0 auto;max-width:1152px;padding:30px 3vw 20px;background:#161519;color:var(--fg);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.row,nav,aside,h2,.facts{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}header,h2,aside,.facts{justify-content:space-between}
+small{color:var(--amber);font-size:12px;font-weight:700;letter-spacing:.16em}header span{font-size:13px;color:var(--fg2)}
+h1{font-size:clamp(24px,3.8vw,34px);margin:4px 0 0;letter-spacing:.04em}
+p,footer{color:var(--fg2);margin:.26rem 0 .86rem;font-size:.93rem}
+nav,.row{margin:12px 0}button,select{font:inherit;cursor:pointer;border:1px solid #504846;background:#262329;border-radius:8px;padding:.38em .84em;color:var(--fg)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--new);outline-offset:3px}
+button:hover,select:hover{border-color:var(--amber)}
+nav button{flex:1;min-width:85px}
+nav button[aria-pressed=true],#play{background:var(--amber);color:#2b1a19;border-color:transparent;font-weight:650}
+#play{min-width:5em}.row button[aria-pressed=true]{background:#4f4131;color:var(--amber);border-color:#887055}
+#state,output{margin-left:auto;font-size:.93rem;color:var(--fg2)}
+section{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+article{min-width:0;background:linear-gradient(180deg,#2a272d,#211f25);border:1px solid #373338;border-radius:15px;padding:14px 17px;--ink:var(--old)}
+article+article{--ink:var(--new)}
+h2{color:var(--ink);margin:0;font-size:16px}
+b{font-size:1.5rem;font-weight:650}
+canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab;outline:none}
+canvas:active{cursor:grabbing}.facts{font-size:14px;color:var(--fg2);padding-top:10px;border-top:1px solid #444046}
+aside{margin:.8em 0 0;font-size:13px;color:var(--fg2)}aside span:first-child{color:var(--old)}aside span:last-child{color:var(--new)}
+#plot{cursor:crosshair;padding:0;background:#1f1e23;border-radius:9px;height:80px;margin:.4rem 0}
+input[type=range]{width:100%;cursor:pointer;accent-color:var(--amber);margin:4px 0}
+footer{border-top:1px solid #454044;padding-top:1em;font-size:13px}
+@media(max-width:660px){
+ body{padding:14px}section{gap:6px}article{padding:6px 7px}h2{font-size:14px}b{font-size:17px}header span{display:none}
+ .facts{font-size:12px;line-height:1.45;gap:2px;padding-top:4px}.facts span{display:block;width:100%}
+ button,select{font-size:14px;padding:.34em .65em}nav button{min-width:25%}
+ p{font-size:14px}.row,nav{gap:6px}#state,output{font-size:13px;margin-left:0}
+ #plot{height:72px}aside{font-size:12px}aside .unit{display:none}
+}
+</style>
+<header><small>KANPAI QUEST　 /　28D</small><span>居酒屋　・　25 FPS　・　5.84 秒</span></header>
+<main>
+<h1>舉杯時，手腕彎了多少？</h1>
+<p>拖曳任一骨架可同時轉動兩個視角。白線連接手肘、手腕與四指指根中心，虛線延伸前臂方向。</p>
+<nav id="people" aria-label="選擇角色"></nav>
+<div class="row">
+<button id="side">持杯側</button><button id="front">正面</button><button id="top">俯視</button>
+<button id="crop" aria-pressed="true">放大手腕</button>
+<span id="state"></span>
+</div>
+<section>
+<article><h2>前版 <b></b></h2><canvas width="932" height="530" aria-label="前版立體骨架"></canvas><div class="facts"></div></article>
+<article><h2>新版 <b></b></h2><canvas width="932" height="530" aria-label="新版立體骨架"></canvas><div class="facts"></div></article>
+</section>
+<aside><span id="old"></span><span class="unit">前臂與手掌的三維夾角</span><span id="new"></span></aside>
+<canvas id="plot" width="2048" height="164" aria-label="角度隨時間變化，點按可跳格"></canvas>
+<input id="frame" type="range" min="1" max="146" value="63" aria-label="原鏡格號">
+<div class="row">
+<button id="play">播放</button>
+<button id="prev" aria-label="上一格">−1 格</button><button id="next" aria-label="下一格">+1 格</button>
+<button id="accent">舉杯</button><button id="peak">原本最彎處</button>
+<select aria-label="播放速度" id="speed"><option value=".25">¼ 速</option><option value=".5" selected>半速</option><option value="1">原速</option></select>
+<output id="stamp"></output>
+</div>
+</main>
+<footer>兩欄取自同一音樂時間。角度用未取整的三維關節位置計算，手掌方向取手腕到食指、中指、無名指、小指掌指關節的平均位置。肩膀抬升量以同一胸廓下的靜止鎖骨為基準。琥珀色圓筒表示杯身。這個檢查器只顯示骨架，手指受壓和袖口變形請看算圖。</footer>
+<script>
+const data=__POSE_DATA__;
+const $=s=>document.getElementById(s), pair=[...document.querySelectorAll("article")];
+let take, f=1, az=0, el=0, timer=null, tick=0, progress=0, zoom=true;
+const colors=["#ffa286","#70e0c2"];
+const radians=Math.PI/180;
+function line(ctx,items,ink,width) {
+ ctx.beginPath();items.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=ink;ctx.lineWidth=width;ctx.stroke();
+}
+function dot(ctx,p,r,ink) {ctx.beginPath();ctx.arc(...p,r,0,2*Math.PI);ctx.fillStyle=ink;ctx.fill()}
+function draw(panel,k) {
+ const canvas=panel.querySelector("canvas"),ctx=canvas.getContext("2d");
+ const row=take.takes[k], a=row.p[f-1], tint=colors[k];
+ const [rise,elbow,bend]=row.m[f-1];
+ panel.querySelector("b").textContent=bend.toFixed(1)+"°";
+ panel.querySelector(".facts").innerHTML="<span>肩膀抬升　"+rise.toFixed(1)+" mm</span><span>手肘彎曲　"+elbow.toFixed(1)+"°</span>";
+ const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
+ const o=zoom?a[8]:[0,0,0], scale=zoom?1.83:.748;
+ function proj(point) {
+  const [x,y,z]=point.map((v,i)=>v-o[i]);
+  return [466+scale*(x*ca+y*sa),265-scale*(z*ce+(y*ca-x*sa)*se)];
+ }
+ const p=a.map(proj);
+ const bones=(ids,c,w)=>line(ctx,ids.map(i=>p[i]),c,w);
+ ctx.clearRect(0,0,932,530);ctx.lineCap=ctx.lineJoin="round";
+ for(let x=66;x<=866;x+=100)for(let y=65;y<=465;y+=100)dot(ctx,[x,y],2,"#464147");
+ if(!zoom){
+   bones([0,1,2,3],"#77727e",22);bones([11,10,1,5],"#74717c",14);bones([11,12,13,14],"#77727e",13);
+   dot(ctx,p[3],72,"#91858d55");bones([3,4],"#998e96",8);
+   ctx.setLineDash([5,10]);line(ctx,row.p.map(q=>proj(q[8])),"#dcc7ad99",4);ctx.setLineDash([]);
+ }
+ const axis=a[39].map((v,i)=>v-a[37][i]), mag=Math.hypot(...axis);
+ const [x,y,z]=axis.map(v=>v/mag),d=Math.hypot(y,z),u=[d,-x*y/d,-x*z/d],v=[0,z/d,-y/d];
+ function ring(id) {
+  return Array.from({length:49},(_,j)=>{
+   const t=j*Math.PI/24,c=Math.cos(t),s=Math.sin(t);
+   return proj(a[id].map((b,i)=>b+55.7*(c*u[i]+s*v[i])));
+  })
+ }
+ const base=ring(37),rim=ring(39);
+ for(let j=0;j<48;j++)line(ctx,[base[j],rim[j]],j%12===0?"#eeb365bb":"#eeb3652a",j%12===0?5:3);
+ line(ctx,base,"#af8651",4);line(ctx,rim,"#fcc589",6);bones([37,36,38,39],"#dba567",zoom?13:7);
+ bones([5,6,7,8],tint+"a8",zoom?37:20);
+ for(let i=16;i<36;i+=4) {
+   bones([8,i],tint+"aa",zoom?8:4);bones([i,i+1,i+2,i+3],tint,zoom?9:5);
+   for(let j=i;j<i+4;j++)dot(ctx,p[j],zoom?7:3.3,tint);
+ }
+ for(let j of [5,6,7,8]){dot(ctx,p[j],zoom?23:14,tint);dot(ctx,p[j],zoom?12:7,"#242028")}
+ const mcp=a[8].map((_,j)=>(a[20][j]+a[24][j]+a[28][j]+a[32][j])/4);
+ const forward=a[8].map((w,j)=>w+.65*(w-a[7][j]));
+ ctx.setLineDash([9,9]);line(ctx,[p[8],proj(forward)],"#fffbedbc",4);ctx.setLineDash([]);
+ line(ctx,[p[7],p[8],proj(mcp)],"#fffbed",zoom?5:3);dot(ctx,proj(mcp),zoom?8:5,"#fffbed");
+}
+function graph(){
+ const ctx=$("plot").getContext("2d"),W=2048,H=164;
+ ctx.clearRect(0,0,W,H);
+ const x=j=>12+(W-24)*j/145, y=v=>H-10-v*4.8;
+ for(let j of [0,10,20,30])line(ctx,[[12,y(j)],[W-12,y(j)]],"#463f43",1.8);
+ for(const [start,end] of take.cuts){ctx.fillStyle="#ffc6750c";ctx.fillRect(x(start-1),0,x(end-1)-x(start-1),H)}
+ line(ctx,[[x(f-1),0],[x(f-1),H]],"#fff0cd",2);
+ take.takes.forEach((row,i)=>{
+  const path=row.m.map((m,j)=>[x(j),y(m[2])]);
+  line(ctx,path,colors[i],4.2);dot(ctx,path[f-1],8,colors[i]);
+ })
+}
+function paint(){
+ pair.forEach(draw);graph();$("frame").value=f;
+ const visible=take.cuts.some(([start,end])=>start<=f&&f<=end);
+ $("state").textContent=take.name+"　"+(take.side>0?"左手":"右手")+"持杯　"+(visible?"鏡內":"鏡外");
+ $("stamp").textContent=String(f).padStart(3,"0")+" / 146　"+((f-1)/25).toFixed(2)+" 秒"
+}
+function camera(y,h){az=y*radians;el=h*radians;paint()}
+function pause(){cancelAnimationFrame(timer);timer=null;$("play").textContent="播放"}
+function seek(n){pause();f=Math.max(1,Math.min(146,n));paint()}
+function loop(now){
+ progress+=(now-tick)*.025*Number($("speed").value);tick=now;
+ if(progress>=1){f=1+(f-1+Math.floor(progress))%146;progress%=1;paint()}
+ timer=requestAnimationFrame(loop)
+}
+$("play").onclick=()=>{if(timer!==null)return pause();if(f===146)f=1;progress=0;tick=performance.now();timer=requestAnimationFrame(loop);$("play").textContent="暫停"};
+$("prev").onclick=()=>seek(f-1);$("next").onclick=()=>seek(f+1);
+$("frame").oninput=e=>seek(Number(e.target.value));
+$("accent").onclick=()=>seek(take.accent);
+$("peak").onclick=()=>seek(take.takes[0].peak);
+$("front").onclick=()=>camera(0,2);$("top").onclick=()=>camera(0,89);
+$("side").onclick=()=>camera(take.side*73,7);
+$("crop").onclick=()=>{zoom=!zoom;$("crop").setAttribute("aria-pressed",String(zoom));paint()};
+document.addEventListener("keydown",e=>{
+ if(e.target.matches("input,select"))return;
+ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();seek(f+(e.key==="ArrowRight"?1:-1))}
+});
+for(const canvas of document.querySelectorAll("canvas")){
+ let last=null;
+ function scrub(e){
+   const b=canvas.getBoundingClientRect();
+   seek(1+Math.round(145*((e.clientX-b.left)*2048/b.width-12)/2024))
+ }
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY];if(canvas.id==="plot")scrub(e)};
+ canvas.onpointermove=e=>{
+   if(!last)return;
+   if(canvas.id==="plot")return scrub(e);
+   az+=(e.clientX-last[0])*.012;el=Math.min(1.57,Math.max(-1.57,el+(e.clientY-last[1])*.009));
+   last=[e.clientX,e.clientY];paint()
+ };
+ canvas.onlostpointercapture=()=>last=null
+}
+function pick(id){
+ pause();take=data[id];f=take.accent;
+ for(const b of $("people").children)b.setAttribute("aria-pressed",String(b.dataset.id===id));
+ take.takes.forEach((t,i)=>{$(i?"new":"old").textContent=(i?"新版":"前版")+"最高 "+t.m[t.peak-1][2].toFixed(1)+"°　#"+t.peak});
+ $("side").click()
+}
+for(const [name,actor] of Object.entries(data)){
+ const b=document.createElement("button");b.textContent=actor.name;b.dataset.id=name;b.onclick=()=>pick(name);$("people").append(b)
+}
+pick("Bob");
+</script>
+</html>

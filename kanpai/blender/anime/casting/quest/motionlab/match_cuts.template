@@ -155,7 +155,8 @@ video.onplay=()=>$('play').textContent='暫停';
 video.onpause=()=>{$('play').textContent='播放';refresh()};
 video.onended=()=>{draw();display(total-1)};
 $('play').onclick=async()=>{
- if(!video.paused){video.pause();return}
+ // Hold the frame the viewer saw, even when audio is ahead of the last paint.
+ if(!video.paused){seek(frame);return}
  if(frame===total-1)seek(0);
  try{await video.play()}catch(e){if(e.name!=='AbortError')video.onerror()}
 };

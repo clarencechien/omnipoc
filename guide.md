@@ -1,6 +1,6 @@
 # 乾杯クエスト｜從一隻手到六位角色的 3D 動畫製作指南
 
-[**居酒屋握杯時的手腕**](#居酒屋握杯時的手腕) · [**居酒屋更新版全曲，日文與正體中文**](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-mv.mp4) · [5.84 秒舉杯](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-lyrics.mp4) · [六人手部特寫](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-hands.mp4) · [手腕前後對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-wrist.jpg) · [CPU 重建](kanpai/blender/anime/casting/quest/motionlab/README.md#居酒屋的六人握杯)
+[**居酒屋握杯時的手腕**](#居酒屋握杯時的手腕) · [**居酒屋更新版全曲，日文與正體中文**](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-mv.mp4) · [5.84 秒舉杯](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-lyrics.mp4) · [六人手部特寫](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-hands.mp4) · [動作前後並排](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-compare.mp4) · [離線逐格檢視器 ZIP](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-review.zip) · [手腕前後對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-wrist.jpg) · [CPU 重建](kanpai/blender/anime/casting/quest/motionlab/README.md#居酒屋的六人握杯)
 
 [**六人舉杯與臉型校正**](#六人舉杯與臉型校正) · [9.12 秒動作試片](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast.mp4) · [舉杯前後對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-compare.jpg) · [居酒屋全景與三組雙人鏡](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-location.jpg) · [六人設定與棚拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-character-cast.jpg) · [離線骨架](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-rig.html)
 
@@ -339,9 +339,11 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 ## 居酒屋握杯時的手腕
 
-[5.84 秒雙語片段](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-lyrics.mp4) · [六人握杯特寫](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-hands.mp4) · [手腕前後對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-wrist.jpg) · [手背與虎口](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-palms.jpg) · [離線關節檢視器](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-rig.html) · [CPU 重建步驟](kanpai/blender/anime/casting/quest/motionlab/README.md#重建居酒屋)
+[5.84 秒雙語片段](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-lyrics.mp4) · [六人握杯特寫](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-hands.mp4) · [手腕前後對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-wrist.jpg) · [手背與虎口](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-palms.jpg) · [離線關節檢視器](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-rig.html) · [CPU 重建步驟](kanpai/blender/anime/casting/quest/motionlab/README.md#重建居酒屋) · [原速對照與彎折曲線](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-compare.mp4) · [下載逐格檢視器 ZIP](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-review.zip)
 
 **把影片停在短髮女生剛舉高杯子的那一格。** 在檢視器選短髮、第 63 格，先沿手臂看向杯子，再轉到側面。上一輪肩膀已經放低，手腕到四個指根的方向仍然偏離前臂約 24.8°。這次同格約 6.8°。看完整段時，還要留意手腕有沒有突然變細、杯把有沒有在掌心滑動，或袖口轉得比前臂快。
+
+**離線看兩版的動作。** 下載本節的 ZIP 並解壓縮，用瀏覽器開啟裡面的 HTML。先選角色再按「播放」，兩欄會一起抬杯並停在最後一格。切到「居酒屋與側拍」可以對回原鏡。「手背與虎口」固定在第一次舉高的瞬間。若要判斷前臂朝鏡頭伸時的彎折，切到「轉動骨架」拖曳視角。
 
 ### 怎麼量手腕
 
@@ -357,6 +359,8 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 | 店長 | 25.5° | 8.1° | 23.6 mm | 0.360 mm |
 | 主角 | 27.4° | 8.4° | 25.9 mm | 0.264 mm |
 | 前輩 | 26.7° | 9.5° | 25.5 mm | 0.284 mm |
+
+在動作對照影片中，兩欄的攝影機分別跟著手腕移動，用相同的焦距、快門和時間點。曲線和數值來自關節的三維位置。把手臂朝向鏡頭時，畫面裡的夾角可能比實際值小得多。
 
 這些數字描述這場戲，換杯型、負重和持物方式時要重新試。手指貼得近只能說明接觸位置，不能由此推算摩擦力或杯子多重。
 

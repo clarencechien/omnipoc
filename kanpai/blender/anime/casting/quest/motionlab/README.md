@@ -8,7 +8,7 @@
 
 ## 居酒屋的六人握杯
 
-[**居酒屋原速，無字**](kanpai-izakaya-720p.mp4) · [日文與正體中文字幕](kanpai-izakaya-lyrics.mp4) · [六人持杯手特寫](kanpai-izakaya-hands.mp4) · [更新後的雙語全曲](kanpai-izakaya-mv.mp4)
+[**居酒屋原速，無字**](kanpai-izakaya-720p.mp4) · [日文與正體中文字幕](kanpai-izakaya-lyrics.mp4) · [六人持杯手特寫](kanpai-izakaya-hands.mp4) · [原速動作前後對照](kanpai-izakaya-compare.mp4) · [更新後的雙語全曲](kanpai-izakaya-mv.mp4)
 
 [![居酒屋全景，點圖看 5.84 秒的舉杯](kanpai-izakaya.jpg)](kanpai-izakaya-720p.mp4)
 
@@ -24,7 +24,15 @@
 | 81–106 | 3.20 秒 | 主角、前輩 |
 | 107–146 | 4.24 秒 | 六人收勢 |
 
-**看手腕可先播特寫。** 這支另拍的 10.80 秒影片將短髮、後輩、馬尾、店長、主角和前輩依序排開，每人取第一次舉高前 32 格至後 12 格。每個人的 45 格均以原速播放，配樂連續。這些鏡頭分別把一位演員放在同一間店裡，方便看指根、袖口和腕錶。下載關節檢視器的 HTML，離線打開後點「原本最彎處」。切到持杯側看手背和前臂的方向，再按「俯視」看虎口。關節檢視器只含骨架。下方的 `--photos` 指令可另外把 428 張算圖縮小嵌入，支援逐格對照、轉動骨架和循環播放單人的舉杯。
+**看手腕可先播特寫。** 這支另拍的 10.80 秒影片將短髮、後輩、馬尾、店長、主角和前輩依序排開，每人取第一次舉高前 32 格至後 12 格。每個人的 45 格均以原速播放，配樂連續。這些鏡頭分別把一位演員放在同一間店裡，方便看指根、袖口和腕錶。
+
+**同一格，兩版動作。** [前後並排影片](kanpai-izakaya-compare.mp4)的左欄是舊版，右欄是這次的演出。可以從 3.6 秒看馬尾舉杯，或從 9 秒看前輩的腕錶與袖口。兩個鏡頭分別跟著手腕，用相同的焦距、快門和時間點。每欄從 270 張原生 720p 算圖縮至 608 × 342。曲線量的是三維關節角度。音軌與手部特寫相同。
+
+**離線逐格檢視器。** 下載[圖像版 ZIP](kanpai-izakaya-review.zip)，解壓縮後用瀏覽器開啟裡面的 HTML。檔案內含 692 張縮小的算圖，無聲播放。只看骨架也可以下載[精簡版 HTML](kanpai-izakaya-rig.html)。
+
+- 選「前後對照」，按「播放」看一次完整抬杯，或按「循環舉杯」反覆看同一個人。
+- 選「居酒屋與側拍」對回原鏡。切到「手背與虎口」可停在第一次舉高的瞬間，看指腹是否繞著杯把收緊。
+- 選「轉動骨架」，按「原本最彎處」後在「持杯側」和「俯視」之間切換，分開看手背彎折和拇指對握。
 
 **全曲只換一段。** 以[三鏡更新版](kanpai-performance-mv.mp4)為底，替換從 02:50.84 到 02:56.68 之間的 146 格。其餘 4,794 格逐格解碼對照，原音軌、36 個章節、57 組雙語歌詞的時間沿用原版。[剪輯紀錄](kanpai-izakaya-mv.json)列出來源、插入片段和輸出檔的雜湊。兩支 5.84 秒短片使用同一段短淡入、淡出的音樂。全曲保留完整 AAC 音軌。
 
@@ -69,11 +77,17 @@ render_izakaya_cpu toast_detail.py "$work" "$cache" "$out/top" --overhead --samp
 python3 toast_replay.py "$out/hands" "$out/stage" "$out/export/kanpai-izakaya-hands.mp4"
 python3 toast_proof.py "$out/older" "$out/hands" "$out/stage" "$out/export/kanpai-izakaya-wrist.jpg"
 python3 toast_proof.py "$out/hands" "$out/top" "$out/stage" "$out/export/kanpai-izakaya-palms.jpg" --overhead
+render_izakaya_cpu toast_detail.py "$work" "$cache" "$out/previous" --before --samples 28
+python3 toast_compare.py "$out/stage" "$out/previous" "$out/hands" \
+  "$out/export/kanpai-izakaya-hands.mp4" "$out/export/kanpai-izakaya-compare.mp4"
 # 圖像版離線檢視器需要 Pillow 支援 WebP
-python3 wrist_inspector.py "$work" "$out/export/kanpai-izakaya-review.html" \
-  --photos "$out/stage" "$out/hands" "$out/older" "$out/top"
+python3 wrist_inspector.py "$work" "$out/export/kanpai-izakaya-both.html" \
+  --photos "$out/stage" "$out/hands" "$out/previous" "$out/top" --moving-before
+python3 -m zipfile -c "$out/export/kanpai-izakaya-review.zip" "$out/export/kanpai-izakaya-both.html"
 KANPAI_TAKE="$work" python3 -m unittest test_izakaya
 ```
+
+如果只有上一版的六張定格，略過完整的 `previous` 算圖和 `toast_compare.py`。執行 `wrist_inspector.py` 時移除 `--moving-before`，把 `--photos` 的第三個路徑改成 `$out/older`。這樣可以用舊版定格對照舉高時的新版，仍可同步播放新版的居酒屋與側拍。
 
 [攝影程式](izakaya_stage.py)會為每格寫下 PNG 和 JSON。可先加 `--frames 12 52 67 90 114` 算一格全景、三格雙人和一格收勢，再移除這個參數續算。程式會核對檔案、動作、手掌快取、場景和算圖參數。改手臂或手指時先重做接觸快取，改材質或機位也要換算圖目錄，避免混用。導出前，[合成程式](izakaya_edit.py)會檢查 146 格的原生解析度、重複格、字幕像素及全曲接點。[特寫程式](toast_replay.py)另檢查 270 格，逐人確認演出和場景的來源相符。
 

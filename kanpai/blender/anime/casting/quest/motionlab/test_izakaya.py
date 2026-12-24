@@ -305,6 +305,69 @@ class DeliveryTests(unittest.TestCase):
             )
         self.assertEqual(len(photos), detail["frames"])
 
+    def test_before_and_after(self):
+        from toast_compare import curves, poses
+
+        comp = self.read_movie("compare")
+        detail = self.read_movie("hands")
+        self.assertEqual(comp["source"], detail["sha256"])
+        self.assertEqual(comp["soundtrack"], detail["soundtrack"])
+        self.assertEqual(comp["frames"], detail["frames"])
+        self.assertEqual(comp["fps"], FPS)
+        self.assertEqual(comp["samples"]["after"], detail["samples"])
+        self.assertGreater(comp["samples"]["before"], 0)
+        self.assertEqual(tuple(comp["actors"]), ORDER)
+        self.assertEqual(comp["offsets"], [OFFSETS.start, OFFSETS.stop - 1])
+        self.assertEqual(comp["dimensions"], [1280, 720])
+        previous_images = {h for frames in comp["before_frames"].values() for h in frames}
+        self.assertEqual(len(previous_images), comp["frames"])
+        rig = poses()
+        for actor in ORDER:
+            old, new = curves(rig, actor)
+            self.assertEqual(len(old), len(OFFSETS))
+            self.assertEqual(len(new), len(old))
+            row = detail["sequence"][actor]
+            self.assertEqual(len(comp["before_frames"][actor]), len(OFFSETS))
+            self.assertTrue(previous_images.isdisjoint(row["side_frames"]))
+            self.assertAlmostEqual(new[-OFFSETS.start], row["accent_angle_deg"], delta=0.0007)
+            self.assertAlmostEqual(max(new), row["peak_angle_deg"], delta=0.0007)
+            self.assertGreater(max(old), 20)
+            self.assertLess(max(new), 10)
+
+    def test_offline_photos(self):
+        import base64
+        import io
+        from zipfile import ZipFile
+        from PIL import Image
+
+        package = D / "kanpai-izakaya-review.zip"
+        if package.stat().st_size < 256:
+            pointer = package.read_text()
+            self.assertRegex(
+                pointer, r"^version https://git-lfs.github.com/spec/v1\noid sha256:[0-9a-f]{64}"
+            )
+            return
+        with ZipFile(package) as archive:
+            self.assertEqual(archive.namelist(), ["kanpai-izakaya-both.html"])
+            page = archive.read(archive.namelist()[0]).decode("utf-8")
+        self.assertEqual(json.loads(page.split("const data=", 1)[1].split(";\n", 1)[0]), viewer())
+        film = json.loads(page.split("const source=", 1)[1].split(";\n", 1)[0])
+        self.assertTrue(film["series"])
+        self.assertEqual(film["start"], OFFSETS.start)
+        self.assertEqual(len(film["stage"]), COUNT)
+        self.assertEqual(set(film["players"]), set(ALL))
+        images = list(film["stage"])
+        for n in ALL:
+            p = film["players"][n]
+            images.append(p["top"])
+            for key in ("old", "side"):
+                self.assertEqual(len(p[key]), len(OFFSETS))
+                images.extend(p[key])
+        self.assertEqual(len(set(images)), COUNT + len(ALL) * (1 + 2 * len(OFFSETS)))
+        for image in images:
+            with Image.open(io.BytesIO(base64.b64decode(image, validate=True))) as photo:
+                self.assertEqual((photo.format, photo.size), ("WEBP", (832, 468)))
+
 
 if __name__ == "__main__":
     unittest.main()

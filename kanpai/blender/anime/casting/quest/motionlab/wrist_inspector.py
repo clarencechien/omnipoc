@@ -45,7 +45,7 @@ def preview(file):
     return base64.b64encode(buf.getvalue()).decode("ascii")
 
 
-def photos(work, actors, stage, hands, older, top):
+def photos(work, actors, stage, hands, older, top, *, moving_before=False):
     from cut_motion import digest
     from izakaya_edit import receipts
     from toast_replay import OFFSETS, matched, receipt
@@ -54,6 +54,7 @@ def photos(work, actors, stage, hands, older, top):
     source = records[0]["settings"]
     result = dict(
         start=OFFSETS.start,
+        series=moving_before,
         stage=[preview(stage / f"{r['frame']:04}.png") for r in records],
         players={},
     )
@@ -66,6 +67,8 @@ def photos(work, actors, stage, hands, older, top):
         def check(folder, f, before=False, camera="side"):
             png, row = receipt(folder, name, f, before=before)
             matched(row["settings"], source, name, before=before, camera=camera)
+            if not before and row["hairs"] != records[f - 1]["hairs"][name]:
+                raise ValueError(f"Different simulation at the two angles {png}")
             angle = actor["takes"][0 if before else 1]["m"][f - 1][2]
             if abs(angle - row["deviation"]) > 0.0007 or row["sha256"] in seen:
                 raise ValueError(f"Unmatched or repeated photo {png}")
@@ -73,7 +76,11 @@ def photos(work, actors, stage, hands, older, top):
             return preview(png)
 
         result["players"][name] = dict(
-            old=check(older, k, before=True),
+            old=(
+                [check(older, k + i, before=True) for i in OFFSETS]
+                if moving_before
+                else check(older, k, before=True)
+            ),
             top=check(top, k, camera="overhead"),
             side=[check(hands, k + i) for i in OFFSETS],
         )
@@ -90,7 +97,9 @@ def attach(html, images):
     return html.replace("</html>", view + "\n</html>")
 
 
-def export(work, dest, camera_dirs=None):
+def export(work, dest, camera_dirs=None, *, moving_before=False):
+    if moving_before and not camera_dirs:
+        raise ValueError("A moving comparison needs all four camera folders")
     actors = {}
     for n in ALL:
         t = take(work, n)
@@ -105,7 +114,9 @@ def export(work, dest, camera_dirs=None):
         )
     html = Path(__file__).with_suffix(".template").read_text()
     data = json.dumps(actors, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
-    images = photos(work, actors, *camera_dirs) if camera_dirs else None
+    images = (
+        photos(work, actors, *camera_dirs, moving_before=moving_before) if camera_dirs else None
+    )
     dest.write_text(attach(html.replace("__POSE_DATA__", data), images), encoding="utf-8")
 
 
@@ -120,5 +131,10 @@ if __name__ == "__main__":
         metavar=("STAGE", "HANDS", "OLDER", "TOP"),
         help="Embed matched picture sequences for offline scrubbing. Requires Pillow with WebP.",
     )
+    p.add_argument(
+        "--moving-before",
+        action="store_true",
+        help="Require 45 original-rig frames per actor in OLDER for side-by-side playback.",
+    )
     a = p.parse_args()
-    export(a.work, a.dest, a.photos)
+    export(a.work, a.dest, a.photos, moving_before=a.moving_before)

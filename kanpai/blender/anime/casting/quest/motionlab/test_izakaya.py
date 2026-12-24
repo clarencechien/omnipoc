@@ -276,3 +276,35 @@ class DeliveryTests(unittest.TestCase):
             "subtitle_streams",
         ):
             self.assertEqual(film[k], base[k])
+
+    def test_hands(self):
+        detail = self.read_movie("hands")
+        self.assertEqual(detail["frames"], len(OFFSETS) * len(ALL))
+        self.assertEqual(list(detail["sequence"]), list(ORDER))
+        stage = checked("izakaya-geometry")["production"]
+        photos = set()
+        for i, n in enumerate(ORDER):
+            row = detail["sequence"][n]
+            self.assertEqual(row["source_first"], ACCENT[n] + OFFSETS.start)
+            self.assertEqual(row["source_last"], ACCENT[n] + OFFSETS.stop - 1)
+            self.assertEqual(row["cut_first"], i * len(OFFSETS) + 1)
+            self.assertEqual(row["cut_last"], (i + 1) * len(OFFSETS))
+            self.assertLess(row["peak_angle_deg"], 10)
+            frames = stage["frames"][row["source_first"] - 1 : row["source_last"]]
+            self.assertEqual(row["stage_frames"], [r["sha256"] for r in frames])
+            self.assertEqual(len(row["side_frames"]), len(OFFSETS))
+            photos.update(row["side_frames"])
+            self.assertEqual(row["peak_after_um"], 0)
+            self.assertEqual(
+                row["refinements"],
+                {
+                    k: v
+                    for k, v in stage["grooms"][n]["refinements"].items()
+                    if row["source_first"] <= int(k) <= row["source_last"]
+                },
+            )
+        self.assertEqual(len(photos), detail["frames"])
+
+
+if __name__ == "__main__":
+    unittest.main()

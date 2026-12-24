@@ -34,7 +34,7 @@ article .camera b {font-size:1.09rem;line-height:2rem}
  main.querySelector("p").textContent="切換角色，對照同一個瞬間的手腕和握法。拖動時間軸可逐格檢查原鏡與側拍。";
  const modes=["前後對照","手背與虎口","居酒屋與側拍","轉動骨架"];
  const captions=[
-   "兩張都是第一次舉高的側拍。鏡頭跟著手腕走，角度量自三維骨架。",
+   source.series?"按「循環舉杯」看兩版同時抬杯、停穩。鏡頭跟著手腕走，角度量自三維骨架。":"兩張都是第一次舉高的側拍。鏡頭跟著手腕走，角度量自三維骨架。",
    "同一格的新版手背和俯視角度。看拇指指腹怎麼收向食指，掌根怎麼貼住杯把。",
    "第一張看居酒屋，第二張看持杯手。播放時兩個角度對齊同一格。",
    "拖曳骨架可轉動視角。白線連接手肘、腕心和四指指根中心，虛線延伸前臂方向。"
@@ -69,19 +69,22 @@ article .camera b {font-size:1.09rem;line-height:2rem}
      v.jump.onclick=()=>seek(take.accent+source.start);
    }
  }
+ const still=()=>mode===1||(mode===0&&!source.series);
  function show(){
-   if(mode<2&&f!==take.accent)mode=2;
+   const [start,length]=playingRange();
+   if(still()&&f!==take.accent)mode=2;
+   if(mode===0&&source.series&&(f<start||f>=start+length))mode=2;
    main.classList.toggle("bones",mode===3);main.classList.toggle("dual",mode===2||mode===1);
    Array.from(menu.children).forEach((b,i)=>b.setAttribute("aria-pressed",String(i===mode)));
    const id=$("people").querySelector('[aria-pressed="true"]').dataset.id;
    const reel=source.players[id],s=take.accent+source.start;
    const end=s+reel.side.length-1;
-   hint.textContent=captions[mode]+(mode===2?"　"+take.name+"側拍第 "+s+"～"+end+" 格。":"");
+   hint.textContent=captions[mode]+(mode===2||(source.series&&mode===0)?"　"+take.name+"側拍第 "+s+"～"+end+" 格。":"");
    if(mode===3)return;
    const a=i=>take.takes[i].m[f-1][2].toFixed(1)+"°";
    const side=reel.side[f-s],which=take.name+"　・　第 "+f+" 格";
    if(mode===0){
-     photo(0,"上一版",a(0),which,reel.old);photo(1,"本次",a(1),which,side);
+     photo(0,"上一版",a(0),which,source.series?reel.old[f-s]:reel.old);photo(1,"本次",a(1),which,side);
    }else if(mode===1){
      photo(0,"手背",a(1),which,side);photo(1,"虎口",a(1),which,reel.top);
    }else{
@@ -93,7 +96,12 @@ article .camera b {font-size:1.09rem;line-height:2rem}
  }
  modes.forEach((label,index)=>{
    const b=document.createElement("button");b.textContent=label;
-   b.onclick=()=>{mode=index;seek(index<2?take.accent:f)};
+   b.onclick=()=>{
+     mode=index;
+     const [start,length]=playingRange();
+     const outside=f<start||f>=start+length;
+     seek(still()||(index===0&&outside)?take.accent:f);
+   };
    menu.append(b);
  });
  const span=document.createElement("button");
@@ -110,7 +118,7 @@ article .camera b {font-size:1.09rem;line-height:2rem}
    span.setAttribute("aria-pressed",String(on));
    if(on){
      const [start]=playingRange();
-     if(mode<2)mode=2;
+     if(still())mode=2;
      seek(start);$("play").click();
    }
  };
@@ -125,7 +133,7 @@ article .camera b {font-size:1.09rem;line-height:2rem}
 
  const playFrame=$("play").onclick;
  $("play").onclick=()=>{
-  if(mode<2)mode=2;
+  if(still())mode=2;
   if(timer===null&&repeat()){
     const [start,count]=playingRange();
     if(f<start||f>=start+count)seek(start);

@@ -1,6 +1,6 @@
 # 乾杯クエスト ｜ 全曲 3D 製作
 
-[**居酒屋更新版全曲，日文與正體中文**](motionlab/kanpai-izakaya-mv.mp4) · [5.84 秒舉杯](motionlab/kanpai-izakaya-lyrics.mp4) · [手腕前後對照](motionlab/kanpai-izakaya-wrist.jpg) · [CPU 重建](motionlab/README.md#居酒屋的六人握杯)
+[**居酒屋更新版全曲，日文與正體中文**](motionlab/kanpai-izakaya-mv.mp4) · [5.84 秒舉杯](motionlab/kanpai-izakaya-lyrics.mp4) · [六人手部特寫](motionlab/kanpai-izakaya-hands.mp4) · [手腕前後對照](motionlab/kanpai-izakaya-wrist.jpg) · [CPU 重建](motionlab/README.md#居酒屋的六人握杯)
 
 **這次換掉 02:50.84 到 02:56.68 的居酒屋。** 六人抬杯時由肩膀帶動手肘，前臂分擔轉動，手指跟著杯把收緊。這段用 CPU 重拍 146 格，其他 35 鏡和原音軌沿用三鏡更新版。
 

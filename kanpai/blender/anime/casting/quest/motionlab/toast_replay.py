@@ -14,7 +14,7 @@ import tempfile
 M = Path(__file__).resolve().parent
 sys.path[:0] = [str(p) for p in (M, M.parent, M.parents[1], M.parents[1] / "study")]
 from cut_motion import digest, FPS, frame_hashes, inspect, note, run, sound
-from izakaya_edit import BASE, END, STILL_HEADER, encode
+from izakaya_edit import BASE, END, STILL_HEADER, encode, receipts
 from izakaya_lens import ALL
 from izakaya_refine import verify as verify_hair
 from toast_acting import ACCENT
@@ -78,7 +78,8 @@ def receipt(folder, name, i, before=False):
     return file, row
 
 
-def sequence(folder, spec, work):
+def sequence(folder, stage, work):
+    spec = stage[0]["settings"]
     if set(ORDER) != set(ALL):
         raise ValueError("Incomplete cast")
     shots = {}
@@ -90,6 +91,9 @@ def sequence(folder, spec, work):
         first = len(seen) + 1
         for j in OFFSETS:
             file, row = receipt(folder, name, a + j)
+            same_frame = stage[a + j - 1]
+            if same_frame["frame"] != a + j or same_frame["hairs"][name] != row["hairs"]:
+                raise ValueError(f"Different hair simulation at the side camera: {file}")
             if not rows:
                 matched(row["settings"], spec, name)
                 spp.add(row["settings"]["samples"])
@@ -107,6 +111,8 @@ def sequence(folder, spec, work):
             peak_angle_deg=max(r["deviation"] for r in rows),
             accent_angle_deg=rows[-OFFSETS.start]["deviation"],
             peak_after_um=max(r["hairs"]["peak_after_um"] for r in rows),
+            stage_frames=[stage[r["frame"] - 1]["sha256"] for r in rows],
+            side_frames=[r["sha256"] for r in rows],
             refinements={
                 r["frame"]: r["hairs"]["refinement"] for r in rows if "refinement" in r["hairs"]
             },
@@ -120,10 +126,11 @@ def sequence(folder, spec, work):
 def replay(folder, ensemble, dest, base=BASE):
     dest = dest.resolve()
     dest.parent.mkdir(exist_ok=True, parents=True)
-    production = json.loads((ensemble / "production.json").read_bytes())["settings"]
+    stage = receipts(ensemble)
+    production = stage[0]["settings"]
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         work = Path(tmp)
-        shots, samples = sequence(folder, production, work)
+        shots, samples = sequence(folder, stage, work)
         silent = encode(
             work, work, False, count=COUNT, firsts=[x["cut_first"] for x in shots.values()]
         )

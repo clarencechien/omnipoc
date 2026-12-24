@@ -1,5 +1,7 @@
 # 乾杯クエスト｜從一隻手到六位角色的 3D 動畫製作指南
 
+[**居酒屋握杯時的手腕**](#居酒屋握杯時的手腕) · [**居酒屋更新版全曲，日文與正體中文**](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-mv.mp4) · [5.84 秒舉杯](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-lyrics.mp4) · [手腕前後對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-wrist.jpg) · [CPU 重建](kanpai/blender/anime/casting/quest/motionlab/README.md#居酒屋的六人握杯)
+
 [**六人舉杯與臉型校正**](#六人舉杯與臉型校正) · [9.12 秒動作試片](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast.mp4) · [舉杯前後對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-compare.jpg) · [居酒屋全景與三組雙人鏡](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-location.jpg) · [六人設定與棚拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-character-cast.jpg) · [離線骨架](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-rig.html)
 
 [**側面髮量與笑眼**](#側面髮量與笑眼) · [看 9.12 秒試片](kanpai/blender/anime/casting/quest/motionlab/kanpai-refined-closeups.mp4) · [對照設計與演出](kanpai/blender/anime/casting/quest/motionlab/kanpai-refined-design.mp4) · [上一輪的臉型修正](#六人臉型修正) · [表情控制](#六人表情近景)
@@ -337,7 +339,7 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 ## 居酒屋握杯時的手腕
 
-[手腕檢視器](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-rig.html) · [六人檢查結果](kanpai/blender/anime/casting/quest/motionlab/izakaya-geometry.json) · [CPU 重建步驟](kanpai/blender/anime/casting/quest/motionlab/README.md#重建居酒屋)
+[5.84 秒雙語片段](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-lyrics.mp4) · [手腕前後對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-wrist.jpg) · [手背與虎口](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-palms.jpg) · [離線關節檢視器](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-rig.html) · [CPU 重建步驟](kanpai/blender/anime/casting/quest/motionlab/README.md#重建居酒屋)
 
 **把影片停在短髮女生剛舉高杯子的那一格。** 在檢視器選短髮、第 63 格，先沿手臂看向杯子，再轉到側面。上一輪肩膀已經放低，手腕到四個指根的方向仍然偏離前臂約 24.8°。這次同格約 6.8°。看完整段時，還要留意手腕有沒有突然變細、杯把有沒有在掌心滑動，或袖口轉得比前臂快。
 
@@ -360,7 +362,7 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 ### 為什麼手腕拉直了，手還是沒握緊
 
-![短髮第 63 格，調整拇指前後的虎口](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-thumb.jpg)
+[![短髮第 63 格，調整拇指前後的虎口](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-thumb.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-palms.jpg)
 
 第一輪試拍已經通過杯柄距離檢查。從另一側俯拍才看到，短髮的拇指根部貼著把手，指腹離食指還有 5.75 mm。前輩那一格有 9.24 mm。上圖左右是短髮同一格的局部放大，右圖重拍時也拉開取景，讓杯口完整入鏡。
 
@@ -376,7 +378,9 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 4. **袖口和內襯一起試。** 把短髮和馬尾的袖子分別放長 49 mm 和 44 mm，按前臂重裁袖口，保留鬆緊帶的細褶。這場戲共用 88 塊模擬裁片，每塊分表布和內層，各自有位置和速度。[XPBD 布料求解器](kanpai/blender/anime/casting/cloth.cpp)每格走四小步，每小步迭代六次。粗網格上的間距足夠，細分後的袖山仍可能反折。[袖子修整](kanpai/blender/anime/casting/quest/motionlab/izakaya_layers.py)固定肩縫和袖口，按布面方向分散局部壓縮，再以表布法線限制裡布的深度和滑動。店長的短袖在腋下收緊時，開口邊緣會吸進遠處的布。這裡把袖口附近的接觸搜尋範圍縮到 16 mm，重測抬手和收手。最後檢查成品表布和裡布的實際三角面。裁片會合併成物件，37 對成品表面共檢查 5,402 次。
 5. **最後打側光看頭髮。** [髮型修整](kanpai/blender/anime/casting/quest/motionlab/izakaya_hair.py)把厚髮束的輪廓打散，保留較暗的髮根，讓不同長度的髮尾沿切線分開。用[髮絲求解器](kanpai/blender/anime/casting/strand.cpp)檢查各角色自己髮型內有機會碰到的線段，再回居酒屋看轉頭時輪廓和高光會不會一起硬梆梆地移動。
 
-[驗證紀錄](kanpai/blender/anime/casting/quest/motionlab/izakaya-geometry.json)分開列出人物、手腕截面、持杯接觸、袖口、內襯、臉部和攝影機。衣物檢查只涵蓋列出的物件配對，髮絲在每格曝光中點取樣，兩者都不能保證任意兩格之間絕無穿透。六人使用既有動捕、手勢和 GNM 表情資源，這次沒有另外拍動捕、訓練模型或叫用付費 GPU。
+**髮絲推開後，再找一次鄰近的髮絲。** 第 29、58、129、136 格，後輩的髮絲在十輪求解後還有交疊，最深約 0.132 mm。第 136 格即使重算到二十輪，仍有六處沒解開。先保留這格算好的髮形，重新搜尋附近的線段，只把相撞的點和相鄰線段推開。這四格各多做一次搜尋和局部校正就通過了。每格在後輩的 476,326 個取樣點中改動 322 到 760 個，位移最大約 0.136 mm。校正後對照原本的導引位置，再查一次髮根和髮身的移動上限。[補拍程式](kanpai/blender/anime/casting/quest/motionlab/izakaya_refine.py)會把舊格備份，再算出整張新圖。
+
+[驗證紀錄](kanpai/blender/anime/casting/quest/motionlab/izakaya-geometry.json)分開列出人物、手腕截面、持杯接觸、袖口、內襯、臉部、髮絲和攝影機。衣物檢查只涵蓋列出的物件配對，髮絲在每格曝光中點取樣，兩者都不能保證任意兩格之間絕無穿透。六人使用既有動捕、手勢和 GNM 表情資源，這次沒有另外拍動捕、訓練模型或叫用付費 GPU。
 
 ## 六人舉杯與臉型校正
 

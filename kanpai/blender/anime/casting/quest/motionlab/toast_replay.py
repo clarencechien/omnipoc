@@ -16,6 +16,7 @@ sys.path[:0] = [str(p) for p in (M, M.parent, M.parents[1], M.parents[1] / "stud
 from cut_motion import digest, FPS, frame_hashes, inspect, note, run, sound
 from izakaya_edit import BASE, END, STILL_HEADER, encode
 from izakaya_lens import ALL
+from izakaya_refine import verify as verify_hair
 from toast_acting import ACCENT
 
 ORDER = ("Bob", "Junior", "Pony", "Host", "Lead", "Senior")
@@ -71,6 +72,7 @@ def receipt(folder, name, i, before=False):
         raise ValueError(f"Invalid angle or focus {file}")
     if not before:
         fibre = row["hairs"]
+        verify_hair(fibre, row["settings"]["passes"])
         if fibre["frame"] != i or not fibre["audit_pairs"] or fibre["over_50um"]:
             raise ValueError(f"Incomplete fibre pass {file}")
     return file, row
@@ -105,6 +107,9 @@ def sequence(folder, spec, work):
             peak_angle_deg=max(r["deviation"] for r in rows),
             accent_angle_deg=rows[-OFFSETS.start]["deviation"],
             peak_after_um=max(r["hairs"]["peak_after_um"] for r in rows),
+            refinements={
+                r["frame"]: r["hairs"]["refinement"] for r in rows if "refinement" in r["hairs"]
+            },
             seconds=round(sum(r["seconds"] for r in rows), 3),
         )
     if len(spp) != 1 or len(seen) != COUNT:

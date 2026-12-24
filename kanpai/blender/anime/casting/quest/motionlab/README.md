@@ -8,9 +8,25 @@
 
 ## 居酒屋的六人握杯
 
-[關節檢視器](kanpai-izakaya-rig.html) · [截圖](kanpai-izakaya-rig.jpg) · [拇指校正前後](kanpai-izakaya-thumb.jpg) · [驗證紀錄](izakaya-geometry.json) · [製作指南](../../../../../../guide.md#居酒屋握杯時的手腕)
+[**居酒屋原速，無字**](kanpai-izakaya-720p.mp4) · [日文與正體中文字幕](kanpai-izakaya-lyrics.mp4) · [更新後的雙語全曲](kanpai-izakaya-mv.mp4)
 
-下載 HTML 離線開啟，切換角色再按「原本最彎處」，觀察掌背與前臂的夾角。切換側面與俯視看拇指如何繞過杯把。要看衣袖和手掌受壓後的表面，請按以下流程進行渲染。
+[![居酒屋全景，點圖看 5.84 秒的舉杯](kanpai-izakaya.jpg)](kanpai-izakaya-720p.mp4)
+
+[舉杯時的手腕，前後對照](kanpai-izakaya-wrist.jpg) · [從手背看到虎口](kanpai-izakaya-palms.jpg) · [關節檢視器](kanpai-izakaya-rig.html) · [關節檢視器截圖](kanpai-izakaya-rig.jpg) · [拇指校正前後](kanpai-izakaya-thumb.jpg) · [逐格驗證資料](izakaya-geometry.json) · [製作指南](../../../../../../guide.md#居酒屋握杯時的手腕)
+
+這次把第 28d 鏡的演出放回居酒屋。原速片在 5.84 秒內依序切到三組人，再回到全景。六個角色用相同的 146 格時間軸驅動，手掌、衣服與髮束在切換機位時繼續動。雙人鏡只讓該組人物直接入鏡，其他角色仍參與反射和陰影。每格都以 Cycles 在 CPU 上算出 1280 × 720 的影像，25 fps，快門角 126°。
+
+| 居酒屋格號 | 片內起點 | 攝影機看得到的人 |
+| --- | ---: | --- |
+| 1–39 | 0.00 秒 | 六人準備舉杯 |
+| 40–60 | 1.56 秒 | 短髮、後輩 |
+| 61–80 | 2.40 秒 | 馬尾、店長 |
+| 81–106 | 3.20 秒 | 主角、前輩 |
+| 107–146 | 4.24 秒 | 六人收勢 |
+
+下載關節檢視器的 HTML，離線打開後點「原本最彎處」。切到持杯側看手背和前臂的方向，再按「俯視」看虎口。關節檢視器只含骨架。下方的 `--photos` 指令可另外把 428 張算圖縮小嵌入，支援逐格對照、轉動骨架和循環播放單人的舉杯。
+
+**全曲只換一段。** 以[三鏡更新版](kanpai-performance-mv.mp4)為底，替換從 02:50.84 到 02:56.68 之間的 146 格。其餘 4,794 格逐格解碼對照，原音軌、36 個章節、57 組雙語歌詞的時間沿用原版。[剪輯紀錄](kanpai-izakaya-mv.json)列出來源、插入片段和輸出檔的雜湊。兩支 5.84 秒短片使用同一段短淡入、淡出的音樂。全曲保留完整 AAC 音軌。
 
 ### 重建居酒屋
 
@@ -41,12 +57,13 @@ render_izakaya_cpu toast_detail.py "$work" "$cache" "$out/look" Bob Senior \
 # 整段、兩種短片、全曲，再檢查實際算圖
 render_izakaya_cpu izakaya_stage.py "$work" "$cache" "$out/stage" \
   --samples 48 --shutter 126 --passes 10 --review-first
+render_izakaya_cpu izakaya_refine.py stage "$work" "$cache" "$out/stage"
 python3 izakaya_edit.py "$out/stage" "$out/export"
 python3 izakaya_audit.py "$work" "$cache" "$out/export/izakaya-geometry.json" \
   --photography "$out/stage"
 
 # 六人各自的側拍，以及同一格的前版與俯拍
-render_izakaya_cpu toast_detail.py "$work" "$cache" "$out/hands" --samples 28
+render_izakaya_cpu izakaya_refine.py hands "$work" "$cache" "$out/hands" --samples 28
 render_izakaya_cpu toast_detail.py "$work" "$cache" "$out/older" --before --samples 22 --offsets 0
 render_izakaya_cpu toast_detail.py "$work" "$cache" "$out/top" --overhead --samples 22
 python3 toast_replay.py "$out/hands" "$out/stage" "$out/export/kanpai-izakaya-hands.mp4"
@@ -59,6 +76,8 @@ KANPAI_TAKE="$work" python3 -m unittest test_izakaya
 ```
 
 [攝影程式](izakaya_stage.py)會為每格寫下 PNG 和 JSON。可先加 `--frames 12 52 67 90 114` 算一格全景、三格雙人和一格收勢，再移除這個參數續算。程式會核對檔案、動作、手掌快取、場景和算圖參數。改手臂或手指時先重做接觸快取，改材質或機位也要換算圖目錄，避免混用。導出前，[合成程式](izakaya_edit.py)會檢查 146 格的原生解析度、重複格、字幕像素及全曲接點。[特寫程式](toast_replay.py)另檢查 270 格，逐人確認演出和場景的來源相符。
+
+[髮絲補拍](izakaya_refine.py)會從已建立的居酒屋算圖記錄找出缺格和仍有交疊的格號。每個髮型先跑十輪，若還有交疊，就從這格的髮絲位置重新找鄰近的線段，局部解開接觸，保留髮根與髮身原本的移動上限。補拍沿用既有的相機與場景，並把搜尋次數、接觸數量和髮絲位移寫入 `refinements`。側拍在每格曝光前做相同檢查。
 
 ### 換手型或換把手時
 

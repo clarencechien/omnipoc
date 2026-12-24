@@ -10,13 +10,14 @@ import unittest
 import numpy as np
 
 import izakaya_audit as audit
-from cut_motion import BOUNDS, FPS
+from cut_motion import BOUNDS, FPS, TOTAL, digest
 from izakaya_edit import COUNT, START, END, receipts, STILL_HEADER
 from izakaya_lens import ALL, CUTS, mark, path, project
 from izakaya_motion import take, wrist_angles, THUMB_SUPPORT
 from izakaya_thumb_fit import calibrate
+from izakaya_refine import verify as verify_hair, RECIPE
 from toast_acting import ACCENT, acting
-from toast_replay import ORDER
+from toast_replay import OFFSETS, ORDER, matched
 import wrist_inspector
 
 D = Path(__file__).resolve().parent
@@ -105,6 +106,42 @@ class WristTests(unittest.TestCase):
                 np.testing.assert_allclose(fit["anchors"], record["anchors"], rtol=0, atol=0.0003)
                 self.assertLess(fit["rms_mm"], 0.06, name)
 
+    def test_fibre_exception_must_be_solved_and_traced(self):
+        row = dict(frame=29, audit_pairs=3, after=1, peak_after_um=131.5, over_50um=1, over_100um=1)
+        with self.assertRaises(ValueError):
+            verify_hair(row, 10)
+        row.update(after=0, peak_after_um=0, over_50um=0, over_100um=0, max_change_um=496.49)
+        verify_hair(row, 10)
+        row["refinement"] = dict(
+            base_passes=10,
+            base_pairs=2,
+            base_peak_um=131.51,
+            contact_rebuilds=1,
+            root_peak_mm=0.00303,
+            changed_points=760,
+            points=476326,
+            recipe_sha256=RECIPE,
+            delta_p95_mm=0,
+            delta_peak_mm=0.135764,
+            attempts=[[1, 0, 0.0]],
+        )
+        verify_hair(row, 10)
+        with self.assertRaises(ValueError):
+            verify_hair(row, 12)
+        for key, value in (
+            ("contact_rebuilds", 2),
+            ("root_peak_mm", 0.2),
+            ("changed_points", 0),
+            ("attempts", [[1, 1, 1.3]]),
+        ):
+            bad = deepcopy(row)
+            bad["refinement"][key] = value
+            with self.assertRaises(ValueError):
+                verify_hair(bad, 10)
+        row["max_change_um"] = 1081
+        with self.assertRaises(ValueError):
+            verify_hair(row, 10)
+
     def test_bad_envelopes_fail(self):
         separate = {}
         for j, n in enumerate(ALL):
@@ -174,6 +211,68 @@ class DeliveryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 audit.validate(invalid, a["face"])
 
+    def test_photography(self):
+        report = checked("izakaya-geometry")
+        p = report["production"]
+        spec = p["settings"]
+        self.assertEqual(
+            (spec["device"], spec["engine"], spec["width"], spec["height"]),
+            ("CPU", "CYCLES", 1280, 720),
+        )
+        self.assertEqual((spec["fps"], spec["passes"], spec["shutter"]), (25, 10, 126))
+        self.assertEqual(len(set(f["sha256"] for f in p["frames"])), COUNT)
+        self.assertEqual(set(spec["motion"]), set(ALL))
+        self.assertEqual(len(p["grooms"]), 6)
+        self.assertGreater(p["strands"], 50000)
+        for i, row in enumerate(p["frames"], 1):
+            self.assertEqual((row["frame"], row["view"]), (i, mark(i)[0]))
+        for g in p["grooms"].values():
+            self.assertEqual(g["sampled_frames"], COUNT)
+            self.assertGreater(g["pairs"], 0)
+            self.assertEqual(g["above_50um"], 0)
+            self.assertEqual(g["frames_with_residual"], 0)
+            for repair in g["refinements"].values():
+                self.assertEqual(repair["recipe_sha256"], RECIPE)
+                self.assertEqual(repair["attempts"][-1][1:], [0, 0])
+        for shot in report["cameras"].values():
+            self.assertGreater(np.min(shot["wrist_grip_eyes"]), 0)
+            self.assertLess(np.max(shot["wrist_grip_eyes"]), 1)
+        for name in ALL:
+            damaged = dict(spec, version="after", actor=name, motion="unknown")
+            with self.assertRaises(ValueError):
+                matched(damaged, spec, name)
 
-if __name__ == "__main__":
-    unittest.main()
+    def read_movie(self, part):
+        name = "kanpai-izakaya-" + part
+        row = checked(name)
+        movie = D / (name + ".mp4")
+        if movie.stat().st_size < 256 and movie.read_bytes().startswith(b"version https://git-lfs"):
+            self.assertIn("oid sha256:" + row["sha256"], movie.read_text())
+        else:
+            self.assertEqual(row["sha256"], digest(movie))
+        return row
+
+    def test_cut(self):
+        clean, title, film = [self.read_movie(p) for p in ("720p", "lyrics", "mv")]
+        base = checked("kanpai-performance-mv")
+        self.assertEqual(clean["source_frames"], [START, END])
+        self.assertEqual(clean["soundtrack"], title["soundtrack"])
+        self.assertEqual(title["lyrics"], ["ja", "zh-Hant"])
+        self.assertEqual(title["pixel_checks"]["captioned_frames"], 145)
+        self.assertEqual(title["pixel_checks"]["all_frames"], 146)
+        self.assertEqual(
+            (film["frames"], film["chapters"], film["unmodified_frames"]),
+            (TOTAL, 36, TOTAL - COUNT),
+        )
+        self.assertEqual(film["insert_sha256"], title["sha256"])
+        self.assertEqual(film["source_sha256"], base["sha256"])
+        for k in (
+            "soundtrack",
+            "chapters",
+            "languages",
+            "fps",
+            "cues",
+            "lyrics_sha256",
+            "subtitle_streams",
+        ):
+            self.assertEqual(film[k], base[k])

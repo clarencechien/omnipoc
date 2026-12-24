@@ -255,6 +255,7 @@ def photography(folder):
             above_50um=sum(x["over_50um"] for x in samples),
             above_100um=sum(x["over_100um"] for x in samples),
             frames_with_residual=sum(x["after"] > 0 for x in samples),
+            refinements={int(x["frame"]): x["refinement"] for x in samples if "refinement" in x},
         )
     return dict(
         settings=report["settings"],

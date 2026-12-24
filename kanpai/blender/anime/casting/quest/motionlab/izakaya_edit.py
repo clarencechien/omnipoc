@@ -34,6 +34,7 @@ from cut_motion import (
 from burn_lyrics import WORDS, check_lines, read_samples, require_fonts, typeset
 from edit import probe
 from izakaya_lens import ALL, CUTS, mark
+from izakaya_refine import verify as verify_hair
 
 START, END = BOUNDS["28d"]
 COUNT = END - START
@@ -69,6 +70,8 @@ def receipts(folder):
             x["frame"] != i or not x["audit_pairs"] for x in hair.values()
         ):
             raise ValueError(f"Missing fibre report: {img}")
+        for record_hair in hair.values():
+            verify_hair(record_hair, spec["passes"])
         frames.append(record)
     return frames
 

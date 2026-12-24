@@ -2283,5 +2283,1369 @@
         ]
       ]
     }
+  },
+  "production": {
+    "settings": {
+      "blender": "4.3.2",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "shot": "28d",
+      "samples": 48,
+      "shutter": 126.0,
+      "width": 1280,
+      "height": 720,
+      "fps": 25,
+      "passes": 10,
+      "scripts": {
+        "izakaya_stage.py": "2db21d4367435bde1429b60ec9f344ca34a26aecd5db4325406c61ad7a21a419",
+        "izakaya_lens.py": "64463f2ff6551eda552c2b22b6e98380aa4f533d3db76eb70f244f57b09a6e30",
+        "izakaya_motion.py": "86e9c68ba4278f99721c7b63310b804e13f086a3a1fea992ad58dc0ec39a1239",
+        "izakaya_palm.py": "217ab4dfe39dd7e895065eee6d064736fb942281ae21b54dc8a6f3a2b13fcfd7",
+        "izakaya_watch.py": "ee7f3c33882824259be443e1e06c21af23cc66fe565a8ac609c3eaea3b394d56",
+        "izakaya_cloth.py": "1c1fb6693aaf88edd9a135823b849c4da2e9b9e79b1a755f0762b935e4924a0e",
+        "izakaya_hair.py": "bd237cd9527074608d2641a9e0b507a77a2f77be87d47d30aaf4fefda72dde1a",
+        "izakaya_layers.py": "c28f9b58294c4eafd1302139bf07a1d33cf78dbc2d594527df4d407abe00beb1",
+        "izakaya_room.py": "b359d9bd95254dfc0b7da117d18abfff9aab5cf281597ec15c4e9621f1b00990",
+        "izakaya_finish.py": "58440c6a64de75e272460ef47ac1f688ce8378cb27734f174c31f3fdc1d052e2",
+        "toast_acting.py": "23b4ae59f2613ff448ea924ca53e66576324149b1f559f567a5d58c4c06dc06f",
+        "toast_performance.py": "aa6c9b57bdd5cb896e14f3c6a3decc6561a81268e459147cf8fcd581d6ae2ed7",
+        "xr_acting.py": "c4141073499bcfb07187ac13a442364c02b535dfef00b273c6511750c3c14bb0",
+        "sleeve_fit.py": "d2e595362a72a3335c4bc2808e8b8a4f6be8d462cb81945747e036c57cb0588d",
+        "character_studio.py": "a73f6bef3f63421d0d6fa0e8c2714ee2a9e2b5ac53ba3ef65b246197a16025b5",
+        "character.py": "78e34c5023189c9146df5a93c456a97dd5be86ceecb39072be98a43597b78a00",
+        "refinement.py": "c0c5ba345597df8167f2bbaefd087f48092af61bdf3e2f8ad57eb4bcc99d3d03",
+        "likeness.py": "baf3d3ddd071ae0d3f02cc2dcf351fcf5c40198c2f2839a6c777f4322b75e4ae",
+        "tailoring.py": "51c1b74f52a8525a0effa976df7c10e7303a5663d2899cbdca019e40fc4933aa",
+        "actor.py": "e3bcba8748117ed020c33211a2bf34c3f250849fb8dbd2e78589a64a74d97603",
+        "armscye.py": "be3d44cd8fb7630a4d4c4b51aa02ef96b7b50f8eb03ce1205361fafa1aefb9c1",
+        "art.py": "ad37ca228efb535e9e312ca1936996549aaa57efa584f493281fc955c199f737",
+        "blocks.py": "9beac24a8e38b3cc981ef01b08a8d01788d84853c9b1f0f89300deadfb4476ad",
+        "bones.py": "e31e410637093894a20df5b13bd1642208e4a2aa04f0a26c1f5c4e9bddc16a3d",
+        "contact.py": "e137432d5f5ae5c7e62641599e55213a47358ceeadeca1911bf997d1e416348b",
+        "face.py": "c4dac13837dfcacb2a3c37f8174db08161cf0935d0d910cc965a46f6214e02ec",
+        "handpose.py": "7316102b368cec21f273aa0465b55b8275fd545b7982f807d61af94800605c21",
+        "joints.py": "ad52b673976512b75f1452bfb09c9b22c7236352a3c2b7c55ad5b511cb62ef1c",
+        "lens.py": "e60775e6599fc88cc4393b7db7eec7fe414150d363869f281a8cd7443f0e733f",
+        "needle.py": "702a02d7ddf24610be13bb9b667e595bf03ac214b79a391e78352c628090c4d0",
+        "shapes.py": "0de5fcd44c87c1e25baca614623209a2b00c6d67598ea7c0bd42ac3cb2207cfd",
+        "sizing.py": "140437fd475a2fc245768ac3a9f090883e12f929f078953fbf439f9d49374a4b",
+        "studio.py": "ceb0a100da6b282a84824cda2bdf2c61460d7b6e58365c52709b9c191f50d032",
+        "deform.py": "f6a1e46cea2a10984c72c3889a810a6e8db8fb871880d9e4fd709e02f4ef923e",
+        "drape.py": "07519319f615c1581a3a95709b8cbddf11a4a0a60b6f1ea51307ec4011eed022",
+        "glassware.py": "5572bdf17f3a2f79ccd4ee0b2f576a409584791a5346acf15e0d5b7343ac48f5",
+        "lighting.py": "63608022772c657b33f2c8748330b07237a387f6d9e3debff4c558d9a358118b",
+        "location.py": "6523a2559d4eeb5533ef19986c0f96872510f290651734e47b8f2813e2ea9ece",
+        "performer.py": "db9608cbc53d2531fecc8eeda6de0a1858566ca9ac2d56c1fccf45ac2cfa1acb",
+        "shutter.py": "038accfa1c841d69b83bf83fcc6258a566441f6d53a98b3b169956d10e6b8a6f",
+        "slosh.py": "249930a7741198306f25a1bf5e6a2a4f76c2a27678ad1c3b39878db813b097d9",
+        "tavern.py": "c0c7d29155c4c757a3e66f4b16e44ab83403d48896a276be7d21befcff366a7c",
+        "suitroom.py": "b42160b933f7351b238aba80e3232930e3f1b36440d8032bd50e28b08b4315de",
+        "scenery.py": "0ed3ec0c7e1fe8b96c30c65ee52885745049a2ecb48ebe91506247c73dd63ae3",
+        "wisp.py": "c6ba6c4c50a7067482e515d535ddcaf2e37382c891c8fa0ab075f3fa4acabb07",
+        "players.py": "d20f94f715471a3ccae7625c463a32a8706bd1b7023c5ae015d2a9a0565dfdbb",
+        "cloth.cpp": "16f1805224567e2a8a4ce970f416fa6b8364f07077c13803de6ff8fd6a7bf12b",
+        "strand.cpp": "3f2f8dce5054547442dfe2a462bab64c1d8a8bc902e1fc300be1956d888f2dd9"
+      },
+      "set_sha256": "ceb01e9f95fc8c347b46406bfe41375dc3588ba879b896e22075861aac36208c",
+      "pads": {
+        "Bob": "e76c64c13bf5fec6b6e0209e46eddde09f61514aac2cd051043b87f29e366ba1",
+        "Junior": "11bbfa84dace4c705b78a4251b8b2b943e79016997d04bcb5cf1f1d914f2df83",
+        "Lead": "cb1403c2c7c5bad87189b90935ab7f1c28a8fc12d18ece142ad56ede2002566f",
+        "Senior": "f1e28dd857256f6d45554ada161e83525cbe626d5ecb19c7de56444763ac35cf",
+        "Pony": "9f2d1e2a844143aec2fee6e8416885fc30d2205c1be8f7a0a5086de1292438f6",
+        "Host": "794d0fbc901a9a73b7b0a05e4f1a96dec1802fcb44c2a8a1b9d71e316f89ee29"
+      },
+      "motion": {
+        "Bob": "a9aba314f538349b768a169f851bab902671a246e51bb46a38fa5ce490aa4375",
+        "Junior": "8b68165b6fd76dcbff034add4790f9e9851ca0849900b63fc18b97747c3d29e4",
+        "Lead": "4b61452b2a0edbfa2f6246f0227372eed3b575fac7093631a340e4c0b40e1ae5",
+        "Senior": "2d94d1b81f050fbaf3f23805fcff0138b2ec8f3f783382e86ac0524aa034f7cb",
+        "Pony": "0d30e4e2a4363243873104731bf70ed6977e912dcc9402ddc3f29cd612b5956a",
+        "Host": "0b9c5c44e2cfc790e8c6133d832c3a5f0736aaefab50476b263593f46ac5c85f"
+      }
+    },
+    "grooms": {
+      "Bob": {
+        "frames": 146,
+        "locks": 497,
+        "guides": 18047,
+        "strands": 10859,
+        "points": 424177,
+        "iterations": 10,
+        "lock_contacts": 2342809,
+        "body_contacts": 4339,
+        "excursion_mm": [
+          0.178,
+          3.369,
+          9.491
+        ],
+        "step_mm": [
+          0.341,
+          2.303
+        ],
+        "rest_before": 73419,
+        "rest_after": 0,
+        "sampled_frames": 146,
+        "pairs": 75506058,
+        "peak_penetration_um": 0.0,
+        "peak_input_um": 164.321,
+        "above_50um": 0,
+        "above_100um": 0,
+        "frames_with_residual": 0,
+        "refinements": {}
+      },
+      "Junior": {
+        "frames": 146,
+        "locks": 436,
+        "guides": 18319,
+        "strands": 11115,
+        "points": 476326,
+        "iterations": 10,
+        "lock_contacts": 4822240,
+        "body_contacts": 486733,
+        "excursion_mm": [
+          0.144,
+          1.095,
+          8.193
+        ],
+        "step_mm": [
+          0.171,
+          2.316
+        ],
+        "rest_before": 107742,
+        "rest_after": 0,
+        "sampled_frames": 146,
+        "pairs": 74239885,
+        "peak_penetration_um": 0.0,
+        "peak_input_um": 216.764,
+        "above_50um": 0,
+        "above_100um": 0,
+        "frames_with_residual": 0,
+        "refinements": {
+          "29": {
+            "recipe_sha256": "b736bdd6e1679d951a6a2168ab16534b65db19dae48261f20a7f3a7504bdb4e0",
+            "base_passes": 10,
+            "base_pairs": 2,
+            "base_peak_um": 131.51,
+            "attempts": [
+              [
+                1,
+                0,
+                0.0
+              ]
+            ],
+            "contact_rebuilds": 1,
+            "changed_points": 760,
+            "points": 476326,
+            "root_peak_mm": 0.003034,
+            "delta_p95_mm": 0.0,
+            "delta_peak_mm": 0.135764
+          },
+          "58": {
+            "recipe_sha256": "b736bdd6e1679d951a6a2168ab16534b65db19dae48261f20a7f3a7504bdb4e0",
+            "base_passes": 10,
+            "base_pairs": 3,
+            "base_peak_um": 47.437,
+            "attempts": [
+              [
+                1,
+                0,
+                0.0
+              ]
+            ],
+            "contact_rebuilds": 1,
+            "changed_points": 322,
+            "points": 476326,
+            "root_peak_mm": 0.003034,
+            "delta_p95_mm": 0.0,
+            "delta_peak_mm": 0.047978
+          },
+          "129": {
+            "recipe_sha256": "b736bdd6e1679d951a6a2168ab16534b65db19dae48261f20a7f3a7504bdb4e0",
+            "base_passes": 10,
+            "base_pairs": 1,
+            "base_peak_um": 14.7,
+            "attempts": [
+              [
+                1,
+                0,
+                0.0
+              ]
+            ],
+            "contact_rebuilds": 1,
+            "changed_points": 461,
+            "points": 476326,
+            "root_peak_mm": 0.003034,
+            "delta_p95_mm": 0.0,
+            "delta_peak_mm": 0.012284
+          },
+          "136": {
+            "recipe_sha256": "b736bdd6e1679d951a6a2168ab16534b65db19dae48261f20a7f3a7504bdb4e0",
+            "base_passes": 10,
+            "base_pairs": 6,
+            "base_peak_um": 86.852,
+            "attempts": [
+              [
+                1,
+                0,
+                0.0
+              ]
+            ],
+            "contact_rebuilds": 1,
+            "changed_points": 694,
+            "points": 476326,
+            "root_peak_mm": 0.003035,
+            "delta_p95_mm": 0.0,
+            "delta_peak_mm": 0.064623
+          }
+        }
+      },
+      "Lead": {
+        "frames": 146,
+        "locks": 275,
+        "guides": 11301,
+        "strands": 6982,
+        "points": 294923,
+        "iterations": 10,
+        "lock_contacts": 2922609,
+        "body_contacts": 394498,
+        "excursion_mm": [
+          0.126,
+          1.273,
+          6.356
+        ],
+        "step_mm": [
+          0.178,
+          1.679
+        ],
+        "rest_before": 39229,
+        "rest_after": 0,
+        "sampled_frames": 146,
+        "pairs": 25367702,
+        "peak_penetration_um": 0.0,
+        "peak_input_um": 239.726,
+        "above_50um": 0,
+        "above_100um": 0,
+        "frames_with_residual": 0,
+        "refinements": {}
+      },
+      "Senior": {
+        "frames": 146,
+        "locks": 258,
+        "guides": 11029,
+        "strands": 6569,
+        "points": 285297,
+        "iterations": 10,
+        "lock_contacts": 1817171,
+        "body_contacts": 201640,
+        "excursion_mm": [
+          0.174,
+          1.414,
+          6.604
+        ],
+        "step_mm": [
+          0.215,
+          2.507
+        ],
+        "rest_before": 32126,
+        "rest_after": 0,
+        "sampled_frames": 146,
+        "pairs": 15964859,
+        "peak_penetration_um": 0.0,
+        "peak_input_um": 282.804,
+        "above_50um": 0,
+        "above_100um": 0,
+        "frames_with_residual": 0,
+        "refinements": {}
+      },
+      "Pony": {
+        "frames": 146,
+        "locks": 462,
+        "guides": 19450,
+        "strands": 11370,
+        "points": 524364,
+        "iterations": 10,
+        "lock_contacts": 1992588,
+        "body_contacts": 0,
+        "excursion_mm": [
+          0.265,
+          14.662,
+          31.75
+        ],
+        "step_mm": [
+          0.933,
+          6.916
+        ],
+        "rest_before": 93558,
+        "rest_after": 0,
+        "sampled_frames": 146,
+        "pairs": 99056460,
+        "peak_penetration_um": 0.0,
+        "peak_input_um": 175.543,
+        "above_50um": 0,
+        "above_100um": 0,
+        "frames_with_residual": 0,
+        "refinements": {}
+      },
+      "Host": {
+        "frames": 146,
+        "locks": 433,
+        "guides": 18585,
+        "strands": 8191,
+        "points": 351345,
+        "iterations": 10,
+        "lock_contacts": 2704135,
+        "body_contacts": 265009,
+        "excursion_mm": [
+          0.145,
+          1.023,
+          6.519
+        ],
+        "step_mm": [
+          0.18,
+          2.484
+        ],
+        "rest_before": 175758,
+        "rest_after": 0,
+        "sampled_frames": 146,
+        "pairs": 37763405,
+        "peak_penetration_um": 0.0,
+        "peak_input_um": 261.247,
+        "above_50um": 0,
+        "above_100um": 0,
+        "frames_with_residual": 0,
+        "refinements": {}
+      }
+    },
+    "strands": 55086,
+    "total_points": 2356432,
+    "method": "Loft guides and individual tapered collision segments in each groom. Sampling at the exposure midpoint. Overlap counts use the final candidate pairs, not a continuous proof.",
+    "render_seconds": 30217.249,
+    "preparation_seconds": 2453.911,
+    "peak_gib": 13.075,
+    "frames": [
+      {
+        "frame": 1,
+        "view": "arrive",
+        "camera_mm": 35.8,
+        "focus": 4.50351,
+        "sha256": "4f9cc49cd002537f67360743f7504fcde4335f7fdb92e9168b4708af6b9f97e7"
+      },
+      {
+        "frame": 2,
+        "view": "arrive",
+        "camera_mm": 35.802,
+        "focus": 4.49893,
+        "sha256": "63255fd9e2fd3040e6453e281cd38f38626769f5b43640b7c82b4e316fe125e1"
+      },
+      {
+        "frame": 3,
+        "view": "arrive",
+        "camera_mm": 35.804,
+        "focus": 4.49379,
+        "sha256": "22675029271c62bff1bfe302f64577df7e4e359409ed5fa9bac51f238b2bc858"
+      },
+      {
+        "frame": 4,
+        "view": "arrive",
+        "camera_mm": 35.807,
+        "focus": 4.48812,
+        "sha256": "1c21ee759a27feaf8601458989e1a01c380d4603065239b94eb5c47a6bb816af"
+      },
+      {
+        "frame": 5,
+        "view": "arrive",
+        "camera_mm": 35.81,
+        "focus": 4.48195,
+        "sha256": "22a43109fb4befc2ec0cc8e1f8ae1a07f9884ed50c08f6f17b406d95a77b8a17"
+      },
+      {
+        "frame": 6,
+        "view": "arrive",
+        "camera_mm": 35.813,
+        "focus": 4.47531,
+        "sha256": "3f25f56ff321051ed08f33043f5edd0e07c81da0f3feb8993cb0ff4bc5087c1b"
+      },
+      {
+        "frame": 7,
+        "view": "arrive",
+        "camera_mm": 35.816,
+        "focus": 4.46823,
+        "sha256": "4833f145d80bacd4409c191929965329d31e67e349093b654c9fb8f05b0f8c6d"
+      },
+      {
+        "frame": 8,
+        "view": "arrive",
+        "camera_mm": 35.82,
+        "focus": 4.46075,
+        "sha256": "e56fcc69a8ccc7ae5756c54985f11c96a6fcc0b6fab8f74a1434197f39d8be50"
+      },
+      {
+        "frame": 9,
+        "view": "arrive",
+        "camera_mm": 35.823,
+        "focus": 4.4529,
+        "sha256": "8f050f24e4b6ba7b8555734ea9bc846c32536d08ad7f115c964742220a16f1ca"
+      },
+      {
+        "frame": 10,
+        "view": "arrive",
+        "camera_mm": 35.827,
+        "focus": 4.4447,
+        "sha256": "62826236064a3a5212c3e944a1f16c41e9077edc76bdce32468c22ab12c175b2"
+      },
+      {
+        "frame": 11,
+        "view": "arrive",
+        "camera_mm": 35.831,
+        "focus": 4.4362,
+        "sha256": "c975ecb421e883174bb8745af62ae541080eb2d3396807861c98605cd7ad54b3"
+      },
+      {
+        "frame": 12,
+        "view": "arrive",
+        "camera_mm": 35.835,
+        "focus": 4.42743,
+        "sha256": "4d8dd7af8c97faaf432bbf1227b06cc2f51597a05fc626f570bcd8da72838532"
+      },
+      {
+        "frame": 13,
+        "view": "arrive",
+        "camera_mm": 35.839,
+        "focus": 4.41841,
+        "sha256": "719856e3001a52c621bd779c3b9968c6893e23076671c6450cfab7de9693e3a0"
+      },
+      {
+        "frame": 14,
+        "view": "arrive",
+        "camera_mm": 35.843,
+        "focus": 4.40918,
+        "sha256": "619600701079b2655fd50fc21bf3bf02159fbc92ee7628f2f35dff65ac599524"
+      },
+      {
+        "frame": 15,
+        "view": "arrive",
+        "camera_mm": 35.848,
+        "focus": 4.39977,
+        "sha256": "2a875067e6236f7f9662e30cfca40a078be9ee12783b752106aaa7c1e4cf7524"
+      },
+      {
+        "frame": 16,
+        "view": "arrive",
+        "camera_mm": 35.852,
+        "focus": 4.39022,
+        "sha256": "de6bc41035bc1166c7ef7ce6571cde92dee8f7e955320a14617dd78e167b8caf"
+      },
+      {
+        "frame": 17,
+        "view": "arrive",
+        "camera_mm": 35.856,
+        "focus": 4.38055,
+        "sha256": "ea14fbcae0ccb64ed76bb349f5f723c1b66121817d81d82dbedca4ec3db41f34"
+      },
+      {
+        "frame": 18,
+        "view": "arrive",
+        "camera_mm": 35.861,
+        "focus": 4.37079,
+        "sha256": "b5781a67055187c07c97b2e9447475eedfd4f6f6bdc1de1f4ea0192501b4cfa1"
+      },
+      {
+        "frame": 19,
+        "view": "arrive",
+        "camera_mm": 35.865,
+        "focus": 4.36098,
+        "sha256": "e761b682beef0f47906438b13b9b3c469a40b3b773026eba985d33d3179ca87b"
+      },
+      {
+        "frame": 20,
+        "view": "arrive",
+        "camera_mm": 35.87,
+        "focus": 4.35115,
+        "sha256": "8bbe6f0c54c5a582cbed8c9cc338adc258a0aba27276bfc968dfd9cc756bfcae"
+      },
+      {
+        "frame": 21,
+        "view": "arrive",
+        "camera_mm": 35.875,
+        "focus": 4.34133,
+        "sha256": "ba3e3566ab244594dea6fcf164254b655c330e64f61b95add7faa45349639b25"
+      },
+      {
+        "frame": 22,
+        "view": "arrive",
+        "camera_mm": 35.879,
+        "focus": 4.33155,
+        "sha256": "8bfb018a4f7be63ad9e4e31ad1da6527305bf3d2cdf4fa916c4f1054fb3b8ae7"
+      },
+      {
+        "frame": 23,
+        "view": "arrive",
+        "camera_mm": 35.884,
+        "focus": 4.32184,
+        "sha256": "cfc6db2f6be588cd144ccb42042381173f53ea6929786b1b35513c7bbab03017"
+      },
+      {
+        "frame": 24,
+        "view": "arrive",
+        "camera_mm": 35.888,
+        "focus": 4.31224,
+        "sha256": "df9dd77f04566e819d3901afe97f128c0469d7abf858270ea6f314bdb8ca5bb2"
+      },
+      {
+        "frame": 25,
+        "view": "arrive",
+        "camera_mm": 35.892,
+        "focus": 4.30276,
+        "sha256": "38de6dd1d8d50a6b3361405dc9d1906fb4f545ea97f44587405b706f7840e9ef"
+      },
+      {
+        "frame": 26,
+        "view": "arrive",
+        "camera_mm": 35.897,
+        "focus": 4.29346,
+        "sha256": "722efa8cff0a5a6e2dda2c5806b4654d94255d60683e7ecbdaff6f1d2f1361da"
+      },
+      {
+        "frame": 27,
+        "view": "arrive",
+        "camera_mm": 35.901,
+        "focus": 4.28434,
+        "sha256": "12af9c2f377338c20e7fcc1f27cba073f9b9d83e2339cb60b233a373fda980ea"
+      },
+      {
+        "frame": 28,
+        "view": "arrive",
+        "camera_mm": 35.905,
+        "focus": 4.27545,
+        "sha256": "c60f1cc01b47b0d6425ebd65c4ad96db24eccf9d152ba2c6cfed6e4dc59596f7"
+      },
+      {
+        "frame": 29,
+        "view": "arrive",
+        "camera_mm": 35.909,
+        "focus": 4.26682,
+        "sha256": "d960e2d0e52e73a3a799a1f36f747e7eef1a3092ed53adb03629b9caffdbcbf7"
+      },
+      {
+        "frame": 30,
+        "view": "arrive",
+        "camera_mm": 35.913,
+        "focus": 4.25847,
+        "sha256": "ae1f9aab573bc45037cdc747be6b97149e4930a71278871b162e4f0a2a4da5e7"
+      },
+      {
+        "frame": 31,
+        "view": "arrive",
+        "camera_mm": 35.917,
+        "focus": 4.25044,
+        "sha256": "3c042da717a7f34f949e8e667c9996dafa13db9c7482102b314bd42a5bdbcc87"
+      },
+      {
+        "frame": 32,
+        "view": "arrive",
+        "camera_mm": 35.92,
+        "focus": 4.24275,
+        "sha256": "a851a2384759c00043f1a10fe0546d69d812a30aad0ac978b06db011e72349bc"
+      },
+      {
+        "frame": 33,
+        "view": "arrive",
+        "camera_mm": 35.924,
+        "focus": 4.23544,
+        "sha256": "8308fae028e34692b027c67db6e988bd0b51a6305c655e5fb278b30c9c2ca923"
+      },
+      {
+        "frame": 34,
+        "view": "arrive",
+        "camera_mm": 35.927,
+        "focus": 4.22853,
+        "sha256": "a34e1de2d0bb74621182c46133bc137cb28b1e8d4e3e119e02319a402bd2bf41"
+      },
+      {
+        "frame": 35,
+        "view": "arrive",
+        "camera_mm": 35.93,
+        "focus": 4.22205,
+        "sha256": "bdbeb569eddef21857b50c2a7b5d004dbd0be8b6258059cf6733b415b4ebdf6c"
+      },
+      {
+        "frame": 36,
+        "view": "arrive",
+        "camera_mm": 35.933,
+        "focus": 4.21605,
+        "sha256": "a3b4a909cf6adc95095596aaad4d8305d35a797471747a62153ae763909e4129"
+      },
+      {
+        "frame": 37,
+        "view": "arrive",
+        "camera_mm": 35.936,
+        "focus": 4.21053,
+        "sha256": "74d1a0049c1f16b229b3fcb0b3e055bac90eb40cae36f06f74e7139f551dcdd0"
+      },
+      {
+        "frame": 38,
+        "view": "arrive",
+        "camera_mm": 35.938,
+        "focus": 4.20554,
+        "sha256": "b22b3a5ccac27d81dbe5aa98ea3fbe45ef6e0ef88bc94824b1b1080418eefaed"
+      },
+      {
+        "frame": 39,
+        "view": "arrive",
+        "camera_mm": 35.94,
+        "focus": 4.2011,
+        "sha256": "ee835aafbb4fbc7e0763780718cf31d7a6bd599e36354f102dddbc76964eb66f"
+      },
+      {
+        "frame": 40,
+        "view": "answer",
+        "camera_mm": 52.62,
+        "focus": 2.51238,
+        "sha256": "6a02d2ec402aa04b0c5570e600cae69c8e67a9d1e2930e8ea1718fbb4b2db39f"
+      },
+      {
+        "frame": 41,
+        "view": "answer",
+        "camera_mm": 52.69,
+        "focus": 2.50698,
+        "sha256": "b6b088ea485636a9b0c83cdc1b0d98d03fd94db6f7722a711d5795bc2d6ea9ab"
+      },
+      {
+        "frame": 42,
+        "view": "answer",
+        "camera_mm": 52.775,
+        "focus": 2.50186,
+        "sha256": "f2f0bd3a2ba8d483a0545ca9612c0c806300c59550f0bc2a66b36a5cae6de4e5"
+      },
+      {
+        "frame": 43,
+        "view": "answer",
+        "camera_mm": 52.873,
+        "focus": 2.49702,
+        "sha256": "750b2f2009676cddd665c94a0a443785f243c221856258c103eb2e9ea6fe88d6"
+      },
+      {
+        "frame": 44,
+        "view": "answer",
+        "camera_mm": 52.982,
+        "focus": 2.49244,
+        "sha256": "a7b6d4ee2de1bd28201582a843a498aa8cbe414285cd4d93ac20b22ed71e884e"
+      },
+      {
+        "frame": 45,
+        "view": "answer",
+        "camera_mm": 53.102,
+        "focus": 2.48807,
+        "sha256": "e9bad78d9bd44d3c1412042d8d35913bc499a57d3e6d091141a97c34a230e7fb"
+      },
+      {
+        "frame": 46,
+        "view": "answer",
+        "camera_mm": 53.23,
+        "focus": 2.48392,
+        "sha256": "2e17a8aae0c38fa6a45920a76b6e5dad9c4b9e4f1f473419f266764ab0dcf9e6"
+      },
+      {
+        "frame": 47,
+        "view": "answer",
+        "camera_mm": 53.364,
+        "focus": 2.48006,
+        "sha256": "4fa43bcf20c0d9abeaa0329f2afc6a8b0addc24f9483e5e77608c024b60d18eb"
+      },
+      {
+        "frame": 48,
+        "view": "answer",
+        "camera_mm": 53.503,
+        "focus": 2.4765,
+        "sha256": "f418fc883d04e60f00f9450521b52e704180de7b3ecabce49c13c2ff513c3874"
+      },
+      {
+        "frame": 49,
+        "view": "answer",
+        "camera_mm": 53.646,
+        "focus": 2.47314,
+        "sha256": "313d5ceb04835adcf2c7a2bae7a7f51c761992a84cdbec8eecd1bec8a6a2cd5b"
+      },
+      {
+        "frame": 50,
+        "view": "answer",
+        "camera_mm": 53.79,
+        "focus": 2.46997,
+        "sha256": "0fe203ca9a6e26d8926cc85e7eff356ef83b9cd271ea4f792d36deee1148af37"
+      },
+      {
+        "frame": 51,
+        "view": "answer",
+        "camera_mm": 53.934,
+        "focus": 2.46717,
+        "sha256": "4042ca7dbd861e4cafb84ca1313acb93b447ecf4dcd238e8ee08819602920278"
+      },
+      {
+        "frame": 52,
+        "view": "answer",
+        "camera_mm": 54.077,
+        "focus": 2.46484,
+        "sha256": "35bfc122de335f397c8606cf52971de8d5e8e3296fc15af76ae5b436b4f5a5ff"
+      },
+      {
+        "frame": 53,
+        "view": "answer",
+        "camera_mm": 54.216,
+        "focus": 2.46281,
+        "sha256": "a20b2498ea1f1cfc139f80b4802ce22c1daebc3074325875c10b6e384f2078df"
+      },
+      {
+        "frame": 54,
+        "view": "answer",
+        "camera_mm": 54.35,
+        "focus": 2.46095,
+        "sha256": "722388fe6d3a22dd5b2c6469ab64da1a38862eddccd4f05fb67930d570b5db4c"
+      },
+      {
+        "frame": 55,
+        "view": "answer",
+        "camera_mm": 54.478,
+        "focus": 2.45926,
+        "sha256": "de6d731e9021a313c02605cfbe68761912408a4fd401aa5e6966c9b2ef37d380"
+      },
+      {
+        "frame": 56,
+        "view": "answer",
+        "camera_mm": 54.598,
+        "focus": 2.45782,
+        "sha256": "5d85c99ed16c3eea2e859edbe265c99a775497cd6661ba601a8787ad83fc2b1c"
+      },
+      {
+        "frame": 57,
+        "view": "answer",
+        "camera_mm": 54.707,
+        "focus": 2.45663,
+        "sha256": "b3cca4e8f17b54aea9970dd5e1abb13b16e9ef0613ed49920d81d9aecfbdd214"
+      },
+      {
+        "frame": 58,
+        "view": "answer",
+        "camera_mm": 54.805,
+        "focus": 2.45561,
+        "sha256": "ae39a0875760d5b9b239d6569e8fb2af1a3d77787f335cd62d0a9c283bf41d69"
+      },
+      {
+        "frame": 59,
+        "view": "answer",
+        "camera_mm": 54.89,
+        "focus": 2.45465,
+        "sha256": "5e5bc488a2ae4ac46b7bab7de5b129cda7203218515e8e85b73f5ad624b91b69"
+      },
+      {
+        "frame": 60,
+        "view": "answer",
+        "camera_mm": 54.96,
+        "focus": 2.45368,
+        "sha256": "c7e29423eff76bafa658bd7f547b073b9feef4dcf110be0851f45da91f54a1ff"
+      },
+      {
+        "frame": 61,
+        "view": "call",
+        "camera_mm": 55.86,
+        "focus": 2.45477,
+        "sha256": "e744def0ec9c438a8addcc0c07583c0d2ea571d773a90f4abd5364af232efff3"
+      },
+      {
+        "frame": 62,
+        "view": "call",
+        "camera_mm": 55.921,
+        "focus": 2.45922,
+        "sha256": "cd1900d5c0d6594f3977486e837e3fd819c153b71b436e619c7eb800cbab877a"
+      },
+      {
+        "frame": 63,
+        "view": "call",
+        "camera_mm": 55.996,
+        "focus": 2.46517,
+        "sha256": "14517594a282f6da102b9d3971e1fa545819b414155036c8c85592ffc860ab55"
+      },
+      {
+        "frame": 64,
+        "view": "call",
+        "camera_mm": 56.083,
+        "focus": 2.47259,
+        "sha256": "30d78a0c133117211a4ce0f626e687b71ba364f05ea3a30e43c19b866954460b"
+      },
+      {
+        "frame": 65,
+        "view": "call",
+        "camera_mm": 56.181,
+        "focus": 2.48142,
+        "sha256": "7b8ec584797d930d50c6e017dc6b0759f064c486e2e1b84506e9d312555e4a53"
+      },
+      {
+        "frame": 66,
+        "view": "call",
+        "camera_mm": 56.287,
+        "focus": 2.49135,
+        "sha256": "677e03a80c8327585272c65511043eb87f132d05c5d119c46e7bb0ae89aabe73"
+      },
+      {
+        "frame": 67,
+        "view": "call",
+        "camera_mm": 56.4,
+        "focus": 2.502,
+        "sha256": "191626ec983148005f54ac88cce61fb4beeead1636d9ae6d15c171beb69ee67d"
+      },
+      {
+        "frame": 68,
+        "view": "call",
+        "camera_mm": 56.519,
+        "focus": 2.51295,
+        "sha256": "fa39a3b55029c4fd1fea1a83d678ba923d8bffba9eba6c5c553172dd36a72072"
+      },
+      {
+        "frame": 69,
+        "view": "call",
+        "camera_mm": 56.642,
+        "focus": 2.52387,
+        "sha256": "669229ee7c77aa82eb58a0f1bfcc5fba6050aab66f2c373272765d2632eab7b6"
+      },
+      {
+        "frame": 70,
+        "view": "call",
+        "camera_mm": 56.767,
+        "focus": 2.5345,
+        "sha256": "df28fcfc08a53e922aa1ef2825441280b6ba5917e7e8e9ece6988f401933ce79"
+      },
+      {
+        "frame": 71,
+        "view": "call",
+        "camera_mm": 56.893,
+        "focus": 2.54473,
+        "sha256": "f840edfd1cc929b1e4ee5552d9674cb9f1460849fce0d9efd1424767baf91da0"
+      },
+      {
+        "frame": 72,
+        "view": "call",
+        "camera_mm": 57.018,
+        "focus": 2.55459,
+        "sha256": "eb727e4052d3e26b05c6459b6fe5605700331f712d8588da18e64d846777346a"
+      },
+      {
+        "frame": 73,
+        "view": "call",
+        "camera_mm": 57.141,
+        "focus": 2.56418,
+        "sha256": "3707c313a500dd40d7173c0ab62d4ba741d7802431cf20ef30b8dbd4ac675d4a"
+      },
+      {
+        "frame": 74,
+        "view": "call",
+        "camera_mm": 57.26,
+        "focus": 2.57362,
+        "sha256": "ac79a055da0a5cf1f47f8ac131072d94b5e0ca57f84a44c448b0b812a1b4f008"
+      },
+      {
+        "frame": 75,
+        "view": "call",
+        "camera_mm": 57.373,
+        "focus": 2.58298,
+        "sha256": "930ff3c6efe2b74415f8199e285912da6805667c441a855db2e2d58035197289"
+      },
+      {
+        "frame": 76,
+        "view": "call",
+        "camera_mm": 57.479,
+        "focus": 2.5922,
+        "sha256": "4adbd30ae820e59ff51ea90dc6744e4fc19f781ac252710c96bad04ddc3d8400"
+      },
+      {
+        "frame": 77,
+        "view": "call",
+        "camera_mm": 57.577,
+        "focus": 2.60113,
+        "sha256": "7d0186fa695d898f75e77273cbfe7e150c57dca0eb5ce0e11ddae5350a9a8ccb"
+      },
+      {
+        "frame": 78,
+        "view": "call",
+        "camera_mm": 57.664,
+        "focus": 2.6095,
+        "sha256": "28acd28eecd2f71982e3d281a964baf94c369f3a82663ee419305cf598ec0d42"
+      },
+      {
+        "frame": 79,
+        "view": "call",
+        "camera_mm": 57.739,
+        "focus": 2.61692,
+        "sha256": "b8038928e7ded1db29d1c3b2960ef183a5d7337047751657d164ea7163374a0b"
+      },
+      {
+        "frame": 80,
+        "view": "call",
+        "camera_mm": 57.8,
+        "focus": 2.62297,
+        "sha256": "815db24e7994e328286323b152f8313d0edc5383900dcd26439d0fe839a9757d"
+      },
+      {
+        "frame": 81,
+        "view": "reply",
+        "camera_mm": 30.55,
+        "focus": 1.57675,
+        "sha256": "4313f5c86d8f5e9493e9eddd28ef6cbad7eb1b79a713b4999562ed68e05bc587"
+      },
+      {
+        "frame": 82,
+        "view": "reply",
+        "camera_mm": 30.553,
+        "focus": 1.57599,
+        "sha256": "0f50c51c1602859950ddcf635275f59cbd8d792e3d95cc3ea5eb821600cb6bcb"
+      },
+      {
+        "frame": 83,
+        "view": "reply",
+        "camera_mm": 30.557,
+        "focus": 1.57506,
+        "sha256": "8849a07671a58a53ea5852a5cdfa4079a61c17e9c27ec44ac84000bcc8672a48"
+      },
+      {
+        "frame": 84,
+        "view": "reply",
+        "camera_mm": 30.562,
+        "focus": 1.57413,
+        "sha256": "969a6019e2fbfe9500b49949499c2b406db8bd238df99aa96b80e837a9aa11ef"
+      },
+      {
+        "frame": 85,
+        "view": "reply",
+        "camera_mm": 30.566,
+        "focus": 1.57327,
+        "sha256": "81901e21ba8c69afb7186f507cf66e480f3504b2bda92658b9aff1da4bafeb86"
+      },
+      {
+        "frame": 86,
+        "view": "reply",
+        "camera_mm": 30.572,
+        "focus": 1.57231,
+        "sha256": "fd18d0ac376861444ea8d8f01c41a0cc38d9bb5705ea9d4b91fc2f6ae00fee64"
+      },
+      {
+        "frame": 87,
+        "view": "reply",
+        "camera_mm": 30.577,
+        "focus": 1.57096,
+        "sha256": "b422d0d799d9e280c2d91d4d13d3982c25e64c75e903713007f0afb9fdfcea5e"
+      },
+      {
+        "frame": 88,
+        "view": "reply",
+        "camera_mm": 30.583,
+        "focus": 1.56887,
+        "sha256": "c1ba387b9db2417e69c03d6821ccbaec972457c1412698d1281b16588c1bd97a"
+      },
+      {
+        "frame": 89,
+        "view": "reply",
+        "camera_mm": 30.59,
+        "focus": 1.56586,
+        "sha256": "1cd866b3385a3d8c9d27d1916daf4e2ab213efdc5d829f76993da70eb94598fd"
+      },
+      {
+        "frame": 90,
+        "view": "reply",
+        "camera_mm": 30.596,
+        "focus": 1.56195,
+        "sha256": "b2348b8f1627533cb7b90a5651b6ae50ac034b4346f6f0773492bf9ca941dd8a"
+      },
+      {
+        "frame": 91,
+        "view": "reply",
+        "camera_mm": 30.603,
+        "focus": 1.5574,
+        "sha256": "8a456644f6084b464500393fde2c6976e722ac022004ba6e8f667480489e0dd3"
+      },
+      {
+        "frame": 92,
+        "view": "reply",
+        "camera_mm": 30.61,
+        "focus": 1.55253,
+        "sha256": "e091b51f3deffd039bdee126c446c800553b2e4a6d05cc16f2b4218e5af1caaa"
+      },
+      {
+        "frame": 93,
+        "view": "reply",
+        "camera_mm": 30.617,
+        "focus": 1.54766,
+        "sha256": "0bceb00467f17c4a78732b57fbbb0d1eb63d8c3e6a923d9002b8c9b170f0e741"
+      },
+      {
+        "frame": 94,
+        "view": "reply",
+        "camera_mm": 30.623,
+        "focus": 1.54295,
+        "sha256": "a1ac9ff59557f9b69f616399574568ad32557ff6405ccc7e8dd411f5ccde7af4"
+      },
+      {
+        "frame": 95,
+        "view": "reply",
+        "camera_mm": 30.63,
+        "focus": 1.53843,
+        "sha256": "a7ac337ebf0a0ba5d866bace6cc327fe1e74166db7b223e054e38009ba380585"
+      },
+      {
+        "frame": 96,
+        "view": "reply",
+        "camera_mm": 30.637,
+        "focus": 1.53404,
+        "sha256": "91a9c20860a7874591e139ba876fadae9a09ab3806b3053f1e50cf999f9c24b8"
+      },
+      {
+        "frame": 97,
+        "view": "reply",
+        "camera_mm": 30.644,
+        "focus": 1.52968,
+        "sha256": "6f7fe703d8cd9794f217322c07236e2c8bca4e3d5d0e20f8d58b9a7ceddfc3e3"
+      },
+      {
+        "frame": 98,
+        "view": "reply",
+        "camera_mm": 30.65,
+        "focus": 1.52525,
+        "sha256": "7f484919e5aeac77350d2d8fd81685a9751ef031dc1810fbfcfa5379c25c4705"
+      },
+      {
+        "frame": 99,
+        "view": "reply",
+        "camera_mm": 30.657,
+        "focus": 1.52071,
+        "sha256": "4966e2604be9ae8b0ed1aac1196d7272f7037a26e8cdaf0dd3b6af6760ed4f5c"
+      },
+      {
+        "frame": 100,
+        "view": "reply",
+        "camera_mm": 30.663,
+        "focus": 1.51605,
+        "sha256": "f4e8f83aa6027fe5165e892e188b82696abc7d5e67564dc5c87dcca26ad732d1"
+      },
+      {
+        "frame": 101,
+        "view": "reply",
+        "camera_mm": 30.668,
+        "focus": 1.51133,
+        "sha256": "527ac78b2f3ae7b52d43af8d465ec9856a647804adab0aa8844fbf77aa761eba"
+      },
+      {
+        "frame": 102,
+        "view": "reply",
+        "camera_mm": 30.674,
+        "focus": 1.50665,
+        "sha256": "94bfd4eecb33a0083d8f77029838d2bd7afe676a89006271aef35577898690ec"
+      },
+      {
+        "frame": 103,
+        "view": "reply",
+        "camera_mm": 30.678,
+        "focus": 1.50215,
+        "sha256": "cde17e7ce278862fd8803176e59ec57c387479ec1367b075a09f31b9c595202d"
+      },
+      {
+        "frame": 104,
+        "view": "reply",
+        "camera_mm": 30.683,
+        "focus": 1.49797,
+        "sha256": "0a646e67ff768dc7da12b469ea5e3aa7d4c360d9a5c1e7d3897cf061efdea34c"
+      },
+      {
+        "frame": 105,
+        "view": "reply",
+        "camera_mm": 30.687,
+        "focus": 1.49425,
+        "sha256": "9fadfbb09f5ae660886590b0a612adcb137e4b90a87e140c8c7752b838bddd17"
+      },
+      {
+        "frame": 106,
+        "view": "reply",
+        "camera_mm": 30.69,
+        "focus": 1.49109,
+        "sha256": "4a4513cac981e01d9eac7707806eeeef1399bf628bbfb0f7010f7448237518dd"
+      },
+      {
+        "frame": 107,
+        "view": "release",
+        "camera_mm": 36.54,
+        "focus": 4.39083,
+        "sha256": "0ffde8325bb54927e9a4a9e057dbb9f35f9e4356e938b9c37be8b70d8d454fea"
+      },
+      {
+        "frame": 108,
+        "view": "release",
+        "camera_mm": 36.533,
+        "focus": 4.39294,
+        "sha256": "5780c0e6b471a2be2ac5e2390c74d9408518b75650c15d697d96013d148fe0aa"
+      },
+      {
+        "frame": 109,
+        "view": "release",
+        "camera_mm": 36.524,
+        "focus": 4.39531,
+        "sha256": "0df4d23bd2ec74114b22e09929e118cce88e0bf29e48c78189d1dc556da98aa6"
+      },
+      {
+        "frame": 110,
+        "view": "release",
+        "camera_mm": 36.515,
+        "focus": 4.39793,
+        "sha256": "0d1c797a6f6b85dafa5ec1b07a9db02e2f8de880be00dde171ce3dc92f549c5b"
+      },
+      {
+        "frame": 111,
+        "view": "release",
+        "camera_mm": 36.505,
+        "focus": 4.40077,
+        "sha256": "7d1afc2d1d5b72207dc1414c80469384dc648366843e610e0e3a61a9356c28fa"
+      },
+      {
+        "frame": 112,
+        "view": "release",
+        "camera_mm": 36.495,
+        "focus": 4.40383,
+        "sha256": "10141868c7ca83598609a4141f56b89354dbf01084b45e3972b789f2dfaa5ead"
+      },
+      {
+        "frame": 113,
+        "view": "release",
+        "camera_mm": 36.483,
+        "focus": 4.4071,
+        "sha256": "b7e384c863dd38cad17079be907dc2b4a62d14d32eaac2e7d2fae4daffa35216"
+      },
+      {
+        "frame": 114,
+        "view": "release",
+        "camera_mm": 36.471,
+        "focus": 4.41055,
+        "sha256": "b33768f27e93878867b30d8089dbc79cca9d703707d125955a095c57a8cdd70a"
+      },
+      {
+        "frame": 115,
+        "view": "release",
+        "camera_mm": 36.458,
+        "focus": 4.41419,
+        "sha256": "a2b6765e44dbf7c859bca2e9e1c1e2dfc27c583c8172efdfbfea8629328b8193"
+      },
+      {
+        "frame": 116,
+        "view": "release",
+        "camera_mm": 36.445,
+        "focus": 4.41798,
+        "sha256": "19028cc4a16b977fcd9f1266917ea7f96b8d04e72fdd3246e4078ed659162ea3"
+      },
+      {
+        "frame": 117,
+        "view": "release",
+        "camera_mm": 36.431,
+        "focus": 4.42193,
+        "sha256": "c3c89d3620df84c625a1f39869d9066d85090467ca8d27a821cca4ca41ef1fce"
+      },
+      {
+        "frame": 118,
+        "view": "release",
+        "camera_mm": 36.417,
+        "focus": 4.42601,
+        "sha256": "2673888b65992b84c440bbb708fd2e62228eaaa0dad6aaa5a20709d646e9b803"
+      },
+      {
+        "frame": 119,
+        "view": "release",
+        "camera_mm": 36.403,
+        "focus": 4.43022,
+        "sha256": "03a83e140e742391afdd5e15a9839a9d6ff8add33456a51d2cba3240202685b8"
+      },
+      {
+        "frame": 120,
+        "view": "release",
+        "camera_mm": 36.388,
+        "focus": 4.43453,
+        "sha256": "2441c8a76f41d4dbb7338337c73135f063a4e4dbec15acf3197d69344eb7ae72"
+      },
+      {
+        "frame": 121,
+        "view": "release",
+        "camera_mm": 36.372,
+        "focus": 4.43894,
+        "sha256": "175cdcfd1a22c9a2d36eecdd29ee4e4d2ed3c455bfdbfba17efdbaef5db7925b"
+      },
+      {
+        "frame": 122,
+        "view": "release",
+        "camera_mm": 36.357,
+        "focus": 4.44343,
+        "sha256": "a93e14b9617e97edd7185ee216d084f8420fdd04ce9e7bc853e3296155cfc96f"
+      },
+      {
+        "frame": 123,
+        "view": "release",
+        "camera_mm": 36.341,
+        "focus": 4.44799,
+        "sha256": "d0aaf754d3c21dc0dc8a9a096ed39b6df29a582c6fcb70597b154e4a370a94ae"
+      },
+      {
+        "frame": 124,
+        "view": "release",
+        "camera_mm": 36.325,
+        "focus": 4.4526,
+        "sha256": "857bb636b2c0b435923d97ffdd6f219a91ad562de47afb92aaa1e79588dd8aa6"
+      },
+      {
+        "frame": 125,
+        "view": "release",
+        "camera_mm": 36.309,
+        "focus": 4.45725,
+        "sha256": "dad53a3f9f5c2c7f9d491f3b12d24f8dd3f30f3679eed1bc9e1b09fbb3fca9ca"
+      },
+      {
+        "frame": 126,
+        "view": "release",
+        "camera_mm": 36.293,
+        "focus": 4.46193,
+        "sha256": "4da6bd58a7f8c6d0d9e8614f05acc159bfb62ceae68ee7cc41e2319307d5de48"
+      },
+      {
+        "frame": 127,
+        "view": "release",
+        "camera_mm": 36.277,
+        "focus": 4.46662,
+        "sha256": "9285a3e90466f4c4a691caff8fd7e31e6a2527bcff77f9250995c93fcfeb59fb"
+      },
+      {
+        "frame": 128,
+        "view": "release",
+        "camera_mm": 36.261,
+        "focus": 4.47131,
+        "sha256": "6475cd8e1275f25c0f09105fbf1922136281b0e7a9648b895ccf2438c563a484"
+      },
+      {
+        "frame": 129,
+        "view": "release",
+        "camera_mm": 36.245,
+        "focus": 4.47598,
+        "sha256": "495712dcb6a87d0380731c16ee2807009db313e22b1b459d52b86eb21020881d"
+      },
+      {
+        "frame": 130,
+        "view": "release",
+        "camera_mm": 36.229,
+        "focus": 4.48062,
+        "sha256": "a92a1f94041f28f568864e289d3c54b0cd63ebb3f3d23cebb3824e51f5d850f5"
+      },
+      {
+        "frame": 131,
+        "view": "release",
+        "camera_mm": 36.213,
+        "focus": 4.48522,
+        "sha256": "9f34a388b758b4fc395cf8bcf10c816870fac38323a359e3677417ea62ee26d9"
+      },
+      {
+        "frame": 132,
+        "view": "release",
+        "camera_mm": 36.198,
+        "focus": 4.48976,
+        "sha256": "a01a263792e8daef0b3237e024c60bf9fcd875658d91a72779fd09a5a1a045d8"
+      },
+      {
+        "frame": 133,
+        "view": "release",
+        "camera_mm": 36.182,
+        "focus": 4.49422,
+        "sha256": "9442741e0b78561b4522fd531ccd47d713d08521cb8be607e258f6ba392efa82"
+      },
+      {
+        "frame": 134,
+        "view": "release",
+        "camera_mm": 36.167,
+        "focus": 4.4986,
+        "sha256": "55f7a91ba7da526c4ce521d47f8c6da78d143771e8723a932c1090783cfa01dc"
+      },
+      {
+        "frame": 135,
+        "view": "release",
+        "camera_mm": 36.153,
+        "focus": 4.50287,
+        "sha256": "a07237a487cad7fcd919ddbe17384b853cf7fe6e5406bbbb1aa0abf16f4baa24"
+      },
+      {
+        "frame": 136,
+        "view": "release",
+        "camera_mm": 36.139,
+        "focus": 4.50703,
+        "sha256": "880b2c8ff61d8b2dc8ebcbd88bcc6a980bb4456eea5e38020417781db4dcd712"
+      },
+      {
+        "frame": 137,
+        "view": "release",
+        "camera_mm": 36.125,
+        "focus": 4.51106,
+        "sha256": "09a0bca19439d9779aed85df08f3bcbd369e5992ad1bf00cebfe2ee26476f9f1"
+      },
+      {
+        "frame": 138,
+        "view": "release",
+        "camera_mm": 36.112,
+        "focus": 4.51494,
+        "sha256": "bdf4d66a36f0a6abce365d88f715850fb6d9d6ac2f5eb5771b64dc5f62758769"
+      },
+      {
+        "frame": 139,
+        "view": "release",
+        "camera_mm": 36.099,
+        "focus": 4.51865,
+        "sha256": "73a4a24a474f2ad760efaacb30e1fe7457e5786fa712a072183b928ad912190d"
+      },
+      {
+        "frame": 140,
+        "view": "release",
+        "camera_mm": 36.087,
+        "focus": 4.5222,
+        "sha256": "bd716493ce1b6a1172feeff5dcf9ce5bc19643f170f8361b24ac43e9e4f7a33b"
+      },
+      {
+        "frame": 141,
+        "view": "release",
+        "camera_mm": 36.075,
+        "focus": 4.52555,
+        "sha256": "f62aded51de452adff13e8c9bb1d1056182e3c42e8d426e5a8ab78158fdddbf0"
+      },
+      {
+        "frame": 142,
+        "view": "release",
+        "camera_mm": 36.065,
+        "focus": 4.5287,
+        "sha256": "f5bdf770846b39409d88deefe7c835391c38c6cc9c146893745733b18fc3f566"
+      },
+      {
+        "frame": 143,
+        "view": "release",
+        "camera_mm": 36.055,
+        "focus": 4.53163,
+        "sha256": "d12ed52b2d6139dc2942bf14c538fc209b1f523f4adee512a409668b3874a4e6"
+      },
+      {
+        "frame": 144,
+        "view": "release",
+        "camera_mm": 36.046,
+        "focus": 4.53432,
+        "sha256": "845277088facfb91546e44ab967f2f0d3cba6a75105196df7fd8e8bf607e7a7f"
+      },
+      {
+        "frame": 145,
+        "view": "release",
+        "camera_mm": 36.037,
+        "focus": 4.53677,
+        "sha256": "d535e58c41dbf29139abad1864295a3707ba7b2b44e2f122bb813e80ca3883a8"
+      },
+      {
+        "frame": 146,
+        "view": "release",
+        "camera_mm": 36.03,
+        "focus": 4.53895,
+        "sha256": "8427f30ed02b7e696a0efbd3ff7c076e238a4b52a27968e4bd45649db4cbbfa1"
+      }
+    ]
   }
 }

@@ -8,7 +8,7 @@
 
 ## 居酒屋的六人握杯
 
-[**居酒屋原速，無字**](kanpai-izakaya-720p.mp4) · [日文與正體中文字幕](kanpai-izakaya-lyrics.mp4) · [六人持杯手特寫](kanpai-izakaya-hands.mp4) · [原速動作前後對照](kanpai-izakaya-compare.mp4) · [更新後的雙語全曲](kanpai-izakaya-mv.mp4)
+[**居酒屋原速，無字**](kanpai-izakaya-720p.mp4) · [日文與正體中文字幕](kanpai-izakaya-lyrics.mp4) · [六人持杯手特寫](kanpai-izakaya-hands.mp4) · [原速動作前後對照](kanpai-izakaya-compare.mp4) · [更新後的雙語全曲](kanpai-izakaya-mv.mp4) · [高位元率全曲](kanpai-izakaya-mv-hq.mp4) · [無聲半速特寫](kanpai-izakaya-hands-half.mp4)
 
 [![居酒屋全景，點圖看 5.84 秒的舉杯](kanpai-izakaya.jpg)](kanpai-izakaya-720p.mp4)
 

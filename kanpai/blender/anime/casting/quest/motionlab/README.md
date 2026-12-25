@@ -6,6 +6,62 @@
 
 [臉部控制與影像回推，12.16 秒](kanpai-face-readback.mp4) · [臉部測試方法](#用-gnm-量眼瞼和嘴唇)
 
+## 六人握杯的受力與肌肉變形
+
+這一版沿用第 28d 鏡的五個攝影段落。六人各自演完整段 146 格，攝影機在全景、三組雙人鏡頭、全景之間切換。畫面時間 5.84 秒，原生 1280 × 720、每秒 25 格。全曲從第 4271 格起，替換到第 4417 格之前，格號從 0 開始算。其餘 4,794 格沿用上版。
+
+[六人的逐格控制](grip-tracks.json) 同時記錄前後版本。對照基準是 [上一版持杯動作](kanpai-izakaya-720p.mp4)。每格先算肩、肘、腕和杯子，再解出讓杯子維持這條軌跡的力。拇指和四指有不同的收緊時間。掌墊配合扭矩提供支撐，抬杯和煞停時的指腹接觸面積也隨之變化。
+
+| 人物 | 持杯手 | 最大手腕偏折，舊 → 新 | 肩膀最高抬升，舊 → 新 | 掌部、前臂最大皮膚位移 |
+| --- | --- | ---: | ---: | ---: |
+| 短髮 | 右 | 7.94° → 7.26° | 16.29 → 12.83 mm | 1.58、2.03 mm |
+| 後輩 | 右 | 9.51° → 7.87° | 22.64 → 17.91 mm | 1.75、0.67 mm |
+| 馬尾 | 左 | 8.61° → 7.41° | 18.48 → 14.74 mm | 1.68、2.04 mm |
+| 店長 | 左 | 8.10° → 7.46° | 23.59 → 19.94 mm | 2.23、2.47 mm |
+| 主角 | 右 | 8.42° → 7.45° | 25.94 → 21.56 mm | 1.79、0.68 mm |
+| 前輩 | 左 | 9.52° → 8.21° | 25.50 → 20.95 mm | 2.09、1.13 mm |
+
+手腕偏折以肘到腕、腕到四個掌指關節中心的兩條軸量測。抬肩相對胸腔計算。最後一欄是指腹接觸校正前，肌肉控制帶動外露皮膚的最大位移。角色袖長不同，外露網格長度也不同。衣服底下的肌肉變形另用前臂碰撞體傳給兩層衣料。這些數據可以定位突跳，動作好不好看仍要看原速的表演。
+
+### 在 CPU 重算握杯
+
+從[環境準備](#重做這組試驗)建立 `$work/motion/28d-*.npz`、確認已用 Git LFS 取回場景、角色和 `kanpai-izakaya-mv.mp4`、`kanpai-izakaya-mv-hq.mp4`。下面接續使用同一個 shell 的 `blender_run`。在空目錄開始，留出空間給無損格圖、EXR 和編碼暫存。剪輯腳本會讀舊版影片的原有聲軌。
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+out="$work/grip"
+cache="$out/cache"
+mkdir -p "$cache" "$out/export"
+blender_run grip_stage.py prepare "$work" "$cache"
+blender_run grip_stage.py inspect "$work" "$cache" --verbose
+python3 grip_audit.py "$work" "$cache" "$out/geometry.json" "$out/tracks.json"
+KANPAI_TAKE="$work" KANPAI_GRIP_CACHE="$cache" python3 -m unittest test_grip
+
+# 先看手臂，可以在攝影前完成
+blender_run grip_capture.py "$work" "$cache" "$out/arms"
+python3 grip_inspector.py "$work" "$cache" "$out/arms" "$out/skin.html"
+
+# 六人同場。需要試拍時可先加 --frames 12 52 67 90 114 146
+blender_run grip_stage.py stage "$work" "$cache" "$out/stage" \
+  --samples 48 --passes 10 --width 1280 --shutter 126 --jobs 3
+python3 grip_audit.py "$work" "$cache" "$out/geometry.json" "$out/tracks.json" \
+  --photography "$out/stage"
+python3 grip_edit.py "$out/stage" "$out/export"
+
+# 同一份動畫的六段手部側拍
+blender_run grip_stage.py hands "$work" "$cache" "$out/hands" \
+  --samples 28 --passes 10 --width 1280 --shutter 126
+python3 grip_edit.py "$out/stage" "$out/export" --hands "$out/hands"
+python3 grip_compare.py "$out/tracks.json" "$out/export/kanpai-grip-hands.mp4" \
+  "$out/export/kanpai-grip-compare.mp4"
+python3 grip_inspector.py "$work" "$cache" "$out/arms" "$out/export/kanpai-grip-review.zip" \
+  --stage "$out/stage" --hands "$out/hands"
+```
+
+[握杯流程](grip_stage.py)可從中斷處繼續。已完成的 PNG 必須和同名 JSON 內的影像雜湊、鏡位、取樣與程式完全相符。換腳本、杯把或手指綁定，請另建輸出目錄並重算。若用單人測試，可在 `prepare`、`inspect`、`hands` 加 `--cast Pony`，整段的檢查和同場攝影需要六人的資料。
+
+[逐格檢查](grip_exposure.py)在每格的前 0.175 格、中心和後 0.175 格評估杯把、指甲、拇指、袖口和衣層。[數值報告](grip-geometry.json)另列胸腔相對運動、手臂截面、眼睛、杯間距與實際渲染設定。取樣能抓到這些時間點的碰撞，時間點之間仍可能有短暫相交。肌肉採理想化收縮模型，握力屬動畫估值，均未做人體量測。
+
 ## 居酒屋的六人握杯
 
 [**居酒屋原速，無字**](kanpai-izakaya-720p.mp4) · [日文與正體中文字幕](kanpai-izakaya-lyrics.mp4) · [六人持杯手特寫](kanpai-izakaya-hands.mp4) · [原速動作前後對照](kanpai-izakaya-compare.mp4) · [更新後的雙語全曲](kanpai-izakaya-mv.mp4) · [高位元率全曲](kanpai-izakaya-mv-hq.mp4) · [無聲半速特寫](kanpai-izakaya-hands-half.mp4)

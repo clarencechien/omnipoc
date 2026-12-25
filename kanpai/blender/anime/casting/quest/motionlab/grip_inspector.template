@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>乾杯クエスト ｜ 握杯動作檢視</title>
+<style>
+:root{color-scheme:light;--paper:#f7f3eb;--panel:#fffdf8;--ink:#202b30;--dim:#625e56;--line:#ded6c8;--orange:#b44622;--teal:#096d69;--accent:#f39b61;--well:#132531;--tint:#f0e9dc}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 system-ui,"PingFang TC","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1250px;margin:auto;padding:clamp(14px,3.4vw,48px)}
+header,nav,.heading,.flex,.toolbar,.controls,.list button,.detail,.sub,.legend{display:flex;align-items:center;gap:10px}
+nav,.controls,header,.legend{flex-wrap:wrap}header,.heading,.detail,.sub{justify-content:space-between}
+header{margin-bottom:22px;align-items:flex-end}
+p,h1,h2,h3{margin:0}h1{font-family:"Noto Serif CJK TC","Songti TC",serif;letter-spacing:.04em;font-size:clamp(24px,3.5vw,38px);font-weight:700;line-height:1.3}
+h2{font-size:18px}h3{font-size:15px}small,.hint,.legend,.sub,footer{font-size:13px;color:var(--dim)}
+.brand{font-size:12px;color:var(--orange);letter-spacing:.19em;margin-bottom:4px;font-weight:700}
+button,input{font:inherit;color:inherit;accent-color:var(--teal)}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:8px;min-height:38px;letter-spacing:.01em;padding:6px 13px;font-weight:600;white-space:nowrap}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #df9034;outline-offset:3px}
+button[aria-pressed=true],button.main{color:var(--panel);background:var(--ink);border-color:var(--ink)}
+button:hover{border-color:var(--teal)}button:disabled{opacity:.52;cursor:wait}
+nav{gap:6px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,31%);gap:20px;align-items:start}
+section,aside{min-width:0}
+.view{isolation:isolate;position:relative;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 54% 33%,#36505a,#0f1d27 86%);aspect-ratio:1.62;color:#fff}
+#scene,#photo{display:block;width:100%;height:100%;touch-action:none;cursor:grab;object-fit:contain}
+#scene:active{cursor:grabbing}
+#photo{background:#121b20;cursor:default}
+#status,#error{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);max-width:85%;background:#132531e6;border-radius:12px;padding:13px 20px}
+#status{white-space:nowrap}
+.overlay{display:flex;justify-content:space-between;gap:10px;pointer-events:none;position:absolute;top:14px;left:15px;right:15px;font-size:13px;font-weight:600}
+.overlay span{border-radius:5px;background:#0d1922bb;padding:4px 8px}
+#keys{gap:5px;margin-bottom:11px}
+#keys button{border:0;min-height:36px;font-weight:500;padding:5px 12px}
+#keys button:not([aria-pressed=true]){background:transparent}
+#keys button:not([aria-pressed=true]):hover{background:var(--tint)}
+#keys button[aria-pressed=true]{background:var(--teal);color:#fff}
+.toolbar{margin:10px 0;justify-content:space-between;min-height:32px;flex-wrap:wrap}
+.toolbar label{font-size:14px;display:flex;align-items:center;gap:6px}
+.toolbar input{width:17px;height:17px;margin:0}.toolbar button{padding:3px 10px;min-height:31px;font-size:14px}
+.legend{gap:16px;min-height:24px}
+i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--c)}
+.scrub{margin-top:13px;padding:15px 17px 17px;border-radius:15px;background:var(--panel)}
+#timeline{width:100%;display:block;margin:10px 0 13px}
+#play{min-width:80px}#time{font-weight:650}
+.controls button{font-size:14px}.controls{gap:7px}
+#rate{margin-left:auto}
+.panel{padding:17px 18px;background:var(--panel);border-radius:15px}
+.sub{margin-top:4px}
+.list{margin:9px 0 8px}
+.list .row,.list .fields{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 54px 64px;text-align:right;gap:9px;align-items:center}
+.fields{font-size:12px;color:var(--dim);padding:3px 7px 5px}
+.list button{color:var(--ink);font-size:14px;text-align:left;font-weight:500;background:transparent;border:0;border-radius:5px;padding:6px 7px;min-height:42px;line-height:1.2}
+.list button[aria-pressed=true]{box-shadow:inset 3px 0 var(--orange);background:var(--tint)}
+.list button:hover{background:var(--tint)}
+.list .part,.list .fields span:first-child{text-align:left;min-width:0}
+.list strong{display:block;font-weight:600}.meter{display:block;height:4px;margin-top:5px;background:var(--tint)}
+.meter span{display:block;height:100%;background:var(--teal);border-radius:2px}
+.detail{padding:6px 0;font-size:14px;white-space:nowrap}
+.detail b{font-size:17px;letter-spacing:.01em}.detail small{margin-left:5px}
+hr{border:none;border-top:1px solid var(--line);margin:14px 0}
+#facts{min-height:22px}
+summary{cursor:pointer;font-size:14px;font-weight:600}details p{margin-top:8px;max-width:83ch}
+footer{padding:19px 0}
+[hidden]{display:none!important}
+@media(max-width:880px){.layout{grid-template-columns:1fr}.panel{padding:15px}.list{display:grid;grid-template-columns:1fr 1fr;column-gap:15px}.list .fields{grid-column:1/-1}.list .row{grid-template-columns:minmax(0,1fr) 53px 61px}}
+@media(max-width:575px){.list{display:block}.brand{letter-spacing:.115em}.view{aspect-ratio:1.25}.view.film{aspect-ratio:16/9}header{margin-bottom:14px}nav{width:100%}#players{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+#players button{padding:4px 2px;font-size:14px}#keys button{padding:5px 9px;font-size:14px}#keys{gap:3px}
+.overlay{left:8px;right:8px;top:8px;font-size:12px}
+.controls{gap:5px}.controls button{padding:6px 10px}#rate{margin-left:0}
+.scrub{padding:13px}.toolbar{gap:8px}.toolbar .hint{width:100%;order:3}.toolbar .flex{gap:8px}.legend{gap:10px}
+#step{-webkit-appearance:auto}.layout{gap:12px}}
+@media(max-width:365px){#players{grid-template-columns:repeat(3,1fr)}.overlay{font-size:11px}.list .row,.list .fields{grid-template-columns:minmax(0,1fr) 48px 56px}.overlay span{padding:3px 5px}}
+@media(pointer:coarse){button,#keys button,.toolbar button,.list button,.toolbar label{min-height:44px}input[type=range]{min-height:34px}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0e1921;--panel:#17242d;--ink:#fbf0d9;--dim:#c6bfaf;--line:#45505b;--teal:#74d8c8;--orange:#ffac76;--tint:#2a3a45}
+#keys button[aria-pressed=true]{color:#112225}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><p class="brand">乾杯クエスト　/　28D</p><h1>舉杯的瞬間</h1></div>
+<nav id="players" aria-label="角色"></nav>
+</header>
+<div class="layout">
+<section aria-label="動作檢視">
+<nav id="keys" aria-label="視角"></nav>
+<div class="view" id="viewport">
+<canvas id="scene" width="1000" height="630" aria-label="握杯手部。拖曳旋轉，可切換掌心和手背。"></canvas>
+<img id="photo" hidden alt="這一格的實際算圖">
+<div class="overlay" id="caption"><span id="subject"></span><span id="angle"></span></div>
+<div id="status" role="status">載入手部網格…</div><div id="error" role="alert" hidden></div>
+</div>
+<div class="toolbar" id="tools">
+<label><input id="glass" type="checkbox" checked>杯把</label>
+<span id="gesture" class="hint">拖曳旋轉，點各部位看接觸面</span>
+<div class="flex"><button id="out" aria-label="縮小">−</button><button id="home">還原</button><button id="in" aria-label="放大">＋</button></div>
+</div>
+<div id="legend" class="legend"></div>
+<div class="scrub">
+<div class="heading"><span id="time"></span><small id="phase"></small></div>
+<input type="range" min="1" max="146" step="1" id="timeline" aria-label="居酒屋格號">
+<div class="controls">
+<button class="main" id="play">播放</button>
+<button id="prev" aria-label="上一格">上一格</button><button id="next" aria-label="下一格">下一格</button>
+<button id="accent">重拍</button><button id="rate" aria-pressed="false">半速</button>
+</div>
+</div>
+</section>
+<aside class="panel">
+<div class="heading"><h2>握力分布</h2><small>模擬估值</small></div>
+<div class="list" id="contact"><div class="fields"><span>接觸部位</span><span>力 N</span><span>面積 mm²</span></div></div>
+<p class="hint" id="facts">點部位單看指腹或掌墊，重按看整手。</p>
+<hr>
+<h3>骨架與皮膚</h3>
+<div class="detail"><span>手腕偏折</span><span><b id="wrist"></b><small id="was"></small></span></div>
+<div class="detail"><span>肩膀上抬</span><b id="rise"></b></div>
+<div class="detail"><span>手掌變形</span><b id="palm"></b></div>
+<div class="detail"><span>前臂變形</span><b id="arm"></b></div>
+</aside>
+</div>
+<footer><details><summary>這些數字怎麼看</summary>
+<p>動作取自六位角色握杯側的實際皮膚網格，每秒 25 格。為了看清手指，畫面固定杯把座標，省略袖口、指甲片和杯身。長袖下方沒有外露皮膚的部分也會截掉。視角轉動只改變觀看位置。</p>
+<p>力是指腹與掌墊在杯把法線方向的估計值。面積依皮膚三角面與杯把的距離加權估算，超過 0.52 mm 不計。各部位朝向不同，力值不能直接相加當作杯重。這裡沒有使用真人握力感測器。</p>
+<p>手腕偏折是前臂中線與腕部到四個指根中心線的夾角。肩膀的抬升量相對胸腔量測，負值表示下沉。手掌和前臂是當格肌肉帶動皮膚的最大位移，另計杯把接觸時的壓縮。形變著色包含兩者，依原表面的法線方向標示起伏。</p>
+<p>形變著色以 ±1.5 mm 為飽和值。右側力值橫條共用刻度，七個部位只涵蓋握杯手。鍵盤的左右鍵可逐格移動，空白鍵播放或暫停。沒有網路連線也可以使用。</p>
+</details></footer>
+</main>
+<script type="application/json" id="capture">%CAPTURE%</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const payload=JSON.parse($("capture").textContent);
+$("capture").remove();
+const {cast}=payload, names=["虎口側掌墊","小指側掌墊","拇指","食指","中指","無名指","小指"];
+const views={front:"握杯",back:"手背",palm:"掌心",forearm:"前臂",relief:"形變"};
+if(payload.stage.length) views.stage="正片";
+if(cast.Bob.photos) views.photos="側拍";
+const canvas=$("scene"),ctx=canvas.getContext("2d",{willReadFrequently:true});
+let actor,who,geometry,which="front",selected=-1,current=1,ticket=0;
+let playing=false,slow=false,clock=0,start=0,paint=0,playback=0;
+let yaw=0,pitch=0,zoom=1,origin=[0,0,0],frameSize=240;
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+function nav(host,labels,callback){
+  for(const [key,label] of Object.entries(labels)){
+    const button=document.createElement("button");
+    button.textContent=label;button.dataset.key=key;button.type="button";
+    button.onclick=()=>callback(key);$(host).append(button);
+  }
+}
+function mark(host,key){
+  for(const b of $(host).querySelectorAll("button"))
+    b.setAttribute("aria-pressed",String(b.dataset.key===key));
+}
+async function unpack(info){
+  if(!globalThis.DecompressionStream) throw Error("請使用支援離線解壓縮的新版瀏覽器。");
+  const m=info.meta;
+  const source=atob(info.payload),compressed=new Uint8Array(source.length);
+  for(let k=0;k<source.length;k++)compressed[k]=source.charCodeAt(k);
+  const buffer=await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer();
+  let cursor=0;
+  function take(type,count){
+    const part=new type(buffer,cursor,count);
+    cursor=(cursor+part.byteLength+3)&~3;
+    return part;
+  }
+  const n=m.vertex_count,v=n*4,base=take(Float32Array,v);
+  const skin=take(Uint16Array,3*m.face_count),group=take(Uint8Array,n);
+  const bar=take(Float32Array,3*m.handle_count),handle=take(Uint16Array,3*m.handle_faces);
+  const delta=take(Int16Array,v*(m.frames-1)),poses=new Float32Array(v*m.frames);
+  if(cursor!==m.bytes||cursor!==buffer.byteLength)throw Error("網格資料不完整。");
+  poses.set(base);
+  const shift=new Int32Array(v);
+  for(let i=0,ix=0;i<delta.length;i++){
+    shift[ix]+=delta[i];poses[i+v]=base[ix]+shift[ix]/m.scale;
+    if(++ix===v)ix=0;
+  }
+  return {n,v,poses,skin,group,bar,handle,r:m.radius,points:new Float32Array(6*Math.max(n,m.handle_count)),
+          normals:new Float32Array(3*Math.max(n,m.handle_count))};
+}
+
+// Orthographic CPU rasterizer in handle space. The signed displacement
+// is a per-point Blender attribute, not a distance from the first pose.
+let bitmap=null,depth=null;
+function drawMesh(vertices,faces,off,stride,glass){
+  const {points:p,normals:n,group,r:radius}=geometry;
+  const count=glass?vertices.length/3:geometry.n;
+  const w=canvas.width,h=canvas.height,pixels=bitmap.data;
+  const ca=Math.cos(yaw),sa=Math.sin(yaw),ce=Math.cos(pitch),se=Math.sin(pitch);
+  const scale=h/frameSize*zoom;
+  const solo=selected>=0&&!glass,hotspots=!glass&&which!=="relief"&&!$("glass").checked;
+  n.fill(0);
+  for(let f=0;f<faces.length;f+=3){
+    const a=off+faces[f]*stride,b=off+faces[f+1]*stride,c=off+faces[f+2]*stride;
+    const ux=vertices[b]-vertices[a],uy=vertices[b+1]-vertices[a+1],uz=vertices[b+2]-vertices[a+2];
+    const vx=vertices[c]-vertices[a],vy=vertices[c+1]-vertices[a+1],vz=vertices[c+2]-vertices[a+2];
+    const x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;
+    for(let k=f;k<f+3;k++){
+      const i=faces[k]*3;
+      n[i]+=x;n[i+1]+=y;n[i+2]+=z;
+    }
+  }
+  for(let i=0;i<count;i++){
+    const ix=off+i*stride,m=i*3,j=i*6;
+    const x=vertices[ix]-origin[0],y=vertices[ix+1]-origin[1],z=vertices[ix+2]-origin[2];
+    const f=x*ca+y*sa;
+    p[j]=(y*ca-x*sa)*scale+w*.5;
+    p[j+1]=(f*se-z*ce)*scale+h*.53;
+    p[j+2]=f*ce+z*se;
+    const inv=1/Math.max(1e-7,Math.sqrt(n[m]*n[m]+n[m+1]*n[m+1]+n[m+2]*n[m+2]));
+    const axis=n[m]*ca+n[m+1]*sa;
+    const nx=(n[m+1]*ca-n[m]*sa)*inv,ny=(n[m+2]*ce-axis*se)*inv;
+    const nz=(axis*ce+n[m+2]*se)*inv;
+    const fill=Math.max(0,.8*nx+.56*ny-.21*nz);
+    const key=Math.max(0,-.50*nx+.61*ny+.61*nz);
+    const light=.39+.62*key+.1*ny+.2*fill;
+    const edge=Math.pow(Math.max(0,1-Math.abs(nz)),3);
+    const spec=Math.pow(Math.max(0,-.28*nx+.34*ny+.896*nz),glass?38:21)*(glass?186:29);
+    let red=224,green=150,blue=105;
+    if(glass){
+      red=80;green=171;blue=185;
+    }else if(which==="relief"){
+      const d=clamp(vertices[ix+3]/1.5,-1,1),amount=Math.sqrt(Math.abs(d));
+      red=201+amount*(d>0?54:-153);
+      green=195+amount*(d>0?-104:-41);
+      blue=181+amount*(d>0?-143:69);
+    }
+    const rim=edge*(glass?117:44);
+    p[j+3]=red*light+spec+.63*rim;
+    p[j+4]=green*light+spec+rim;
+    p[j+5]=blue*light+spec+1.35*rim+12*fill;
+  }
+  for(let f=0;f<faces.length;f+=3){
+    const i=faces[f],j=faces[f+1],k=faces[f+2];
+    if(solo&&group[i]!==selected&&group[j]!==selected&&group[k]!==selected)continue;
+    const a=i*6,b=j*6,c=k*6;
+    const ax=p[a],ay=p[a+1],bx=p[b],by=p[b+1],cx=p[c],cy=p[c+1];
+    const l=Math.max(0,Math.ceil(Math.min(ax,bx,cx))),r=Math.min(w-1,Math.floor(Math.max(ax,bx,cx)));
+    const top=Math.max(0,Math.ceil(Math.min(ay,by,cy))),bot=Math.min(h-1,Math.floor(Math.max(ay,by,cy)));
+    if(l>r||top>bot)continue;
+    const ux=bx-ax,uy=by-ay,vx=cx-ax,vy=cy-ay;
+    const det=ux*vy-uy*vx;
+    if(Math.abs(det)<1e-7)continue;
+    const du=vy/det,dv=-uy/det;
+    const ia=off+i*stride,ib=off+j*stride,ic=off+k*stride;
+    for(let y=top;y<=bot;y++){
+      let u=(l-ax)*du-(y-ay)*vx/det,v=(l-ax)*dv+(y-ay)*ux/det;
+      for(let x=l,index=y*w+l;x<=r;x++,index++,u+=du,v+=dv){
+        if(u<-.00001||v<-.00001||u+v>1.00001)continue;
+        const t=1-u-v;
+        const z=t*p[a+2]+u*p[b+2]+v*p[c+2];
+        if(z<=depth[index])continue;
+        depth[index]=z;
+        const px=index*4;
+        pixels[px]=t*p[a+3]+u*p[b+3]+v*p[c+3];
+        pixels[px+1]=t*p[a+4]+u*p[b+4]+v*p[c+4];
+        pixels[px+2]=t*p[a+5]+u*p[b+5]+v*p[c+5];
+        // Recompute distance on the curved contact band at each sample.
+        // Linear interpolation of the distances misses chord interiors.
+        if(hotspots){
+          const sx=vertices[ia]*t+vertices[ib]*u+vertices[ic]*v;
+          const sy=vertices[ia+1]*t+vertices[ib+1]*u+vertices[ic+1]*v;
+          const gap=Math.sqrt(sx*sx+sy*sy)-radius;
+          if(gap<.52){
+            const s=clamp((.52-gap)/.37,0,1);
+            const h=s*s*(3-2*s);
+            pixels[px]=pixels[px]*(1-h)+255*h;
+            pixels[px+1]=pixels[px+1]*(1-h)+225*h;
+            pixels[px+2]=pixels[px+2]*(1-h)+53*h;
+          }
+        }
+        pixels[px+3]=255;
+      }
+    }
+  }
+}
+function picture(){return which==="stage"||which==="photos"}
+function draw(){
+  if(!geometry||picture())return;
+  const box=canvas.getBoundingClientRect();
+  if(!box.width||!box.height)return;
+  const factor=playing||drag?1:Math.max(1.7,window.devicePixelRatio||1);
+  const width=Math.round(Math.min(playing||drag?814:1472,box.width*factor));
+  const height=Math.round(width*box.height/box.width);
+  if(!bitmap||canvas.width!==width||canvas.height!==height){
+    canvas.width=width;canvas.height=height;
+    bitmap=ctx.createImageData(width,height);
+    depth=new Float32Array(width*height);
+  }
+  bitmap.data.fill(0);depth.fill(-Infinity);
+  const g=geometry;
+  drawMesh(g.poses,g.skin,(current-1)*g.v,4,false);
+  if($("glass").checked)drawMesh(g.bar,g.handle,0,3,true);
+  ctx.putImageData(bitmap,0,0);
+}
+function queueDraw(){
+  if(!paint)paint=requestAnimationFrame(()=>{paint=0;draw()});
+}
+
+const scaleN=10*Math.ceil(Math.max(...Object.values(cast).flatMap(a=>a.normal_N.flat()))/10);
+const rows=names.map((name,i)=>{
+  const b=document.createElement("button");
+  b.type="button";b.className="row";
+  b.innerHTML='<span class="part"><strong>'+name+'</strong><span class="meter"><span></span></span></span><span></span><span></span>';
+  b.onclick=()=>{selected=selected===i?-1:i;switchMode(picture()?"front":which,true)};
+  $("contact").append(b);return b;
+});
+function camera(){
+  const s=actor.side===".R"?1:-1;
+  zoom=1;
+  yaw=s===1?.40:Math.PI-.40;
+  pitch=.29;origin=[-10*s,32,-5];frameSize=actor.meta.radius*15.7;
+  if(which==="back"){
+    yaw=s===1?Math.PI+.25:-.25;pitch=.38;
+  }else if(which==="palm"){
+    yaw=s===1?-.17:Math.PI+.17;pitch=-.17;origin=[0,8,0];frameSize=actor.meta.radius*11;
+  }else if(which==="forearm"){
+    yaw=s===1?.23:Math.PI-.23;pitch=.51;
+    const armEnd=who==="Host"?394:who==="Pony"||who==="Bob"?255:175;
+    origin=[-48*s,armEnd*.42,who==="Host"?22:0];
+    frameSize=Math.max(actor.meta.radius*14,(armEnd+103)*.72);
+  }
+  if(selected>=0){
+    origin=actor.post_mm[current-1][selected];
+    yaw=Math.atan2(-origin[1],-origin[0]);
+    pitch=selected<2?.18:-.18;
+    frameSize=actor.meta.radius*(selected<2?9:5.6);
+  }
+}
+function legend(){
+  let entries;
+  if(picture())entries=[[null,which==="stage"?"全景與雙人鏡頭 · 146 格":"單人側拍 · 45 格"],[null,"預覽 832 × 468"]];
+  else if(which==="relief")entries=[["#469ce6","內凹 −1.5 mm"],["#b2a694","原表面"],["#ee642b","隆起 +1.5 mm"]];
+  else if($("glass").checked)entries=[["#cd8456","變形後的皮膚"],["#419ca7","杯把"]];
+  else entries=[["#cd8456","皮膚"],["#edc72d","距杯把 0.52 mm 內的接觸區"]];
+  $("legend").innerHTML=entries.map(([c,label])=>'<span>'+(c?'<i style="--c:'+c+'"></i>':'')+label+'</span>').join("");
+}
+function refresh(){
+  const i=current-1,now=actor.current[i],old=actor.previous[i],mm=actor.skin_mm[i];
+  const start=Number($("timeline").min),end=Number($("timeline").max);
+  $("timeline").value=current;
+  $("prev").disabled=current<=start;
+  $("next").disabled=current>=end;
+  $("time").textContent="第 "+String(current).padStart(3,"0")+" 格　"+(i/25).toFixed(2)+" 秒";
+  const offset=current-actor.accent;
+  $("phase").textContent=offset===0?"舉杯重拍":(offset<0?"重拍前 ":"重拍後 ")+Math.abs(offset)+" 格";
+  $("wrist").textContent=now[0].toFixed(2)+"°";
+  $("was").textContent="舊 "+old[0].toFixed(2)+"°";
+  $("rise").textContent=now[2].toFixed(1)+" mm";
+  $("palm").textContent=mm[2].toFixed(2)+" mm";
+  $("arm").textContent=mm[0].toFixed(2)+" mm";
+  rows.forEach((b,k)=>{
+    const n=actor.normal_N[i][k],area=actor.area_mm2[i][k];
+    b.setAttribute("aria-pressed",String(k===selected));
+    b.children[1].textContent=n.toFixed(1);
+    b.children[2].textContent=area.toFixed(1);
+    b.querySelector(".meter span").style.width=(100*n/scaleN)+"%";
+  });
+  if(picture()){
+    const img=which==="stage"?payload.stage[i]:actor.photos[current-start];
+    $("photo").src="data:image/webp;base64,"+img;
+    $("photo").alt=(which==="stage"?"正片":actor.title+"側拍")+"第 "+current+" 格";
+  }else{
+    $("subject").textContent=actor.title+" · "+(actor.side===".R"?"右手":"左手");
+    $("angle").textContent=selected<0?views[which]:names[selected]+"切面";
+    queueDraw();
+  }
+}
+function setFrame(frame){
+  current=clamp(frame,Number($("timeline").min),Number($("timeline").max));
+  refresh();
+}
+function stop(){
+  cancelAnimationFrame(playback);playing=false;$("play").textContent="播放";queueDraw();
+}
+function switchMode(mode,inspect=false){
+  stop();which=mode;
+  if(!inspect)selected=-1;
+  mark("keys",mode);
+  $("timeline").min=mode==="photos"?actor.side_first:1;
+  $("timeline").max=mode==="photos"?actor.side_first+actor.photos.length-1:payload.frames;
+  if(mode==="photos"&&(current<Number($("timeline").min)||current>Number($("timeline").max)))current=actor.accent;
+  $("photo").hidden=!picture();
+  $("tools").hidden=canvas.hidden=$("caption").hidden=picture();
+  $("glass").checked=selected<0&&mode!=="palm"&&mode!=="relief";
+  $("facts").textContent=selected<0?"點部位單看指腹或掌墊，重按看整手。":"顯示"+names[selected]+"附近的皮膚，重按看整手。";
+  camera();legend();refresh();
+}
+async function pick(name){
+  stop();
+  const token=++ticket;
+  who=name;actor=cast[name];current=actor.accent;
+  geometry=null;$("error").hidden=true;
+  $("status").hidden=picture();
+  mark("players",name);switchMode(which);
+  try{
+    const result=await unpack(actor);
+    if(token!==ticket)return;
+    geometry=result;$("status").hidden=true;queueDraw();
+  }catch(err){
+    if(token!==ticket)return;
+    $("status").hidden=true;$("error").hidden=false;$("error").textContent=err.message;
+  }
+}
+function tick(time){
+  if(!playing)return;
+  const lo=Number($("timeline").min),hi=Number($("timeline").max);
+  const step=Math.max(0,Math.floor((time-clock)*payload.fps/(slow?2000:1000)));
+  const next=lo+(start-lo+step)%(hi-lo+1);
+  if(next!==current)setFrame(next);
+  playback=requestAnimationFrame(tick);
+}
+function toggle(){
+  if(playing){stop();return}
+  playing=true;clock=performance.now();start=current;
+  $("play").textContent="暫停";playback=requestAnimationFrame(tick);
+}
+let drag=null;
+canvas.onpointerdown=e=>{
+  canvas.setPointerCapture(e.pointerId);
+  drag={x:e.clientX,y:e.clientY,yaw,pitch,id:e.pointerId};
+};
+canvas.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  yaw=drag.yaw-(e.clientX-drag.x)*4.5/canvas.clientWidth;
+  pitch=clamp(drag.pitch+(e.clientY-drag.y)*3.5/canvas.clientHeight,-1.55,1.55);
+  queueDraw();
+};
+canvas.onlostpointercapture=()=>{drag=null;queueDraw()};
+function magnify(factor){zoom=clamp(zoom*factor,.48,4.5);queueDraw()}
+canvas.addEventListener("wheel",e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.001))},{passive:false});
+$("in").onclick=()=>magnify(1.25);$("out").onclick=()=>magnify(.8);
+$("home").onclick=()=>{camera();queueDraw()};
+$("glass").oninput=()=>{legend();queueDraw()};
+$("timeline").oninput=e=>{stop();setFrame(e.target.valueAsNumber)};
+$("prev").onclick=()=>{stop();setFrame(current-1)};
+$("next").onclick=()=>{stop();setFrame(current+1)};
+$("accent").onclick=()=>{stop();setFrame(actor.accent)};
+$("rate").onclick=()=>{
+  slow=!slow;clock=performance.now();start=current;
+  $("rate").setAttribute("aria-pressed",String(slow));
+};
+$("play").onclick=toggle;
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==="INPUT")return;
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+    e.preventDefault();stop();setFrame(current+(e.key==="ArrowLeft"?-1:1));
+  }else if(e.code==="Space"&&!e.target.matches("button,summary")){
+    e.preventDefault();toggle();
+  }
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+new ResizeObserver(queueDraw).observe($("viewport"));
+nav("players",Object.fromEntries(Object.entries(cast).map(([k,v])=>[k,v.title])),pick);
+nav("keys",views,switchMode);
+pick("Pony");
+</script>
+</body>
+</html>

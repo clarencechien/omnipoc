@@ -1,5 +1,7 @@
 # 乾杯クエスト｜從一隻手到六位角色的 3D 動畫製作指南
 
+[**握杯的受力與肌肉變形**](#從舉杯的重量修手指和前臂) · [六人數值與 CPU 重建方式](kanpai/blender/anime/casting/quest/motionlab/README.md#六人握杯的受力與肌肉變形)
+
 [**居酒屋握杯時的手腕**](#居酒屋握杯時的手腕) · [**居酒屋更新版全曲，日文與正體中文**](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-mv.mp4) · [5.84 秒舉杯](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-lyrics.mp4) · [六人手部特寫](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-hands.mp4) · [動作前後並排](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-compare.mp4) · [離線逐格檢視器 ZIP](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-review.zip) · [手腕前後對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-wrist.jpg) · [CPU 重建](kanpai/blender/anime/casting/quest/motionlab/README.md#居酒屋的六人握杯)
 
 [**六人舉杯與臉型校正**](#六人舉杯與臉型校正) · [9.12 秒動作試片](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast.mp4) · [舉杯前後對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-compare.jpg) · [居酒屋全景與三組雙人鏡](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-location.jpg) · [六人設定與棚拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-character-cast.jpg) · [離線骨架](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-rig.html)
@@ -336,6 +338,27 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 - **SimReady Materials**　[官方說明](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/blob/v0.2.0/README.md#license)明列材質和貼圖使用 [MIT-0](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/blob/v0.2.0/LICENSE.md)，可商用、改作、散布且無強制署名。保留來源和版本方便重製。
 
 發行前另查角色、真人表演、歌詞、作詞作曲、錄音和歌聲的授權範圍。散布渲染影片、提供可編輯角色包、將模型權重包進產品，三者要分別評估。
+
+## 從舉杯的重量修手指和前臂
+
+這次只重拍居酒屋第 28d 鏡。上一次先校正了杯把和手腕的位置。抬杯到最高點，即使杯把沒有滑動，整隻手仍容易像一塊硬塑膠。這次把注意力放在三件事上，分別是誰先出力、掌墊怎麼承重，以及放慢動作時肌肉如何鬆開。
+
+### 在自己的角色上重做
+
+1. **先定杯重和支點。** 在手把中段放局部座標，以公尺記下杯心與把手的偏距。從[杯子負載](kanpai/blender/anime/casting/quest/motionlab/grip_load.py)調整空杯質量、液面與半徑。這組卡通杯特別大，裝滿後等效質量約 1.66 至 1.88 公斤。換成咖啡杯時，半徑、重量、重心和手指間距都要重算。
+2. **讓肩膀提前，手肘留出弧線。** [骨架演出](kanpai/blender/anime/casting/quest/motionlab/grip_motion.py)先讀舊版的杯速、加速度與傾斜量。每個人的鎖骨提早約 2 至 5 格，肘部和手掌依次跟上。用雙節 IK 保持上臂、前臂長度，前臂分攤旋轉。從側面量肘、腕和四指根的連線，另查腕部截面的旋轉。只盯手腕骨的局部角度會漏掉手背線條。
+3. **解五指和兩塊掌墊。** 用新軌跡求玻璃杯和液體的合力與力矩。將它分配到七個接觸區，每區有法向、繞把手方向與上下方向三個分量。限制法向力為正，切向力落在摩擦錐內，這版摩擦係數設為 0.62。拇指對握，食指和中指控制杯頭，小指側掌墊抵住杯身外伸帶來的轉矩。每個人會有不同的握法，同一條杯子軌跡也可能有多組合理的受力。
+4. **讓接觸面反過來影響握力。** [指腹求解](kanpai/blender/anime/casting/quest/motionlab/grip_contact.py)在每片三角面取七點估計貼合面積。距杯把 0.15 mm 內算完整貼合，到 0.52 mm 平滑淡出。皮膚壓扁後，支點也會移動。[網格烘焙](kanpai/blender/anime/casting/quest/motionlab/grip_tissue.py)用新支點回算受力，交替更新到差值低於 0.035 N，再檢查指縫和三角面的邊緣。若拇指和食指相交，直接修改接觸和對握位置，不能只把整手外移。
+5. **把用力和鬆開傳到前臂。** [肌肉變形](kanpai/blender/anime/casting/quest/motionlab/grip_muscles.py)用屈肌群、伸肌群、肱橈肌與旋前肌四個控制區。每個肌腹以橢球近似，收短為原長的 `λ` 時，兩個橫向半徑乘上 `1 / √λ`。這樣可保住該橢球的體積。另做掌根兩側、掌指關節、手背肌腱和腕部皮膚的變形。長袖下方用相同收縮量逐段更新碰撞體，再解內襯、外衣。這套方法不含人體組織的有限元素分析。
+6. **最後在實際光線下看指節。** 先看輪廓，再看彎曲處的皮膚。這次暖色主光會抹平小於一條網格邊長的皺褶。[指節材質](kanpai/blender/anime/casting/quest/motionlab/grip_detail.py)依角色綁定姿勢建立手背座標，在關節兩側放短弧線，並用當格形變調節起伏與色澤。換膚色與光源要重新試拍，避免環形皺紋讓手指像拼裝零件。
+
+### 怎麼驗證
+
+[重建命令與六人數值表](kanpai/blender/anime/casting/quest/motionlab/README.md#六人握杯的受力與肌肉變形) · [逐格資料](kanpai/blender/anime/casting/quest/motionlab/grip-tracks.json) · [檢查報告](kanpai/blender/anime/casting/quest/motionlab/grip-geometry.json)
+
+- **看動作。** 先看手指收緊、杯口減速、肩膀落回去三個時刻。六人最高手腕偏折從 9.52° 降至 8.21°，最大殘餘扭轉從 8.87° 降至 6.59°，肩膀最大抬升從 25.94 降至 21.56 mm。保留每人的差別。這些數字是這一鏡的比較值，換姿勢沒有理由沿用同一個角度。
+- **看肉感。** 手掌和前臂因肌肉控制分別移動最多 2.23 和 2.47 mm，另有握把校正。關掉杯把後，選拇指、食指或掌墊，就能看原本被遮住的接觸帶。面積是依間距加權的估計值。數字來自動畫控制和模型尺寸，沒有量測演員逐指握力。
+- **查穿模。** 每人每格在快門開啟、中心和關閉各測一次，共 2,628 組。這類離散檢查對快門內的突跳有幫助，無法排除取樣點之間的所有交疊。再檢查輸出的 PNG、影片時碼、日中雙語字幕與原有音軌。
 
 ## 居酒屋握杯時的手腕
 

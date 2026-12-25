@@ -1,8 +1,12 @@
 # 乾杯クエスト（Kanpai Quest）MV：腳本與工具
 
-[**居酒屋更新版全曲，日文與正體中文**](blender/anime/casting/quest/motionlab/kanpai-izakaya-mv.mp4) · [5.84 秒舉杯](blender/anime/casting/quest/motionlab/kanpai-izakaya-lyrics.mp4) · [六人手部特寫](blender/anime/casting/quest/motionlab/kanpai-izakaya-hands.mp4) · [動作前後並排](blender/anime/casting/quest/motionlab/kanpai-izakaya-compare.mp4) · [離線逐格檢視器 ZIP](blender/anime/casting/quest/motionlab/kanpai-izakaya-review.zip) · [手腕前後對照](blender/anime/casting/quest/motionlab/kanpai-izakaya-wrist.jpg) · [CPU 重建](blender/anime/casting/quest/motionlab/README.md#居酒屋的六人握杯)
+[**六人握杯原速 · 5.84 秒**](blender/anime/casting/quest/motionlab/kanpai-grip-720p.mp4) · [日文與正體中文字幕](blender/anime/casting/quest/motionlab/kanpai-grip-lyrics.mp4) · [新版全曲 · 56.3 MB](blender/anime/casting/quest/motionlab/kanpai-grip-mv.mp4) · [高碼率全曲 · 179.8 MB](blender/anime/casting/quest/motionlab/kanpai-grip-mv-hq.mp4)
 
-**這次換掉 02:50.84 到 02:56.68 的居酒屋。** 六人抬杯時由肩膀帶動手肘，前臂分擔轉動，手指跟著杯把收緊。這段用 CPU 重拍 146 格，其他 35 鏡和原音軌沿用三鏡更新版。
+**居酒屋第 28d 鏡** 用 CPU 重拍六人抬杯、停住和收手的 146 格。杯重與慣性分別帶動五指、掌墊和前臂。全曲只替換 02:50.84 至 02:56.68 的畫面，保留原曲、雙語歌詞和其餘 4,794 格。[逐格數據與製作方式](blender/anime/casting/quest/motionlab/README.md#六人握杯的受力與肌肉變形)
+
+[前一版全曲，日文與正體中文](blender/anime/casting/quest/motionlab/kanpai-izakaya-mv.mp4) · [5.84 秒舉杯](blender/anime/casting/quest/motionlab/kanpai-izakaya-lyrics.mp4) · [六人手部特寫](blender/anime/casting/quest/motionlab/kanpai-izakaya-hands.mp4) · [動作前後並排](blender/anime/casting/quest/motionlab/kanpai-izakaya-compare.mp4) · [離線逐格檢視器 ZIP](blender/anime/casting/quest/motionlab/kanpai-izakaya-review.zip) · [手腕前後對照](blender/anime/casting/quest/motionlab/kanpai-izakaya-wrist.jpg) · [CPU 重建](blender/anime/casting/quest/motionlab/README.md#居酒屋的六人握杯)
+
+**前一版手腕校正。** 六人抬杯時由肩膀帶動手肘，前臂分擔轉動，手指跟著杯把收緊。這段用 CPU 重拍 146 格，其他 35 鏡和原音軌沿用三鏡更新版。
 
 [**早期全曲，日文與正體中文歌詞已燒入畫面 · 49.2 MB**](blender/anime/casting/quest/kanpai-quest-3d-lyrics.mp4) · [可切換字幕版 · 47.3 MB](blender/anime/casting/quest/kanpai-quest-3d-small.mp4) · [高畫質母版 · 147.5 MB](blender/anime/casting/quest/kanpai-quest-3d.mp4)
 

@@ -251,3 +251,71 @@ class Published(unittest.TestCase):
         self.assertEqual(original["soundtrack"], subtitled["soundtrack"])
         self.assertEqual(original["frames"], 146)
         self.assertEqual(original["source_frames"], [4271, 4417])
+
+    def test_render_provenance(self):
+        from grip_audit import sha
+        from izakaya_lens import mark
+
+        shot = self.geometry["photography"]
+        frames = shot["frames"]
+        self.assertEqual(len(frames), 146)
+        self.assertEqual(len({f["sha256"] for f in frames}), 146)
+        for i, r in enumerate(frames, 1):
+            self.assertEqual((r["frame"], r["view"]), (i, mark(i)[0]))
+        spec = shot["settings"]
+        for key, value in dict(
+            samples=48,
+            device="CPU",
+            engine="CYCLES",
+            width=1280,
+            height=720,
+            fps=25,
+            shutter=126,
+            passes=10,
+        ).items():
+            self.assertEqual(spec[key], value)
+        for name in ALL:
+            self.assertEqual(spec["pads"][name], self.geometry["actors"][name]["load"]["sha256"])
+        for file, digest in spec["scripts"].items():
+            if file.startswith("grip_"):
+                self.assertEqual(sha(M / file), digest, file)
+
+    def test_recut_chain(self):
+        from grip_audit import sha
+
+        def inventory(name):
+            path = M / (name + ".mp4")
+            row = json.loads(path.with_suffix(".json").read_text())
+            if path.stat().st_size == row["bytes"]:
+                self.assertEqual(sha(path), row["sha256"])
+            else:
+                self.assertLess(path.stat().st_size, 1024)
+                lines = path.read_text().splitlines()
+                self.assertIn("oid sha256:" + row["sha256"], lines)
+                self.assertIn("size " + str(row["bytes"]), lines)
+            return row
+
+        clean = inventory("kanpai-grip-720p")
+        lyrics = inventory("kanpai-grip-lyrics")
+        self.assertEqual(lyrics["soundtrack"], clean["soundtrack"])
+        self.assertEqual(lyrics["lyrics"], ["ja", "zh-Hant"])
+        self.assertEqual(lyrics["pixel_checks"]["all_frames"], 146)
+        self.assertEqual(lyrics["pixel_checks"]["captioned_frames"], 145)
+        for suffix in ("mv", "mv-hq"):
+            before = inventory("kanpai-izakaya-" + suffix)
+            new = inventory("kanpai-grip-" + suffix)
+            for key in [
+                "fps",
+                "chapters",
+                "frames",
+                "soundtrack",
+                "languages",
+                "mode",
+                "lyrics_sha256",
+            ]:
+                self.assertEqual(before[key], new[key])
+            self.assertEqual(new["source_sha256"], before["sha256"])
+            self.assertEqual(new["insert_sha256"], lyrics["sha256"])
+            self.assertEqual(new["unmodified_frames"], 4794)
+            self.assertEqual(new["replaced"], {"28d": [4271, 4417]})
+            self.assertNotEqual(new["sha256"], before["sha256"])

@@ -1,8 +1,12 @@
 # 乾杯クエスト ｜ 全曲 3D 製作
 
-[**居酒屋更新版全曲，日文與正體中文**](motionlab/kanpai-izakaya-mv.mp4) · [5.84 秒舉杯](motionlab/kanpai-izakaya-lyrics.mp4) · [六人手部特寫](motionlab/kanpai-izakaya-hands.mp4) · [動作前後並排](motionlab/kanpai-izakaya-compare.mp4) · [離線逐格檢視器 ZIP](motionlab/kanpai-izakaya-review.zip) · [手腕前後對照](motionlab/kanpai-izakaya-wrist.jpg) · [CPU 重建](motionlab/README.md#居酒屋的六人握杯)
+[**六人握杯原速 · 5.84 秒**](motionlab/kanpai-grip-720p.mp4) · [日文與正體中文字幕](motionlab/kanpai-grip-lyrics.mp4) · [新版全曲 · 56.3 MB](motionlab/kanpai-grip-mv.mp4) · [高碼率全曲 · 179.8 MB](motionlab/kanpai-grip-mv-hq.mp4)
 
-**這次換掉 02:50.84 到 02:56.68 的居酒屋。** 六人抬杯時由肩膀帶動手肘，前臂分擔轉動，手指跟著杯把收緊。這段用 CPU 重拍 146 格，其他 35 鏡和原音軌沿用三鏡更新版。
+**居酒屋第 28d 鏡** 用 CPU 重拍六人抬杯、停住和收手的 146 格。杯重與慣性分別帶動五指、掌墊和前臂。全曲只替換 02:50.84 至 02:56.68 的畫面，保留原曲、雙語歌詞和其餘 4,794 格。[逐格數據與製作方式](motionlab/README.md#六人握杯的受力與肌肉變形)
+
+[前一版全曲，日文與正體中文](motionlab/kanpai-izakaya-mv.mp4) · [5.84 秒舉杯](motionlab/kanpai-izakaya-lyrics.mp4) · [六人手部特寫](motionlab/kanpai-izakaya-hands.mp4) · [動作前後並排](motionlab/kanpai-izakaya-compare.mp4) · [離線逐格檢視器 ZIP](motionlab/kanpai-izakaya-review.zip) · [手腕前後對照](motionlab/kanpai-izakaya-wrist.jpg) · [CPU 重建](motionlab/README.md#居酒屋的六人握杯)
+
+**前一版手腕校正。** 六人抬杯時由肩膀帶動手肘，前臂分擔轉動，手指跟著杯把收緊。這段用 CPU 重拍 146 格，其他 35 鏡和原音軌沿用三鏡更新版。
 
 [**六人舉杯試片，9.12 秒**](motionlab/kanpai-toast.mp4) · [設定稿和動作慢放](motionlab/kanpai-toast-design.mp4) · [肩膀與手臂前後對照](motionlab/kanpai-toast-compare.jpg) · [居酒屋全景與三組雙人鏡](motionlab/kanpai-toast-location.jpg) · [逐格轉骨架](motionlab/kanpai-toast-rig.html) · [六人臉型](motionlab/kanpai-character-cast.jpg) · [重建方法](motionlab/README.md#六人舉杯與臉型校正)
 

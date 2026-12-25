@@ -1,8 +1,10 @@
 # 乾杯クエスト｜從一隻手到六位角色的 3D 動畫製作指南
 
+[**六人握杯原速 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-720p.mp4) · [日文與正體中文字幕](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-lyrics.mp4) · [新版全曲 · 56.3 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-mv.mp4) · [高碼率全曲 · 179.8 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-mv-hq.mp4)
+
 [**握杯的受力與肌肉變形**](#從舉杯的重量修手指和前臂) · [六人數值與 CPU 重建方式](kanpai/blender/anime/casting/quest/motionlab/README.md#六人握杯的受力與肌肉變形)
 
-[**居酒屋握杯時的手腕**](#居酒屋握杯時的手腕) · [**居酒屋更新版全曲，日文與正體中文**](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-mv.mp4) · [5.84 秒舉杯](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-lyrics.mp4) · [六人手部特寫](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-hands.mp4) · [動作前後並排](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-compare.mp4) · [離線逐格檢視器 ZIP](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-review.zip) · [手腕前後對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-wrist.jpg) · [CPU 重建](kanpai/blender/anime/casting/quest/motionlab/README.md#居酒屋的六人握杯)
+[**居酒屋握杯時的手腕**](#居酒屋握杯時的手腕) · [前一版居酒屋全曲](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-mv.mp4) · [5.84 秒舉杯](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-lyrics.mp4) · [六人手部特寫](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-hands.mp4) · [動作前後並排](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-compare.mp4) · [離線逐格檢視器 ZIP](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-review.zip) · [手腕前後對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-wrist.jpg) · [CPU 重建](kanpai/blender/anime/casting/quest/motionlab/README.md#居酒屋的六人握杯)
 
 [**六人舉杯與臉型校正**](#六人舉杯與臉型校正) · [9.12 秒動作試片](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast.mp4) · [舉杯前後對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-compare.jpg) · [居酒屋全景與三組雙人鏡](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-location.jpg) · [六人設定與棚拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-character-cast.jpg) · [離線骨架](kanpai/blender/anime/casting/quest/motionlab/kanpai-toast-rig.html)
 

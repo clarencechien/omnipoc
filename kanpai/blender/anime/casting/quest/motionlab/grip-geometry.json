@@ -4743,5 +4743,1378 @@
         }
       }
     }
+  },
+  "photography": {
+    "settings": {
+      "blender": "4.3.2",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "shot": "28d",
+      "samples": 48,
+      "shutter": 126.0,
+      "width": 1280,
+      "height": 720,
+      "fps": 25,
+      "passes": 10,
+      "scripts": {
+        "izakaya_stage.py": "2db21d4367435bde1429b60ec9f344ca34a26aecd5db4325406c61ad7a21a419",
+        "izakaya_lens.py": "64463f2ff6551eda552c2b22b6e98380aa4f533d3db76eb70f244f57b09a6e30",
+        "izakaya_motion.py": "86e9c68ba4278f99721c7b63310b804e13f086a3a1fea992ad58dc0ec39a1239",
+        "izakaya_palm.py": "217ab4dfe39dd7e895065eee6d064736fb942281ae21b54dc8a6f3a2b13fcfd7",
+        "izakaya_watch.py": "ee7f3c33882824259be443e1e06c21af23cc66fe565a8ac609c3eaea3b394d56",
+        "izakaya_cloth.py": "1c1fb6693aaf88edd9a135823b849c4da2e9b9e79b1a755f0762b935e4924a0e",
+        "izakaya_hair.py": "bd237cd9527074608d2641a9e0b507a77a2f77be87d47d30aaf4fefda72dde1a",
+        "izakaya_layers.py": "c28f9b58294c4eafd1302139bf07a1d33cf78dbc2d594527df4d407abe00beb1",
+        "izakaya_room.py": "b359d9bd95254dfc0b7da117d18abfff9aab5cf281597ec15c4e9621f1b00990",
+        "izakaya_finish.py": "58440c6a64de75e272460ef47ac1f688ce8378cb27734f174c31f3fdc1d052e2",
+        "toast_acting.py": "23b4ae59f2613ff448ea924ca53e66576324149b1f559f567a5d58c4c06dc06f",
+        "toast_performance.py": "aa6c9b57bdd5cb896e14f3c6a3decc6561a81268e459147cf8fcd581d6ae2ed7",
+        "xr_acting.py": "c4141073499bcfb07187ac13a442364c02b535dfef00b273c6511750c3c14bb0",
+        "sleeve_fit.py": "d2e595362a72a3335c4bc2808e8b8a4f6be8d462cb81945747e036c57cb0588d",
+        "character_studio.py": "a73f6bef3f63421d0d6fa0e8c2714ee2a9e2b5ac53ba3ef65b246197a16025b5",
+        "character.py": "78e34c5023189c9146df5a93c456a97dd5be86ceecb39072be98a43597b78a00",
+        "refinement.py": "c0c5ba345597df8167f2bbaefd087f48092af61bdf3e2f8ad57eb4bcc99d3d03",
+        "likeness.py": "baf3d3ddd071ae0d3f02cc2dcf351fcf5c40198c2f2839a6c777f4322b75e4ae",
+        "tailoring.py": "51c1b74f52a8525a0effa976df7c10e7303a5663d2899cbdca019e40fc4933aa",
+        "actor.py": "e3bcba8748117ed020c33211a2bf34c3f250849fb8dbd2e78589a64a74d97603",
+        "armscye.py": "be3d44cd8fb7630a4d4c4b51aa02ef96b7b50f8eb03ce1205361fafa1aefb9c1",
+        "art.py": "ad37ca228efb535e9e312ca1936996549aaa57efa584f493281fc955c199f737",
+        "blocks.py": "9beac24a8e38b3cc981ef01b08a8d01788d84853c9b1f0f89300deadfb4476ad",
+        "bones.py": "e31e410637093894a20df5b13bd1642208e4a2aa04f0a26c1f5c4e9bddc16a3d",
+        "contact.py": "e137432d5f5ae5c7e62641599e55213a47358ceeadeca1911bf997d1e416348b",
+        "face.py": "c4dac13837dfcacb2a3c37f8174db08161cf0935d0d910cc965a46f6214e02ec",
+        "handpose.py": "7316102b368cec21f273aa0465b55b8275fd545b7982f807d61af94800605c21",
+        "joints.py": "ad52b673976512b75f1452bfb09c9b22c7236352a3c2b7c55ad5b511cb62ef1c",
+        "lens.py": "e60775e6599fc88cc4393b7db7eec7fe414150d363869f281a8cd7443f0e733f",
+        "needle.py": "702a02d7ddf24610be13bb9b667e595bf03ac214b79a391e78352c628090c4d0",
+        "shapes.py": "0de5fcd44c87c1e25baca614623209a2b00c6d67598ea7c0bd42ac3cb2207cfd",
+        "sizing.py": "140437fd475a2fc245768ac3a9f090883e12f929f078953fbf439f9d49374a4b",
+        "studio.py": "ceb0a100da6b282a84824cda2bdf2c61460d7b6e58365c52709b9c191f50d032",
+        "deform.py": "f6a1e46cea2a10984c72c3889a810a6e8db8fb871880d9e4fd709e02f4ef923e",
+        "drape.py": "07519319f615c1581a3a95709b8cbddf11a4a0a60b6f1ea51307ec4011eed022",
+        "glassware.py": "5572bdf17f3a2f79ccd4ee0b2f576a409584791a5346acf15e0d5b7343ac48f5",
+        "lighting.py": "63608022772c657b33f2c8748330b07237a387f6d9e3debff4c558d9a358118b",
+        "location.py": "6523a2559d4eeb5533ef19986c0f96872510f290651734e47b8f2813e2ea9ece",
+        "performer.py": "db9608cbc53d2531fecc8eeda6de0a1858566ca9ac2d56c1fccf45ac2cfa1acb",
+        "shutter.py": "038accfa1c841d69b83bf83fcc6258a566441f6d53a98b3b169956d10e6b8a6f",
+        "slosh.py": "249930a7741198306f25a1bf5e6a2a4f76c2a27678ad1c3b39878db813b097d9",
+        "tavern.py": "c0c7d29155c4c757a3e66f4b16e44ab83403d48896a276be7d21befcff366a7c",
+        "suitroom.py": "b42160b933f7351b238aba80e3232930e3f1b36440d8032bd50e28b08b4315de",
+        "scenery.py": "0ed3ec0c7e1fe8b96c30c65ee52885745049a2ecb48ebe91506247c73dd63ae3",
+        "wisp.py": "c6ba6c4c50a7067482e515d535ddcaf2e37382c891c8fa0ab075f3fa4acabb07",
+        "players.py": "d20f94f715471a3ccae7625c463a32a8706bd1b7023c5ae015d2a9a0565dfdbb",
+        "cloth.cpp": "16f1805224567e2a8a4ce970f416fa6b8364f07077c13803de6ff8fd6a7bf12b",
+        "strand.cpp": "3f2f8dce5054547442dfe2a462bab64c1d8a8bc902e1fc300be1956d888f2dd9",
+        "grip_stage.py": "3314fcf7dd2f2f181f71b6581362fa7fce6d4d093e1b0f1c73773658463a2728",
+        "grip_finish.py": "0b7a897d6eb2192b5916a6e31ea0eca0d3e158ca0c6596669acf6b0fa86d678e",
+        "grip_detail.py": "00964855973387199fc83969ff898644056cb8d48b81eda5823785c6b7445fed",
+        "grip_tissue.py": "7bc537df161f09054f823e89d146dbe5deddbc9c4dadd6ae0011f753cc9589e3",
+        "grip_motion.py": "67a2e872a88db647950c1e3339a77d8a8ae178b915ba0081898d0b567f2abad6",
+        "grip_load.py": "cfd5f729c3e4539c83bd8aeaa50ccad7b340d3c09a725f6e2980197f032f7047",
+        "grip_muscles.py": "f2af748cecd10e687998eb5b3e2ab79faf986f75b7a6a588ae548072b5cb8379",
+        "grip_contact.py": "2cdfadff47e37296126a726167aff385b04eb9048d494db2c7e07e289d466fa8",
+        "izakaya_refine.py": "b736bdd6e1679d951a6a2168ab16534b65db19dae48261f20a7f3a7504bdb4e0"
+      },
+      "set_sha256": "ceb01e9f95fc8c347b46406bfe41375dc3588ba879b896e22075861aac36208c",
+      "pads": {
+        "Bob": "1e546de0c5ac753f407a08a3f232f50173b80ae676b5ed28e4fe886e640e90b0",
+        "Junior": "3c3322fcfe20140093f74b2ef26148d9fd954333502688db441ea4f689147f7c",
+        "Lead": "a7cf76be8cfd0bfd73a2ee3c41672831dd2dddc97ce3ef94556678f4bf23f391",
+        "Senior": "5a01ed518df934a6f0f4372f41fe02ca8b846a99fd8b61cdc93e0ce07b05aa75",
+        "Pony": "d91c8fe26007b91bb0890961d8407a446f49a59c03125d05b6ef72a8c1b78279",
+        "Host": "24681d83906bad940963a519a70315d61842ec95f85ac538600c76e090f74639"
+      },
+      "motion": {
+        "Bob": "a9aba314f538349b768a169f851bab902671a246e51bb46a38fa5ce490aa4375",
+        "Junior": "8b68165b6fd76dcbff034add4790f9e9851ca0849900b63fc18b97747c3d29e4",
+        "Lead": "4b61452b2a0edbfa2f6246f0227372eed3b575fac7093631a340e4c0b40e1ae5",
+        "Senior": "2d94d1b81f050fbaf3f23805fcff0138b2ec8f3f783382e86ac0524aa034f7cb",
+        "Pony": "0d30e4e2a4363243873104731bf70ed6977e912dcc9402ddc3f29cd612b5956a",
+        "Host": "0b9c5c44e2cfc790e8c6133d832c3a5f0736aaefab50476b263593f46ac5c85f"
+      }
+    },
+    "grooms": {
+      "Bob": {
+        "frames": 146,
+        "locks": 497,
+        "guides": 18047,
+        "strands": 10859,
+        "points": 424177,
+        "iterations": 10,
+        "lock_contacts": 2342809,
+        "body_contacts": 4339,
+        "excursion_mm": [
+          0.178,
+          3.369,
+          9.491
+        ],
+        "step_mm": [
+          0.341,
+          2.303
+        ],
+        "rest_before": 73419,
+        "rest_after": 0,
+        "sampled_frames": 146,
+        "pairs": 75506058,
+        "peak_penetration_um": 0.0,
+        "peak_input_um": 164.321,
+        "above_50um": 0,
+        "above_100um": 0,
+        "frames_with_residual": 0,
+        "refinements": {}
+      },
+      "Junior": {
+        "frames": 146,
+        "locks": 436,
+        "guides": 18319,
+        "strands": 11115,
+        "points": 476326,
+        "iterations": 10,
+        "lock_contacts": 4822240,
+        "body_contacts": 486733,
+        "excursion_mm": [
+          0.144,
+          1.095,
+          8.193
+        ],
+        "step_mm": [
+          0.171,
+          2.316
+        ],
+        "rest_before": 107742,
+        "rest_after": 0,
+        "sampled_frames": 146,
+        "pairs": 74239885,
+        "peak_penetration_um": 0.0,
+        "peak_input_um": 216.764,
+        "above_50um": 0,
+        "above_100um": 0,
+        "frames_with_residual": 0,
+        "refinements": {
+          "29": {
+            "recipe_sha256": "b736bdd6e1679d951a6a2168ab16534b65db19dae48261f20a7f3a7504bdb4e0",
+            "base_passes": 10,
+            "base_pairs": 2,
+            "base_peak_um": 131.51,
+            "attempts": [
+              [
+                1,
+                0,
+                0.0
+              ]
+            ],
+            "contact_rebuilds": 1,
+            "changed_points": 760,
+            "points": 476326,
+            "root_peak_mm": 0.003034,
+            "delta_p95_mm": 0.0,
+            "delta_peak_mm": 0.135764
+          },
+          "58": {
+            "recipe_sha256": "b736bdd6e1679d951a6a2168ab16534b65db19dae48261f20a7f3a7504bdb4e0",
+            "base_passes": 10,
+            "base_pairs": 3,
+            "base_peak_um": 47.437,
+            "attempts": [
+              [
+                1,
+                0,
+                0.0
+              ]
+            ],
+            "contact_rebuilds": 1,
+            "changed_points": 322,
+            "points": 476326,
+            "root_peak_mm": 0.003034,
+            "delta_p95_mm": 0.0,
+            "delta_peak_mm": 0.047978
+          },
+          "129": {
+            "recipe_sha256": "b736bdd6e1679d951a6a2168ab16534b65db19dae48261f20a7f3a7504bdb4e0",
+            "base_passes": 10,
+            "base_pairs": 1,
+            "base_peak_um": 14.7,
+            "attempts": [
+              [
+                1,
+                0,
+                0.0
+              ]
+            ],
+            "contact_rebuilds": 1,
+            "changed_points": 461,
+            "points": 476326,
+            "root_peak_mm": 0.003034,
+            "delta_p95_mm": 0.0,
+            "delta_peak_mm": 0.012284
+          },
+          "136": {
+            "recipe_sha256": "b736bdd6e1679d951a6a2168ab16534b65db19dae48261f20a7f3a7504bdb4e0",
+            "base_passes": 10,
+            "base_pairs": 6,
+            "base_peak_um": 86.852,
+            "attempts": [
+              [
+                1,
+                0,
+                0.0
+              ]
+            ],
+            "contact_rebuilds": 1,
+            "changed_points": 694,
+            "points": 476326,
+            "root_peak_mm": 0.003035,
+            "delta_p95_mm": 0.0,
+            "delta_peak_mm": 0.064623
+          }
+        }
+      },
+      "Lead": {
+        "frames": 146,
+        "locks": 275,
+        "guides": 11301,
+        "strands": 6982,
+        "points": 294923,
+        "iterations": 10,
+        "lock_contacts": 2922609,
+        "body_contacts": 394498,
+        "excursion_mm": [
+          0.126,
+          1.273,
+          6.356
+        ],
+        "step_mm": [
+          0.178,
+          1.679
+        ],
+        "rest_before": 39229,
+        "rest_after": 0,
+        "sampled_frames": 146,
+        "pairs": 25367702,
+        "peak_penetration_um": 0.0,
+        "peak_input_um": 239.726,
+        "above_50um": 0,
+        "above_100um": 0,
+        "frames_with_residual": 0,
+        "refinements": {}
+      },
+      "Senior": {
+        "frames": 146,
+        "locks": 258,
+        "guides": 11029,
+        "strands": 6569,
+        "points": 285297,
+        "iterations": 10,
+        "lock_contacts": 1817171,
+        "body_contacts": 201640,
+        "excursion_mm": [
+          0.174,
+          1.414,
+          6.604
+        ],
+        "step_mm": [
+          0.215,
+          2.507
+        ],
+        "rest_before": 32126,
+        "rest_after": 0,
+        "sampled_frames": 146,
+        "pairs": 15964859,
+        "peak_penetration_um": 0.0,
+        "peak_input_um": 282.804,
+        "above_50um": 0,
+        "above_100um": 0,
+        "frames_with_residual": 0,
+        "refinements": {}
+      },
+      "Pony": {
+        "frames": 146,
+        "locks": 462,
+        "guides": 19450,
+        "strands": 11370,
+        "points": 524364,
+        "iterations": 10,
+        "lock_contacts": 1992588,
+        "body_contacts": 0,
+        "excursion_mm": [
+          0.265,
+          14.662,
+          31.75
+        ],
+        "step_mm": [
+          0.933,
+          6.916
+        ],
+        "rest_before": 93558,
+        "rest_after": 0,
+        "sampled_frames": 146,
+        "pairs": 99056460,
+        "peak_penetration_um": 0.0,
+        "peak_input_um": 175.543,
+        "above_50um": 0,
+        "above_100um": 0,
+        "frames_with_residual": 0,
+        "refinements": {}
+      },
+      "Host": {
+        "frames": 146,
+        "locks": 433,
+        "guides": 18585,
+        "strands": 8191,
+        "points": 351345,
+        "iterations": 10,
+        "lock_contacts": 2704135,
+        "body_contacts": 265009,
+        "excursion_mm": [
+          0.145,
+          1.023,
+          6.519
+        ],
+        "step_mm": [
+          0.18,
+          2.484
+        ],
+        "rest_before": 175758,
+        "rest_after": 0,
+        "sampled_frames": 146,
+        "pairs": 37763405,
+        "peak_penetration_um": 0.0,
+        "peak_input_um": 261.247,
+        "above_50um": 0,
+        "above_100um": 0,
+        "frames_with_residual": 0,
+        "refinements": {}
+      }
+    },
+    "strands": 55086,
+    "total_points": 2356432,
+    "method": "Loft guides and individual tapered collision segments in each groom. Sampling at the exposure midpoint. Overlap counts use the final candidate pairs, not a continuous proof.",
+    "render_seconds": 29772.986,
+    "preparation_seconds": 2511.584,
+    "peak_gib": 13.063,
+    "frames": [
+      {
+        "frame": 1,
+        "view": "arrive",
+        "camera_mm": 35.8,
+        "focus": 4.50351,
+        "sha256": "8389d0213551d815065511c5cff0db09e0a4ede2b845bee2cf23f8af2d35eddb"
+      },
+      {
+        "frame": 2,
+        "view": "arrive",
+        "camera_mm": 35.802,
+        "focus": 4.49893,
+        "sha256": "297c8171ec0b755220f0f65494e4fd1b90cd15fe3189569d2c281c5a63f9cfea"
+      },
+      {
+        "frame": 3,
+        "view": "arrive",
+        "camera_mm": 35.804,
+        "focus": 4.49379,
+        "sha256": "d0e68e2a3dbb6b9396ca5bf42436c8e189c340ca61069a043f1670620d607793"
+      },
+      {
+        "frame": 4,
+        "view": "arrive",
+        "camera_mm": 35.807,
+        "focus": 4.48812,
+        "sha256": "3ad65f3565efebc1bc636a81c138c4831296f58bef62631e6931231c02321ead"
+      },
+      {
+        "frame": 5,
+        "view": "arrive",
+        "camera_mm": 35.81,
+        "focus": 4.48195,
+        "sha256": "64f0037ae21e09db1ce35a1860d4d89ee06269d48a109e5969552c2ce4324989"
+      },
+      {
+        "frame": 6,
+        "view": "arrive",
+        "camera_mm": 35.813,
+        "focus": 4.47531,
+        "sha256": "37c9eabb567722b85c4b5f24c85d9089f73c97e5c2ba82399a93f32a02c5a168"
+      },
+      {
+        "frame": 7,
+        "view": "arrive",
+        "camera_mm": 35.816,
+        "focus": 4.46823,
+        "sha256": "38d2e96303cc277022a6cea152d3154a2faf5e1643ccc0575d3cc4947c32f99d"
+      },
+      {
+        "frame": 8,
+        "view": "arrive",
+        "camera_mm": 35.82,
+        "focus": 4.46075,
+        "sha256": "3611bc7f874430efac6a79131700e4653631bbb5896769311dcc9e8910fe86b9"
+      },
+      {
+        "frame": 9,
+        "view": "arrive",
+        "camera_mm": 35.823,
+        "focus": 4.4529,
+        "sha256": "4784f1494d61dac0a248748bac780a18cc45fbef5833fdc003c3b6411398bf70"
+      },
+      {
+        "frame": 10,
+        "view": "arrive",
+        "camera_mm": 35.827,
+        "focus": 4.4447,
+        "sha256": "70e9fd066eb40e730d913bb4182fc70348f3cf1735b70aa9f775da224dab3c72"
+      },
+      {
+        "frame": 11,
+        "view": "arrive",
+        "camera_mm": 35.831,
+        "focus": 4.4362,
+        "sha256": "cdea89095bf4380df2f757d77453f14e899daf3b447cf30c1f50dc9ec011e852"
+      },
+      {
+        "frame": 12,
+        "view": "arrive",
+        "camera_mm": 35.835,
+        "focus": 4.42743,
+        "sha256": "f1878e404dce1913ab5d7405a2b0ca831fb91dc790317383507b0e17bad59440"
+      },
+      {
+        "frame": 13,
+        "view": "arrive",
+        "camera_mm": 35.839,
+        "focus": 4.41841,
+        "sha256": "ce5dae3b2947dea67b7120597fcab13c96bd93aa00891b09c6759247cd81138a"
+      },
+      {
+        "frame": 14,
+        "view": "arrive",
+        "camera_mm": 35.843,
+        "focus": 4.40918,
+        "sha256": "e08e67b9bad6bf51439a1f06e1aaf13d71998abe43fdc60626a1b0dae846d72b"
+      },
+      {
+        "frame": 15,
+        "view": "arrive",
+        "camera_mm": 35.848,
+        "focus": 4.39977,
+        "sha256": "cfcd9d5c1e3f0a7b910ca71884a4f2a81e76fc1a879bf8a00b6a0ff3180c176d"
+      },
+      {
+        "frame": 16,
+        "view": "arrive",
+        "camera_mm": 35.852,
+        "focus": 4.39022,
+        "sha256": "9c646e215cc529a4442af53e04d357a2185737c5a567329a584f25ad1a5b5e06"
+      },
+      {
+        "frame": 17,
+        "view": "arrive",
+        "camera_mm": 35.856,
+        "focus": 4.38055,
+        "sha256": "fedb3cdd4b9101d6c94e9f0d80f2fdfd0d60724fe89b8c9a09a6509d3a07ad7b"
+      },
+      {
+        "frame": 18,
+        "view": "arrive",
+        "camera_mm": 35.861,
+        "focus": 4.37079,
+        "sha256": "4558b118876b2116e43e36e983da5ad33869ab5fc54ec73009557a6b73b6d815"
+      },
+      {
+        "frame": 19,
+        "view": "arrive",
+        "camera_mm": 35.865,
+        "focus": 4.36098,
+        "sha256": "38db46dc11ace2ae249e73f116e1e0fd56b73286a949f940a5b58affaf26b01d"
+      },
+      {
+        "frame": 20,
+        "view": "arrive",
+        "camera_mm": 35.87,
+        "focus": 4.35115,
+        "sha256": "12b50cfb869662ac4775d4f422eacb3284f3fe0e3ac754e13cacb2c9ab8ecb5e"
+      },
+      {
+        "frame": 21,
+        "view": "arrive",
+        "camera_mm": 35.875,
+        "focus": 4.34133,
+        "sha256": "7de87018d068ffd81c23ec78ede38132128596a0a2cf44b17bf9ead8171a9f79"
+      },
+      {
+        "frame": 22,
+        "view": "arrive",
+        "camera_mm": 35.879,
+        "focus": 4.33155,
+        "sha256": "0b81e55d85a6ac71068f41e9b0d58b331fbe11e0ab90b03d4179f209a2b4731c"
+      },
+      {
+        "frame": 23,
+        "view": "arrive",
+        "camera_mm": 35.884,
+        "focus": 4.32184,
+        "sha256": "837bda15e00b4342147dcee43afa5db3719fbcbc67110ab9508aabd4b986428f"
+      },
+      {
+        "frame": 24,
+        "view": "arrive",
+        "camera_mm": 35.888,
+        "focus": 4.31224,
+        "sha256": "376d855cd81e4b9d37fda7a136ebfd279d2c77d25fbb7bccc3999e3c79a4b5c0"
+      },
+      {
+        "frame": 25,
+        "view": "arrive",
+        "camera_mm": 35.892,
+        "focus": 4.30276,
+        "sha256": "63d3cf9bda95cc2ad18529524b70c28a9f5188eaa53198faa8e8aac764443293"
+      },
+      {
+        "frame": 26,
+        "view": "arrive",
+        "camera_mm": 35.897,
+        "focus": 4.29346,
+        "sha256": "0dca7b9b7f3ccee88cf221dde088650f9ac548c80c68ae44d58514a56c58bf27"
+      },
+      {
+        "frame": 27,
+        "view": "arrive",
+        "camera_mm": 35.901,
+        "focus": 4.28434,
+        "sha256": "fb652201cd3cd224b6f769b8c1b0b172bbc52e79794b0f54518f3ea37563532c"
+      },
+      {
+        "frame": 28,
+        "view": "arrive",
+        "camera_mm": 35.905,
+        "focus": 4.27545,
+        "sha256": "9aa7f6c72fd9c487c566dd62f15481d9f3058f3c6ec5191d6fd7717fa56f4f5a"
+      },
+      {
+        "frame": 29,
+        "view": "arrive",
+        "camera_mm": 35.909,
+        "focus": 4.26682,
+        "sha256": "07d50bc28dddc3306f3c5cce02ec42ac575cd62b3af3f87245eaaa390cdb3c5a"
+      },
+      {
+        "frame": 30,
+        "view": "arrive",
+        "camera_mm": 35.913,
+        "focus": 4.25847,
+        "sha256": "115b4600a12839f68febb962e5d02d3d0882abcac72a6bf3e2232b363e82406a"
+      },
+      {
+        "frame": 31,
+        "view": "arrive",
+        "camera_mm": 35.917,
+        "focus": 4.25044,
+        "sha256": "851c25f417d1ac5dae162a152910420ba396c938a605caac706df25123d61375"
+      },
+      {
+        "frame": 32,
+        "view": "arrive",
+        "camera_mm": 35.92,
+        "focus": 4.24275,
+        "sha256": "2840a1c66fea466325dd355b53545448a345afd6b97705c35cacd8d6c09d5275"
+      },
+      {
+        "frame": 33,
+        "view": "arrive",
+        "camera_mm": 35.924,
+        "focus": 4.23544,
+        "sha256": "a063ceb29b9b54d0d3320b7d950ed337baf8be8d0a273a40ecec3fb4ac181b8c"
+      },
+      {
+        "frame": 34,
+        "view": "arrive",
+        "camera_mm": 35.927,
+        "focus": 4.22853,
+        "sha256": "b4381ae57f0628ce488e22e6bd905374ba9033a0516f93dbbc3bfb7c794f1c32"
+      },
+      {
+        "frame": 35,
+        "view": "arrive",
+        "camera_mm": 35.93,
+        "focus": 4.22205,
+        "sha256": "3e43a8b6910234e7e2cfecd290471efe0bd48a7888bfbf1f2d7d76ec253515c2"
+      },
+      {
+        "frame": 36,
+        "view": "arrive",
+        "camera_mm": 35.933,
+        "focus": 4.21605,
+        "sha256": "d4bb307b435c4f41a0616d11671e3d915e4bdc6d14ad88060c40a4b8188f9afc"
+      },
+      {
+        "frame": 37,
+        "view": "arrive",
+        "camera_mm": 35.936,
+        "focus": 4.21053,
+        "sha256": "563589fad546aa7ff5456a75663a6d91156e9d74b0d42339663336a005f68020"
+      },
+      {
+        "frame": 38,
+        "view": "arrive",
+        "camera_mm": 35.938,
+        "focus": 4.20554,
+        "sha256": "312def76bde5dc569371a8180c87d605a688b08044bda6cb34458a129f253036"
+      },
+      {
+        "frame": 39,
+        "view": "arrive",
+        "camera_mm": 35.94,
+        "focus": 4.2011,
+        "sha256": "c9e58cd64f2c57726f6512f5c931a40786695512a29db14014176c7df95a6687"
+      },
+      {
+        "frame": 40,
+        "view": "answer",
+        "camera_mm": 52.62,
+        "focus": 2.51015,
+        "sha256": "663558471d6e9a8e3facc2b16c68f1e10c594367d21f132fda3bce21f46498e1"
+      },
+      {
+        "frame": 41,
+        "view": "answer",
+        "camera_mm": 52.69,
+        "focus": 2.50491,
+        "sha256": "21db5ae202e1e7547a1e40dfa38fcb2174c2a110e6ae791127238207f461879a"
+      },
+      {
+        "frame": 42,
+        "view": "answer",
+        "camera_mm": 52.775,
+        "focus": 2.49995,
+        "sha256": "5f84e889367f929e8856563b14828dcc28af6d5811c90461c87c292cf03fa725"
+      },
+      {
+        "frame": 43,
+        "view": "answer",
+        "camera_mm": 52.873,
+        "focus": 2.49529,
+        "sha256": "1336b63dfdd74e8f3ef1aee87cabc555339bbe72b98801282becee4c4c2e4a8d"
+      },
+      {
+        "frame": 44,
+        "view": "answer",
+        "camera_mm": 52.982,
+        "focus": 2.49092,
+        "sha256": "6ef59d848e0dbf9d9a55b6df3f3ea36a546be5e450542eaa2e95cc2aecb8ce42"
+      },
+      {
+        "frame": 45,
+        "view": "answer",
+        "camera_mm": 53.102,
+        "focus": 2.48681,
+        "sha256": "706b3b9e05672b4c135503a5d33a04ab365ca4838e5403dae12f03d0c6bcca80"
+      },
+      {
+        "frame": 46,
+        "view": "answer",
+        "camera_mm": 53.23,
+        "focus": 2.48296,
+        "sha256": "5b7530ac9757116af3325525f66210d4d516d3a26d82b0b70d87b1c78651c6ed"
+      },
+      {
+        "frame": 47,
+        "view": "answer",
+        "camera_mm": 53.364,
+        "focus": 2.47944,
+        "sha256": "491340fe91e9bb28c6fb33fc38e8e0bbc20c9b9d66b038d826b50119fb427c8e"
+      },
+      {
+        "frame": 48,
+        "view": "answer",
+        "camera_mm": 53.503,
+        "focus": 2.47623,
+        "sha256": "640f8e22ca70a07871320fdf0fbff534000ef75857c7445c47a236e4f11c6269"
+      },
+      {
+        "frame": 49,
+        "view": "answer",
+        "camera_mm": 53.646,
+        "focus": 2.47323,
+        "sha256": "94162fbdc99ad8491f8d1b82c3e5e13b284db838302718ae854295572b892f0d"
+      },
+      {
+        "frame": 50,
+        "view": "answer",
+        "camera_mm": 53.79,
+        "focus": 2.47045,
+        "sha256": "00f683f3b05dfb607c6fa206d48e9a93c6f42deae9d7c3b31dc5afed92b39986"
+      },
+      {
+        "frame": 51,
+        "view": "answer",
+        "camera_mm": 53.934,
+        "focus": 2.46802,
+        "sha256": "1d4da2acdefac0b75fa2e7de991aff7b8e139d12c9bce1fbe8e4fdcffe862441"
+      },
+      {
+        "frame": 52,
+        "view": "answer",
+        "camera_mm": 54.077,
+        "focus": 2.466,
+        "sha256": "b5447d9598ed38bbddbbc2621db4959c5218f004f2aee10caa42b983155de674"
+      },
+      {
+        "frame": 53,
+        "view": "answer",
+        "camera_mm": 54.216,
+        "focus": 2.46423,
+        "sha256": "0a4a101ae874162e7459aeae79258352f9839368f30058bf8032a0dddc6fc1e9"
+      },
+      {
+        "frame": 54,
+        "view": "answer",
+        "camera_mm": 54.35,
+        "focus": 2.46257,
+        "sha256": "65b8ad094dc6a203202af7aabdecc31040b6373ce4d7bc4fa77a48a91130e5bf"
+      },
+      {
+        "frame": 55,
+        "view": "answer",
+        "camera_mm": 54.478,
+        "focus": 2.46104,
+        "sha256": "310ff2ca16df3bf97d1522a78c43e3bebda186e22007f8a9108ef31fad0c8a7f"
+      },
+      {
+        "frame": 56,
+        "view": "answer",
+        "camera_mm": 54.598,
+        "focus": 2.4597,
+        "sha256": "ff4b9bcbe95740d30fe3adc8d5a4f8b0fec85b535363f06433fef89f40c6211b"
+      },
+      {
+        "frame": 57,
+        "view": "answer",
+        "camera_mm": 54.707,
+        "focus": 2.45857,
+        "sha256": "2dd3770a84adb003c8c51713d723fa8934e62940b7c4c068e3041121b81fee6e"
+      },
+      {
+        "frame": 58,
+        "view": "answer",
+        "camera_mm": 54.805,
+        "focus": 2.45757,
+        "sha256": "3566981bab32bb5a15a58fa3cbd8a9760f57f43042a68dc7ba8e53de7c0d8201"
+      },
+      {
+        "frame": 59,
+        "view": "answer",
+        "camera_mm": 54.89,
+        "focus": 2.45659,
+        "sha256": "78039a2ef988981a046b30ee9e0ae06e5fae426594bb63b204768ea39f8df1eb"
+      },
+      {
+        "frame": 60,
+        "view": "answer",
+        "camera_mm": 54.96,
+        "focus": 2.45558,
+        "sha256": "183f07d2431b511dfb74a5d55b0437dc75dce5929ca8250a3934323277f1036c"
+      },
+      {
+        "frame": 61,
+        "view": "call",
+        "camera_mm": 55.86,
+        "focus": 2.45606,
+        "sha256": "026eb298b5c4b3d20d1f86c786d0a75b5a3aa33440ba0f0b9b588236cc69cc31"
+      },
+      {
+        "frame": 62,
+        "view": "call",
+        "camera_mm": 55.921,
+        "focus": 2.46056,
+        "sha256": "df8c923e95a3d58403c8ccdcc35d12d7b443295b88c80976881d0d3091a8f897"
+      },
+      {
+        "frame": 63,
+        "view": "call",
+        "camera_mm": 55.996,
+        "focus": 2.4665,
+        "sha256": "cbdefae17f7139bd9c2ff968bcb1a83c37ce9681c42e4ebb298cb11c0fcff3f2"
+      },
+      {
+        "frame": 64,
+        "view": "call",
+        "camera_mm": 56.083,
+        "focus": 2.47387,
+        "sha256": "20911040e01b450db9bdb722d1fcb45d84262e26dda2f4f9bd3e6d66bf8c79db"
+      },
+      {
+        "frame": 65,
+        "view": "call",
+        "camera_mm": 56.181,
+        "focus": 2.4826,
+        "sha256": "022680a2d4c93d70c58ff2629d17235bac3269e1b10d753c4400758055fb28b2"
+      },
+      {
+        "frame": 66,
+        "view": "call",
+        "camera_mm": 56.287,
+        "focus": 2.4924,
+        "sha256": "1e367a34c8cb5e140adc15bbc8b1700215b8b927f5a71f4050d7b5ad5779d7a9"
+      },
+      {
+        "frame": 67,
+        "view": "call",
+        "camera_mm": 56.4,
+        "focus": 2.50288,
+        "sha256": "2ef4c0e9201196ef2794e81c4cc2c99d50eeb4c8e9745ecc71df891daf76f573"
+      },
+      {
+        "frame": 68,
+        "view": "call",
+        "camera_mm": 56.519,
+        "focus": 2.51368,
+        "sha256": "5fe15b6c48794e337c50f4b639df11558b51bbd76bfe158cde0f5244c0c5cb33"
+      },
+      {
+        "frame": 69,
+        "view": "call",
+        "camera_mm": 56.642,
+        "focus": 2.52446,
+        "sha256": "3aea9cb09a09812b24d3cbefc9857b699527e672a850e6846780458019f45f8f"
+      },
+      {
+        "frame": 70,
+        "view": "call",
+        "camera_mm": 56.767,
+        "focus": 2.53499,
+        "sha256": "52e14972078689def12ea81684c25ccd097785b93e38556aebceda46a1451686"
+      },
+      {
+        "frame": 71,
+        "view": "call",
+        "camera_mm": 56.893,
+        "focus": 2.54516,
+        "sha256": "dd1ff13d0fae9a9a96415e92675179c029a1d0ceb182bec9b8bac1472fce7554"
+      },
+      {
+        "frame": 72,
+        "view": "call",
+        "camera_mm": 57.018,
+        "focus": 2.55499,
+        "sha256": "68ecfc5795987fbd4e62b4139eeddb7dd9d775f6f79d0494bb4783a9c632cef5"
+      },
+      {
+        "frame": 73,
+        "view": "call",
+        "camera_mm": 57.141,
+        "focus": 2.56454,
+        "sha256": "5e78ea60b67ef087ee09f2f418549b4d3bda17f6ceecc1a263752483d027c528"
+      },
+      {
+        "frame": 74,
+        "view": "call",
+        "camera_mm": 57.26,
+        "focus": 2.57391,
+        "sha256": "c45e4bcddfeb02a104bc6ee2c2a5e87a27d255415797d43a2167f8cf6cace087"
+      },
+      {
+        "frame": 75,
+        "view": "call",
+        "camera_mm": 57.373,
+        "focus": 2.58314,
+        "sha256": "8e79c3213da1a0317ff1713335e0125b35fed7f5d7b552db4e094a3c4a1cd2b0"
+      },
+      {
+        "frame": 76,
+        "view": "call",
+        "camera_mm": 57.479,
+        "focus": 2.59217,
+        "sha256": "8cf0eef88d780050ea376e421ac74e56e9016abe137b4437477bcab7e7900af0"
+      },
+      {
+        "frame": 77,
+        "view": "call",
+        "camera_mm": 57.577,
+        "focus": 2.60088,
+        "sha256": "6fbf91fa72287aa68b2282f9a8bfbbcbbb8ab3a84a9fa7fd9c0be1b925d16997"
+      },
+      {
+        "frame": 78,
+        "view": "call",
+        "camera_mm": 57.664,
+        "focus": 2.60902,
+        "sha256": "b9325015e9fae91677e60c4caf9e5ce2b5234eca816a414242f54dd3eead178f"
+      },
+      {
+        "frame": 79,
+        "view": "call",
+        "camera_mm": 57.739,
+        "focus": 2.61624,
+        "sha256": "6fcfaf785b05f25176f6fdee88a6b01bb97befd342b7d911f6b90ce29335b8b8"
+      },
+      {
+        "frame": 80,
+        "view": "call",
+        "camera_mm": 57.8,
+        "focus": 2.62214,
+        "sha256": "904194682fecc9add0661d513fde3d100773196c8a01e8ab6c6465157901a06a"
+      },
+      {
+        "frame": 81,
+        "view": "reply",
+        "camera_mm": 30.55,
+        "focus": 1.57675,
+        "sha256": "b019489c05f8848c04d17d6505fc78cf05be657966a310443686347ad7da89dd"
+      },
+      {
+        "frame": 82,
+        "view": "reply",
+        "camera_mm": 30.553,
+        "focus": 1.57584,
+        "sha256": "9cdb30a61f6e621a8f99c0167ad287565b80c82d3c480bbc1c079deb0a8a759f"
+      },
+      {
+        "frame": 83,
+        "view": "reply",
+        "camera_mm": 30.557,
+        "focus": 1.57477,
+        "sha256": "3b3c8ff97502b8ee3b98ea1cf5843f4b19df9f6b15fc3082b1e2fe2b2bb9cc17"
+      },
+      {
+        "frame": 84,
+        "view": "reply",
+        "camera_mm": 30.562,
+        "focus": 1.5737,
+        "sha256": "e19baa9173e012f98c545f23bef8867497673de60b496f0a862934dd97faf694"
+      },
+      {
+        "frame": 85,
+        "view": "reply",
+        "camera_mm": 30.566,
+        "focus": 1.5727,
+        "sha256": "c93241e056bd4d1b4781f078008aeeb815f74246e59485c04079336388ebbc19"
+      },
+      {
+        "frame": 86,
+        "view": "reply",
+        "camera_mm": 30.572,
+        "focus": 1.57161,
+        "sha256": "95b7812083c02558e1ebf125fd7c1594f4ede9c4dcf4b425a6d0972379c94f87"
+      },
+      {
+        "frame": 87,
+        "view": "reply",
+        "camera_mm": 30.577,
+        "focus": 1.57016,
+        "sha256": "38e4ae0da1e2e6c96a2095b1feb14b956954e4df730fc9e8f44a77b8aa462d48"
+      },
+      {
+        "frame": 88,
+        "view": "reply",
+        "camera_mm": 30.583,
+        "focus": 1.56804,
+        "sha256": "d3cd5389df41b86ccb4bf0e818731a39aed22384be34282cccac6952ced21301"
+      },
+      {
+        "frame": 89,
+        "view": "reply",
+        "camera_mm": 30.59,
+        "focus": 1.56506,
+        "sha256": "663c8ab0a907ca6fabb3722feab9ccfe4e981661858b3b4b7dadb8460fa7398d"
+      },
+      {
+        "frame": 90,
+        "view": "reply",
+        "camera_mm": 30.596,
+        "focus": 1.56125,
+        "sha256": "e8b32d817522edd8d39e59fabe1dfb00601f6f455c9b7b1bebff6910de8c7d98"
+      },
+      {
+        "frame": 91,
+        "view": "reply",
+        "camera_mm": 30.603,
+        "focus": 1.55683,
+        "sha256": "b3fc8c8f96ca4a7623e166efff08b5a2c6c591cd16b7d1ca733bfa44abb5510c"
+      },
+      {
+        "frame": 92,
+        "view": "reply",
+        "camera_mm": 30.61,
+        "focus": 1.55211,
+        "sha256": "61e121113ae631fcfb7bc17e95d164bb671b2d3b9ee432cf5ff938e8ded623ae"
+      },
+      {
+        "frame": 93,
+        "view": "reply",
+        "camera_mm": 30.617,
+        "focus": 1.54737,
+        "sha256": "9dbf25061ee16041499263257f657e32de7d169b60990519c868b3826908e624"
+      },
+      {
+        "frame": 94,
+        "view": "reply",
+        "camera_mm": 30.623,
+        "focus": 1.54277,
+        "sha256": "99b1f36b2695e51d98cbc66b3a625b3e51d083b43bff4eda1ea1f757613b175b"
+      },
+      {
+        "frame": 95,
+        "view": "reply",
+        "camera_mm": 30.63,
+        "focus": 1.53834,
+        "sha256": "4f2cdf1cbf6d39568d628a7a1d2a210e7765f7eaa104da17005bf0f9400e0524"
+      },
+      {
+        "frame": 96,
+        "view": "reply",
+        "camera_mm": 30.637,
+        "focus": 1.53401,
+        "sha256": "6df6412e9638041be594cc114437b43120aca4fd86f767da71af78c61c957d97"
+      },
+      {
+        "frame": 97,
+        "view": "reply",
+        "camera_mm": 30.644,
+        "focus": 1.5297,
+        "sha256": "ccba3979f600bcb3ee181662a1e2c66824319e1d2b007a057e41c9561b4ac270"
+      },
+      {
+        "frame": 98,
+        "view": "reply",
+        "camera_mm": 30.65,
+        "focus": 1.52533,
+        "sha256": "80001500acece4fab403074f1198d69b7f8aa08011634eb7d9bf81cee163244b"
+      },
+      {
+        "frame": 99,
+        "view": "reply",
+        "camera_mm": 30.657,
+        "focus": 1.52087,
+        "sha256": "de646b08af74f6e23ea9eecfa83e9784f69692b5356009333a3b8fb5fccdc27e"
+      },
+      {
+        "frame": 100,
+        "view": "reply",
+        "camera_mm": 30.663,
+        "focus": 1.51632,
+        "sha256": "dac1fe74e1049db29b4be8a6fa5024b02c6f15e341d340b0804523aac01bfe00"
+      },
+      {
+        "frame": 101,
+        "view": "reply",
+        "camera_mm": 30.668,
+        "focus": 1.51174,
+        "sha256": "673219bcf7ec6434d8b7e2af743d00e7d0de87c134bd2e5f546561e4370851ff"
+      },
+      {
+        "frame": 102,
+        "view": "reply",
+        "camera_mm": 30.674,
+        "focus": 1.50723,
+        "sha256": "0e03864ee74d72308b4d14feb4b277b899c3ce942a155476dd1b8f7682530700"
+      },
+      {
+        "frame": 103,
+        "view": "reply",
+        "camera_mm": 30.678,
+        "focus": 1.50291,
+        "sha256": "98c8be7f876833748b50d987376869eb078bb32e65167ef89f990f6662c0d76f"
+      },
+      {
+        "frame": 104,
+        "view": "reply",
+        "camera_mm": 30.683,
+        "focus": 1.49891,
+        "sha256": "7ca7982f71aada50b08de78f34e0056b032298e5d3bd58ff29f33abede92cd6c"
+      },
+      {
+        "frame": 105,
+        "view": "reply",
+        "camera_mm": 30.687,
+        "focus": 1.49534,
+        "sha256": "e8554b71f6b6ee0d45f1d63868da0174de73ca6d1dbedf112182397db6b9380c"
+      },
+      {
+        "frame": 106,
+        "view": "reply",
+        "camera_mm": 30.69,
+        "focus": 1.49225,
+        "sha256": "79dae65259a74515e95be675c5582862dec4d9b4c42eec00502595edae8abfdd"
+      },
+      {
+        "frame": 107,
+        "view": "release",
+        "camera_mm": 36.54,
+        "focus": 4.39083,
+        "sha256": "a0b864247248fe1391c653e4091034dd1f1508ade80407167e37fab8c484a378"
+      },
+      {
+        "frame": 108,
+        "view": "release",
+        "camera_mm": 36.533,
+        "focus": 4.39294,
+        "sha256": "ff6489034ed9e46d91560553d9a2f18c64526584fd55d5024750d6c5af6449b3"
+      },
+      {
+        "frame": 109,
+        "view": "release",
+        "camera_mm": 36.524,
+        "focus": 4.39531,
+        "sha256": "cc6c7e24ea65850b0842cb1d37a3caa38aebd828165f188f9749401ec0825d6c"
+      },
+      {
+        "frame": 110,
+        "view": "release",
+        "camera_mm": 36.515,
+        "focus": 4.39793,
+        "sha256": "ec4a1fca552d723b66c5a3357a1a03db8b3266b23f19cd0f7d911eb3e66ab22f"
+      },
+      {
+        "frame": 111,
+        "view": "release",
+        "camera_mm": 36.505,
+        "focus": 4.40077,
+        "sha256": "73d73ada90f01e9a2a5b3911e331b14b3a81e6f069260ba07d077c62693c3842"
+      },
+      {
+        "frame": 112,
+        "view": "release",
+        "camera_mm": 36.495,
+        "focus": 4.40383,
+        "sha256": "146a06d5b815d3a012a9c8d3a76d8130db362babd7b3f426e3dbdf256e804763"
+      },
+      {
+        "frame": 113,
+        "view": "release",
+        "camera_mm": 36.483,
+        "focus": 4.4071,
+        "sha256": "dfbae6ffe093f469fb3c19c1054df55d151ca66dda28149adbfc4cb7c8ee32df"
+      },
+      {
+        "frame": 114,
+        "view": "release",
+        "camera_mm": 36.471,
+        "focus": 4.41055,
+        "sha256": "7d6ceafb81399cb10695b96803d5c570a990ded40d58bcbe03fcfd675aace20c"
+      },
+      {
+        "frame": 115,
+        "view": "release",
+        "camera_mm": 36.458,
+        "focus": 4.41419,
+        "sha256": "00826a76a7382b57dd5ed6bb44215e353d6dcaefe36204e38c346ad8312e760e"
+      },
+      {
+        "frame": 116,
+        "view": "release",
+        "camera_mm": 36.445,
+        "focus": 4.41798,
+        "sha256": "1b45f8e5df57a8e2ab4b2d628e2d30a0beb1ddf9ce1799bbcc84be1e6c8fc4e9"
+      },
+      {
+        "frame": 117,
+        "view": "release",
+        "camera_mm": 36.431,
+        "focus": 4.42193,
+        "sha256": "2831c788a858b03b293fcabfaacf0a2d4a56a780bf29f3c8a9c6f8b17a77e9d0"
+      },
+      {
+        "frame": 118,
+        "view": "release",
+        "camera_mm": 36.417,
+        "focus": 4.42601,
+        "sha256": "106a3167b0fd1e6cac46f8f3b82172dc4ab804f0a78f12420a0a25d384a18252"
+      },
+      {
+        "frame": 119,
+        "view": "release",
+        "camera_mm": 36.403,
+        "focus": 4.43022,
+        "sha256": "4344c2b8d94a18830ac507168bdfc64b0c93dab77f6e869863586b96c2d99b08"
+      },
+      {
+        "frame": 120,
+        "view": "release",
+        "camera_mm": 36.388,
+        "focus": 4.43453,
+        "sha256": "e13c2f6e698f7df5727f63b8ee075223c2b063ff7e4dba27f1278573e9cb88ce"
+      },
+      {
+        "frame": 121,
+        "view": "release",
+        "camera_mm": 36.372,
+        "focus": 4.43894,
+        "sha256": "7219ee85b262b91b53b9bc29f91d31bd8481418acb4ef00d61566f8589b89532"
+      },
+      {
+        "frame": 122,
+        "view": "release",
+        "camera_mm": 36.357,
+        "focus": 4.44343,
+        "sha256": "a1518603bfa2e7c1dae1fbe532209c07dc3b3f5b0255fd5d642fa7bbb45b4f51"
+      },
+      {
+        "frame": 123,
+        "view": "release",
+        "camera_mm": 36.341,
+        "focus": 4.44799,
+        "sha256": "08f0b0eea59584d32f1d840e2056ea6bf2a3cd435f201497234c55d14a443377"
+      },
+      {
+        "frame": 124,
+        "view": "release",
+        "camera_mm": 36.325,
+        "focus": 4.4526,
+        "sha256": "7437d3478e166361ad64a87f8902f70cee7570367ce248cd864fa020afd1fa56"
+      },
+      {
+        "frame": 125,
+        "view": "release",
+        "camera_mm": 36.309,
+        "focus": 4.45725,
+        "sha256": "4f5aa97df8999ec7b5f712f6feef0d6f1efd8c45a28bf2b25a5ed99ce04d390a"
+      },
+      {
+        "frame": 126,
+        "view": "release",
+        "camera_mm": 36.293,
+        "focus": 4.46193,
+        "sha256": "8aaa33cc6bae0972a94a5ca1c7fb98e90b557c1e941d1969e52f975c14b12ba5"
+      },
+      {
+        "frame": 127,
+        "view": "release",
+        "camera_mm": 36.277,
+        "focus": 4.46662,
+        "sha256": "c4a9b0a5ad524600ac9d8a0f4b1118dd9f65daea66496637dc0d9d17a6aab0ec"
+      },
+      {
+        "frame": 128,
+        "view": "release",
+        "camera_mm": 36.261,
+        "focus": 4.47131,
+        "sha256": "9833b4f3c89a3bfa1d1c60503d68cabac6ec812e6858b4d3311dbe3987d4413b"
+      },
+      {
+        "frame": 129,
+        "view": "release",
+        "camera_mm": 36.245,
+        "focus": 4.47598,
+        "sha256": "71e80c5f667fb58308f2b973e220e7485af5655b161cba553cd631311aace182"
+      },
+      {
+        "frame": 130,
+        "view": "release",
+        "camera_mm": 36.229,
+        "focus": 4.48062,
+        "sha256": "64b21d4f4f50f1708092ece1f745e183eb0ae2611ac904690167a07746358ff6"
+      },
+      {
+        "frame": 131,
+        "view": "release",
+        "camera_mm": 36.213,
+        "focus": 4.48522,
+        "sha256": "f3c6b211b8b861dc1ea2c9469a07900af696a3ae14b221f049f8d5144aa70969"
+      },
+      {
+        "frame": 132,
+        "view": "release",
+        "camera_mm": 36.198,
+        "focus": 4.48976,
+        "sha256": "ad199acca6da0c0739e24d23087669064024323a1567e9bf3e77ef84ab8ce6e3"
+      },
+      {
+        "frame": 133,
+        "view": "release",
+        "camera_mm": 36.182,
+        "focus": 4.49422,
+        "sha256": "53afa64af63363101de0723915f66ef10d58b97dd6db764114f1e0ad2ae7719b"
+      },
+      {
+        "frame": 134,
+        "view": "release",
+        "camera_mm": 36.167,
+        "focus": 4.4986,
+        "sha256": "28f568cf029268da4f0db233510c99a91bab222fc0f9ddedff4af330e6df95dc"
+      },
+      {
+        "frame": 135,
+        "view": "release",
+        "camera_mm": 36.153,
+        "focus": 4.50287,
+        "sha256": "82a9be076ff4fe5b8c75c942ee917e46a010e520923dce6c92cd0b5d9a11e53c"
+      },
+      {
+        "frame": 136,
+        "view": "release",
+        "camera_mm": 36.139,
+        "focus": 4.50703,
+        "sha256": "a63e9812c6480f8eb55fcf9f3ba7faa0b93382d2be81aaa8fb0e6c1ea5333c2b"
+      },
+      {
+        "frame": 137,
+        "view": "release",
+        "camera_mm": 36.125,
+        "focus": 4.51106,
+        "sha256": "8929663b3b932a0b70441983ea1c2739d881c0247f5de861d5b1a8cf874e7275"
+      },
+      {
+        "frame": 138,
+        "view": "release",
+        "camera_mm": 36.112,
+        "focus": 4.51494,
+        "sha256": "a967bf24f63aa35740dae9cc892ef1ee1fa72bcc75bfdf640752e10e1728347f"
+      },
+      {
+        "frame": 139,
+        "view": "release",
+        "camera_mm": 36.099,
+        "focus": 4.51865,
+        "sha256": "19fdf5080b6bc0983926959d13742786f9f4a139294a1ffe557151852507dd1b"
+      },
+      {
+        "frame": 140,
+        "view": "release",
+        "camera_mm": 36.087,
+        "focus": 4.5222,
+        "sha256": "f85ba74ca1dfeffebe6459f8eabec82df8af4644af51e2770730635b7a59cca5"
+      },
+      {
+        "frame": 141,
+        "view": "release",
+        "camera_mm": 36.075,
+        "focus": 4.52555,
+        "sha256": "70afb474ff8527505fe882fe7d15882d7d99b94ff0d16b85507599b1e98ebf04"
+      },
+      {
+        "frame": 142,
+        "view": "release",
+        "camera_mm": 36.065,
+        "focus": 4.5287,
+        "sha256": "7a4d7a03f2f72503ee8a79e3ee66c7c85d4332ddd9cc84685bdf7a788a827f92"
+      },
+      {
+        "frame": 143,
+        "view": "release",
+        "camera_mm": 36.055,
+        "focus": 4.53163,
+        "sha256": "bd1ab0b57e9fed25b1f0986739f8dba3426a8032fb323d02e741dcb1fcc15293"
+      },
+      {
+        "frame": 144,
+        "view": "release",
+        "camera_mm": 36.046,
+        "focus": 4.53432,
+        "sha256": "f8b9271339cc830d68a918c601b64c78cd35c2962b42e22090deb204efc5ba8e"
+      },
+      {
+        "frame": 145,
+        "view": "release",
+        "camera_mm": 36.037,
+        "focus": 4.53677,
+        "sha256": "65477f3cfe39e30a4a280597c0c9f5da85c73cb798c5c8e6d3ef539e86a75844"
+      },
+      {
+        "frame": 146,
+        "view": "release",
+        "camera_mm": 36.03,
+        "focus": 4.53895,
+        "sha256": "644c6b6b1faa1598cf2f41ac86729fdb2b9a2e35b4b67e4c30be2ddc1bf6a769"
+      }
+    ]
   }
 }

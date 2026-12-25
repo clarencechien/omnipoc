@@ -26,6 +26,16 @@ section,aside{min-width:0}
 #scene,#photo{display:block;width:100%;height:100%;touch-action:none;cursor:grab;object-fit:contain}
 #scene:active{cursor:grabbing}
 #photo{background:#121b20;cursor:default}
+#old{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#121b20}
+#blade{position:absolute;background:#faf3dd;width:2px;transform:translateX(-1px);top:0;bottom:0;pointer-events:none}
+#blade::after{position:absolute;content:"↔";background:#183040;color:#fff;border:1px solid #faf3dd;left:-15px;top:calc(50% - 16px);font-size:18px;width:30px;height:30px;border-radius:16px;text-align:center;line-height:28px}
+.view.compare{cursor:ew-resize;touch-action:none}
+.view.compare img{pointer-events:none}
+#cuts{display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px;margin:10px 0;align-items:center}
+#cuts button{padding:5px 11px;font-size:14px;min-height:34px}
+#split{display:flex;gap:10px;align-items:center;font-size:13px;margin:8px 0}
+#boundary{flex:1;min-width:60px}#info{margin-top:5px}
+@media(pointer:coarse){#cuts button{min-height:44px}}
 #status,#error{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);max-width:85%;background:#132531e6;border-radius:12px;padding:13px 20px}
 #status{white-space:nowrap}
 .overlay{display:flex;justify-content:space-between;gap:10px;pointer-events:none;position:absolute;top:14px;left:15px;right:15px;font-size:13px;font-weight:600}
@@ -88,6 +98,7 @@ footer{padding:19px 0}
 <div class="view" id="viewport">
 <canvas id="scene" width="1000" height="630" aria-label="握杯手部。拖曳旋轉，可切換掌心和手背。"></canvas>
 <img id="photo" hidden alt="這一格的實際算圖">
+<img id="old" hidden alt="上一版同一格"><div id="blade" hidden></div>
 <div class="overlay" id="caption"><span id="subject"></span><span id="angle"></span></div>
 <div id="status" role="status">載入手部網格…</div><div id="error" role="alert" hidden></div>
 </div>
@@ -96,7 +107,12 @@ footer{padding:19px 0}
 <span id="gesture" class="hint">拖曳旋轉，點各部位看接觸面</span>
 <div class="flex"><button id="out" aria-label="縮小">−</button><button id="home">還原</button><button id="in" aria-label="放大">＋</button></div>
 </div>
+<div id="cuts" hidden>
+<nav aria-label="同格對照" id="editions"></nav><button id="pair" hidden>跳到雙人鏡頭</button>
+</div>
+<label id="split" hidden>上版 <input type="range" min="2" max="98" value="50" id="boundary" aria-label="移動前後版分界"> 這次</label>
 <div id="legend" class="legend"></div>
+<p id="info" class="hint" hidden></p>
 <div class="scrub">
 <div class="heading"><span id="time"></span><small id="phase"></small></div>
 <input type="range" min="1" max="146" step="1" id="timeline" aria-label="居酒屋格號">
@@ -123,7 +139,8 @@ footer{padding:19px 0}
 <p>動作取自六位角色握杯側的實際皮膚網格，每秒 25 格。為了看清手指，畫面固定杯把座標，省略袖口、指甲片和杯身。長袖下方沒有外露皮膚的部分也會截掉。視角轉動只改變觀看位置。</p>
 <p>力是指腹與掌墊在杯把法線方向的估計值。面積依皮膚三角面與杯把的距離加權估算，超過 0.52 mm 不計。各部位朝向不同，力值不能直接相加當作杯重。這裡沒有使用真人握力感測器。</p>
 <p>手腕偏折是前臂中線與腕部到四個指根中心線的夾角。肩膀的抬升量相對胸腔量測，負值表示下沉。手掌和前臂是當格肌肉帶動皮膚的最大位移，另計杯把接觸時的壓縮。形變著色包含兩者，依原表面的法線方向標示起伏。</p>
-<p>形變著色以 ±1.5 mm 為飽和值。右側力值橫條共用刻度，七個部位只涵蓋握杯手。鍵盤的左右鍵可逐格移動，空白鍵播放或暫停。沒有網路連線也可以使用。</p>
+<p id="lookNotes" hidden>「同格對照」固定時間，使用兩版各自的攝影機。拖動分界線可沿袖口或指節比較。俯拍只取每人的舉杯重拍一格。</p>
+<p>形變著色以 ±1.5 mm 為飽和值。握力數字和肌肉位移都對應這次的骨架。力值橫條共用刻度，七個部位只涵蓋握杯手。鍵盤的左右鍵可逐格移動，空白鍵播放或暫停。沒有網路連線也可以使用。</p>
 </details></footer>
 </main>
 <script type="application/json" id="capture">%CAPTURE%</script>
@@ -136,8 +153,11 @@ const {cast}=payload, names=["虎口側掌墊","小指側掌墊","拇指","食�
 const views={front:"握杯",back:"手背",palm:"掌心",forearm:"前臂",relief:"形變"};
 if(payload.stage.length) views.stage="正片";
 if(cast.Bob.photos) views.photos="側拍";
+if(cast.Bob.top) views.top="俯拍";
+$("lookNotes").hidden=!payload.earlier||!views.top;
 const canvas=$("scene"),ctx=canvas.getContext("2d",{willReadFrequently:true});
 let actor,who,geometry,which="front",selected=-1,current=1,ticket=0;
+let edition="new",sliding=false;
 let playing=false,slow=false,clock=0,start=0,paint=0,playback=0;
 let yaw=0,pitch=0,zoom=1,origin=[0,0,0],frameSize=240;
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
@@ -274,7 +294,7 @@ function drawMesh(vertices,faces,off,stride,glass){
     }
   }
 }
-function picture(){return which==="stage"||which==="photos"}
+function picture(){return which==="stage"||which==="photos"||which==="top"}
 function draw(){
   if(!geometry||picture())return;
   const box=canvas.getBoundingClientRect();
@@ -329,11 +349,37 @@ function camera(){
 }
 function legend(){
   let entries;
-  if(picture())entries=[[null,which==="stage"?"全景與雙人鏡頭 · 146 格":"單人側拍 · 45 格"],[null,"預覽 832 × 468"]];
+  if(picture())entries=[[null,which==="stage"?"全景與雙人鏡頭 · 146 格":which==="top"?"虎口 · 重拍定格":"單人側拍 · 45 格"],[null,"預覽 832 × 468"]];
   else if(which==="relief")entries=[["#469ce6","內凹 −1.5 mm"],["#b2a694","原表面"],["#ee642b","隆起 +1.5 mm"]];
   else if($("glass").checked)entries=[["#cd8456","變形後的皮膚"],["#419ca7","杯把"]];
   else entries=[["#cd8456","皮膚"],["#edc72d","距杯把 0.52 mm 內的接觸區"]];
   $("legend").innerHTML=entries.map(([c,label])=>'<span>'+(c?'<i style="--c:'+c+'"></i>':'')+label+'</span>').join("");
+}
+function updateBlade(){
+  const both=picture()&&!!payload.earlier&&edition==="both";
+  $("split").hidden=$("blade").hidden=!both;
+  $("viewport").classList.toggle("compare",both);
+  const v=$("boundary").value;
+  $("blade").style.left=v+"%";
+  $("old").style.clipPath="inset(0 "+(100-v)+"% 0 0)";
+}
+function showPhoto(){
+  const i=current-1,side=which==="photos",top=which==="top";
+  const single=top?actor.top:side?actor.photos[current-actor.side_first]:payload.stage[i];
+  const old=payload.earlier&&(top?payload.earlier.top[who]:side?payload.earlier.side[who][current-actor.side_first]:payload.earlier.stage[i]);
+  $("photo").src="data:image/webp;base64,"+(edition==="old"&&old?old:single);
+  $("photo").alt=(edition==="old"?"上版":"這次")+(top?actor.title+"俯拍":side?actor.title+"側拍":"正片")+"第 "+current+" 格";
+  $("old").hidden=!(edition==="both"&&old);
+  if(!$("old").hidden)$("old").src="data:image/webp;base64,"+old;
+  const cut=payload.cuts.find(c=>c[1]<=current&&current<=c[2]);
+  $("info").textContent=top?actor.title+" · 第 "+current+" 格，從杯口看向拇指與食指":side?actor.title+" · 攝影機跟隨手腕，數據來自新版":(
+    cut[3].length===6?"六人同場":"畫面中有"+cut[3].map(k=>cast[k].title).join("、")
+  )+"　·　數據顯示"+actor.title+"的新版動作";
+}
+function chooseEdition(id){
+  edition=id;
+  mark("editions",id);updateBlade();
+  if(picture())showPhoto();
 }
 function refresh(){
   const i=current-1,now=actor.current[i],old=actor.previous[i],mm=actor.skin_mm[i];
@@ -357,9 +403,7 @@ function refresh(){
     b.querySelector(".meter span").style.width=(100*n/scaleN)+"%";
   });
   if(picture()){
-    const img=which==="stage"?payload.stage[i]:actor.photos[current-start];
-    $("photo").src="data:image/webp;base64,"+img;
-    $("photo").alt=(which==="stage"?"正片":actor.title+"側拍")+"第 "+current+" 格";
+    showPhoto();
   }else{
     $("subject").textContent=actor.title+" · "+(actor.side===".R"?"右手":"左手");
     $("angle").textContent=selected<0?views[which]:names[selected]+"切面";
@@ -377,10 +421,17 @@ function switchMode(mode,inspect=false){
   stop();which=mode;
   if(!inspect)selected=-1;
   mark("keys",mode);
-  $("timeline").min=mode==="photos"?actor.side_first:1;
-  $("timeline").max=mode==="photos"?actor.side_first+actor.photos.length-1:payload.frames;
+  document.querySelector(".scrub").hidden=mode==="top";
+  if(mode==="top")current=actor.accent;
+  $("timeline").min=mode==="top"?actor.accent:mode==="photos"?actor.side_first:1;
+  $("timeline").max=mode==="top"?actor.accent:mode==="photos"?actor.side_first+actor.photos.length-1:payload.frames;
   if(mode==="photos"&&(current<Number($("timeline").min)||current>Number($("timeline").max)))current=actor.accent;
-  $("photo").hidden=!picture();
+  $("photo").hidden=$("info").hidden=!picture();
+  $("old").hidden=true;
+  $("editions").hidden=!payload.earlier;
+  $("cuts").hidden=!picture()||(!payload.earlier&&mode!=="stage");
+  $("pair").hidden=mode!=="stage";
+  updateBlade();
   $("tools").hidden=canvas.hidden=$("caption").hidden=picture();
   $("glass").checked=selected<0&&mode!=="palm"&&mode!=="relief";
   $("facts").textContent=selected<0?"點部位單看指腹或掌墊，重按看整手。":"顯示"+names[selected]+"附近的皮膚，重按看整手。";
@@ -442,7 +493,7 @@ $("rate").onclick=()=>{
 };
 $("play").onclick=toggle;
 document.addEventListener("keydown",e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==="INPUT")return;
+  if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==="INPUT"||which==="top")return;
   if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
     e.preventDefault();stop();setFrame(current+(e.key==="ArrowLeft"?-1:1));
   }else if(e.code==="Space"&&!e.target.matches("button,summary")){
@@ -453,6 +504,25 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
 new ResizeObserver(queueDraw).observe($("viewport"));
 nav("players",Object.fromEntries(Object.entries(cast).map(([k,v])=>[k,v.title])),pick);
 nav("keys",views,switchMode);
+nav("editions",{old:"上版",both:"同格對照",new:"這次"},chooseEdition);
+mark("editions",edition);
+$("boundary").oninput=updateBlade;
+function slide(e){
+  const rect=$("viewport").getBoundingClientRect();
+  $("boundary").value=clamp(Math.round((e.clientX-rect.left)*100/rect.width),2,98);
+  updateBlade();
+}
+$("viewport").onpointerdown=e=>{
+  if($("blade").hidden)return;
+  sliding=true;$("viewport").setPointerCapture(e.pointerId);slide(e);
+};
+$("viewport").onpointermove=e=>{if(sliding)slide(e)};
+$("viewport").onlostpointercapture=()=>{sliding=false};
+$("pair").onclick=()=>{
+  stop();
+  const [,first,last]=payload.cuts.find(c=>c[3].length===2&&c[3].includes(who));
+  setFrame(Math.round((first+last)/2));
+};
 pick("Pony");
 </script>
 </body>

@@ -20,12 +20,43 @@ from toast_view import NAMES
 from toast_replay import ORDER, OFFSETS, matched, receipt
 from toast_acting import ACCENT
 from izakaya_edit import receipts
+from izakaya_lens import CUTS
 from wrist_inspector import preview
 
+# Only this version is aligned with the "previous" skeleton traces. Its
+# older animation is intentionally left out.
+PREVIOUS_REVIEW = "994f77c897314a122f9b6bea3ce7a1dcb2532fc3591a35dc51e679f45473a520"
 
-def data(work, cache, meshes, stage=None, sides=None):
+
+def compare_source(path, sides, top=None):
+    if sha(path) != PREVIOUS_REVIEW:
+        raise ValueError("Expected the original 28d review, fetched with Git LFS")
+    with zipfile.ZipFile(path) as package:
+        html = package.read("kanpai-izakaya-both.html")
+    buf = html.split(b"const source=", 1)[1].split(b";", 1)[0]
+    original = json.loads(buf)
+    if (
+        original["start"] != OFFSETS.start
+        or len(original["stage"]) != 146
+        or set(original["players"]) != set(ORDER)
+        or any(len(person["side"]) != len(OFFSETS) for person in original["players"].values())
+    ):
+        raise ValueError("Previous review has a different camera sequence")
+    result = dict(stage=original["stage"], sha256=PREVIOUS_REVIEW)
+    if sides:
+        result["side"] = {name: original["players"][name]["side"] for name in ORDER}
+    if top:
+        result["top"] = {key: original["players"][key]["top"] for key in ORDER}
+    return result
+
+
+def data(work, cache, meshes, stage=None, sides=None, previous=None, top=None, sheet=None):
+    if top and not sides or sheet and not top:
+        raise ValueError("The overhead sheet requires both camera exposures")
+    pairs = {}
     cast = {}
     frames = receipts(stage) if stage else None
+    seen = set()
     for name in ORDER:
         info, stream = tracks(work, cache, name)
         meta = json.loads((meshes / (name + ".json")).read_text())
@@ -45,27 +76,54 @@ def data(work, cache, meshes, stage=None, sides=None):
         stream.update(meta=meta, title=NAMES[name], payload=base64.b64encode(buf).decode("ascii"))
         if frames:
             spec = frames[0]["settings"]
-            if spec["pads"][name] != info["sha256"]:
+            if spec["pads"][name] != info["sha256"] or spec["motion"][name] != sha(
+                work / "motion" / ("28d-" + name + ".npz")
+            ):
                 raise ValueError((name, "different film take"))
         if sides:
             if not frames:
                 raise ValueError("The side camera requires the ensemble receipts")
-            images = []
-            for offset in OFFSETS:
-                frame = ACCENT[name] + offset
-                file, row = receipt(sides, name, frame)
-                matched(row["settings"], spec, name)
+
+            def checked(folder, frame, camera):
+                file, row = receipt(folder, name, frame)
+                matched(row["settings"], spec, name, camera=camera)
                 if row["hairs"] != frames[frame - 1]["hairs"][name]:
                     raise ValueError((name, frame, "different simulation"))
-                images.append(preview(file))
+                if (
+                    row["sha256"] in seen
+                    or abs(row["deviation"] - stream["current"][frame - 1][0]) > 0.0007
+                ):
+                    raise ValueError((name, frame, "duplicate or mismatched photograph"))
+                seen.add(row["sha256"])
+                if frame == ACCENT[name]:
+                    pairs.setdefault(name, []).append((file, row))
+                return preview(file)
+
+            images = [checked(sides, ACCENT[name] + k, "side") for k in OFFSETS]
+            if top:
+                stream["top"] = checked(top, ACCENT[name], "overhead")
             stream.update(side_first=ACCENT[name] + OFFSETS.start, photos=images)
         cast[name] = stream
+    if sheet:
+        from toast_proof import compose
+
+        sheet.parent.mkdir(exist_ok=True, parents=True)
+        compose(pairs, sheet, overhead=True)
     pictures = [preview(stage / f"{i:04}.png") for i in range(1, 147)] if frames else []
-    return dict(cast=cast, stage=pictures, frames=146, fps=25)
+    if previous and not stage:
+        raise ValueError("Comparison requires the current 28d stage")
+    return dict(
+        cast=cast,
+        stage=pictures,
+        frames=146,
+        fps=25,
+        cuts=CUTS,
+        earlier=compare_source(previous, sides, top) if previous else None,
+    )
 
 
-def build(work, cache, meshes, output, stage=None, sides=None):
-    model = data(work, cache, meshes, stage, sides)
+def build(work, cache, meshes, output, stage=None, sides=None, previous=None, top=None, sheet=None):
+    model = data(work, cache, meshes, stage, sides, previous, top, sheet)
     template = Path(__file__).with_suffix(".template").read_text()
     if template.count("%CAPTURE%") != 1:
         raise ValueError("Viewer template needs one capture")
@@ -98,5 +156,22 @@ if __name__ == "__main__":
         p.add_argument(key, type=Path)
     p.add_argument("--stage", type=Path)
     p.add_argument("--hands", type=Path)
+    p.add_argument(
+        "--previous",
+        type=Path,
+        help="Optional kanpai-izakaya-review.zip for locked before/after photos",
+    )
+    p.add_argument("--top", type=Path, help="Optional overhead stills at each lift accent")
+    p.add_argument("--sheet", type=Path, help="Write a contact sheet from both cameras")
     args = p.parse_args()
-    build(args.work, args.cache, args.meshes, args.output, args.stage, args.hands)
+    build(
+        args.work,
+        args.cache,
+        args.meshes,
+        args.output,
+        args.stage,
+        args.hands,
+        args.previous,
+        args.top,
+        args.sheet,
+    )

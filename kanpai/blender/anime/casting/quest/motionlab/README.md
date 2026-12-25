@@ -8,6 +8,10 @@
 
 ## 六人握杯的受力與肌肉變形
 
+[**六人握杯原速 · 5.84 秒**](kanpai-grip-720p.mp4) · [日文與正體中文字幕](kanpai-grip-lyrics.mp4) · [新版全曲 · 56.3 MB](kanpai-grip-mv.mp4) · [高碼率全曲 · 179.8 MB](kanpai-grip-mv-hq.mp4)
+
+[![六人同場，點圖看完整的居酒屋鏡頭](kanpai-grip.jpg)](kanpai-grip-720p.mp4)
+
 這一版沿用第 28d 鏡的五個攝影段落。六人各自演完整段 146 格，攝影機在全景、三組雙人鏡頭、全景之間切換。畫面時間 5.84 秒，原生 1280 × 720、每秒 25 格。全曲從第 4271 格起，替換到第 4417 格之前，格號從 0 開始算。其餘 4,794 格沿用上版。
 
 [六人的逐格控制](grip-tracks.json) 同時記錄前後版本。對照基準是 [上一版持杯動作](kanpai-izakaya-720p.mp4)。每格先算肩、肘、腕和杯子，再解出讓杯子維持這條軌跡的力。拇指和四指有不同的收緊時間。掌墊配合扭矩提供支撐，抬杯和煞停時的指腹接觸面積也隨之變化。
@@ -54,9 +58,15 @@ blender_run grip_stage.py hands "$work" "$cache" "$out/hands" \
 python3 grip_edit.py "$out/stage" "$out/export" --hands "$out/hands"
 python3 grip_compare.py "$out/tracks.json" "$out/export/kanpai-grip-hands.mp4" \
   "$out/export/kanpai-grip-compare.mp4"
+# 六張俯拍定格，加上舊版畫面做同格比較
+blender_run grip_stage.py hands "$work" "$cache" "$out/top" \
+  --overhead --offsets 0 --samples 28 --passes 10 --width 1280 --shutter 126
 python3 grip_inspector.py "$work" "$cache" "$out/arms" "$out/export/kanpai-grip-review.zip" \
-  --stage "$out/stage" --hands "$out/hands"
+  --stage "$out/stage" --hands "$out/hands" --top "$out/top" \
+  --previous kanpai-izakaya-review.zip --sheet "$out/export/kanpai-grip-palms.jpg"
 ```
+
+前後對照沿用上一輪的 [六人側拍](kanpai-izakaya-hands.mp4) 和 [離線檢視檔](kanpai-izakaya-review.zip)，以 Git LFS 取回。兩版的鏡頭會各自跟手，適合比較輪廓與動作時間。分界線兩側的像素距離不能當成三維關節角度。
 
 [握杯流程](grip_stage.py)可從中斷處繼續。已完成的 PNG 必須和同名 JSON 內的影像雜湊、鏡位、取樣與程式完全相符。換腳本、杯把或手指綁定，請另建輸出目錄並重算。若用單人測試，可在 `prepare`、`inspect`、`hands` 加 `--cast Pony`，整段的檢查和同場攝影需要六人的資料。
 

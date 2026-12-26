@@ -131,7 +131,17 @@ def inspect(work, cache, film=None):
             info["tip_path_delta_in_post_mm"],
         )
     if film:
-        scripts = report["photography"]["settings"]["scripts"]
+        from cheers_fibre import validate_projection, EXTENSION
+
+        photo = report["photography"]
+        affected = {}
+        for actor, groom in photo["grooms"].items():
+            for tick, refinement in groom["refinements"].items():
+                validate_projection(refinement)
+                if "root_projection" in refinement:
+                    affected.setdefault(actor, []).append(tick)
+        photo["root_projection"] = dict(source_sha256=EXTENSION, frames=affected)
+        scripts = photo["settings"]["scripts"]
         for key in ("stage", "acting", "motion", "gesture", "cloth", "anatomy", "faces"):
             name = "cheers_" + key + ".py"
             if scripts[name] != grip_audit.sha(M / name):

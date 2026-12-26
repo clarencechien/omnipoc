@@ -31,7 +31,8 @@ from cut_motion import (
 )
 from burn_lyrics import WORDS, require_fonts, typeset
 from grip_edit import ensemble, half_speed
-from izakaya_edit import COUNT, START, END, check_text, encode, receipts, conform
+from izakaya_edit import COUNT, START, END, check_text, encode, receipts as group_receipts, conform
+from cheers_fibre import validate_projection
 from toast_acting import ACCENT
 from toast_replay import matched, receipt
 
@@ -40,7 +41,17 @@ MASTER = M / "kanpai-grip-mv-hq.mp4"
 PREFIX = "kanpai-cheers-"
 
 
+def receipts(folder):
+    rows = group_receipts(folder)
+    for row in rows:
+        for hair in row["hairs"].values():
+            if "refinement" in hair:
+                validate_projection(hair["refinement"])
+    return rows
+
+
 def main_take(folder, out, base=BASE, hq=MASTER):
+    receipts(folder)
     out.mkdir(exist_ok=True, parents=True)
     with TemporaryDirectory(dir=out) as tmp:
         work = Path(tmp)

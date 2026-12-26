@@ -11,6 +11,7 @@ import numpy as np
 
 from cheers_audit import hand, last, response, take
 from cheers_cloth import compress
+from cheers_fibre import EXTENSION, ROOT_WEIGHT, validate_projection
 from cheers_macro import OnHandle, basis, digits, moments
 from cheers_compare import SHOTS, SIZE
 import cheers_design as design
@@ -37,6 +38,25 @@ class Editorial(unittest.TestCase):
         for bad in (load[:110], np.zeros_like(load), -load, load * np.nan):
             with self.assertRaises(ValueError):
                 moments(bad)
+
+    def test_stalled_fibre_projection_requires_an_identified_rebuild(self):
+        record = dict(
+            attempts=[[l, 1, 1.195] for l in range(1, 4)] + [[4, 0, 0.0]],
+            root_peak_mm=0.030226,
+            delta_peak_mm=0.00136,
+        )
+        with self.assertRaises(ValueError):
+            validate_projection(record)
+        record["root_projection"] = dict(
+            source_sha256=EXTENSION, attempt=4, minimum_weight=ROOT_WEIGHT
+        )
+        validate_projection(record)
+        for mod in [dict(root_peak_mm=0.191), dict(delta_peak_mm=2.3), dict(root_projection={})]:
+            with self.assertRaises(ValueError):
+                validate_projection({**record, **mod})
+        record["attempts"][-1] = [4, 1, 1.195]
+        with self.assertRaises(ValueError):
+            validate_projection(record)
 
     def test_each_design_panel_is_paired_once(self):
         self.assertEqual(set(design.TILES), set(ORDER))
@@ -304,6 +324,18 @@ class Published(unittest.TestCase):
             self.assertEqual(self.film["settings"]["pads"][name], actor["load"]["sha256"])
             self.assertEqual(self.film["grooms"][name]["above_50um"], 0)
             self.assertEqual(self.film["grooms"][name]["sampled_frames"], 146)
+
+    def test_root_rebuilds_are_local_and_the_last_audit_is_clear(self):
+        info = self.film["root_projection"]
+        self.assertEqual(info["source_sha256"], EXTENSION)
+        self.assertIn(45, info["frames"]["Senior"])
+        for name, groom in self.film["grooms"].items():
+            self.assertEqual(groom["frames_with_residual"], 0)
+            for tick, entry in groom["refinements"].items():
+                validate_projection(entry)
+                self.assertEqual(
+                    int(tick) in info["frames"].get(name, []), "root_projection" in entry
+                )
 
     def test_ensemble_and_lyrics(self):
         settings = self.film["settings"]

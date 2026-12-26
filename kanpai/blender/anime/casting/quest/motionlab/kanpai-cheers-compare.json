@@ -1,0 +1,118 @@
+{
+  "shot": "28d",
+  "duration": 10.72,
+  "fps": 12.5,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "frames": 134,
+  "audio": false,
+  "windows": {
+    "Bob": {
+      "source": [
+        40,
+        60
+      ],
+      "clip": [
+        1,
+        21
+      ],
+      "crop": [
+        80,
+        94,
+        616,
+        616
+      ]
+    },
+    "Junior": {
+      "source": [
+        40,
+        60
+      ],
+      "clip": [
+        22,
+        42
+      ],
+      "crop": [
+        558,
+        0,
+        616,
+        616
+      ]
+    },
+    "Pony": {
+      "source": [
+        61,
+        80
+      ],
+      "clip": [
+        43,
+        62
+      ],
+      "crop": [
+        92,
+        84,
+        616,
+        616
+      ]
+    },
+    "Host": {
+      "source": [
+        61,
+        80
+      ],
+      "clip": [
+        63,
+        82
+      ],
+      "crop": [
+        614,
+        0,
+        616,
+        616
+      ]
+    },
+    "Lead": {
+      "source": [
+        81,
+        106
+      ],
+      "clip": [
+        83,
+        108
+      ],
+      "crop": [
+        8,
+        12,
+        616,
+        616
+      ]
+    },
+    "Senior": {
+      "source": [
+        81,
+        106
+      ],
+      "clip": [
+        109,
+        134
+      ],
+      "crop": [
+        662,
+        86,
+        616,
+        616
+      ]
+    }
+  },
+  "scale": 1,
+  "left": "4c00e0e236cf5cfee873137a422ead1df924486682f15054bf3853ba2cdcb538",
+  "right": "05a85e07696d4d59c44fa2d838a35cdd69352f8f1d0681ddcf9afc57a554aae0",
+  "checks": [
+    "matching audio, shot, shutter and timeline",
+    "half speed PTS and decoded pictures"
+  ],
+  "sha256": "c6b51e31ae2d75cc188e3f2e4ddb70bfdd51390e1277c715df1e73f5b9039384",
+  "bytes": 5484122
+}

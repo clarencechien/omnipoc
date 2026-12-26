@@ -2,7 +2,15 @@
 
 ## 乾杯クエスト｜36 鏡 3D MV
 
-[**六人握杯原速 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-720p.mp4) · [日文與正體中文字幕](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-lyrics.mp4) · [新版全曲 · 56.3 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-mv.mp4) · [高碼率全曲 · 179.8 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-mv-hq.mp4)
+[**六人舉杯 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-lyrics.mp4) · [同場無字幕](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-720p.mp4) · [前後對照 · 半速](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-compare.mp4) · [全曲 · 56.2 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv.mp4) · [高碼率全曲 · 179.8 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv-hq.mp4)
+
+**居酒屋第 28d 鏡** 在原鏡位重拍六人舉杯。先看目光如何帶動轉頭，再看沒握杯的手怎麼接話。對照影片左側為上一輪，右側為本輪。全曲保留日文與正體中文歌詞，只有 02:50.84 至 02:56.68 更換畫面。 [看數據和 CPU 重拍方法](kanpai/blender/anime/casting/quest/motionlab/README.md#六人舉杯的眼神和手勢)
+
+[![居酒屋六人的同場畫面](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-lyrics.mp4)
+
+**前一輪的手掌受力試驗**
+
+[**六人握杯原速 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-720p.mp4) · [日文與正體中文字幕](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-lyrics.mp4) · [握杯版全曲 · 56.3 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-mv.mp4) · [高碼率全曲 · 179.8 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-mv-hq.mp4)
 
 [**六人手部前後對照**](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-compare.mp4) · [半速看肌肉與指腹](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-study.mp4) · [原速側拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-hands.mp4) · [半速慢放](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-hands-half.mp4) · [手背與虎口](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-palms.jpg) · [旋轉手掌與同格檢視](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-review.zip)
 

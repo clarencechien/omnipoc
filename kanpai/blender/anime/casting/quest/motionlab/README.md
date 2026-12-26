@@ -6,9 +6,77 @@
 
 [臉部控制與影像回推，12.16 秒](kanpai-face-readback.mp4) · [臉部測試方法](#用-gnm-量眼瞼和嘴唇)
 
+## 六人舉杯的眼神和手勢
+
+[**六人舉杯 · 5.84 秒**](kanpai-cheers-lyrics.mp4) · [同場無字幕](kanpai-cheers-720p.mp4) · [前後對照 · 半速](kanpai-cheers-compare.mp4) · [全曲 · 56.2 MB](kanpai-cheers-mv.mp4) · [高碼率全曲 · 179.8 MB](kanpai-cheers-mv-hq.mp4)
+
+[![居酒屋六人的同場畫面](kanpai-cheers.jpg)](kanpai-cheers-lyrics.mp4)
+
+### 怎麼看這一輪
+
+**同場版**以全景開場，依序切到短髮和後輩、馬尾和店長、主角和前輩，最後回到全景。六人每一格都在場景中影響照明與反射，雙人鏡頭只讓這一組出現在鏡頭與透射畫面內。前後對照的左邊是 [上一輪](kanpai-grip-720p.mp4)，右邊是這次。對照取兩版一樣的 616 × 616 區域，每個雙人段看兩遍，分別跟一個人的動作。134 格半速播放共 10.72 秒，無聲。
+
+**全曲**長 3 分 17.60 秒，保留日文、正體中文、原有 AAC 音軌和 36 個章節。僅替換 02:50.84 到 02:56.68 之間的第 28d 鏡，從第 4,271 格到第 4,416 格，這裡全曲從 0 起算。原版其餘 4,794 格保留。近景試片與居酒屋鏡內的格號則從 1 起算。
+
+### 這次改了多少
+
+手腕採用前臂到掌骨的方向差，肩膀採用鎖骨相對胸腔中立姿勢的抬升量。下表比較兩次動作的峰值。指尖一欄先把兩版轉進各自的杯把座標，再找五指末端和上一版相差最遠的距離。這樣能排除手臂整體抬高和鏡位的影響。
+
+| 角色 | 最大折腕角，舊 → 新 | 肩膀抬高，舊 → 新 | 杯把座標的最大指尖差 |
+| --- | ---: | ---: | ---: |
+| 短髮 | 7.26 → 5.34° | 12.83 → 11.43 mm | 1.44 mm |
+| 後輩 | 7.87 → 5.94° | 17.91 → 16.01 mm | 1.54 mm |
+| 馬尾 | 7.41 → 5.44° | 14.73 → 14.21 mm | 1.67 mm |
+| 店長 | 7.46 → 5.38° | 19.94 → 19.14 mm | 2.22 mm |
+| 主角 | 7.45 → 5.63° | 21.56 → 19.86 mm | 1.43 mm |
+| 前輩 | 8.21 → 6.06° | 20.95 → 18.75 mm | 1.51 mm |
+
+[逐格資料](cheers-tracks.json)包含五指與眼神、嘴角、下顎、左右臉頰等控制曲線。[檢查紀錄](cheers-geometry.json)的 `retake` 保存腕部角度和肩線比較，`shutter_samples` 保存快門前後的皮膚與衣料檢查。五個指腹與兩個掌墊的壓力由負載模型估計。手腕、肌腱、掌墊與指節用同一套皮膚修形。關節角度、皮膚變形及畫面上看得到的差異要分開評估。詳細步驟見[製作指南](../../../../../../guide.md#從一個笑容看出舉杯的重量)。
+
+### 這次 CPU 的實測耗時
+
+| 鏡位 | 每格取樣數 | 格數 | 每格耗時中位數 | 逐格耗時合計 |
+| --- | ---: | ---: | ---: | ---: |
+| 六人同場 | 48 | 146 | 237 秒 | 9 小時 48 分 |
+
+使用 Blender 4.3.2、Cycles 和四個虛擬 CPU，原生 1280 × 720。時間是通過驗收的每格模擬和渲染耗時合計，未含搭景、試拍、停機、失敗重試或剪輯。
+
+### 在 CPU 重拍同一段
+
+沿用[環境準備](#重做這組試驗)的 `blender_run` 和 `$work/motion/28d-*.npz`。在目前的 motionlab 目錄執行。先用 Git LFS 取回場景、角色與這裡的 `kanpai-grip-mv.mp4`、`kanpai-grip-mv-hq.mp4`、`kanpai-grip-720p.mp4`、`kanpai-grip-review.zip`。第一、二個檔案提供原曲時間軸、聲音與全曲其他鏡頭，後兩個提供上一輪的比較基準。
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+out="$work/cheers"
+cache="$out/cache"
+mkdir -p "$cache" "$out/export"
+blender_run cheers_stage.py prepare "$work" "$cache"
+blender_run cheers_stage.py inspect "$work" "$cache" --verbose
+python3 cheers_audit.py "$work" "$cache" "$out/geometry.json" "$out/tracks.json"
+KANPAI_TAKE="$work" KANPAI_CHEERS_CACHE="$cache" python3 -m unittest test_cheers
+
+# 尚未拍攝也能檢查握姿
+blender_run cheers_capture.py "$work" "$cache" "$out/arms"
+python3 cheers_inspector.py "$work" "$cache" "$out/arms" "$out/trial"
+
+# 六人同場，全景和三組雙人鏡頭
+blender_run cheers_fibre.py stage "$work" "$cache" "$out/stage" \
+  --samples 48 --width 1280 --passes 10 --shutter 126 --jobs 3
+python3 cheers_audit.py "$work" "$cache" "$out/geometry.json" "$out/tracks.json" \
+  --photography "$out/stage"
+python3 cheers_edit.py "$out/stage" "$out/export"
+python3 cheers_compare.py "$out/export"
+```
+
+拍攝用的 [cheers_fibre.py](cheers_fibre.py) 會載入 [cheers_stage.py](cheers_stage.py)。如果連續三次重建鄰近髮絲的接觸後仍然卡住，第四次會略微放寬髮根的移動權重。原本的直徑、位移限制及最後的碰撞檢查仍然生效。
+
+拍攝前可以先用 `--frames 12 52 67 90 114 146` 拍六張同場樣片。要省時間看單人表演，可先試 `portraits` 並加 `--cast Bob Pony --offsets -4 4`。修改骨架、衣料或皮膚演算法後，請另開一個輸出目錄重建相依的快取。若只是中途暫停，保持程式與設定相同、重跑原指令即可續拍。
+
+同場影片每秒 25 格，快門角 126°。負載、皮膚和袖片檢查都使用自己的快取。從 [cheers_stage.py](cheers_stage.py) 呼叫這輪選用的角色、鏡頭和表演控制，直接執行 [grip_stage.py](grip_stage.py) 仍可回到前一版。
+
 ## 六人握杯的受力與肌肉變形
 
-[**六人握杯原速 · 5.84 秒**](kanpai-grip-720p.mp4) · [日文與正體中文字幕](kanpai-grip-lyrics.mp4) · [新版全曲 · 56.3 MB](kanpai-grip-mv.mp4) · [高碼率全曲 · 179.8 MB](kanpai-grip-mv-hq.mp4)
+[**六人握杯原速 · 5.84 秒**](kanpai-grip-720p.mp4) · [日文與正體中文字幕](kanpai-grip-lyrics.mp4) · [握杯版全曲 · 56.3 MB](kanpai-grip-mv.mp4) · [高碼率全曲 · 179.8 MB](kanpai-grip-mv-hq.mp4)
 
 [**六人手部前後對照**](kanpai-grip-compare.mp4) · [半速看肌肉與指腹](kanpai-grip-study.mp4) · [原速側拍](kanpai-grip-hands.mp4) · [半速慢放](kanpai-grip-hands-half.mp4) · [手背與虎口](kanpai-grip-palms.jpg) · [旋轉手掌與同格檢視](kanpai-grip-review.zip)
 

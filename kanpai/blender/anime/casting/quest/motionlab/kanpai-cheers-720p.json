@@ -1,0 +1,22 @@
+{
+  "shot": "28d",
+  "frames": 146,
+  "source_frames": [
+    4271,
+    4417
+  ],
+  "fps": 25,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "renderer": "CYCLES",
+  "device": "CPU",
+  "samples": 48,
+  "shutter": 126.0,
+  "audio": "excerpt, 25 ms fade in and 160 ms fade out",
+  "soundtrack": "SHA256=b8328f12ee4f35e0c866dfd98ad264c533428d686bc8cc9c54686f4519ad4287",
+  "lyrics": false,
+  "sha256": "05a85e07696d4d59c44fa2d838a35cdd69352f8f1d0681ddcf9afc57a554aae0",
+  "bytes": 8430842
+}

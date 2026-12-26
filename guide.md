@@ -1,6 +1,12 @@
 # 乾杯クエスト｜從一隻手到六位角色的 3D 動畫製作指南
 
-[**六人握杯原速 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-720p.mp4) · [日文與正體中文字幕](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-lyrics.mp4) · [新版全曲 · 56.3 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-mv.mp4) · [高碼率全曲 · 179.8 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-mv-hq.mp4)
+[**六人舉杯 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-lyrics.mp4) · [同場無字幕](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-720p.mp4) · [前後對照 · 半速](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-compare.mp4) · [全曲 · 56.2 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv.mp4) · [高碼率全曲 · 179.8 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv-hq.mp4)
+
+[**從一個笑容看出舉杯的重量**](#從一個笑容看出舉杯的重量) · [看數據和 CPU 重拍方法](kanpai/blender/anime/casting/quest/motionlab/README.md#六人舉杯的眼神和手勢)
+
+**前一輪的手掌受力試驗**
+
+[**六人握杯原速 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-720p.mp4) · [日文與正體中文字幕](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-lyrics.mp4) · [握杯版全曲 · 56.3 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-mv.mp4) · [高碼率全曲 · 179.8 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-mv-hq.mp4)
 
 [**六人手部前後對照**](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-compare.mp4) · [半速看肌肉與指腹](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-study.mp4) · [原速側拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-hands.mp4) · [半速慢放](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-hands-half.mp4) · [手背與虎口](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-palms.jpg) · [旋轉手掌與同格檢視](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-review.zip)
 
@@ -342,6 +348,31 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 - **SimReady Materials**　[官方說明](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/blob/v0.2.0/README.md#license)明列材質和貼圖使用 [MIT-0](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/blob/v0.2.0/LICENSE.md)，可商用、改作、散布且無強制署名。保留來源和版本方便重製。
 
 發行前另查角色、真人表演、歌詞、作詞作曲、錄音和歌聲的授權範圍。散布渲染影片、提供可編輯角色包、將模型權重包進產品，三者要分別評估。
+
+## 從一個笑容看出舉杯的重量
+
+看[同格對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-compare.mp4)時，先遮住酒杯，留意肩膀有沒有聳起、視線落到哪裡。再看酒杯停住時，手指和空著的那隻手有沒有跟著停住。這次第 28d 鏡的六個人各有一個回應別人的時機。最容易辨認的例子是短髮女生收手到胸前、馬尾女生張開手掌接話。
+
+### 先留住接觸，再改動作
+
+1. **把上一版留在相同的時間軸上。** 從[舊版握杯](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-720p.mp4)和同一份 146 格骨架出發，保留腳步、人物站位和歌曲節拍。[動作控制](kanpai/blender/anime/casting/quest/motionlab/cheers_motion.py)分開安排準備、抬杯、回應和收手。重心先在胸腰轉移，鎖骨跟上，肘部和杯子的軌跡各自有弧度。手肘落點由原本的雙骨 IK 解出，沿前臂分攤旋轉。試著只改一個人的 `BEATS`，就能看清動作節奏的影響。
+2. **把握把當成尺。** 在杯把座標檢查手腕有沒有滑走。再量五指末端的位置和每指兩個關節的彎曲角，保留拇指支撐、無名指跟進和小指放鬆的時間差。[皮膚修形](kanpai/blender/anime/casting/quest/motionlab/cheers_anatomy.py)沿手臂改變腕部截面，在拇指根部留凹面，讓手背肌腱延續到前臂。接著才用五個指腹和兩個掌墊的受力調整壓扁與回彈。看數值時要分開「骨頭轉了多少」「皮膚變了多少」與「攝影機拍到多少」。
+3. **空手也要有動機。** [另一手的 IK](kanpai/blender/anime/casting/quest/motionlab/cheers_gesture.py)在角色胸腔的局部座標設定目標，讓手掌回到胸前、跟著應答或放鬆。各指分開決定張開角度和起動時間。前輩的右前臂原本向內碰到外套，移出一點再重解手肘，測試時連袖窿一起檢查。
+4. **讓眼睛先找到人。** [眼神和表情](kanpai/blender/anime/casting/quest/motionlab/cheers_acting.py)把視線、頭部傾斜、嘴角、左右臉頰和眨眼分開控制。頭轉過去時，眼球會回補一部分角度。大笑前留出吸氣和聆聽的時間，保留原曲既有的閉唇格。[六種頭型](kanpai/blender/anime/casting/quest/motionlab/cheers_faces.py)分別調整虹膜、鼻尖、臉頰、下顎和嘴寬，也調整瀏海與髮頂的體積。檢查時看張眼、閉眼和轉頭三段，尤其留意眼鏡有沒有碰到臉頰。這次把主角和前輩的鏡框前緣分別上移約 4.9 和 2.6 mm，後端仍留在耳朵上。店長的髮根跟著頭巾邊緣收束，頭頂保留高度。
+5. **重算衣料和接觸。** 折肘時要檢查內襯和外袖。馬尾女生右肘彎過 92° 後，[袖片修正](kanpai/blender/anime/casting/quest/motionlab/cheers_cloth.py)才開始逐漸生效。保留袖口和袖窿的縫合點，再算兩層衣料。前輩的問題出在手臂動線，改上一步的目標就能處理。先看衝突發生的位置，有助於選對修法。
+6. **在出片尺寸看一遍。** [個人鏡頭](kanpai/blender/anime/casting/quest/motionlab/cheers_portrait.py)從眼睛、杯把和杯身取跟拍中心。前臂正對鏡頭時，手腕和深色袖口可能疊成一圈。換角度後要複查握把會不會被杯身遮住。在有歌詞的畫面，將持杯的 15 個指節末端投影到 1280 × 720 畫面，為雙行字幕和指腹厚度保留空間。
+
+### 髮絲卡住時先重現那一格
+
+前輩在第 45 格有一對線段重疊 1.195 微米。用同一組髮根權重重算四次，位置都沒改變。先保存該格的髮根、半徑、引導曲線位移和纖維索引，再以原場景重現。這次保留原始十輪求解，只有在三次局部重算仍有重疊時，才在[第四次修正](kanpai/blender/anime/casting/quest/motionlab/cheers_fibre.py)將髮根最小移動權重從 0.0029 暫時提高到 0.014。還原權重後核對根部和全絲位移上限，再檢查剩餘的碰撞。這一格只有 4 個控制點改變，最大移動 1.36 微米。碰撞紀錄以超過 1 微米的重疊為準。
+
+用 `photography.root_projection.frames` 找出受影響的角色和格號，再看 `grooms` 裡各人的 `refinements`。每次重算都記下候選重疊量和程式版本。單人和多人鏡頭在同一格要有相同的髮絲檢查結果。
+
+### 怎麼判讀檢查結果
+
+看[逐格記錄](kanpai/blender/anime/casting/quest/motionlab/cheers-tracks.json)和[幾何檢查](kanpai/blender/anime/casting/quest/motionlab/cheers-geometry.json)時，用 `retake` 裡的 `peak_bend_deg` 比較前臂與掌骨方向的最大夾角。`peak_shoulder_rise_mm` 以胸腔跟著轉動的中立鎖骨為基準。兩者各自取全段最高值，可能落在不同的格。角度變小只能說明這一版少了極端折腕。自然度還得看肩膀的節奏、眼神與手勢是否合拍。
+
+[重算說明與六人量測](kanpai/blender/anime/casting/quest/motionlab/README.md#六人舉杯的眼神和手勢)列出完整步驟。每格取快門開始、中心和結束三個姿勢，共 2,628 組。這樣能找出中心格看不到的衣袖穿插，仍可能漏掉取樣之間或檢查範圍以外的碰撞。握力來自杯重和慣性估算，肌肉外形由骨架、負載和皮膚修形共同驅動。這版沒有量測真人握力、重新錄製六人逐指動捕或做完整人體組織的有限元素模擬。
 
 ## 從舉杯的重量修手指和前臂
 

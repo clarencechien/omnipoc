@@ -142,6 +142,7 @@ footer{padding:19px 0}
 <div class="detail"><span>肩膀上抬</span><b id="rise"></b></div>
 <div class="detail"><span>手掌變形</span><b id="palm"></b></div>
 <div class="detail"><span>前臂變形</span><b id="arm"></b></div>
+<div class="detail" id="bendRow" hidden><span id="bendTitle">指節彎曲</span><b id="bend"></b></div>
 </aside>
 </div>
 <footer><details><summary>這些數字怎麼看</summary>
@@ -162,9 +163,12 @@ $("capture").remove();
 const {cast}=payload, names=["虎口側掌墊","小指側掌墊","拇指","食指","中指","無名指","小指"];
 const views={front:"握杯",back:"手背",palm:"掌心",forearm:"前臂",relief:"形變"};
 if(payload.stage.length) views.stage="正片";
-if(cast.Bob.photos) views.photos="側拍";
-if(cast.Bob.top) views.top="俯拍";
-$("lookNotes").hidden=!payload.earlier||!views.top;
+if(cast.Bob.photos) views.photos=payload.portraits?"近景":"側拍";
+if(cast.Bob.top) views.top=payload.reverse?"反側":"俯拍";
+$("lookNotes").hidden=!payload.earlier||(!views.top&&!payload.portraits);
+if(payload.portraits){
+  $("lookNotes").textContent="「同格對照」使用兩版相同的正片鏡位。選「近景」看本輪單人演出，或點選一根手指，查看相鄰三節指骨之間的兩個夾角。";
+}
 const canvas=$("scene"),ctx=canvas.getContext("2d",{willReadFrequently:true});
 let actor,who,geometry,which="front",selected=-1,current=1,ticket=0;
 let edition="new",sliding=false,layer="final";
@@ -240,7 +244,7 @@ function camera(){
 }
 function legend(){
   let entries;
-  if(picture())entries=[[null,which==="stage"?"全景與雙人鏡頭 · 146 格":which==="top"?"虎口 · 重拍定格":"單人側拍 · 45 格"],[null,"預覽 832 × 468"]];
+  if(picture())entries=[[null,which==="stage"?"全景與雙人鏡頭 · 146 格":which==="top"?(payload.reverse?"重拍前 4 格 · 反側":"虎口 · 重拍定格"):"單人"+views.photos+" · 45 格"],[null,"預覽 832 × 468"]];
   else if(which==="relief"&&layer==="rig")entries=[["#b2a694","純骨架蒙皮是形變基準"]];
   else if(which==="relief")entries=[["#469ce6","內凹 −1.5 mm"],["#b2a694","原表面"],["#ee642b","隆起 +1.5 mm"]];
   else if($("glass").checked)entries=[["#cd8456",layer==="rig"?"骨架帶動的皮膚":"變形後的皮膚"],["#419ca7","杯把"]];
@@ -249,8 +253,11 @@ function legend(){
     entries.push(["#ff3e35","未校正的穿入區"]);
   $("legend").innerHTML=entries.map(([c,label])=>'<span>'+(c?'<i style="--c:'+c+'"></i>':'')+label+'</span>').join("");
 }
+function canCompare(){
+  return !!payload.earlier&&(which==="stage"||(which==="photos"&&!!payload.earlier.side)||(which==="top"&&!!payload.earlier.top));
+}
 function updateBlade(){
-  const both=picture()&&!!payload.earlier&&edition==="both";
+  const both=canCompare()&&edition==="both";
   $("split").hidden=$("blade").hidden=!both;
   $("viewport").classList.toggle("compare",both);
   const v=$("boundary").value;
@@ -260,13 +267,13 @@ function updateBlade(){
 function showPhoto(){
   const i=current-1,side=which==="photos",top=which==="top";
   const single=top?actor.top:side?actor.photos[current-actor.side_first]:payload.stage[i];
-  const old=payload.earlier&&(top?payload.earlier.top[who]:side?payload.earlier.side[who][current-actor.side_first]:payload.earlier.stage[i]);
+  const old=canCompare()&&(top?payload.earlier.top[who]:side?payload.earlier.side[who][current-actor.side_first]:payload.earlier.stage[i]);
   $("photo").src="data:image/webp;base64,"+(edition==="old"&&old?old:single);
-  $("photo").alt=(edition==="old"?"上版":"這次")+(top?actor.title+"俯拍":side?actor.title+"側拍":"正片")+"第 "+current+" 格";
+  $("photo").alt=(edition==="old"&&old?"上版":"這次")+(top?actor.title+views.top:side?actor.title+views.photos:"正片")+"第 "+current+" 格";
   $("old").hidden=!(edition==="both"&&old);
   if(!$("old").hidden)$("old").src="data:image/webp;base64,"+old;
   const cut=payload.cuts.find(c=>c[1]<=current&&current<=c[2]);
-  $("info").textContent=top?actor.title+" · 第 "+current+" 格，從杯口看向拇指與食指":side?actor.title+" · 攝影機跟隨手腕，數據來自新版":(
+  $("info").textContent=top?actor.title+" · 第 "+current+(payload.reverse?" 格，切回近景可看同一刻的另一側":" 格，從杯口看向拇指與食指"):side?actor.title+(payload.portraits?" · 同一場動作，鏡頭跟著眼神和杯把":" · 攝影機跟隨手腕，數據來自新版"):(
     cut[3].length===6?"六人同場":"畫面中有"+cut[3].map(k=>cast[k].title).join("、")
   )+"　·　數據顯示"+actor.title+"的新版動作";
 }
@@ -289,6 +296,12 @@ function refresh(){
   $("rise").textContent=now[2].toFixed(1)+" mm";
   $("palm").textContent=mm[2].toFixed(2)+" mm";
   $("arm").textContent=mm[0].toFixed(2)+" mm";
+  const angles=selected>=2&&actor.flexion_deg?.[i]?.[selected-2];
+  $("bendRow").hidden=!angles;
+  if(angles){
+    $("bendTitle").textContent=names[selected]+"彎曲";
+    $("bend").textContent=angles.map(a=>a.toFixed(1)+"°").join(" / ");
+  }
   rows.forEach((b,k)=>{
     const n=actor.normal_N[i][k],area=actor.area_mm2[i][k];
     b.setAttribute("aria-pressed",String(k===selected));
@@ -316,14 +329,15 @@ function switchMode(mode,inspect=false){
   if(!inspect)selected=-1;
   mark("keys",mode);
   document.querySelector(".scrub").hidden=mode==="top";
-  if(mode==="top")current=actor.accent;
-  $("timeline").min=mode==="top"?actor.accent:mode==="photos"?actor.side_first:1;
-  $("timeline").max=mode==="top"?actor.accent:mode==="photos"?actor.side_first+actor.photos.length-1:payload.frames;
+  const still=actor.reverse_frame??actor.accent;
+  if(mode==="top")current=still;
+  $("timeline").min=mode==="top"?still:mode==="photos"?actor.side_first:1;
+  $("timeline").max=mode==="top"?still:mode==="photos"?actor.side_first+actor.photos.length-1:payload.frames;
   if(mode==="photos"&&(current<Number($("timeline").min)||current>Number($("timeline").max)))current=actor.accent;
   $("photo").hidden=$("info").hidden=!picture();
   $("old").hidden=true;
-  $("editions").hidden=!payload.earlier;
-  $("cuts").hidden=!picture()||(!payload.earlier&&mode!=="stage");
+  $("editions").hidden=!canCompare();
+  $("cuts").hidden=!canCompare()&&mode!=="stage";
   $("pair").hidden=mode!=="stage";
   updateBlade();
   $("tools").hidden=canvas.hidden=$("caption").hidden=picture();

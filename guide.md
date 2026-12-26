@@ -2,6 +2,8 @@
 
 [**六人握杯原速 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-720p.mp4) · [日文與正體中文字幕](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-lyrics.mp4) · [新版全曲 · 56.3 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-mv.mp4) · [高碼率全曲 · 179.8 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-mv-hq.mp4)
 
+[**六人手部前後對照**](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-compare.mp4) · [半速看肌肉與指腹](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-study.mp4) · [原速側拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-hands.mp4) · [半速慢放](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-hands-half.mp4) · [手背與虎口](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-palms.jpg) · [旋轉手掌與同格檢視](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-review.zip)
+
 [**握杯的受力與肌肉變形**](#從舉杯的重量修手指和前臂) · [六人數值與 CPU 重建方式](kanpai/blender/anime/casting/quest/motionlab/README.md#六人握杯的受力與肌肉變形)
 
 [**居酒屋握杯時的手腕**](#居酒屋握杯時的手腕) · [前一版居酒屋全曲](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-mv.mp4) · [5.84 秒舉杯](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-lyrics.mp4) · [六人手部特寫](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-hands.mp4) · [動作前後並排](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-compare.mp4) · [離線逐格檢視器 ZIP](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-review.zip) · [手腕前後對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-izakaya-wrist.jpg) · [CPU 重建](kanpai/blender/anime/casting/quest/motionlab/README.md#居酒屋的六人握杯)
@@ -360,6 +362,7 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 - **看動作。** 先看手指收緊、杯口減速、肩膀落回去三個時刻。六人最高手腕偏折從 9.52° 降至 8.21°，最大殘餘扭轉從 8.87° 降至 6.59°，肩膀最大抬升從 25.94 降至 21.56 mm。保留每人的差別。這些數字是這一鏡的比較值，換姿勢沒有理由沿用同一個角度。
 - **看肉感。** 手掌和前臂因肌肉控制分別移動最多 2.23 和 2.47 mm，另有握把校正。關掉杯把後，選拇指、食指或掌墊，就能看原本被遮住的接觸帶。面積是依間距加權的估計值。數字來自動畫控制和模型尺寸，沒有量測演員逐指握力。
+- **隔離變形來源。** [逐格檢視檔](kanpai/blender/anime/casting/quest/motionlab/kanpai-grip-review.zip)解壓後開啟 `kanpai-grip.html`。選短髮，停在第 39 格。固定手腕、指節和杯子，切「只看骨架」和「加上肌肉」比較手背，再切「完整握杯」看指腹如何壓扁。前兩個狀態刻意關閉接觸校正，檢查穿模要切回最後一項。接著移到第 58 格，食指法向力從約 51.2 N 退到 39.5 N，貼合面積從 61.8 降至 52.6 mm²。這是杯子仍握著，手指卻已經放鬆的例子。
 - **查穿模。** 每人每格在快門開啟、中心和關閉各測一次，共 2,628 組。這類離散檢查對快門內的突跳有幫助，無法排除取樣點之間的所有交疊。再檢查輸出的 PNG、影片時碼、日中雙語字幕與原有音軌。
 
 ## 居酒屋握杯時的手腕

@@ -1,1 +1,2 @@
 kanpai-izakaya-review.zip filter=lfs diff=lfs merge=lfs -text
+kanpai-grip-review.zip filter=lfs diff=lfs merge=lfs -text

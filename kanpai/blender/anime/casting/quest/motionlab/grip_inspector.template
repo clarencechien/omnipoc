@@ -32,6 +32,11 @@ section,aside{min-width:0}
 .view.compare{cursor:ew-resize;touch-action:none}
 .view.compare img{pointer-events:none}
 #cuts{display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px;margin:10px 0;align-items:center}
+#layers{gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 11px}
+#layers button{font-size:14px;min-height:34px;padding:6px 10px}
+#layers button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+#stageNote{font-size:13px;color:var(--dim);flex:1 1 160px}
+@media(pointer:coarse){#layers button{min-height:44px}}
 #cuts button{padding:5px 11px;font-size:14px;min-height:34px}
 #split{display:flex;gap:10px;align-items:center;font-size:13px;margin:8px 0}
 #boundary{flex:1;min-width:60px}#info{margin-top:5px}
@@ -107,6 +112,10 @@ footer{padding:19px 0}
 <span id="gesture" class="hint">拖曳旋轉，點各部位看接觸面</span>
 <div class="flex"><button id="out" aria-label="縮小">−</button><button id="home">還原</button><button id="in" aria-label="放大">＋</button></div>
 </div>
+<div class="flex" id="layers" hidden>
+<nav id="build" aria-label="同一個姿勢的三種變形階段"></nav>
+<span id="stageNote"></span>
+</div>
 <div id="cuts" hidden>
 <nav aria-label="同格對照" id="editions"></nav><button id="pair" hidden>跳到雙人鏡頭</button>
 </div>
@@ -124,7 +133,7 @@ footer{padding:19px 0}
 </div>
 </section>
 <aside class="panel">
-<div class="heading"><h2>握力分布</h2><small>模擬估值</small></div>
+<div class="heading"><h2>握力分布</h2><small id="kind">模擬估值</small></div>
 <div class="list" id="contact"><div class="fields"><span>接觸部位</span><span>力 N</span><span>面積 mm²</span></div></div>
 <p class="hint" id="facts">點部位單看指腹或掌墊，重按看整手。</p>
 <hr>
@@ -137,6 +146,7 @@ footer{padding:19px 0}
 </div>
 <footer><details><summary>這些數字怎麼看</summary>
 <p>動作取自六位角色握杯側的實際皮膚網格，每秒 25 格。為了看清手指，畫面固定杯把座標，省略袖口、指甲片和杯身。長袖下方沒有外露皮膚的部分也會截掉。視角轉動只改變觀看位置。</p>
+<p id="layerNote" hidden>三階段共用同一副骨架。「只看骨架」保留骨架帶動的表皮。「加上肌肉」再計入掌墊、肌腱、指節和前臂肌群。「完整握杯」最後加入指腹壓縮、切向滑移和虎口間距校正。前兩項刻意關閉接觸校正，所以皮膚可能進入杯把。握力表固定對應完成校正的狀態。</p>
 <p>力是指腹與掌墊在杯把法線方向的估計值。面積依皮膚三角面與杯把的距離加權估算，超過 0.52 mm 不計。各部位朝向不同，力值不能直接相加當作杯重。這裡沒有使用真人握力感測器。</p>
 <p>手腕偏折是前臂中線與腕部到四個指根中心線的夾角。肩膀的抬升量相對胸腔量測，負值表示下沉。手掌和前臂是當格肌肉帶動皮膚的最大位移，另計杯把接觸時的壓縮。形變著色包含兩者，依原表面的法線方向標示起伏。</p>
 <p id="lookNotes" hidden>「同格對照」固定時間，使用兩版各自的攝影機。拖動分界線可沿袖口或指節比較。俯拍只取每人的舉杯重拍一格。</p>
@@ -157,10 +167,10 @@ if(cast.Bob.top) views.top="俯拍";
 $("lookNotes").hidden=!payload.earlier||!views.top;
 const canvas=$("scene"),ctx=canvas.getContext("2d",{willReadFrequently:true});
 let actor,who,geometry,which="front",selected=-1,current=1,ticket=0;
-let edition="new",sliding=false;
+let edition="new",sliding=false,layer="final";
+const explanations={rig:"只保留骨架帶動的皮膚，未校正接觸。",fibres:"肌肉和肌腱已出力，未校正接觸。",final:"肌肉出力，指腹和掌墊貼合杯把。"};
 let playing=false,slow=false,clock=0,start=0,paint=0,playback=0;
 let yaw=0,pitch=0,zoom=1,origin=[0,0,0],frameSize=240;
-const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 function nav(host,labels,callback){
   for(const [key,label] of Object.entries(labels)){
     const button=document.createElement("button");
@@ -172,128 +182,8 @@ function mark(host,key){
   for(const b of $(host).querySelectorAll("button"))
     b.setAttribute("aria-pressed",String(b.dataset.key===key));
 }
-async function unpack(info){
-  if(!globalThis.DecompressionStream) throw Error("請使用支援離線解壓縮的新版瀏覽器。");
-  const m=info.meta;
-  const source=atob(info.payload),compressed=new Uint8Array(source.length);
-  for(let k=0;k<source.length;k++)compressed[k]=source.charCodeAt(k);
-  const buffer=await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer();
-  let cursor=0;
-  function take(type,count){
-    const part=new type(buffer,cursor,count);
-    cursor=(cursor+part.byteLength+3)&~3;
-    return part;
-  }
-  const n=m.vertex_count,v=n*4,base=take(Float32Array,v);
-  const skin=take(Uint16Array,3*m.face_count),group=take(Uint8Array,n);
-  const bar=take(Float32Array,3*m.handle_count),handle=take(Uint16Array,3*m.handle_faces);
-  const delta=take(Int16Array,v*(m.frames-1)),poses=new Float32Array(v*m.frames);
-  if(cursor!==m.bytes||cursor!==buffer.byteLength)throw Error("網格資料不完整。");
-  poses.set(base);
-  const shift=new Int32Array(v);
-  for(let i=0,ix=0;i<delta.length;i++){
-    shift[ix]+=delta[i];poses[i+v]=base[ix]+shift[ix]/m.scale;
-    if(++ix===v)ix=0;
-  }
-  return {n,v,poses,skin,group,bar,handle,r:m.radius,points:new Float32Array(6*Math.max(n,m.handle_count)),
-          normals:new Float32Array(3*Math.max(n,m.handle_count))};
-}
-
-// Orthographic CPU rasterizer in handle space. The signed displacement
-// is a per-point Blender attribute, not a distance from the first pose.
+%RASTER%
 let bitmap=null,depth=null;
-function drawMesh(vertices,faces,off,stride,glass){
-  const {points:p,normals:n,group,r:radius}=geometry;
-  const count=glass?vertices.length/3:geometry.n;
-  const w=canvas.width,h=canvas.height,pixels=bitmap.data;
-  const ca=Math.cos(yaw),sa=Math.sin(yaw),ce=Math.cos(pitch),se=Math.sin(pitch);
-  const scale=h/frameSize*zoom;
-  const solo=selected>=0&&!glass,hotspots=!glass&&which!=="relief"&&!$("glass").checked;
-  n.fill(0);
-  for(let f=0;f<faces.length;f+=3){
-    const a=off+faces[f]*stride,b=off+faces[f+1]*stride,c=off+faces[f+2]*stride;
-    const ux=vertices[b]-vertices[a],uy=vertices[b+1]-vertices[a+1],uz=vertices[b+2]-vertices[a+2];
-    const vx=vertices[c]-vertices[a],vy=vertices[c+1]-vertices[a+1],vz=vertices[c+2]-vertices[a+2];
-    const x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;
-    for(let k=f;k<f+3;k++){
-      const i=faces[k]*3;
-      n[i]+=x;n[i+1]+=y;n[i+2]+=z;
-    }
-  }
-  for(let i=0;i<count;i++){
-    const ix=off+i*stride,m=i*3,j=i*6;
-    const x=vertices[ix]-origin[0],y=vertices[ix+1]-origin[1],z=vertices[ix+2]-origin[2];
-    const f=x*ca+y*sa;
-    p[j]=(y*ca-x*sa)*scale+w*.5;
-    p[j+1]=(f*se-z*ce)*scale+h*.53;
-    p[j+2]=f*ce+z*se;
-    const inv=1/Math.max(1e-7,Math.sqrt(n[m]*n[m]+n[m+1]*n[m+1]+n[m+2]*n[m+2]));
-    const axis=n[m]*ca+n[m+1]*sa;
-    const nx=(n[m+1]*ca-n[m]*sa)*inv,ny=(n[m+2]*ce-axis*se)*inv;
-    const nz=(axis*ce+n[m+2]*se)*inv;
-    const fill=Math.max(0,.8*nx+.56*ny-.21*nz);
-    const key=Math.max(0,-.50*nx+.61*ny+.61*nz);
-    const light=.39+.62*key+.1*ny+.2*fill;
-    const edge=Math.pow(Math.max(0,1-Math.abs(nz)),3);
-    const spec=Math.pow(Math.max(0,-.28*nx+.34*ny+.896*nz),glass?38:21)*(glass?186:29);
-    let red=224,green=150,blue=105;
-    if(glass){
-      red=80;green=171;blue=185;
-    }else if(which==="relief"){
-      const d=clamp(vertices[ix+3]/1.5,-1,1),amount=Math.sqrt(Math.abs(d));
-      red=201+amount*(d>0?54:-153);
-      green=195+amount*(d>0?-104:-41);
-      blue=181+amount*(d>0?-143:69);
-    }
-    const rim=edge*(glass?117:44);
-    p[j+3]=red*light+spec+.63*rim;
-    p[j+4]=green*light+spec+rim;
-    p[j+5]=blue*light+spec+1.35*rim+12*fill;
-  }
-  for(let f=0;f<faces.length;f+=3){
-    const i=faces[f],j=faces[f+1],k=faces[f+2];
-    if(solo&&group[i]!==selected&&group[j]!==selected&&group[k]!==selected)continue;
-    const a=i*6,b=j*6,c=k*6;
-    const ax=p[a],ay=p[a+1],bx=p[b],by=p[b+1],cx=p[c],cy=p[c+1];
-    const l=Math.max(0,Math.ceil(Math.min(ax,bx,cx))),r=Math.min(w-1,Math.floor(Math.max(ax,bx,cx)));
-    const top=Math.max(0,Math.ceil(Math.min(ay,by,cy))),bot=Math.min(h-1,Math.floor(Math.max(ay,by,cy)));
-    if(l>r||top>bot)continue;
-    const ux=bx-ax,uy=by-ay,vx=cx-ax,vy=cy-ay;
-    const det=ux*vy-uy*vx;
-    if(Math.abs(det)<1e-7)continue;
-    const du=vy/det,dv=-uy/det;
-    const ia=off+i*stride,ib=off+j*stride,ic=off+k*stride;
-    for(let y=top;y<=bot;y++){
-      let u=(l-ax)*du-(y-ay)*vx/det,v=(l-ax)*dv+(y-ay)*ux/det;
-      for(let x=l,index=y*w+l;x<=r;x++,index++,u+=du,v+=dv){
-        if(u<-.00001||v<-.00001||u+v>1.00001)continue;
-        const t=1-u-v;
-        const z=t*p[a+2]+u*p[b+2]+v*p[c+2];
-        if(z<=depth[index])continue;
-        depth[index]=z;
-        const px=index*4;
-        pixels[px]=t*p[a+3]+u*p[b+3]+v*p[c+3];
-        pixels[px+1]=t*p[a+4]+u*p[b+4]+v*p[c+4];
-        pixels[px+2]=t*p[a+5]+u*p[b+5]+v*p[c+5];
-        // Recompute distance on the curved contact band at each sample.
-        // Linear interpolation of the distances misses chord interiors.
-        if(hotspots){
-          const sx=vertices[ia]*t+vertices[ib]*u+vertices[ic]*v;
-          const sy=vertices[ia+1]*t+vertices[ib+1]*u+vertices[ic+1]*v;
-          const gap=Math.sqrt(sx*sx+sy*sy)-radius;
-          if(gap<.52){
-            const s=clamp((.52-gap)/.37,0,1);
-            const h=s*s*(3-2*s);
-            pixels[px]=pixels[px]*(1-h)+255*h;
-            pixels[px+1]=pixels[px+1]*(1-h)+225*h;
-            pixels[px+2]=pixels[px+2]*(1-h)+53*h;
-          }
-        }
-        pixels[px+3]=255;
-      }
-    }
-  }
-}
 function picture(){return which==="stage"||which==="photos"||which==="top"}
 function draw(){
   if(!geometry||picture())return;
@@ -309,8 +199,9 @@ function draw(){
   }
   bitmap.data.fill(0);depth.fill(-Infinity);
   const g=geometry;
-  drawMesh(g.poses,g.skin,(current-1)*g.v,4,false);
-  if($("glass").checked)drawMesh(g.bar,g.handle,0,3,true);
+  const view={geometry,canvas,bitmap,depth,yaw,pitch,origin,frameSize,zoom,selected,layer,which,handle:$("glass").checked};
+  drawMesh(view,g.surface(layer,current-1),g.skin,0,4,false);
+  if(view.handle)drawMesh(view,g.bar,g.handle,0,3,true);
   ctx.putImageData(bitmap,0,0);
 }
 function queueDraw(){
@@ -350,9 +241,12 @@ function camera(){
 function legend(){
   let entries;
   if(picture())entries=[[null,which==="stage"?"全景與雙人鏡頭 · 146 格":which==="top"?"虎口 · 重拍定格":"單人側拍 · 45 格"],[null,"預覽 832 × 468"]];
+  else if(which==="relief"&&layer==="rig")entries=[["#b2a694","純骨架蒙皮是形變基準"]];
   else if(which==="relief")entries=[["#469ce6","內凹 −1.5 mm"],["#b2a694","原表面"],["#ee642b","隆起 +1.5 mm"]];
-  else if($("glass").checked)entries=[["#cd8456","變形後的皮膚"],["#419ca7","杯把"]];
+  else if($("glass").checked)entries=[["#cd8456",layer==="rig"?"骨架帶動的皮膚":"變形後的皮膚"],["#419ca7","杯把"]];
   else entries=[["#cd8456","皮膚"],["#edc72d","距杯把 0.52 mm 內的接觸區"]];
+  if(!picture()&&which!=="relief"&&layer!=="final"&&!$("glass").checked)
+    entries.push(["#ff3e35","未校正的穿入區"]);
   $("legend").innerHTML=entries.map(([c,label])=>'<span>'+(c?'<i style="--c:'+c+'"></i>':'')+label+'</span>').join("");
 }
 function updateBlade(){
@@ -433,6 +327,8 @@ function switchMode(mode,inspect=false){
   $("pair").hidden=mode!=="stage";
   updateBlade();
   $("tools").hidden=canvas.hidden=$("caption").hidden=picture();
+  $("layers").hidden=picture()||!actor.meta.layers;
+  $("kind").textContent=picture()||layer==="final"?"模擬估值":"完整握杯時的估值";
   $("glass").checked=selected<0&&mode!=="palm"&&mode!=="relief";
   $("facts").textContent=selected<0?"點部位單看指腹或掌墊，重按看整手。":"顯示"+names[selected]+"附近的皮膚，重按看整手。";
   camera();legend();refresh();
@@ -504,6 +400,16 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
 new ResizeObserver(queueDraw).observe($("viewport"));
 nav("players",Object.fromEntries(Object.entries(cast).map(([k,v])=>[k,v.title])),pick);
 nav("keys",views,switchMode);
+function isolate(key){
+  layer=key;
+  mark("build",key);
+  $("stageNote").textContent=explanations[key];
+  $("kind").textContent=key==="final"?"模擬估值":"完整握杯時的估值";
+  legend();queueDraw();
+}
+nav("build",{rig:"只看骨架",fibres:"加上肌肉",final:"完整握杯"},isolate);
+$("layerNote").hidden=!cast.Bob.meta.layers;
+isolate("final");
 nav("editions",{old:"上版",both:"同格對照",new:"這次"},chooseEdition);
 mark("editions",edition);
 $("boundary").oninput=updateBlade;

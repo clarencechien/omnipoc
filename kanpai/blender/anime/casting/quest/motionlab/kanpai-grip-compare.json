@@ -1,0 +1,26 @@
+{
+  "frames": 270,
+  "fps": 25,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "order": [
+    "Bob",
+    "Junior",
+    "Pony",
+    "Host",
+    "Lead",
+    "Senior"
+  ],
+  "same_frames": true,
+  "source": [
+    "144c3091a438a42d4a6fe94fd70dcea37f7dfa42c5a17491bf28152c18581c74",
+    "29de2298c8c2d0f5dc23dd9cb7b7f7ad91d1dc55f9fa87b5818be5ff53b264ce"
+  ],
+  "tracks": "dfd83ad8a704913d78cdd559840d406094ec620c8379e2242bab11220bc62e94",
+  "presentation": "Two independent tracking cameras. One fixed crop per hand side. Force scale 0 to 60 N.",
+  "soundtrack": "SHA256=fda1f836cd5c13b617dcacac9afc4729c8d7c23c7dee56694fee20fe520fdf7c",
+  "sha256": "8c76c2257f78cfa0d166335d03daafc53168de5a8444b99e99ac1c6fe451c92d",
+  "bytes": 8293020
+}

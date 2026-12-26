@@ -60,6 +60,16 @@ def data(work, cache, meshes, stage=None, sides=None, previous=None, top=None, s
     for name in ORDER:
         info, stream = tracks(work, cache, name)
         meta = json.loads((meshes / (name + ".json")).read_text())
+        if "layers" in meta:
+            reference = meta["layers"]
+            if (
+                reference["components"] != 7
+                or reference["peak_error_mm"] > 0.00434
+                or reference["max_recomposition_error_mm"] > 0.001
+                or reference["max_skin_trace_error_mm"] > 0.0002
+                or min(reference["peak_layer_mm"]) <= 0
+            ):
+                raise ValueError((name, "diagnostic mesh differs from the film"))
         source = meshes / (name + ".bin")
         buf = source.read_bytes()
         if (
@@ -104,6 +114,8 @@ def data(work, cache, meshes, stage=None, sides=None, previous=None, top=None, s
                 stream["top"] = checked(top, ACCENT[name], "overhead")
             stream.update(side_first=ACCENT[name] + OFFSETS.start, photos=images)
         cast[name] = stream
+    if len({"layers" in entry["meta"] for entry in cast.values()}) != 1:
+        raise ValueError("Mixed single and multi-stage captures")
     if sheet:
         from toast_proof import compose
 
@@ -122,11 +134,24 @@ def data(work, cache, meshes, stage=None, sides=None, previous=None, top=None, s
     )
 
 
-def build(work, cache, meshes, output, stage=None, sides=None, previous=None, top=None, sheet=None):
+def build(
+    work,
+    cache,
+    meshes,
+    output,
+    stage=None,
+    sides=None,
+    previous=None,
+    top=None,
+    sheet=None,
+    report=None,
+):
     model = data(work, cache, meshes, stage, sides, previous, top, sheet)
     template = Path(__file__).with_suffix(".template").read_text()
-    if template.count("%CAPTURE%") != 1:
-        raise ValueError("Viewer template needs one capture")
+    raster = Path(__file__).with_name("grip_raster.cjs").read_text()
+    if template.count("%CAPTURE%") != 1 or template.count("%RASTER%") != 1:
+        raise ValueError("Viewer template needs one capture and one mesh renderer")
+    template = template.replace("%RASTER%", raster)
     text = template.replace(
         "%CAPTURE%",
         json.dumps(model, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace(
@@ -147,7 +172,22 @@ def build(work, cache, meshes, output, stage=None, sides=None, previous=None, to
         target.write_text(text)
     else:
         raise ValueError("Expected .html or .zip")
-    print(target, target.stat().st_size, sha(target))
+    digest = sha(target)
+    if report is not None:
+        summary = dict(
+            sha256=digest,
+            bytes=target.stat().st_size,
+            renderer_sha256=sha(M / "grip_raster.cjs"),
+            fps=model["fps"],
+            frames=model["frames"],
+            side_frames=sum(len(a.get("photos", [])) for a in model["cast"].values()),
+            overhead_stills=sum("top" in a for a in model["cast"].values()),
+            earlier_sha256=model["earlier"]["sha256"] if previous else None,
+            sheet_sha256=sha(sheet) if sheet else None,
+            actors={name: a["meta"] for name, a in model["cast"].items()},
+        )
+        report.write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
+    print(target, target.stat().st_size, digest)
 
 
 if __name__ == "__main__":
@@ -163,6 +203,9 @@ if __name__ == "__main__":
     )
     p.add_argument("--top", type=Path, help="Optional overhead stills at each lift accent")
     p.add_argument("--sheet", type=Path, help="Write a contact sheet from both cameras")
+    p.add_argument(
+        "--report", type=Path, help="Write a compact manifest of the packed skin and source hashes"
+    )
     args = p.parse_args()
     build(
         args.work,
@@ -174,4 +217,5 @@ if __name__ == "__main__":
         args.previous,
         args.top,
         args.sheet,
+        args.report,
     )

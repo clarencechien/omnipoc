@@ -235,6 +235,15 @@ class Published(unittest.TestCase):
         previous = meta("kanpai-izakaya-hands")
         current = meta("kanpai-grip-hands")
         verify_motion(self.tracks, previous, current)
+        shot = [r["sha256"] for r in self.geometry["photography"]["frames"]]
+        seen = set()
+        for name in ORDER:
+            source = current["sequence"][name]
+            self.assertEqual(source["stage_frames"], [shot[ACCENT[name] + k - 1] for k in OFFSETS])
+            self.assertEqual(len(source["side_frames"]), len(OFFSETS))
+            seen.update(source["side_frames"])
+        self.assertEqual(len(seen), len(ORDER) * len(OFFSETS))
+        self.assertTrue(seen.isdisjoint(shot))
         compare = meta("kanpai-grip-compare")
         self.assertEqual(compare["source"], [previous["sha256"], current["sha256"]])
         self.assertEqual(compare["tracks"], digest(M / "grip-tracks.json"))
@@ -283,8 +292,8 @@ class Published(unittest.TestCase):
     def test_recut_chain(self):
         from grip_audit import sha
 
-        def inventory(name):
-            path = M / (name + ".mp4")
+        def inventory(name, ext=".mp4"):
+            path = M / (name + ext)
             row = json.loads(path.with_suffix(".json").read_text())
             if path.stat().st_size == row["bytes"]:
                 self.assertEqual(sha(path), row["sha256"])
@@ -295,6 +304,9 @@ class Published(unittest.TestCase):
                 self.assertIn("size " + str(row["bytes"]), lines)
             return row
 
+        inventory("kanpai-grip-review", ".zip")
+        for suffix in ("hands", "hands-half", "compare", "study"):
+            inventory("kanpai-grip-" + suffix)
         clean = inventory("kanpai-grip-720p")
         lyrics = inventory("kanpai-grip-lyrics")
         self.assertEqual(lyrics["soundtrack"], clean["soundtrack"])
@@ -319,3 +331,135 @@ class Published(unittest.TestCase):
             self.assertEqual(new["unmodified_frames"], 4794)
             self.assertEqual(new["replaced"], {"28d": [4271, 4417]})
             self.assertNotEqual(new["sha256"], before["sha256"])
+
+    def check_surface(self, player, name):
+        import base64
+        from hashlib import sha256
+        import zlib
+
+        meta = player["meta"]
+        packet = base64.b64decode(player["payload"], validate=True)
+        self.assertEqual(sha256(packet).hexdigest(), meta["sha256"])
+        self.assertEqual(len(packet), meta["compressed_bytes"])
+        raw = zlib.decompress(packet)
+        self.assertEqual(len(raw), meta["bytes"])
+        cursor = 0
+
+        def read(fmt, count):
+            nonlocal cursor
+            ar = np.frombuffer(raw, dtype=fmt, count=count, offset=cursor)
+            cursor = (cursor + ar.nbytes + 3) & ~3
+            return ar
+
+        points = meta["vertex_count"]
+        first = read("<f4", points * 4).reshape(points, 4)
+        self.assertTrue(np.isfinite(first).all())
+        self.assertLess(int(read("<u2", meta["face_count"] * 3).max()), points)
+        self.assertEqual(set(read("u1", points)), set(range(8)))
+        self.assertTrue(np.isfinite(read("<f4", meta["handle_count"] * 3)).all())
+        self.assertLess(int(read("<u2", meta["handle_faces"] * 3).max()), meta["handle_count"])
+        steps = read("<i2", 145 * points * 4).reshape(145, points, 4)
+        layers = read("<i2", 146 * points * 7).reshape(146, points, 7)
+        self.assertEqual(cursor, len(raw))
+
+        # Decode the actual integer stream independently of the JS player.
+        # Each frame's maximum fibre motion must reproduce the curve used
+        # in the film. The two stored offsets are rounded independently.
+        displacement = np.zeros((points, 7), dtype=np.int32)
+        travel = np.zeros((points, 4), dtype=np.int32)
+        peaks = []
+        for frame, layer in enumerate(layers):
+            displacement += layer
+            if frame:
+                travel += steps[frame - 1]
+            self.assertLess(int(np.abs(displacement).max()), 32767)
+            points_xy = first[:, :2] + travel[:, :2] / meta["scale"]
+            self.assertGreater(
+                float(np.linalg.norm(points_xy, axis=1).min()), meta["radius"] + 0.025
+            )
+            correction = displacement[:, 3:6] / meta["scale"]
+            muscle = correction - displacement[:, :3] / meta["scale"]
+            peaks.append([np.linalg.norm(group, axis=1).max() for group in (muscle, correction)])
+        np.testing.assert_allclose(
+            np.array(peaks)[:, 0],
+            np.max(player["skin_mm"], axis=1),
+            rtol=0,
+            atol=0.0088,
+            err_msg=name,
+        )
+        np.testing.assert_allclose(
+            np.max(peaks, axis=0),
+            meta["layers"]["peak_layer_mm"],
+            rtol=0,
+            atol=0.0088,
+            err_msg=name,
+        )
+
+    def test_review_manifest(self):
+        from grip_audit import sha
+        from grip_inspector import PREVIOUS_REVIEW
+
+        manifest = json.loads((M / "kanpai-grip-review.json").read_text())
+        self.assertEqual(manifest["earlier_sha256"], PREVIOUS_REVIEW)
+        self.assertEqual(manifest["renderer_sha256"], sha(M / "grip_raster.cjs"))
+        self.assertEqual(manifest["sheet_sha256"], sha(M / "kanpai-grip-palms.jpg"))
+        self.assertEqual(
+            [manifest[k] for k in ("fps", "frames", "side_frames", "overhead_stills")],
+            [25, 146, 270, 6],
+        )
+        for name in ORDER:
+            entry = manifest["actors"][name]
+            load = self.geometry["actors"][name]["load"]
+            self.assertEqual(entry["signature"], load["signature"])
+            self.assertEqual(entry["pads_sha256"], load["sha256"])
+            self.assertEqual(entry["side"], self.tracks["actors"][name]["side"])
+            self.assertEqual(entry["frames"], 146)
+            self.assertLessEqual(entry["peak_error_mm"], 0.00434)
+            self.assertLessEqual(entry["layers"]["peak_error_mm"], 0.00434)
+            self.assertLess(entry["layers"]["max_recomposition_error_mm"], 0.001)
+            self.assertLess(entry["layers"]["max_skin_trace_error_mm"], 0.0002)
+        study = json.loads((M / "kanpai-grip-study.json").read_text())
+        replay = json.loads((M / "kanpai-grip-hands.json").read_text())
+        self.assertEqual(study["source_sha256"], replay["sha256"])
+        self.assertEqual(study["review_sha256"], manifest["sha256"])
+        self.assertEqual(study["tracks"], sha(M / "grip-tracks.json"))
+        self.assertEqual(study["frames"], 270)
+        self.assertEqual(study["support_samples"], 270 * 7)
+        self.assertEqual(tuple(study["order"]), ORDER)
+        self.assertFalse(study["audio"])
+        self.assertEqual(study["fps"], 12.5)
+
+    def test_review_payload(self):
+        import base64
+        import io
+        from PIL import Image
+        from grip_study import capture
+
+        path = M / "kanpai-grip-review.zip"
+        if path.stat().st_size < 1024:
+            self.skipTest("Fetch the offline viewer with Git LFS to decode the skin")
+        manifest = json.loads(path.with_suffix(".json").read_bytes())
+        data = capture(path)
+        self.assertEqual(data["frames"], 146)
+        self.assertEqual(data["fps"], 25)
+        older = data["earlier"]
+        self.assertEqual(older["sha256"], manifest["earlier_sha256"])
+        self.assertEqual(len(data["stage"]), 146)
+        self.assertEqual(len(older["stage"]), 146)
+        pictures = list(data["stage"]) + list(older["stage"])
+        for name in ORDER:
+            player = data["cast"][name]
+            self.assertEqual(player["meta"], manifest["actors"][name])
+            self.assertEqual(player["side_first"], ACCENT[name] + OFFSETS[0])
+            self.assertEqual(len(player["photos"]), len(OFFSETS))
+            self.assertEqual(len(older["side"][name]), len(OFFSETS))
+            for k, v in self.tracks["actors"][name].items():
+                self.assertEqual(player[k], v, (name, k))
+            self.check_surface(player, name)
+            pictures.extend(player["photos"] + older["side"][name])
+            pictures.extend([player["top"], older["top"][name]])
+        self.assertEqual(len(pictures), 2 * (146 + 270 + 6))
+        self.assertEqual(len(set(pictures)), len(pictures))
+        for preview in pictures:
+            with Image.open(io.BytesIO(base64.b64decode(preview, validate=True))) as image:
+                self.assertEqual((image.format, image.size), ("WEBP", (832, 468)))

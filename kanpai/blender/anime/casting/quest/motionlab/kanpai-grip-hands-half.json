@@ -1,0 +1,16 @@
+{
+  "duration": 21.6,
+  "fps": 12.5,
+  "frames": 270,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "source_sha256": "29de2298c8c2d0f5dc23dd9cb7b7f7ad91d1dc55f9fa87b5818be5ff53b264ce",
+  "audio": false,
+  "checks": [
+    "all decoded frames and presentation timestamps"
+  ],
+  "sha256": "40db0b7235bb52478802774c00ee23a18a658c447edc23d5ff93b9ab693da54e",
+  "bytes": 11903993
+}

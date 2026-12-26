@@ -10,6 +10,12 @@
 
 [**六人握杯原速 · 5.84 秒**](kanpai-grip-720p.mp4) · [日文與正體中文字幕](kanpai-grip-lyrics.mp4) · [新版全曲 · 56.3 MB](kanpai-grip-mv.mp4) · [高碼率全曲 · 179.8 MB](kanpai-grip-mv-hq.mp4)
 
+[**六人手部前後對照**](kanpai-grip-compare.mp4) · [半速看肌肉與指腹](kanpai-grip-study.mp4) · [原速側拍](kanpai-grip-hands.mp4) · [半速慢放](kanpai-grip-hands-half.mp4) · [手背與虎口](kanpai-grip-palms.jpg) · [旋轉手掌與同格檢視](kanpai-grip-review.zip)
+
+**先看同一個人的同一格。** 前後對照影片左邊是前一輪的手腕校正，右邊是這次的受力版本。每人 45 格，六段共 10.8 秒。兩邊的攝影機分別跟著各版本的手移動。橫條共用 0 到 60 N 的刻度，顯示五個指腹的估計法向力。掌墊數值收在離線檢視檔。兩支半速影片都保留這次側拍的 270 格，放慢到 21.6 秒，不插補畫面，省略音軌。
+
+**要看隱藏在杯把後面的部位**，下載 ZIP 解壓後，用新版瀏覽器開啟 `kanpai-grip.html`。選角色，關閉杯把，點一個指腹或掌墊，再拖曳旋轉。點「形變」看皮膚的起伏。切到「正片」「側拍」或「俯拍」可選「同格對照」拖動分界線。正片可跳到該角色的雙人鏡頭。俯拍只取每人一次舉杯的定格。檢視檔內的照片為 832 × 468 預覽，影片保留 1280 × 720。
+
 [![六人同場，點圖看完整的居酒屋鏡頭](kanpai-grip.jpg)](kanpai-grip-720p.mp4)
 
 這一版沿用第 28d 鏡的五個攝影段落。六人各自演完整段 146 格，攝影機在全景、三組雙人鏡頭、全景之間切換。畫面時間 5.84 秒，原生 1280 × 720、每秒 25 格。全曲從第 4271 格起，替換到第 4417 格之前，格號從 0 開始算。其餘 4,794 格沿用上版。
@@ -27,7 +33,25 @@
 
 手腕偏折以肘到腕、腕到四個掌指關節中心的兩條軸量測。抬肩相對胸腔計算。最後一欄是指腹接觸校正前，肌肉控制帶動外露皮膚的最大位移。角色袖長不同，外露網格長度也不同。衣服底下的肌肉變形另用前臂碰撞體傳給兩層衣料。這些數據可以定位突跳，動作好不好看仍要看原速的表演。
 
+### 哪一格能看出手指在出力
+
+看短髮的右手。在半速拆解第 0.64 秒（居酒屋第 39 格），食指的估計法向力是 51.2 N，接觸面積約 61.8 mm²。到第 2.16 秒（第 58 格），兩者退到 39.5 N、52.6 mm²。杯子還拿在手上，手指已經鬆了一點。
+
+- 左圖是側拍。下方灰線是上版，綠線是本次的手腕偏折與肩膀升降，圓點對應當格。
+- 右上固定在杯把座標，從手背看肌肉和肌腱帶動的皮膚。暖色向外，冷色向內。色階在 ±1.5 mm 飽和，幾何位移維持原比例。手掌和前臂各自列出當格的最大位移。
+- 右下從掌側看。黃色把藏在皮膚後面的接觸面投影到畫面上，包括五個指腹和兩塊掌墊。兩處重疊時會連成一片。黃色區域的大小會隨觀看角度改變，要讀實際模型估算的面積，請看前後對照或離線檢視檔。
+
+在檢視檔中選「形變」，停在同一格切換「只看骨架」「加上肌肉」「完整握杯」。三者共用同一組關節角度和杯子位置。前兩項暫時移除杯把接觸校正，皮膚可能穿入杯把。最後一項才包含指腹壓縮、切向滑移與虎口校正。右欄握力固定顯示完成校正的估值。[匯出紀錄](kanpai-grip-review.json)可核對六人共 876 個姿勢的網格和烘焙來源。
+
 ### 在 CPU 重算握杯
+
+這次用 Blender 4.3.2 的 Cycles 和 4 個虛擬 CPU。下表統計每格的模擬與渲染時間，未計入場景準備、重拍測試與剪輯。六人同場的 146 格構成正片，另外兩組用來檢查握杯動作。
+
+| 鏡位 | 取樣數 | 格數 | 每格耗時中位數 | 各格耗時合計 |
+| --- | ---: | ---: | ---: | ---: |
+| 六人同場 | 48 | 146 | 216 秒 | 8 小時 58 分 |
+| 個人側拍 | 28 | 270 | 117 秒 | 8 小時 47 分 |
+| 虎口俯拍 | 28 | 6 | 97 秒 | 10 分 |
 
 從[環境準備](#重做這組試驗)建立 `$work/motion/28d-*.npz`、確認已用 Git LFS 取回場景、角色和 `kanpai-izakaya-mv.mp4`、`kanpai-izakaya-mv-hq.mp4`。下面接續使用同一個 shell 的 `blender_run`。在空目錄開始，留出空間給無損格圖、EXR 和編碼暫存。剪輯腳本會讀舊版影片的原有聲軌。
 
@@ -63,8 +87,13 @@ blender_run grip_stage.py hands "$work" "$cache" "$out/top" \
   --overhead --offsets 0 --samples 28 --passes 10 --width 1280 --shutter 126
 python3 grip_inspector.py "$work" "$cache" "$out/arms" "$out/export/kanpai-grip-review.zip" \
   --stage "$out/stage" --hands "$out/hands" --top "$out/top" \
-  --previous kanpai-izakaya-review.zip --sheet "$out/export/kanpai-grip-palms.jpg"
+  --previous kanpai-izakaya-review.zip --sheet "$out/export/kanpai-grip-palms.jpg" \
+  --report "$out/export/kanpai-grip-review.json"
+python3 grip_study.py "$out/export/kanpai-grip-review.zip" "$out/export/kanpai-grip-hands.mp4" \
+  "$out/export/kanpai-grip-study.mp4"
 ```
+
+**只重剪半速拆解**時可直接在這個目錄執行 `python3 grip_study.py kanpai-grip-review.zip kanpai-grip-hands.mp4 study.mp4`。先用 Git LFS 取回這兩個檔案，保留同名 JSON、逐格資料和舊版側拍的 JSON。這一步使用 FFmpeg、Pillow、NumPy、Noto Sans CJK、DejaVu Sans Mono 和 Node.js（本次為 24.22.1）。[拆解影片](grip_study.py)和[離線檢視檔](grip_inspector.py)共用[同一套 CPU 繪圖程式](grip_raster.cjs)。[接觸投影](grip_panels.cjs)逐格檢查七個受力支點是否落在皮膚與把手相貼的區域附近。播放成片和檢視檔都不需要安裝 Node.js。
 
 前後對照沿用上一輪的 [六人側拍](kanpai-izakaya-hands.mp4) 和 [離線檢視檔](kanpai-izakaya-review.zip)，以 Git LFS 取回。兩版的鏡頭會各自跟手，適合比較輪廓與動作時間。分界線兩側的像素距離不能當成三維關節角度。
 

@@ -2,6 +2,8 @@
 
 [**六人握杯原速 · 5.84 秒**](motionlab/kanpai-grip-720p.mp4) · [日文與正體中文字幕](motionlab/kanpai-grip-lyrics.mp4) · [新版全曲 · 56.3 MB](motionlab/kanpai-grip-mv.mp4) · [高碼率全曲 · 179.8 MB](motionlab/kanpai-grip-mv-hq.mp4)
 
+[**六人手部前後對照**](motionlab/kanpai-grip-compare.mp4) · [半速看肌肉與指腹](motionlab/kanpai-grip-study.mp4) · [原速側拍](motionlab/kanpai-grip-hands.mp4) · [半速慢放](motionlab/kanpai-grip-hands-half.mp4) · [手背與虎口](motionlab/kanpai-grip-palms.jpg) · [旋轉手掌與同格檢視](motionlab/kanpai-grip-review.zip)
+
 **居酒屋第 28d 鏡** 用 CPU 重拍六人抬杯、停住和收手的 146 格。杯重與慣性分別帶動五指、掌墊和前臂。全曲只替換 02:50.84 至 02:56.68 的畫面，保留原曲、雙語歌詞和其餘 4,794 格。[逐格數據與製作方式](motionlab/README.md#六人握杯的受力與肌肉變形)
 
 [前一版全曲，日文與正體中文](motionlab/kanpai-izakaya-mv.mp4) · [5.84 秒舉杯](motionlab/kanpai-izakaya-lyrics.mp4) · [六人手部特寫](motionlab/kanpai-izakaya-hands.mp4) · [動作前後並排](motionlab/kanpai-izakaya-compare.mp4) · [離線逐格檢視器 ZIP](motionlab/kanpai-izakaya-review.zip) · [手腕前後對照](motionlab/kanpai-izakaya-wrist.jpg) · [CPU 重建](motionlab/README.md#居酒屋的六人握杯)

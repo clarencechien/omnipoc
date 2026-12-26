@@ -38,6 +38,85 @@ def triangles(mesh):
     return data.astype("<u2")
 
 
+def reference_layers(t, cache, scene, ob, drink, w, end, keys, raw, restored):
+    """Hold every joint fixed and evaluate two pre-contact stages in Blender.
+
+    The bone-only state is read upstream of the cached surface field. Add
+    only the four force-driven bellies and intrinsic hand response for the
+    middle state. Compare both with the actual evaluated production pose,
+    including the thumb recovery and the compliant contact correction.
+    """
+    name = t.who
+    with np.load(cache / (name + "-pads.npz")) as src:
+        np.testing.assert_allclose(keys, src["coords"], rtol=0, atol=1.0e-6)
+        indices, offsets = src["ids"], src["offsets"]
+    with np.load(cache / (name + "-load.npz")) as src:
+        profile = src["skin"]
+    field = ob.modifiers["Volar pads | post contact"]
+    was = field.show_viewport
+    layer = np.zeros((t.F, len(keys), 7), dtype="<i2")
+    quant_error = drive_error = profile_error = 0.0
+    samples = []
+    field.show_viewport = False
+    try:
+        for i in range(t.F):
+            scene.frame_set(i + 1)
+            graph = bpy.context.evaluated_depsgraph_get()
+            mesh = ob.evaluated_get(graph).data
+            if STRAIN in mesh.attributes or not np.allclose(
+                keys, get_coords(mesh), atol=1.0e-6, rtol=0
+            ):
+                raise ValueError((name, i, "isolation changed material indexing"))
+            post = np.asarray(drink.evaluated_get(graph).matrix_local)
+            normal = read(mesh, "normal")
+            xyz = read(mesh) * 1000
+            base = (xyz - post[:3, 3] * 1000) @ post[:3, :3]
+            total = base.copy()
+            total[indices] += offsets[i] @ post[:3, :3] * 1000
+            drive_error = max(drive_error, float(length(total - raw[i, :, :3]).max()))
+            fibre = t.fibres
+            delta = fibre.deform(i, xyz, normal, w, end)
+            active = base + delta @ post[:3, :3]
+            along = (xyz - fibre.wrist[i] * 1000) @ fibre.axis[i] / fibre.scale
+            sections = (
+                along < -15,
+                (along >= -15) & (along < 16),
+                (along >= 16) & (w[:, 0] > 0.5),
+                (along >= 16) & (w[:, 0] <= 0.5),
+            )
+            extent = np.array([length(delta[group]).max() for group in sections])
+            profile_error = max(profile_error, float(abs(extent - profile[i]).max()))
+            final = restored[i, :, :3]
+            sample = np.column_stack((base - final, active - final, dot(normal, delta)))
+            if not np.isfinite(sample).all() or abs(sample).max() * RESOLUTION >= 32767:
+                raise ValueError((name, i, "invalid alternate position"))
+            layer[i] = np.rint(sample * RESOLUTION).astype("<i2")
+            for original, part in ((base, layer[i, :, :3]), (active, layer[i, :, 3:6])):
+                decoded = final + part / RESOLUTION
+                quant_error = max(quant_error, float(length(decoded - original).max()))
+            samples.append(
+                [float(length(active - base).max()), float(length(raw[i, :, :3] - active).max())]
+            )
+    finally:
+        field.show_viewport = was
+    if drive_error > 0.001 or profile_error > 0.0002 or quant_error > 0.00434:
+        raise ValueError((name, "reference layers", drive_error, profile_error, quant_error))
+    # Differences relative to the decoded pose keep all three states
+    # on one coordinate system. Store temporal deltas for compression.
+    steps = layer.astype("<i4")
+    steps[1:] = steps[1:] - steps[:-1]
+    if abs(steps).max() > 32767:
+        raise ValueError("Isolated motion out of range")
+    checks = dict(
+        components=7,
+        peak_error_mm=round(quant_error, 7),
+        max_recomposition_error_mm=round(drive_error, 7),
+        max_skin_trace_error_mm=round(profile_error, 7),
+        peak_layer_mm=np.max(samples, axis=0).round(4).tolist(),
+    )
+    return steps.astype("<i2"), checks
+
+
 def report_mesh(work, cache, dest, name):
     scene = clear()
     t = take(work, name)
@@ -98,8 +177,11 @@ def report_mesh(work, cache, dest, name):
     error = length(restored[:, :, :3] - raw[1:, :, :3]).max()
     if error > 0.00434 or np.min(length(restored[:, :, :2]) - r) < 0.025:
         raise ValueError(("Decoded positions out of range", error))
+    layers, checks = reference_layers(
+        t, cache, scene, ob, drink, w, end, keys, raw, np.concatenate((first[None], restored))
+    )
     buffer = bytearray()
-    for array in (first, tri, faces.astype("u1"), glass.astype("<f4"), hin, steps):
+    for array in (first, tri, faces.astype("u1"), glass.astype("<f4"), hin, steps, layers):
         buffer.extend(array.tobytes())
         buffer.extend(bytes(-len(buffer) % 4))
     payload = zlib.compress(buffer, 6)
@@ -107,6 +189,7 @@ def report_mesh(work, cache, dest, name):
     (dest / (name + ".bin")).write_bytes(payload)
     data = dict(
         name=name,
+        layers=checks,
         side=side,
         frames=t.F,
         scale=RESOLUTION,

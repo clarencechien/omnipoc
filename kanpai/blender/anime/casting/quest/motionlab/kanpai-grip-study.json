@@ -1,0 +1,35 @@
+{
+  "frames": 270,
+  "order": [
+    "Bob",
+    "Junior",
+    "Pony",
+    "Host",
+    "Lead",
+    "Senior"
+  ],
+  "fps": 12.5,
+  "duration": 21.6,
+  "audio": false,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "source_sha256": "29de2298c8c2d0f5dc23dd9cb7b7f7ad91d1dc55f9fa87b5818be5ff53b264ce",
+  "review_sha256": "3c98f3755401409e32768572bfeb07c1ee2078b32ecbf57683f33fb3fd7c347d",
+  "tracks": "dfd83ad8a704913d78cdd559840d406094ec620c8379e2242bab11220bc62e94",
+  "device": "CPU",
+  "panels": [
+    "side camera",
+    "muscle displacement before post correction",
+    "projected final contact"
+  ],
+  "support_samples": 1890,
+  "checks": [
+    "same poses",
+    "seven projected contacts per frame",
+    "same decoded frames at double presentation times"
+  ],
+  "sha256": "d56b0c58a91720dbb8c034e0e8d3962659bdfefbf5b4a5b2392a5ce35430d307",
+  "bytes": 6001583
+}

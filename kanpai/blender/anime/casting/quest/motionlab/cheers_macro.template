@@ -1,0 +1,63 @@
+<style>
+#pressure{margin:30px 0 20px;padding-top:22px;border-top:1px solid var(--line)}
+#pressure .heading{flex-wrap:wrap;margin-bottom:10px}
+#pressure nav{gap:8px}
+#pressure figure{margin:0}
+#pressure figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;margin-top:10px}
+#pressure #swap{border:0;padding:0;display:block;width:100%;overflow:hidden;border-radius:14px;position:relative;background:var(--well)}
+#pressure #swap img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+#pressure #swap span{position:absolute;top:12px;left:12px;padding:4px 8px;font-size:13px;background:#0d1922db;color:white;border-radius:6px}
+#pressure #measures{font-size:14px;font-variant-numeric:tabular-nums}
+#pressure .hint{margin-top:8px}
+@media(max-width:520px){#pressure .heading{gap:8px}#pressure nav button{flex:1;padding-inline:5px;font-size:14px}#pressure #swap span{font-size:12px;top:6px;left:6px}}
+</style>
+<section id="pressure" aria-labelledby="pressure-title">
+<div class="heading">
+  <h2 id="pressure-title">杯把特寫</h2>
+  <nav aria-label="切換受力時機">
+    <button type="button" id="atFirst">起始握姿</button>
+    <button type="button" id="atPeak">五指加力</button>
+  </nav>
+</div>
+<figure>
+  <button id="swap" type="button" aria-label="切換起始和加力時的手部特寫">
+    <img id="macroShot" width="1280" height="720" alt="握杯時的指節、手腕與袖口">
+    <span id="shotTick"></span>
+  </button>
+  <figcaption>
+    <span id="measures" aria-live="polite"></span>
+    <button type="button" id="inspectTick">轉動這一格的手</button>
+  </figcaption>
+</figure>
+<p class="hint">點照片切換兩個時刻。鏡頭跟著杯把移動，留意食指根部、小指和手腕的輪廓。加力幅度比較五個指腹的估計正向力總和，未計兩個掌墊。</p>
+</section>
+<script>
+(()=>{
+  let phase=1;
+  const first=$("atFirst"),peak=$("atPeak"),image=$("macroShot");
+  function display(i){
+    phase=i;
+    const v=actor.macro.poses[i],name=actor.title+(actor.side===".R"?"右手":"左手");
+    first.setAttribute("aria-pressed",String(!i));
+    peak.setAttribute("aria-pressed",String(!!i));
+    image.src="data:image/webp;base64,"+actor.macro.images[i];
+    $("pressure-title").textContent=name+"  ·  杯把特寫";
+    $("shotTick").textContent=(i?"加力":"起始")+" · 第 "+v.frame+" 格";
+    $("measures").textContent="手腕偏折 "+v.wrist_deg.toFixed(2)+"°　·　"+
+      (i?"五指加力 "+actor.macro.increase_pct.toFixed(1)+"%":"五指受力基準");
+  }
+  first.onclick=()=>display(0);
+  peak.onclick=()=>display(1);
+  $("swap").onclick=()=>display(1-phase);
+  $("players").addEventListener("click",()=>display(phase));
+  $("inspectTick").onclick=()=>{
+    const where=actor.macro.poses[phase].frame;
+    switchMode("front");
+    isolate("final");
+    setFrame(where);
+    $("keys").scrollIntoView({block:"start"});
+    $("keys").querySelector('[data-key="front"]').focus({preventScroll:true});
+  };
+  display(phase);
+})();
+</script>

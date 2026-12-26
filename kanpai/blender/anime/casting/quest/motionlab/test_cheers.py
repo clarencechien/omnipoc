@@ -11,6 +11,7 @@ import numpy as np
 
 from cheers_audit import hand, last, response, take
 from cheers_cloth import compress
+from cheers_macro import OnHandle, basis, digits, moments
 from cheers_compare import SHOTS, SIZE
 import cheers_design as design
 import cheers_edit as edit
@@ -27,6 +28,16 @@ CACHE = os.getenv("KANPAI_CHEERS_CACHE")
 
 
 class Editorial(unittest.TestCase):
+    def test_two_palm_patches_cannot_move_the_finger_peak(self):
+        load = np.ones((146, 7))
+        load[90, :2] = 450.0
+        load[40, 6] = 2.0
+        self.assertEqual(moments(load), (1, 41))
+        self.assertEqual(digits(load)[90], 5.0)
+        for bad in (load[:110], np.zeros_like(load), -load, load * np.nan):
+            with self.assertRaises(ValueError):
+                moments(bad)
+
     def test_each_design_panel_is_paired_once(self):
         self.assertEqual(set(design.TILES), set(ORDER))
         self.assertEqual(
@@ -215,6 +226,26 @@ class Performance(unittest.TestCase):
                         q = marks[k]
                         self.assertTrue(np.all((0 < q) & (q < [1280, 720])), (name, i, k, q))
 
+    def test_post_camera_locks_the_wrist_and_mug_but_not_the_fingers(self):
+        for name, t in self.cast.items():
+            (tag,) = t.props
+            path = OnHandle.track(t)
+            marks = features(t)
+            fixed = ("base", "top", "cup", "handle", "wrist")
+            reference = [project(path(1), marks[k][0]) for k in fixed]
+            tips = [point(t.world, t.at(f"Finger.{n}.3" + tag, 1)) for n in range(1, 6)]
+            moving = []
+            for i in range(146):
+                pose = path(i + 1)
+                view, at, _, _, _, up = pose
+                self.assertAlmostEqual(np.linalg.det(basis(view, at, up)), 1.0)
+                flat = [project(pose, marks[k][i]) for k in fixed]
+                np.testing.assert_allclose(flat, reference, atol=1e-6)
+                moving.append([project(pose, p[i]) for p in tips])
+            uv = np.asarray(moving)
+            self.assertTrue(((uv > 0.12) & (uv < 0.88)).all(), name)
+            self.assertGreater(np.ptp(uv * [1280, 720], axis=0).max(), 2, name)
+
     @unittest.skipUnless(CACHE, "Needs Blender bake and all three shutter checks")
     def test_real_pad_response_and_surfaces(self):
         root = Path(CACHE)
@@ -335,6 +366,31 @@ class Published(unittest.TestCase):
             self.assertEqual(alternate["soundtrack"], release("mv")["soundtrack"])
             self.assertEqual(alternate["unmodified_frames"], 4794)
 
+    @unittest.skipUnless((M / "kanpai-cheers-pressure.json").exists(), "Needs hand close-ups")
+    def test_extreme_wrist_shots_are_on_the_measured_lift(self):
+        info = release("pressure")
+        self.assertEqual(info["sha256"], edit.digest(M / "kanpai-cheers-pressure.jpg"))
+        self.assertEqual(info["tracks_sha256"], edit.digest(M / "cheers-tracks.json"))
+        self.assertEqual(info["frames"], 12)
+        self.assertEqual(info["order"], list(ORDER))
+        all_frames = set()
+        for n in ORDER:
+            pair = info["rows"][n]
+            record = self.tracks[n]
+            self.assertLess(max(pair["calibration_px"].values()), 0.01)
+            self.assertEqual(pair["side"], record["side"])
+            expected = moments(record["normal_N"])
+            self.assertEqual(tuple(x["frame"] for x in pair["poses"]), expected)
+            load = digits(record["normal_N"])
+            self.assertAlmostEqual(pair["increase_pct"], 100 * (max(load) / load[0] - 1), places=2)
+            for shot in pair["poses"]:
+                i = shot["frame"] - 1
+                self.assertEqual(shot["ensemble"], self.film["frames"][i]["sha256"])
+                self.assertAlmostEqual(shot["wrist_deg"], record["current"][i][0], places=3)
+                self.assertAlmostEqual(shot["fingers_N"], load[i], places=3)
+                all_frames.add(shot["exposure"])
+        self.assertEqual(len(all_frames), 12)
+
     @unittest.skipUnless((M / "kanpai-cheers-design.json").exists(), "Needs performed faces")
     def test_design_grid_uses_six_different_references(self):
         info = release("design")
@@ -406,3 +462,15 @@ class Published(unittest.TestCase):
                 previews.append(a["top"])
         self.assertEqual(len(previews), 2 * 146 + 270 + info["reverse_frames"])
         self.assertEqual(len(previews), len(set(previews)))
+        if info["macro_frames"]:
+            self.assertEqual(info["macro_frames"], 12)
+            self.assertEqual(info["macro_sha256"], edit.digest(M / "cheers_macro.template"))
+            pressure = release("pressure")
+            photos = set()
+            for name, actor in model["cast"].items():
+                study = actor["macro"].copy()
+                raw = study.pop("images")
+                self.assertEqual(study, pressure["rows"][name])
+                self.assertEqual(len(raw), 2)
+                photos.update(raw)
+            self.assertEqual(len(photos), 12)

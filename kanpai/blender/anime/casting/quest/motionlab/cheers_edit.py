@@ -57,10 +57,12 @@ def link(src, dest):
 
 
 def camera_check(spec, main, name, camera="portrait"):
-    if camera not in ("portrait", "reverse"):
+    if camera not in ("portrait", "reverse", "macro"):
         raise ValueError(("Unknown portrait camera", camera))
     scripts = dict(main["scripts"])
     scripts["cheers_portrait.py"] = digest(M / "cheers_portrait.py")
+    if camera == "macro":
+        scripts["cheers_macro.py"] = digest(M / "cheers_macro.py")
     matched(spec, {**main, "scripts": scripts}, name, camera=camera)
     for source in scripts:
         if source.startswith("cheers_") and digest(M / source) != scripts[source]:

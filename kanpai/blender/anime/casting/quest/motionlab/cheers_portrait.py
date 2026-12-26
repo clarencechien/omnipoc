@@ -135,15 +135,16 @@ def track(t, reverse=False):
 
 
 def project(pose, p):
-    view, at, focal, stop, sharp = pose
+    view, at, focal, stop, sharp = pose[:5]
     axis = unit(at - view)
-    right = unit(np.cross(axis, [0, 0, 1]))
+    up = pose[5] if len(pose) == 6 else [0, 0, 1]
+    right = unit(np.cross(axis, up))
     axes = np.stack([right, np.cross(axis, right)], 1)
     ray = p - view
     return 0.5 + (ray @ axes) * np.array([1, 16 / 9]) * (focal / (36 * (ray @ axis)))
 
 
-def roll(opt, name):
+def roll(opt, name, optics=None):
     """Bake once, then record a camera, hair, frame and source receipt per exposure."""
     import bpy
     import toast_detail as shots
@@ -171,6 +172,9 @@ def roll(opt, name):
         version="after",
         hand=shots.sha(opt.cache / (name + "-pads.npz")),
     )
+    if optics is not None:
+        spec["camera"] = optics.name
+        spec["scripts"][optics.source.name] = shots.sha(optics.source)
     pending = []
     for offset in sorted(set(opt.offsets or offsets(name))):
         frame = ACCENT[name] + offset
@@ -192,10 +196,11 @@ def roll(opt, name):
     scene = company.s
     a = shots.casting(opt, name)
     company.actors[name] = a
-    pose = track(a.take, opt.overhead)
+    pose = track(a.take, opt.overhead) if optics is None else optics.track(a.take)
+    place = point_camera if optics is None else optics.place
 
     def expose(s, cam, actors, j, frame):
-        point_camera(cam, *pose(frame))
+        place(cam, *pose(frame))
 
     company.expose = expose
     shots.light(company, opt.shutter)
@@ -236,6 +241,8 @@ def roll(opt, name):
             seconds=round(time.monotonic() - tick, 3),
             ram_gib=shots.memory(),
         )
+        if optics is not None:
+            row.update(optics.audit(cam, actual))
         sidecar = dest.with_suffix(".tmp.json")
         sidecar.write_text(json.dumps(row, indent=2, allow_nan=False) + "\n")
         sidecar.replace(dest.with_suffix(".json"))

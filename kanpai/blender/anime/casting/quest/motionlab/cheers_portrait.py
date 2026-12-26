@@ -42,12 +42,12 @@ def offsets(name):
 # Camera azimuth, span, elevation, focal length and alternate angle.
 # The primary angles alternate between the face and the working arm.
 CAMERAS = {
-    "Bob": (40, 1.031, 5.4, 61.0, -30),
+    "Bob": (40, 1.031, 5.4, 61.0, -22),
     "Junior": (-31, 1.139, 4.9, 60.0, 25),
     "Pony": (30, 1.015, 5.3, 59.0, -40),
     "Host": (-41, 1.191, 5.4, 64.0, 36),
     "Lead": (28, 1.066, 5.1, 62.0, -39),
-    "Senior": (34, 1.211, 4.8, 60.0, -38),
+    "Senior": (18, 1.211, 4.8, 60.0, -36),
 }
 
 

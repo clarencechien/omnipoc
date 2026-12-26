@@ -326,12 +326,17 @@ class Published(unittest.TestCase):
     @unittest.skipUnless((M / "kanpai-cheers-design.json").exists(), "Needs performed faces")
     def test_design_grid_uses_six_different_references(self):
         info = release("design")
+        still = release("cast")
+        self.assertEqual(edit.digest(M / "kanpai-cheers-cast.jpg"), still["sha256"])
+        self.assertEqual(still["portraits_sha256"], info["portraits_sha256"])
+        self.assertEqual(still["design_sha256"], info["design_sha256"])
         self.assertEqual(info["design_sha256"], design.DESIGN_SHA)
         self.assertEqual(info["portraits_sha256"], release("portraits")["sha256"])
         self.assertEqual(info["order"], list(ORDER))
         self.assertEqual([info["frames"], info["fps"], info["audio"]], [270, 12.5, False])
         for i, name in enumerate(ORDER):
             window = info["windows"][name]
+            self.assertEqual(still["frames"][name], [ACCENT[name] - 4, ACCENT[name] + 4])
             self.assertEqual(window["source"], [frames(name)[0], frames(name)[-1]])
             self.assertEqual(window["clip"], [1 + LENGTH * i, LENGTH * (i + 1)])
             _, col, row = design.TILES[name]

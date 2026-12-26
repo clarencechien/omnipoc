@@ -11,8 +11,8 @@ FORM = {
     "Bob": (1.045, 0.934, -1.5, 0.017, -0.021, -2.86),
     "Pony": (1.058, 0.918, -1.9, 0.016, -0.024, -3.1),
     "Junior": (1.046, 0.961, -2.31, 0.011, -0.015, -1.94),
-    "Lead": (1.025, 0.991, -0.69, 0.006, -0.016, -1.22),
-    "Host": (1.031, 0.972, 0.95, -0.017, 0.013, -1.12),
+    "Lead": (1.051, 0.991, -1.21, 0.018, 0.008, -1.22),
+    "Host": (1.057, 0.972, 0.95, -0.008, 0.013, -1.12),
     "Senior": (1.036, 0.992, -1.72, -0.014, -0.018, -0.59),
 }
 
@@ -88,6 +88,11 @@ class CloseHead(LivelyHead):
         if self.girl:
             # Keep a rounded crescent of the lower lid as the cheek rises.
             z += (1 - blink) * belly * (0.85 + 1.61 * cheek) * np.maximum(t, 0)
+        elif self.who in ("Lead", "Host"):
+            # Let the lower rim cross the iris when laughing without
+            # swallowing its lower third at the start of a smile.
+            factor = 1.0 if self.who == "Lead" else 0.86
+            z += factor * (1 - blink) * belly * ((1.52 + 0.85 * cheek) * t + 0.42 * abs(t))
         elif self.who in ("Junior", "Senior"):
             z += (1 - blink) * 0.64 * belly * t
         z -= (0.21 if self.girl else 0.78) * blink * cheek * belly
@@ -137,6 +142,69 @@ class CloseHead(LivelyHead):
             tongue.data.materials[0].node_tree.nodes["Principled BSDF"].inputs[
                 "Emission Strength"
             ].default_value = 0.251
+
+    def glasses(self):
+        # Fit the rim, inlay, lens and bridge as one assembly. Keep the
+        # bends over the ears anchored, including through a laugh.
+        previous = set(self.parent.children)
+        super().glasses()
+        lift = 4.91 if self.who == "Lead" else 2.58
+        for part in set(self.parent.children) - previous:
+            mesh = part.data
+            xyz = np.empty((len(mesh.vertices), 3), "f")
+            mesh.vertices.foreach_get("co", xyz.ravel())
+            _, depth, height = (xyz / self.axes).T
+            follow = smooth((depth - 22) / 86)
+            if self.who == "Lead":
+                # Open a little room at the upper edge of the acetate.
+                extra = 1.77 * smooth((5 - height) / 27)
+            else:
+                extra = 0
+            xyz[:, 2] += self.scale * (lift + extra) * follow
+            mesh.vertices.foreach_set("co", xyz.ravel())
+            mesh.update()
+
+    def dressed_contour(self, q, tag):
+        """Ease the band compression gradually across the chef's crown."""
+        p = super().dressed_contour(q, tag)
+        x, d, z = p.T
+        if self.who == "Host":
+            from cuts import fold_height
+
+            # Both the supporting locks and every visible fibre follow
+            # the same curve. Keep the wrap and the seam itself fixed.
+            # The upper skull tapers to a point under the hair. Fit
+            # against a second, wider ellipse for the outer silhouette
+            # so the tips keep their width above the crown of the head.
+            angle = np.arctan2(1.13 * x, d + 6.0)
+            above = fold_height(angle) - z
+            root = smooth((above - 16.5) / 11.5)
+            width = 98.5 - 0.356 * np.maximum(-z - 78.0, 0.0)
+            depth = 99.2 - 0.529 * np.maximum(-z - 100.0, 0.0)
+            radius = np.hypot(x / width, np.maximum(0, d) / depth)
+            excess = np.maximum(0, 1 - 1 / np.maximum(1e-3, radius))
+            trim = 1 - 0.799 * root * np.minimum(excess, 0.17)
+            veil = root * gauss(above - 29, 11.7) * (5.71 + 1.89 * np.sin(x * 0.133))
+            tip = smooth((-z - 103) / 45)
+            lean = np.sin(0.12 * x + 0.045 * d) * tip
+            return np.stack(
+                (x * trim + 3.84 * tip, d * trim - 1.13 * lean, z + veil + 3.06 * lean),
+                axis=-1,
+            )
+        if self.who == "Lead":
+            # Draw in the outer hair above the temples and soften the
+            # straight lower edge where the fringe turns toward the ear.
+            side = smooth((abs(x) - 76) / 42) * gauss(z + 55, 67)
+            arc = smooth((d + 1) / 92) * gauss(z + 84, 60)
+            return np.stack(
+                (
+                    x * (1 - 0.055 * side),
+                    d + 2.3 * arc,
+                    z + 5.14 * side * np.sin(x * 0.049) - 4.44 * arc,
+                ),
+                axis=-1,
+            )
+        return p
 
     def comb_locks(self, g):
         """Open up the ends of the larger locks without moving their roots.

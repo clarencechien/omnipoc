@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 from cheers_compare import FONT
-from cheers_edit import LENGTH, ORDER, PREFIX, frames, half_speed, receipt
+from cheers_edit import ACCENT, LENGTH, ORDER, PREFIX, frames, half_speed, receipt
 from cut_motion import COLOUR, digest, inspect, note, run
 
 M = Path(__file__).resolve().parent
@@ -141,6 +141,72 @@ def render(folder, rows, out, font=FONT):
     return path
 
 
+def sheet(folder, out, footage, rows, font=FONT):
+    """Reference, near the lift, and eight frames later, same crop as the film."""
+    inputs = ["-threads", "1", "-i", str(DESIGN)]
+    n = len(ORDER)
+    filters = [f"[0:v]split={n}" + "".join(f"[s{i}]" for i in range(n))]
+    by_actor = {}
+    for i, name in enumerate(ORDER):
+        left, top, w, h = rows[name]["reference"]
+        x, y, _, _ = rows[name]["crop"]
+        tick = ACCENT[name]
+        pair = [tick - 4, tick + 4]
+        by_actor[name] = pair
+        filters.append(f"[s{i}]crop={w}:{h}:{left}:{top},format=yuvj444p[r{i}]")
+        for j, k in enumerate(pair):
+            file, info = receipt(folder, name, k)
+            if info["sha256"] != footage["sequence"][name]["hashes"][k - frames(name).start]:
+                raise ValueError(("Still differs from performance", name, k))
+            inputs += ["-threads", "1", "-i", str(file)]
+            filters.append(f"[{1+i*2+j}:v]crop={w}:{h}:{x}:{y},format=yuvj444p[c{i}v{j}]")
+        filters.append(
+            f"[r{i}][c{i}v0][c{i}v1]xstack=inputs=3:layout=0_0|536_0|1072_0:"
+            f"fill={GROUND},pad=1696:542:56:0:{GROUND}[row{i}]"
+        )
+    stack = "".join(f"[row{i}]" for i in range(n))
+    titles = [
+        f"drawtext=fontfile='{font}':text='{label}':x={56+536*i}:y=34:fontsize=32:"
+        f"fontcolor={HONEY if i==0 else CREAM}"
+        for i, label in enumerate(("角色設定稿", "3D 近景", "0.32 秒後"))
+    ]
+    height = 100 + 542 * n
+    filters.append(
+        stack
+        + f"vstack=inputs={n},pad=1696:{height}:0:100:{GROUND},"
+        + ",".join(titles)
+        + "[sheet]"
+    )
+    path = out / (PREFIX + "cast.jpg")
+    run(
+        [
+            *inputs,
+            "-filter_complex_threads",
+            "1",
+            "-filter_complex",
+            ";".join(filters),
+            "-map",
+            "[sheet]",
+            "-frames:v",
+            "1",
+            "-q:v",
+            "2",
+            "-threads",
+            "1",
+            str(path),
+        ]
+    )
+    note(
+        path,
+        dimensions=[1696, height],
+        order=ORDER,
+        frames=by_actor,
+        design_sha256=DESIGN_SHA,
+        portraits_sha256=footage["sha256"],
+    )
+    print(path, path.stat().st_size, digest(path))
+
+
 def compare(folder, out, font=FONT):
     if digest(DESIGN) != DESIGN_SHA:
         raise ValueError("Expected the original 3-by-2 design sheet")
@@ -184,6 +250,7 @@ def compare(folder, out, font=FONT):
         portraits_sha256=book["sha256"],
     )
     print(path, path.stat().st_size, digest(path))
+    sheet(folder, out, book, rows, font)
 
 
 if __name__ == "__main__":

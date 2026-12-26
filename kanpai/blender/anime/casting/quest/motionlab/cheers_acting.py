@@ -74,6 +74,10 @@ def expression(t, hi, answer):
         -0.65,
         0.65,
     )
+    if t.who == "Lead":
+        # Keep the pupil inside the opening of the near spectacle lens.
+        c["look_x"] *= 0.8
+        c["look_up"] *= 0.78
     # Give the short-haired guest a quieter pre-smile, the host a larger
     # exhale. Keep the song's bilabial closures exactly at their own ticks.
     intensity = dict(Bob=0.86, Pony=0.94, Junior=0.68, Host=1.0, Lead=0.76, Senior=0.60)[t.who]
@@ -139,6 +143,10 @@ def expression(t, hi, answer):
         c[inner] = np.clip(
             c[inner] * 0.72 + 0.096 * lift + 0.065 * listen - 0.04 * laugh, -0.5, 0.84
         )
+        if t.who in ("Host", "Lead"):
+            # Relax the inner end of the dark brow as the eyes turn.
+            amount = 0.33 if t.who == "Host" else 0.19
+            c[inner] = np.clip(c[inner] + amount * (0.59 + 0.41 * smile), -0.5, 0.85)
         c[outer] = np.clip(
             0.81 * c[outer]
             + (0.16 + 0.101 * lead) * lift

@@ -18,14 +18,18 @@ from toast_acting import ACCENT
 ORDER = ("Bob", "Junior", "Pony", "Host", "Lead", "Senior")
 # Windows overlap so that the same renders also make a continuous cut
 # on the original song clock. Frame numbers include the first and last.
-FIRST = dict(Junior=14, Bob=29, Pony=26, Host=41, Lead=50, Senior=62)
+# Keep the recovery as the laugh subsides. Cutting Bob at 73 would
+# lose her eyes just as she turns back towards her neighbour.
+FIRST = dict(Junior=14, Bob=34, Pony=30, Host=44, Lead=50, Senior=62)
 LENGTH = 45
 INSERTS = (
-    ("Junior", 19, 32),
-    ("Bob", 33, 49),
-    ("Pony", 50, 63),
-    ("Host", 64, 78),
-    ("Lead", 79, 92),
+    # Entrances on accents in the supplied recording. Stay with Lead
+    # through Senior's blink, and return on the ensemble's original cut.
+    ("Junior", 16, 30),
+    ("Pony", 31, 44),
+    ("Bob", 45, 59),
+    ("Host", 60, 73),
+    ("Lead", 74, 92),
     ("Senior", 93, 106),
 )
 
@@ -71,6 +75,9 @@ def track(t, reverse=False):
     def pose(frame):
         phase = smooth((frame - ACCENT[t.who] + 34) / 52)
         direction = far if reverse else az
+        if not reverse and t.who == "Pony":
+            # Ease around the low glass as the guest catches the cue.
+            direction -= 8.5 * smooth((52 - frame) / 21)
         if not reverse and t.who == "Senior":
             # Move back toward his eyes as he turns. Leave the initial
             # sightline clear of the glass when it is close to his chin.
@@ -101,7 +108,9 @@ def track(t, reverse=False):
                 width *= 1.075
                 at[2] -= 0.036
             elif t.who == "Pony":
-                at[2] -= 0.016 * phase
+                low = smooth((54 - frame) / 22)
+                width *= 1 + 0.094 * low
+                at[2] -= 0.016 * phase + 0.074 * low
             elif t.who == "Lead":
                 width *= 1.036
                 at[2] -= 0.019 * phase

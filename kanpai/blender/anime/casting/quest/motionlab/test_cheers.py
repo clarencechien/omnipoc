@@ -41,7 +41,8 @@ class Editorial(unittest.TestCase):
         selection = edit.choices()
         self.assertEqual(list(selection), list(range(1, 147)))
         self.assertEqual(set(ORDER), set(ALL))
-        self.assertEqual(sum(bool(n) for n in selection.values()), 88)
+        self.assertEqual([i for i, n in selection.items() if n], list(range(16, 107)))
+        self.assertEqual(mark(107)[1], 107)
         for name in ORDER:
             ticks = list(frames(name))
             self.assertEqual(len(ticks), LENGTH)
@@ -52,7 +53,7 @@ class Editorial(unittest.TestCase):
             self.assertTrue(set(actual).issubset(ticks))
 
     def test_ambiguous_or_missing_cuts_fail(self):
-        for change in ((0, ("Junior", 19, 33)), (0, ("Junior", 12, 31)), (1, ("Pony", 33, 48))):
+        for change in ((0, ("Junior", 16, 31)), (0, ("Junior", 12, 30)), (2, ("Pony", 45, 59))):
             i, replacement = change
             sequence = list(edit.INSERTS)
             sequence[i] = replacement
@@ -129,6 +130,17 @@ class Performance(unittest.TestCase):
         for k in ("smile", "jaw"):
             v = np.stack([laugh(name, k) for name in ORDER])
             self.assertEqual(np.linalg.matrix_rank(v), len(ORDER))
+
+    def test_cuts_show_the_eyes_and_allow_recovery_from_the_laugh(self):
+        for name, start, last_tick in edit.INSERTS:
+            eyes = np.stack([self.cast[name].controls["close_" + side] for side in ("l", "r")])
+            window = frames(name)
+            # The full performance can include a long, eyes-shut laugh;
+            # we need to see the recovery as well as its anticipation.
+            for i in (window[0], window[-1], start):
+                self.assertLess(eyes[:, i - 1].max(), 0.2, (name, i))
+            on_song = eyes[:, start - 1 : last_tick]
+            self.assertGreater(np.mean(on_song.max(axis=0) < 0.3), 2 / 3, name)
 
     def test_shifted_mug_is_rejected(self):
         t = deepcopy(self.cast["Bob"])

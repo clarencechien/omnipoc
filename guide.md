@@ -441,6 +441,28 @@ blender_run cheers_hand_probe.py "$work" "$cache" "$out/arms" "$out/cheers-hand-
 
 如果手部檔案的雜湊值對不上，先保留舊檔，另開目錄重新解算、檢查和匯出同一版角色。
 
+### 長時間 CPU 算圖怎麼接著做
+
+居酒屋重拍分成三種工作，分別保存。這次工作機斷線時，最後一行紀錄提到第 90 格。檢查第 85 到 96 格的檔案，發現這一組還沒結束。重新連線後，程式讀回前七組，從第 85 格繼續量，最後拿到[完整的 438 個取樣時間點](kanpai/blender/anime/casting/quest/motionlab/cheers-exchange-clearance.json)。
+
+| 工作 | 保留什麼 | 重開後怎麼核對 |
+| --- | --- | --- |
+| 單人試穿 | 每人的動作、臉部檢查、掌部修正與衣袖檢查結果 | 核對程式、角色輸入、快門參數和結果的雜湊值，重新驗證衣袖。更換裁片或角色動作後重算。 |
+| 六人同場 | 每 12 格存一組，最後一組為第 145、146 格 | [分段檢查程式](kanpai/blender/anime/casting/quest/motionlab/cheers_sections.py)比對場景、服裝、三個快門時間點和資料內容。已完成的片段仍重新核對手臂與杯把，維持整段固定的頂點對應。 |
+| Cycles 逐格渲染 | 每格的 PNG 和同名 JSON，另存整段的設定與模擬紀錄 | [拍攝程式](kanpai/blender/anime/casting/quest/motionlab/izakaya_stage.py)先檢查設定，再核對格號和 PNG 的 SHA-256。完整影格會跳過。換鏡位、取樣數或模型後改用新目錄。 |
+
+先確認原來的 Blender 行程已結束，以免兩個程序寫入同一格。在 [motionlab 目錄](kanpai/blender/anime/casting/quest/motionlab/README.md#在-cpu-重拍同一段)完成握杯解算和手部匯出，沿用 `$work`、`$cache`、`$out/arms` 和 `blender_run`。中斷後只要以相同參數重跑中斷的那一步。
+
+```bash
+take="$work/exchange-retake"
+blender_run cheers_sections.py "$work" "$cache" "$take/check" \
+  --width 1280 --shutter 126 --passes 10 --jobs 3 --layers "$out/arms"
+blender_run cheers_exchange.py "$work" "$cache" "$take/final" \
+  --width 1280 --samples 44 --shutter 126 --passes 10 --jobs 3
+```
+
+[測試](kanpai/blender/anime/casting/quest/motionlab/test_cheers_sections.py)會刻意漏掉一組、調換快門取樣或改變資料，確認程式會擋下不完整的紀錄。這裡的 13 組都屬於同一段連續動作，衣服與髮絲沿用整段模擬。
+
 ## 從一個笑容看出舉杯的重量
 
 看[同格對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-compare.mp4)時，先遮住酒杯，留意肩膀有沒有聳起、視線落到哪裡。再看酒杯停住時，手指和空著的那隻手有沒有跟著停住。這次第 28d 鏡的六個人各有一個回應別人的時機。最容易辨認的例子是短髮女生收手到胸前、馬尾女生張開手掌接話。

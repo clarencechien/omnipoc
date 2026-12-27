@@ -128,6 +128,10 @@ def validate_eyes(eyes):
 
 
 def evidence(report):
+    if "sections" in report:
+        from cheers_sections import check_sections
+
+        check_sections(report)
     for k in SCRIPTS:
         if report["scripts"].get(k) != digest(M / k):
             raise ValueError("New take requires a fresh proof for " + k)

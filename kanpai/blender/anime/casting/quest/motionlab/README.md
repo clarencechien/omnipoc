@@ -834,6 +834,37 @@ python3 package_bvh.py "$layers" "$rgb" "$layers/kanpai-walk-layers.zip"
 
 只檢查關節起點可能漏掉轉腕和指尖的錯誤。兩組動作都要在 Blender 重新匯入，逐格比較每根骨骼的旋轉、關節位置和十個指尖骨端點。每包的 `blender-check.json` 都有實際誤差和 BVH 雜湊。這項測試確認交換檔案時的精度，服裝需套到角色後另測。
 
+### 第 23 鏡的接步測試
+
+[三欄骨架影片](kanpai-gait-23.mp4) · [離線檢視器](kanpai-gait-23.html) · [製作紀錄](kanpai-gait-23.json) · [量測](gait-23.json) · [判讀方式](../../../../../../guide.md#gait-motion-對走路有幫助嗎)
+
+分層版第 23 鏡的前 60 格用來測走路換腳。影片先播原速，再以半速看腳步，每次換腳多停 10 格。放大時隱藏手臂和提包。這支片用 CPU 畫出從三維骨架讀回的關節，沒有重拍正片。檢視器可切換中欄的步頻及鎖腳條件。
+
+1. 完成上面的分層步態，保留 `$work/soles.npz`、`$work/layers/bakes/23-Lead.npz` 與第 23 鏡的原始動作。
+2. 另在乾淨目錄取得 [Gait Motion](https://github.com/na-bey/gait-motion/tree/2f1475b6e930bafd5151a8ceb9dda7fef9072965) 的指定版本。專案也有一個 `gait.py`，兩個目錄分開執行。[比較程式](gait_trial.py)只讀取 BVH 和 CSV。使用新的輸出路徑，範例會拒絕覆寫。
+3. BVH 的各關節依 Z、Y、X 順序輸出，來源用公分、Y 向上、+Z 向前。先沿關節鏈還原旋轉，再換成角色座標。依照主角的腿長和鞋底重設腳踝位置，將足尖關節的影響保留在離地高度。三種雙腿移植都保留上身轉角，必要時降低骨盆以保留膝蓋彎曲的餘量。
+4. 右欄只在範例的雙支撐區間與主角換腳時機重合時多留一格。鞋跟以 2.65 度的小幅度提前抬起，前腳掌繼續鎖在原地。量測控制在第 1 至 60 格，另檢查過渡之後第 65 格至結尾的旋轉不變。沒有把樣本直接接到原來的收步。
+
+```bash
+git clone https://github.com/na-bey/gait-motion.git "$work/gait-motion"
+(
+  cd "$work/gait-motion"
+  git checkout --detach 2f1475b6e930bafd5151a8ceb9dda7fef9072965
+  python3 -B -m unittest -v
+  python3 -B generate.py --out example
+)
+examples="$work/gait-motion/example"
+dest="$work/gait-study"
+python3 gait_trial.py "$work" "$examples" "$dest"
+KANPAI_TAKE="$work" KANPAI_GAIT_EXAMPLES="$examples" python3 -m unittest test_gait_trial
+```
+
+要錄製影片，在有 Python Playwright、系統 Chromium、FFmpeg 和 Noto CJK 的環境中執行 [錄製程式](gait_trial_video.py)。它以離線模式載入[檢視器版面](gait_trial.template)產生的頁面，停用 GPU，再用 libx264 輸出 720p。已附 [Gait Motion 的 MIT 聲明](LICENSE-gait-motion.txt)。
+
+```bash
+python3 gait_trial_video.py "$dest"
+```
+
 ### 用畫面回推骨架
 
 [五段對照影片](kanpai-gem-x.mp4) · [逐格切換鏡位和校正結果](kanpai-gem-x.html) · [模型版本、推論時間與誤差](kanpai-gem-x.json)

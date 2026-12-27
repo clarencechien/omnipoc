@@ -1,0 +1,216 @@
+{
+  "source": "https://github.com/na-bey/gait-motion/tree/2f1475b6e930bafd5151a8ceb9dda7fef9072965",
+  "source_zero_based_mix_onset": [
+    138,
+    147
+  ],
+  "shot": "23",
+  "frames": [
+    1,
+    60
+  ],
+  "fps": 25,
+  "landing_frames": [
+    1,
+    11,
+    21,
+    31,
+    40,
+    50,
+    60
+  ],
+  "cadence": 152.54,
+  "gait_cadence": 112.5,
+  "route_m": 3.1759,
+  "metrics": {
+    "film": {
+      "contacts": 60,
+      "double": 0,
+      "flight": 0,
+      "pairs": 53,
+      "sole_shift_mm": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "shin_deg_per_frame_peak": 8.698,
+      "shin_accel_p95": 3.853,
+      "max_ankle_shift_mm": 0.0,
+      "max_knee_shift_mm": 0.0,
+      "shared_frames": [],
+      "knee_deg_range": [
+        14.914,
+        35.475
+      ],
+      "drop_mm": 0.0,
+      "clearance_min_mm": 0.75,
+      "hip_span_mm": 48.23
+    },
+    "default": {
+      "contacts": 79,
+      "double": 19,
+      "flight": 0,
+      "pairs": 73,
+      "sole_shift_mm": {
+        "median": 11.5106,
+        "p95": 54.7407,
+        "max": 83.0167
+      },
+      "shin_deg_per_frame_peak": 17.792,
+      "shin_accel_p95": 7.412,
+      "max_ankle_shift_mm": 608.61,
+      "max_knee_shift_mm": 306.53,
+      "shared_frames": [
+        1,
+        2,
+        3,
+        4,
+        14,
+        15,
+        16,
+        17,
+        28,
+        29,
+        30,
+        41,
+        42,
+        43,
+        44,
+        54,
+        55,
+        56,
+        57
+      ],
+      "knee_deg_range": [
+        7.605,
+        74.58
+      ],
+      "drop_mm": 24.95,
+      "clearance_min_mm": 0.75,
+      "hip_span_mm": 48.05
+    },
+    "timed": {
+      "contacts": 79,
+      "double": 19,
+      "flight": 0,
+      "pairs": 71,
+      "sole_shift_mm": {
+        "median": 12.7921,
+        "p95": 79.1764,
+        "max": 90.3293
+      },
+      "shin_deg_per_frame_peak": 19.615,
+      "shin_accel_p95": 11.189,
+      "max_ankle_shift_mm": 190.62,
+      "max_knee_shift_mm": 50.95,
+      "shared_frames": [
+        1,
+        2,
+        3,
+        11,
+        12,
+        13,
+        21,
+        22,
+        23,
+        31,
+        32,
+        33,
+        40,
+        41,
+        42,
+        50,
+        51,
+        52,
+        60
+      ],
+      "knee_deg_range": [
+        7.605,
+        66.227
+      ],
+      "drop_mm": 4.07,
+      "clearance_min_mm": 0.75,
+      "hip_span_mm": 48.23
+    },
+    "anchored": {
+      "contacts": 79,
+      "double": 19,
+      "flight": 0,
+      "pairs": 71,
+      "sole_shift_mm": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "shin_deg_per_frame_peak": 18.692,
+      "shin_accel_p95": 10.063,
+      "max_ankle_shift_mm": 151.03,
+      "max_knee_shift_mm": 162.97,
+      "shared_frames": [
+        1,
+        2,
+        3,
+        11,
+        12,
+        13,
+        21,
+        22,
+        23,
+        31,
+        32,
+        33,
+        40,
+        41,
+        42,
+        50,
+        51,
+        52,
+        60
+      ],
+      "knee_deg_range": [
+        7.605,
+        70.613
+      ],
+      "drop_mm": 2.65,
+      "clearance_min_mm": 0.75,
+      "hip_span_mm": 48.23
+    },
+    "handover": {
+      "contacts": 66,
+      "double": 6,
+      "flight": 0,
+      "pairs": 59,
+      "sole_shift_mm": {
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "shin_deg_per_frame_peak": 8.698,
+      "shin_accel_p95": 3.853,
+      "max_ankle_shift_mm": 18.87,
+      "max_knee_shift_mm": 19.82,
+      "shared_frames": [
+        11,
+        21,
+        31,
+        40,
+        50,
+        60
+      ],
+      "knee_deg_range": [
+        14.914,
+        35.472
+      ],
+      "drop_mm": 0.0,
+      "clearance_min_mm": 0.75,
+      "hip_span_mm": 48.23
+    }
+  },
+  "inputs": {
+    "walk.bvh": "87e9560a3dbf3f90e3ea08f0060906e013863e5c1458ae807862e39aa369c76f",
+    "walk.csv": "d12cbea8812f082e4ea1363530aa50f8c1d8b20d6f7df37d46efd2ea8a52e5fb",
+    "mix.csv": "f8309a73ab263e4c64c6c15ca07af2b0d76809de0715b2562881b379ae45d233",
+    "soles.npz": "f75de4b95c22c20ba3c1df5d1bc7d716382653a4ab0170e24bcd7d35caf900b5",
+    "23-Lead.npz": "214bc3040615b4385cb05cb991622bd47988e8bac19af052e08b1cf89c13db9d"
+  }
+}

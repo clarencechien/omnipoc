@@ -425,6 +425,22 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 這版把杯壁留在很接近的位置，沒加入碰撞反彈或額外音效。距離是玻璃杯身凸包的幾何間距。檢查範圍限於取樣時間點，逐根頭髮的自碰撞仍由每人本身的髮絲解算器處理。演員之間的髮絲、餐館所有裝飾和任意兩個取樣點之間的碰撞都沒有完整證明。
 
+### 換場景後，手真的離開杯把了嗎
+
+把短髮女生放回六人場景時，第一格一度顯示手臂偏了 30 公分。把皮膚的頂點逐一對回原位後，發現 Blender 細分出的 7,173 個點裡，有 3,585 個的編號換了。兩個編號相同的點可能分別落在指尖和手肘。
+
+1. 在[握杯資料匯出](kanpai/blender/anime/casting/quest/motionlab/grip_capture.py)時記下手臂與杯把的關係，核對每個點在皮膚未變形時的座標。先確認關節、指腹修正檔和檢視器來自同一版。
+2. 只在第一格用[未變形的座標配對](kanpai/blender/anime/casting/quest/motionlab/cheers_hand_ids.py)。每個點都要有唯一的對應，拒絕重複、缺漏和歧義。固定這份對照到最後一格。每格再量手臂相對杯把的位置，沿用原本 0.01 毫米的上限。如果直接在動作中的皮膚上找最近點，反而可能漏掉手指滑動。
+3. 先跑[單人檢查](kanpai/blender/anime/casting/quest/motionlab/cheers_hand_probe.py)。每人第 146 格複製一份參考資料，刻意把一個點沿杯把座標的 Y 軸移動 0.1 毫米。六個錯誤都應被抓到，再用原始資料跑完[六人同場檢查](kanpai/blender/anime/casting/quest/motionlab/cheers_exchange_check.py)。[這次的單人紀錄](kanpai/blender/anime/casting/quest/motionlab/cheers-hand-probe.json)包含每隻手重排的點數、原始最大差異和故意偏移後的數值。這能驗證資料一致性，握杯的力道與造型仍要靠近景判讀。
+
+這輪六人單獨測試的最大差異為 0.004504 毫米，故意偏移後量得 0.097766 到 0.102160 毫米。要重做這個測試，在 [motionlab 目錄](kanpai/blender/anime/casting/quest/motionlab/README.md#在-cpu-重拍同一段)完成握杯解算和 `cheers_capture.py`，沿用該節的 `$out/arms`、`$work` 和 `$cache`，再執行以下指令。
+
+```bash
+blender_run cheers_hand_probe.py "$work" "$cache" "$out/arms" "$out/cheers-hand-probe.json"
+```
+
+如果手部檔案的雜湊值對不上，先保留舊檔，另開目錄重新解算、檢查和匯出同一版角色。
+
 ## 從一個笑容看出舉杯的重量
 
 看[同格對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-compare.mp4)時，先遮住酒杯，留意肩膀有沒有聳起、視線落到哪裡。再看酒杯停住時，手指和空著的那隻手有沒有跟著停住。這次第 28d 鏡的六個人各有一個回應別人的時機。最容易辨認的例子是短髮女生收手到胸前、馬尾女生張開手掌接話。

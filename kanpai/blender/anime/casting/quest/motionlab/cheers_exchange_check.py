@@ -21,6 +21,54 @@ from inspect_character import validate
 from joints import point, unit
 
 
+def aligned_trace(cache):
+    """Restore the viewer's material correspondence once per assembled arm."""
+    from cheers_clearance import HandTrace
+    import cheers_hand_ids as keys
+    from izakaya_palm import get_coords
+
+    class Trace(HandTrace):
+        def __init__(self, folder, name, pads):
+            super().__init__(folder, name, pads)
+            src = cache / (name + "-pads.npz")
+            if table.stage.sha(src) != pads:
+                raise ValueError("Pressure keys differ from the viewer bake")
+            with np.load(src) as data:
+                self.keys = data["coords"]
+            if self.keys.shape != self.samples.shape[1:]:
+                raise ValueError("Expected one material coordinate per skin point")
+            self.info.update(
+                material_script=table.stage.sha(M / "cheers_hand_ids.py"),
+                material_frames=0,
+                max_material_error=0.0,
+            )
+
+        def check(self, actor, graph, frame):
+            arm = actor.surfaces["Arm" + self.side].evaluated_get(graph)
+            live = get_coords(arm.data)
+            if frame != self.info["material_frames"] + 1:
+                raise ValueError("Nonconsecutive hand comparison")
+            if frame == 1:
+                # grip_capture.reference_layers independently checks that the
+                # viewer has exactly the material order of this pressure file.
+                order = keys.correspondence(self.keys, live)
+                changed = int(np.count_nonzero(order != np.arange(len(order))))
+                self.info["reindexed"] = changed
+                if changed:
+                    self.keys = self.keys[order]
+                    self.samples = self.samples[:, order, :]
+                print("ARM ORDER", self.name, changed, "of", len(order), flush=True)
+            delta = keys.error(self.keys, live)
+            self.info["max_material_error"] = max(self.info["max_material_error"], delta)
+            self.info["material_frames"] += 1
+            # Original cup-relative distance bound and all vertices intact.
+            super().check(actor, graph, frame)
+            if frame == 146:
+                keys.check_receipt(self.info, table.stage.sha(M / "cheers_hand_ids.py"))
+
+    return Trace
+
+
 class EyeContact:
     """Read the visible lid surface independently of closure and corneal glints.
 
@@ -294,5 +342,5 @@ if __name__ == "__main__":
             for n, face in faces.items():
                 clothes[n] = verify(opt, face["surface"], n)
                 print("SLEEVES OK", n, flush=True)
-        with perform():
+        with perform(), patch("cheers_clearance.HandTrace", aligned_trace(opt.cache)):
             check_room(table.stage.build(opt), opt, faces, clothes)

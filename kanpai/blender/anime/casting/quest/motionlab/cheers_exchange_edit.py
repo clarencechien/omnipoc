@@ -16,6 +16,7 @@ from cheers_blocking import MARKS
 from cheers_eyeline import ATTENTION
 from cheers_lens import dialogue
 from cheers_sight import shot
+from cheers_hand_ids import check_receipt
 from cut_motion import digest
 
 SCRIPTS = (
@@ -132,6 +133,8 @@ def evidence(report):
             raise ValueError("New take requires a fresh proof for " + k)
     if set(report.get("hands", {})) != set(MARKS):
         raise ValueError("Missing the independent wrist buffers")
+    for row in report["hands"].values():
+        check_receipt(row, digest(M / "cheers_hand_ids.py"))
     return validate_eyes(report["eyes"])
 
 

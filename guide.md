@@ -245,6 +245,7 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 |---|---|---|
 | 西裝肩膀和上臂有一圈凸起 | [袖山與袖窿](kanpai/blender/anime/casting/armscye.py)、[蒙皮](kanpai/blender/anime/casting/actor.py)、[雙層布料](kanpai/blender/anime/casting/drape.py) | **先修形狀。** 同一姿勢下，蒙皮階段已出現凸起。[袖山修正](#肩膀和拍手先修哪裡)收窄了輪廓，手臂骨長和袖窿保持不變。 |
 | 拍手像兩片板子同時開合 | [原拍手控制](kanpai/blender/anime/casting/quest/celebrate.py)、[手掌網格檢查](kanpai/blender/anime/casting/quest/inspect_applause.py) | **先改表演。** 一手主拍，一手承接。分開控制開度、速度、接觸後讓位及回彈，連手指一起查穿模。對掌時的遮擋會讓單機位動捕漏掉接觸細節。 |
+| 走路換腳太突然，或要從走路轉成小跑 | [Gait Motion](#gait-motion-對走路有幫助嗎) 提供接地時機與走跑切換範例 | **先試讓後腳多留一格。** 第 23 鏡保留原步幅和提包，在六次換腳時多出雙腳支撐。移植整段腿部動作再鎖腳，小腿單格最大轉角會從 8.7° 增到 18.7°。 |
 | 走路擺臂與收步 | [MotionBricks SOMA](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/docs/soma_model.md) | **值得用在上半身插補。** 六段試演的上臂單格最大轉角都比只做動作校正小。小腿的同一個指標反而都略高，著地和停步仍交給腳底約束。 |
 | 從自己的影片取動作 | [RGB MoCap](https://github.com/toyxyz/toyxyz_RGBMocap/blob/02d07f104cec54d2896d242fb2f6acb262263ecd/README.md) 搭配 [GEM-X](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df171deff4f293c08e643eb450981e/README.md) | **取節拍有用。** [第 27 鏡三次拍點](#gem-x-能找對拍點嗎)全抓到，開合幅度偏小。配合角色的肩寬和 IK 才接近原動作。輸出 BVH 和從影片解出骨架是兩個步驟。 |
 | 西裝反光平坦、襯衫和針織衫看起來一樣 | [NVIDIA SimReady Materials](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/releases/tag/v0.2.0) | **西裝近景值得用。** 從 13 款布料選了 Oxford、Wool Fuzzy 和 Cotton White，分給西裝、針織衫與襯衫。用[裁片座標](kanpai/blender/anime/casting/quest/motionlab/textiles.py)讓織紋跟著衣服動。[同姿勢的四組對照](#布料換到正片裡差多少)裡，針織衫的原材質反而更容易看出織紋。 |
@@ -308,9 +309,9 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 [看三種步態的 9.6 秒對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-gait-23.mp4) · [下載逐格檢視器](kanpai/blender/anime/casting/quest/motionlab/kanpai-gait-23.html) · [五組量測](kanpai/blender/anime/casting/quest/motionlab/gait-23.json) · [重做方法](kanpai/blender/anime/casting/quest/motionlab/README.md#第-23-鏡的接步測試)
 
-**在河岸提包這鏡，只借換腳的時機最實用。** 先看第 31 格。左欄是原有分層試演，右腳已接手，左腳剛離地。右欄讓後腳的前掌多留一格，腳跟繼續升起，再把重量交給前腳。這個小變化出現在第 11、21、31、40、50、60 格，保留原本的上身、手腕和提包。右欄用原有的腿部 IK 重新解膝蓋，腳踝位置最多改變 18.9 毫米。這段骨架試驗沒有替換 MV，也還沒重算褲管。
+**在河岸提包這鏡，只借換腳的時機最實用。** 先看第 31 格。左欄是原有分層試演，右腳已經著地，左腳剛離地。右欄讓後腳的前掌多留一格，腳跟繼續升起，再把重量交給前腳。這個小變化出現在第 11、21、31、40、50、60 格，保留原本的上身、手腕和提包。右欄用原有的腿部 IK 重新解膝蓋，腳踝位置最多改變 18.9 毫米。這段骨架試驗沒有替換 MV，也還沒重算褲管。
 
-[na-bey/gait-motion](https://github.com/na-bey/gait-motion/tree/2f1475b6e930bafd5151a8ceb9dda7fef9072965) 用手編的角度、兩段式腿部 IK 和 27 關節骨架，產生原地行走、小跑和切換兩者的 BVH。只需 Python 標準庫，沒有動捕資料或訓練步驟。範例每秒 30 格，走路一個週期 32 格，每分鐘 112.5 步。第 23 鏡的主角快得多，分層版前 60 格換了六次支撐腳，約每分鐘 152.5 步。這裡用同一段 3.18 公尺的路線、同一雙皮鞋和同一套 51 骨骼來比較。
+[na-bey/gait-motion](https://github.com/na-bey/gait-motion/tree/2f1475b6e930bafd5151a8ceb9dda7fef9072965) 用手編的角度、兩段式腿部 IK 和 27 關節骨架，產生原地行走、小跑和切換兩者的 BVH。只需 Python 標準庫，沒有動捕資料或訓練步驟。範例每秒 30 格，走路一個週期 32 格，每分鐘 112.5 步。第 23 鏡的主角快得多，分層版前 60 格換了六次支撐腳，約每分鐘 152.5 步。這裡用同一段 3.18 公尺的路線、同一雙皮鞋和同一副含 51 根骨骼的骨架來比較。
 
 | 第 23 鏡，前 60 格 | 雙腳同時接地的格數 | 鞋底水平位移中位數，毫米／格 | 小腿單格最大轉角 |
 | --- | ---: | ---: | ---: |
@@ -320,9 +321,16 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 | 再鎖定接地點 | 19 | <0.01 | 18.7° |
 | 只借接步時機 | 6 | <0.01 | 8.7° |
 
-中欄可切換三種移植方式。沿用範例速度時，腳跟演員前進的速度不合。只對齊節拍，鞋底依然會滑。加上原有的[鞋底鎖定](kanpai/blender/anime/casting/quest/motionlab/plant.py)後，再看膝蓋的擺幅，小腿轉得比原本快。量測以鞋底離地小於 3 毫米為接地。兩格連續接地才計算，選前一格最低的鞋底頂點，追蹤同一點在地面方向的位移。這些數字衡量移植到這雙鞋和這條路徑的結果，沒有測到人體受力或觀眾感受到的自然度。
+中欄可切換三種移植方式。沿用範例速度時，步頻跟不上角色前進的速度。只對齊節拍，鞋底依然會滑。加上原有的[鞋底鎖定](kanpai/blender/anime/casting/quest/motionlab/plant.py)後，再看膝蓋的擺幅，小腿轉得比原本快。量測以鞋底離地小於 3 毫米為接地。兩格連續接地才計算，選前一格最低的鞋底頂點，追蹤同一點在地面方向的位移。這些數字衡量移植到這雙鞋和這條路徑的結果，沒有測到人體受力或觀眾感受到的自然度。
 
-以後要做趕車、離店時由走轉跑，可以參考它的 `mix.csv`。從 0 算起，上身在第 138 格開始改變，腿部在第 147 格才跟上，相差 0.30 秒。這個節奏要按音樂和個性重新安排。套件的程式和附帶說明採 [MIT 授權](kanpai/blender/anime/casting/quest/motionlab/LICENSE-gait-motion.txt)，可商用，散布程式或其實質部分時保留著作權和授權聲明。外部文章、影片、角色及其他動作素材各自查權利。
+以後要做趕車、離店時由走轉跑，可以參考它的 `mix.csv`。從 0 算起，上身在第 138 格開始改變，腿部在第 147 格才跟上，相差 0.30 秒。這是範例中的起動時間差。這次試驗只測行走，還沒把走跑切換拍進 MV。
+
+**換到自己的角色時**
+
+1. 先標出前腳落地、後腳離地和停步的位置。用秒對齊範例與鏡頭的時間，保留鏡頭中原來的路線和提包抓點。
+2. 先試一個換腳位置。讓前腳著地時後腳的前掌暫時留在地面，允許後腳跟抬起。用角色自己的腿長和鞋底，透過 [IK 解算膝蓋](kanpai/blender/anime/casting/quest/motionlab/plant.py)。
+3. 對照[只借換腳時機的作法](kanpai/blender/anime/casting/quest/motionlab/gait_trial.py)。先看接地點會不會飄，再從側面看小腿會不會突然加速。這次用的 2.65° 抬跟修正只適合主角這雙鞋。其他人要另量鞋跟、鞋底與腿長。
+4. 前後多留幾格檢查接縫。通過骨架檢查後，重新模擬褲管，再用實際鏡位檢查鞋面、提包和衣服的接觸。[授權核對](#商用時要分開核對的授權)也要包含帶入的動作素材。
 
 ### 走路的改善來自哪裡
 
@@ -357,13 +365,15 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 ### 開拍前要準備什麼
 
+- **只有角色、沒有走路素材**　用 [Gait Motion](#gait-motion-對走路有幫助嗎) 搭配 Python 3.10 以上產生原地 BVH 和接地表。先排場景中的行走距離和步數，再按鞋底修落腳點。上游範例可離線執行。重做本片對照還需要第 23 鏡的動作和鞋底資料。
 - **有骨架和動作片段**　MotionBricks 有預訓練模型。在這次做法中，以 [CMU 02_01](kanpai/blender/anime/mocap/clips.json) 和原分鏡當引導，按 SOMA 的中立關節軸轉成 30 fps。每次給四格起始與四格目標姿勢，生成中段，再回到 25 fps 驗腳底、提包和圍巾。先留一份只做 IK 的版本，才能判斷模型增加了什麼。
 - **只有真人影片**　GEM-X 有預訓練權重。取得表演與影像的商用授權，先拍穩定、完整入鏡的正斜側面，拍手時另留一個能看清兩掌的角度做人工參考。RGB MoCap 的 MIT 程式支援匯出。本次直接用它的 [BVH 模組](https://github.com/toyxyz/toyxyz_RGBMocap/blob/02d07f104cec54d2896d242fb2f6acb262263ecd/mocap/source_bvh.py)及 NVIDIA 的獨立推論程式，沒有啟動 Windows 圖形介面。用角色自身的 RGB 畫面做回推，只能測已知動作的還原誤差。
-- **只有布料要換**　下載 [Fabric.zip](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/releases/download/v0.2.0/Fabric.zip)，保留紋理目錄和共用的 USDA 基底。底色讀 sRGB，法線、粗糙度與反光權重讀原始數值。沿展開裁片配置 UV，在同一盞斜光下比較近景，再播一次運動鏡頭檢查有沒有閃爍或紋理漂移。這三條路徑都能從現成資源開始，無須自行訓練。
+- **只有布料要換**　下載 [Fabric.zip](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/releases/download/v0.2.0/Fabric.zip)，保留紋理目錄和共用的 USDA 基底。底色讀 sRGB，法線、粗糙度與反光權重讀原始數值。沿展開裁片配置 UV，在同一盞斜光下比較近景，再播一次運動鏡頭檢查有沒有閃爍或紋理漂移。以上做法都可以從現有資源開始，無須自行訓練。
 
 ### 商用時要分開核對的授權
 
 - **Google GNM**　[程式](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/LICENSE)、[GLR Small 程式與權重](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/prediction/models/cards/glr_head_v4_0.md#license)和本次使用的 [Body、Head、OpenXR Head v4 模型](https://huggingface.co/google/gnm-v4/tree/8d61589a34a9d2edbaf29a36bf280421f3aab632)採 Apache 2.0。可商用。若隨工具重新散布原始碼、修改版或模型，依授權附上條款、保留適用聲明、標明修改。本專案附量測與表演程式、曲線和驗證結果，沒有附模型權重。
+- **Gait Motion**　[程式與隨附說明採 MIT](kanpai/blender/anime/casting/quest/motionlab/LICENSE-gait-motion.txt)，可商用。散布程式或其實質部分時保留著作權與授權聲明。外部文章、影片、角色和另行取得的動作素材各自核對權利。
 - **MotionBricks**　[程式採 Apache 2.0，SOMA 權重適用 NVIDIA Open Model Agreement](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/docs/soma_model.md#license-and-terms-of-use)。官方列出的 [Bones 衍生 BVH 和 CSV 範例](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/assets/motions/README.md)限內部評估，商用流程排除這批動作及其衍生內容。[CMU 動捕使用說明](https://github.com/una-dinosauria/cmu-mocap/blob/09a07f54f3bbb58797325f009282d0b2048a2871/READMEFIRST.txt#L169-L183)和 Ultraleap 的聲明隨 BVH 包保留。
 - **RGB MoCap 與 GEM-X**　[RGB MoCap 程式為 MIT](https://github.com/toyxyz/toyxyz_RGBMocap/blob/02d07f104cec54d2896d242fb2f6acb262263ecd/LICENSE)。各後端另有條款。GEM-X 的預設程式為 Apache 2.0，另查[第三方模組清單](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df171deff4f293c08e643eb450981e/ATTRIBUTIONS.md)。[這次採用的 NVIDIA 權重](https://huggingface.co/nvidia/GEM-X/tree/b111f2dcf3ebcf57965fd53499cb645dfa5ba25c)適用 [模型卡列明的 NVIDIA Open Model License Agreement](https://huggingface.co/nvidia/GEM-X/blob/b111f2dcf3ebcf57965fd53499cb645dfa5ba25c/README.md)。官方標為可商用。倉庫的 Apache 2.0 原始碼授權不涵蓋這些權重。只取單人身體所需元件，手動指定裁切區域。新增偵測、分割、手部或攝影機模型時，先逐項核對權重和用途。
 - **骨架和手部權重**　這次用到的 [SOMA-X 中立骨架](https://huggingface.co/nvidia/SOMA-X/blob/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/SOMA_neutral.npz)採 [Apache 2.0](https://huggingface.co/nvidia/SOMA-X/blob/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42/LICENSE)。GEM-X 另有手部流程，須另外取得 [EgoHand v1 權重](https://huggingface.co/nvidia/EgoHand-v1/tree/a153616c5192e6a8b09dbd302f682093080c5b83)，適用 OpenMDW 1.1。這次量的是全身流程提供的指尖。

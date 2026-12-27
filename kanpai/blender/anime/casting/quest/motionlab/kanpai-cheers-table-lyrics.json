@@ -1,0 +1,135 @@
+{
+  "shot": "28d",
+  "frames": 146,
+  "source_frames": [
+    4271,
+    4417
+  ],
+  "fps": 25,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "renderer": "CYCLES",
+  "device": "CPU",
+  "samples": 44,
+  "shutter": 126.0,
+  "audio": "excerpt, 25 ms fade in and 160 ms fade out",
+  "soundtrack": "SHA256=b8328f12ee4f35e0c866dfd98ad264c533428d686bc8cc9c54686f4519ad4287",
+  "lyrics": [
+    "ja",
+    "zh-Hant"
+  ],
+  "windows": [
+    [
+      0,
+      145
+    ]
+  ],
+  "pixel_checks": {
+    "cue_frames": 3,
+    "gap_frames": 1,
+    "checked": [
+      "first",
+      "middle",
+      "last",
+      "adjacent pauses"
+    ],
+    "worst_mean_absolute_luma_error_in_pauses": 0.97,
+    "worst_mean_luma_error_over_contrast": {
+      "JP": 0.01129,
+      "TC": 0.00953
+    },
+    "all_frames": 146,
+    "captioned_frames": 145,
+    "max_error_by_line": [
+      0.01129,
+      0.01054
+    ]
+  },
+  "sha256": "eaa6d79c158edfa9fffc6ca1f5be92c8cdcad101f398b4dc3f95915977a8a00d",
+  "bytes": 8690381,
+  "cuts": [
+    [
+      "invite",
+      1,
+      30,
+      [
+        "Bob",
+        "Junior",
+        "Lead",
+        "Senior",
+        "Pony",
+        "Host"
+      ]
+    ],
+    [
+      "centre",
+      31,
+      59,
+      [
+        "Junior",
+        "Lead"
+      ]
+    ],
+    [
+      "left",
+      60,
+      80,
+      [
+        "Bob",
+        "Senior"
+      ]
+    ],
+    [
+      "right",
+      81,
+      106,
+      [
+        "Pony",
+        "Host"
+      ]
+    ],
+    [
+      "together",
+      107,
+      146,
+      [
+        "Bob",
+        "Junior",
+        "Lead",
+        "Senior",
+        "Pony",
+        "Host"
+      ]
+    ]
+  ],
+  "clearance_sha256": "fa52261e400a6b9a565ac3486859617101122e630b3913cd4a9b5bffa2cf00e5",
+  "production_sha256": "8428ae94deefb168f58f7a0c4de9ccf4ca73021fa4a4d14dd5d85334cb204d0b",
+  "nearest": {
+    "Junior/Lead": {
+      "frame": 56,
+      "offset": 0.0,
+      "interval_mm": [
+        1.42078,
+        1.42078
+      ]
+    },
+    "Bob/Senior": {
+      "frame": 64,
+      "offset": 0.0,
+      "interval_mm": [
+        1.41438,
+        1.41438
+      ]
+    },
+    "Pony/Host": {
+      "frame": 97,
+      "offset": 0.0,
+      "interval_mm": [
+        1.41429,
+        1.41429
+      ]
+    }
+  }
+}

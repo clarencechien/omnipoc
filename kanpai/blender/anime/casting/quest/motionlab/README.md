@@ -6,6 +6,74 @@
 
 [臉部控制與影像回推，12.16 秒](kanpai-face-readback.mp4) · [臉部測試方法](#用-gnm-量眼瞼和嘴唇)
 
+## 六人圍桌碰杯
+
+[**六人圍桌碰杯 · 5.84 秒**](kanpai-cheers-table-lyrics.mp4) · [圍桌版全曲 · 56.5 MB](kanpai-cheers-mv-table.mp4) · [無字幕](kanpai-cheers-table.mp4) · [原站位與圍桌版半速對照](kanpai-cheers-staging.mp4) · [三組近景與全景](kanpai-cheers-table.jpg)
+
+後輩先舉杯，接著是短髮女生和前輩，最後換馬尾女生和店長。這版先看三組人的站位和持杯動作。近看時，部分視線會偏離同伴，笑眼上方偶爾也會露出一小點眼白。全曲保留原聲和日文、正體中文歌詞，只有 02:50.84 至 02:56.68 的居酒屋畫面換成圍桌版。
+
+[![三組舉杯和回到同一桌的全景](kanpai-cheers-table.jpg)](kanpai-cheers-table-lyrics.mp4)
+
+上一輪把手指校正好，拉回全景仍像在合照。六個人都向攝影機伸手，觀眾很難看出他們要跟誰碰杯。先把人物放進同一個空間，讓視線、杯口與肩膀有彼此可以回應的對象。三個雙人鏡頭都保留六套人偶、投影、玻璃折射和反光，近處經過的手或肩膀也要算進構圖。
+
+1. **先定演員的站位。** 在 [`cheers_blocking.py`](cheers_blocking.py) 編輯 `MARKS`。公尺為單位，第三欄是繞地面法線的角度。先把兩個杯子在各格的軸心、杯口和杯底投到平面上。試著改兩人的相對角度和距離，讓杯子在選定的鏡頭內靠近。再把兩人當一組移到桌邊。也要看另一隻手會不會掃到旁人。
+2. **留下原來的受力。** [`cheers_table.py`](cheers_table.py) 完成整段握杯、衣料和頭髮演算後，在人偶的根節點外加一層固定的平移和水平旋轉。杯把、手指、袖口與鞋底一起移動。每格都改站位會引入腳滑和額外加速度，這時須重新解算重心、衣料、頭髮和杯中液體。
+3. **用杯口決定視線。** [眼神控制](cheers_eyeline.py)依照頭部的方向，先算對方杯口在眼睛的哪一側，再讓視線移回對方臉上。視線先走，頭部隔約 2 到 4 格再跟過去。頸部只分擔部分角度，頭轉好後要用新的頭部座標重算瞳孔方向。髮絲也要跟著重算。雙眼睜開後要檢查眼皮是否蓋住瞳孔，也要留意過度轉動造成的眼白。
+4. **先試拍再調攝影機。** 最接近時看雙方的眼睛、嘴角和杯緣能不能分清楚。也看最初和最後一格，確保頭髮與字幕都有空間。剪接點兩側的快門取樣各自屬於自己的鏡位。移動眼位或改變俯角通常比硬扭手腕有效。
+5. **分開驗收兩種接觸。** 杯把和手掌仍用前一節的皮膚檢查。兩位演員之間則用 [`cheers_clearance.py`](cheers_clearance.py) 量測各物件的世界座標範圍。先找能分開兩個凸包的平面，仍有疑義的網格再比對三角形。每格在快門開啟、正中、關閉各驗一次。杯壁的距離另用 [GJK 演算法](cheers_shell.py) 求上下界。
+6. **跟前後鏡頭一起看。** 桌面採用前一場的餐具和下酒菜，蛋糕已撤下。和同場版比較時，注意人物左右位置與鏡頭長度也有變。全曲只換 28d 的 146 格，兩行歌詞、章節與原始聲軌沿用原版。
+
+[上下對照的半速片](kanpai-cheers-staging.mp4)把原站位放在上方，圍桌版放在下方。每一行都保留 1280×720 的畫面，同一時間點的兩格上下對齊。先只看兩人何時把臉轉向對方，再看握把的手在哪個角度會遮住表情。
+
+### 怎麼分辨鏡頭和衣服的問題
+
+店長的前臂原本順著鏡頭伸出來，袖口正對鏡頭，握把的手遮到了嘴角。先把相機移到側上方，保留手和杯把的相對位置。嘴角已經露出來，捲袖裡面那圈黑影仍在，接著才調裁片。
+
+[捲袖調整程式](cheers_cuff.py)在原版選 16 格，把店長左右袖口各分成 12 區，量內摺、袖邊和手臂之間的最小距離。每區留出活動空間，用週期三次 B 樣條平滑收量。肩線不動，袖片、捲邊、裡布一起換紙樣。重算兩層衣料後，把六人的手臂、衣袖、杯把和裡布連同這次轉頭的動作一起再驗一次。可以從[調整前後的尺寸](cheers-sleeves.json)看出哪一側餘量最多。
+
+第 97 格拿杯那隻手的袖口，內摺邊 72 個取樣點到皮膚的距離中位數由 27.9 毫米降為 18.1 毫米，最寬處由 46.0 降為 23.9 毫米。這組數值只描述該排頂點。整段相交檢查見紀錄裡的 `costumes`，依角色和快門時間點列出。
+
+這次試拍發現前輩放下右手時，小指碰到桌沿。把[整張桌子與餐盤](cheers_supper.py)往鏡頭前移 14.6 公分，讓原來的收手動作有足夠空間。另一個調整是把每對角色各往彼此靠近約 2.5 毫米，縮小玻璃杯身的空隙。
+
+| 演員 | 杯身最接近的格數 | 杯身凸包間距 |
+| --- | ---: | ---: |
+| 後輩和主角 | 56 | 約 1.42 毫米 |
+| 短髮女生和前輩 | 64 | 約 1.41 毫米 |
+| 馬尾女生和店長 | 97 | 約 1.41 毫米 |
+
+- 六人每人取靠杯前後八格，計算眼球控制方向和杯口目標之間的平均角度。最初為 24.0°，只轉動眼睛時為 9.7°，讓頭頸跟著轉動後為 4.8°。這項估計只看控制器。實際的瞳孔方向還會受眼球形狀影響。
+- 六位角色都用這版頭頸動作重新檢查手指、酒杯和衣服。每人分別測試快門開啟、正中和關閉時的 146 格，共 2,628 個姿勢。
+- 每格核對手部檢視器的資料，把新站位的手臂表面轉回杯把座標。共比對 6,249,968 個頂點位置，最大差異為 0.00450 毫米。這也包含檢視器壓縮座標時的捨入誤差。
+- 六人與桌面、餐具一起檢查了 438 個時間點。已檢查的跨角色、角色與桌面網格沒有發現相交。
+
+這版把杯壁留在很接近的位置，沒加入碰撞反彈或額外音效。距離是玻璃杯身凸包的幾何間距。檢查範圍限於取樣時間點，逐根頭髮的自碰撞仍由每人本身的髮絲解算器處理。演員之間的髮絲、餐館所有裝飾和任意兩個取樣點之間的碰撞都沒有完整證明。
+
+在這台四核心配額的 CPU 上，Cycles 用 44 個取樣重拍 146 格。每格模擬和渲染耗時中位數 308 秒，累計 12 小時 37 分鐘。這段時間未計入建場、碰撞檢查和剪輯。
+
+### 用 CPU 重拍圍桌版
+
+先跑完[六人同場版的環境設定和手掌解算](#在-cpu-重拍同一段)，包含 `prepare` 和 `inspect`。在 `kanpai/blender/anime/casting/quest/motionlab` 下操作，把輸出指向新的絕對路徑。先試拍三組手勢與首尾全景。更改站位、鏡頭或燈光後請重新檢查，輸出到新目錄。
+
+```bash
+cache="$work/cheers/cache"
+out="$work/table-retake"
+mkdir -p "$out"
+blender_run cheers_capture.py "$work" "$cache" "$out/layers"
+blender_run cheers_cuff.py "$work" "$cache" "$out"
+blender -b --factory-startup -t 4 --python-exit-code 1 -P cheers_clearance.py \
+  -- "$work" "$cache" "$out" --shutter 126 --passes 10 --layers "$out/layers"
+blender -b --factory-startup -t 4 --python-exit-code 1 -P cheers_table.py \
+  -- "$work" "$cache" "$out/pilot" --width 704 --samples 8 --frames 1 56 64 97 120
+blender -b --factory-startup -t 4 --python-exit-code 1 -P cheers_table.py \
+  -- "$work" "$cache" "$out/final" --width 1280 --samples 44 --shutter 126 --passes 10
+python3 cheers_table_edit.py "$out/final" "$out/cheers-table-clearance.json" "$out/edit"
+python3 cheers_staging.py "$work/cheers/export/kanpai-cheers-720p.mp4" \
+  "$out/edit/kanpai-cheers-table.mp4" "$out/edit/kanpai-cheers-staging.mp4"
+KANPAI_TAKE="$work" python3 -m unittest test_cheers_table
+```
+
+同一個輸出目錄可接續未完成的格數，已完成的格子會先比對內容和製作參數。剪輯程式會核對站位、來源、重拍格數、相機與檢查資料，再逐格核對成片和歌詞。
+
 ## 六人舉杯的眼神和手勢
 
 [**居酒屋近景剪輯 · 5.84 秒**](kanpai-cheers-closecut-lyrics.mp4) · [全曲 · 55.5 MB](kanpai-cheers-mv-closecut.mp4) · [近景無字幕](kanpai-cheers-closecut.mp4) · [六人表演 · 10.8 秒](kanpai-cheers-portraits.mp4) · [逐人半速看](kanpai-cheers-portraits-half.mp4) · [設定稿與 3D 表演](kanpai-cheers-design.mp4) · [六人臉部對照](kanpai-cheers-cast.jpg)

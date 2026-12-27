@@ -1,10 +1,14 @@
 # 乾杯クエスト（Kanpai Quest）MV：腳本與工具
 
+[**六人圍桌碰杯 · 5.84 秒**](blender/anime/casting/quest/motionlab/kanpai-cheers-table-lyrics.mp4) · [圍桌版全曲 · 56.5 MB](blender/anime/casting/quest/motionlab/kanpai-cheers-mv-table.mp4) · [無字幕](blender/anime/casting/quest/motionlab/kanpai-cheers-table.mp4) · [原站位與圍桌版半速對照](blender/anime/casting/quest/motionlab/kanpai-cheers-staging.mp4) · [三組近景與全景](blender/anime/casting/quest/motionlab/kanpai-cheers-table.jpg)
+
+後輩先舉杯，接著是短髮女生和前輩，最後換馬尾女生和店長。這版先看三組人的站位和持杯動作。近看時，部分視線會偏離同伴，笑眼上方偶爾也會露出一小點眼白。全曲保留原聲和日文、正體中文歌詞，只有 02:50.84 至 02:56.68 的居酒屋畫面換成圍桌版。 [站位、眼神與碰撞檢查](blender/anime/casting/quest/motionlab/README.md#六人圍桌碰杯)
+
+**同一段的其他鏡位與角色對照**
+
 [**居酒屋近景剪輯 · 5.84 秒**](blender/anime/casting/quest/motionlab/kanpai-cheers-closecut-lyrics.mp4) · [全曲 · 55.5 MB](blender/anime/casting/quest/motionlab/kanpai-cheers-mv-closecut.mp4) · [近景無字幕](blender/anime/casting/quest/motionlab/kanpai-cheers-closecut.mp4) · [六人表演 · 10.8 秒](blender/anime/casting/quest/motionlab/kanpai-cheers-portraits.mp4) · [逐人半速看](blender/anime/casting/quest/motionlab/kanpai-cheers-portraits-half.mp4) · [設定稿與 3D 表演](blender/anime/casting/quest/motionlab/kanpai-cheers-design.mp4) · [六人臉部對照](blender/anime/casting/quest/motionlab/kanpai-cheers-cast.jpg)
 
 [同場版](blender/anime/casting/quest/motionlab/kanpai-cheers-720p.mp4) · [同場版雙語歌詞](blender/anime/casting/quest/motionlab/kanpai-cheers-lyrics.mp4) · [同場全曲](blender/anime/casting/quest/motionlab/kanpai-cheers-mv.mp4) · [同場高碼率全曲 · 179.8 MB](blender/anime/casting/quest/motionlab/kanpai-cheers-mv-hq.mp4) · [前後對照](blender/anime/casting/quest/motionlab/kanpai-cheers-compare.mp4) · [同格雙角度](blender/anime/casting/quest/motionlab/kanpai-cheers-angles.jpg) · [握杯加力特寫](blender/anime/casting/quest/motionlab/kanpai-cheers-pressure.jpg) · [轉動手掌看指節](blender/anime/casting/quest/motionlab/kanpai-cheers-review.zip)
-
-**居酒屋第 28d 鏡** 先看六人對望和舉杯，再看短髮女生笑之前微微揚起的嘴角。近景剪輯把六個單人鏡頭放回原曲的同一格。同場版保留全景和三組雙人鏡頭。全曲保留日文與正體中文歌詞，只有 02:50.84 至 02:56.68 更換畫面。 [看數據和 CPU 重拍方法](blender/anime/casting/quest/motionlab/README.md#六人舉杯的眼神和手勢)
 
 **前一輪的手掌受力試驗**
 

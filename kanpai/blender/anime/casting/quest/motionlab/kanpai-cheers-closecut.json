@@ -1,0 +1,52 @@
+{
+  "frames": 146,
+  "fps": 25,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "inserts": [
+    [
+      "Junior",
+      16,
+      30
+    ],
+    [
+      "Pony",
+      31,
+      44
+    ],
+    [
+      "Bob",
+      45,
+      59
+    ],
+    [
+      "Host",
+      60,
+      73
+    ],
+    [
+      "Lead",
+      74,
+      92
+    ],
+    [
+      "Senior",
+      93,
+      106
+    ]
+  ],
+  "shot": "28d",
+  "numbering": "Inclusive video frames, starting at 1. All other frames use the ensemble.",
+  "source": "05a85e07696d4d59c44fa2d838a35cdd69352f8f1d0681ddcf9afc57a554aae0",
+  "portraits": "5537a33e67a87ceae530d4d032bfc369a170d3881c4eb3383fc7dc6f1556a12a",
+  "soundtrack": "SHA256=b8328f12ee4f35e0c866dfd98ad264c533428d686bc8cc9c54686f4519ad4287",
+  "source_frames": [
+    4271,
+    4417
+  ],
+  "lyrics": false,
+  "sha256": "0d2503654437e9d268cedaf3e9481186fdb90e70cabc9919c03a0d0d3aab1f20",
+  "bytes": 7573624
+}

@@ -1,8 +1,10 @@
 # 乾杯クエスト ｜ 全曲 3D 製作
 
-[**六人舉杯 · 5.84 秒**](motionlab/kanpai-cheers-lyrics.mp4) · [同場無字幕](motionlab/kanpai-cheers-720p.mp4) · [前後對照 · 半速](motionlab/kanpai-cheers-compare.mp4) · [全曲 · 56.2 MB](motionlab/kanpai-cheers-mv.mp4) · [高碼率全曲 · 179.8 MB](motionlab/kanpai-cheers-mv-hq.mp4)
+[**居酒屋近景剪輯 · 5.84 秒**](motionlab/kanpai-cheers-closecut-lyrics.mp4) · [全曲 · 55.5 MB](motionlab/kanpai-cheers-mv-closecut.mp4) · [近景無字幕](motionlab/kanpai-cheers-closecut.mp4) · [六人表演 · 10.8 秒](motionlab/kanpai-cheers-portraits.mp4) · [逐人半速看](motionlab/kanpai-cheers-portraits-half.mp4) · [設定稿與 3D 表演](motionlab/kanpai-cheers-design.mp4) · [六人臉部對照](motionlab/kanpai-cheers-cast.jpg)
 
-**居酒屋第 28d 鏡** 在原鏡位重拍六人舉杯。先看目光如何帶動轉頭，再看沒握杯的手怎麼接話。對照影片左側為上一輪，右側為本輪。全曲保留日文與正體中文歌詞，只有 02:50.84 至 02:56.68 更換畫面。 [看數據和 CPU 重拍方法](motionlab/README.md#六人舉杯的眼神和手勢)
+[同場版](motionlab/kanpai-cheers-720p.mp4) · [同場版雙語歌詞](motionlab/kanpai-cheers-lyrics.mp4) · [同場全曲](motionlab/kanpai-cheers-mv.mp4) · [同場高碼率全曲 · 179.8 MB](motionlab/kanpai-cheers-mv-hq.mp4) · [前後對照](motionlab/kanpai-cheers-compare.mp4) · [同格雙角度](motionlab/kanpai-cheers-angles.jpg) · [握杯加力特寫](motionlab/kanpai-cheers-pressure.jpg) · [轉動手掌看指節](motionlab/kanpai-cheers-review.zip)
+
+**居酒屋第 28d 鏡** 先看六人對望和舉杯，再看短髮女生笑之前微微揚起的嘴角。近景剪輯把六個單人鏡頭放回原曲的同一格。同場版保留全景和三組雙人鏡頭。全曲保留日文與正體中文歌詞，只有 02:50.84 至 02:56.68 更換畫面。 [看數據和 CPU 重拍方法](motionlab/README.md#六人舉杯的眼神和手勢)
 
 **前一輪的手掌受力試驗**
 

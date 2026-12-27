@@ -8,15 +8,36 @@
 
 ## 六人舉杯的眼神和手勢
 
-[**六人舉杯 · 5.84 秒**](kanpai-cheers-lyrics.mp4) · [同場無字幕](kanpai-cheers-720p.mp4) · [前後對照 · 半速](kanpai-cheers-compare.mp4) · [全曲 · 56.2 MB](kanpai-cheers-mv.mp4) · [高碼率全曲 · 179.8 MB](kanpai-cheers-mv-hq.mp4)
+[**居酒屋近景剪輯 · 5.84 秒**](kanpai-cheers-closecut-lyrics.mp4) · [全曲 · 55.5 MB](kanpai-cheers-mv-closecut.mp4) · [近景無字幕](kanpai-cheers-closecut.mp4) · [六人表演 · 10.8 秒](kanpai-cheers-portraits.mp4) · [逐人半速看](kanpai-cheers-portraits-half.mp4) · [設定稿與 3D 表演](kanpai-cheers-design.mp4) · [六人臉部對照](kanpai-cheers-cast.jpg)
 
-[![居酒屋六人的同場畫面](kanpai-cheers.jpg)](kanpai-cheers-lyrics.mp4)
+[同場版](kanpai-cheers-720p.mp4) · [同場版雙語歌詞](kanpai-cheers-lyrics.mp4) · [同場全曲](kanpai-cheers-mv.mp4) · [同場高碼率全曲 · 179.8 MB](kanpai-cheers-mv-hq.mp4) · [前後對照](kanpai-cheers-compare.mp4) · [同格雙角度](kanpai-cheers-angles.jpg) · [握杯加力特寫](kanpai-cheers-pressure.jpg) · [轉動手掌看指節](kanpai-cheers-review.zip)
+
+[![居酒屋六人的同場畫面](kanpai-cheers.jpg)](kanpai-cheers-closecut-lyrics.mp4)
 
 ### 怎麼看這一輪
 
 **同場版**以全景開場，依序切到短髮和後輩、馬尾和店長、主角和前輩，最後回到全景。六人每一格都在場景中影響照明與反射，雙人鏡頭只讓這一組出現在鏡頭與透射畫面內。前後對照的左邊是 [上一輪](kanpai-grip-720p.mp4)，右邊是這次。對照取兩版一樣的 616 × 616 區域，每個雙人段看兩遍，分別跟一個人的動作。134 格半速播放共 10.72 秒，無聲。
 
 **全曲**長 3 分 17.60 秒，保留日文、正體中文、原有 AAC 音軌和 36 個章節。僅替換 02:50.84 到 02:56.68 之間的第 28d 鏡，從第 4,271 格到第 4,416 格，這裡全曲從 0 起算。原版其餘 4,794 格保留。近景試片與居酒屋鏡內的格號則從 1 起算。
+
+**近景剪輯版**沿用同場版的起落和歌聲，以第 16 至 106 格的六個單人鏡頭接起三次對望。前五次切入落在原曲重音附近。最後一次讓前輩眨完眼才切過去，第 107 格回到六人同場。每個人單獨在同一間居酒屋拍攝，使用該格的臉部、手握、衣料和髮絲。沒有把全景裁切放大。單人攝影少了其他角色的反光和遮擋，和六人一起拍的光影略有不同。
+
+| 角色 | 單人攝影範圍 | 剪進歌曲的範圍 | 反側定格 |
+| --- | ---: | ---: | ---: |
+| 後輩 | 14–58 | 16–30 | 50 |
+| 馬尾 | 30–74 | 31–44 | 50 |
+| 短髮 | 34–78 | 45–59 | 59 |
+| 店長 | 44–88 | 60–73 | 65 |
+| 主角 | 50–94 | 74–92 | 53 |
+| 前輩 | 62–106 | 93–106 | 62 |
+
+**表演試片**則串起六段各 45 格的近景。不同角色拍到的時間有重疊，10.8 秒試片配的是連續的原曲節錄，請用 5.84 秒的近景剪輯版檢查歌聲同步。半速試片保留全部 270 格，12.5 fps 播放，無聲、無補格。
+
+**[六人臉部對照](kanpai-cheers-cast.jpg)** 中間和右邊相隔八格。另有[設定稿與半速表演](kanpai-cheers-design.mp4)，把[原始臉部設定](../../../atelier/references/heads.png)的六個方格各用一次，和對應人物的 45 格近景並列。左右均為 512 × 512 原尺寸。右邊整段採用同一個固定範圍，保留轉頭、點頭和眨眼。可觀察嘴角、鼻尖和髮量與設定的差距。兩邊光線和表情不同，這是造型與表演的目視比較。
+
+**[握杯加力特寫](kanpai-cheers-pressure.jpg)** 左右各用原生 1280 × 720 拍攝。左邊是第 1 格，右邊是五個指腹正向力合計最高的一格。這個量只用來比較同一個人前後的加力幅度，不含掌墊和切向力，也不能當成酒杯重量。攝影機綁在杯把上，所以握腕位置在左右兩張幾乎不動。看小指、食指根部和前臂輪廓會比較容易分辨。可在[鏡頭與負載紀錄](kanpai-cheers-pressure.json)核對格號與投影差。
+
+**離線檢查**請先下載 [ZIP](kanpai-cheers-review.zip)，解壓縮後用瀏覽器開啟 `kanpai-cheers.html`。選角色，拖曳轉動手臂，選一根手指看彎曲，切換「形變」看肌肉和指腹修正。使用「正片」比對同一時間的新舊畫面。選「近景」或「反側」對照手勢。反側只有每人一張，會跳到上表所列的格號。查看[鏡位紀錄](kanpai-cheers-angles.json)可核對兩邊的攝影位置與格號。下方的「杯把特寫」點一下即可切換起始與加力兩張，按「轉動這一格的手」可回到同一格的 3D 模型。
 
 ### 這次改了多少
 
@@ -38,6 +59,9 @@
 | 鏡位 | 每格取樣數 | 格數 | 每格耗時中位數 | 逐格耗時合計 |
 | --- | ---: | ---: | ---: | ---: |
 | 六人同場 | 48 | 146 | 237 秒 | 9 小時 48 分 |
+| 個人近景 | 28 | 270 | 118 秒 | 9 小時 17 分 |
+| 反側定格 | 28 | 6 | 112 秒 | 12 分 |
+| 握杯特寫 | 40 | 12 | 207 秒 | 43 分 |
 
 使用 Blender 4.3.2、Cycles 和四個虛擬 CPU，原生 1280 × 720。時間是通過驗收的每格模擬和渲染耗時合計，未含搭景、試拍、停機、失敗重試或剪輯。
 
@@ -71,6 +95,21 @@ python3 cheers_compare.py "$out/export"
 拍攝用的 [cheers_fibre.py](cheers_fibre.py) 會載入 [cheers_stage.py](cheers_stage.py)。如果連續三次重建鄰近髮絲的接觸後仍然卡住，第四次會略微放寬髮根的移動權重。原本的直徑、位移限制及最後的碰撞檢查仍然生效。
 
 拍攝前可以先用 `--frames 12 52 67 90 114 146` 拍六張同場樣片。要省時間看單人表演，可先試 `portraits` 並加 `--cast Bob Pony --offsets -4 4`。修改骨架、衣料或皮膚演算法後，請另開一個輸出目錄重建相依的快取。若只是中途暫停，保持程式與設定相同、重跑原指令即可續拍。
+
+```bash
+# 個人近景與反側定格都從相同的 3D 動作重新拍攝
+blender_run cheers_fibre.py portraits "$work" "$cache" "$out/portraits" \
+  --samples 28 --width 1280 --passes 10 --shutter 126
+blender_run cheers_fibre.py portraits "$work" "$cache" "$out/reverse" \
+  --samples 28 --width 1280 --passes 10 --shutter 126 --reverse --offsets -4
+python3 cheers_edit.py "$out/stage" "$out/export" --portraits "$out/portraits" --closecut-movie
+python3 cheers_design.py "$out/portraits" "$out/export"
+python3 cheers_angles.py "$out/stage" "$out/portraits" "$out/reverse" "$out/export"
+blender_run cheers_fibre.py macro "$work" "$cache" "$out/macro" --samples 40 --width 1280
+python3 cheers_pressure.py "$out/stage" "$out/macro" "$out/tracks.json" "$out/export"
+python3 cheers_inspector.py "$work" "$cache" "$out/arms" "$out/export" \
+  --stage "$out/stage" --portraits "$out/portraits" --reverse "$out/reverse" --macro "$out/macro"
+```
 
 同場影片每秒 25 格，快門角 126°。負載、皮膚和袖片檢查都使用自己的快取。從 [cheers_stage.py](cheers_stage.py) 呼叫這輪選用的角色、鏡頭和表演控制，直接執行 [grip_stage.py](grip_stage.py) 仍可回到前一版。
 

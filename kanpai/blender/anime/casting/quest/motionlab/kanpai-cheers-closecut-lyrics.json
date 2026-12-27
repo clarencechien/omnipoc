@@ -1,0 +1,82 @@
+{
+  "frames": 146,
+  "fps": 25,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "inserts": [
+    [
+      "Junior",
+      16,
+      30
+    ],
+    [
+      "Pony",
+      31,
+      44
+    ],
+    [
+      "Bob",
+      45,
+      59
+    ],
+    [
+      "Host",
+      60,
+      73
+    ],
+    [
+      "Lead",
+      74,
+      92
+    ],
+    [
+      "Senior",
+      93,
+      106
+    ]
+  ],
+  "shot": "28d",
+  "numbering": "Inclusive video frames, starting at 1. All other frames use the ensemble.",
+  "source": "05a85e07696d4d59c44fa2d838a35cdd69352f8f1d0681ddcf9afc57a554aae0",
+  "portraits": "5537a33e67a87ceae530d4d032bfc369a170d3881c4eb3383fc7dc6f1556a12a",
+  "soundtrack": "SHA256=b8328f12ee4f35e0c866dfd98ad264c533428d686bc8cc9c54686f4519ad4287",
+  "source_frames": [
+    4271,
+    4417
+  ],
+  "lyrics": [
+    "ja",
+    "zh-Hant"
+  ],
+  "windows": [
+    [
+      0,
+      145
+    ]
+  ],
+  "pixel_checks": {
+    "cue_frames": 3,
+    "gap_frames": 1,
+    "checked": [
+      "first",
+      "middle",
+      "last",
+      "adjacent pauses"
+    ],
+    "worst_mean_absolute_luma_error_in_pauses": 0.772,
+    "worst_mean_luma_error_over_contrast": {
+      "JP": 0.00672,
+      "TC": 0.00696
+    },
+    "all_frames": 146,
+    "captioned_frames": 145,
+    "max_error_by_line": [
+      0.00682,
+      0.00696
+    ]
+  },
+  "sha256": "003826ee49b69f6ce5136afc509996533cd19b956f360b04b05f3caa244af6a6",
+  "bytes": 7652855
+}

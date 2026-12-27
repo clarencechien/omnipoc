@@ -1,0 +1,44 @@
+{
+  "dimensions": [
+    1696,
+    3352
+  ],
+  "order": [
+    "Bob",
+    "Junior",
+    "Pony",
+    "Host",
+    "Lead",
+    "Senior"
+  ],
+  "frames": {
+    "Bob": [
+      59,
+      67
+    ],
+    "Junior": [
+      50,
+      58
+    ],
+    "Pony": [
+      50,
+      58
+    ],
+    "Host": [
+      65,
+      73
+    ],
+    "Lead": [
+      53,
+      61
+    ],
+    "Senior": [
+      62,
+      70
+    ]
+  },
+  "design_sha256": "e560f75ca48ac40e5ccf4a614eeb6833c9abcc39783e083fb7e4709b058d9090",
+  "portraits_sha256": "5537a33e67a87ceae530d4d032bfc369a170d3881c4eb3383fc7dc6f1556a12a",
+  "sha256": "587e2c4c95c0521c4e88c12c26f24f60289fa11b525f02830c21b725e1be3179",
+  "bytes": 1509921
+}

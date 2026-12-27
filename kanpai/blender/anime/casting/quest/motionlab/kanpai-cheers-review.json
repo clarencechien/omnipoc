@@ -1,0 +1,179 @@
+{
+  "fps": 25,
+  "frames": 146,
+  "actors": {
+    "Bob": {
+      "name": "Bob",
+      "layers": {
+        "components": 7,
+        "peak_error_mm": 0.0042967,
+        "max_recomposition_error_mm": 6.66e-05,
+        "max_skin_trace_error_mm": 0.0,
+        "peak_layer_mm": [
+          2.0101,
+          6.3373
+        ]
+      },
+      "side": ".R",
+      "frames": 146,
+      "scale": 200.0,
+      "radius": 10.312935858515019,
+      "vertex_count": 7173,
+      "face_count": 14296,
+      "handle_count": 4710,
+      "handle_faces": 9416,
+      "bytes": 23303028,
+      "compressed_bytes": 4070695,
+      "peak_error_mm": 0.004305,
+      "sha256": "94a4e25b074221bda476604d08453a2de0b47d01e97e720a7e880266f4757d13",
+      "signature": "9a396853e5a508e3bc291e84499647a190e16a004baf607a5c69790bef9c5bb9",
+      "pads_sha256": "45cca200111128687a1c387a5a51be37c5dffe7cb7534e4c222692e35e7a1a4d"
+    },
+    "Junior": {
+      "name": "Junior",
+      "layers": {
+        "components": 7,
+        "peak_error_mm": 0.0042988,
+        "max_recomposition_error_mm": 6.79e-05,
+        "max_skin_trace_error_mm": 0.0,
+        "peak_layer_mm": [
+          2.145,
+          6.0542
+        ]
+      },
+      "side": ".R",
+      "frames": 146,
+      "scale": 200.0,
+      "radius": 11.606681200259192,
+      "vertex_count": 6813,
+      "face_count": 13584,
+      "handle_count": 4710,
+      "handle_faces": 9416,
+      "bytes": 22139196,
+      "compressed_bytes": 3842024,
+      "peak_error_mm": 0.004303,
+      "sha256": "ba1824fb12c7456d5587a120f38d85f9560dacf0dc4adfb9ed65fba637b23787",
+      "signature": "eb8bb4a57e964a0bb888d1192c3e24d8983d5a384171cc9a264c05c805ab96f9",
+      "pads_sha256": "8cfa1fc372e9744515eafe186fe3e5df1ec880e7a047afbff6c386f7f9a672d3"
+    },
+    "Pony": {
+      "name": "Pony",
+      "layers": {
+        "components": 7,
+        "peak_error_mm": 0.0043124,
+        "max_recomposition_error_mm": 6.69e-05,
+        "max_skin_trace_error_mm": 0.0,
+        "peak_layer_mm": [
+          2.0676,
+          6.6618
+        ]
+      },
+      "side": ".L",
+      "frames": 146,
+      "scale": 200.0,
+      "radius": 10.72791125625372,
+      "vertex_count": 7167,
+      "face_count": 14288,
+      "handle_count": 4710,
+      "handle_faces": 9416,
+      "bytes": 23283652,
+      "compressed_bytes": 4143441,
+      "peak_error_mm": 0.004312,
+      "sha256": "fbda3eb4dfe89b50de5cbdcff54ce130c160d4f6a1d492d8b44e99aec6f4393a",
+      "signature": "4aa6550248cf3535c5637527e8f38db89c0a7acf0a063e88116d6b0d51384283",
+      "pads_sha256": "311a2430e5258897cc9ca44e9155d8f37e3e513edf3367718c20f455824cef99"
+    },
+    "Host": {
+      "name": "Host",
+      "layers": {
+        "components": 7,
+        "peak_error_mm": 0.0043109,
+        "max_recomposition_error_mm": 6.79e-05,
+        "max_skin_trace_error_mm": 0.0,
+        "peak_layer_mm": [
+          7.0908,
+          8.862
+        ]
+      },
+      "side": ".L",
+      "frames": 146,
+      "scale": 200.0,
+      "radius": 13.92353791743517,
+      "vertex_count": 7967,
+      "face_count": 15888,
+      "handle_count": 4710,
+      "handle_faces": 9416,
+      "bytes": 25870052,
+      "compressed_bytes": 5490874,
+      "peak_error_mm": 0.00431,
+      "sha256": "10ee29393f993842759d86cc8bf2cea93b1d0e4344950d695b7200e2a7451e3a",
+      "signature": "31e881f230c6630801edce3d9cc3ac68d5bd2e0793ff5ebe6c7c0ca21160d89f",
+      "pads_sha256": "cffa1aec4631ab3b9f721c06365ed50fa77d1adaa121823c5079eb16acd32baa"
+    },
+    "Lead": {
+      "name": "Lead",
+      "layers": {
+        "components": 7,
+        "peak_error_mm": 0.004321,
+        "max_recomposition_error_mm": 6.78e-05,
+        "max_skin_trace_error_mm": 0.0,
+        "peak_layer_mm": [
+          2.1914,
+          6.1023
+        ]
+      },
+      "side": ".R",
+      "frames": 146,
+      "scale": 200.0,
+      "radius": 11.924013727268452,
+      "vertex_count": 6813,
+      "face_count": 13584,
+      "handle_count": 4710,
+      "handle_faces": 9416,
+      "bytes": 22139196,
+      "compressed_bytes": 3896122,
+      "peak_error_mm": 0.004307,
+      "sha256": "b2e31045f88572d936087c9e5c48383032cce1b0eb338d6b38b1cbe44851c894",
+      "signature": "cb1e655b4fc07567b47124d9da813928ec6dc2ec0c37b664ffe51128c27a6967",
+      "pads_sha256": "9add2555bded833fe498ebb381274aca7a1de9e9678ff93d5c2eeae9894cd15b"
+    },
+    "Senior": {
+      "name": "Senior",
+      "layers": {
+        "components": 7,
+        "peak_error_mm": 0.0043065,
+        "max_recomposition_error_mm": 6.76e-05,
+        "max_skin_trace_error_mm": 0.0,
+        "peak_layer_mm": [
+          2.7277,
+          9.0233
+        ]
+      },
+      "side": ".L",
+      "frames": 146,
+      "scale": 200.0,
+      "radius": 13.20937408714415,
+      "vertex_count": 6875,
+      "face_count": 13704,
+      "handle_count": 4710,
+      "handle_faces": 9416,
+      "bytes": 22339616,
+      "compressed_bytes": 3983586,
+      "peak_error_mm": 0.004309,
+      "sha256": "93a23123bf86f32709b56fa644441ff5c54b0716cbb2b1259885a05adea86993",
+      "signature": "f175b3f4f5fcab1e655388d5dbac5aa83066b1a8e5a780024d0310d12e596359",
+      "pads_sha256": "a21c8ce6d7fea76f766c8916b54dc6f71c73c04d7bdf7a6830bdd0e8bb282a5c"
+    }
+  },
+  "stage_frames": 146,
+  "portrait_frames": 270,
+  "earlier_sha256": "3c98f3755401409e32768572bfeb07c1ee2078b32ecbf57683f33fb3fd7c347d",
+  "renderer_sha256": "0cb870630d8618c238995f130e44db6724bebc73175bc55df62dea19a2f3720c",
+  "layout_sha256": "483cdd334644e8a35d6732ce97bf924f30d2289cb58c1fd4bb281421c22cd305",
+  "reverse_frames": 6,
+  "macro_frames": 12,
+  "macro_sha256": "3e41668e38c0c79495e23d5b97b18a0e725d351fba71f30a76d8e7e2dd36cb2a",
+  "filename": "kanpai-cheers.html",
+  "sha256": "8aa20d303c28185900b5484fb4cdfe123363e7ae967c3b25c61602a628c339db",
+  "bytes": 60065588
+}

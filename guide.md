@@ -1,6 +1,8 @@
 # 乾杯クエスト｜從一隻手到六位角色的 3D 動畫製作指南
 
-[**六人舉杯 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-lyrics.mp4) · [同場無字幕](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-720p.mp4) · [前後對照 · 半速](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-compare.mp4) · [全曲 · 56.2 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv.mp4) · [高碼率全曲 · 179.8 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv-hq.mp4)
+[**居酒屋近景剪輯 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-closecut-lyrics.mp4) · [全曲 · 55.5 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv-closecut.mp4) · [近景無字幕](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-closecut.mp4) · [六人表演 · 10.8 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-portraits.mp4) · [逐人半速看](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-portraits-half.mp4) · [設定稿與 3D 表演](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-design.mp4) · [六人臉部對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-cast.jpg)
+
+[同場版](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-720p.mp4) · [同場版雙語歌詞](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-lyrics.mp4) · [同場全曲](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv.mp4) · [同場高碼率全曲 · 179.8 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv-hq.mp4) · [前後對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-compare.mp4) · [同格雙角度](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-angles.jpg) · [握杯加力特寫](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-pressure.jpg) · [轉動手掌看指節](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-review.zip)
 
 [**從一個笑容看出舉杯的重量**](#從一個笑容看出舉杯的重量) · [看數據和 CPU 重拍方法](kanpai/blender/anime/casting/quest/motionlab/README.md#六人舉杯的眼神和手勢)
 
@@ -367,6 +369,16 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 前輩在第 45 格有一對線段重疊 1.195 微米。用同一組髮根權重重算四次，位置都沒改變。先保存該格的髮根、半徑、引導曲線位移和纖維索引，再以原場景重現。這次保留原始十輪求解，只有在三次局部重算仍有重疊時，才在[第四次修正](kanpai/blender/anime/casting/quest/motionlab/cheers_fibre.py)將髮根最小移動權重從 0.0029 暫時提高到 0.014。還原權重後核對根部和全絲位移上限，再檢查剩餘的碰撞。這一格只有 4 個控制點改變，最大移動 1.36 微米。碰撞紀錄以超過 1 微米的重疊為準。
 
 用 `photography.root_projection.frames` 找出受影響的角色和格號，再看 `grooms` 裡各人的 `refinements`。每次重算都記下候選重疊量和程式版本。單人和多人鏡頭在同一格要有相同的髮絲檢查結果。
+
+### 用剪輯保留笑容的起落
+
+如果近景只有半秒，切入的時機就會決定觀眾看到眼神還是笑到閉眼。馬尾女生的第 50 到 63 格有 8 格雙眼閉合控制值都大於 0.95。把她在正片的出場提前到第 31 到 44 格，可以看見她抬杯回望、嘴角慢慢上揚。這時候杯子還低，所以鏡頭也得跟著退一點、往下移，重新檢查杯底和手指的位置。
+
+同一個動作在 45 格的表演試片裡可以留得更久。短髮女生第 70 到 72 格笑得瞇起眼，如果第 73 格就切走，會漏掉她看回朋友的瞬間。把尾端延到第 78 格，再讓下一個人入鏡。用 [test_cheers.py](kanpai/blender/anime/casting/quest/motionlab/test_cheers.py) 檢查每個單人鏡頭的第一格、試片的頭尾和字幕安全範圍。最後看一次原速，確認節拍接得上。
+
+### 把杯把鎖在畫面上看手指
+
+[杯把特寫](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-pressure.jpg)的 [82 mm 鏡頭](kanpai/blender/anime/casting/quest/motionlab/cheers_macro.py)跟著杯把轉動，連畫面裡的杯口傾角也保持一致。先拍剛握著杯子的第 1 格，再從七處接觸資料挑出五個指腹，找它們正向力合計最高的那一格。兩次拍攝都用目標平面寬度 320 mm 的構圖。這個平面每毫米有 4 個像素，離相機較近或較遠的指節會受透視影響。用 [cheers_pressure.py](kanpai/blender/anime/casting/quest/motionlab/cheers_pressure.py) 對照兩次的杯把、杯身中心、杯口、杯底與腕關節投影，偏移超過 0.01 像素就檢查攝影機和手腕是否滑動。
 
 ### 怎麼判讀檢查結果
 

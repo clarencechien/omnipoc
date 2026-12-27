@@ -2,11 +2,13 @@
 
 ## 乾杯クエスト｜36 鏡 3D MV
 
-[**六人舉杯 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-lyrics.mp4) · [同場無字幕](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-720p.mp4) · [前後對照 · 半速](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-compare.mp4) · [全曲 · 56.2 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv.mp4) · [高碼率全曲 · 179.8 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv-hq.mp4)
+[**居酒屋近景剪輯 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-closecut-lyrics.mp4) · [全曲 · 55.5 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv-closecut.mp4) · [近景無字幕](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-closecut.mp4) · [六人表演 · 10.8 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-portraits.mp4) · [逐人半速看](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-portraits-half.mp4) · [設定稿與 3D 表演](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-design.mp4) · [六人臉部對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-cast.jpg)
 
-**居酒屋第 28d 鏡** 在原鏡位重拍六人舉杯。先看目光如何帶動轉頭，再看沒握杯的手怎麼接話。對照影片左側為上一輪，右側為本輪。全曲保留日文與正體中文歌詞，只有 02:50.84 至 02:56.68 更換畫面。 [看數據和 CPU 重拍方法](kanpai/blender/anime/casting/quest/motionlab/README.md#六人舉杯的眼神和手勢)
+[同場版](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-720p.mp4) · [同場版雙語歌詞](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-lyrics.mp4) · [同場全曲](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv.mp4) · [同場高碼率全曲 · 179.8 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv-hq.mp4) · [前後對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-compare.mp4) · [同格雙角度](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-angles.jpg) · [握杯加力特寫](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-pressure.jpg) · [轉動手掌看指節](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-review.zip)
 
-[![居酒屋六人的同場畫面](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-lyrics.mp4)
+**居酒屋第 28d 鏡** 先看六人對望和舉杯，再看短髮女生笑之前微微揚起的嘴角。近景剪輯把六個單人鏡頭放回原曲的同一格。同場版保留全景和三組雙人鏡頭。全曲保留日文與正體中文歌詞，只有 02:50.84 至 02:56.68 更換畫面。 [看數據和 CPU 重拍方法](kanpai/blender/anime/casting/quest/motionlab/README.md#六人舉杯的眼神和手勢)
+
+[![居酒屋六人的同場畫面](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-closecut-lyrics.mp4)
 
 **前一輪的手掌受力試驗**
 

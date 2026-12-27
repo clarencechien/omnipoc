@@ -3,7 +3,7 @@
 Run inside Blender. The stage files of the original table pass stay pinned.
 """
 
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 import sys
 from unittest.mock import patch
@@ -16,6 +16,7 @@ import cheers_table as table
 import cheers_sight as sight
 from cheers_lens import dialogue
 from cheers_flow import comb
+from cheers_tailoring import shirts
 from shapes import col, driver, gauss, slider, smooth
 
 # Iris scale, upper and lower lid cover, tip setback, mouth half-span,
@@ -185,10 +186,10 @@ class ExchangeHead(cheers_faces.CloseHead):
 
 
 @contextmanager
-def perform():
+def perform(*, refit=True):
     with patch.object(cheers_faces, "CloseHead", ExchangeHead), patch.object(
         table, "partners", sight.company
-    ), dialogue(), table.dinner():
+    ), dialogue(), table.dinner(), (shirts() if refit else nullcontext()):
         original = table.stage.sources
 
         def sources():
@@ -200,6 +201,7 @@ def perform():
                         "cheers_sight.py",
                         "cheers_lens.py",
                         "cheers_flow.py",
+                        "cheers_tailoring.py",
                         "cheers_exchange.py",
                         "cheers_exchange_check.py",
                     )

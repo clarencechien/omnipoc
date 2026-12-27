@@ -22,6 +22,7 @@ SCRIPTS = (
     "cheers_exchange.py",
     "cheers_exchange_check.py",
     "cheers_flow.py",
+    "cheers_tailoring.py",
     "cheers_lens.py",
     "cheers_sight.py",
 )

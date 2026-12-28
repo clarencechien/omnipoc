@@ -9,6 +9,7 @@
 | 想做什麼 | 從哪裡開始 |
 | --- | --- |
 | 第一次替角色裝骨架 | [左手與 IK](#左手練習) · [從肩膀到手指](#真人抬手練習) · [換成自己的模型](#換成自己的模型) |
+| 用三視圖做自己的角色 | [Humanoit 建模與匯出](#用-humanoit-做自己的角色) · [接觸與穿模](#用-conceptual-smooth-rigging-檢查接觸) |
 | 讓走路換腳更自然 | [Gait Motion 的五種測法](#gait-motion-對走路有幫助嗎) · [第 23 鏡步態試驗](kanpai/blender/anime/casting/quest/motionlab/kanpai-gait-23.mp4)，這項試驗尚未換進 MV |
 | 修握杯和手腕 | [轉動手掌看指節](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-review.zip) · [手掌與前臂受力](#從舉杯的重量修手指和前臂) · [檢查頂點對應](#換場景後手真的離開杯把了嗎) |
 | 學拍雙人戲 | [先定站位](#從排排站到同桌碰杯) · [再讓兩人對看](#讓六個人先看彼此再看杯緣) · [長時間算圖中斷後繼續](#長時間-cpu-算圖怎麼接著做) |
@@ -272,6 +273,7 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 |---|---|---|
 | 西裝肩膀和上臂有一圈凸起 | [袖山與袖窿](kanpai/blender/anime/casting/armscye.py)、[蒙皮](kanpai/blender/anime/casting/actor.py)、[雙層布料](kanpai/blender/anime/casting/drape.py) | **先修形狀。** 同一姿勢下，蒙皮階段已出現凸起。[袖山修正](#肩膀和拍手先修哪裡)收窄了輪廓，手臂骨長和袖窿保持不變。 |
 | 拍手像兩片板子同時開合 | [原拍手控制](kanpai/blender/anime/casting/quest/celebrate.py)、[手掌網格檢查](kanpai/blender/anime/casting/quest/inspect_applause.py) | **先改表演。** 一手主拍，一手承接。分開控制開度、速度、接觸後讓位及回彈，連手指一起查穿模。對掌時的遮擋會讓單機位動捕漏掉接觸細節。 |
+| 多人走路互踩、手掌滑出提把 | [Conceptual Smooth Rigging](#用-conceptual-smooth-rigging-檢查接觸) | 用本片網格檢查同一時刻的接觸，並從另一個角度重看。 |
 | 走路換腳太突然，或要從走路轉成小跑 | [Gait Motion](#gait-motion-對走路有幫助嗎) 提供接地時機與走跑切換範例 | **先試讓後腳多留一格。** 第 23 鏡保留原步幅和提包，在六次換腳時多出雙腳支撐。移植整段腿部動作再鎖腳，小腿單格最大轉角會從 8.7° 增到 18.7°。 |
 | 走路擺臂與收步 | [MotionBricks SOMA](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/docs/soma_model.md) | **值得用在上半身插補。** 六段試演的上臂單格最大轉角都比只做動作校正小。小腿的同一個指標反而都略高，著地和停步仍交給腳底約束。 |
 | 從自己的影片取動作 | [RGB MoCap](https://github.com/toyxyz/toyxyz_RGBMocap/blob/02d07f104cec54d2896d242fb2f6acb262263ecd/README.md) 搭配 [GEM-X](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df171deff4f293c08e643eb450981e/README.md) | **取節拍有用。** [第 27 鏡三次拍點](#gem-x-能找對拍點嗎)全抓到，開合幅度偏小。配合角色的肩寬和 IK 才接近原動作。輸出 BVH 和從影片解出骨架是兩個步驟。 |
@@ -331,6 +333,43 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 **值得拿來找支撐腳和複查左右腳。** 用第 23 鏡跟拍的 116 格測試。每隻腳分開算，模型給了 153 次支撐提示，151 次符合鞋底離地不超過 3 mm 的條件，另有 4 次漏報。收緊到 1 mm，提示中符合條件的比例只剩一半。把提示和預測姿勢拿來[自行累計整段水平位移](kanpai/blender/anime/casting/quest/motionlab/README.md#哪一腳是支撐腳)，終點差了 46.6 公分。實作時先用這些提示標出該鎖腳的時間，保留場景裡的路線，再用角色鞋底與 IK 解落腳位置。
 
 **畫面上的點重合，深度仍可能有誤。** 打開上面的檢視器，切到「定機」最後四格。左踝的點跳到右鞋上。只[校正左右腳標記](kanpai/blender/anime/casting/quest/motionlab/leg_labels.py)再跑模型，這四格左踝的平均畫面誤差從 112.84 降到 6.51 像素，3D 位置誤差從 81.39 降到 48.45 mm。轉到側面看骨架，才能看出剩下的距離。這組測試使用已知相機參數的自製動畫，真人拍攝要另驗。
+
+### 用 Humanoit 做自己的角色
+
+**可以先拿來定六個人的比例、表情和服裝輪廓。** 第 03 鏡已試過 Humanoit 的眼神與眨眼程式，見[單項開關對照](kanpai/blender/anime/casting/quest/lab/isolation.png)。目前六人的骨架、頭模、頭髮和戲服仍是本專案的 Blender 資產。以下是用[新版編輯器](https://github.com/azakhary/humanoit/blob/b802c2a8429c640fa871c23e3491e76a5778f9f4/docs/editor.md)試作另一套造型的方法，尚未把六套新模型匯入正片。
+
+1. **拿同一個人做基準。** 用[馬尾女生三視圖](kanpai/blender/anime/turn/refs/Pony.png)開始。把正、側、背三個方向分開，在 `References → Drawings` 分別載入。關掉衣髮顯示，標出頭頂和腳底，選 `Body + pose → Auto Align`。先對照肩寬、手肘、胯高、膝蓋和鞋底，再決定臉部大小。側視手臂垂下時可單獨設 `Side arm pose`。三張圖互相矛盾時，記下採用哪一張的哪個特徵。
+2. **身體和臉分開試。** [Anime 模板](https://github.com/azakhary/humanoit/blob/b802c2a8429c640fa871c23e3491e76a5778f9f4/docs/editor.md#start-with-anime)可以只套身體或只換頭。對著[頭像稿](kanpai/blender/anime/atelier/references/heads.png)調下巴、顴骨、眼眶與鼻尖的深度。先留一張中性臉，再試閉眼、看杯口、抬頭微笑。用同一把鏡頭檢查四分之三側面，對照[笑容與眼皮](kanpai/blender/anime/casting/ref/expressions.png)。留一個角度到最後驗收，避免只修好正面。
+3. **先做一次匯出測試。** 作者[明列預覽限制](https://github.com/azakhary/humanoit/blob/b802c2a8429c640fa871c23e3491e76a5778f9f4/docs/editor.md#change-the-renderer)。Anime 的插畫頭和成組髮束是畫面效果。匯出網格時用底層幾何與原生頭模，渲染風格要在 Blender 另做。先存 `.humanoit`、尺寸 CSV 和四視圖 PNG，再匯入 GLB，用同一角度比較髮際線、臉頰和下巴。要留存當下的預覽樣子，另存 Viewport image。
+4. **檢查重新綁定的成本。** [Rigged model](https://github.com/azakhary/humanoit/blob/b802c2a8429c640fa871c23e3491e76a5778f9f4/README.md#save-and-export) 匯出目前姿態及可見服裝，Animation rig 提供中性骨架與選定片段，OBJ 只帶幾何。即時布料模擬留在編輯器。先核對單位、骨軸、指節、蒙皮和表情通道，再重接眼瞼、嘴形、提包和酒杯。匯出後要重新測一次握杯、轉頭和走路。
+5. **區分姿勢和動態。** [Contact inspector](https://github.com/azakhary/humanoit/blob/b802c2a8429c640fa871c23e3491e76a5778f9f4/docs/editor.md#check-a-pose-for-contact) 能檢查當下姿勢的皮膚對平面或另一片皮膚。它不會替人移動關節，衣料與運動中兩格之間的碰撞要另外檢查。接著做下方的[接觸檢查](#用-conceptual-smooth-rigging-檢查接觸)。
+
+準備商用時，先核對[逐項授權](https://github.com/azakhary/humanoit/blob/b802c2a8429c640fa871c23e3491e76a5778f9f4/LICENSES.md#local-inputs)。可匯出 GLB 只代表格式支援。交付成片、交付可編輯人物和把模型放到公開 GitHub 是三種用途，分別查模型、綁定、衣料貼圖、髮型和動作的授權。
+
+### 用 Conceptual Smooth Rigging 檢查接觸
+
+[作者的工作流程](https://github.com/gokayfem/conceptual-smooth-rigging/blob/82c346fbb85dd340042d879413f193c151f1019a/skills/conceptual-smooth-rigging/SKILL.md)把場景中的可見表面納入綁定驗收。這一版有 18 份參考指引和 14 支腳本。[示範](https://github.com/gokayfem/conceptual-smooth-rigging/blob/82c346fbb85dd340042d879413f193c151f1019a/README.md#try-the-orc-example)集中在同一名角色的一段跑酷，展示怎樣找錯，不足以預測換角色或換動作會改善多少。我們採用量測方法，保留自己的角色、解算器與 Blender 程式。
+
+**從滑手開始查四層**
+
+| 先看哪裡 | 怎麼查 | 什麼情況要改 |
+| --- | --- | --- |
+| 道具與接觸時間 | 先定義靠近、抓緊、承重和放手的格數。用杯把或提把的局部座標記錄接觸點，並決定誰帶動誰。 | 握住期間提把可以繞軸擺動。若手和提把各自跟隨不同的路徑，先修時間和約束。 |
+| 肩肘腕與 IK | 固定握點，從側面看肩胛、手肘朝向、腕角和軀幹。看前後數格的轉角和加速度。 | 抬杯要把肩帶和胸口一起算進可及距離。手肘突然伸直時，先調身體和肘部朝向。 |
+| 真正看得到的皮膚 | 追蹤細分、蒙皮後同一批頂點，分開量沿著握把的位移和離開表面的距離。 | 腕骨到位仍會滑手。肘部夾扁或肩頭鼓包則依序查原始網格、權重、姿勢修形和外層袖山。 |
+| 格與格之間 | 另取四分之一格、快門開啟和關閉時刻。在原鏡位及連續第二視角，對照相同時間的同一段動作。 | 若只有中間穿模，檢查骨頭與道具各自的插值。若只在另一角度出錯，修三維位置後重拍。 |
+
+**在《乾杯》實測**
+
+- **第 23 鏡提包**　[提把檢查程式](kanpai/blender/anime/casting/quest/motionlab/stride_grip.py)取第一格靠近握把中段的 4 個手部頂點。25 fps 影像每隔四分之一格取樣，從第 1 格到第 116 格共 461 次。沿把手方向最大位移 0.2113 毫米，徑向距離改變最多 0.6313 毫米。另在量測資料中加入一次 20 毫米偏移，量到 20.0729 毫米。[紀錄](kanpai/blender/anime/casting/quest/motionlab/stride-handle-23.json)只描述這四個位置。把手以半徑 12.1 毫米的直段作近似，結果無法證明所有手指的壓力或零穿模。
+- **第 30a 鏡離店**　單獨看每人鞋底都能踩穩。檢查兩人的[鞋面和鞋底網格](kanpai/blender/anime/casting/quest/motionlab/stride_shoes.py)後，主角與馬尾女生在[原版](kanpai/blender/anime/casting/quest/motionlab/stride-shoes-before.json)的第 35–37、48–49、59–61、71–72 格相交。只將馬尾女生整段平移，世界座標 X 減 10 公分、Y 減 12 公分。比對同樣的 86,400 組物件與影格，[修正後](kanpai/blender/anime/casting/quest/motionlab/stride-shoes-after.json)相交由 10 格降為 0 格。這是隊形修正的成果。換腳的時機另外由 [Gait Motion](#gait-motion-對走路有幫助嗎) 提供。
+- **換一個角度再看**　[俯拍](kanpai/blender/anime/casting/quest/motionlab/stride_overhead.py)保留同一套骨架、鞋子和時鐘，以橙色標馬尾女生，藍綠色標主角。地面格距 10 公分。[快門檢查](kanpai/blender/anime/casting/quest/motionlab/stride_clearance.py)在每格中央及前後 0.175 格量測，對應 126° 快門。不同角色的鞋底與鞋跟共 8,640 組投影，最小分隔下界約 38.06 毫米。鞋底投影可用來篩查，仍需分開查上層鞋面、衣服和手。
+
+[![第 30a 鏡第 60 格。左圖原版鞋面相交，右圖調整後兩腳分開](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-060.png)](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-060.png)
+
+**比對前先核對版本。** 同名的試演資料夾裡，主角的左手曾在第 62 至 65 格穿進大衣。[重新組合正片的分層動作](kanpai/blender/anime/casting/quest/motionlab/stride_group.py)時，按人比對[原來通過檢查的骨架紀錄](kanpai/blender/anime/casting/quest/motionlab/walk-contacts.json)。這樣才能保留左肩外轉 2.15° 的修正。換步後，仍要對著重新模擬過的衣料逐格檢查。
+
+[接觸與支撐](https://github.com/gokayfem/conceptual-smooth-rigging/blob/82c346fbb85dd340042d879413f193c151f1019a/skills/conceptual-smooth-rigging/references/interaction.md) · [關節轉速與加速度](https://github.com/gokayfem/conceptual-smooth-rigging/blob/82c346fbb85dd340042d879413f193c151f1019a/skills/conceptual-smooth-rigging/references/dynamics.md) · [肩肘和皮膚變形](https://github.com/gokayfem/conceptual-smooth-rigging/blob/82c346fbb85dd340042d879413f193c151f1019a/skills/conceptual-smooth-rigging/references/deformation.md) · [用不同視角驗證](https://github.com/gokayfem/conceptual-smooth-rigging/blob/82c346fbb85dd340042d879413f193c151f1019a/skills/conceptual-smooth-rigging/references/views-and-light.md)
 
 ### Gait Motion 對走路有幫助嗎
 
@@ -400,6 +439,7 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 ### 商用時要分開核對的授權
 
 - **Google GNM**　[程式](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/LICENSE)、[GLR Small 程式與權重](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/gnm/prediction/models/cards/glr_head_v4_0.md#license)和本次使用的 [Body、Head、OpenXR Head v4 模型](https://huggingface.co/google/gnm-v4/tree/8d61589a34a9d2edbaf29a36bf280421f3aab632)採 Apache 2.0。可商用。若隨工具重新散布原始碼、修改版或模型，依授權附上條款、保留適用聲明、標明修改。本專案附量測與表演程式、曲線和驗證結果，沒有附模型權重。
+- **Conceptual Smooth Rigging**　檢視[此版本](https://github.com/gokayfem/conceptual-smooth-rigging/tree/82c346fbb85dd340042d879413f193c151f1019a)時，沒有找到可涵蓋整個 repo 的授權聲明。[作者個別標示](https://github.com/gokayfem/conceptual-smooth-rigging/blob/82c346fbb85dd340042d879413f193c151f1019a/skills/conceptual-smooth-rigging/references/deformation.md#use-stride-skin) Stride Skin 1.0.0 為 GPL-3.0-or-later，這項標示只適用該擴充套件。此專案沒有拷入上游程式、角色、動作或音樂。若要整包散布或直接採用範例素材，先取得相應授權。
 - **Gait Motion**　[程式與隨附說明採 MIT](kanpai/blender/anime/casting/quest/motionlab/LICENSE-gait-motion.txt)，可商用。散布程式或其實質部分時保留著作權與授權聲明。外部文章、影片、角色和另行取得的動作素材各自核對權利。
 - **MotionBricks**　[程式採 Apache 2.0，SOMA 權重適用 NVIDIA Open Model Agreement](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/docs/soma_model.md#license-and-terms-of-use)。官方列出的 [Bones 衍生 BVH 和 CSV 範例](https://github.com/NVlabs/motionbricks/blob/54fc563aeaaf819a753d72cc9fdc6713989cdd43/assets/motions/README.md)限內部評估，商用流程排除這批動作及其衍生內容。[CMU 動捕使用說明](https://github.com/una-dinosauria/cmu-mocap/blob/09a07f54f3bbb58797325f009282d0b2048a2871/READMEFIRST.txt#L169-L183)和 Ultraleap 的聲明隨 BVH 包保留。
 - **RGB MoCap 與 GEM-X**　[RGB MoCap 程式為 MIT](https://github.com/toyxyz/toyxyz_RGBMocap/blob/02d07f104cec54d2896d242fb2f6acb262263ecd/LICENSE)。各後端另有條款。GEM-X 的預設程式為 Apache 2.0，另查[第三方模組清單](https://github.com/NVlabs/GEM-X/blob/4aef1452e5df171deff4f293c08e643eb450981e/ATTRIBUTIONS.md)。[這次採用的 NVIDIA 權重](https://huggingface.co/nvidia/GEM-X/tree/b111f2dcf3ebcf57965fd53499cb645dfa5ba25c)適用 [模型卡列明的 NVIDIA Open Model License Agreement](https://huggingface.co/nvidia/GEM-X/blob/b111f2dcf3ebcf57965fd53499cb645dfa5ba25c/README.md)。官方標為可商用。倉庫的 Apache 2.0 原始碼授權不涵蓋這些權重。只取單人身體所需元件，手動指定裁切區域。新增偵測、分割、手部或攝影機模型時，先逐項核對權重和用途。
@@ -964,7 +1004,7 @@ blender -b --factory-startup -t 4 --python-exit-code 1 -P audition.py -- \
 
 ### 商用與散布時要留什麼
 
-- **Humanoit** 的[授權清單](https://github.com/azakhary/humanoit/blob/ab8ca9cfab35c1709d89a0311c297e76a0df8811/LICENSES.md)把原創程式、文件和 Soft Porcelain v1 三張指定貼圖列為 MIT。角色、綁定和其他素材須逐項確認。SAFE-Hair 照片生髮組合限內部非商業研究。此處只用眼神程式和相依數學函式。
+- **Humanoit** 的[新版授權清單](https://github.com/azakhary/humanoit/blob/b802c2a8429c640fa871c23e3491e76a5778f9f4/LICENSES.md)把原創程式、文件和 Soft Porcelain v1 三張指定貼圖列為 MIT。角色、綁定和其他素材須逐項確認。SAFE-Hair 照片生髮組合限內部非商業研究。此處只用眼神程式和相依數學函式。
 - **Mesh2Hair** 的[主程式和外掛](https://github.com/vibegameengine/mesh-2-hair/blob/c60789fc63832fad98aeb936698229a21e87273e/README.md#-license)採 MIT。另附的 `studio-engine` 編輯器用 GPL-3.0-only，散布整合該編輯器的應用程式要遵守 GPLv3。這裡只跑外掛的髮絲模組。
 - **charbaby** 只引入 MIT 的幾何擬合，其他模型權重請另查[個別條款](https://github.com/directed-games/charbaby/blob/cc93f6225e5e929a9e40f76e92c49c9fb28e04a9/LICENSES.md)。**Handcraft** 的手勢使用專案的 [MIT 授權](https://github.com/kevintngo/handcraft/blob/af2c578e6489afe88bf5dcc092a5da5cac11be68/LICENSE)，並保留 NOTICE。這是動畫庫，和前面使用的真人手指動捕來源不同。
 

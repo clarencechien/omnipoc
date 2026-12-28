@@ -1,0 +1,733 @@
+{
+  "shot": "30a",
+  "frames": 72,
+  "poses": {
+    "Lead": "cd6116e6475dc70bc52e5bacf5628ab4dcd4a738fbb9706156d482a6baa339f9",
+    "Pony": "f619b5d74a02cb95e3f0d138bcdda77644465367bf76a3d7ad1e5298c847ad5f"
+  },
+  "checks": 86400,
+  "objects": {
+    "Lead": [
+      "Ankle",
+      "Ankle.001",
+      "Eyelet",
+      "Eyelet.001",
+      "Eyelet.002",
+      "Eyelet.003",
+      "Eyelet.004",
+      "Eyelet.005",
+      "Eyelet.006",
+      "Eyelet.007",
+      "Eyelet.008",
+      "Eyelet.009",
+      "Eyelet.010",
+      "Eyelet.011",
+      "Eyelet.012",
+      "Eyelet.013",
+      "Eyelet.014",
+      "Eyelet.015",
+      "Eyelet.016",
+      "Eyelet.017",
+      "Eyelet.018",
+      "Eyelet.019",
+      "Midsole",
+      "Midsole.001",
+      "Outsole.L",
+      "Outsole.R",
+      "Quarter",
+      "Quarter.001",
+      "Quarter.002",
+      "Quarter.003",
+      "Shoe upper.L",
+      "Shoe upper.R",
+      "Stacked heel",
+      "Stacked heel.001",
+      "Toe stitch",
+      "Toe stitch.001",
+      "Toe stitch.002",
+      "Toe stitch.003",
+      "Waxed lace",
+      "Waxed lace.001",
+      "Waxed lace.002",
+      "Waxed lace.003",
+      "Waxed lace.004",
+      "Waxed lace.005",
+      "Waxed lace.006",
+      "Waxed lace.007",
+      "Waxed lace.008",
+      "Waxed lace.009",
+      "Welt",
+      "Welt.001"
+    ],
+    "Pony": [
+      "Ankle.002",
+      "Ankle.003",
+      "Apron seam",
+      "Apron seam.001",
+      "Bit loafer.L | Pony",
+      "Bit loafer.R | Pony",
+      "Bridge",
+      "Bridge.001",
+      "Hinge",
+      "Hinge.001",
+      "Horsebit",
+      "Horsebit.001",
+      "Horsebit.002",
+      "Horsebit.003",
+      "Midsole.002",
+      "Midsole.003",
+      "Outsole.L.001",
+      "Outsole.R.001",
+      "Shoe upper.L.001",
+      "Shoe upper.R.001",
+      "Stacked heel.002",
+      "Stacked heel.003",
+      "Welt.002",
+      "Welt.003"
+    ]
+  },
+  "intersecting_frames": [
+    35,
+    36,
+    37,
+    48,
+    49,
+    59,
+    60,
+    61,
+    71,
+    72
+  ],
+  "hits": [
+    {
+      "frame": 35,
+      "pairs": [
+        [
+          "Shoe upper.L",
+          "Shoe upper.L.001",
+          124
+        ],
+        [
+          "Outsole.L",
+          "Shoe upper.L.001",
+          148
+        ],
+        [
+          "Welt.001",
+          "Shoe upper.L.001",
+          68
+        ],
+        [
+          "Midsole.001",
+          "Shoe upper.L.001",
+          66
+        ]
+      ]
+    },
+    {
+      "frame": 36,
+      "pairs": [
+        [
+          "Shoe upper.L",
+          "Shoe upper.L.001",
+          372
+        ],
+        [
+          "Shoe upper.L",
+          "Outsole.L.001",
+          126
+        ],
+        [
+          "Shoe upper.L",
+          "Welt.003",
+          130
+        ],
+        [
+          "Outsole.L",
+          "Shoe upper.L.001",
+          242
+        ],
+        [
+          "Outsole.L",
+          "Outsole.L.001",
+          236
+        ],
+        [
+          "Outsole.L",
+          "Welt.003",
+          82
+        ],
+        [
+          "Outsole.L",
+          "Midsole.003",
+          76
+        ],
+        [
+          "Outsole.L",
+          "Stacked heel.003",
+          92
+        ],
+        [
+          "Welt.001",
+          "Shoe upper.L.001",
+          88
+        ],
+        [
+          "Welt.001",
+          "Outsole.L.001",
+          74
+        ],
+        [
+          "Welt.001",
+          "Midsole.003",
+          92
+        ],
+        [
+          "Midsole.001",
+          "Shoe upper.L.001",
+          74
+        ],
+        [
+          "Midsole.001",
+          "Outsole.L.001",
+          66
+        ]
+      ]
+    },
+    {
+      "frame": 37,
+      "pairs": [
+        [
+          "Shoe upper.L",
+          "Shoe upper.L.001",
+          118
+        ],
+        [
+          "Shoe upper.L",
+          "Outsole.L.001",
+          254
+        ],
+        [
+          "Shoe upper.L",
+          "Welt.003",
+          70
+        ],
+        [
+          "Shoe upper.L",
+          "Midsole.003",
+          64
+        ],
+        [
+          "Shoe upper.L",
+          "Stacked heel.003",
+          206
+        ],
+        [
+          "Outsole.L",
+          "Outsole.L.001",
+          94
+        ],
+        [
+          "Outsole.L",
+          "Stacked heel.003",
+          183
+        ],
+        [
+          "Welt.001",
+          "Outsole.L.001",
+          82
+        ],
+        [
+          "Welt.001",
+          "Stacked heel.003",
+          70
+        ],
+        [
+          "Midsole.001",
+          "Outsole.L.001",
+          14
+        ],
+        [
+          "Midsole.001",
+          "Stacked heel.003",
+          78
+        ]
+      ]
+    },
+    {
+      "frame": 48,
+      "pairs": [
+        [
+          "Shoe upper.R",
+          "Shoe upper.R.001",
+          192
+        ],
+        [
+          "Shoe upper.R",
+          "Outsole.R.001",
+          160
+        ],
+        [
+          "Shoe upper.R",
+          "Welt.002",
+          92
+        ],
+        [
+          "Shoe upper.R",
+          "Midsole.002",
+          82
+        ],
+        [
+          "Outsole.R",
+          "Shoe upper.R.001",
+          114
+        ],
+        [
+          "Outsole.R",
+          "Outsole.R.001",
+          167
+        ],
+        [
+          "Outsole.R",
+          "Welt.002",
+          84
+        ],
+        [
+          "Outsole.R",
+          "Midsole.002",
+          74
+        ],
+        [
+          "Outsole.R",
+          "Stacked heel.002",
+          148
+        ],
+        [
+          "Welt",
+          "Shoe upper.R.001",
+          98
+        ],
+        [
+          "Welt",
+          "Outsole.R.001",
+          72
+        ],
+        [
+          "Midsole",
+          "Shoe upper.R.001",
+          100
+        ],
+        [
+          "Midsole",
+          "Outsole.R.001",
+          88
+        ],
+        [
+          "Midsole",
+          "Stacked heel.002",
+          78
+        ],
+        [
+          "Toe stitch.001",
+          "Shoe upper.R.001",
+          32
+        ]
+      ]
+    },
+    {
+      "frame": 49,
+      "pairs": [
+        [
+          "Shoe upper.R",
+          "Stacked heel.002",
+          64
+        ],
+        [
+          "Outsole.R",
+          "Stacked heel.002",
+          39
+        ],
+        [
+          "Welt",
+          "Stacked heel.002",
+          64
+        ]
+      ]
+    },
+    {
+      "frame": 59,
+      "pairs": [
+        [
+          "Shoe upper.L",
+          "Shoe upper.L.001",
+          342
+        ],
+        [
+          "Shoe upper.L",
+          "Ankle.003",
+          194
+        ],
+        [
+          "Outsole.L",
+          "Shoe upper.L.001",
+          320
+        ],
+        [
+          "Outsole.L",
+          "Ankle.003",
+          115
+        ],
+        [
+          "Welt.001",
+          "Shoe upper.L.001",
+          70
+        ],
+        [
+          "Welt.001",
+          "Ankle.003",
+          68
+        ],
+        [
+          "Midsole.001",
+          "Shoe upper.L.001",
+          70
+        ],
+        [
+          "Midsole.001",
+          "Ankle.003",
+          60
+        ]
+      ]
+    },
+    {
+      "frame": 60,
+      "pairs": [
+        [
+          "Shoe upper.L",
+          "Shoe upper.L.001",
+          564
+        ],
+        [
+          "Shoe upper.L",
+          "Ankle.003",
+          147
+        ],
+        [
+          "Shoe upper.L",
+          "Outsole.L.001",
+          238
+        ],
+        [
+          "Shoe upper.L",
+          "Welt.003",
+          116
+        ],
+        [
+          "Shoe upper.L",
+          "Midsole.003",
+          112
+        ],
+        [
+          "Outsole.L",
+          "Shoe upper.L.001",
+          340
+        ],
+        [
+          "Outsole.L",
+          "Outsole.L.001",
+          271
+        ],
+        [
+          "Outsole.L",
+          "Welt.003",
+          166
+        ],
+        [
+          "Outsole.L",
+          "Midsole.003",
+          174
+        ],
+        [
+          "Outsole.L",
+          "Stacked heel.003",
+          177
+        ],
+        [
+          "Welt.001",
+          "Shoe upper.L.001",
+          72
+        ],
+        [
+          "Midsole.001",
+          "Shoe upper.L.001",
+          70
+        ],
+        [
+          "Toe stitch.003",
+          "Shoe upper.L.001",
+          274
+        ]
+      ]
+    },
+    {
+      "frame": 61,
+      "pairs": [
+        [
+          "Shoe upper.L",
+          "Shoe upper.L.001",
+          334
+        ],
+        [
+          "Shoe upper.L",
+          "Outsole.L.001",
+          457
+        ],
+        [
+          "Shoe upper.L",
+          "Welt.003",
+          154
+        ],
+        [
+          "Shoe upper.L",
+          "Midsole.003",
+          91
+        ],
+        [
+          "Shoe upper.L",
+          "Stacked heel.003",
+          290
+        ],
+        [
+          "Outsole.L",
+          "Outsole.L.001",
+          139
+        ],
+        [
+          "Outsole.L",
+          "Stacked heel.003",
+          301
+        ],
+        [
+          "Welt.001",
+          "Outsole.L.001",
+          76
+        ],
+        [
+          "Welt.001",
+          "Stacked heel.003",
+          198
+        ],
+        [
+          "Midsole.001",
+          "Outsole.L.001",
+          79
+        ],
+        [
+          "Midsole.001",
+          "Stacked heel.003",
+          74
+        ]
+      ]
+    },
+    {
+      "frame": 71,
+      "pairs": [
+        [
+          "Shoe upper.R",
+          "Shoe upper.R.001",
+          346
+        ],
+        [
+          "Shoe upper.R",
+          "Ankle.002",
+          195
+        ],
+        [
+          "Outsole.R",
+          "Shoe upper.R.001",
+          309
+        ],
+        [
+          "Outsole.R",
+          "Ankle.002",
+          123
+        ],
+        [
+          "Welt",
+          "Shoe upper.R.001",
+          68
+        ],
+        [
+          "Welt",
+          "Ankle.002",
+          64
+        ],
+        [
+          "Midsole",
+          "Shoe upper.R.001",
+          62
+        ],
+        [
+          "Midsole",
+          "Ankle.002",
+          72
+        ]
+      ]
+    },
+    {
+      "frame": 72,
+      "pairs": [
+        [
+          "Shoe upper.R",
+          "Shoe upper.R.001",
+          720
+        ],
+        [
+          "Shoe upper.R",
+          "Ankle.002",
+          238
+        ],
+        [
+          "Shoe upper.R",
+          "Outsole.R.001",
+          321
+        ],
+        [
+          "Shoe upper.R",
+          "Welt.002",
+          86
+        ],
+        [
+          "Shoe upper.R",
+          "Midsole.002",
+          72
+        ],
+        [
+          "Shoe upper.R",
+          "Stacked heel.002",
+          199
+        ],
+        [
+          "Shoe upper.R",
+          "Bit loafer.R | Pony",
+          582
+        ],
+        [
+          "Shoe upper.R",
+          "Apron seam",
+          44
+        ],
+        [
+          "Shoe upper.R",
+          "Horsebit.001",
+          102
+        ],
+        [
+          "Shoe upper.R",
+          "Bridge",
+          88
+        ],
+        [
+          "Shoe upper.R",
+          "Hinge",
+          92
+        ],
+        [
+          "Outsole.R",
+          "Shoe upper.R.001",
+          403
+        ],
+        [
+          "Outsole.R",
+          "Outsole.R.001",
+          243
+        ],
+        [
+          "Outsole.R",
+          "Welt.002",
+          68
+        ],
+        [
+          "Outsole.R",
+          "Midsole.002",
+          66
+        ],
+        [
+          "Outsole.R",
+          "Stacked heel.002",
+          220
+        ],
+        [
+          "Outsole.R",
+          "Bit loafer.R | Pony",
+          108
+        ],
+        [
+          "Outsole.R",
+          "Apron seam",
+          68
+        ],
+        [
+          "Welt",
+          "Shoe upper.R.001",
+          118
+        ],
+        [
+          "Welt",
+          "Outsole.R.001",
+          72
+        ],
+        [
+          "Welt",
+          "Stacked heel.002",
+          82
+        ],
+        [
+          "Midsole",
+          "Shoe upper.R.001",
+          85
+        ],
+        [
+          "Midsole",
+          "Outsole.R.001",
+          76
+        ],
+        [
+          "Midsole",
+          "Stacked heel.002",
+          78
+        ],
+        [
+          "Midsole",
+          "Apron seam",
+          14
+        ],
+        [
+          "Quarter",
+          "Shoe upper.R.001",
+          36
+        ],
+        [
+          "Toe stitch",
+          "Shoe upper.R.001",
+          32
+        ],
+        [
+          "Toe stitch",
+          "Ankle.002",
+          76
+        ],
+        [
+          "Toe stitch.001",
+          "Shoe upper.R.001",
+          32
+        ],
+        [
+          "Toe stitch.001",
+          "Ankle.002",
+          72
+        ]
+      ]
+    }
+  ]
+}

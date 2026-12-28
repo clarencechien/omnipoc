@@ -1,0 +1,57 @@
+{
+  "shot": "23",
+  "pose": "1a8798c93ec905e94b6565695d6f4a877a06038facecfe7cd07bf343e56c6c1c",
+  "part": "Arm.R",
+  "frame": "briefcase",
+  "fps": 25,
+  "samples_hz": 100,
+  "samples": 461,
+  "vertex_count": 6813,
+  "reference_vertices": 4,
+  "nominal_radius_mm": 12.1,
+  "reference_band_mm": 0.6,
+  "straight_region_mm": [
+    -55.0,
+    55.0
+  ],
+  "nearest_radius_range_mm": [
+    11.3106,
+    12.561
+  ],
+  "center": {
+    "axial_drift_mm": {
+      "median": 0.103,
+      "p95": 0.1598,
+      "max": 0.2113
+    },
+    "radial_change_mm": {
+      "median": 0.2954,
+      "p95": 0.4648,
+      "max": 0.6313
+    },
+    "change_in_handle_frame_mm": {
+      "median": 0.7333,
+      "p95": 1.0993,
+      "max": 1.3608
+    }
+  },
+  "quarter_frame": {
+    "axial_drift_mm": {
+      "median": 0.1023,
+      "p95": 0.1609,
+      "max": 0.2113
+    },
+    "radial_change_mm": {
+      "median": 0.2768,
+      "p95": 0.4444,
+      "max": 0.6313
+    },
+    "change_in_handle_frame_mm": {
+      "median": 0.7294,
+      "p95": 1.0914,
+      "max": 1.3608
+    }
+  },
+  "control_20mm": 20.0729,
+  "scope": "Fixed material samples near the handle at frame 1. Local roll is free. Not force or pressure."
+}

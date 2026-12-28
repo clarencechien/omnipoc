@@ -23,7 +23,7 @@ from cut_motion import (
 )
 from stride_edit import BASE, WINDOWS, verify_master
 from stride_stage import POSE, fingerprint, read
-from stride_departure import PLAYERS, SIGNATURE
+from stride_departure import COSTUMES, PLAYERS, SIGNATURE
 from stride_dress import WEARERS, OFFSET
 from stride_review import TOTAL as REVIEW_FRAMES
 from stride_take import LANDINGS
@@ -149,6 +149,8 @@ def contacts(parts):
         or proof["close_up_sha256"]
         != {str(v["frame"]): v["sha256"] for v in parts["23"]["native_frames"][83:]}
         or fingerprint(proof) != river["settings"]["sock_fit"]
+        or parts["30a"]["production"]["costumes"] != COSTUMES
+        or set(parts["30a"]["production"]["cloth"]) != set(PLAYERS)
         or fingerprint(poses) != SIGNATURE
         or fingerprint(group) != parts["30a"]["production"]["settings"]["checks"]
         or sum(len(v["landings"]) for v in actors.values()) != 29

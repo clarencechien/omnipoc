@@ -22,6 +22,26 @@ PLAYERS = CAST[SHOT]
 SIGNATURE = "5b6fbdb4e582d17b9feb09a78f1d70898bd8a5b8b26e89559d890548d9ec4213"
 
 
+# Farewell dresses Lead in the next shot's winter wardrobe. The pose,
+# camera and 72-frame exposure still belong to shot 30a for everyone.
+COSTUMES = {n: "30b" if n == "Lead" else SHOT for n in PLAYERS}
+
+
+def read_costumes(work, players):
+    if (
+        {n: a.shot for n, a in players.items()} != COSTUMES
+        or any(a.who != n or a.take.shot != SHOT for n, a in players.items())
+    ):
+        raise ValueError("Wrong departing cast, performance or winter wardrobe")
+    cloth = {}
+    for n, a in players.items():
+        c = read(work / "cloth" / f"{a.shot}-{n}.json")
+        if c["frames"] != COUNT or c["layers"] != 2 or not 0 <= c["max_seam_mm"] <= 0.01:
+            raise ValueError(f"Missing cloth for {n}")
+        cloth[n] = c
+    return cloth
+
+
 def receipts_in(work):
     group = read(work / "stride-group.json")
     shoes = read(work / "check-30a.json")
@@ -191,6 +211,8 @@ def receipts(folder):
     spec = p["settings"]
     if (
         spec["sources"] != scripts()
+        or p["costumes"] != COSTUMES
+        or set(p["cloth"]) != set(PLAYERS)
         or spec["device"] != "CPU"
         or spec["engine"] != "CYCLES"
         or spec["shot"] != SHOT
@@ -269,14 +291,12 @@ def render(work, folder, samples, frames):
         s.cycles.use_animated_seed = False
         s.render.image_settings.compression = 50
         count = prepare(stage, spec["shutter"])
-        cloth = {n: read(work / "cloth" / f"30a-{n}.json") for n in PLAYERS}
-        for n, c in cloth.items():
-            if c["frames"] != COUNT or c["layers"] != 2 or c["max_seam_mm"] > 0.01:
-                raise ValueError(f"Missing cloth for {n}")
+        cloth = read_costumes(work, stage.players.actors)
         info = dict(
             settings=spec,
             checks=checks,
             cloth=cloth,
+            costumes=COSTUMES,
             scarf=read(work / "muffler.json"),
             animated_street_channels=count,
         )

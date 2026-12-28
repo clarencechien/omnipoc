@@ -74,6 +74,44 @@ class Coverage(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "ankle"):
             wardrobe(self.dress, self.poses)
 
+    def test_farewell_uses_winter_coat_but_departure_motion(self):
+        import json
+        from pathlib import Path
+        from types import SimpleNamespace
+        from tempfile import TemporaryDirectory
+        from stride_departure import read_costumes
+
+        with TemporaryDirectory() as root:
+            path = Path(root)
+            (path / "cloth").mkdir()
+            cast = {}
+            for who in PLAYERS:
+                wardrobe = "30b" if who == "Lead" else "30a"
+                cast[who] = SimpleNamespace(
+                    who=who, shot=wardrobe, take=SimpleNamespace(shot="30a")
+                )
+                (path / "cloth" / f"{wardrobe}-{who}.json").write_text(
+                    json.dumps(dict(frames=72, layers=2, max_seam_mm=0, cut=wardrobe))
+                )
+            # A stale non-winter file must never quietly stand in for the coat.
+            (path / "cloth/30a-Lead.json").write_text("{}")
+            reports = read_costumes(path, cast)
+            self.assertEqual(reports["Lead"]["cut"], "30b")
+            self.assertEqual(reports["Senior"]["cut"], "30a")
+            cast["Lead"].shot = "30a"
+            with self.assertRaisesRegex(ValueError, "wardrobe"):
+                read_costumes(path, cast)
+            cast["Lead"].shot = "30b"
+            cast["Lead"].take.shot = "30b"
+            with self.assertRaisesRegex(ValueError, "performance"):
+                read_costumes(path, cast)
+            cast["Lead"].take.shot = "30a"
+            (path / "cloth/30b-Lead.json").write_text(
+                json.dumps(dict(frames=71, layers=2, max_seam_mm=0))
+            )
+            with self.assertRaisesRegex(ValueError, "Missing cloth"):
+                read_costumes(path, cast)
+
     def test_missing_pair_or_garment(self):
         for key, value in (
             ("hits", [{"frame": 3}]),

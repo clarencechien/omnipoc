@@ -403,11 +403,21 @@ blender -b --factory-startup --python-exit-code 1 -P "$lab/check_cast_measure.py
 
 [河堤提包第 23 鏡的逐格紀錄](kanpai/blender/anime/casting/quest/motionlab/stride-ankles-23.json) · [Blender 重測方法](kanpai/blender/anime/casting/quest/motionlab/README.md#檢查走路的襪口)
 
+[看腳步的原速側拍 · 2.56 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-side.mp4) · [逐格鞋底離地高度](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-side.json)
+
+左邊是原版，右邊是新步態和新襪口。開頭先看後腳小腿上的棕色小塊，再看第 50 格。後腳鞋底最低處離地從 9.03 毫米降到 0.75 毫米，前腳也維持 0.75 毫米。判定支撐的門檻是鞋底距地面小於 3 毫米，讓兩腳同時接觸一格，過渡時仍然可以抬起後腳跟。這是幾何上的近似，受力分配還要從骨盆移動、膝蓋彎曲和步幅判斷。
+
 第 50 格從側面看，主角後腳的褲管出現一小片棕色。用相機射線查命中的物件，找到名為 `Ankle` 的襪口。原本整段跟著腳掌轉，腳跟抬起時，上端就會切進褲管。先固定小腿動作、鞋底和鏡位，再只調這一部分。
 
 1. **讓襪口跨過關節。** 上端靠小腿骨，底端保留腳掌權重，中段平滑過渡。這時第 50 格改善了，完整測試仍抓到第 1、2、40、59、60 格的相交。
 2. **查相交落在哪一圈。** 接近鞋內的圓環碰到褲腳後緣。沿圓心向內收，最下端的半徑縮小 9%。鞋面、鞋跟、鞋底和原本的 IK 目標都保留。見[襪口蒙皮程式](kanpai/blender/anime/casting/quest/motionlab/stride_cuff.py)。
 3. **重測整段。** [檢查程式](kanpai/blender/anime/casting/quest/motionlab/stride_cuff_check.py)對同一件模擬過的褲子，同時測原襪口和新襪口。116 格 × 左右腳 × 三個快門時刻共 696 次。原本有 299 次相交，只有改骨權重和中心線時剩 12 次，最後降為 0 次。這裡每一側、每個時刻只算一次，包含被鞋面遮住的相交。結果只涵蓋襪口與褲管，鞋面和褲腳接觸要分開看。
+
+**同一種修法，逐人決定要不要用。** 離店鏡頭的四位長褲角色各測 432 次。主角相交 254 次，分布在 72 格。後輩相交 142 次，分布在 49 格。兩人換上新襪口後都降為零。馬尾女生和前輩原本就是零，保留原綁定。短髮女生穿包鞋，沒有這段襪口。腳踝被鞋面和褲子包住，幾何相交的次數無法直接推論成畫面上看得到的破綻數。
+
+**角色各自通過，再放回同一個空間。** 對照[五人檢查方式](kanpai/blender/anime/casting/quest/motionlab/README.md#五人走在一起時怎麼檢查)。五人共有十組配對，72 格各取三個時間點。在衣服、圍巾、鞋和頸部以下的身體網格中，用外框排除距離足夠的部分，留下 460 組做三角形相交檢查。調整兩人的襪口後再跑一遍，兩次都沒有測到彼此穿模。這項檢查不涵蓋同一人的衣服與身體，仍需要上面的個別測試。
+
+**把鏡號和服裝分開記。** 主角在 30a 離店就穿上了 30b 的冬裝。[拍攝程式](kanpai/blender/anime/casting/quest/motionlab/stride_departure.py)從實際穿著找 `30b-Lead.json`，同時要求他的動作仍是 30a 的 72 格。查舊快取時，先看是誰、穿哪件衣服，再看是否和當下的動作、長度及取樣相符。
 
 ### Gait Motion 對走路有幫助嗎
 

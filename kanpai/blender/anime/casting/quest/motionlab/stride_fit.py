@@ -129,23 +129,41 @@ def receipts(folder):
     return info, rows
 
 
-def render(work, prior, folder, report):
+def prior_tail(prior, first):
+    """For a fresh build, require every retained PNG and no discarded wide shot."""
+    if not 64 < first <= COUNT:
+        raise ValueError("Unexpected close-up boundary")
+    original = read(prior / "production.json")
+    spec = original["settings"]
+    if spec["samples"] < 18:
+        raise ValueError("Close-up sampling changed")
+    stamp = fingerprint(spec)
+    old = []
+    for i in range(first, COUNT + 1):
+        p = prior / f"{i:04}.png"
+        old.append(base.validate(p, read(p.with_suffix(".json")), i, stamp))
+    if len({r["sha256"] for r in old}) != COUNT - first + 1:
+        raise ValueError("Repeated close-up")
+    return original, old
+
+
+def render(work, prior, folder, report, tail_only=False):
     import bpy
     import stride_cuff
     from apply_take import treatment
     from shoot import make
 
-    original, old = base.receipts(prior)
-    spec = original["settings"]
     checks = read(report)
     check_cuff(checks)
+    visible = visibility(load(source(work, "23", "Lead"), work))
+    first = visible["first_reused"]
+    original, old = prior_tail(prior, first) if tail_only else base.receipts(prior)
+    spec = original["settings"]
     if (
         spec != base.settings(work, spec["samples"], bpy.app.version_string)
         or base.inputs(work) != original["checks"]
     ):
         raise ValueError("The first pass used a different setup")
-    visible = visibility(load(source(work, "23", "Lead"), work))
-    first = visible["first_reused"]
     if folder.resolve() == prior.resolve():
         raise ValueError("Keep the first pass intact")
     folder.mkdir(parents=True, exist_ok=True)
@@ -213,4 +231,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("work", "prior", "folder", "report"):
         p.add_argument(name, type=Path)
+    p.add_argument(
+        "--tail-only",
+        action="store_true",
+        help="For a clean build, only frame 84 onward is needed in the prior directory.",
+    )
     render(**vars(p.parse_args(sys.argv[sys.argv.index("--") + 1 :])))

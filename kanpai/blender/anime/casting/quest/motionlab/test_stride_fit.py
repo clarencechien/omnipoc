@@ -73,6 +73,46 @@ class Cuff(unittest.TestCase):
             with self.assertRaises(ValueError):
                 stride_fit.check_cuff({**d, k: v})
 
+    def test_clean_build_retains_only_verified_closeups(self):
+        import json
+        import tempfile
+        from stride_stage import BOUNDS, PNG, fingerprint
+
+        with tempfile.TemporaryDirectory() as root:
+            p = Path(root)
+            spec = dict(samples=64)
+            (p / "production.json").write_text(json.dumps(dict(settings=spec)))
+            for i in range(84, 117):
+                # Small stand-ins exercise the same PNG header and checksum gate.
+                image = p / f"{i:04}.png"
+                image.write_bytes(PNG + bytes([i]))
+                data = dict(
+                    frame=i,
+                    master=BOUNDS["23"][0] + i,
+                    settings_sha256=fingerprint(spec),
+                    sha256=sha(image),
+                    bytes=image.stat().st_size,
+                    hair=dict(
+                        frame=i,
+                        audit_pairs=1,
+                        after=0,
+                        peak_after_um=0,
+                        over_50um=0,
+                        over_100um=0,
+                    ),
+                )
+                image.with_suffix(".json").write_text(json.dumps(data))
+            info, frames = stride_fit.prior_tail(p, 84)
+            self.assertEqual(info["settings"], spec)
+            self.assertEqual([v["frame"] for v in frames], list(range(84, 117)))
+            with self.assertRaises(FileNotFoundError):
+                stride_fit.prior_tail(p, 83)
+            with self.assertRaises(ValueError):
+                stride_fit.prior_tail(p, 117)
+            (p / "0094.png").write_bytes(PNG + bytes([12]))
+            with self.assertRaisesRegex(ValueError, "stale frame"):
+                stride_fit.prior_tail(p, 84)
+
     @unittest.skipUnless(os.getenv("KANPAI_STRIDE_23"), "needs completed shot 23 motion")
     def test_visibility(self):
         work = Path(os.environ["KANPAI_STRIDE_23"])

@@ -195,20 +195,20 @@ def read_samples(source, indices, work, reference):
     return np.frombuffer(raw, np.uint8).reshape(len(indices), 116, 2560 if reference else 1280)
 
 
-def samples(windows):
+def samples(windows, *, length=TOTAL):
     inside = {i for lo, hi in windows for i in (lo, (lo + hi) // 2, hi - 1)}
     pauses = {
         i
         for lo, hi in windows
         for i in (lo - 1, hi)
-        if 0 <= i < TOTAL and not any(a <= i < b for a, b in windows)
+        if 0 <= i < length and not any(a <= i < b for a, b in windows)
     }
     return sorted(inside | pauses), pauses
 
 
-def check_lines(expected, actual, windows):
+def check_lines(expected, actual, windows, *, length=TOTAL):
     """Confirm both lines actually survived the encode at every cue transition."""
-    indices, pauses = samples(windows)
+    indices, pauses = samples(windows, length=length)
     worst = [0.0, 0.0]
     worst_pause = 0.0
     for i, pair, screen in zip(indices, expected, actual, strict=True):

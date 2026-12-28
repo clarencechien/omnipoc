@@ -30,6 +30,70 @@ blender_run stride_cuff_check.py "$river" 23 Lead "$river/ankles.json"
 
 [襪口權重](stride_cuff.py)讓踝關節上端跟隨小腿，下端在鞋內逐漸收窄。原先鞋底與提包的關係分別看 [鞋底量測](stride_clearance.py)和[手掌相對提把](stride-handle-23.json)。要換身型或換鞋，先量新角色腳踝與鞋口，重新檢查。9% 是這雙鞋的結果。
 
+### 五人走在一起時怎麼檢查
+
+離店鏡頭用[分層動作](stride_group.py)。`$work/control` 供應下半身，`$work` 供應提包、招手和肩膀。重建時要比對 [walk-contacts.json](walk-contacts.json) 內五人的動作，尤其是主角第 62 至 65 格的左手與大衣。若快取還是修肩之前的版本，先回到[組合上半身和腳步](#組合上半身和腳步)重做。
+
+先準備上一節的 `work`、`walk`、`examples`、`door`。用兩位站得最近的角色檢查原版，再驗新版。[橙色鞋和藍綠色鞋的相交紀錄](stride-shoes-before.json)列出十格，分別在第 35 至 37、48 至 49、59 至 61、71 至 72 格。原版應重現問題，所以第一個 `stride_shoes.py` 指令帶有 `--expect-hits`。
+
+```bash
+python3 stride_group.py "$work" "$examples" "$door"
+blender_run stride_shoes.py "$door/release" "$door/before.json" --expect-hits
+blender_run stride_shoes.py "$door" "$door/shoes.json"
+blender_run stride_clearance.py "$door" 30a
+blender_run check_motion.py "$door" 30a
+blender_run check_props.py "$door" scarf
+for actor in Lead Senior Bob Junior Pony; do
+  blender_run check_swing.py "$door" 30a "$actor"
+done
+```
+
+再看[襪子與褲管](stride_cuff_check.py)。短髮女生穿包鞋，另外四人分開驗。每人都在同一套動作中保留原版襪子，另外建一套候選網格。只有原版相交、候選版本通過的角色才換綁定。原版有穿模且候選仍有交疊時，先停下來看報告。拍攝前再看[穿好衣服的五人](stride_dress.py)。五人共有十種配對，檢查肩頸以下的身體、外衣、圍巾和鞋。這一關不含頭髮、臉、場景和同一角色身上的接觸。
+
+```bash
+mkdir -p "$door/ankles"
+for actor in Lead Pony Junior Senior; do
+  blender_run stride_cuff_check.py "$door" 30a "$actor" "$door/ankles/$actor.json"
+done
+blender_run stride_dress.py "$door"
+```
+
+要重現調整襪口之前的五人間距，可以另外執行 `blender_run stride_neighbors.py "$door" "$door/neighbors.json"`。這一步沿用更新後的站位和步態。看 `narrow_phase` 可以知道多少組網格的外框相遇，需要進一步比對三角形。`checks` 包含外框就能排除的組合。
+
+### 用 CPU 拍走路鏡頭
+
+建議先用[側面](stride_side.py)檢查後腳抬跟和褲管，用[俯視](stride_overhead.py)檢查兩人擦身時的鞋面。兩個檢查鏡位都用正交投影。俯視只保留兩人的鞋與腳踝，兩側都用同一款診斷用襪口，橙色代表馬尾女生，藍綠色代表主角。地面每格十公分。這些顏色只用於判讀接觸。
+
+```bash
+blender_run stride_side.py "$work" "$river" "$walk/side.mp4" --samples 12
+blender_run stride_overhead.py "$door/release" "$door" "$walk/overhead.mp4" --samples 12
+```
+
+回到正片的透視鏡位，採用原生 1280 × 720、25 fps、126° 快門和 Cycles CPU。第 23 鏡的腳踝在第 84 格起已完全離開畫面。從零重建時可以只算最後 33 格的原始近景，再補前 83 格有新襪口的全畫面。兩個資料夾放在同一個檔案系統，讓[重拍程式](stride_fit.py)核對雜湊後以硬連結共用近景。
+
+```bash
+blender_run stride_stage.py "$river" "$walk/original" --samples 64 --frames $(seq 84 116)
+blender_run stride_fit.py "$river" "$walk/original" "$walk/fitted" "$river/ankles.json" --tail-only
+blender_run stride_departure.py "$door" "$walk/departure" --samples 48
+```
+
+已在算原版 116 格時，可以讓原版算完，再用相同的第二行指令並去掉 `--tail-only`，這樣會先核對全部原始影格。若中途停機，確認同一個目錄沒有其他寫入者，再用原參數重跑。換了動作、鏡位、腳本或取樣數時另開目錄，保留前一版作比較。
+
+### 把兩鏡放回雙語全曲
+
+先用 Git LFS 取回[含新版碰杯的全曲](kanpai-cheers-mv-exchange.mp4)，並保留[同名紀錄](kanpai-cheers-mv-exchange.json)，安裝 [Casting 環境](../../BUILD.md#環境)列出的 Python 套件與字型。河堤有兩句歌詞，日文和正體中文移向畫面右側，避開鞋子。離店在尾奏。短版用原曲節錄並淡入淡出，全曲沿用原來的 AAC 音軌。
+
+```bash
+out="$walk/edit"
+python3 stride_edit.py river "$walk/fitted" "$out" "$river/exposure-23.json"
+python3 stride_edit.py departure "$walk/departure" "$out"
+python3 stride_edit.py film "$out"
+python3 stride_review.py "$out" "$walk/side.mp4" "$walk/overhead.mp4"
+python3 check_stride_cut.py "$out"
+```
+
+[剪接程式](stride_edit.py)只換兩段完整章節。[成片檢查](check_stride_cut.py)逐格驗證原片、兩支插入片和新版全曲，另查音軌、章節、字幕和衣物接觸紀錄。[慢動作對照](stride_review.py)上排是兩版全曲的相同時間，下排是第二個角度。河堤只放步行的前 64 格，離店放 72 格。每格停三格，方便暫停比對。
+
 ## 六人的眼神和笑容
 
 [**看六人的新版眼神和笑容 · 5.84 秒**](kanpai-cheers-exchange-lyrics.mp4) · [全曲雙語 MV · 56.5 MB](kanpai-cheers-mv-exchange.mp4) · [無字幕片段](kanpai-cheers-exchange.mp4) · [本輪前後對照 · 11.68 秒](kanpai-cheers-retake.mp4) · [設定稿與兩版表演對照 · 12.16 秒](kanpai-cheers-gaze.mp4)

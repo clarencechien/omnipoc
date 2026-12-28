@@ -31,7 +31,7 @@ from cut_motion import (
     subtitle_rows,
     video_check,
 )
-from burn_lyrics import WORDS, check_lines, read_samples, require_fonts, typeset
+from burn_lyrics import WORDS, check_lines, read_samples, require_fonts, samples, typeset
 from edit import probe
 from izakaya_lens import ALL, CUTS, mark
 from izakaya_refine import verify as verify_hair
@@ -136,14 +136,15 @@ def encode(folder, work, lyrics, *, count=COUNT, firsts=None):
     return output
 
 
-def check_text(clean, title, work, windows):
-    # Compare all 146 decoded lyric bands with libass output. Verify the
+def check_text(clean, title, work, windows, *, count=COUNT, clear_left=60):
+    # Compare all decoded lyric bands with libass output. Verify the
     # Japanese and Traditional Chinese separately, including the pause.
-    frames = list(range(COUNT))
+    frames = list(range(count))
     original = read_samples(clean, frames, work, True)
     burned = read_samples(title, frames, work, False)
-    checks = check_lines(original[[0, 72, 144, 145]], burned[[0, 72, 144, 145]], windows)
-    mask = np.zeros(COUNT, bool)
+    indices, _ = samples(windows, length=count)
+    checks = check_lines(original[indices], burned[indices], windows, length=count)
+    mask = np.zeros(count, bool)
     for lo, hi in windows:
         mask[lo:hi] = True
     peak = [0.0, 0.0]
@@ -156,6 +157,8 @@ def check_text(clean, title, work, windows):
         for j, region in enumerate((slice(0, 61), slice(61, None))):
             contrast = np.abs(goal[region] - base[region])
             painted = contrast >= 55
+            if painted[:, :clear_left].any() or painted[:, -60:].any():
+                raise ValueError("Lyric violates picture safe area")
             if painted.sum() < 350:
                 raise ValueError("Insufficient caption coverage")
             delta = np.abs(screen[region] - goal[region])
@@ -163,7 +166,7 @@ def check_text(clean, title, work, windows):
     if max(peak) > 0.25:
         raise ValueError("Insufficient lyric contrast")
     checks.update(
-        all_frames=COUNT,
+        all_frames=count,
         captioned_frames=int(mask.sum()),
         max_error_by_line=np.round(peak, 5).tolist(),
     )
@@ -171,7 +174,14 @@ def check_text(clean, title, work, windows):
 
 
 def conform(base, insert, dest):
-    """Split at chapter keyframes and compare every decoded picture by hash."""
+    conform_shots(base, {"28d": insert}, dest)
+
+
+def conform_shots(base, inserts, dest):
+    """Only replace complete chapters. Check every decoded frame, including all joins."""
+    if not inserts:
+        raise ValueError("No chapters supplied")
+    ordered = sorted(inserts, key=lambda k: BOUNDS[k][0])
     meta = json.loads(base.with_suffix(".json").read_bytes())
     if (
         digest(base) != meta["sha256"]
@@ -181,31 +191,42 @@ def conform(base, insert, dest):
         raise ValueError("Expected a checked JP + TC performance movie")
     keys = check_picture(base, TOTAL)
     chapters = chapter_list(base)
-    if (
-        len(chapters) != 36
-        or not {START, END} <= set(keys)
-        or not any(k.startswith("28d ") and (lo, hi) == (START, END) for k, lo, hi in chapters)
-    ):
-        raise ValueError("28d must coincide with a chapter and two seek points")
+    if len(chapters) != 36:
+        raise ValueError("Missing chapters")
     if sound(base) != meta["soundtrack"] or digest(WORDS) != meta["lyrics_sha256"]:
         raise ValueError("Different song or lyrics")
     expected = frame_hashes(base)
-    edited = frame_hashes(insert)
-    if len(edited) != COUNT:
-        raise ValueError("Invalid replacement duration")
-    expected[START:END] = edited
+    cursor = 0
+    pieces = []
+    for shot in ordered:
+        start, end = BOUNDS[shot]
+        if (
+            start < cursor
+            or not {start, end} <= set(keys)
+            or not any(
+                k.startswith(shot + " ") and (lo, hi) == (start, end) for k, lo, hi in chapters
+            )
+        ):
+            raise ValueError(f"{shot} must coincide with a chapter and two seek points")
+        edited = frame_hashes(inserts[shot])
+        if len(edited) != end - start:
+            raise ValueError(f"Invalid replacement duration for {shot}")
+        if start > cursor:
+            pieces.append((base, cursor, start - cursor))
+        pieces.append((inserts[shot], 0, end - start))
+        expected[start:end] = edited
+        cursor = end
+    if cursor < TOTAL:
+        pieces.append((base, cursor, TOTAL - cursor))
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as raw:
         temp = Path(raw)
-        copy_range(base, 0, START, temp / "opening.mp4")
-        copy_range(base, END, TOTAL - END, temp / "ending.mp4")
-        copy_range(insert, 0, COUNT, temp / "toast.mp4")
-        (temp / "cut.txt").write_text(
-            "".join(
-                f"file {name}.mp4\nduration {count/FPS:.4f}\n"
-                for name, count in (("opening", START), ("toast", COUNT), ("ending", TOTAL - END))
-            )
-        )
+        files = []
+        for i, (source, offset, frames) in enumerate(pieces):
+            path = temp / f"piece-{i}.mp4"
+            copy_range(source, offset, frames, path)
+            files.append(f"file {path.name}\nduration {frames/FPS:.4f}\n")
+        (temp / "cut.txt").write_text("".join(files))
         target = temp / "result.mp4"
         run(
             [
@@ -261,9 +282,13 @@ def conform(base, insert, dest):
             )
         },
         source_sha256=meta["sha256"],
-        insert_sha256=digest(insert),
-        replaced={"28d": [START, END]},
-        unmodified_frames=TOTAL - COUNT,
+        **(
+            {"insert_sha256": digest(inserts[ordered[0]])}
+            if len(ordered) == 1
+            else {"inserts_sha256": {k: digest(inserts[k]) for k in ordered}}
+        ),
+        replaced={k: list(BOUNDS[k]) for k in ordered},
+        unmodified_frames=TOTAL - sum(BOUNDS[k][1] - BOUNDS[k][0] for k in ordered),
         checks=["all decoded frames", "chapter titles and timing", "AAC stream"],
     )
 

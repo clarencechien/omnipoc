@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from stride_stage import K, M, Q, PNG, BOUNDS, LENGTH, fingerprint, read, sha, sources
 from motion_guide import CAST
 from apply_take import treatment, source_digest
+import stride_dress
 
 SHOT = "30a"
 COUNT = LENGTH[SHOT]
@@ -67,7 +68,13 @@ def receipts_in(work):
     if any(p["unseparated"] for p in exposure["projected_sole_and_heel_separation"].values()):
         raise ValueError("Review projected footprints")
     return dict(
-        group=group, shoes=shoes, arms=arms, scarf=scarf, exposure=exposure, shoe_meshes=pair
+        group=group,
+        shoes=shoes,
+        arms=arms,
+        scarf=scarf,
+        exposure=exposure,
+        shoe_meshes=pair,
+        wardrobe=stride_dress.verified(work),
     )
 
 
@@ -136,6 +143,12 @@ def pose(stage, i):
 def scripts():
     more = [
         M / "stride_group.py",
+        M / "stride_dress.py",
+        M / "stride_neighbors.py",
+        M / "stride_cuff.py",
+        M / "stride_cuff_check.py",
+        K / "trousers.py",
+        K / "needle.py",
         M / "walk-contacts.json",
         M / "motion_layers.py",
         M / "stride_clearance.py",
@@ -244,6 +257,7 @@ def render(work, folder, samples, frames):
         print("VERIFIED", len(indices), flush=True)
         return
     treatment(work)
+    stride_dress.install(checks["wardrobe"]["actors"])
     stage = make(SHOT, work)
     try:
         poses = {who: source_digest(a.take) for who, a in stage.players.actors.items()}

@@ -71,6 +71,17 @@ blender_run stride_side.py "$work" "$river" "$walk/side.mp4" --samples 12
 blender_run stride_overhead.py "$door/release" "$door" "$walk/overhead.mp4" --samples 12
 ```
 
+已有[側拍](kanpai-stride-side.mp4)、[俯拍](kanpai-stride-overhead.mp4)和同名的 [側拍紀錄](kanpai-stride-side.json)、[俯拍紀錄](kanpai-stride-overhead.json)時，可以在動作目錄用下列指令核對兩個視角，省去檢查鏡位的算圖。這一步只讀取檔案，會比對影片內容、長度、每格鞋底高度、角色動作和襪口版本。
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+from stride_review import validate_angles
+a, b = validate_angles(Path("kanpai-stride-side.mp4"), Path("kanpai-stride-overhead.mp4"))
+print(a["pose"]["after"]["double"], b["frames"])
+PY
+```
+
 回到正片的透視鏡位，採用原生 1280 × 720、25 fps、126° 快門和 Cycles CPU。第 23 鏡的腳踝在第 84 格起已完全離開畫面。從零重建時可以只算最後 33 格的原始近景，再補前 83 格有新襪口的全畫面。兩個資料夾放在同一個檔案系統，讓[重拍程式](stride_fit.py)核對雜湊後以硬連結共用近景。
 
 ```bash
@@ -93,6 +104,8 @@ python3 stride_edit.py film "$out"
 python3 stride_review.py "$out" "$walk/side.mp4" "$walk/overhead.mp4"
 python3 check_stride_cut.py "$out"
 ```
+
+沿用上方兩個檢查鏡位時，把 `stride_review.py` 的最後兩個參數改成 `kanpai-stride-side.mp4 kanpai-stride-overhead.mp4`。
 
 [剪接程式](stride_edit.py)只換兩段完整章節。[成片檢查](check_stride_cut.py)逐格驗證原片、兩支插入片和新版全曲，另查音軌、章節、字幕和衣物接觸紀錄。[慢動作對照](stride_review.py)上排是兩版全曲的相同時間，下排是第二個角度。河堤只放步行的前 64 格，離店放 72 格。每格停三格，方便暫停比對。
 

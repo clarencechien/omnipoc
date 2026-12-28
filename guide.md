@@ -393,6 +393,10 @@ blender -b --factory-startup --python-exit-code 1 -P "$lab/check_cast_measure.py
 - **第 30a 鏡離店**　單獨看每人鞋底都能踩穩。檢查兩人的[鞋面和鞋底網格](kanpai/blender/anime/casting/quest/motionlab/stride_shoes.py)後，主角與馬尾女生在[原版](kanpai/blender/anime/casting/quest/motionlab/stride-shoes-before.json)的第 35–37、48–49、59–61、71–72 格相交。只將馬尾女生整段平移，世界座標 X 減 10 公分、Y 減 12 公分。比對同樣的 86,400 組物件與影格，[修正後](kanpai/blender/anime/casting/quest/motionlab/stride-shoes-after.json)相交由 10 格降為 0 格。這是隊形修正的成果。換腳的時機另外由 [Gait Motion](#gait-motion-對走路有幫助嗎) 提供。
 - **換一個角度再看**　[俯拍](kanpai/blender/anime/casting/quest/motionlab/stride_overhead.py)保留同一套骨架、鞋子和時鐘，以橙色標馬尾女生，藍綠色標主角。地面格距 10 公分。[快門檢查](kanpai/blender/anime/casting/quest/motionlab/stride_clearance.py)在每格中央及前後 0.175 格量測，對應 126° 快門。不同角色的鞋底與鞋跟共 8,640 組投影，最小分隔下界約 38.06 毫米。鞋底投影可用來篩查，仍需分開查上層鞋面、衣服和手。
 
+[原速俯拍 · 2.88 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-overhead.mp4) · [相機與角色動作紀錄](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-overhead.json)
+
+看最後半秒。原本藍綠色鞋尖會碰到橙色鞋後緣。俯拍刻意只留這兩人，方便看清接近的位置。判定有沒有穿進彼此，要用相同時間的 3D 三角形再查一次，因為鞋面一高一低時，俯視看來也會重疊。
+
 [![第 30a 鏡第 60 格。左圖原版鞋面相交，右圖調整後兩腳分開](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-060.png)](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-060.png)
 
 **比對前先核對版本。** 同名的試演資料夾裡，主角的左手曾在第 62 至 65 格穿進大衣。[重新組合正片的分層動作](kanpai/blender/anime/casting/quest/motionlab/stride_group.py)時，按人比對[原來通過檢查的骨架紀錄](kanpai/blender/anime/casting/quest/motionlab/walk-contacts.json)。這樣才能保留左肩外轉 2.15° 的修正。換步後，仍要對著重新模擬過的衣料逐格檢查。

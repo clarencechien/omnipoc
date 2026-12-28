@@ -1,0 +1,30 @@
+{
+  "shot": "30a",
+  "frames": 72,
+  "fps": 25,
+  "pose": {
+    "before": {
+      "Pony": "f619b5d74a02cb95e3f0d138bcdda77644465367bf76a3d7ad1e5298c847ad5f",
+      "Lead": "cd6116e6475dc70bc52e5bacf5628ab4dcd4a738fbb9706156d482a6baa339f9"
+    },
+    "after": {
+      "Pony": "8ceea72eefd1507cf7dc052cbec030254686f189743db9f15a3cb65aafb61489",
+      "Lead": "5be00f824444e5d3e3322a0fe8b04b6a67fa515d8ca098fdd32bfdcf8c659af7"
+    }
+  },
+  "renderer": "CYCLES",
+  "device": "CPU",
+  "camera": "orthographic",
+  "lane_width_m": 2.2,
+  "shoe_colours": {
+    "Pony": "d56831",
+    "Lead": "106273"
+  },
+  "grid_mm": 100,
+  "dimensions": [
+    1280,
+    360
+  ],
+  "samples": 12,
+  "sha256": "deb8e3c55eda4c0e6155fcef33ce718e046232edc4390ceefbaee94d3af4dd2e"
+}

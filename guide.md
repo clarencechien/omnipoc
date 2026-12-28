@@ -399,6 +399,16 @@ blender -b --factory-startup --python-exit-code 1 -P "$lab/check_cast_measure.py
 
 [接觸與支撐](https://github.com/gokayfem/conceptual-smooth-rigging/blob/82c346fbb85dd340042d879413f193c151f1019a/skills/conceptual-smooth-rigging/references/interaction.md) · [關節轉速與加速度](https://github.com/gokayfem/conceptual-smooth-rigging/blob/82c346fbb85dd340042d879413f193c151f1019a/skills/conceptual-smooth-rigging/references/dynamics.md) · [肩肘和皮膚變形](https://github.com/gokayfem/conceptual-smooth-rigging/blob/82c346fbb85dd340042d879413f193c151f1019a/skills/conceptual-smooth-rigging/references/deformation.md) · [用不同視角驗證](https://github.com/gokayfem/conceptual-smooth-rigging/blob/82c346fbb85dd340042d879413f193c151f1019a/skills/conceptual-smooth-rigging/references/views-and-light.md)
 
+### 走路時襪口為什麼會露出褲管
+
+[河堤提包第 23 鏡的逐格紀錄](kanpai/blender/anime/casting/quest/motionlab/stride-ankles-23.json) · [Blender 重測方法](kanpai/blender/anime/casting/quest/motionlab/README.md#檢查走路的襪口)
+
+第 50 格從側面看，主角後腳的褲管出現一小片棕色。用相機射線查命中的物件，找到名為 `Ankle` 的襪口。原本整段跟著腳掌轉，腳跟抬起時，上端就會切進褲管。先固定小腿動作、鞋底和鏡位，再只調這一部分。
+
+1. **讓襪口跨過關節。** 上端靠小腿骨，底端保留腳掌權重，中段平滑過渡。這時第 50 格改善了，完整測試仍抓到第 1、2、40、59、60 格的相交。
+2. **查相交落在哪一圈。** 接近鞋內的圓環碰到褲腳後緣。沿圓心向內收，最下端的半徑縮小 9%。鞋面、鞋跟、鞋底和原本的 IK 目標都保留。見[襪口蒙皮程式](kanpai/blender/anime/casting/quest/motionlab/stride_cuff.py)。
+3. **重測整段。** [檢查程式](kanpai/blender/anime/casting/quest/motionlab/stride_cuff_check.py)對同一件模擬過的褲子，同時測原襪口和新襪口。116 格 × 左右腳 × 三個快門時刻共 696 次。原本有 299 次相交，只有改骨權重和中心線時剩 12 次，最後降為 0 次。這裡每一側、每個時刻只算一次，包含被鞋面遮住的相交。結果只涵蓋襪口與褲管，鞋面和褲腳接觸要分開看。
+
 ### Gait Motion 對走路有幫助嗎
 
 [看三種步態的 9.6 秒對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-gait-23.mp4) · [下載逐格檢視器](kanpai/blender/anime/casting/quest/motionlab/kanpai-gait-23.html) · [五組量測](kanpai/blender/anime/casting/quest/motionlab/gait-23.json) · [重做方法](kanpai/blender/anime/casting/quest/motionlab/README.md#第-23-鏡的接步測試)

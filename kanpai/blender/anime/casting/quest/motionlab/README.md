@@ -6,6 +6,30 @@
 
 [臉部控制與影像回推，12.16 秒](kanpai-face-readback.mp4) · [臉部測試方法](#用-gnm-量眼瞼和嘴唇)
 
+## 檢查走路的襪口
+
+第 23 鏡的[第 50 格](stride-ankles-23.json)適合停格看提包那側和遠側褲管。看腳掌轉動時，襪口上緣有沒有跟著小腿。目標是保住既有鞋底位置，讓腳踝自然轉動。另見[三步檢查法](../../../../../../guide.md#走路時襪口為什麼會露出褲管)。
+
+接續下方[動作環境](#重做這組試驗)、[分層走路](#走路三版)和[接步試驗](#第-23-鏡的接步測試)。在這個資料夾執行，沿用 `work`、`examples`、`blender_run`。請保留混合版、IK 控制版、服裝貼圖和前一版的拍片資料。這次把輸出放在新子目錄，服裝與原始動作以符號連結共用。
+
+```bash
+walk="$work/stride"
+river="$walk/river"
+door="$walk/door"
+mkdir -p "$walk"
+python3 stride_take.py "$work" "$examples" "$river"
+blender_run check_motion.py "$river" 23
+blender_run check_swing.py "$river" 23 Lead
+blender_run check_props.py "$river" case
+blender_run stride_grip.py "$river" "$river/handle.json"
+blender_run stride_clearance.py "$river" 23
+blender_run stride_cuff_check.py "$river" 23 Lead "$river/ankles.json"
+```
+
+[步態程式](stride_take.py)會驗證主角的原始動作，避免把第 23 鏡的分層試演帶回混合版正片。先看 `ankles.json` 的 `intersects` 找分鏡內的格號。每一列 `hits` 依序是格號、相對時刻、角色左腳或右腳、相交三角形對數。每格以中心、前後各 0.175 格檢查，與 126° 快門相符。這是離散取樣，兩個取樣時間之間仍可能發生碰撞。
+
+[襪口權重](stride_cuff.py)讓踝關節上端跟隨小腿，下端在鞋內逐漸收窄。原先鞋底與提包的關係分別看 [鞋底量測](stride_clearance.py)和[手掌相對提把](stride-handle-23.json)。要換身型或換鞋，先量新角色腳踝與鞋口，重新檢查。9% 是這雙鞋的結果。
+
 ## 六人的眼神和笑容
 
 [**看六人的新版眼神和笑容 · 5.84 秒**](kanpai-cheers-exchange-lyrics.mp4) · [全曲雙語 MV · 56.5 MB](kanpai-cheers-mv-exchange.mp4) · [無字幕片段](kanpai-cheers-exchange.mp4) · [本輪前後對照 · 11.68 秒](kanpai-cheers-retake.mp4) · [設定稿與兩版表演對照 · 12.16 秒](kanpai-cheers-gaze.mp4)

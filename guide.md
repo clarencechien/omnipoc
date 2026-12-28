@@ -346,6 +346,34 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 準備商用時，先核對[逐項授權](https://github.com/azakhary/humanoit/blob/b802c2a8429c640fa871c23e3491e76a5778f9f4/LICENSES.md#local-inputs)。可匯出 GLB 只代表格式支援。交付成片、交付可編輯人物和把模型放到公開 GitHub 是三種用途，分別查模型、綁定、衣料貼圖、髮型和動作的授權。
 
+#### 帶六個角色的尺寸去試
+
+[六人尺寸表 CSV](kanpai/blender/anime/casting/quest/motionlab/kanpai-cast-measures.csv)來自[本片的比例設定](kanpai/blender/anime/casting/sizing.py)和[骨架](kanpai/blender/anime/casting/bones.py)，單位為公分。原稿中的頭頂、眼睛和地面決定高度基準。肩距量兩個上臂骨的起點，衣服外寬要另看輪廓。臂長用肘關節分段，前臂一直量到手腕，包含前臂扭轉骨。
+
+| 打開三視圖 | 設定身高 | 眼睛離地 | 肩距 | 上臂 | 前臂 |
+|---|---:|---:|---:|---:|---:|
+| [馬尾同事 Pony](kanpai/blender/anime/turn/refs/Pony.png) | 166.30 | 148.73 | 25.10 | 19.05 | 21.02 |
+| [短髮同事 Bob](kanpai/blender/anime/turn/refs/Bob.png) | 162.50 | 143.38 | 25.05 | 20.06 | 21.03 |
+| [男主角 Lead](kanpai/blender/anime/turn/refs/Lead.png) | 181.10 | 161.92 | 31.76 | 22.55 | 25.76 |
+| [年輕同事 Junior](kanpai/blender/anime/turn/refs/Junior.png) | 177.60 | 159.52 | 31.22 | 22.57 | 24.33 |
+| [資深同事 Senior](kanpai/blender/anime/turn/refs/Senior.png) | 168.60 | 147.33 | 43.55 | 21.14 | 23.02 |
+| [店主 Host](kanpai/blender/anime/turn/refs/Host.png) | 176.80 | 156.47 | 47.03 | 24.60 | 22.79 |
+
+**先調身高，再看比例。** 馬尾與短髮同事的肩距只差約 0.05 公分，設定身高卻差 3.8 公分。只把全身一起縮放會改到原本接近的肩距。參考官方的 [Humanoit Fitting](https://github.com/azakhary/humanoit/blob/b802c2a8429c640fa871c23e3491e76a5778f9f4/skills/humanoit-fitting/SKILL.md)，先鎖相機和姿勢，一次只動一項，另留一個轉身角度驗收。尺寸反映現有骨架，最後仍要在設定稿旁看輪廓和表演。
+
+**存兩份資料。** Humanoit 的 [Measurements CSV](https://github.com/azakhary/humanoit/blob/b802c2a8429c640fa871c23e3491e76a5778f9f4/src/app/export.js)分開列目標、擬合後和雕刻後的數值。上面的尺寸表供人工對照。要檢查關節，另匯出中性站姿的 Animation rig，用[骨架比對程式](kanpai/blender/anime/casting/quest/motionlab/cast_measure.py)讀 GLB。從專案根目錄執行，Python 需有 NumPy。
+
+```bash
+lab=kanpai/blender/anime/casting/quest/motionlab
+python3 "$lab/cast_measure.py" sheet my-cast.csv
+python3 "$lab/cast_measure.py" compare Pony Pony.glb Pony-delta.csv
+blender -b --factory-startup --python-exit-code 1 -P "$lab/check_cast_measure.py"
+```
+
+第二行指令可重建表格。比對時把 `Pony.glb` 換成自己的匯出檔。結果列出十項距離、毫米差值和百分比，正值表示匯入的骨段較長。若各項同時偏大，先查整體縮放和單位。若只有右前臂差很多，先對照肘與手腕的軸心，再用握杯動作試手指落點。
+
+程式只讀 GLB 的節點、父子關係和蒙皮關節清單，採用預設變換。支援本片骨名與 Humanoit 原始碼中的 [`upperarm_l`、`lowerarm_l`、`hand_l` 等名稱](https://github.com/azakhary/humanoit/blob/b802c2a8429c640fa871c23e3491e76a5778f9f4/src/motion/retarget-data.js)。同名、缺骨或只有靜態網格會停止比對。它無法判斷預設姿勢是否中立，也不驗證蒙皮權重。已用 [Blender 匯出再讀回](kanpai/blender/anime/casting/quest/motionlab/check_cast_measure.py)六套本片骨架，共 60 項，最大差異 0.000213 毫米。這是讀寫精度。Humanoit 的實際角色檔、臉部表情和衣服仍待另驗。
+
 ### 用 Conceptual Smooth Rigging 檢查接觸
 
 [作者的工作流程](https://github.com/gokayfem/conceptual-smooth-rigging/blob/82c346fbb85dd340042d879413f193c151f1019a/skills/conceptual-smooth-rigging/SKILL.md)把場景中的可見表面納入綁定驗收。這一版有 18 份參考指引和 14 支腳本。[示範](https://github.com/gokayfem/conceptual-smooth-rigging/blob/82c346fbb85dd340042d879413f193c151f1019a/README.md#try-the-orc-example)集中在同一名角色的一段跑酷，展示怎樣找錯，不足以預測換角色或換動作會改善多少。我們採用量測方法，保留自己的角色、解算器與 Blender 程式。

@@ -1,0 +1,307 @@
+{
+  "shot": "28d",
+  "frames": 146,
+  "source_frames": [
+    4271,
+    4417
+  ],
+  "fps": 25,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "renderer": "CYCLES",
+  "device": "CPU",
+  "samples": 44,
+  "shutter": 126.0,
+  "audio": "excerpt, 25 ms fade in and 160 ms fade out",
+  "soundtrack": "SHA256=b8328f12ee4f35e0c866dfd98ad264c533428d686bc8cc9c54686f4519ad4287",
+  "lyrics": [
+    "ja",
+    "zh-Hant"
+  ],
+  "windows": [
+    [
+      0,
+      145
+    ]
+  ],
+  "pixel_checks": {
+    "cue_frames": 3,
+    "gap_frames": 1,
+    "checked": [
+      "first",
+      "middle",
+      "last",
+      "adjacent pauses"
+    ],
+    "worst_mean_absolute_luma_error_in_pauses": 0.972,
+    "worst_mean_luma_error_over_contrast": {
+      "JP": 0.01157,
+      "TC": 0.00987
+    },
+    "all_frames": 146,
+    "captioned_frames": 145,
+    "max_error_by_line": [
+      0.01157,
+      0.0105
+    ]
+  },
+  "sha256": "8e2bbeb2877ef1b7f5a1ee031d123e2dadf8f55a95f375796f62e403b7000053",
+  "bytes": 8730056,
+  "cuts": [
+    [
+      "invite",
+      1,
+      30,
+      [
+        "Bob",
+        "Junior",
+        "Lead",
+        "Senior",
+        "Pony",
+        "Host"
+      ]
+    ],
+    [
+      "centre",
+      31,
+      59,
+      [
+        "Junior",
+        "Lead"
+      ]
+    ],
+    [
+      "left",
+      60,
+      80,
+      [
+        "Bob",
+        "Senior"
+      ]
+    ],
+    [
+      "right",
+      81,
+      106,
+      [
+        "Pony",
+        "Host"
+      ]
+    ],
+    [
+      "together",
+      107,
+      146,
+      [
+        "Bob",
+        "Junior",
+        "Lead",
+        "Senior",
+        "Pony",
+        "Host"
+      ]
+    ]
+  ],
+  "clearance_sha256": "df5e7260afb0d15bca4c4e6f9c3902552247f28ac5e8dce74ceda4992ac19857",
+  "production_sha256": "9dbbc331aee837f8dcdbe33fcb3ff4cb7495a3a5430197907115b98702ec6a1e",
+  "nearest": {
+    "Junior/Lead": {
+      "frame": 56,
+      "offset": 0.0,
+      "interval_mm": [
+        1.42078,
+        1.42078
+      ]
+    },
+    "Bob/Senior": {
+      "frame": 64,
+      "offset": 0.0,
+      "interval_mm": [
+        1.41438,
+        1.41438
+      ]
+    },
+    "Pony/Host": {
+      "frame": 97,
+      "offset": 0.0,
+      "interval_mm": [
+        1.41429,
+        1.41429
+      ]
+    }
+  },
+  "gaze": {
+    "people": {
+      "Bob": {
+        "lid_contacts": [
+          {
+            "Sclera": 292,
+            "Limbus": 7
+          },
+          {
+            "Sclera": 0,
+            "Limbus": 0
+          }
+        ],
+        "beat_samples": 16,
+        "cut_frames": 13,
+        "cut_deg": [
+          14.5932,
+          1.6864
+        ],
+        "eyes": [
+          31.8121,
+          2.6298
+        ],
+        "rim": [
+          5.4005,
+          0.6877
+        ]
+      },
+      "Senior": {
+        "lid_contacts": [
+          {
+            "Sclera": 0,
+            "Limbus": 0
+          },
+          {
+            "Sclera": 0,
+            "Limbus": 0
+          }
+        ],
+        "beat_samples": 13,
+        "cut_frames": 7,
+        "cut_deg": [
+          13.5784,
+          1.3042
+        ],
+        "eyes": [
+          40.2035,
+          0.2207
+        ],
+        "rim": [
+          6.7062,
+          2.2649
+        ]
+      },
+      "Junior": {
+        "lid_contacts": [
+          {
+            "Sclera": 292,
+            "Limbus": 2
+          },
+          {
+            "Sclera": 0,
+            "Limbus": 0
+          }
+        ],
+        "beat_samples": 19,
+        "cut_frames": 24,
+        "cut_deg": [
+          17.5494,
+          1.1762
+        ],
+        "eyes": [
+          52.7144,
+          0.5363
+        ],
+        "rim": [
+          1.9934,
+          1.095
+        ]
+      },
+      "Lead": {
+        "lid_contacts": [
+          {
+            "Sclera": 0,
+            "Limbus": 0
+          },
+          {
+            "Sclera": 0,
+            "Limbus": 0
+          }
+        ],
+        "beat_samples": 16,
+        "cut_frames": 23,
+        "cut_deg": [
+          12.8467,
+          1.8185
+        ],
+        "eyes": [
+          56.9242,
+          3.8338
+        ],
+        "rim": [
+          1.9981,
+          0.4217
+        ]
+      },
+      "Pony": {
+        "lid_contacts": [
+          {
+            "Sclera": 292,
+            "Limbus": 0
+          },
+          {
+            "Sclera": 0,
+            "Limbus": 0
+          }
+        ],
+        "beat_samples": 16,
+        "cut_frames": 26,
+        "cut_deg": [
+          9.52,
+          1.4932
+        ],
+        "eyes": [
+          42.1075,
+          0.4019
+        ],
+        "rim": [
+          2.2261,
+          0.4611
+        ]
+      },
+      "Host": {
+        "lid_contacts": [
+          {
+            "Sclera": 0,
+            "Limbus": 0
+          },
+          {
+            "Sclera": 0,
+            "Limbus": 0
+          }
+        ],
+        "beat_samples": 6,
+        "cut_frames": 23,
+        "cut_deg": [
+          10.519,
+          1.3217
+        ],
+        "eyes": [
+          19.8816,
+          0.55
+        ],
+        "rim": [
+          7.8659,
+          1.0381
+        ]
+      }
+    },
+    "two_shot_deg": [
+      13.1011,
+      1.4667
+    ],
+    "partner_deg": [
+      40.6072,
+      1.3621
+    ],
+    "rim_deg": [
+      4.365,
+      0.9947
+    ]
+  }
+}

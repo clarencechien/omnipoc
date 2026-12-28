@@ -2,11 +2,17 @@
 
 ## 乾杯クエスト｜36 鏡 3D MV
 
+[**看六人的新版眼神和笑容 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-exchange-lyrics.mp4) · [全曲雙語 MV · 56.5 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv-exchange.mp4) · [無字幕片段](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-exchange.mp4) · [本輪前後對照 · 11.68 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-retake.mp4) · [設定稿與兩版表演對照 · 12.16 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-gaze.mp4)
+
+後輩先看向主角，再看杯緣。短髮女生笑到閉眼，睜開時回望前輩。最後換馬尾女生和店長舉杯。全曲保留原聲和日文、正體中文歌詞，只有 02:50.84 至 02:56.68 的居酒屋第 28d 鏡換成這次的 3D 動畫。 [鏡頭、檢查與 CPU 重拍方法](kanpai/blender/anime/casting/quest/motionlab/README.md#六人的眼神和笑容)
+
+[![後輩與主角、短髮女生與前輩、馬尾女生與店長，最後回到六人全景](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-exchange.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-exchange-lyrics.mp4)
+
+**圍桌初版與站位對照**
+
 [**六人圍桌碰杯 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-table-lyrics.mp4) · [圍桌版全曲 · 56.5 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv-table.mp4) · [無字幕](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-table.mp4) · [原站位與圍桌版半速對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-staging.mp4) · [三組近景與全景](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-table.jpg)
 
 後輩先舉杯，接著是短髮女生和前輩，最後換馬尾女生和店長。這版先看三組人的站位和持杯動作。近看時，部分視線會偏離同伴，笑眼上方偶爾也會露出一小點眼白。全曲保留原聲和日文、正體中文歌詞，只有 02:50.84 至 02:56.68 的居酒屋畫面換成圍桌版。 [站位、眼神與碰撞檢查](kanpai/blender/anime/casting/quest/motionlab/README.md#六人圍桌碰杯)
-
-[![三組舉杯和回到同一桌的全景](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-table.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-table-lyrics.mp4)
 
 **同一段的其他鏡位與角色對照**
 

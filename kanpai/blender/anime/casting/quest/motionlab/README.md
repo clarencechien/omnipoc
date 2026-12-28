@@ -6,6 +6,79 @@
 
 [臉部控制與影像回推，12.16 秒](kanpai-face-readback.mp4) · [臉部測試方法](#用-gnm-量眼瞼和嘴唇)
 
+## 六人的眼神和笑容
+
+[**看六人的新版眼神和笑容 · 5.84 秒**](kanpai-cheers-exchange-lyrics.mp4) · [全曲雙語 MV · 56.5 MB](kanpai-cheers-mv-exchange.mp4) · [無字幕片段](kanpai-cheers-exchange.mp4) · [本輪前後對照 · 11.68 秒](kanpai-cheers-retake.mp4) · [設定稿與兩版表演對照 · 12.16 秒](kanpai-cheers-gaze.mp4)
+
+後輩先看向主角，再看杯緣。短髮女生笑到閉眼，睜開時回望前輩。最後換馬尾女生和店長舉杯。全曲保留原聲和日文、正體中文歌詞，只有 02:50.84 至 02:56.68 的居酒屋第 28d 鏡換成這次的 3D 動畫。
+
+[![後輩與主角、短髮女生與前輩、馬尾女生與店長，最後回到六人全景](kanpai-cheers-exchange.jpg)](kanpai-cheers-exchange-lyrics.mp4)
+
+[設定稿與兩次表演的半速對照](kanpai-cheers-gaze.mp4) · [新版雙語片段](kanpai-cheers-exchange-lyrics.mp4) · [三組近景和全景](kanpai-cheers-exchange.jpg) · [眼睛、嘴唇和全身檢查紀錄](cheers-exchange-clearance.json)
+
+三段雙人近景合計 116 個睜眼的角色姿勢。用相同節奏指定視線目標，從同伴的臉移向杯緣，再回到同伴。每位角色先分別統計兩眼的角度偏差，再讓六位角色等權平均，從 13.10° 降到 1.47°。
+
+| 角色 | 近景睜眼格數 | 初版平均偏差 | 新版平均偏差 |
+| --- | ---: | ---: | ---: |
+| 後輩 | 24 | 17.55° | 1.18° |
+| 主角 | 23 | 12.85° | 1.82° |
+| 短髮女生 | 13 | 14.59° | 1.69° |
+| 前輩 | 7 | 13.58° | 1.30° |
+| 馬尾女生 | 26 | 9.52° | 1.49° |
+| 店長 | 23 | 10.52° | 1.32° |
+
+- 另從每人完整的 146 格取樣，包含切到其他人的時間。在碰杯前後 86 個睜眼看同伴的姿勢，平均偏差從 40.61° 降到 1.36°。六人各取靠杯的八格對準杯緣，從 4.37° 降到 0.99°。這裡從移動後的虹膜讀值，與圍桌初版只讀控制器的方法不同。
+- 兩次表演各檢查 3,504 次眼球表面與眼皮的關係。初版有 876 次眼白、9 次虹膜碰到外眼瞼網格。新版兩項都是零。每格每眼各算一次眼白與一次虹膜，交疊不一定在鏡頭中可見。新版另有 876 次牙齒與外唇檢查，未見相交。
+- 全段比對[握杯檢視器](kanpai-cheers-review.zip)的手部資料，共 6,249,968 個頂點位置。換回杯把座標後最大差異為 0.00450 毫米。另取快門前、中、後共 438 個時刻，沒有測到兩人互相穿過或手臂穿入桌面。
+
+**袖口的黑圈怎麼修**
+
+第 41 格，後輩伸手時，襯衫袖口和前臂之間有一圈黑影。從[原版與新版的實測紀錄](cheers-shirts.json)找出離手腕最遠的區域。每邊沿袖口分成 17 區，[重新裁剪](cheers_tailoring.py)時保留開口斜度，讓靠手肘的一端少收些。把滾邊和內側反折一起改，前輩的錶殼比皮革錶帶更厚，試穿時先撞到錶帶，放大一圈後又碰到錶殼。最後只在錶面下方和兩側多留布，手腕內側依照原本的袖口調整。再套回同一套骨架和動作，重算衣料，分別檢查袖口外層、滾邊和反折內襯與皮膚、19 個手錶零件是否相交。
+
+三人的六個袖口各取 16 格，每格量 4 圈，每圈 68 個點。只看握杯側最靠近手掌的一圈，布面到手臂網格的最近距離中位數分別為後輩右手 10.0 → 7.3、主角右手 11.7 → 7.6、前輩左手 19.5 → 12.7 毫米。這是外層布面到皮膚的距離，包含布的厚度。
+
+本次在四核心配額下用 Cycles CPU 原生渲染 1280 × 720，逐格 44 個取樣。146 格的模擬與算圖合計 9 小時 57 分，耗時中位數每格 245 秒。建場、檢查、剪輯和其他試拍另計。
+
+### 用 CPU 重拍眼神和笑容
+
+在 motionlab 目錄執行。先完成[環境設定與握杯解算](#在-cpu-重拍同一段)的 `prepare` 和 `inspect`，確認 Git LFS 已取回基礎場景、設定稿與全曲。使用新的輸出路徑，讓初版保留原有的相機和表演。
+
+```bash
+cache="$work/cheers/cache"
+out="$work/exchange-retake"
+mkdir -p "$out/check" "$out/edit"
+blender_run cheers_capture.py "$work" "$cache" "$out/layers"
+blender_run cheers_hand_probe.py "$work" "$cache" "$out/layers" "$out/check/cheers-hand-probe.json"
+blender_run cheers_tailoring.py "$work" "$cache" "$out/check"
+blender -b --factory-startup -t 4 --python-exit-code 1 -P cheers_sections.py \
+  -- "$work" "$cache" "$out/check" --width 1280 --shutter 126 --passes 10 --jobs 3 --layers "$out/layers"
+blender -b --factory-startup -t 4 --python-exit-code 1 -P cheers_exchange.py \
+  -- "$work" "$cache" "$out/final" --width 1280 --samples 44 --shutter 126 --passes 10 --jobs 3
+python3 cheers_exchange_edit.py "$out/final" "$out/check/cheers-table-clearance.json" "$out/edit"
+KANPAI_TAKE="$work" python3 -m unittest test_cheers_exchange test_cheers_tailoring test_cheers_hand_ids test_cheers_sections
+```
+
+[同場檢查](cheers_sections.py)每 12 格存一次，最後一組有兩格。工作機重啟時，先確認沒有舊的 Blender 行程，再用同一個輸出目錄重跑上面的檢查指令。已通過的衣袖與同場片段會先核對輸入、檔案內容與時間點，再重驗手臂的頂點對應。開始算圖後也可以沿用同一個輸出目錄和參數，已核對過設定和雜湊的完整影格會保留。
+
+[手部辨識測試](cheers_hand_probe.py)會另存[單人對照紀錄](cheers-hand-probe.json)。若要沿用舊資料，`layers` 的每個 `.bin`、同名 `.json` 和 `cache` 的 `-pads.npz` 必須成套。核對失敗時，另開新目錄依序跑 `prepare`、`inspect` 和 `cheers_capture.py`，保留原有輸出。
+
+[襯衫裁片的前後對照](cheers-shirts.json)會寫在 `$out/check/cheers-shirts.json`。全段檢查程式沿用圍桌版的檔名。保存這次的檢查紀錄時，將 `$out/check/cheers-table-clearance.json` 複製成 [`cheers-exchange-clearance.json`](cheers-exchange-clearance.json)，便能和初版區分。要先單看臉和眼睛，可執行 `blender_run cheers_exchange_check.py eyes "$work" "$out/eyes.json"`。這個簡短檢查不包含衣料與桌面。
+
+重做[角色設定對照](kanpai-cheers-gaze.mp4)和[整輪前後對照](kanpai-cheers-retake.mp4)，可直接讀這裡的無字幕影片與製作紀錄。第二支影片上排是上輪握杯版，下排是這次重拍。
+
+```bash
+python3 cheers_gaze.py . "$out/replay"
+python3 cheers_staging.py kanpai-grip-720p.mp4 kanpai-cheers-exchange.mp4 "$out/replay/kanpai-cheers-retake.mp4"
+```
+
+若自己重拍，先做完[圍桌初版](#用-cpu-重拍圍桌版)，再讀兩次攝影機記錄，重新決定每位角色的固定裁切位置。
+
+```bash
+initial="$work/table-retake"
+cp "$initial/edit/kanpai-cheers-table.mp4" "$initial/edit/kanpai-cheers-table.json" "$out/edit/"
+python3 cheers_gaze.py "$out/edit" "$out/edit" --plates "$initial/final" "$out/final"
+```
+
 ## 六人圍桌碰杯
 
 [**六人圍桌碰杯 · 5.84 秒**](kanpai-cheers-table-lyrics.mp4) · [圍桌版全曲 · 56.5 MB](kanpai-cheers-mv-table.mp4) · [無字幕](kanpai-cheers-table.mp4) · [原站位與圍桌版半速對照](kanpai-cheers-staging.mp4) · [三組近景與全景](kanpai-cheers-table.jpg)

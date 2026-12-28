@@ -1,0 +1,199 @@
+{
+  "shot": "28d",
+  "dimensions": [
+    1280,
+    720
+  ],
+  "frames": 152,
+  "fps": 12.5,
+  "audio": false,
+  "order": [
+    "Junior",
+    "Lead",
+    "Bob",
+    "Senior",
+    "Pony",
+    "Host"
+  ],
+  "masters": {
+    "table": "6e563b9ada7278870dcae9ed0ab77d30bdb039bc6894ec3fa54bf1d134c4f842",
+    "exchange": "c4822b6c63f4fe09d1fbaf3e7bf1d92d5abd3f8a538f10b82d9bdb5129db5580"
+  },
+  "design_sha256": "e560f75ca48ac40e5ccf4a614eeb6833c9abcc39783e083fb7e4709b058d9090",
+  "windows": {
+    "Junior": {
+      "clip": [
+        1,
+        29
+      ],
+      "source": [
+        31,
+        59
+      ],
+      "design": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "table": [
+        260,
+        32,
+        400,
+        400
+      ],
+      "exchange": [
+        214,
+        36,
+        400,
+        400
+      ]
+    },
+    "Lead": {
+      "clip": [
+        30,
+        58
+      ],
+      "source": [
+        31,
+        59
+      ],
+      "design": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "table": [
+        654,
+        28,
+        400,
+        400
+      ],
+      "exchange": [
+        618,
+        20,
+        400,
+        400
+      ]
+    },
+    "Bob": {
+      "clip": [
+        59,
+        79
+      ],
+      "source": [
+        60,
+        80
+      ],
+      "design": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "table": [
+        330,
+        86,
+        400,
+        400
+      ],
+      "exchange": [
+        338,
+        84,
+        400,
+        400
+      ]
+    },
+    "Senior": {
+      "clip": [
+        80,
+        100
+      ],
+      "source": [
+        60,
+        80
+      ],
+      "design": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "table": [
+        664,
+        42,
+        400,
+        400
+      ],
+      "exchange": [
+        668,
+        46,
+        400,
+        400
+      ]
+    },
+    "Pony": {
+      "clip": [
+        101,
+        126
+      ],
+      "source": [
+        81,
+        106
+      ],
+      "design": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "table": [
+        148,
+        88,
+        400,
+        400
+      ],
+      "exchange": [
+        144,
+        88,
+        400,
+        400
+      ]
+    },
+    "Host": {
+      "clip": [
+        127,
+        152
+      ],
+      "source": [
+        81,
+        106
+      ],
+      "design": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "table": [
+        738,
+        34,
+        400,
+        400
+      ],
+      "exchange": [
+        730,
+        36,
+        400,
+        400
+      ]
+    }
+  },
+  "min_luma_psnr_db": {
+    "table": 42.04,
+    "exchange": 42.29
+  },
+  "sha256": "d08fe2dccab6f2a55ac76dcffafc80bcae78e2a4515a04d585409c6d92e48b40",
+  "bytes": 4635156
+}

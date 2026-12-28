@@ -1,5 +1,24 @@
 # 乾杯クエスト｜從一隻手到六位角色的 3D 動畫製作指南
 
+[**看六人的新版眼神和笑容 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-exchange-lyrics.mp4) · [全曲雙語 MV · 56.5 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv-exchange.mp4) · [無字幕片段](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-exchange.mp4) · [本輪前後對照 · 11.68 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-retake.mp4) · [設定稿與兩版表演對照 · 12.16 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-gaze.mp4)
+
+[怎麼檢查眼球和眼皮](#讓六個人先看彼此再看杯緣) · [鏡頭、檢查與 CPU 重拍方法](kanpai/blender/anime/casting/quest/motionlab/README.md#六人的眼神和笑容)
+
+這次重拍的是居酒屋第 28d 鏡，從 02:50.84 到 02:56.68。全曲保留原音軌、36 章和日文、正體中文字幕。想比較兩版的角色表演，先看短髮女生笑完睜眼的那一刻，再看馬尾女生舉杯時眼神跟著杯緣移動的方向。
+
+| 想做什麼 | 從哪裡開始 |
+| --- | --- |
+| 第一次替角色裝骨架 | [左手與 IK](#左手練習) · [從肩膀到手指](#真人抬手練習) · [換成自己的模型](#換成自己的模型) |
+| 讓走路換腳更自然 | [Gait Motion 的五種測法](#gait-motion-對走路有幫助嗎) · [第 23 鏡步態試驗](kanpai/blender/anime/casting/quest/motionlab/kanpai-gait-23.mp4)，這項試驗尚未換進 MV |
+| 修握杯和手腕 | [轉動手掌看指節](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-review.zip) · [手掌與前臂受力](#從舉杯的重量修手指和前臂) · [檢查頂點對應](#換場景後手真的離開杯把了嗎) |
+| 學拍雙人戲 | [先定站位](#從排排站到同桌碰杯) · [再讓兩人對看](#讓六個人先看彼此再看杯緣) · [長時間算圖中斷後繼續](#長時間-cpu-算圖怎麼接著做) |
+| 找可重用的工具 | [動捕與控制器](#接上真人動捕) · [工具適用範圍](#哪些工具值得用) · [商用授權](#商用時要分開核對的授權) |
+
+<details>
+<summary>展開先前版本的影片、動作試驗與重拍紀錄</summary>
+
+**圍桌初版與站位對照**
+
 [**六人圍桌碰杯 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-table-lyrics.mp4) · [圍桌版全曲 · 56.5 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv-table.mp4) · [無字幕](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-table.mp4) · [原站位與圍桌版半速對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-staging.mp4) · [三組近景與全景](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-table.jpg)
 
 [怎麼從排排站改成圍桌碰杯](#從排排站到同桌碰杯) · [站位、眼神與碰撞檢查](kanpai/blender/anime/casting/quest/motionlab/README.md#六人圍桌碰杯)
@@ -31,6 +50,8 @@
 [![第 23 鏡河岸、第 27 鏡生日和第 30a 鏡離店](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-performance-cut.mp4)
 
 **三鏡更新版重拍了 478 格。** 在全曲 2:02.04 看提包與收步，2:25.28 看壽星與同事拍手，3:05.40 看五人走進雪夜。想分辨動作、衣服和取景各改了什麼，先看[試拍與驗證紀錄](kanpai/blender/anime/casting/quest/motionlab/README.md#三鏡更新版)。臉部回推是另外的量測，片中保留演員原來的臉型。
+
+</details>
 
 **從 Stitch 到 Casting，最大的改變是讓每個人的體型、關節、手的接觸位置和衣服，都從同一份角色尺寸開始。** 前版已經有真人動捕、IK 和兩層衣服。把同一把杯子放在同一張桌上，短臂和長臂角色要各自決定肩膀往前多少、肘往哪裡彎、杯把離掌心多遠。等比例縮小人物很容易讓手碰不到杯子。
 
@@ -386,6 +407,43 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 - **SimReady Materials**　[官方說明](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/blob/v0.2.0/README.md#license)明列材質和貼圖使用 [MIT-0](https://github.com/NVIDIA-Omniverse/PhysicalAI-SimReady-Materials/blob/v0.2.0/LICENSE.md)，可商用、改作、散布且無強制署名。保留來源和版本方便重製。
 
 發行前另查角色、真人表演、歌詞、作詞作曲、錄音和歌聲的授權範圍。散布渲染影片、提供可編輯角色包、將模型權重包進產品，三者要分別評估。
+
+## 讓六個人先看彼此再看杯緣
+
+[設定稿與兩次表演的半速對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-gaze.mp4) · [新版雙語片段](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-exchange-lyrics.mp4) · [三組近景和全景](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-exchange.jpg) · [眼睛、嘴唇和全身檢查紀錄](kanpai/blender/anime/casting/quest/motionlab/cheers-exchange-clearance.json)
+
+先看[這輪修改前後的同一段表演](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-retake.mp4)。上排是上輪握杯版，下排是這次重拍，兩排都以半速播放。
+
+再看圍桌初版裡後輩和主角碰杯前的第 31 格。兩人已站得夠近，卻像在看鏡頭旁的第三個人。這時再改手臂，兩人的目光也不會相遇。另一個問題出現在第 69 格，短髮女生笑到幾乎閉眼，眉毛與睫毛之間卻有一小塊白。這兩個問題要分開修。
+
+1. **從眼球模型讀回方向。** [視線解算](kanpai/blender/anime/casting/quest/motionlab/cheers_sight.py)從每隻眼球的中心瞄準對方兩眼的中點。舉杯時把目標滑到靠近對方的杯緣，再回到臉上。眼球做過壓扁和傾斜，先把方向轉回頭部座標，再反算這兩個變形，最後才算水平和垂直角度。左右眼各有自己的驅動值。換頭模時重測 `ORBITS`，並從實際網格核對眼球中心和虹膜方向。
+2. **逐對調整回應的時機。** 先安排眼神，讓脖子分擔部分轉動，再用新的頭部朝向重新解算雙眼。短髮女生和前輩要在笑完睜眼前抬起頭，馬尾女生則多看杯緣一拍。[攝影機](kanpai/blender/anime/casting/quest/motionlab/cheers_lens.py)繞著兩人之間的焦點小幅移動，留下看得到瞳孔的角度。保留原來的胸口、手腕和杯把位置，檢查相機移動後是否還看得到手。
+3. **把檢查從眼皮接縫擴到整片眼皮。** [在 Blender 逐格檢查](kanpai/blender/anime/casting/quest/motionlab/cheers_exchange_check.py)時，分別取出眼白、虹膜、角膜高光和外眼瞼表面。眼睛閉合得很好，眼球仍可能從外眼角或眉骨下方穿出。[新版臉型](kanpai/blender/anime/casting/quest/motionlab/cheers_exchange.py)讓眉骨順著眼球表面收進眼窩，後輩的眼白外緣也提早收回。嘴巴另查上排牙齒與從皮膚接到開口的 17 圈唇部網格。
+4. **從側面複查笑容和髮型。** 前輩側笑只露出一邊牙齒時，先調牙弓深度，再看咬字時嘴唇還能不能閉上。後輩大笑時兩邊眉頭錯開一格抬起。短髮女生耳後的輪廓要能順著下巴轉彎。[調整髮束](kanpai/blender/anime/casting/quest/motionlab/cheers_flow.py)時把外層髮絲和內側髮束一起移動，保留髮根和每根髮絲的識別值，再算一次碰撞。
+5. **在成片實際拍到的格數驗收。** [對照片](kanpai/blender/anime/casting/quest/motionlab/cheers_gaze.py)左欄是原始[角色設定稿](kanpai/blender/anime/atelier/references/heads.png)，中欄是圍桌初版，右欄是新版。兩段取同一格，人物各用固定的 400 × 400 像素裁切，保留點頭和眨眼。兩版有調整攝影機、頭髮和臉部造型，畫面差異包含這些因素。
+
+三段雙人近景合計 116 個睜眼的角色姿勢。用相同節奏指定視線目標，從同伴的臉移向杯緣，再回到同伴。每位角色先分別統計兩眼的角度偏差，再讓六位角色等權平均，從 13.10° 降到 1.47°。
+
+| 角色 | 近景睜眼格數 | 初版平均偏差 | 新版平均偏差 |
+| --- | ---: | ---: | ---: |
+| 後輩 | 24 | 17.55° | 1.18° |
+| 主角 | 23 | 12.85° | 1.82° |
+| 短髮女生 | 13 | 14.59° | 1.69° |
+| 前輩 | 7 | 13.58° | 1.30° |
+| 馬尾女生 | 26 | 9.52° | 1.49° |
+| 店長 | 23 | 10.52° | 1.32° |
+
+- 另從每人完整的 146 格取樣，包含切到其他人的時間。在碰杯前後 86 個睜眼看同伴的姿勢，平均偏差從 40.61° 降到 1.36°。六人各取靠杯的八格對準杯緣，從 4.37° 降到 0.99°。這裡從移動後的虹膜讀值，與圍桌初版只讀控制器的方法不同。
+- 兩次表演各檢查 3,504 次眼球表面與眼皮的關係。初版有 876 次眼白、9 次虹膜碰到外眼瞼網格。新版兩項都是零。每格每眼各算一次眼白與一次虹膜，交疊不一定在鏡頭中可見。新版另有 876 次牙齒與外唇檢查，未見相交。
+- 全段比對[握杯檢視器](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-review.zip)的手部資料，共 6,249,968 個頂點位置。換回杯把座標後最大差異為 0.00450 毫米。另取快門前、中、後共 438 個時刻，沒有測到兩人互相穿過或手臂穿入桌面。
+
+**袖口的黑圈怎麼修**
+
+第 41 格，後輩伸手時，襯衫袖口和前臂之間有一圈黑影。從[原版與新版的實測紀錄](kanpai/blender/anime/casting/quest/motionlab/cheers-shirts.json)找出離手腕最遠的區域。每邊沿袖口分成 17 區，[重新裁剪](kanpai/blender/anime/casting/quest/motionlab/cheers_tailoring.py)時保留開口斜度，讓靠手肘的一端少收些。把滾邊和內側反折一起改，前輩的錶殼比皮革錶帶更厚，試穿時先撞到錶帶，放大一圈後又碰到錶殼。最後只在錶面下方和兩側多留布，手腕內側依照原本的袖口調整。再套回同一套骨架和動作，重算衣料，分別檢查袖口外層、滾邊和反折內襯與皮膚、19 個手錶零件是否相交。
+
+三人的六個袖口各取 16 格，每格量 4 圈，每圈 68 個點。只看握杯側最靠近手掌的一圈，布面到手臂網格的最近距離中位數分別為後輩右手 10.0 → 7.3、主角右手 11.7 → 7.6、前輩左手 19.5 → 12.7 毫米。這是外層布面到皮膚的距離，包含布的厚度。
+
+這些角度只代表模型朝向指定目標的準確度。要評估表情是否自然，仍要看正常速度下誰先舉杯、誰在回應。碰撞檢查只覆蓋記錄中的網格和取樣時刻。玻璃杯身最接近時保留約 1.4 毫米的間隔，沒有模擬撞擊反彈或另加碰杯聲。握力與肌肉外形仍由杯重、動作和接觸位置估算。 [工作機重啟後如何繼續檢查和算圖](#長時間-cpu-算圖怎麼接著做)。若手部資料和場景對不上，可先[檢查手臂的頂點編號](#換場景後手真的離開杯把了嗎)。
 
 ## 從排排站到同桌碰杯
 

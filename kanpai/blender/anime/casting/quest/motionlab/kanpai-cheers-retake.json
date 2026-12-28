@@ -1,0 +1,23 @@
+{
+  "shot": "28d",
+  "frames": 146,
+  "fps": 12.5,
+  "dimensions": [
+    1280,
+    1440
+  ],
+  "duration": 11.68,
+  "source_frames": [
+    4271,
+    4417
+  ],
+  "audio": false,
+  "top": "4c00e0e236cf5cfee873137a422ead1df924486682f15054bf3853ba2cdcb538",
+  "bottom": "c4822b6c63f4fe09d1fbaf3e7bf1d92d5abd3f8a538f10b82d9bdb5129db5580",
+  "min_luma_psnr_db": [
+    44.43,
+    45.27
+  ],
+  "sha256": "dc40ccda2518309e6a6e7665702f1a87d4fccf1a522dff21b50bce74b035b6c6",
+  "bytes": 18322110
+}

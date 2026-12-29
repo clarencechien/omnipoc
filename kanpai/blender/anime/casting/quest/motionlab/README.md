@@ -83,6 +83,17 @@ blender_run stride_dress.py "$door"
 
 要重現調整襪口之前的五人間距，可以另外執行 `blender_run stride_neighbors.py "$door" "$door/neighbors.json"`。這一步沿用更新後的站位和步態。看 `narrow_phase` 可以知道多少組網格的外框相遇，需要進一步比對三角形。`checks` 包含外框就能排除的組合。
 
+### 重查離店的承重時機
+
+準備好上面的 `$door` 和 `$work/soles.npz` 後執行。只讀取 30a 最終的五份動作與鞋底網格，不必啟動 Blender。
+
+```bash
+python3 stride_rhythm.py "$door" "$work/soles.npz" > "$door/rhythm.json"
+cmp "$door/rhythm.json" stride-rhythm.json
+```
+
+[程式](stride_rhythm.py)先按[攝影紀錄](stride-30a.json)比對每人的姿勢雜湊、接觸和落腳格。鞋底取前後各 17% 的點，前端最低高度減後端最低高度，得到表內的 `toe_minus_heel_mm`。膝角 0° 代表伸直。從落腳到四格後找最大屈膝增量和骨盆最大下降量，未滿四格或支撐中斷就留空。`local_low_offset` 是落腳前三格到後四格中骨盆最低點相對落腳的格數。負數代表人先沉下去，鞋子才碰地。[逐步紀錄](stride-rhythm.json)與[判讀方式](../../../../../../guide.md#鞋底踩穩了走起來為什麼還像機器人)可分開核對。
+
 ### 用 CPU 拍走路鏡頭
 
 建議先用[側面](stride_side.py)檢查後腳抬跟和褲管，用[俯視](stride_overhead.py)檢查兩人擦身時的鞋面。兩個檢查鏡位都用正交投影。俯視只保留兩人的鞋與腳踝，兩側都用同一款診斷用襪口，橙色代表馬尾女生，藍綠色代表主角。地面每格十公分。這些顏色只用於判讀接觸。

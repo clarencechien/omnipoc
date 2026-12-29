@@ -11,6 +11,7 @@
 | 第一次替角色裝骨架 | [左手與 IK](#左手練習) · [從肩膀到手指](#真人抬手練習) · [換成自己的模型](#換成自己的模型) |
 | 用三視圖做自己的角色 | [Humanoit 建模與匯出](#用-humanoit-做自己的角色) · [接觸與穿模](#用-conceptual-smooth-rigging-檢查接觸) |
 | 讓走路換腳更自然 | [Gait Motion 的五種測法](#gait-motion-對走路有幫助嗎) · [從試演回到河堤正片](#從試演回到河堤正片) |
+| 查抬手時的肩膀 | [拆解居酒屋的四層變形](#舉杯時鼓起的是肩膀還是袖子) · [六人肩線對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-shoulder-six.jpg) |
 | 修握杯和手腕 | [轉動手掌看指節](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-review.zip) · [手掌與前臂受力](#從舉杯的重量修手指和前臂) · [檢查頂點對應](#換場景後手真的離開杯把了嗎) |
 | 學拍雙人戲 | [先定站位](#從排排站到同桌碰杯) · [再讓兩人對看](#讓六個人先看彼此再看杯緣) · [長時間算圖中斷後繼續](#長時間-cpu-算圖怎麼接著做) |
 | 找可重用的工具 | [動捕與控制器](#接上真人動捕) · [工具適用範圍](#哪些工具值得用) · [商用授權](#商用時要分開核對的授權) |
@@ -301,6 +302,20 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 **換了拍手動作要重新試衣。** 在第 27 鏡[新版全部 290 格](kanpai/blender/anime/casting/quest/motionlab/fit-applause.json)各做兩次布料模擬。逐格用完全相同的姿勢比較有無修袖山，右袖外側平均最大半徑從 53.36 降到 49.92 mm，左袖從 54.11 降到 50.40 mm。兩側每一格都有縮小，袖窿接縫未移位。這項量測檢查上臂輪廓，完整衣服仍須查內裡、腋下、手肘與桌面。
 
+### 舉杯時鼓起的是肩膀還是袖子
+
+[![男主角第 1 格和第 57 格的右肩，依序看人台、蒙皮、雙層布料與修形](kanpai/blender/anime/casting/quest/motionlab/kanpai-shoulder-28d.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-shoulder-28d.jpg)
+
+**先看下排第二欄。** 在[居酒屋第 28d 鏡](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-exchange-lyrics.mp4)的第 57 格，男主角右臂抬到最高。碰撞用人台的肩頭有一段緩坡。換上只受骨架帶動的西裝，肩頂和上臂之間已出現 V 形凹口，腋下鼓出一塊。模擬後凹口變淺，細皺卻變多。最後修形抹平小皺摺，仍看得出袖子像接上去的。
+
+在同一個側面視角，從肩關節上方到上臂中段，把輪廓兩端連成直線。男主角的肩線往下凹了多少？人台約 14 毫米，西裝蒙皮後約 40 毫米，布料模擬後約 30 毫米，最後修形後約 28 毫米。這是用來比較外形的投影距離，衣服有多厚、身體有沒有穿出來要另外量。
+
+[六人拆解圖](kanpai/blender/anime/casting/quest/motionlab/kanpai-shoulder-six.jpg)各取持杯側上臂相對胸口抬得最高的一格。後輩的西裝和男主角很像。前輩和店長要另外看袖根的圓弧。兩位女生的蓬袖與針織衫有自己的布量，不適合照西裝的幅度收窄。第一欄顯示原片隱藏的人台，其他三欄用顏色分開衣身和袖子，保留修形前後的表面，省略細分、布厚和裝飾。
+
+**為什麼抬手才出現？** [袖子接到衣身的第一圈](kanpai/blender/anime/casting/armscye.py)沿用[胸口與鎖骨的權重](kanpai/blender/anime/casting/actor.py)。往下才逐漸跟著上臂轉。手放低時兩邊方向相近，抬起時大部分轉角集中在這一小段布上。[這套骨架](kanpai/blender/anime/casting/bones.py)用[鎖骨和胸廓帶出肩帶動作](kanpai/blender/anime/casting/quest/motionlab/grip_motion.py)，沒有獨立的肩胛骨控制。骨頭的端點接得上，袖子依舊可能折成尖角。
+
+檢查時先固定杯把、手腕和鏡位，關掉布料看抬手過程，再開布料看哪裡被擠皺。若第二欄已經有凹口，先調整袖根的權重過渡，讓上臂抬到不同高度時各有合適的肩頭和腋下形狀。最後重算布料，回原機位檢查抬起和放下時是否跳動。[查看分層量測與重做方法](kanpai/blender/anime/casting/quest/motionlab/README.md#拆開舉杯時的肩線)。正片保留原來的舉杯動作。
+
 ### 布料換到正片裡差多少
 
 [看四組原尺寸對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-fabric.png) · [各格雜湊與亮度變化](kanpai/blender/anime/casting/quest/motionlab/kanpai-fabric.json) · [重拍方法](kanpai/blender/anime/casting/quest/motionlab/README.md#在正片裡比較材質)
@@ -390,6 +405,7 @@ blender -b --factory-startup --python-exit-code 1 -P "$lab/check_cast_measure.py
 **在《乾杯》實測**
 
 - **第 23 鏡提包**　[提把檢查程式](kanpai/blender/anime/casting/quest/motionlab/stride_grip.py)取第一格靠近握把中段的 4 個手部頂點。25 fps 影像每隔四分之一格取樣，從第 1 格到第 116 格共 461 次。沿把手方向最大位移 0.2113 毫米，徑向距離改變最多 0.6313 毫米。另在量測資料中加入一次 20 毫米偏移，量到 20.0729 毫米。[紀錄](kanpai/blender/anime/casting/quest/motionlab/stride-handle-23.json)只描述這四個位置。把手以半徑 12.1 毫米的直段作近似，結果無法證明所有手指的壓力或零穿模。
+- **第 28d 鏡舉杯**　握點穩定後，另架相機比較[人台和衣袖](#舉杯時鼓起的是肩膀還是袖子)。手不滑，袖根仍可能鼓起。
 - **第 30a 鏡離店**　單獨看每人鞋底都能踩穩。檢查兩人的[鞋面和鞋底網格](kanpai/blender/anime/casting/quest/motionlab/stride_shoes.py)後，主角與馬尾女生在[原版](kanpai/blender/anime/casting/quest/motionlab/stride-shoes-before.json)的第 35–37、48–49、59–61、71–72 格相交。只將馬尾女生整段平移，世界座標 X 減 10 公分、Y 減 12 公分。比對同樣的 86,400 組物件與影格，[修正後](kanpai/blender/anime/casting/quest/motionlab/stride-shoes-after.json)相交由 10 格降為 0 格。這是隊形修正的成果。換腳的時機另外由 [Gait Motion](#gait-motion-對走路有幫助嗎) 提供。
 - **換一個角度再看**　[俯拍](kanpai/blender/anime/casting/quest/motionlab/stride_overhead.py)保留同一套骨架、鞋子和時鐘，以橙色標馬尾女生，藍綠色標主角。地面格距 10 公分。[快門檢查](kanpai/blender/anime/casting/quest/motionlab/stride_clearance.py)在每格中央及前後 0.175 格量測，對應 126° 快門。不同角色的鞋底與鞋跟共 8,640 組投影，最小分隔下界約 38.06 毫米。鞋底投影可用來篩查，仍需分開查上層鞋面、衣服和手。
 

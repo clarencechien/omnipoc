@@ -1,0 +1,322 @@
+{
+  "shot": "28d",
+  "blender": "4.3.2",
+  "base_sha256": "df5e7260afb0d15bca4c4e6f9c3902552247f28ac5e8dce74ceda4992ac19857",
+  "probe_sha256": "7e264ef63be5a00c6ff7da3c1daa610edc3dced4572d17a1d89f1cd3511dec54",
+  "view_azimuth_deg": [
+    22,
+    29,
+    36
+  ],
+  "sample_frames": "1, then max arm elevation relative to chest-local down",
+  "projected_dip": "Max vertical drop below the endpoint chord, shoulder to half elbow reach",
+  "simulation": "Fitted two-layer solve, before lining relaxation and dense sleeve correction",
+  "cast": {
+    "Bob": {
+      "arm": ".R",
+      "frames": 146,
+      "peak_frame": 86,
+      "panel": "Lantern.R",
+      "lift_deg": [
+        13.37,
+        90.01
+      ],
+      "peak_pose_rise_mm": 11.03,
+      "peak_pose_advance_mm": 42.64,
+      "max_clavicle_arm_gap_mm": 0.0,
+      "top_warp_column": 90,
+      "top_warp_turn_deg": {
+        "bind": [
+          9.27,
+          12.72
+        ],
+        "simulation": [
+          14.65,
+          14.0
+        ],
+        "finish": [
+          2.12,
+          1.6
+        ]
+      },
+      "projected_dip_mm": {
+        "22": {
+          "span_mm": 99.56,
+          "form": 7.89,
+          "bind": 14.43,
+          "simulation": 7.33,
+          "finish": 5.56
+        },
+        "29": {
+          "span_mm": 100.23,
+          "form": 7.8,
+          "bind": 13.94,
+          "simulation": 5.67,
+          "finish": 5.43
+        },
+        "36": {
+          "span_mm": 99.42,
+          "form": 7.83,
+          "bind": 13.28,
+          "simulation": 4.39,
+          "finish": 5.31
+        }
+      }
+    },
+    "Senior": {
+      "arm": ".L",
+      "frames": 146,
+      "peak_frame": 98,
+      "panel": "Set sleeve.L",
+      "lift_deg": [
+        26.5,
+        88.75
+      ],
+      "peak_pose_rise_mm": 18.26,
+      "peak_pose_advance_mm": 61.16,
+      "max_clavicle_arm_gap_mm": 0.0,
+      "top_warp_column": 51,
+      "top_warp_turn_deg": {
+        "bind": [
+          5.06,
+          23.42
+        ],
+        "simulation": [
+          17.81,
+          67.93
+        ],
+        "finish": [
+          1.61,
+          4.48
+        ]
+      },
+      "projected_dip_mm": {
+        "22": {
+          "span_mm": 104.17,
+          "form": 4.35,
+          "bind": 7.16,
+          "simulation": 2.83,
+          "finish": 8.33
+        },
+        "29": {
+          "span_mm": 104.19,
+          "form": 3.53,
+          "bind": 14.45,
+          "simulation": 5.68,
+          "finish": 16.76
+        },
+        "36": {
+          "span_mm": 102.67,
+          "form": 2.82,
+          "bind": 20.78,
+          "simulation": 17.14,
+          "finish": 24.18
+        }
+      }
+    },
+    "Junior": {
+      "arm": ".R",
+      "frames": 146,
+      "peak_frame": 56,
+      "panel": "Set sleeve.R",
+      "lift_deg": [
+        11.44,
+        97.17
+      ],
+      "peak_pose_rise_mm": 8.66,
+      "peak_pose_advance_mm": 45.26,
+      "max_clavicle_arm_gap_mm": 0.0,
+      "top_warp_column": 51,
+      "top_warp_turn_deg": {
+        "bind": [
+          7.72,
+          21.81
+        ],
+        "simulation": [
+          9.39,
+          50.59
+        ],
+        "finish": [
+          3.69,
+          4.46
+        ]
+      },
+      "projected_dip_mm": {
+        "22": {
+          "span_mm": 111.74,
+          "form": 10.9,
+          "bind": 37.59,
+          "simulation": 27.99,
+          "finish": 24.94
+        },
+        "29": {
+          "span_mm": 112.75,
+          "form": 10.73,
+          "bind": 41.99,
+          "simulation": 27.72,
+          "finish": 24.51
+        },
+        "36": {
+          "span_mm": 112.08,
+          "form": 10.55,
+          "bind": 41.64,
+          "simulation": 26.79,
+          "finish": 23.49
+        }
+      }
+    },
+    "Lead": {
+      "arm": ".R",
+      "frames": 146,
+      "peak_frame": 57,
+      "panel": "Set sleeve.R",
+      "lift_deg": [
+        13.75,
+        102.05
+      ],
+      "peak_pose_rise_mm": 10.04,
+      "peak_pose_advance_mm": 51.63,
+      "max_clavicle_arm_gap_mm": 0.0,
+      "top_warp_column": 51,
+      "top_warp_turn_deg": {
+        "bind": [
+          8.71,
+          30.9
+        ],
+        "simulation": [
+          10.38,
+          60.67
+        ],
+        "finish": [
+          1.97,
+          4.96
+        ]
+      },
+      "projected_dip_mm": {
+        "22": {
+          "span_mm": 112.31,
+          "form": 14.71,
+          "bind": 37.38,
+          "simulation": 29.5,
+          "finish": 28.96
+        },
+        "29": {
+          "span_mm": 112.67,
+          "form": 13.59,
+          "bind": 39.57,
+          "simulation": 29.61,
+          "finish": 28.08
+        },
+        "36": {
+          "span_mm": 111.35,
+          "form": 13.17,
+          "bind": 41.32,
+          "simulation": 29.1,
+          "finish": 26.85
+        }
+      }
+    },
+    "Pony": {
+      "arm": ".L",
+      "frames": 146,
+      "peak_frame": 56,
+      "panel": "Bunched sleeve.L",
+      "lift_deg": [
+        14.12,
+        97.49
+      ],
+      "peak_pose_rise_mm": 7.39,
+      "peak_pose_advance_mm": 44.41,
+      "max_clavicle_arm_gap_mm": 0.0,
+      "top_warp_column": 120,
+      "top_warp_turn_deg": {
+        "bind": [
+          7.69,
+          10.27
+        ],
+        "simulation": [
+          7.66,
+          52.63
+        ],
+        "finish": [
+          2.83,
+          3.86
+        ]
+      },
+      "projected_dip_mm": {
+        "22": {
+          "span_mm": 94.77,
+          "form": 10.58,
+          "bind": 21.89,
+          "simulation": 14.79,
+          "finish": 12.23
+        },
+        "29": {
+          "span_mm": 95.24,
+          "form": 10.31,
+          "bind": 20.16,
+          "simulation": 13.22,
+          "finish": 10.31
+        },
+        "36": {
+          "span_mm": 94.29,
+          "form": 10.13,
+          "bind": 19.82,
+          "simulation": 11.76,
+          "finish": 8.29
+        }
+      }
+    },
+    "Host": {
+      "arm": ".L",
+      "frames": 146,
+      "peak_frame": 101,
+      "panel": "Indigo sleeve.L",
+      "lift_deg": [
+        25.62,
+        88.13
+      ],
+      "peak_pose_rise_mm": 16.52,
+      "peak_pose_advance_mm": 59.77,
+      "max_clavicle_arm_gap_mm": 0.0,
+      "top_warp_column": 54,
+      "top_warp_turn_deg": {
+        "bind": [
+          15.93,
+          19.34
+        ],
+        "simulation": [
+          39.49,
+          68.78
+        ],
+        "finish": [
+          5.25,
+          5.65
+        ]
+      },
+      "projected_dip_mm": {
+        "22": {
+          "span_mm": 121.12,
+          "form": 1.18,
+          "bind": 33.62,
+          "simulation": 26.15,
+          "finish": 24.71
+        },
+        "29": {
+          "span_mm": 122.51,
+          "form": 1.06,
+          "bind": 30.5,
+          "simulation": 24.57,
+          "finish": 24.46
+        },
+        "36": {
+          "span_mm": 122.09,
+          "form": 0.93,
+          "bind": 26.09,
+          "simulation": 21.92,
+          "finish": 23.98
+        }
+      }
+    }
+  }
+}

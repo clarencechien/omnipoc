@@ -1,0 +1,60 @@
+{
+  "shot": "23",
+  "frames": 116,
+  "source_frames": [
+    3051,
+    3167
+  ],
+  "fps": 25,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "renderer": "CYCLES",
+  "device": "CPU",
+  "samples": 64,
+  "shutter": 126,
+  "audio": "excerpt, 25 ms fade in and 160 ms fade out",
+  "soundtrack": "SHA256=c436bbb2073e372f1ca6cb68a35684ed38492054d3ca12b9772aa104b77103aa",
+  "source_sha256": "a7597f2e4a59fac7535a6cf131f87b31e937a74d26e5c223e3a2fee1bf7771c2",
+  "settings_sha256": "8e6592323a175ad1031a8649cd7aaae260e7a6280213e9b3521b6bfb81166e58",
+  "lyrics": [
+    "ja",
+    "zh-Hant"
+  ],
+  "windows": [
+    [
+      5,
+      54
+    ],
+    [
+      60,
+      105
+    ]
+  ],
+  "pixel_checks": {
+    "cue_frames": 6,
+    "gap_frames": 4,
+    "checked": [
+      "first",
+      "middle",
+      "last",
+      "adjacent pauses"
+    ],
+    "worst_mean_absolute_luma_error_in_pauses": 0.713,
+    "worst_mean_luma_error_over_contrast": {
+      "JP": 0.00763,
+      "TC": 0.00898
+    },
+    "all_frames": 116,
+    "captioned_frames": 94,
+    "max_error_by_line": [
+      0.00763,
+      0.00936
+    ]
+  },
+  "lyric_x": 944,
+  "ass_sha256": "e3de60348046b6de432b2ea4c3b4d26e71172d87d27272e6862a993a941a0fe7",
+  "sha256": "b19908fc54aa013ec36f3bff2dd6a04bd52673c1ef53788ef1cd4de6d25d599c",
+  "bytes": 6045087
+}

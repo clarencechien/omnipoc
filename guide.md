@@ -10,7 +10,7 @@
 | --- | --- |
 | 第一次替角色裝骨架 | [左手與 IK](#左手練習) · [從肩膀到手指](#真人抬手練習) · [換成自己的模型](#換成自己的模型) |
 | 用三視圖做自己的角色 | [Humanoit 建模與匯出](#用-humanoit-做自己的角色) · [接觸與穿模](#用-conceptual-smooth-rigging-檢查接觸) |
-| 讓走路換腳更自然 | [Gait Motion 的五種測法](#gait-motion-對走路有幫助嗎) · [第 23 鏡步態試驗](kanpai/blender/anime/casting/quest/motionlab/kanpai-gait-23.mp4)，這項試驗尚未換進 MV |
+| 讓走路換腳更自然 | [Gait Motion 的五種測法](#gait-motion-對走路有幫助嗎) · [從試演回到河堤正片](#從試演回到河堤正片) |
 | 修握杯和手腕 | [轉動手掌看指節](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-review.zip) · [手掌與前臂受力](#從舉杯的重量修手指和前臂) · [檢查頂點對應](#換場景後手真的離開杯把了嗎) |
 | 學拍雙人戲 | [先定站位](#從排排站到同桌碰杯) · [再讓兩人對看](#讓六個人先看彼此再看杯緣) · [長時間算圖中斷後繼續](#長時間-cpu-算圖怎麼接著做) |
 | 找可重用的工具 | [動捕與控制器](#接上真人動捕) · [工具適用範圍](#哪些工具值得用) · [商用授權](#商用時要分開核對的授權) |
@@ -427,7 +427,7 @@ blender -b --factory-startup --python-exit-code 1 -P "$lab/check_cast_measure.py
 
 [看三種步態的 9.6 秒對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-gait-23.mp4) · [下載逐格檢視器](kanpai/blender/anime/casting/quest/motionlab/kanpai-gait-23.html) · [五組量測](kanpai/blender/anime/casting/quest/motionlab/gait-23.json) · [重做方法](kanpai/blender/anime/casting/quest/motionlab/README.md#第-23-鏡的接步測試)
 
-**在河岸提包這鏡，只借換腳的時機最實用。** 先看第 31 格。左欄是原有分層試演，右腳已經著地，左腳剛離地。右欄讓後腳的前掌多留一格，腳跟繼續升起，再把重量交給前腳。這個小變化出現在第 11、21、31、40、50、60 格，保留原本的上身、手腕和提包。右欄用原有的腿部 IK 重新解膝蓋，腳踝位置最多改變 18.9 毫米。這段骨架試驗沒有替換 MV，也還沒重算褲管。
+**在河岸提包這鏡，只借換腳的時機最實用。** 先看第 31 格。左欄是原有分層試演，右腳已經著地，左腳剛離地。右欄讓後腳的前掌多留一格，腳跟繼續升起，再把重量交給前腳。這個小變化出現在第 11、21、31、40、50、60 格，保留原本的上身、手腕和提包。右欄用原有的腿部 IK 重新解膝蓋，腳踝位置最多改變 18.9 毫米。這裡的數字屬於骨架試演。重算衣物後的效果見[河堤正片](#從試演回到河堤正片)。
 
 [na-bey/gait-motion](https://github.com/na-bey/gait-motion/tree/2f1475b6e930bafd5151a8ceb9dda7fef9072965) 用手編的角度、兩段式腿部 IK 和 27 關節骨架，產生原地行走、小跑和切換兩者的 BVH。只需 Python 標準庫，沒有動捕資料或訓練步驟。範例每秒 30 格，走路一個週期 32 格，每分鐘 112.5 步。第 23 鏡的主角快得多，分層版前 60 格換了六次支撐腳，約每分鐘 152.5 步。這裡用同一段 3.18 公尺的路線、同一雙皮鞋和同一副含 51 根骨骼的骨架來比較。
 
@@ -449,6 +449,23 @@ blender -b --factory-startup --python-exit-code 1 -P "$lab/check_cast_measure.py
 2. 先試一個換腳位置。讓前腳著地時後腳的前掌暫時留在地面，允許後腳跟抬起。用角色自己的腿長和鞋底，透過 [IK 解算膝蓋](kanpai/blender/anime/casting/quest/motionlab/plant.py)。
 3. 對照[只借換腳時機的作法](kanpai/blender/anime/casting/quest/motionlab/gait_trial.py)。先看接地點會不會飄，再從側面看小腿會不會突然加速。這次用的 2.65° 抬跟修正只適合主角這雙鞋。其他人要另量鞋跟、鞋底與腿長。
 4. 前後多留幾格檢查接縫。通過骨架檢查後，重新模擬褲管，再用實際鏡位檢查鞋面、提包和衣服的接觸。[授權核對](#商用時要分開核對的授權)也要包含帶入的動作素材。
+
+### 從試演回到河堤正片
+
+[第 23 鏡雙語版 · 4.64 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-river-lyrics.mp4) · [無字幕版](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-river.mp4) · [量測和逐格紀錄](kanpai/blender/anime/casting/quest/motionlab/stride-23.json) · [CPU 重拍方法](kanpai/blender/anime/casting/quest/motionlab/README.md#用-cpu-拍走路鏡頭)
+
+**先看前 2.4 秒。** 主角一邊提包一邊走，換腳時後腳前掌還留在地上。這次用[正片的混合版動作](kanpai/blender/anime/casting/quest/motionlab/stride_take.py)重做了六次換腳。讓上面試演的時機回到這套骨架，重解膝蓋，保持原有上身、手腕和提包動作。第 65 格起全部關節回到原來的表演。試演的量測和實際拍攝資料要分開讀。
+
+| 前 60 格，沿用正片表演 | 原版 | 新版 |
+| --- | ---: | ---: |
+| 雙腳同時支撐的格數 | 0 | 6 |
+| 小腿單格轉角峰值 | 9.34° | 9.34° |
+| 鞋底超出畫面的格數 | 12 | 0 |
+| 鞋底與畫面下緣最小間距 | 超出 74.03 像素 | 留有 46.5 像素 |
+
+**步子調好，還得讓觀眾看得見。** 原鏡頭從第 49 格開始裁掉鞋底。把[推近時間](kanpai/blender/anime/casting/quest/motionlab/stride_camera.py)延到第六步之後，再把兩句歌詞移到畫面右下方。逐格檢查 116 格，兩種語言共用 94 格，換句時保留原曲的停頓。全段支撐腳相鄰格的水平位移最大約 0.011 毫米。這是從鞋底幾何算出的結果，實際觀看還要看重心、步幅和提包擺動。
+
+**重算會入鏡的部分。** 這次在第一輪算圖途中用[側拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-side.mp4)發現襪子穿過褲管。先讓第一輪完整算完，再以修好的襪口重拍前 83 個完整畫面。其餘 33 格已推近，連腳踝周圍預留的範圍都在畫面下方至少 75.72 像素，直接使用這輪走路的原生近景。從零開始可用 `--tail-only` 跳過原版前 83 格。
 
 ### 走路的改善來自哪裡
 

@@ -1,0 +1,3007 @@
+{
+  "production": {
+    "settings": {
+      "shot": "23",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "width": 1280,
+      "height": 720,
+      "fps": 25,
+      "frames": 116,
+      "samples": 64,
+      "shutter": 126,
+      "passes": 9,
+      "blender": "4.3.2",
+      "checks": {
+        "stride.json": "bb955a484ad42f7020e41d7352db8040d90f82ed86295e07b97d6f3502fc90c2",
+        "case.json": "87233a1155ca13e64898397f97de506c897ea288ce6e9fcf7887d67f0df319e8",
+        "check-23.json": "06dc4a37215c18739fa1f802aabfbef06ce9b9c995e07ae0461aeffb4a52233a",
+        "swing/23-Lead.json": "8f4610a045bfb53d10487aecc04feb2ced99b52ca075d7b6e5db6c233287a8bd"
+      },
+      "sources": {
+        "quest/motionlab/stride_take.py": "3b75e98203c45800d1b046ea9ff8f47505219a53d0cbd5b033b4b1f5bcac0ff3",
+        "quest/motionlab/stride_camera.py": "d2fbc266f5bd3dd4ad53630c4966593960257490acb44b79cbdd679a744d1578",
+        "quest/motionlab/stride_stage.py": "5ddfb68724bfec031cde1ad518d1a1c6e85d7514bc5f942e440fccddbf14bb52",
+        "quest/motionlab/gait_trial.py": "18dcfe96bc652cb733cae8be1ebf788efe4809b1813f425c82eec7c15829a855",
+        "quest/motionlab/plant.py": "89c223463ef70429ac05b87edf4d66a10c9e5b6ff0566578740a5c8230f74a06",
+        "quest/motionlab/apply_take.py": "a61849c53799d06fab9fc0619e7e089c7eba0e3f31441213370545a13e34ef5d",
+        "quest/motionlab/tailoring.py": "51c1b74f52a8525a0effa976df7c10e7303a5663d2899cbdca019e40fc4933aa",
+        "quest/motionlab/textiles.py": "11c010fca20ff317cf217354fad510eaa915df6b90a371a0f2025dace5885616",
+        "quest/motionlab/motion_guide.py": "448f05c655f71b64786f9d82044fe6ac5c6c93dc3f3208fc518e7b06b2558d31",
+        "quest/motionlab/applause.py": "d9cfb1321ef072524b6894dbcf06ea714df4b1db2965c944839b6e3da0e36b6e",
+        "quest/commute.py": "36b20bd9d24ea9caad4b8155d8f81e12a6b8b67941c05a76ec9d1f949891de3d",
+        "quest/line.py": "02608bc3f7102b42504cec5876412b53d590ca60abaf470efce615bf2d1de5f9",
+        "quest/players.py": "d20f94f715471a3ccae7625c463a32a8706bd1b7023c5ae015d2a9a0565dfdbb",
+        "quest/stage.py": "408495e01b7023f3170b5bb09ac1975d23254b69048961813939c1ee55bb73c2",
+        "quest/shoot.py": "1380ab3439f89f0940669e0890916b8d50093324394772535a4e21c92ee93465",
+        "quest/score.py": "201827aa8184f7aa1b687ae576bbfd7af6b53482b5dcc6fda9e6eb08023d78dc",
+        "quest/gait.py": "ce2b1a86218f984dcacaec98c222313c2c21409437729edecfeb115638b391fe",
+        "quest/vowels.py": "dc42f456d1d15ec1ebe0d1e0ba628da41a9e4ab8fea0ededb3c2beb2c08c46de",
+        "actor.py": "e3bcba8748117ed020c33211a2bf34c3f250849fb8dbd2e78589a64a74d97603",
+        "drape.py": "07519319f615c1581a3a95709b8cbddf11a4a0a60b6f1ea51307ec4011eed022",
+        "performer.py": "db9608cbc53d2531fecc8eeda6de0a1858566ca9ac2d56c1fccf45ac2cfa1acb",
+        "deform.py": "f6a1e46cea2a10984c72c3889a810a6e8db8fb871880d9e4fd709e02f4ef923e",
+        "studio.py": "ceb0a100da6b282a84824cda2bdf2c61460d7b6e58365c52709b9c191f50d032",
+        "shutter.py": "038accfa1c841d69b83bf83fcc6258a566441f6d53a98b3b169956d10e6b8a6f",
+        "groom3.py": "07d283a111a6cba31fd6e880135784f50378960148b1ebaf78c40d93aa193a09",
+        "wisp.py": "c6ba6c4c50a7067482e515d535ddcaf2e37382c891c8fa0ab075f3fa4acabb07",
+        "light.py": "793146f551c35bf6f4a85c15fdb744a3aa21c7b96e103ed9fcbd0ea13de91a8d",
+        "recover.py": "1c609fa0fb0742a8daf550befbb698c0a71e9d5b95f6a87dbdc3840db56af785",
+        "joints.py": "ad52b673976512b75f1452bfb09c9b22c7236352a3c2b7c55ad5b511cb62ef1c",
+        "shapes.py": "0de5fcd44c87c1e25baca614623209a2b00c6d67598ea7c0bd42ac3cb2207cfd",
+        "location.py": "6523a2559d4eeb5533ef19986c0f96872510f290651734e47b8f2813e2ea9ece",
+        "river.py": "f4d63b528187bef58e7d9190e612ae0ada22a1832d2e54777e1f9bc9386a668f",
+        "cloth.cpp": "16f1805224567e2a8a4ce970f416fa6b8364f07077c13803de6ff8fd6a7bf12b",
+        "strand.cpp": "3f2f8dce5054547442dfe2a462bab64c1d8a8bc902e1fc300be1956d888f2dd9"
+      },
+      "textiles": {
+        "Fabric_Cotton_White_diffuse.jpg": "f70cb4a86a4e4c835c2ef92387b85e816f0df4da8ec9cbc7b6d8b04f5dfb04ff",
+        "Fabric_Cotton_White_glossy_roughness.jpg": "1832b6996083bd57b2237cc3f78df9afac1bbe953bfd13c4989b831c339427d8",
+        "Fabric_Cotton_White_glossy_weight.jpg": "434b2a2f9886f251a86fe6c659a524858667945b5213fbc74c724848d0c2d860",
+        "Fabric_Cotton_White_normal.jpg": "ecc2898bcda156b8884003216e6497fc9e9c8287f90ce4955b7621a691cad94c",
+        "Fabric_Oxford_diffuse.jpg": "dcf42cb003095a8b33db40821306a513540310c85cb75e5fad335c7c3eeb5b4c",
+        "Fabric_Oxford_glossy_roughness.jpg": "455d5d6373141a538e2ba39ec369073335f9c40065bdc1d37ea5ba39e3c982e3",
+        "Fabric_Oxford_normal.jpg": "6abdfef232ba5ea2fab09a20662ac567ccee7430da3e3a242bf382de116ac950",
+        "Fabric_Wool_Fuzzy_diffuse.jpg": "1f0bc62db2d98809dbf8e3ceae48a7e8d4ea36e31a8f5ee5a7c81b2938c49f02",
+        "Fabric_Wool_Fuzzy_glossy_roughness.jpg": "c3d9a369e44f9b2ad084e6fce76e0afc8352e94be400982f9a1db9ed7359e3f6",
+        "Fabric_Wool_Fuzzy_normal.jpg": "fcd02216d496ea42a34248624858a6650fcbc261ef691b679e812a1f6c8695d8"
+      },
+      "sock_fit": "691333c5d5197914e520ee57af160f1a5b7be1021098559c9c86e24ccc51d66a"
+    },
+    "checks": {
+      "motion": {
+        "framing": {
+          "before": {
+            "frames": 60,
+            "cropped": [
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60
+            ],
+            "rightmost_px": 676.66,
+            "bottom_margin_px": -74.03
+          },
+          "after": {
+            "frames": 60,
+            "cropped": [],
+            "rightmost_px": 613.57,
+            "bottom_margin_px": 46.5
+          }
+        },
+        "shot": "23",
+        "actor": "Lead",
+        "frames": 116,
+        "fps": 25,
+        "motion_window": [
+          1,
+          60
+        ],
+        "upstream": "https://github.com/na-bey/gait-motion/tree/2f1475b6e930bafd5151a8ceb9dda7fef9072965",
+        "transfer": "double support timing only",
+        "examples": {
+          "walk.bvh": "87e9560a3dbf3f90e3ea08f0060906e013863e5c1458ae807862e39aa369c76f",
+          "walk.csv": "d12cbea8812f082e4ea1363530aa50f8c1d8b20d6f7df37d46efd2ea8a52e5fb",
+          "mix.csv": "f8309a73ab263e4c64c6c15ca07af2b0d76809de0715b2562881b379ae45d233"
+        },
+        "source": "9a151e7bdc272e2b3a9094f5966c43f8eee8dfa01bfa92e5ab70fd7dd8d73bd4",
+        "pose": "1a8798c93ec905e94b6565695d6f4a877a06038facecfe7cd07bf343e56c6c1c",
+        "archive_sha256": "cb14bcb9373b0191fb89ed0c8b539cfe95458363748d7f93e883f259acee6762",
+        "before": {
+          "contacts": 60,
+          "double": 0,
+          "flight": 0,
+          "pairs": 53,
+          "sole_shift_mm": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "shin_deg_per_frame_peak": 9.34,
+          "shin_accel_p95": 4.265,
+          "max_ankle_shift_mm": 0.0,
+          "max_knee_shift_mm": 0.0,
+          "shared_frames": [],
+          "knee_deg_range": [
+            15.383,
+            41.103
+          ],
+          "drop_mm": 0.0,
+          "clearance_min_mm": 0.75,
+          "hip_span_mm": 47.79
+        },
+        "after": {
+          "contacts": 66,
+          "double": 6,
+          "flight": 0,
+          "pairs": 59,
+          "sole_shift_mm": {
+            "median": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "shin_deg_per_frame_peak": 9.34,
+          "shin_accel_p95": 4.265,
+          "max_ankle_shift_mm": 17.87,
+          "max_knee_shift_mm": 18.96,
+          "shared_frames": [
+            11,
+            21,
+            31,
+            40,
+            50,
+            60
+          ],
+          "knee_deg_range": [
+            15.383,
+            41.1
+          ],
+          "drop_mm": 0.0,
+          "clearance_min_mm": 0.75,
+          "hip_span_mm": 47.79
+        },
+        "unchanged_from": 65,
+        "max_upper_joint_change_mm": 0.0,
+        "landing_clearances_mm": [
+          [
+            0.75,
+            0.75
+          ],
+          [
+            0.75,
+            0.75
+          ],
+          [
+            0.75,
+            0.75
+          ],
+          [
+            0.75,
+            0.75
+          ],
+          [
+            0.75,
+            0.75
+          ],
+          [
+            0.75,
+            0.75
+          ]
+        ]
+      },
+      "case": {
+        "frames": 116,
+        "pairs": 12876,
+        "case": [
+          "Briefcase | Binding",
+          "Briefcase | Brass | brushed",
+          "Briefcase | Full grain cowhide",
+          "Briefcase | Worn edge"
+        ],
+        "surfaces": [
+          "Arm.L",
+          "Arm.R",
+          "Shirt front.R",
+          "Shirt front.L",
+          "Placket",
+          "Jacket collar",
+          "Collar stand",
+          "Turn down collar.R",
+          "Turn down collar.L",
+          "Coat forepart.R",
+          "Rolled lapel.R",
+          "Pocket flap.R",
+          "Set sleeve.R",
+          "Sleeve hem.R",
+          "Barrel cuff.R",
+          "Shirt sleeve lining.R",
+          "Coat forepart.L",
+          "Rolled lapel.L",
+          "Pocket flap.L",
+          "Breast welt",
+          "Puff",
+          "Set sleeve.L",
+          "Sleeve hem.L",
+          "Barrel cuff.L",
+          "Shirt sleeve lining.L",
+          "Trousers",
+          "Leather belt",
+          "Keeper"
+        ],
+        "excluded": "Arm.R against Full grain leather, includes grip",
+        "intersections": []
+      },
+      "shoes": {
+        "frames": 116,
+        "minimum_clearance_mm": 0.75,
+        "peak_lower_shoe_gap_mm": 0.75,
+        "frames_with_both_shoes_above_3mm": 0,
+        "adjacent_planted_samples": 146,
+        "planted_motion_p95_mm": 0.0,
+        "peak_planted_motion_mm": 0.011
+      },
+      "arms": {
+        "shot": "23",
+        "actor": "Lead",
+        "take": "1a8798c93ec905e94b6565695d6f4a877a06038facecfe7cd07bf343e56c6c1c",
+        "frames": 116,
+        "surfaces": [
+          "Arm.L",
+          "Arm.R",
+          "Barrel cuff.L",
+          "Barrel cuff.R",
+          "Coat forepart.L",
+          "Coat forepart.R",
+          "Leather belt",
+          "Pocket flap.L",
+          "Pocket flap.R",
+          "Rolled lapel.L",
+          "Rolled lapel.R",
+          "Set sleeve.L",
+          "Set sleeve.R",
+          "Shirt front.L",
+          "Shirt front.R",
+          "Shirt sleeve lining.L",
+          "Shirt sleeve lining.R",
+          "Sleeve hem.L",
+          "Sleeve hem.R",
+          "Trousers"
+        ],
+        "checks": 4524,
+        "hits": {},
+        "left_hand_to_coat_vertex_sample_mm": {}
+      }
+    },
+    "cloth": {
+      "frames": 116,
+      "patterns": 16,
+      "layers": 2,
+      "particles_per_layer": 6468,
+      "links_per_layer": 34974,
+      "darts": 416,
+      "capsules": 15,
+      "substeps": 3,
+      "iterations": 4,
+      "max_seam_mm": 0.0,
+      "layer_mm": [
+        3.0066,
+        3.0067,
+        4.1879,
+        14.5606
+      ],
+      "outer_motion_mm": [
+        2.623,
+        6.5,
+        18.4
+      ],
+      "pulse_mm": 1.971,
+      "contacts": {
+        "point": 49103,
+        "capsule": 496190,
+        "interlining": 2632101
+      }
+    },
+    "sock_fit": {
+      "original_settings": {
+        "shot": "23",
+        "engine": "CYCLES",
+        "device": "CPU",
+        "width": 1280,
+        "height": 720,
+        "fps": 25,
+        "frames": 116,
+        "samples": 64,
+        "shutter": 126,
+        "passes": 9,
+        "blender": "4.3.2",
+        "checks": {
+          "stride.json": "bb955a484ad42f7020e41d7352db8040d90f82ed86295e07b97d6f3502fc90c2",
+          "case.json": "87233a1155ca13e64898397f97de506c897ea288ce6e9fcf7887d67f0df319e8",
+          "check-23.json": "06dc4a37215c18739fa1f802aabfbef06ce9b9c995e07ae0461aeffb4a52233a",
+          "swing/23-Lead.json": "8f4610a045bfb53d10487aecc04feb2ced99b52ca075d7b6e5db6c233287a8bd"
+        },
+        "sources": {
+          "quest/motionlab/stride_take.py": "3b75e98203c45800d1b046ea9ff8f47505219a53d0cbd5b033b4b1f5bcac0ff3",
+          "quest/motionlab/stride_camera.py": "d2fbc266f5bd3dd4ad53630c4966593960257490acb44b79cbdd679a744d1578",
+          "quest/motionlab/stride_stage.py": "5ddfb68724bfec031cde1ad518d1a1c6e85d7514bc5f942e440fccddbf14bb52",
+          "quest/motionlab/gait_trial.py": "18dcfe96bc652cb733cae8be1ebf788efe4809b1813f425c82eec7c15829a855",
+          "quest/motionlab/plant.py": "89c223463ef70429ac05b87edf4d66a10c9e5b6ff0566578740a5c8230f74a06",
+          "quest/motionlab/apply_take.py": "a61849c53799d06fab9fc0619e7e089c7eba0e3f31441213370545a13e34ef5d",
+          "quest/motionlab/tailoring.py": "51c1b74f52a8525a0effa976df7c10e7303a5663d2899cbdca019e40fc4933aa",
+          "quest/motionlab/textiles.py": "11c010fca20ff317cf217354fad510eaa915df6b90a371a0f2025dace5885616",
+          "quest/motionlab/motion_guide.py": "448f05c655f71b64786f9d82044fe6ac5c6c93dc3f3208fc518e7b06b2558d31",
+          "quest/motionlab/applause.py": "d9cfb1321ef072524b6894dbcf06ea714df4b1db2965c944839b6e3da0e36b6e",
+          "quest/commute.py": "36b20bd9d24ea9caad4b8155d8f81e12a6b8b67941c05a76ec9d1f949891de3d",
+          "quest/line.py": "02608bc3f7102b42504cec5876412b53d590ca60abaf470efce615bf2d1de5f9",
+          "quest/players.py": "d20f94f715471a3ccae7625c463a32a8706bd1b7023c5ae015d2a9a0565dfdbb",
+          "quest/stage.py": "408495e01b7023f3170b5bb09ac1975d23254b69048961813939c1ee55bb73c2",
+          "quest/shoot.py": "1380ab3439f89f0940669e0890916b8d50093324394772535a4e21c92ee93465",
+          "quest/score.py": "201827aa8184f7aa1b687ae576bbfd7af6b53482b5dcc6fda9e6eb08023d78dc",
+          "quest/gait.py": "ce2b1a86218f984dcacaec98c222313c2c21409437729edecfeb115638b391fe",
+          "quest/vowels.py": "dc42f456d1d15ec1ebe0d1e0ba628da41a9e4ab8fea0ededb3c2beb2c08c46de",
+          "actor.py": "e3bcba8748117ed020c33211a2bf34c3f250849fb8dbd2e78589a64a74d97603",
+          "drape.py": "07519319f615c1581a3a95709b8cbddf11a4a0a60b6f1ea51307ec4011eed022",
+          "performer.py": "db9608cbc53d2531fecc8eeda6de0a1858566ca9ac2d56c1fccf45ac2cfa1acb",
+          "deform.py": "f6a1e46cea2a10984c72c3889a810a6e8db8fb871880d9e4fd709e02f4ef923e",
+          "studio.py": "ceb0a100da6b282a84824cda2bdf2c61460d7b6e58365c52709b9c191f50d032",
+          "shutter.py": "038accfa1c841d69b83bf83fcc6258a566441f6d53a98b3b169956d10e6b8a6f",
+          "groom3.py": "07d283a111a6cba31fd6e880135784f50378960148b1ebaf78c40d93aa193a09",
+          "wisp.py": "c6ba6c4c50a7067482e515d535ddcaf2e37382c891c8fa0ab075f3fa4acabb07",
+          "light.py": "793146f551c35bf6f4a85c15fdb744a3aa21c7b96e103ed9fcbd0ea13de91a8d",
+          "recover.py": "1c609fa0fb0742a8daf550befbb698c0a71e9d5b95f6a87dbdc3840db56af785",
+          "joints.py": "ad52b673976512b75f1452bfb09c9b22c7236352a3c2b7c55ad5b511cb62ef1c",
+          "shapes.py": "0de5fcd44c87c1e25baca614623209a2b00c6d67598ea7c0bd42ac3cb2207cfd",
+          "location.py": "6523a2559d4eeb5533ef19986c0f96872510f290651734e47b8f2813e2ea9ece",
+          "river.py": "f4d63b528187bef58e7d9190e612ae0ada22a1832d2e54777e1f9bc9386a668f",
+          "cloth.cpp": "16f1805224567e2a8a4ce970f416fa6b8364f07077c13803de6ff8fd6a7bf12b",
+          "strand.cpp": "3f2f8dce5054547442dfe2a462bab64c1d8a8bc902e1fc300be1956d888f2dd9"
+        },
+        "textiles": {
+          "Fabric_Cotton_White_diffuse.jpg": "f70cb4a86a4e4c835c2ef92387b85e816f0df4da8ec9cbc7b6d8b04f5dfb04ff",
+          "Fabric_Cotton_White_glossy_roughness.jpg": "1832b6996083bd57b2237cc3f78df9afac1bbe953bfd13c4989b831c339427d8",
+          "Fabric_Cotton_White_glossy_weight.jpg": "434b2a2f9886f251a86fe6c659a524858667945b5213fbc74c724848d0c2d860",
+          "Fabric_Cotton_White_normal.jpg": "ecc2898bcda156b8884003216e6497fc9e9c8287f90ce4955b7621a691cad94c",
+          "Fabric_Oxford_diffuse.jpg": "dcf42cb003095a8b33db40821306a513540310c85cb75e5fad335c7c3eeb5b4c",
+          "Fabric_Oxford_glossy_roughness.jpg": "455d5d6373141a538e2ba39ec369073335f9c40065bdc1d37ea5ba39e3c982e3",
+          "Fabric_Oxford_normal.jpg": "6abdfef232ba5ea2fab09a20662ac567ccee7430da3e3a242bf382de116ac950",
+          "Fabric_Wool_Fuzzy_diffuse.jpg": "1f0bc62db2d98809dbf8e3ceae48a7e8d4ea36e31a8f5ee5a7c81b2938c49f02",
+          "Fabric_Wool_Fuzzy_glossy_roughness.jpg": "c3d9a369e44f9b2ad084e6fce76e0afc8352e94be400982f9a1db9ed7359e3f6",
+          "Fabric_Wool_Fuzzy_normal.jpg": "fcd02216d496ea42a34248624858a6650fcbc261ef691b679e812a1f6c8695d8"
+        }
+      },
+      "visibility": {
+        "first_reused": 84,
+        "margin_px": 75.72,
+        "guard_px": 56,
+        "box_radius_m": 0.185,
+        "projected_min_y_px": [
+          524.0,
+          521.61,
+          520.88,
+          520.14,
+          521.42,
+          521.5,
+          520.71,
+          519.52,
+          517.16,
+          512.76,
+          508.08,
+          506.74,
+          506.07,
+          505.38,
+          505.77,
+          507.85,
+          510.95,
+          513.97,
+          516.65,
+          519.29,
+          519.93,
+          519.24,
+          518.57,
+          517.88,
+          518.74,
+          521.04,
+          520.63,
+          519.18,
+          516.44,
+          511.32,
+          508.93,
+          508.27,
+          507.57,
+          508.01,
+          509.5,
+          511.6,
+          513.83,
+          515.91,
+          518.2,
+          521.1,
+          520.34,
+          519.68,
+          519.01,
+          519.16,
+          521.14,
+          521.35,
+          520.11,
+          517.64,
+          512.96,
+          508.74,
+          507.93,
+          507.29,
+          506.65,
+          507.33,
+          509.53,
+          512.74,
+          515.86,
+          519.19,
+          523.43,
+          528.07,
+          528.94,
+          530.95,
+          534.34,
+          538.49,
+          543.73,
+          550.91,
+          559.99,
+          570.69,
+          579.23,
+          588.16,
+          597.36,
+          606.83,
+          615.56,
+          624.03,
+          633.53,
+          644.34,
+          657.11,
+          672.28,
+          688.08,
+          704.69,
+          724.13,
+          746.26,
+          770.41,
+          795.72,
+          821.3,
+          846.45,
+          870.64,
+          892.73,
+          914.43,
+          936.66,
+          959.37,
+          982.34,
+          1005.42,
+          1028.59,
+          1051.77,
+          1074.9,
+          1097.82,
+          1120.42,
+          1142.53,
+          1164.0,
+          1184.62,
+          1204.2,
+          1222.54,
+          1239.45,
+          1254.71,
+          1268.13,
+          1279.49,
+          1288.59,
+          1295.29,
+          1299.43,
+          1300.88,
+          1300.95,
+          1300.95,
+          1300.92,
+          1300.9,
+          1300.9
+        ]
+      },
+      "test": {
+        "shot": "23",
+        "actor": "Lead",
+        "pose": "1a8798c93ec905e94b6565695d6f4a877a06038facecfe7cd07bf343e56c6c1c",
+        "frames": 116,
+        "samples": 348,
+        "offsets": [
+          -0.175,
+          0.0,
+          0.175
+        ],
+        "checks_each": 696,
+        "peak_change_mm": 39.06,
+        "intersects": {
+          "before": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89
+          ],
+          "after": []
+        },
+        "hits": {
+          "before": [
+            [
+              1,
+              -0.175,
+              "R",
+              638
+            ],
+            [
+              1,
+              -0.175,
+              "L",
+              104
+            ],
+            [
+              1,
+              0.0,
+              "R",
+              638
+            ],
+            [
+              1,
+              0.0,
+              "L",
+              104
+            ],
+            [
+              1,
+              0.175,
+              "R",
+              616
+            ],
+            [
+              1,
+              0.175,
+              "L",
+              96
+            ],
+            [
+              2,
+              -0.175,
+              "R",
+              532
+            ],
+            [
+              2,
+              -0.175,
+              "L",
+              54
+            ],
+            [
+              2,
+              0.0,
+              "R",
+              500
+            ],
+            [
+              2,
+              0.0,
+              "L",
+              4
+            ],
+            [
+              2,
+              0.175,
+              "R",
+              490
+            ],
+            [
+              3,
+              -0.175,
+              "R",
+              450
+            ],
+            [
+              3,
+              0.0,
+              "R",
+              434
+            ],
+            [
+              3,
+              0.175,
+              "R",
+              424
+            ],
+            [
+              4,
+              -0.175,
+              "R",
+              321
+            ],
+            [
+              4,
+              0.0,
+              "R",
+              294
+            ],
+            [
+              4,
+              0.175,
+              "R",
+              286
+            ],
+            [
+              5,
+              -0.175,
+              "R",
+              266
+            ],
+            [
+              5,
+              0.0,
+              "R",
+              256
+            ],
+            [
+              5,
+              0.175,
+              "R",
+              258
+            ],
+            [
+              6,
+              -0.175,
+              "R",
+              264
+            ],
+            [
+              6,
+              0.0,
+              "R",
+              258
+            ],
+            [
+              6,
+              0.175,
+              "R",
+              244
+            ],
+            [
+              7,
+              -0.175,
+              "R",
+              82
+            ],
+            [
+              7,
+              0.0,
+              "R",
+              74
+            ],
+            [
+              7,
+              0.0,
+              "L",
+              48
+            ],
+            [
+              7,
+              0.175,
+              "R",
+              58
+            ],
+            [
+              7,
+              0.175,
+              "L",
+              66
+            ],
+            [
+              8,
+              -0.175,
+              "L",
+              272
+            ],
+            [
+              8,
+              0.0,
+              "L",
+              322
+            ],
+            [
+              8,
+              0.175,
+              "L",
+              398
+            ],
+            [
+              9,
+              -0.175,
+              "L",
+              590
+            ],
+            [
+              9,
+              0.0,
+              "L",
+              606
+            ],
+            [
+              9,
+              0.175,
+              "L",
+              618
+            ],
+            [
+              10,
+              -0.175,
+              "L",
+              630
+            ],
+            [
+              10,
+              0.0,
+              "L",
+              660
+            ],
+            [
+              10,
+              0.175,
+              "L",
+              656
+            ],
+            [
+              11,
+              -0.175,
+              "L",
+              630
+            ],
+            [
+              11,
+              0.0,
+              "L",
+              628
+            ],
+            [
+              11,
+              0.175,
+              "L",
+              618
+            ],
+            [
+              12,
+              -0.175,
+              "L",
+              491
+            ],
+            [
+              12,
+              0.0,
+              "L",
+              420
+            ],
+            [
+              12,
+              0.175,
+              "L",
+              373
+            ],
+            [
+              13,
+              -0.175,
+              "L",
+              217
+            ],
+            [
+              13,
+              0.0,
+              "L",
+              184
+            ],
+            [
+              13,
+              0.175,
+              "L",
+              178
+            ],
+            [
+              14,
+              -0.175,
+              "L",
+              106
+            ],
+            [
+              14,
+              0.0,
+              "L",
+              100
+            ],
+            [
+              14,
+              0.175,
+              "L",
+              98
+            ],
+            [
+              15,
+              -0.175,
+              "L",
+              78
+            ],
+            [
+              15,
+              0.0,
+              "L",
+              78
+            ],
+            [
+              15,
+              0.175,
+              "L",
+              74
+            ],
+            [
+              16,
+              -0.175,
+              "L",
+              62
+            ],
+            [
+              16,
+              0.0,
+              "L",
+              54
+            ],
+            [
+              16,
+              0.175,
+              "L",
+              44
+            ],
+            [
+              17,
+              -0.175,
+              "R",
+              222
+            ],
+            [
+              17,
+              0.0,
+              "R",
+              288
+            ],
+            [
+              17,
+              0.175,
+              "R",
+              342
+            ],
+            [
+              18,
+              -0.175,
+              "R",
+              450
+            ],
+            [
+              18,
+              0.0,
+              "R",
+              476
+            ],
+            [
+              18,
+              0.175,
+              "R",
+              494
+            ],
+            [
+              19,
+              -0.175,
+              "R",
+              560
+            ],
+            [
+              19,
+              0.0,
+              "R",
+              570
+            ],
+            [
+              19,
+              0.175,
+              "R",
+              578
+            ],
+            [
+              20,
+              -0.175,
+              "R",
+              598
+            ],
+            [
+              20,
+              0.0,
+              "R",
+              600
+            ],
+            [
+              20,
+              0.175,
+              "R",
+              592
+            ],
+            [
+              21,
+              -0.175,
+              "R",
+              572
+            ],
+            [
+              21,
+              0.0,
+              "R",
+              571
+            ],
+            [
+              21,
+              0.175,
+              "R",
+              546
+            ],
+            [
+              22,
+              -0.175,
+              "R",
+              482
+            ],
+            [
+              22,
+              0.0,
+              "R",
+              456
+            ],
+            [
+              22,
+              0.175,
+              "R",
+              448
+            ],
+            [
+              23,
+              -0.175,
+              "R",
+              442
+            ],
+            [
+              23,
+              0.0,
+              "R",
+              438
+            ],
+            [
+              23,
+              0.175,
+              "R",
+              430
+            ],
+            [
+              24,
+              -0.175,
+              "R",
+              407
+            ],
+            [
+              24,
+              0.0,
+              "R",
+              405
+            ],
+            [
+              24,
+              0.175,
+              "R",
+              397
+            ],
+            [
+              25,
+              -0.175,
+              "R",
+              387
+            ],
+            [
+              25,
+              0.0,
+              "R",
+              376
+            ],
+            [
+              25,
+              0.175,
+              "R",
+              360
+            ],
+            [
+              26,
+              -0.175,
+              "R",
+              270
+            ],
+            [
+              26,
+              0.0,
+              "R",
+              266
+            ],
+            [
+              26,
+              0.175,
+              "R",
+              206
+            ],
+            [
+              27,
+              -0.175,
+              "R",
+              50
+            ],
+            [
+              27,
+              -0.175,
+              "L",
+              132
+            ],
+            [
+              27,
+              0.0,
+              "R",
+              34
+            ],
+            [
+              27,
+              0.0,
+              "L",
+              190
+            ],
+            [
+              27,
+              0.175,
+              "L",
+              250
+            ],
+            [
+              28,
+              -0.175,
+              "L",
+              499
+            ],
+            [
+              28,
+              0.0,
+              "L",
+              541
+            ],
+            [
+              28,
+              0.175,
+              "L",
+              580
+            ],
+            [
+              29,
+              -0.175,
+              "L",
+              616
+            ],
+            [
+              29,
+              0.0,
+              "L",
+              628
+            ],
+            [
+              29,
+              0.175,
+              "L",
+              636
+            ],
+            [
+              30,
+              -0.175,
+              "L",
+              682
+            ],
+            [
+              30,
+              0.0,
+              "L",
+              674
+            ],
+            [
+              30,
+              0.175,
+              "L",
+              658
+            ],
+            [
+              31,
+              -0.175,
+              "L",
+              620
+            ],
+            [
+              31,
+              0.0,
+              "L",
+              610
+            ],
+            [
+              31,
+              0.175,
+              "L",
+              578
+            ],
+            [
+              32,
+              -0.175,
+              "L",
+              194
+            ],
+            [
+              32,
+              0.0,
+              "L",
+              106
+            ],
+            [
+              32,
+              0.175,
+              "L",
+              102
+            ],
+            [
+              33,
+              -0.175,
+              "L",
+              98
+            ],
+            [
+              33,
+              0.0,
+              "L",
+              96
+            ],
+            [
+              33,
+              0.175,
+              "L",
+              92
+            ],
+            [
+              34,
+              -0.175,
+              "L",
+              88
+            ],
+            [
+              34,
+              0.0,
+              "L",
+              88
+            ],
+            [
+              34,
+              0.175,
+              "L",
+              84
+            ],
+            [
+              35,
+              -0.175,
+              "L",
+              82
+            ],
+            [
+              35,
+              0.0,
+              "L",
+              78
+            ],
+            [
+              35,
+              0.175,
+              "L",
+              74
+            ],
+            [
+              36,
+              -0.175,
+              "R",
+              62
+            ],
+            [
+              36,
+              -0.175,
+              "L",
+              44
+            ],
+            [
+              36,
+              0.0,
+              "R",
+              110
+            ],
+            [
+              36,
+              0.0,
+              "L",
+              36
+            ],
+            [
+              36,
+              0.175,
+              "R",
+              178
+            ],
+            [
+              37,
+              -0.175,
+              "R",
+              391
+            ],
+            [
+              37,
+              0.0,
+              "R",
+              415
+            ],
+            [
+              37,
+              0.175,
+              "R",
+              436
+            ],
+            [
+              38,
+              -0.175,
+              "R",
+              530
+            ],
+            [
+              38,
+              0.0,
+              "R",
+              556
+            ],
+            [
+              38,
+              0.175,
+              "R",
+              562
+            ],
+            [
+              39,
+              -0.175,
+              "R",
+              598
+            ],
+            [
+              39,
+              0.0,
+              "R",
+              602
+            ],
+            [
+              39,
+              0.175,
+              "R",
+              602
+            ],
+            [
+              40,
+              -0.175,
+              "R",
+              602
+            ],
+            [
+              40,
+              0.0,
+              "R",
+              598
+            ],
+            [
+              40,
+              0.0,
+              "L",
+              44
+            ],
+            [
+              40,
+              0.175,
+              "R",
+              590
+            ],
+            [
+              40,
+              0.175,
+              "L",
+              4
+            ],
+            [
+              41,
+              -0.175,
+              "R",
+              550
+            ],
+            [
+              41,
+              0.0,
+              "R",
+              532
+            ],
+            [
+              41,
+              0.175,
+              "R",
+              524
+            ],
+            [
+              42,
+              -0.175,
+              "R",
+              466
+            ],
+            [
+              42,
+              0.0,
+              "R",
+              448
+            ],
+            [
+              42,
+              0.175,
+              "R",
+              448
+            ],
+            [
+              43,
+              -0.175,
+              "R",
+              434
+            ],
+            [
+              43,
+              0.0,
+              "R",
+              436
+            ],
+            [
+              43,
+              0.175,
+              "R",
+              428
+            ],
+            [
+              44,
+              -0.175,
+              "R",
+              405
+            ],
+            [
+              44,
+              0.0,
+              "R",
+              405
+            ],
+            [
+              44,
+              0.175,
+              "R",
+              397
+            ],
+            [
+              45,
+              -0.175,
+              "R",
+              383
+            ],
+            [
+              45,
+              0.0,
+              "R",
+              383
+            ],
+            [
+              45,
+              0.175,
+              "R",
+              370
+            ],
+            [
+              46,
+              -0.175,
+              "R",
+              280
+            ],
+            [
+              46,
+              0.0,
+              "R",
+              256
+            ],
+            [
+              46,
+              0.0,
+              "L",
+              36
+            ],
+            [
+              46,
+              0.175,
+              "R",
+              188
+            ],
+            [
+              46,
+              0.175,
+              "L",
+              64
+            ],
+            [
+              47,
+              -0.175,
+              "R",
+              32
+            ],
+            [
+              47,
+              -0.175,
+              "L",
+              298
+            ],
+            [
+              47,
+              0.0,
+              "L",
+              384
+            ],
+            [
+              47,
+              0.175,
+              "L",
+              444
+            ],
+            [
+              48,
+              -0.175,
+              "L",
+              594
+            ],
+            [
+              48,
+              0.0,
+              "L",
+              616
+            ],
+            [
+              48,
+              0.175,
+              "L",
+              616
+            ],
+            [
+              49,
+              -0.175,
+              "L",
+              638
+            ],
+            [
+              49,
+              0.0,
+              "L",
+              658
+            ],
+            [
+              49,
+              0.175,
+              "L",
+              646
+            ],
+            [
+              50,
+              -0.175,
+              "L",
+              624
+            ],
+            [
+              50,
+              0.0,
+              "L",
+              620
+            ],
+            [
+              50,
+              0.175,
+              "L",
+              606
+            ],
+            [
+              51,
+              -0.175,
+              "L",
+              371
+            ],
+            [
+              51,
+              0.0,
+              "L",
+              301
+            ],
+            [
+              51,
+              0.175,
+              "L",
+              243
+            ],
+            [
+              52,
+              -0.175,
+              "L",
+              172
+            ],
+            [
+              52,
+              0.0,
+              "L",
+              148
+            ],
+            [
+              52,
+              0.175,
+              "L",
+              122
+            ],
+            [
+              53,
+              -0.175,
+              "L",
+              82
+            ],
+            [
+              53,
+              0.0,
+              "L",
+              72
+            ],
+            [
+              53,
+              0.175,
+              "L",
+              72
+            ],
+            [
+              54,
+              -0.175,
+              "L",
+              62
+            ],
+            [
+              54,
+              0.0,
+              "L",
+              56
+            ],
+            [
+              54,
+              0.175,
+              "L",
+              50
+            ],
+            [
+              55,
+              -0.175,
+              "L",
+              28
+            ],
+            [
+              55,
+              0.0,
+              "R",
+              30
+            ],
+            [
+              55,
+              0.0,
+              "L",
+              20
+            ],
+            [
+              55,
+              0.175,
+              "R",
+              70
+            ],
+            [
+              56,
+              -0.175,
+              "R",
+              336
+            ],
+            [
+              56,
+              0.0,
+              "R",
+              370
+            ],
+            [
+              56,
+              0.175,
+              "R",
+              403
+            ],
+            [
+              57,
+              -0.175,
+              "R",
+              492
+            ],
+            [
+              57,
+              0.0,
+              "R",
+              514
+            ],
+            [
+              57,
+              0.175,
+              "R",
+              538
+            ],
+            [
+              58,
+              -0.175,
+              "R",
+              584
+            ],
+            [
+              58,
+              0.0,
+              "R",
+              594
+            ],
+            [
+              58,
+              0.175,
+              "R",
+              598
+            ],
+            [
+              59,
+              -0.175,
+              "R",
+              616
+            ],
+            [
+              59,
+              0.0,
+              "R",
+              620
+            ],
+            [
+              59,
+              0.0,
+              "L",
+              38
+            ],
+            [
+              59,
+              0.175,
+              "R",
+              612
+            ],
+            [
+              59,
+              0.175,
+              "L",
+              44
+            ],
+            [
+              60,
+              -0.175,
+              "R",
+              588
+            ],
+            [
+              60,
+              -0.175,
+              "L",
+              64
+            ],
+            [
+              60,
+              0.0,
+              "R",
+              584
+            ],
+            [
+              60,
+              0.0,
+              "L",
+              68
+            ],
+            [
+              60,
+              0.175,
+              "R",
+              568
+            ],
+            [
+              60,
+              0.175,
+              "L",
+              8
+            ],
+            [
+              61,
+              -0.175,
+              "R",
+              510
+            ],
+            [
+              61,
+              0.0,
+              "R",
+              490
+            ],
+            [
+              61,
+              0.175,
+              "R",
+              488
+            ],
+            [
+              62,
+              -0.175,
+              "R",
+              490
+            ],
+            [
+              62,
+              0.0,
+              "R",
+              492
+            ],
+            [
+              62,
+              0.175,
+              "R",
+              500
+            ],
+            [
+              63,
+              -0.175,
+              "R",
+              518
+            ],
+            [
+              63,
+              0.0,
+              "R",
+              524
+            ],
+            [
+              63,
+              0.175,
+              "R",
+              524
+            ],
+            [
+              64,
+              -0.175,
+              "R",
+              534
+            ],
+            [
+              64,
+              0.0,
+              "R",
+              538
+            ],
+            [
+              64,
+              0.175,
+              "R",
+              540
+            ],
+            [
+              65,
+              -0.175,
+              "R",
+              552
+            ],
+            [
+              65,
+              0.0,
+              "R",
+              550
+            ],
+            [
+              65,
+              0.175,
+              "R",
+              550
+            ],
+            [
+              66,
+              -0.175,
+              "R",
+              562
+            ],
+            [
+              66,
+              0.0,
+              "R",
+              566
+            ],
+            [
+              66,
+              0.175,
+              "R",
+              564
+            ],
+            [
+              67,
+              -0.175,
+              "R",
+              554
+            ],
+            [
+              67,
+              0.0,
+              "R",
+              554
+            ],
+            [
+              67,
+              0.175,
+              "R",
+              550
+            ],
+            [
+              67,
+              0.175,
+              "L",
+              40
+            ],
+            [
+              68,
+              -0.175,
+              "R",
+              516
+            ],
+            [
+              68,
+              -0.175,
+              "L",
+              90
+            ],
+            [
+              68,
+              0.0,
+              "R",
+              504
+            ],
+            [
+              68,
+              0.0,
+              "L",
+              132
+            ],
+            [
+              68,
+              0.175,
+              "R",
+              492
+            ],
+            [
+              68,
+              0.175,
+              "L",
+              144
+            ],
+            [
+              69,
+              -0.175,
+              "R",
+              439
+            ],
+            [
+              69,
+              -0.175,
+              "L",
+              268
+            ],
+            [
+              69,
+              0.0,
+              "R",
+              419
+            ],
+            [
+              69,
+              0.0,
+              "L",
+              310
+            ],
+            [
+              69,
+              0.175,
+              "R",
+              398
+            ],
+            [
+              69,
+              0.175,
+              "L",
+              344
+            ],
+            [
+              70,
+              -0.175,
+              "R",
+              214
+            ],
+            [
+              70,
+              -0.175,
+              "L",
+              473
+            ],
+            [
+              70,
+              0.0,
+              "R",
+              172
+            ],
+            [
+              70,
+              0.0,
+              "L",
+              483
+            ],
+            [
+              70,
+              0.175,
+              "R",
+              88
+            ],
+            [
+              70,
+              0.175,
+              "L",
+              493
+            ],
+            [
+              71,
+              -0.175,
+              "L",
+              553
+            ],
+            [
+              71,
+              0.0,
+              "L",
+              570
+            ],
+            [
+              71,
+              0.175,
+              "L",
+              568
+            ],
+            [
+              72,
+              -0.175,
+              "L",
+              584
+            ],
+            [
+              72,
+              0.0,
+              "L",
+              594
+            ],
+            [
+              72,
+              0.175,
+              "L",
+              600
+            ],
+            [
+              73,
+              -0.175,
+              "L",
+              612
+            ],
+            [
+              73,
+              0.0,
+              "L",
+              620
+            ],
+            [
+              73,
+              0.175,
+              "L",
+              620
+            ],
+            [
+              74,
+              -0.175,
+              "L",
+              616
+            ],
+            [
+              74,
+              0.0,
+              "L",
+              618
+            ],
+            [
+              74,
+              0.175,
+              "L",
+              620
+            ],
+            [
+              75,
+              -0.175,
+              "L",
+              578
+            ],
+            [
+              75,
+              0.0,
+              "L",
+              556
+            ],
+            [
+              75,
+              0.175,
+              "L",
+              574
+            ],
+            [
+              76,
+              -0.175,
+              "L",
+              602
+            ],
+            [
+              76,
+              0.0,
+              "L",
+              608
+            ],
+            [
+              76,
+              0.175,
+              "L",
+              622
+            ],
+            [
+              77,
+              -0.175,
+              "L",
+              626
+            ],
+            [
+              77,
+              0.0,
+              "L",
+              622
+            ],
+            [
+              77,
+              0.175,
+              "L",
+              622
+            ],
+            [
+              78,
+              -0.175,
+              "L",
+              630
+            ],
+            [
+              78,
+              0.0,
+              "L",
+              632
+            ],
+            [
+              78,
+              0.175,
+              "L",
+              630
+            ],
+            [
+              79,
+              -0.175,
+              "L",
+              642
+            ],
+            [
+              79,
+              0.0,
+              "L",
+              652
+            ],
+            [
+              79,
+              0.175,
+              "L",
+              666
+            ],
+            [
+              80,
+              -0.175,
+              "L",
+              681
+            ],
+            [
+              80,
+              0.0,
+              "L",
+              686
+            ],
+            [
+              80,
+              0.175,
+              "L",
+              688
+            ],
+            [
+              81,
+              -0.175,
+              "L",
+              700
+            ],
+            [
+              81,
+              0.0,
+              "L",
+              694
+            ],
+            [
+              81,
+              0.175,
+              "L",
+              692
+            ],
+            [
+              82,
+              -0.175,
+              "L",
+              682
+            ],
+            [
+              82,
+              0.0,
+              "L",
+              682
+            ],
+            [
+              82,
+              0.175,
+              "L",
+              670
+            ],
+            [
+              83,
+              -0.175,
+              "L",
+              640
+            ],
+            [
+              83,
+              0.0,
+              "L",
+              636
+            ],
+            [
+              83,
+              0.175,
+              "L",
+              632
+            ],
+            [
+              84,
+              -0.175,
+              "L",
+              624
+            ],
+            [
+              84,
+              0.0,
+              "L",
+              610
+            ],
+            [
+              84,
+              0.175,
+              "L",
+              602
+            ],
+            [
+              85,
+              -0.175,
+              "L",
+              551
+            ],
+            [
+              85,
+              0.0,
+              "L",
+              535
+            ],
+            [
+              85,
+              0.175,
+              "L",
+              513
+            ],
+            [
+              86,
+              -0.175,
+              "L",
+              424
+            ],
+            [
+              86,
+              0.0,
+              "L",
+              380
+            ],
+            [
+              86,
+              0.175,
+              "L",
+              414
+            ],
+            [
+              87,
+              -0.175,
+              "L",
+              466
+            ],
+            [
+              87,
+              0.0,
+              "L",
+              484
+            ],
+            [
+              87,
+              0.175,
+              "L",
+              402
+            ],
+            [
+              88,
+              -0.175,
+              "L",
+              86
+            ],
+            [
+              88,
+              0.0,
+              "L",
+              58
+            ],
+            [
+              88,
+              0.175,
+              "L",
+              50
+            ],
+            [
+              89,
+              -0.175,
+              "L",
+              28
+            ],
+            [
+              89,
+              0.0,
+              "L",
+              16
+            ],
+            [
+              89,
+              0.175,
+              "L",
+              10
+            ]
+          ],
+          "after": []
+        },
+        "algorithm": "4f70c0e5d49b24eb31b1e29a8c8c784134492d349ee36a8a2af57dab4b0aebb4",
+        "scope": "Two ankle tubes against trouser shell only. F, F-0.175, F+0.175."
+      },
+      "scripts": {
+        "stride_fit.py": "e30d24740c5a40281322c3d3518acf5617ce801b782ea6db35f5f27bc96d6ec0",
+        "stride_cuff.py": "4f70c0e5d49b24eb31b1e29a8c8c784134492d349ee36a8a2af57dab4b0aebb4",
+        "stride_cuff_check.py": "6c60436d3963d8eb482c17bbd20eed3d461796bb6356dc479ab536e8e420f98d",
+        "lasts.py": "c14797dcdd3ccc8c0a014544a6a34680c599dde558f6cdedf19a0f2bf59f13ee",
+        "trousers.py": "8ab06064d8d90c17fcf545130585f1462c0b0c9bca363c43403e05534c48334f",
+        "needle.py": "702a02d7ddf24610be13bb9b667e595bf03ac214b79a391e78352c628090c4d0",
+        "sizing.py": "140437fd475a2fc245768ac3a9f090883e12f929f078953fbf439f9d49374a4b"
+      },
+      "close_up_sha256": {
+        "84": "de9f4fe53d81c97371beeaf30199ad802f645a36a2889325eb9520b61fe77b60",
+        "85": "f958d6363bf7c319a69ffcf0d67e314c35b6914f0b75c87fd34cb428e80e601b",
+        "86": "297d2dea95356bfd9747a863f134e8b6dee97a42c4e6795eefec0391a81f4927",
+        "87": "260622581b70394e9415ea93b3c35e12db0585865835e63aa3d64f5d9561cd51",
+        "88": "ad5c7f24fcb26d34b11acf0470f7d93e36af2d71bb9e55883b8b6b78c2142935",
+        "89": "9e61e264456ccb703bd5ff4cdb071a61794c4743dbd26c2adc19164bf0fd8c1b",
+        "90": "232b93f446e91b49183d89e7975a3c57eb4010b09c1f23259e6a1532307f5f98",
+        "91": "0247c57b04fa37c923eabd899c2edbe3ef62c33a5774b41d7efcf495d8ed85d2",
+        "92": "e1f9b24f71dc4439a0756bf8faf67f64de471ff98d705aaa1a103d2271b28090",
+        "93": "8a184dcd3af2c17821f52766839d13824a713e3ae7b51c016126ac4426832d71",
+        "94": "cfbc9375b2c8600bace16a7c2e6c2f3a3e983b8b535fc6c4c5ef3da11331cbcf",
+        "95": "2bf951300fa1f4f8e2f30a9aaf5b5b44fca9134424138d4cf30168cfdd354927",
+        "96": "2bb9cec0d04da8463f5837385e613c2019370569b8d0c1b8b380b48a1a1a4948",
+        "97": "bc084c80db430409256d08d92691bdc21e1787446d36ed3553091bbd82d61ccb",
+        "98": "bd295b4feb7015cf13898edcb9b3d4c12961feb152a89675d42f489c7f04fb03",
+        "99": "ab936d533be53b4a8d5bfcd6ae20502235034462082901144459a3cb07e9e739",
+        "100": "a4f7b92e24086a69803e09949fe70cd133fea0acc0bd0de9d6aa21b51c28e34b",
+        "101": "2e55170b1093d4a01d0f66fc8d67aab50a6cec3a6b7671a43f05ef3f51a04b24",
+        "102": "0ab7d84af825bebd63f2f0bf4159de417aab39541cae0de495bf5ef096915fc3",
+        "103": "bc7c5d3e374b2d502a7800250015634c9e73b7bcf393bba3cf9a025eb050a9eb",
+        "104": "e02c82baf58e9ade49c4046919d6317430f83a90f944551c2aa93f17d22ec907",
+        "105": "d2da2e8c8bffa1928db2d2a4d767884edc8d344ac9b7c749103e3b268765a5e5",
+        "106": "46277c0a390b0eec5e5d8da0fa2aff787249d35d92aae8b59f19e58e4f35bccd",
+        "107": "546244ec8023322f06e2afb5cb155adf83aa02d9ae593466a549f61dd37531cc",
+        "108": "d83423cb700cf20cd328339d1b980cd6ba44f9bc0d6e8f8498415f76873936d5",
+        "109": "10a0245aa4919b90fa15084969d0480b2483df18b7a95e07f353aca73b56d982",
+        "110": "6736df180c2eb598b461aa0a5c675689251292dc2132dd9dc0db8fa94fc9eb11",
+        "111": "c61c7adc3478e27138c02eca9003f14ae12377ac19eca8feeaa08ca749f6bb8f",
+        "112": "66947682adc2767f8bc8473f878227d7028ac087448981aa4ff58750c315eb6a",
+        "113": "89e5e96e1cfe107d14166aad5c9ed6d26d303f638aa6416e58cb3c8600c0d849",
+        "114": "61f2342be2a61ea3863d21b707fbe1873bcdd08dbe752c8af54e8bb2410dbb20",
+        "115": "1a73aa299ca10d1f639836c10b9bc0881b4156b5b6d0c00b30ff21f221844799",
+        "116": "63874b992db83b3f58e7d48a2882a314b72b6d34d1ca3e12d2a5841bd67d3fc3"
+      }
+    }
+  },
+  "settings_sha256": "8e6592323a175ad1031a8649cd7aaae260e7a6280213e9b3521b6bfb81166e58",
+  "hair": {
+    "actor_frames": 116,
+    "audit_pairs": 2347285,
+    "after": 0,
+    "peak_after_um": 0.0
+  },
+  "timing": {
+    "total_frame_seconds": 15551.054,
+    "median_frame_seconds": 133.518
+  },
+  "native_frames": [
+    {
+      "frame": 1,
+      "sha256": "395da207ea5413a631d0e47f07a07316dbe95d0e22043b6fc34a77a36a4f2646"
+    },
+    {
+      "frame": 2,
+      "sha256": "31880fcca245fbd39b78cffc074ab4bc94b2d2206179a2668dd62a6513811692"
+    },
+    {
+      "frame": 3,
+      "sha256": "1dcc692f277dd522b1750fd6bb02fcfd6fc02a1e5b7174e20740804c1da59318"
+    },
+    {
+      "frame": 4,
+      "sha256": "7e0eafa872c493d44be79b3fb1ad7e411c0b2bd816fc00fcc678b2429b87b218"
+    },
+    {
+      "frame": 5,
+      "sha256": "cb0e0bf953fc462992e36a8502e095cbeecc3195d88e099900039c484188b351"
+    },
+    {
+      "frame": 6,
+      "sha256": "eaa512281fe9ea0098cf8fdd60220e8424dbc9cff7e3403b5a0891e9bf658523"
+    },
+    {
+      "frame": 7,
+      "sha256": "f514206f97496b8f12994a8d484fdfcde8472f32de35e8b6c5e3b77c1559801c"
+    },
+    {
+      "frame": 8,
+      "sha256": "87aea4882c31585caab4b1cc1809603ef34f9e8dbaeb7d1de1f9403a38f04d60"
+    },
+    {
+      "frame": 9,
+      "sha256": "9eb4a6136ecac1ae75f7544e7a669b47cc75d2d26523ce170f18296a1804eba4"
+    },
+    {
+      "frame": 10,
+      "sha256": "9fb26f022a8159e513ddd985f0ada55ee14fcce0cf6627d62e3f117fb0fa6b75"
+    },
+    {
+      "frame": 11,
+      "sha256": "f16f17d1d00f8fbfd5bb1065decee11213c1513aee04d90ffe79e5af32ac7d77"
+    },
+    {
+      "frame": 12,
+      "sha256": "ea0a43ac8b8e3c61fee13c95f8313e46ec93b16a36279cf943ca1c91d66573d5"
+    },
+    {
+      "frame": 13,
+      "sha256": "96687f173e4f60c1f39e370df9d40dcad6fe11f5af09c86bad16b80f24fd6789"
+    },
+    {
+      "frame": 14,
+      "sha256": "d053ee842eb985957db5326f796cc9caadaf4fd5e01141c7e1c7a5415d89d335"
+    },
+    {
+      "frame": 15,
+      "sha256": "b652b53c0d2fb06e777ed59de955e86dc01805a353d6b8d695e94a20340f1b85"
+    },
+    {
+      "frame": 16,
+      "sha256": "2731fc5c076735abafff6312a477cfa1f0d94f2eb9bc0a23e501592cddddf3e7"
+    },
+    {
+      "frame": 17,
+      "sha256": "d425acfbe1c9afa8f3b0c7c92e024833e3b45312955fbb020a225a42e96191ea"
+    },
+    {
+      "frame": 18,
+      "sha256": "0701c84fb6d824dd8f9dc472f54745c71affb25d376e4889b1f2caf5bc29d363"
+    },
+    {
+      "frame": 19,
+      "sha256": "8053902eff6eca2258d066f703423ca60df9e9bb277820d77eaedcf4f9814ada"
+    },
+    {
+      "frame": 20,
+      "sha256": "d644d5e42814ba170f47deeb0c420ca905e8961818e986db76c5d4f5da60b17c"
+    },
+    {
+      "frame": 21,
+      "sha256": "fd00ec80e23eb70a2b6e3b5e3e9abc49205e8876a81c2d73bd5e9a4647091447"
+    },
+    {
+      "frame": 22,
+      "sha256": "994bf39932037cf08019c60be832cb88bbba09b6b74874ad5570d4285a8f5a78"
+    },
+    {
+      "frame": 23,
+      "sha256": "9eec12c7c1656ada55ace765d4d2f247a91eb24f8f03dd448dc1d8ef43bb3bbd"
+    },
+    {
+      "frame": 24,
+      "sha256": "f39144c98011f9952b2a03f532a28ef5257aed53ddf8c88bc1a954ed358189be"
+    },
+    {
+      "frame": 25,
+      "sha256": "48885207c60cef51c5aefec4a56c488f343ba2db5d3adbabfbfb98bf8d96b2eb"
+    },
+    {
+      "frame": 26,
+      "sha256": "e8dc830fe6a2fd00b0c5b08a780fde29dffab717c814c84fcbef979c9372e29c"
+    },
+    {
+      "frame": 27,
+      "sha256": "70a51ddb2d9879e0184c4df0aea3dbfffbcb2f1a5b051288727cb625b018adaf"
+    },
+    {
+      "frame": 28,
+      "sha256": "43369fca9e7b166b1ecbef73512d8a8833eaee1273003256ae0d05450795f3db"
+    },
+    {
+      "frame": 29,
+      "sha256": "ecd72a4cf2315303da63e6697acf4dcd4386943284031012559fafb8432a43aa"
+    },
+    {
+      "frame": 30,
+      "sha256": "40d047fb0eb02f8ee9690860c543d2346fb1c8f5fb174448a2bc97d07abbe2b8"
+    },
+    {
+      "frame": 31,
+      "sha256": "0947995e048b8f4bc4ff47fc5d71f38b830315184be2f9f2d403fc476e349fc1"
+    },
+    {
+      "frame": 32,
+      "sha256": "b7ab6b600dc47632511b18ae4c49fde99ea9efdc754e5024b0af078c3447c0de"
+    },
+    {
+      "frame": 33,
+      "sha256": "c5c91f22a8ef5de33700e48d1f9ab29fee4c0ecf6f42318047cc54f6ecfbd8d5"
+    },
+    {
+      "frame": 34,
+      "sha256": "c09c834fd563ea8b8891c64ca3fdd36f42d930e42e8543d69921ceddbe93fe2e"
+    },
+    {
+      "frame": 35,
+      "sha256": "eccf7d3b657263f484c9c41380854190b5361e05d09b866dc34ff18ca5106ba1"
+    },
+    {
+      "frame": 36,
+      "sha256": "79ec4792619976b5f31784c021eadce44db9a6ee443beff1ff9a837fbf30b49c"
+    },
+    {
+      "frame": 37,
+      "sha256": "99db560593b3f87e0ba34a2fed6c9ce28ba45a017766f3fa784f69d26f7238b8"
+    },
+    {
+      "frame": 38,
+      "sha256": "b4edfb093adebdacb537d5486728844b21bd892bd25a2a3dff2298602f475c4b"
+    },
+    {
+      "frame": 39,
+      "sha256": "8e0ca452345cb6fda4f8d7a715f35358bd6584d8c6369e9ee7ee77aef0ac581b"
+    },
+    {
+      "frame": 40,
+      "sha256": "0a2448b015200c32da53557996c44de372a1009abe291de0a57f30b0ba09c2e5"
+    },
+    {
+      "frame": 41,
+      "sha256": "4336bdf9cc9f4cf6f958c1677636ca84f720073a7e038f711469d7bab27e1319"
+    },
+    {
+      "frame": 42,
+      "sha256": "88d5cdf337614af3354f7c25ddc5463af466c73aa36c0cbe2a326b377f6114fc"
+    },
+    {
+      "frame": 43,
+      "sha256": "fc12a4da1810080a44438577716879a41865ee2e80037fa54f6d1481416198a2"
+    },
+    {
+      "frame": 44,
+      "sha256": "613cf56a78674d793fad9bd38b93c218c9e89385efcd2608c8648d70475851aa"
+    },
+    {
+      "frame": 45,
+      "sha256": "e8dc9bea0102ec2ec0d90dfc0d0ff2daf78ffd9d9ca239cbad6cca07b1a40c19"
+    },
+    {
+      "frame": 46,
+      "sha256": "03f7c3be0c6ba4f537c872eef33122b0e837222bb06dac36b0647ea89e48c9c5"
+    },
+    {
+      "frame": 47,
+      "sha256": "4f5b39efa88808e62b5e91441b1e734d78fd46c8278dc5e97082ec809c59bedc"
+    },
+    {
+      "frame": 48,
+      "sha256": "d2462b48c124aa2f91b1c0d401529cd3438beddfd8ac64e327f4104a04e424ff"
+    },
+    {
+      "frame": 49,
+      "sha256": "3a8952e3be02b656f084feb41854e2b65e595ff980a3ef914128388f4919e24f"
+    },
+    {
+      "frame": 50,
+      "sha256": "e1a9bff6085d0113e9ac7eac32ca62c4b717a0edf2bed430f3897bbfa1e6751c"
+    },
+    {
+      "frame": 51,
+      "sha256": "f02ce72328e95ac6ab7900f0456f0d9ea6e4bcddc828511db7e51cb56505a5a9"
+    },
+    {
+      "frame": 52,
+      "sha256": "72b975a02e7aba677176beac21d6f48f539a87c82f97b28052ac63c2cc829224"
+    },
+    {
+      "frame": 53,
+      "sha256": "41c1c482617b6649afd67441b6070ee24d11a2b90b8cfb5ede22972da7398495"
+    },
+    {
+      "frame": 54,
+      "sha256": "5b0f29964891be7f0c51dfeacaaf01a12cfc8f11a6ceb9dc33fa483e459820ad"
+    },
+    {
+      "frame": 55,
+      "sha256": "4390feb3a0519849cdd298bb410904f145b28fc14cc66c711b1fa35a4e6d666d"
+    },
+    {
+      "frame": 56,
+      "sha256": "3f66ef76cfea60a294bf914fa7bcc17b44481412e89c8ff0d67fc354907c71ad"
+    },
+    {
+      "frame": 57,
+      "sha256": "756f675b2d30e1b34114a83b42c15ff99d68e2c5ed32d4de080ffcc9aeb0e60f"
+    },
+    {
+      "frame": 58,
+      "sha256": "472a6cf66784cc65464bf2d19932d14165734a7eddb26fe5792b4c3a76ede802"
+    },
+    {
+      "frame": 59,
+      "sha256": "7b0b3f75c89a7297bd0d8c76f0299f4b86a23a279e9c0ea26e1cfd57df04b392"
+    },
+    {
+      "frame": 60,
+      "sha256": "4b1013bd3116b31148772e0eaf55596c954deed92c142fae04f94c2877737208"
+    },
+    {
+      "frame": 61,
+      "sha256": "e8bf85a41881452e57282b4303eb0c4ecfcebdc4ed29e4dfa306bfa3091ad95b"
+    },
+    {
+      "frame": 62,
+      "sha256": "e9aaf058e737a4570dff9aba7cca5477543636e483cd5d3fc4ee87323c15db5b"
+    },
+    {
+      "frame": 63,
+      "sha256": "a3da25d7ee340e327ed11a0acf325a637b9ce7f1ae62d29984ec5278d88e6126"
+    },
+    {
+      "frame": 64,
+      "sha256": "90f0bddf2a3ea0b8051cf296ea0eb741be3301dbf33bcd181466b68b2c7d8f0e"
+    },
+    {
+      "frame": 65,
+      "sha256": "732c32517f48ee9620e587c709b44a18d372258b2357bfa43b4701840cc0bad2"
+    },
+    {
+      "frame": 66,
+      "sha256": "91acd49f4c9b73503a301effe7cdb8947691782bb98a80f4b9fae9c37cfe1e0d"
+    },
+    {
+      "frame": 67,
+      "sha256": "fe2578f6c6213845edf555f15262010dc5259726c4c8e7dc1cd984c1c046a460"
+    },
+    {
+      "frame": 68,
+      "sha256": "9848c0ce4c2c13d7a6971c435bdd06d6159a41622cb7fa1328042b748bbff693"
+    },
+    {
+      "frame": 69,
+      "sha256": "05d63de44b5261274e27879565c80bed3dd160b8b451239d8f994bd059afd258"
+    },
+    {
+      "frame": 70,
+      "sha256": "a94b4e20e609f87f5417efaccdb7c2def11392293dc20dc215b04e1b2a0f140e"
+    },
+    {
+      "frame": 71,
+      "sha256": "316b08f2e53e0ab1529373b552e6bd1af39ca725c1eb1236c207edb279f8d0b8"
+    },
+    {
+      "frame": 72,
+      "sha256": "1a23c2f3d2991e4e7f8f1fb16726f42e4c784e32ba141f44b00a33fe5a8d7d7a"
+    },
+    {
+      "frame": 73,
+      "sha256": "57894fd8b7df68bd8725db9484de7a615857ca6d099994e5499236f6b731f9e4"
+    },
+    {
+      "frame": 74,
+      "sha256": "2197df13cf4af5502034be0e3e187ebc1e294d27a73d83fcd51bd0d58d6138d3"
+    },
+    {
+      "frame": 75,
+      "sha256": "731c437d00e9be14b2e5b9539ba1bc2c3b627bb88444a38353fc7b4b82bca8b9"
+    },
+    {
+      "frame": 76,
+      "sha256": "face65c9ac9d2e0b02d15fbe97be75d14a18ca0d3efb2c8c0d28262ac2de8455"
+    },
+    {
+      "frame": 77,
+      "sha256": "e77c2d834a7f8da689f7ad3a25a907509e6b56d3e7e85dbe1b7107335580027c"
+    },
+    {
+      "frame": 78,
+      "sha256": "83419eb69b04cc8d199021cfba09ddfa195063a1e002dcec9f48ae5410f9e76b"
+    },
+    {
+      "frame": 79,
+      "sha256": "b5c95c80772107fefb6fa844bf1508948d31a7f306804fbdc6fc9c7b5e1df5ce"
+    },
+    {
+      "frame": 80,
+      "sha256": "417ce24b4b426652720d8266769aee44327e2334d09297a0172119b5d9005e87"
+    },
+    {
+      "frame": 81,
+      "sha256": "0f54fb39b433550ad4e05a8031cf7ba21f2e5db6a617a9af2b231acf78c15d56"
+    },
+    {
+      "frame": 82,
+      "sha256": "cd22d7c11a629b7b2d6079caa3216aba47d7643c9166f3f6e40688d1c9ff9684"
+    },
+    {
+      "frame": 83,
+      "sha256": "3616377e2b3ebcc0900eeaad192a414d6ca9d28db3c645761ee2a05dfbc7f153"
+    },
+    {
+      "frame": 84,
+      "sha256": "de9f4fe53d81c97371beeaf30199ad802f645a36a2889325eb9520b61fe77b60"
+    },
+    {
+      "frame": 85,
+      "sha256": "f958d6363bf7c319a69ffcf0d67e314c35b6914f0b75c87fd34cb428e80e601b"
+    },
+    {
+      "frame": 86,
+      "sha256": "297d2dea95356bfd9747a863f134e8b6dee97a42c4e6795eefec0391a81f4927"
+    },
+    {
+      "frame": 87,
+      "sha256": "260622581b70394e9415ea93b3c35e12db0585865835e63aa3d64f5d9561cd51"
+    },
+    {
+      "frame": 88,
+      "sha256": "ad5c7f24fcb26d34b11acf0470f7d93e36af2d71bb9e55883b8b6b78c2142935"
+    },
+    {
+      "frame": 89,
+      "sha256": "9e61e264456ccb703bd5ff4cdb071a61794c4743dbd26c2adc19164bf0fd8c1b"
+    },
+    {
+      "frame": 90,
+      "sha256": "232b93f446e91b49183d89e7975a3c57eb4010b09c1f23259e6a1532307f5f98"
+    },
+    {
+      "frame": 91,
+      "sha256": "0247c57b04fa37c923eabd899c2edbe3ef62c33a5774b41d7efcf495d8ed85d2"
+    },
+    {
+      "frame": 92,
+      "sha256": "e1f9b24f71dc4439a0756bf8faf67f64de471ff98d705aaa1a103d2271b28090"
+    },
+    {
+      "frame": 93,
+      "sha256": "8a184dcd3af2c17821f52766839d13824a713e3ae7b51c016126ac4426832d71"
+    },
+    {
+      "frame": 94,
+      "sha256": "cfbc9375b2c8600bace16a7c2e6c2f3a3e983b8b535fc6c4c5ef3da11331cbcf"
+    },
+    {
+      "frame": 95,
+      "sha256": "2bf951300fa1f4f8e2f30a9aaf5b5b44fca9134424138d4cf30168cfdd354927"
+    },
+    {
+      "frame": 96,
+      "sha256": "2bb9cec0d04da8463f5837385e613c2019370569b8d0c1b8b380b48a1a1a4948"
+    },
+    {
+      "frame": 97,
+      "sha256": "bc084c80db430409256d08d92691bdc21e1787446d36ed3553091bbd82d61ccb"
+    },
+    {
+      "frame": 98,
+      "sha256": "bd295b4feb7015cf13898edcb9b3d4c12961feb152a89675d42f489c7f04fb03"
+    },
+    {
+      "frame": 99,
+      "sha256": "ab936d533be53b4a8d5bfcd6ae20502235034462082901144459a3cb07e9e739"
+    },
+    {
+      "frame": 100,
+      "sha256": "a4f7b92e24086a69803e09949fe70cd133fea0acc0bd0de9d6aa21b51c28e34b"
+    },
+    {
+      "frame": 101,
+      "sha256": "2e55170b1093d4a01d0f66fc8d67aab50a6cec3a6b7671a43f05ef3f51a04b24"
+    },
+    {
+      "frame": 102,
+      "sha256": "0ab7d84af825bebd63f2f0bf4159de417aab39541cae0de495bf5ef096915fc3"
+    },
+    {
+      "frame": 103,
+      "sha256": "bc7c5d3e374b2d502a7800250015634c9e73b7bcf393bba3cf9a025eb050a9eb"
+    },
+    {
+      "frame": 104,
+      "sha256": "e02c82baf58e9ade49c4046919d6317430f83a90f944551c2aa93f17d22ec907"
+    },
+    {
+      "frame": 105,
+      "sha256": "d2da2e8c8bffa1928db2d2a4d767884edc8d344ac9b7c749103e3b268765a5e5"
+    },
+    {
+      "frame": 106,
+      "sha256": "46277c0a390b0eec5e5d8da0fa2aff787249d35d92aae8b59f19e58e4f35bccd"
+    },
+    {
+      "frame": 107,
+      "sha256": "546244ec8023322f06e2afb5cb155adf83aa02d9ae593466a549f61dd37531cc"
+    },
+    {
+      "frame": 108,
+      "sha256": "d83423cb700cf20cd328339d1b980cd6ba44f9bc0d6e8f8498415f76873936d5"
+    },
+    {
+      "frame": 109,
+      "sha256": "10a0245aa4919b90fa15084969d0480b2483df18b7a95e07f353aca73b56d982"
+    },
+    {
+      "frame": 110,
+      "sha256": "6736df180c2eb598b461aa0a5c675689251292dc2132dd9dc0db8fa94fc9eb11"
+    },
+    {
+      "frame": 111,
+      "sha256": "c61c7adc3478e27138c02eca9003f14ae12377ac19eca8feeaa08ca749f6bb8f"
+    },
+    {
+      "frame": 112,
+      "sha256": "66947682adc2767f8bc8473f878227d7028ac087448981aa4ff58750c315eb6a"
+    },
+    {
+      "frame": 113,
+      "sha256": "89e5e96e1cfe107d14166aad5c9ed6d26d303f638aa6416e58cb3c8600c0d849"
+    },
+    {
+      "frame": 114,
+      "sha256": "61f2342be2a61ea3863d21b707fbe1873bcdd08dbe752c8af54e8bb2410dbb20"
+    },
+    {
+      "frame": 115,
+      "sha256": "1a73aa299ca10d1f639836c10b9bc0881b4156b5b6d0c00b30ff21f221844799"
+    },
+    {
+      "frame": 116,
+      "sha256": "63874b992db83b3f58e7d48a2882a314b72b6d34d1ca3e12d2a5841bd67d3fc3"
+    }
+  ],
+  "exposure": {
+    "shot": "23",
+    "shutter_deg": 126,
+    "offsets": [
+      -0.175,
+      0.0,
+      0.175
+    ],
+    "actors": {
+      "Lead": {
+        "pose": "1a8798c93ec905e94b6565695d6f4a877a06038facecfe7cd07bf343e56c6c1c",
+        "samples": 348,
+        "min_clearance_mm": 0.3806,
+        "max_lower_sole_mm": 1.271,
+        "worst_sample": 36.175,
+        "penetration_samples": 0,
+        "flight_samples": 0
+      }
+    },
+    "projected_sole_and_heel_separation": {
+      "same_actor": {
+        "checks": 348,
+        "minimum_mm": 62.1664,
+        "unseparated": 0,
+        "pair": [
+          "Lead.L",
+          "Lead.R"
+        ],
+        "worst_sample": 35.175
+      }
+    }
+  },
+  "retake": {
+    "refilmed": 83,
+    "retained": 33
+  },
+  "edit": {
+    "source": "a7597f2e4a59fac7535a6cf131f87b31e937a74d26e5c223e3a2fee1bf7771c2",
+    "insert_sha256": "b19908fc54aa013ec36f3bff2dd6a04bd52673c1ef53788ef1cd4de6d25d599c",
+    "windows": [
+      [
+        5,
+        54
+      ],
+      [
+        60,
+        105
+      ]
+    ],
+    "pixel_checks": {
+      "cue_frames": 6,
+      "gap_frames": 4,
+      "checked": [
+        "first",
+        "middle",
+        "last",
+        "adjacent pauses"
+      ],
+      "worst_mean_absolute_luma_error_in_pauses": 0.713,
+      "worst_mean_luma_error_over_contrast": {
+        "JP": 0.00763,
+        "TC": 0.00898
+      },
+      "all_frames": 116,
+      "captioned_frames": 94,
+      "max_error_by_line": [
+        0.00763,
+        0.00936
+      ]
+    }
+  }
+}

@@ -1,8 +1,20 @@
 # 乾杯クエスト｜從一隻手到六位角色的 3D 動畫製作指南
 
-[**下載雙語全曲 · 3 分 17.60 秒 · 64.5 MB**](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-mv.mp4) · [兩個鏡位慢放對照 · 16.32 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-compare.mp4) · [河堤提包 · 4.64 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-river-lyrics.mp4) · [雪夜離店 · 2.88 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-departure.mp4)
+[**居酒屋舉杯新版 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-28d-lyrics.mp4) · [六人逐一比較 · 18.24 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-focus.mp4) · [**下載雙語全曲 · 3 分 17.60 秒 · 64.6 MB**](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-mv.mp4)
 
-**兩段走路已剪回正片。** 02:02.04 看主角提包過河堤，鏡頭等他走完六步才推近。03:05.40 看五個人走出居酒屋，留意馬尾女生和主角交錯的腳步。全曲保留原音軌、36 章、日文與正體中文燒字，以及 02:50.84 的六人碰杯。
+**看男主角舉杯的右肩。** 這次讓鎖骨和肩胛先帶動袖山，再用手腕的位置求出手肘。三套西裝、蓬袖、針織衫和店長的工作服都調整了袖根與腋下。逐人慢放左邊是原版，右邊是新版，可以直接比較手臂抬高時的肩線。
+
+[無字幕片段](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-28d.mp4) · [上下對照 · 11.68 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-pair.mp4) · [六人肩線圖](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-studio.jpg) · [做法與量測](kanpai/blender/anime/casting/quest/motionlab/README.md#讓肩胛帶動袖根) · [全曲核對](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-mv.json)
+
+只重拍 **02:50.84 至 02:56.68** 的第 28d 鏡。四核心 CPU 跑 Cycles 原生 1280 × 720、25 fps、146 格。全曲保留兩段走路、原音軌、36 章和日文與正體中文燒字。[固定鞋子看屈膝](kanpai/blender/anime/casting/quest/motionlab/kanpai-load-study.mp4)是獨立側拍，沒有剪進全曲。
+
+[![居酒屋的三組碰杯近景與六人同框](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-28d.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-28d-lyrics.mp4)
+
+**上一版全曲和兩段走路**
+
+[**修肩前的雙語全曲 · 3 分 17.60 秒 · 64.5 MB**](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-mv.mp4) · [兩個鏡位慢放對照 · 16.32 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-compare.mp4) · [河堤提包 · 4.64 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-river-lyrics.mp4) · [雪夜離店 · 2.88 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-departure.mp4)
+
+**河堤與離店兩段走路。** 02:02.04 看主角提包過河堤，鏡頭等他走完六步才推近。03:05.40 看五個人走出居酒屋，留意馬尾女生和主角交錯的腳步。全曲保留原音軌、36 章、日文與正體中文燒字，以及 02:50.84 的六人碰杯。
 
 [![河堤提包第 31 格和雪夜離店第 36 格](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-mv.mp4)
 
@@ -21,7 +33,7 @@
 <details>
 <summary>展開先前版本的影片、動作試驗與重拍紀錄</summary>
 
-**居酒屋的六人眼神和笑容**
+**修肩前的居酒屋眼神和笑容**
 
 [**看六人的新版眼神和笑容 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-exchange-lyrics.mp4) · [上一版全曲 · 56.5 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv-exchange.mp4) · [無字幕片段](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-exchange.mp4) · [本輪前後對照 · 11.68 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-retake.mp4) · [設定稿與兩版表演對照 · 12.16 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-gaze.mp4)
 
@@ -330,13 +342,17 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 ### 讓袖山跟著肩胛轉動
 
-[![同一格看六人的肩線和腋下，淺綠是袖子，藍色是衣身](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-studio.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-studio.jpg)
+[![同一格看六人的肩線和腋下，淺綠是袖子，藍色是衣身](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-studio.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-focus.mp4)
 
 **先固定接觸，再改肩膀。** 每個人持杯側多一根肩胛控制骨。手往上舉時，鎖骨帶著肩點往前、往上，肩胛跟著上旋。手收回時肩膀晚一點落下。把腕點和杯把留在原位，從新肩點重新解出手肘。男主角第 57 格的肩點相對胸廓從抬高 10.04 mm 變成 23.38 mm，杯把留在原位。
 
 **試著只看袖山和腋下。** 原本抬手時，布料在很窄的一圈裡轉得太快。把袖子第一圈留在縫線上，讓接下來幾圈先跟肩胛、再逐漸跟上臂。西裝和蓬袖保留不同的圓弧，針織衫的腋下沿著手臂方向收進去。每次修完重算內外兩層布。若衣身透出來，回去調整內層裁片。
 
-男主角第 57 格的肩線凹口由 28.08 mm 降到 9.94 mm，腋下輪廓鼓起量由 12.29 mm 降到 5.98 mm。這些數字來自固定方向的投影。手臂朝鏡頭伸時，杯子、手肘和衣服會互相遮住，單靠正片很難量出差別。先看[對照圖原尺寸](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-studio.jpg)，再回原機位檢查抬高和放下的節奏。
+[![前輩第 71 格同一個肩頭，左邊有襯衫穿出，右邊由酒紅色外套遮住](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-shirt-check.png)](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-shirt-check.png)
+
+前輩第 71 格。左邊是 960 × 540 試拍的局部放大，右邊是 1280 × 720 正式版的原尺寸裁切。白斑來自內層襯衫，收進肩側裁片後再沿同一條相機射線檢查。
+
+男主角第 57 格的肩線凹口由 28.08 mm 降到 9.94 mm，腋下輪廓鼓起量由 12.29 mm 降到 5.98 mm。這些數字來自固定方向的投影。手臂朝鏡頭伸時，杯子、手肘和衣服會互相遮住，單靠正片很難量出差別。先看[對照圖原尺寸](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-studio.jpg)，再用[逐一慢放](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-focus.mp4)和[原速片段](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-28d-lyrics.mp4)檢查抬高和放下的節奏。
 
 [肩帶與 IK](kanpai/blender/anime/casting/quest/motionlab/lift_motion.py) · [袖根權重和裁片](kanpai/blender/anime/casting/quest/motionlab/lift_sleeve.py) · [六人量測與 CPU 重拍方法](kanpai/blender/anime/casting/quest/motionlab/README.md#六人的肩線量測)
 

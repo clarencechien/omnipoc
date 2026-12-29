@@ -1,0 +1,67 @@
+{
+  "shot": "28d",
+  "before": "c4822b6c63f4fe09d1fbaf3e7bf1d92d5abd3f8a538f10b82d9bdb5129db5580",
+  "after": "670fcbcec1a90255dd65b2e73c69f704f93241b4e8dfaba73db7cffc46e9580c",
+  "frames": 152,
+  "fps": "25/3",
+  "duration": 18.24,
+  "audio": false,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "crop_size": [
+    640,
+    600
+  ],
+  "windows": [
+    {
+      "who": "Lead",
+      "first": 31,
+      "last": 59,
+      "x": 504,
+      "y": 64
+    },
+    {
+      "who": "Junior",
+      "first": 31,
+      "last": 59,
+      "x": 88,
+      "y": 64
+    },
+    {
+      "who": "Bob",
+      "first": 60,
+      "last": 80,
+      "x": 186,
+      "y": 76
+    },
+    {
+      "who": "Senior",
+      "first": 60,
+      "last": 80,
+      "x": 562,
+      "y": 64
+    },
+    {
+      "who": "Pony",
+      "first": 81,
+      "last": 106,
+      "x": 48,
+      "y": 76
+    },
+    {
+      "who": "Host",
+      "first": 81,
+      "last": 106,
+      "x": 632,
+      "y": 64
+    }
+  ],
+  "min_luma_psnr_db": [
+    46.68,
+    46.68
+  ],
+  "sha256": "5b20bf355a9d2a87407cb8b4109b45dcc1a6cefc02f4a8de81fe9247f1c077e9",
+  "bytes": 14815660
+}

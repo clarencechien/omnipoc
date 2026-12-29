@@ -2,13 +2,25 @@
 
 ## 乾杯クエスト｜36 鏡 3D MV
 
-[**下載雙語全曲 · 3 分 17.60 秒 · 64.5 MB**](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-mv.mp4) · [兩個鏡位慢放對照 · 16.32 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-compare.mp4) · [河堤提包 · 4.64 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-river-lyrics.mp4) · [雪夜離店 · 2.88 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-departure.mp4)
+[**居酒屋舉杯新版 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-28d-lyrics.mp4) · [六人逐一比較 · 18.24 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-focus.mp4) · [**下載雙語全曲 · 3 分 17.60 秒 · 64.6 MB**](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-mv.mp4)
 
-**兩段走路已剪回正片。** 02:02.04 看主角提包過河堤，鏡頭等他走完六步才推近。03:05.40 看五個人走出居酒屋，留意馬尾女生和主角交錯的腳步。全曲保留原音軌、36 章、日文與正體中文燒字，以及 02:50.84 的六人碰杯。 [拍攝和剪接方法](kanpai/blender/anime/casting/quest/motionlab/README.md#河堤和雪夜的雙語正片) · [全曲逐格核對](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-mv.json) · [舉杯時的肩線](kanpai/blender/anime/casting/quest/motionlab/README.md#拆開舉杯時的肩線)
+**看男主角舉杯的右肩。** 這次讓鎖骨和肩胛先帶動袖山，再用手腕的位置求出手肘。三套西裝、蓬袖、針織衫和店長的工作服都調整了袖根與腋下。逐人慢放左邊是原版，右邊是新版，可以直接比較手臂抬高時的肩線。
+
+[無字幕片段](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-28d.mp4) · [上下對照 · 11.68 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-pair.mp4) · [六人肩線圖](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-studio.jpg) · [做法與量測](kanpai/blender/anime/casting/quest/motionlab/README.md#讓肩胛帶動袖根) · [全曲核對](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-mv.json)
+
+只重拍 **02:50.84 至 02:56.68** 的第 28d 鏡。四核心 CPU 跑 Cycles 原生 1280 × 720、25 fps、146 格。全曲保留兩段走路、原音軌、36 章和日文與正體中文燒字。[固定鞋子看屈膝](kanpai/blender/anime/casting/quest/motionlab/kanpai-load-study.mp4)是獨立側拍，沒有剪進全曲。
+
+[![居酒屋的三組碰杯近景與六人同框](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-28d.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-28d-lyrics.mp4)
+
+**上一版全曲和兩段走路**
+
+[**修肩前的雙語全曲 · 3 分 17.60 秒 · 64.5 MB**](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-mv.mp4) · [兩個鏡位慢放對照 · 16.32 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-compare.mp4) · [河堤提包 · 4.64 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-river-lyrics.mp4) · [雪夜離店 · 2.88 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-departure.mp4)
+
+**河堤與離店兩段走路。** 02:02.04 看主角提包過河堤，鏡頭等他走完六步才推近。03:05.40 看五個人走出居酒屋，留意馬尾女生和主角交錯的腳步。全曲保留原音軌、36 章、日文與正體中文燒字，以及 02:50.84 的六人碰杯。 [拍攝和剪接方法](kanpai/blender/anime/casting/quest/motionlab/README.md#河堤和雪夜的雙語正片) · [全曲逐格核對](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-mv.json) · [舉杯時的肩線](kanpai/blender/anime/casting/quest/motionlab/README.md#拆開舉杯時的肩線)
 
 [![河堤提包第 31 格和雪夜離店第 36 格](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-mv.mp4)
 
-**保留在全曲裡的居酒屋表演**
+**修肩前的居酒屋眼神和笑容**
 
 [**看六人的新版眼神和笑容 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-exchange-lyrics.mp4) · [上一版全曲 · 56.5 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv-exchange.mp4) · [無字幕片段](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-exchange.mp4) · [本輪前後對照 · 11.68 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-retake.mp4) · [設定稿與兩版表演對照 · 12.16 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-gaze.mp4)
 

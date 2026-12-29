@@ -227,5 +227,73 @@ class Review(unittest.TestCase):
                         self.assertLess(new[name][region][stat], old[name][region][stat])
 
 
+class Delivery(unittest.TestCase):
+    def setUp(self):
+        self.read = lambda name: json.loads((M / (name + ".json")).read_bytes())
+        self.clean = self.read("kanpai-lift-28d")
+        self.title = self.read("kanpai-lift-28d-lyrics")
+        self.previous = self.read("kanpai-cheers-exchange")
+
+    def test_preserve_the_two_walks_and_song(self):
+        old = self.read("kanpai-stride-mv")
+        new = self.read("kanpai-lift-mv")
+        self.assertEqual(set(old["replaced"]), {"23", "30a"})
+        self.assertEqual(new["replaced"], {"28d": [4271, 4417]})
+        self.assertEqual(new["source_sha256"], old["sha256"])
+        self.assertEqual(new["insert_sha256"], self.title["sha256"])
+        self.assertEqual(new["unmodified_frames"], 4794)
+        self.assertEqual((new["frames"], new["fps"], new["chapters"]), (4940, 25, 36))
+        for key in ("soundtrack", "languages", "cues", "mode", "lyric_frames", "lyrics_sha256"):
+            self.assertEqual(new[key], old[key])
+        self.assertEqual(new["languages"], ["ja", "zh-Hant"])
+        self.assertEqual(new["mode"], "burned-in")
+
+    def test_every_pose_is_a_new_cpu_frame(self):
+        for k in ("cuts", "shutter", "samples", "fps", "source_frames", "soundtrack"):
+            self.assertEqual(self.clean[k], self.previous[k])
+            self.assertEqual(self.clean[k], self.title[k])
+        self.assertEqual(self.clean["dimensions"], [1280, 720])
+        self.assertEqual((self.clean["renderer"], self.clean["device"]), ("CYCLES", "CPU"))
+        self.assertEqual((self.clean["frames"], self.clean["samples"]), (146, 44))
+        hashes = self.clean["native_frames"]
+        self.assertEqual(len(hashes), 146)
+        self.assertEqual(len(set(hashes)), 146)
+        self.assertTrue(set(hashes).isdisjoint(self.previous["native_frames"]))
+        for view in (self.clean, self.title):
+            self.assertEqual(view["clearance_sha256"], Review.digest("lift-clearance.json"))
+        self.assertFalse(self.clean["lyrics"])
+        self.assertEqual(self.title["lyrics"], ["ja", "zh-Hant"])
+        self.assertEqual(self.title["pixel_checks"]["all_frames"], 146)
+
+    def test_six_review_windows_match_the_two_shots(self):
+        from lift_focus import CUTS, COUNT, RATE
+
+        focus = self.read("kanpai-lift-focus")
+        pair = self.read("kanpai-lift-pair")
+        self.assertEqual(focus["before"], pair["top"])
+        self.assertEqual(focus["after"], pair["bottom"])
+        self.assertEqual(focus["before"], self.previous["sha256"])
+        self.assertEqual(focus["after"], self.clean["sha256"])
+        for review in (focus, pair):
+            self.assertFalse(review["audio"])
+            self.assertGreater(min(review["min_luma_psnr_db"]), 38)
+        self.assertEqual((COUNT, focus["fps"]), (152, str(RATE)))
+        self.assertEqual(focus["frames"], COUNT)
+        self.assertEqual(pair["frames"], 146)
+        self.assertEqual((focus["duration"], pair["duration"]), (18.24, 11.68))
+        ranges = {
+            name: (start, end)
+            for _, start, end, cast in self.clean["cuts"]
+            if len(cast) == 2
+            for name in cast
+        }
+        self.assertEqual(set(ranges), set(motion.STYLE))
+        self.assertCountEqual((r[0] for r in CUTS), ranges.keys())
+        for u, (name, _, _, a, b, x, y) in zip(focus["windows"], CUTS, strict=True):
+            self.assertEqual(u, dict(who=name, first=a, last=b, x=x, y=y))
+            self.assertEqual((a, b), ranges[name])
+            self.assertTrue(0 <= x <= 640 and 0 <= y <= 120 and x % 2 == y % 2 == 0)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -509,6 +509,12 @@ blender -b --factory-startup --python-exit-code 1 -P "$lab/check_cast_measure.py
 
 把[離店鏡頭](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-departure.mp4)停在第 37 格，看男主角左腳。鞋底剛接觸地面，骨盆卻在前一格就已經降到最低。接下來四格，支撐膝從約 16° 開始逐漸伸直，觀眾很難看到他接住身體的重量。整段骨盆上下移動約 45 毫米，光把起伏加大還會放大這個彈跳感。
 
+[![鞋子逐格相同，落地前一格和落地後兩格的膝蓋、骨盆對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-load-study.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-load-study.mp4)
+
+**看落地後的第二格。** [側拍對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-load-study.mp4)先原速，再慢放。左邊重播正片主角的骨架，右邊換了骨盆和膝蓋的動作。兩邊鞋子的位置和角度逐格相同。第 39 格，正片的左膝彎了 15.8°，骨盆已經往上升。試版的左膝彎了 28.7°，骨盆此時才降到最低。放大看鞋子以外的部位，就能看出誰在承重。
+
+主角五次換腳都能看出這個差別。試版也付出了代價，小腿轉動會比較急。這段[固定鞋子的試驗](kanpai/blender/anime/casting/quest/motionlab/README.md#固定鞋子看屈膝時機)用來辨認問題，沒有換進全曲。接著要一起調腳跟到前掌的滾動和髖膝的節奏，最後才驗證五個人走在一起的效果。
+
 [逐步紀錄](kanpai/blender/anime/casting/quest/motionlab/stride-rhythm.json)可把三件事分開看。
 
 - **接地。** 用鞋底網格離地低於 3 毫米作為接觸。五人連續支撐時，追蹤前一格最低點的水平移動，結果四捨五入到小數點後五位都是 0 毫米。短髮女生六次著地，鞋底前後兩區最低點的高度差只有約 0.8 至 4.1 毫米，前腳掌落下的過程不明顯。量的是這雙鞋的底面高度差，鞋跟和鞋底弧度都會影響結果。

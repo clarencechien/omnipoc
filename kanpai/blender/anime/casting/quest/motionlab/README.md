@@ -94,6 +94,35 @@ cmp "$door/rhythm.json" stride-rhythm.json
 
 [程式](stride_rhythm.py)先按[攝影紀錄](stride-30a.json)比對每人的姿勢雜湊、接觸和落腳格。鞋底取前後各 17% 的點，前端最低高度減後端最低高度，得到表內的 `toe_minus_heel_mm`。膝角 0° 代表伸直。從落腳到四格後找最大屈膝增量和骨盆最大下降量，未滿四格或支撐中斷就留空。`local_low_offset` 是落腳前三格到後四格中骨盆最低點相對落腳的格數。負數代表人先沉下去，鞋子才碰地。[逐步紀錄](stride-rhythm.json)與[判讀方式](../../../../../../guide.md#鞋底踩穩了走起來為什麼還像機器人)可分開核對。
 
+### 固定鞋子看屈膝時機
+
+[主角側拍 · 11.52 秒](kanpai-load-study.mp4) · [第 36 和 39 格](kanpai-load-study.jpg) · [動作與逐格校驗](kanpai-load-study.json)
+
+兩邊都用第 30a 鏡的 72 格骨架和冬季外套，放到同一條有十公分刻線的地面上。先原速，接著三分之一速度。左邊是現行正片，右邊只試主角的骨盆與腿。手臂保留原本的旋轉，手的位置隨軀幹走。影片沒有聲音。兩邊重新算布料，沒有重畫或扭曲原片。
+
+[試驗程式](stride_load.py)先從兩腳相繼接地的時間推算步態相位，再一起求左右髖關節高度。兩邊平均控制骨盆下沉，高差控制側傾。把前進速度的微調和骨盆轉向帶入後，固定腳踝位置與鞋子旋轉，用雙節 IK 解膝蓋，保留原本的腿部扭轉。這個例子只適用於這位主角和這段直線路徑。
+
+| 五次落腳的量測 | 正片 | 承重試驗 |
+| --- | ---: | ---: |
+| 骨盆最低點相對落腳的格數 | −1 或 0 | +2 |
+| 落腳後四格內再降的距離 | 0 mm | 3.36–3.82 mm |
+| 同一段的額外屈膝角 | 0–0.30° | 8.98–11.10° |
+| 小腿角速度變化量的第 95 百分位 | 2.57°/格² | 3.52°/格² |
+
+試版承重更清楚，部分小腿轉折也更急。兩側的接地日程和鞋子姿勢相同，這次沒有處理五人之間的步頻差。保留為示範，沒有剪入 MV。
+
+沿用上面的 `$door` 和 `$work`，把試驗寫到新目錄。[側面相機](stride_load_side.py)只對整條路徑做等距旋轉與平移。標示的膝角從大腿與小腿骨算出，0° 表示伸直。骨盆高是骨架根節點離地的高度。[剪接](stride_load_edit.py)需要 FFmpeg 的 libass 和 Noto Sans CJK TC。
+
+```bash
+study="$work/load-study"
+python3 stride_load.py "$door" "$work/soles.npz" "$study"
+blender -b --factory-startup -t 2 --python-exit-code 1 -P stride_load_side.py \
+  -- "$door" "$study" "$study/plates" --samples 5
+python3 stride_load_edit.py "$study/plates" "$study/load.json" "$study/kanpai-load-study.mp4"
+python3 stride_load_edit.py "$study/plates" "$study/load.json" "$study/kanpai-load-study.jpg" --still
+KANPAI_TAKE="$work" KANPAI_STRIDE_30A="$door" python3 -m unittest test_stride_load
+```
+
 ### 用 CPU 拍走路鏡頭
 
 建議先用[側面](stride_side.py)檢查後腳抬跟和褲管，用[俯視](stride_overhead.py)檢查兩人擦身時的鞋面。兩個檢查鏡位都用正交投影。俯視只保留兩人的鞋與腳踝，兩側都用同一款診斷用襪口，橙色代表馬尾女生，藍綠色代表主角。地面每格十公分。這些顏色只用於判讀接觸。

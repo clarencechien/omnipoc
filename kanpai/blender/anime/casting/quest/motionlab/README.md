@@ -231,6 +231,69 @@ cmp cheers-shoulder.json "$work/raised-arm-check/cheers-shoulder.json"
 
 同一套 Blender 4.3.2 與製作環境可用最後一行逐位元組比較報告。換版本時請分開檢查版本欄和量測值。程式核對[原片紀錄](cheers-exchange-clearance.json)裡的動作、手指受力和製作腳本，重算每人完整 146 格的雙層布料，核對接觸統計。接著抽出第 1 格與各自的抬臂峰值格。模擬欄已包含[袖山預調](izakaya_cloth.py)，最後一欄另有裡布整理和[密網格修形](izakaya_layers.py)。此處只比較局部的外層網格，不含渲染時的細分、布厚、滾邊和最終材質。[測試](test_shoulder_section.py)另外用已知深度的凹口、開襟邊界和鏡像姿勢驗證算法。
 
+### 讓肩胛帶動袖根
+
+[原版四層拆解](#拆開舉杯時的肩線)裡，男主角抬起右手時，肩頂像被切了一刀。這輪保留杯子和手腕的動作，從鎖骨、袖根一路修到腋下。
+
+1. **在胸口座標裡量抬臂。** [肩帶控制](lift_motion.py)先扣掉俯身和轉身的影響。持杯側新增一根掛在鎖骨下的 `Scapula.L` 或 `Scapula.R`，由 51 根變 52 根。每個人各有抬高、前送、上旋和抬手前的預備時間。以胸骨為支點旋轉鎖骨，依新肩點與舊腕點重算手肘。手放下時肩胛稍晚回位。這是動畫控制骨，沒有模擬皮下肌肉。
+2. **把轉角分散到衣料上。** [袖根權重](lift_sleeve.py)讓後肩和袖山共用肩胛控制。第一圈留在縫線上，向外經過肩胛和上臂兩段過渡，遠端保留原本的前臂與袖口權重。上方過渡占袖長 25.5%，店長為 30%，腋下再多 2.5 個百分點。依肩寬和版型調袖山、腋下收量及斜皺，針織衫和店長的工作服另修袖窿。
+3. **重跑布料，回原機位找破綻。** 每格跑 4 個子步，每子步 6 次迭代。初次試拍在前輩第 71 格看見白斑。沿當時的相機射線檢查，白襯衫穿到了酒紅外套前。收進肩側的襯衫裁片後，再檢查手放低、手舉起和回落三段。
+
+### 六人的肩線量測
+
+[同一格的六人對照](kanpai-lift-studio.jpg)固定材質顏色、正交投影和視角。淺綠是袖子，藍色是衣身。這是用模擬後的裁片網格重建的診斷畫面，省略渲染細分和裝飾。可用下方指令剪出六人逐一慢放的對照片。
+
+| 角色 | 原版抬臂最高的格號 | 這一格的肩線凹口 | 這一格的腋下鼓起量 | 整段抬手期間最大的肩線凹口 |
+| --- | ---: | ---: | ---: | ---: |
+| 男主角 | 57 | 28.08 → 9.94 | 12.29 → 5.98 | 28.21 → 10.07 |
+| 後輩 | 56 | 24.51 → 9.25 | 12.16 → 4.80 | 24.51 → 9.25 |
+| 短髮女生 | 86 | 5.43 → 0.54 | 5.00 → 1.57 | 5.73 → 1.23 |
+| 前輩 | 98 | 16.76 → 4.86 | 13.75 → 0.15 | 17.00 → 5.15 |
+| 馬尾女生 | 56 | 10.31 → 3.16 | 15.20 → 3.82 | 10.48 → 3.19 |
+| 店長 | 101 | 24.46 → 6.64 | 22.26 → 3.38 | 25.54 → 7.15 |
+
+單位是投影毫米，左數字是原版，右數字是新版。[原版紀錄](exchange-profile.json)和[新版紀錄](lift-profile.json)都以持杯側上臂相對胸口的角度選格。表格前兩項沿用原版峰值格與 29° 視角。上側量肩線偏離兩端連線的深度，下側先轉到上臂方向，再量下緣鼓起後回縮的高度。最後一項各取該版抬臂至少 60° 的所有影格，避免峰值移到別格卻沒被量到。[程式](lift_profile.py)另在新舊峰值格檢查 22° 和 36°。輪廓深度只能比較外形，判斷穿模要另外檢查網格。
+
+- [三套西裝](lift-yoke.json)逐格檢查持杯側襯衫前片對外套前片、裡布和袖子。每格取快門開、中央、關閉三個時點。3 人 × 146 格 × 3 時點 × 3 組表面，共 3,942 次檢查未測到相交。前輩第 71 格的原試拍位置也另外做了射線檢查。
+- [手掌校驗](lift-hands.json)把獨立拍攝的手掌頂點與場景模型逐一對位，再故意移動一點 0.1 mm，確認檢查程式能抓到錯位。[整桌檢查](lift-clearance.json)保留眼神、指節、杯把、袖口、衣料及相鄰角色的取樣結果。檢查範圍限於列出的表面和時點。
+
+### 用 CPU 重拍抬肩和袖根
+
+先沿用[製作環境](#重做這組試驗)和[上一輪的準備步驟](#在-cpu-重拍同一段)，取得第 28d 鏡動作和 `$work/cheers/cache`。取回 Git LFS 的場景、兩段走路都已入鏡的全曲及上版居酒屋無字幕片段。從 motionlab 執行。新版手掌校驗、擷取和整桌建模都用同一版本 Blender 與相同執行緒數，避免細分網格的頂點編號不同。
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+out="$work/lift"
+cache="$out/cache"
+proof="$out/check/cheers-table-clearance.json"
+mkdir -p "$cache" "$out/check" "$out/edit"
+blender_run lift_stage.py prepare "$work" "$cache"
+blender_run lift_stage.py capture "$work" "$cache" "$out/layers"
+blender_run lift_check.py hands "$work" "$cache" "$out/check" --layers "$out/layers"
+blender -b --factory-startup -t 2 --python-exit-code 1 -P lift_yoke.py \
+  -- "$work" "$cache" "$out/yoke"
+blender_run lift_check.py "$work" "$cache" "$out/check" --width 1280 \
+  --samples 44 --shutter 126 --passes 10 --jobs 3 --layers "$out/layers"
+blender_run lift_stage.py "$work" "$cache" "$out/final" --width 1280 \
+  --samples 44 --shutter 126 --passes 10 --jobs 3
+python3 lift_edit.py "$out/final" "$proof" "$out/edit" --yoke "$out/yoke/lift-yoke.json"
+python3 lift_focus.py kanpai-cheers-exchange.mp4 "$out/edit/kanpai-lift-28d.mp4" \
+  "$out/edit/kanpai-lift-focus.mp4"
+```
+
+[拍攝程式](lift_stage.py)將肩胛控制限在這六人這一鏡。[手指與場景檢查](lift_check.py)和[西裝檢查](lift_yoke.py)分開執行。[剪輯](lift_edit.py)會比對原始動作、程式版本、手指解算與布料結果。逐人慢放用 [FFmpeg 和 libass](lift_focus.py)把兩版各裁出相同的 640 × 600 原始像素，沒有放大或補格。以 25/3 fps 播放 152 格，左右共核對 304 個裁切畫面。上方及下方的字卡使用 Noto Sans CJK TC。
+
+只重做六人的肩線量測時，沿用新舊握杯快取和檢查檔，跳過整段算圖。數字先從網格量出，最後才用 [Cycles 拍對照圖](lift_studio.py)。
+
+```bash
+blender -b --factory-startup -t 1 --python-exit-code 1 -P lift_profile.py \
+  -- "$work" "$work/cheers/cache" cheers-exchange-clearance.json "$out/old" --studio
+blender -b --factory-startup -t 1 --python-exit-code 1 -P lift_profile.py \
+  -- "$work" "$cache" "$proof" "$out/new" --studio
+blender_run lift_studio.py "$out/old" "$out/new" "$out/edit/kanpai-lift-studio.jpg"
+KANPAI_TAKE="$work" python3 -m unittest test_lift
+```
+
 ### 用 CPU 重拍眼神和笑容
 
 在 motionlab 目錄執行。先完成[環境設定與握杯解算](#在-cpu-重拍同一段)的 `prepare` 和 `inspect`，確認 Git LFS 已取回基礎場景、設定稿與全曲。使用新的輸出路徑，讓初版保留原有的相機和表演。

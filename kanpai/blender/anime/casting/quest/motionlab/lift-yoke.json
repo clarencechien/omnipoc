@@ -1,0 +1,235 @@
+{
+  "blender": "4.3.2",
+  "scripts": {
+    "izakaya_stage.py": "2db21d4367435bde1429b60ec9f344ca34a26aecd5db4325406c61ad7a21a419",
+    "izakaya_lens.py": "64463f2ff6551eda552c2b22b6e98380aa4f533d3db76eb70f244f57b09a6e30",
+    "izakaya_motion.py": "86e9c68ba4278f99721c7b63310b804e13f086a3a1fea992ad58dc0ec39a1239",
+    "izakaya_palm.py": "217ab4dfe39dd7e895065eee6d064736fb942281ae21b54dc8a6f3a2b13fcfd7",
+    "izakaya_watch.py": "ee7f3c33882824259be443e1e06c21af23cc66fe565a8ac609c3eaea3b394d56",
+    "izakaya_cloth.py": "1c1fb6693aaf88edd9a135823b849c4da2e9b9e79b1a755f0762b935e4924a0e",
+    "izakaya_hair.py": "bd237cd9527074608d2641a9e0b507a77a2f77be87d47d30aaf4fefda72dde1a",
+    "izakaya_layers.py": "c28f9b58294c4eafd1302139bf07a1d33cf78dbc2d594527df4d407abe00beb1",
+    "izakaya_room.py": "b359d9bd95254dfc0b7da117d18abfff9aab5cf281597ec15c4e9621f1b00990",
+    "izakaya_finish.py": "58440c6a64de75e272460ef47ac1f688ce8378cb27734f174c31f3fdc1d052e2",
+    "toast_acting.py": "23b4ae59f2613ff448ea924ca53e66576324149b1f559f567a5d58c4c06dc06f",
+    "toast_performance.py": "aa6c9b57bdd5cb896e14f3c6a3decc6561a81268e459147cf8fcd581d6ae2ed7",
+    "xr_acting.py": "c4141073499bcfb07187ac13a442364c02b535dfef00b273c6511750c3c14bb0",
+    "sleeve_fit.py": "d2e595362a72a3335c4bc2808e8b8a4f6be8d462cb81945747e036c57cb0588d",
+    "character_studio.py": "a73f6bef3f63421d0d6fa0e8c2714ee2a9e2b5ac53ba3ef65b246197a16025b5",
+    "character.py": "78e34c5023189c9146df5a93c456a97dd5be86ceecb39072be98a43597b78a00",
+    "refinement.py": "c0c5ba345597df8167f2bbaefd087f48092af61bdf3e2f8ad57eb4bcc99d3d03",
+    "likeness.py": "baf3d3ddd071ae0d3f02cc2dcf351fcf5c40198c2f2839a6c777f4322b75e4ae",
+    "tailoring.py": "51c1b74f52a8525a0effa976df7c10e7303a5663d2899cbdca019e40fc4933aa",
+    "actor.py": "e3bcba8748117ed020c33211a2bf34c3f250849fb8dbd2e78589a64a74d97603",
+    "armscye.py": "be3d44cd8fb7630a4d4c4b51aa02ef96b7b50f8eb03ce1205361fafa1aefb9c1",
+    "art.py": "ad37ca228efb535e9e312ca1936996549aaa57efa584f493281fc955c199f737",
+    "blocks.py": "9beac24a8e38b3cc981ef01b08a8d01788d84853c9b1f0f89300deadfb4476ad",
+    "bones.py": "e31e410637093894a20df5b13bd1642208e4a2aa04f0a26c1f5c4e9bddc16a3d",
+    "contact.py": "e137432d5f5ae5c7e62641599e55213a47358ceeadeca1911bf997d1e416348b",
+    "face.py": "c4dac13837dfcacb2a3c37f8174db08161cf0935d0d910cc965a46f6214e02ec",
+    "handpose.py": "7316102b368cec21f273aa0465b55b8275fd545b7982f807d61af94800605c21",
+    "joints.py": "ad52b673976512b75f1452bfb09c9b22c7236352a3c2b7c55ad5b511cb62ef1c",
+    "lens.py": "e60775e6599fc88cc4393b7db7eec7fe414150d363869f281a8cd7443f0e733f",
+    "needle.py": "702a02d7ddf24610be13bb9b667e595bf03ac214b79a391e78352c628090c4d0",
+    "shapes.py": "0de5fcd44c87c1e25baca614623209a2b00c6d67598ea7c0bd42ac3cb2207cfd",
+    "sizing.py": "140437fd475a2fc245768ac3a9f090883e12f929f078953fbf439f9d49374a4b",
+    "studio.py": "ceb0a100da6b282a84824cda2bdf2c61460d7b6e58365c52709b9c191f50d032",
+    "deform.py": "f6a1e46cea2a10984c72c3889a810a6e8db8fb871880d9e4fd709e02f4ef923e",
+    "drape.py": "07519319f615c1581a3a95709b8cbddf11a4a0a60b6f1ea51307ec4011eed022",
+    "glassware.py": "5572bdf17f3a2f79ccd4ee0b2f576a409584791a5346acf15e0d5b7343ac48f5",
+    "lighting.py": "63608022772c657b33f2c8748330b07237a387f6d9e3debff4c558d9a358118b",
+    "location.py": "6523a2559d4eeb5533ef19986c0f96872510f290651734e47b8f2813e2ea9ece",
+    "performer.py": "db9608cbc53d2531fecc8eeda6de0a1858566ca9ac2d56c1fccf45ac2cfa1acb",
+    "shutter.py": "038accfa1c841d69b83bf83fcc6258a566441f6d53a98b3b169956d10e6b8a6f",
+    "slosh.py": "249930a7741198306f25a1bf5e6a2a4f76c2a27678ad1c3b39878db813b097d9",
+    "tavern.py": "c0c7d29155c4c757a3e66f4b16e44ab83403d48896a276be7d21befcff366a7c",
+    "suitroom.py": "b42160b933f7351b238aba80e3232930e3f1b36440d8032bd50e28b08b4315de",
+    "scenery.py": "0ed3ec0c7e1fe8b96c30c65ee52885745049a2ecb48ebe91506247c73dd63ae3",
+    "wisp.py": "c6ba6c4c50a7067482e515d535ddcaf2e37382c891c8fa0ab075f3fa4acabb07",
+    "players.py": "d20f94f715471a3ccae7625c463a32a8706bd1b7023c5ae015d2a9a0565dfdbb",
+    "cloth.cpp": "16f1805224567e2a8a4ce970f416fa6b8364f07077c13803de6ff8fd6a7bf12b",
+    "strand.cpp": "3f2f8dce5054547442dfe2a462bab64c1d8a8bc902e1fc300be1956d888f2dd9",
+    "grip_stage.py": "3314fcf7dd2f2f181f71b6581362fa7fce6d4d093e1b0f1c73773658463a2728",
+    "grip_finish.py": "0b7a897d6eb2192b5916a6e31ea0eca0d3e158ca0c6596669acf6b0fa86d678e",
+    "grip_detail.py": "00964855973387199fc83969ff898644056cb8d48b81eda5823785c6b7445fed",
+    "grip_tissue.py": "7bc537df161f09054f823e89d146dbe5deddbc9c4dadd6ae0011f753cc9589e3",
+    "grip_motion.py": "67a2e872a88db647950c1e3339a77d8a8ae178b915ba0081898d0b567f2abad6",
+    "grip_load.py": "cfd5f729c3e4539c83bd8aeaa50ccad7b340d3c09a725f6e2980197f032f7047",
+    "grip_muscles.py": "f2af748cecd10e687998eb5b3e2ab79faf986f75b7a6a588ae548072b5cb8379",
+    "grip_contact.py": "2cdfadff47e37296126a726167aff385b04eb9048d494db2c7e07e289d466fa8",
+    "izakaya_refine.py": "b736bdd6e1679d951a6a2168ab16534b65db19dae48261f20a7f3a7504bdb4e0",
+    "groom3.py": "07d283a111a6cba31fd6e880135784f50378960148b1ebaf78c40d93aa193a09",
+    "cheers_motion.py": "6e136f8bc7e3adab16c549013ac3baea80ccaba5e4db101410a39821f59ed943",
+    "cheers_gesture.py": "eb1547e072f5867da1d66fec58e13b8bbf9e7915d4f47ce444b8fe6ba1ac8298",
+    "cheers_cloth.py": "878b6e5244cc01efd7c85019c7bedca6770f85009c013ddf0bcd8786602fa396",
+    "cheers_acting.py": "c868bdc1149fb47c87c2091410b169294db3874c296c567c1388dcdb29d3d2c2",
+    "cheers_anatomy.py": "0103d95d6a010957a60225d09e233ad3683538731fb6c5f856f59870e7c13481",
+    "cheers_stage.py": "253f4c6902c0702c78227bd4e845bc6bf846b69252747f2ddfa86c12d3bf86d8",
+    "cheers_faces.py": "69389f7c4cc998dbf5dc3be96424d72559657ea88f0b1d98e617b96ee17f6f0f",
+    "xr-curves.json": "5a7a5d7425a09949181bc3358966d0e6bab3ecea10c38b177c829bcc99189248",
+    "portrait.py": "baf161f826b1a93f81149df6ed7b1811a6b53338c4a97d7a05d2085c5413f7e0",
+    "cheers_blocking.py": "fe8b345ed5cc853c9f9de2afcab9d88ffbcbcf3a3106648ba6991f85152484aa",
+    "cheers_table.py": "bef005fe1a7fc84827d23ee569b894cb47e0602bbe93c53cd1d2979f9b377224",
+    "cheers_supper.py": "3cf38129a505dd2026b81a244e0ba7374dd7a4f158640cd56484403aa1da68f8",
+    "cheers_fibre.py": "6574bb4be0a50ca0a618dee6633c8f30232a1049d85593e84f9625d2123c1402",
+    "cheers_eyeline.py": "c82532551837e085b4feb9767d5a788a6c234fc1f9458cda7328b427d77eaff8",
+    "cheers_cuff.py": "dc07a5cad7ae1d13855843678c640eb8aa5457ddf9777d2b37ae74995d19cbaf",
+    "snacks.py": "129d11e21ae0ab8b3a7a4873e5756dd72e11a33c86fd470287998b5e56a4a7a6",
+    "light.py": "793146f551c35bf6f4a85c15fdb744a3aa21c7b96e103ed9fcbd0ea13de91a8d",
+    "recover.py": "1c609fa0fb0742a8daf550befbb698c0a71e9d5b95f6a87dbdc3840db56af785",
+    "seating.py": "a2c003e0be1f0a76efd572fc9a4abe56f10afde1ac356d45a97cbf1f61d8b445",
+    "cheers_sight.py": "2518f84266ad8a6aaeef0b5b52b84c97980c0ceace017d69a90e40fd2c0f38d6",
+    "cheers_lens.py": "6bf85cecc67abb36cadf048a21b64bf13d0241626d823fdbe9135a9b878809c6",
+    "cheers_flow.py": "d6f1a0827c9e1c2ae119ae420fa5ef8ab5b31bc83398afb6e504751060311102",
+    "cheers_tailoring.py": "57dbecab2bb93680d4f5841ee5787b411139d811424e23f6b09d996a048a84ba",
+    "cheers_exchange.py": "31e2ecab62c5d73645ac238c00427194ef702ad9012210e9246a0d4a44b02fde",
+    "cheers_exchange_check.py": "a2929abefff4bcfa5627d1587c1565731f2f761309a7785def14db0d5aa30cc2",
+    "lift_motion.py": "43d4b3486abb894ffac177ff09f1695ef77d4b7c87ed90ec8d392870127dd771",
+    "lift_sleeve.py": "2d665114a237982b143631628708950fe907b7e88075adc9c254b94db6e80932",
+    "lift_stage.py": "09c18675b8f7b07685ee34da00c51532ae25490f1925393425f949f29973dee0"
+  },
+  "shot": "28d",
+  "shutter": 126,
+  "probe_sha256": "c1e7079edf468d9bd4c2f283cd0b8c87774d308766c8d4088ad2e733121ae61e",
+  "suits": {
+    "Senior": {
+      "arm": ".L",
+      "frames": 146,
+      "cloth": {
+        "frames": 146,
+        "patterns": 16,
+        "layers": 2,
+        "particles_per_layer": 6524,
+        "links_per_layer": 35206,
+        "darts": 419,
+        "capsules": 18,
+        "substeps": 4,
+        "iterations": 6,
+        "max_seam_mm": 0.0,
+        "layer_mm": [
+          3.1424,
+          3.1425,
+          4.3966,
+          18.5519
+        ],
+        "outer_motion_mm": [
+          3.601,
+          7.657,
+          17.156
+        ],
+        "pulse_mm": 0.373,
+        "contacts": {
+          "point": 702656,
+          "capsule": 1015468,
+          "interlining": 8561463
+        }
+      },
+      "pads": "2d542dfd3d7cf96a872984108c19571407d7995d8890cc2517e86e428d5966e1",
+      "motion": "2d94d1b81f050fbaf3f23805fcff0138b2ec8f3f783382e86ac0524aa034f7cb",
+      "spot": {
+        "frame": 71,
+        "dimensions": [
+          960,
+          540
+        ],
+        "pixel_center": [
+          789.5,
+          281.5
+        ],
+        "depth_mm": {
+          "shirt": 2417.112,
+          "jacket": 2367.581,
+          "lining": 2391.06
+        }
+      },
+      "samples": {
+        "jacket": 438,
+        "lining": 438,
+        "sleeve": 438
+      },
+      "intersections": 0
+    },
+    "Lead": {
+      "arm": ".R",
+      "frames": 146,
+      "cloth": {
+        "frames": 146,
+        "patterns": 16,
+        "layers": 2,
+        "particles_per_layer": 6468,
+        "links_per_layer": 34974,
+        "darts": 416,
+        "capsules": 18,
+        "substeps": 4,
+        "iterations": 6,
+        "max_seam_mm": 0.0,
+        "layer_mm": [
+          3.0066,
+          3.0067,
+          4.1545,
+          15.9235
+        ],
+        "outer_motion_mm": [
+          2.877,
+          7.069,
+          15.74
+        ],
+        "pulse_mm": 0.266,
+        "contacts": {
+          "point": 318574,
+          "capsule": 1144908,
+          "interlining": 8547567
+        }
+      },
+      "pads": "6fd98d9ec19cb27475455637a9c313b34b18e5c689affe99e4e5c2d9739a26f4",
+      "motion": "4b61452b2a0edbfa2f6246f0227372eed3b575fac7093631a340e4c0b40e1ae5",
+      "samples": {
+        "jacket": 438,
+        "lining": 438,
+        "sleeve": 438
+      },
+      "intersections": 0
+    },
+    "Junior": {
+      "arm": ".R",
+      "frames": 146,
+      "cloth": {
+        "frames": 146,
+        "patterns": 16,
+        "layers": 2,
+        "particles_per_layer": 6524,
+        "links_per_layer": 35290,
+        "darts": 419,
+        "capsules": 18,
+        "substeps": 4,
+        "iterations": 6,
+        "max_seam_mm": 0.0,
+        "layer_mm": [
+          2.9788,
+          2.979,
+          4.0766,
+          17.6536
+        ],
+        "outer_motion_mm": [
+          2.585,
+          6.981,
+          14.583
+        ],
+        "pulse_mm": 0.24,
+        "contacts": {
+          "point": 268120,
+          "capsule": 751864,
+          "interlining": 8176770
+        }
+      },
+      "pads": "e3dc57209efd7cd6cfe97342967fa82f98c7c1a63bfec3fa9c26773de9ac8243",
+      "motion": "8b68165b6fd76dcbff034add4790f9e9851ca0849900b63fc18b97747c3d29e4",
+      "samples": {
+        "jacket": 438,
+        "lining": 438,
+        "sleeve": 438
+      },
+      "intersections": 0
+    }
+  }
+}

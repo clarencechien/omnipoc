@@ -1,0 +1,273 @@
+{
+  "shot": "28d",
+  "take": "exchange",
+  "blender": "4.3.2",
+  "clearance_sha256": "df5e7260afb0d15bca4c4e6f9c3902552247f28ac5e8dce74ceda4992ac19857",
+  "scripts": {
+    "lift_profile.py": "83aef8ca7ba456091b7ce2871491353c24ed7b12ab2c905e0710bafa191d1fb1",
+    "shoulder_section.py": "7e264ef63be5a00c6ff7da3c1daa610edc3dced4572d17a1d89f1cd3511dec54",
+    "cheers-shoulder.json": "e1287ac951dbc9c930efc7fb69c568c7526483ca8262d64fe12027070b6cf7a5"
+  },
+  "peak_views": [
+    22,
+    29,
+    36
+  ],
+  "tracking_view": 29,
+  "raised_min_deg": 60,
+  "samples": 257,
+  "peak_columns": [
+    "notch_mm",
+    "underarm_mm"
+  ],
+  "notch": "Depth below the chord from shoulder to half projected elbow reach",
+  "underarm": "Largest outward crest to subsequent trough along -0.35 to +0.45 of projected upper arm length",
+  "cast": {
+    "Bob": {
+      "arm": ".R",
+      "bones": 51,
+      "frames": 146,
+      "panel": "Lantern.R",
+      "max_clavicle_arm_gap_mm": 0.0,
+      "original_peak": 86,
+      "peak": 86,
+      "peak_deg": 90.01,
+      "rise_at_original_peak_mm": 11.03,
+      "advance_at_original_peak_mm": 42.64,
+      "peaks_mm": {
+        "86": {
+          "22": [
+            5.56,
+            4.6
+          ],
+          "29": [
+            5.43,
+            5.0
+          ],
+          "36": [
+            5.31,
+            5.36
+          ]
+        }
+      },
+      "raised_frames": 98,
+      "notch": {
+        "median_mm": 4.97,
+        "p95_mm": 5.71,
+        "max_mm": 5.73,
+        "frame": 109
+      },
+      "underarm": {
+        "median_mm": 3.06,
+        "p95_mm": 5.19,
+        "max_mm": 5.36,
+        "frame": 81
+      }
+    },
+    "Senior": {
+      "arm": ".L",
+      "bones": 51,
+      "frames": 146,
+      "panel": "Set sleeve.L",
+      "max_clavicle_arm_gap_mm": 0.0,
+      "original_peak": 98,
+      "peak": 98,
+      "peak_deg": 88.75,
+      "rise_at_original_peak_mm": 18.26,
+      "advance_at_original_peak_mm": 61.16,
+      "peaks_mm": {
+        "98": {
+          "22": [
+            8.33,
+            12.27
+          ],
+          "29": [
+            16.76,
+            13.75
+          ],
+          "36": [
+            24.18,
+            15.52
+          ]
+        }
+      },
+      "raised_frames": 97,
+      "notch": {
+        "median_mm": 11.73,
+        "p95_mm": 16.61,
+        "max_mm": 17.0,
+        "frame": 99
+      },
+      "underarm": {
+        "median_mm": 8.45,
+        "p95_mm": 13.92,
+        "max_mm": 14.15,
+        "frame": 95
+      }
+    },
+    "Junior": {
+      "arm": ".R",
+      "bones": 51,
+      "frames": 146,
+      "panel": "Set sleeve.R",
+      "max_clavicle_arm_gap_mm": 0.0,
+      "original_peak": 56,
+      "peak": 56,
+      "peak_deg": 97.17,
+      "rise_at_original_peak_mm": 8.66,
+      "advance_at_original_peak_mm": 45.26,
+      "peaks_mm": {
+        "56": {
+          "22": [
+            24.94,
+            12.13
+          ],
+          "29": [
+            24.51,
+            12.16
+          ],
+          "36": [
+            23.49,
+            12.16
+          ]
+        }
+      },
+      "raised_frames": 110,
+      "notch": {
+        "median_mm": 22.6,
+        "p95_mm": 24.03,
+        "max_mm": 24.51,
+        "frame": 56
+      },
+      "underarm": {
+        "median_mm": 13.62,
+        "p95_mm": 17.9,
+        "max_mm": 18.67,
+        "frame": 40
+      }
+    },
+    "Lead": {
+      "arm": ".R",
+      "bones": 51,
+      "frames": 146,
+      "panel": "Set sleeve.R",
+      "max_clavicle_arm_gap_mm": 0.0,
+      "original_peak": 57,
+      "peak": 57,
+      "peak_deg": 102.05,
+      "rise_at_original_peak_mm": 10.04,
+      "advance_at_original_peak_mm": 51.63,
+      "peaks_mm": {
+        "57": {
+          "22": [
+            28.96,
+            12.3
+          ],
+          "29": [
+            28.08,
+            12.29
+          ],
+          "36": [
+            26.85,
+            12.26
+          ]
+        }
+      },
+      "raised_frames": 111,
+      "notch": {
+        "median_mm": 23.9,
+        "p95_mm": 27.74,
+        "max_mm": 28.21,
+        "frame": 55
+      },
+      "underarm": {
+        "median_mm": 13.87,
+        "p95_mm": 16.31,
+        "max_mm": 16.43,
+        "frame": 82
+      }
+    },
+    "Pony": {
+      "arm": ".L",
+      "bones": 51,
+      "frames": 146,
+      "panel": "Bunched sleeve.L",
+      "max_clavicle_arm_gap_mm": 0.0,
+      "original_peak": 56,
+      "peak": 56,
+      "peak_deg": 97.49,
+      "rise_at_original_peak_mm": 7.39,
+      "advance_at_original_peak_mm": 44.41,
+      "peaks_mm": {
+        "56": {
+          "22": [
+            12.23,
+            14.83
+          ],
+          "29": [
+            10.31,
+            15.2
+          ],
+          "36": [
+            8.29,
+            15.45
+          ]
+        }
+      },
+      "raised_frames": 105,
+      "notch": {
+        "median_mm": 9.04,
+        "p95_mm": 10.22,
+        "max_mm": 10.48,
+        "frame": 54
+      },
+      "underarm": {
+        "median_mm": 15.13,
+        "p95_mm": 17.34,
+        "max_mm": 17.42,
+        "frame": 74
+      }
+    },
+    "Host": {
+      "arm": ".L",
+      "bones": 51,
+      "frames": 146,
+      "panel": "Indigo sleeve.L",
+      "max_clavicle_arm_gap_mm": 0.0,
+      "original_peak": 101,
+      "peak": 101,
+      "peak_deg": 88.13,
+      "rise_at_original_peak_mm": 16.52,
+      "advance_at_original_peak_mm": 59.77,
+      "peaks_mm": {
+        "101": {
+          "22": [
+            24.71,
+            21.5
+          ],
+          "29": [
+            24.46,
+            22.26
+          ],
+          "36": [
+            23.98,
+            22.68
+          ]
+        }
+      },
+      "raised_frames": 94,
+      "notch": {
+        "median_mm": 21.16,
+        "p95_mm": 24.85,
+        "max_mm": 25.54,
+        "frame": 120
+      },
+      "underarm": {
+        "median_mm": 16.5,
+        "p95_mm": 22.47,
+        "max_mm": 22.89,
+        "frame": 98
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "shot": "28d",
+  "blender": "4.3.2",
+  "scripts": {
+    "cheers_hand_probe.py": "05413c61c0331d923e57ea72babcb67aac5f4b3aa404b2ff4985cdcd47f9fa03",
+    "cheers_hand_ids.py": "2a63726c8c790176a96d134304e7be515a2e9e052174e21e233fdee3a3d36408",
+    "cheers_exchange_check.py": "a2929abefff4bcfa5627d1587c1565731f2f761309a7785def14db0d5aa30cc2",
+    "cheers_clearance.py": "833447b3dda0a1b6f9a91ee0a2b33ba6f7a3d2e2d9b9a051001ef44fef1a13e9",
+    "cheers_exchange.py": "31e2ecab62c5d73645ac238c00427194ef702ad9012210e9246a0d4a44b02fde",
+    "grip_capture.py": "252dd29b9c8b00dcb821376437682ea6375a42efcd2bc07fd567027dc82567fc",
+    "lift_motion.py": "43d4b3486abb894ffac177ff09f1695ef77d4b7c87ed90ec8d392870127dd771",
+    "lift_stage.py": "09c18675b8f7b07685ee34da00c51532ae25490f1925393425f949f29973dee0",
+    "lift_check.py": "01b5b09ac524756fdf01759b5f7992ac8fe7b3cd24f2a94b5a5b2f142f9a448e"
+  },
+  "control": {
+    "frame": 146,
+    "live_vertex": 119,
+    "axis": "Y",
+    "offset_mm": 0.1
+  },
+  "hands": {
+    "Bob": {
+      "source": "3cb8ce5405d2f89290ac72829015337303a1bc6979146d298c3729803a687499",
+      "vertices": 7173,
+      "frames": 146,
+      "max_delta_mm": 0.004348,
+      "material_script": "2a63726c8c790176a96d134304e7be515a2e9e052174e21e233fdee3a3d36408",
+      "material_frames": 146,
+      "max_material_error": 0.0,
+      "reindexed": 3583,
+      "shifted_delta_mm": 0.101833
+    },
+    "Senior": {
+      "source": "5260057bfd34d4c8fd3fc7beff1c23be4e2ea78126e264fd05af3a608fe0ce05",
+      "vertices": 6875,
+      "frames": 146,
+      "max_delta_mm": 0.00432,
+      "material_script": "2a63726c8c790176a96d134304e7be515a2e9e052174e21e233fdee3a3d36408",
+      "material_frames": 146,
+      "max_material_error": 0.0,
+      "reindexed": 3434,
+      "shifted_delta_mm": 0.097663
+    },
+    "Junior": {
+      "source": "e631f0a7a327b7bad01d105ff809d65dfae32449dcc3ff4fcc91a909d75070e2",
+      "vertices": 6813,
+      "frames": 146,
+      "max_delta_mm": 0.004319,
+      "material_script": "2a63726c8c790176a96d134304e7be515a2e9e052174e21e233fdee3a3d36408",
+      "material_frames": 146,
+      "max_material_error": 0.0,
+      "reindexed": 3402,
+      "shifted_delta_mm": 0.100621
+    },
+    "Lead": {
+      "source": "c84e6a290d781391e323b2d342e311daceeb70668dd1077a59326962ef475bda",
+      "vertices": 6813,
+      "frames": 146,
+      "max_delta_mm": 0.004466,
+      "material_script": "2a63726c8c790176a96d134304e7be515a2e9e052174e21e233fdee3a3d36408",
+      "material_frames": 146,
+      "max_material_error": 0.0,
+      "reindexed": 3402,
+      "shifted_delta_mm": 0.102128
+    },
+    "Pony": {
+      "source": "4c065c623d7083d0aca00210ad970337f8295b91b541679a31592111e31eb9c7",
+      "vertices": 7167,
+      "frames": 146,
+      "max_delta_mm": 0.004329,
+      "material_script": "2a63726c8c790176a96d134304e7be515a2e9e052174e21e233fdee3a3d36408",
+      "material_frames": 146,
+      "max_material_error": 0.0,
+      "reindexed": 3579,
+      "shifted_delta_mm": 0.100191
+    },
+    "Host": {
+      "source": "02bfb0485ea29c4e5b21ebce179de93f387daf508030478c252ddaa5c82c969f",
+      "vertices": 7967,
+      "frames": 146,
+      "max_delta_mm": 0.004367,
+      "material_script": "2a63726c8c790176a96d134304e7be515a2e9e052174e21e233fdee3a3d36408",
+      "material_frames": 146,
+      "max_material_error": 0.0,
+      "reindexed": 3978,
+      "shifted_delta_mm": 0.100146
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "frames": 4940,
+  "fps": 25,
+  "chapters": 36,
+  "cues": 57,
+  "mode": "burned-in",
+  "languages": [
+    "ja",
+    "zh-Hant"
+  ],
+  "lyric_frames": 3545,
+  "lyrics_sha256": "58351e579a0ac8e1b882a439aae27ecd8afd551111781501d84dff3f93bc051e",
+  "subtitle_streams": 0,
+  "soundtrack": "SHA256=d897fe2e341536db7b50f7514239289b295128476988c21606a0f259edf199cb",
+  "source_sha256": "a7597f2e4a59fac7535a6cf131f87b31e937a74d26e5c223e3a2fee1bf7771c2",
+  "inserts_sha256": {
+    "23": "b19908fc54aa013ec36f3bff2dd6a04bd52673c1ef53788ef1cd4de6d25d599c",
+    "30a": "1ef03cdc5c904609f729ebc2e23976cc7a5103c263e56a089186d967afad98fa"
+  },
+  "replaced": {
+    "23": [
+      3051,
+      3167
+    ],
+    "30a": [
+      4635,
+      4707
+    ]
+  },
+  "unmodified_frames": 4752,
+  "checks": [
+    "all decoded frames",
+    "chapter titles and timing",
+    "AAC stream"
+  ],
+  "sha256": "510dc4465150c3c8bb4ca6c7bd352919b77971b3650f5eed79f0ee8b01aff6c2",
+  "bytes": 64537636
+}

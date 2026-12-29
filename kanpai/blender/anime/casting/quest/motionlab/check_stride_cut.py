@@ -25,7 +25,7 @@ from stride_edit import BASE, WINDOWS, verify_master
 from stride_stage import POSE, fingerprint, read
 from stride_departure import COSTUMES, PLAYERS, SIGNATURE
 from stride_dress import WEARERS, OFFSET
-from stride_review import TOTAL as REVIEW_FRAMES
+from stride_review import inspect_review
 from stride_take import LANDINGS
 
 
@@ -256,7 +256,7 @@ def validate(folder, prior):
         raise ValueError("Review river captions or excerpt audio")
     motion, cuff, group = contacts(parts)
     comparison, cmp = movie(folder, "compare")
-    inspect(comparison, 1280, 720, REVIEW_FRAMES, audio=False)
+    inspect_review(comparison)
     if (
         cmp["before"] != base["sha256"]
         or cmp["after"] != out["sha256"]

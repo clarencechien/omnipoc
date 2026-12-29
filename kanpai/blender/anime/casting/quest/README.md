@@ -1,8 +1,14 @@
 # 乾杯クエスト ｜ 全曲 3D 製作
 
-[**看六人的新版眼神和笑容 · 5.84 秒**](motionlab/kanpai-cheers-exchange-lyrics.mp4) · [全曲雙語 MV · 56.5 MB](motionlab/kanpai-cheers-mv-exchange.mp4) · [無字幕片段](motionlab/kanpai-cheers-exchange.mp4) · [本輪前後對照 · 11.68 秒](motionlab/kanpai-cheers-retake.mp4) · [設定稿與兩版表演對照 · 12.16 秒](motionlab/kanpai-cheers-gaze.mp4)
+[**下載雙語全曲 · 3 分 17.60 秒 · 64.5 MB**](motionlab/kanpai-stride-mv.mp4) · [兩個鏡位慢放對照 · 16.32 秒](motionlab/kanpai-stride-compare.mp4) · [河堤提包 · 4.64 秒](motionlab/kanpai-stride-river-lyrics.mp4) · [雪夜離店 · 2.88 秒](motionlab/kanpai-stride-departure.mp4)
 
-後輩先看向主角，再看杯緣。短髮女生笑到閉眼，睜開時回望前輩。最後換馬尾女生和店長舉杯。全曲保留原聲和日文、正體中文歌詞，只有 02:50.84 至 02:56.68 的居酒屋第 28d 鏡換成這次的 3D 動畫。 [鏡頭、檢查與 CPU 重拍方法](motionlab/README.md#六人的眼神和笑容)
+**兩段走路已剪回正片。** 02:02.04 看主角提包過河堤，鏡頭等他走完六步才推近。03:05.40 看五個人走出居酒屋，留意馬尾女生和主角交錯的腳步。全曲保留原音軌、36 章、日文與正體中文燒字，以及 02:50.84 的六人碰杯。 [拍攝和剪接方法](motionlab/README.md#河堤和雪夜的雙語正片) · [全曲逐格核對](motionlab/kanpai-stride-mv.json) · [舉杯時的肩線](motionlab/README.md#拆開舉杯時的肩線)
+
+**保留在全曲裡的居酒屋表演**
+
+[**看六人的新版眼神和笑容 · 5.84 秒**](motionlab/kanpai-cheers-exchange-lyrics.mp4) · [上一版全曲 · 56.5 MB](motionlab/kanpai-cheers-mv-exchange.mp4) · [無字幕片段](motionlab/kanpai-cheers-exchange.mp4) · [本輪前後對照 · 11.68 秒](motionlab/kanpai-cheers-retake.mp4) · [設定稿與兩版表演對照 · 12.16 秒](motionlab/kanpai-cheers-gaze.mp4)
+
+後輩先看向主角，再看杯緣。短髮女生笑到閉眼，睜開時回望前輩。最後換馬尾女生和店長舉杯。上一版在 02:50.84 至 02:56.68 重拍了居酒屋第 28d 鏡。 [鏡頭、檢查與 CPU 重拍方法](motionlab/README.md#六人的眼神和笑容)
 
 **圍桌初版與站位對照**
 

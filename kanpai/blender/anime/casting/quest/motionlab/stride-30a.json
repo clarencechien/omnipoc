@@ -1,0 +1,4960 @@
+{
+  "production": {
+    "settings": {
+      "shot": "30a",
+      "width": 1280,
+      "height": 720,
+      "frames": 72,
+      "fps": 25,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 48,
+      "passes": 9,
+      "shutter": 126,
+      "blender": "4.3.2",
+      "checks": "c098432e1d2f56f34b2120e2bb2ad03be84c8bd9fb061d6e0acc9abe09ce2f4d",
+      "sources": {
+        "quest/motionlab/stride_take.py": "3b75e98203c45800d1b046ea9ff8f47505219a53d0cbd5b033b4b1f5bcac0ff3",
+        "quest/motionlab/stride_camera.py": "d2fbc266f5bd3dd4ad53630c4966593960257490acb44b79cbdd679a744d1578",
+        "quest/motionlab/stride_stage.py": "5ddfb68724bfec031cde1ad518d1a1c6e85d7514bc5f942e440fccddbf14bb52",
+        "quest/motionlab/gait_trial.py": "18dcfe96bc652cb733cae8be1ebf788efe4809b1813f425c82eec7c15829a855",
+        "quest/motionlab/plant.py": "89c223463ef70429ac05b87edf4d66a10c9e5b6ff0566578740a5c8230f74a06",
+        "quest/motionlab/apply_take.py": "a61849c53799d06fab9fc0619e7e089c7eba0e3f31441213370545a13e34ef5d",
+        "quest/motionlab/tailoring.py": "51c1b74f52a8525a0effa976df7c10e7303a5663d2899cbdca019e40fc4933aa",
+        "quest/motionlab/textiles.py": "11c010fca20ff317cf217354fad510eaa915df6b90a371a0f2025dace5885616",
+        "quest/motionlab/motion_guide.py": "448f05c655f71b64786f9d82044fe6ac5c6c93dc3f3208fc518e7b06b2558d31",
+        "quest/motionlab/applause.py": "d9cfb1321ef072524b6894dbcf06ea714df4b1db2965c944839b6e3da0e36b6e",
+        "quest/commute.py": "36b20bd9d24ea9caad4b8155d8f81e12a6b8b67941c05a76ec9d1f949891de3d",
+        "quest/line.py": "02608bc3f7102b42504cec5876412b53d590ca60abaf470efce615bf2d1de5f9",
+        "quest/players.py": "d20f94f715471a3ccae7625c463a32a8706bd1b7023c5ae015d2a9a0565dfdbb",
+        "quest/stage.py": "408495e01b7023f3170b5bb09ac1975d23254b69048961813939c1ee55bb73c2",
+        "quest/shoot.py": "1380ab3439f89f0940669e0890916b8d50093324394772535a4e21c92ee93465",
+        "quest/score.py": "201827aa8184f7aa1b687ae576bbfd7af6b53482b5dcc6fda9e6eb08023d78dc",
+        "quest/gait.py": "ce2b1a86218f984dcacaec98c222313c2c21409437729edecfeb115638b391fe",
+        "quest/vowels.py": "dc42f456d1d15ec1ebe0d1e0ba628da41a9e4ab8fea0ededb3c2beb2c08c46de",
+        "actor.py": "e3bcba8748117ed020c33211a2bf34c3f250849fb8dbd2e78589a64a74d97603",
+        "drape.py": "07519319f615c1581a3a95709b8cbddf11a4a0a60b6f1ea51307ec4011eed022",
+        "performer.py": "db9608cbc53d2531fecc8eeda6de0a1858566ca9ac2d56c1fccf45ac2cfa1acb",
+        "deform.py": "f6a1e46cea2a10984c72c3889a810a6e8db8fb871880d9e4fd709e02f4ef923e",
+        "studio.py": "ceb0a100da6b282a84824cda2bdf2c61460d7b6e58365c52709b9c191f50d032",
+        "shutter.py": "038accfa1c841d69b83bf83fcc6258a566441f6d53a98b3b169956d10e6b8a6f",
+        "groom3.py": "07d283a111a6cba31fd6e880135784f50378960148b1ebaf78c40d93aa193a09",
+        "wisp.py": "c6ba6c4c50a7067482e515d535ddcaf2e37382c891c8fa0ab075f3fa4acabb07",
+        "light.py": "793146f551c35bf6f4a85c15fdb744a3aa21c7b96e103ed9fcbd0ea13de91a8d",
+        "recover.py": "1c609fa0fb0742a8daf550befbb698c0a71e9d5b95f6a87dbdc3840db56af785",
+        "joints.py": "ad52b673976512b75f1452bfb09c9b22c7236352a3c2b7c55ad5b511cb62ef1c",
+        "shapes.py": "0de5fcd44c87c1e25baca614623209a2b00c6d67598ea7c0bd42ac3cb2207cfd",
+        "location.py": "6523a2559d4eeb5533ef19986c0f96872510f290651734e47b8f2813e2ea9ece",
+        "river.py": "f4d63b528187bef58e7d9190e612ae0ada22a1832d2e54777e1f9bc9386a668f",
+        "cloth.cpp": "16f1805224567e2a8a4ce970f416fa6b8364f07077c13803de6ff8fd6a7bf12b",
+        "strand.cpp": "3f2f8dce5054547442dfe2a462bab64c1d8a8bc902e1fc300be1956d888f2dd9",
+        "quest/motionlab/stride_group.py": "f7342e52cdcb9e7e31b142515e1008688ba50d5aa990b87625dee4e3d8f64acc",
+        "quest/motionlab/stride_dress.py": "880c42388b4791dfdfd08920a04c26dd3f33577f54cbe165ab1cfd1f2cecc2e9",
+        "quest/motionlab/stride_neighbors.py": "36bc63458723430d9d02c43cf2b08e5a86fbfb27bd1e92a83ccc191626cd965e",
+        "quest/motionlab/stride_cuff.py": "4f70c0e5d49b24eb31b1e29a8c8c784134492d349ee36a8a2af57dab4b0aebb4",
+        "quest/motionlab/stride_cuff_check.py": "6c60436d3963d8eb482c17bbd20eed3d461796bb6356dc479ab536e8e420f98d",
+        "trousers.py": "8ab06064d8d90c17fcf545130585f1462c0b0c9bca363c43403e05534c48334f",
+        "needle.py": "702a02d7ddf24610be13bb9b667e595bf03ac214b79a391e78352c628090c4d0",
+        "quest/motionlab/walk-contacts.json": "7a261c199df994a94d236372d62ddde8ef7f5faf81e515d0b860156ed71a9a02",
+        "quest/motionlab/motion_layers.py": "538035a7aa44af7a8b306e6a46cd9d7d964163e06dee70829324311d4bef96f1",
+        "quest/motionlab/stride_clearance.py": "442943775ac4126b215a4ce3ca65825d6418576a344ec9f4aabee49b31a26de8",
+        "quest/motionlab/stride_shoes.py": "645da190611c387bf758737562c64f597e2f864f3aeff989c3eb833570d96a45",
+        "quest/motionlab/stride_departure.py": "c426519c56f709a4ff9b3a3b7f3d0834f908523c4241cfe7af2987f7a54322d8",
+        "quest/alley.py": "727a957530b6c18f8d0f42d81cabcac5a5314e8ed264a468c9893270b3b17432",
+        "quest/doorway.py": "0ee9c12258ec74487965fc65b0c35218278295871c3189378e1a4861afeef924",
+        "horizon.py": "4ec37461d3dba1ce86e424c11a6f738b25f5a5980530d024f529d5e0844f392a",
+        "winter.py": "4d1bb79ac6cbfb4587222230ec73ec0504c04ea6931a66981f0cbb772493e13d",
+        "lasts.py": "c14797dcdd3ccc8c0a014544a6a34680c599dde558f6cdedf19a0f2bf59f13ee"
+      },
+      "textiles": {
+        "Fabric_Cotton_White_diffuse.jpg": "f70cb4a86a4e4c835c2ef92387b85e816f0df4da8ec9cbc7b6d8b04f5dfb04ff",
+        "Fabric_Cotton_White_glossy_roughness.jpg": "1832b6996083bd57b2237cc3f78df9afac1bbe953bfd13c4989b831c339427d8",
+        "Fabric_Cotton_White_glossy_weight.jpg": "434b2a2f9886f251a86fe6c659a524858667945b5213fbc74c724848d0c2d860",
+        "Fabric_Cotton_White_normal.jpg": "ecc2898bcda156b8884003216e6497fc9e9c8287f90ce4955b7621a691cad94c",
+        "Fabric_Oxford_diffuse.jpg": "dcf42cb003095a8b33db40821306a513540310c85cb75e5fad335c7c3eeb5b4c",
+        "Fabric_Oxford_glossy_roughness.jpg": "455d5d6373141a538e2ba39ec369073335f9c40065bdc1d37ea5ba39e3c982e3",
+        "Fabric_Oxford_normal.jpg": "6abdfef232ba5ea2fab09a20662ac567ccee7430da3e3a242bf382de116ac950",
+        "Fabric_Wool_Fuzzy_diffuse.jpg": "1f0bc62db2d98809dbf8e3ceae48a7e8d4ea36e31a8f5ee5a7c81b2938c49f02",
+        "Fabric_Wool_Fuzzy_glossy_roughness.jpg": "c3d9a369e44f9b2ad084e6fce76e0afc8352e94be400982f9a1db9ed7359e3f6",
+        "Fabric_Wool_Fuzzy_normal.jpg": "fcd02216d496ea42a34248624858a6650fcbc261ef691b679e812a1f6c8695d8"
+      }
+    },
+    "checks": {
+      "group": {
+        "shot": "30a",
+        "frames": 72,
+        "fps": 25,
+        "actors": {
+          "Junior": {
+            "actor": "Junior",
+            "source": "2c25dcfe98db408b51d8aeab518f8603d8b2a2b04a61ea500b414de3cdedc234",
+            "pose": "affbf0e3998e3ed6625eed6e753cc8ef680f5c968cffbcbe3dcfff30e2eb78cb",
+            "landings": [
+              11,
+              23,
+              35,
+              48,
+              60,
+              72
+            ],
+            "added": [
+              {
+                "frame": 11,
+                "trailing": "L",
+                "profile": 1,
+                "roll_deg": 3.2,
+                "before_mm": 8.7441
+              },
+              {
+                "frame": 23,
+                "trailing": "R",
+                "profile": 1,
+                "roll_deg": 1.6,
+                "before_mm": 5.5928
+              },
+              {
+                "frame": 48,
+                "trailing": "R",
+                "profile": 1,
+                "roll_deg": 3.0,
+                "before_mm": 7.4758
+              },
+              {
+                "frame": 60,
+                "trailing": "L",
+                "profile": 1,
+                "roll_deg": 3.0,
+                "before_mm": 8.209
+              },
+              {
+                "frame": 72,
+                "trailing": "R",
+                "profile": 2,
+                "roll_deg": 1.8,
+                "before_mm": 4.1682
+              }
+            ],
+            "before": {
+              "double": [
+                35
+              ],
+              "flight": 0,
+              "sole_shift_mm": 0.0,
+              "peak_shin_deg": 7.936,
+              "shin_accel_p95": 2.9187
+            },
+            "after": {
+              "double": [
+                11,
+                23,
+                35,
+                48,
+                60,
+                72
+              ],
+              "flight": 0,
+              "sole_shift_mm": 0.0,
+              "peak_shin_deg": 7.936,
+              "shin_accel_p95": 2.9187
+            },
+            "max_shift_mm": {
+              "Foot": 10.91,
+              "Shin": 9.181
+            },
+            "local_pose_before_spacing": "affbf0e3998e3ed6625eed6e753cc8ef680f5c968cffbcbe3dcfff30e2eb78cb",
+            "lane_offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "archive_sha256": "8124f0584efc9655e8bba970f2ab025b56d894d8d99c72ab7516ab4311802a50"
+          },
+          "Pony": {
+            "actor": "Pony",
+            "source": "f619b5d74a02cb95e3f0d138bcdda77644465367bf76a3d7ad1e5298c847ad5f",
+            "pose": "8ceea72eefd1507cf7dc052cbec030254686f189743db9f15a3cb65aafb61489",
+            "landings": [
+              13,
+              25,
+              35,
+              48,
+              60,
+              70
+            ],
+            "added": [
+              {
+                "frame": 13,
+                "trailing": "L",
+                "profile": 1,
+                "roll_deg": 4.2,
+                "before_mm": 9.1027
+              },
+              {
+                "frame": 25,
+                "trailing": "R",
+                "profile": 1,
+                "roll_deg": 3.4,
+                "before_mm": 5.8493
+              },
+              {
+                "frame": 48,
+                "trailing": "R",
+                "profile": 1,
+                "roll_deg": 3.8,
+                "before_mm": 7.8842
+              },
+              {
+                "frame": 60,
+                "trailing": "L",
+                "profile": 1,
+                "roll_deg": 3.0,
+                "before_mm": 4.5923
+              }
+            ],
+            "before": {
+              "double": [
+                35,
+                36,
+                70
+              ],
+              "flight": 0,
+              "sole_shift_mm": 0.0,
+              "peak_shin_deg": 8.1868,
+              "shin_accel_p95": 3.0415
+            },
+            "after": {
+              "double": [
+                13,
+                25,
+                35,
+                36,
+                48,
+                60,
+                70
+              ],
+              "flight": 0,
+              "sole_shift_mm": 0.0,
+              "peak_shin_deg": 8.1868,
+              "shin_accel_p95": 3.0415
+            },
+            "max_shift_mm": {
+              "Foot": 14.503,
+              "Shin": 10.879
+            },
+            "local_pose_before_spacing": "cc6eb0681ad833b1bdaa24c24dc551dd71b316425fa47f65e4238376c11aa58e",
+            "lane_offset_mm": [
+              -100,
+              -120,
+              0
+            ],
+            "archive_sha256": "cb1503126e4ca842f4290a44e99a2dd34b68da3ac5aefc2f1f1d9610cf453ec8"
+          },
+          "Lead": {
+            "actor": "Lead",
+            "source": "cd6116e6475dc70bc52e5bacf5628ab4dcd4a738fbb9706156d482a6baa339f9",
+            "pose": "5be00f824444e5d3e3322a0fe8b04b6a67fa515d8ca098fdd32bfdcf8c659af7",
+            "landings": [
+              12,
+              24,
+              37,
+              49,
+              61
+            ],
+            "added": [
+              {
+                "frame": 12,
+                "trailing": "R",
+                "profile": 1,
+                "roll_deg": 2.2,
+                "before_mm": 6.5903
+              },
+              {
+                "frame": 37,
+                "trailing": "R",
+                "profile": 1,
+                "roll_deg": 2.6,
+                "before_mm": 8.0022
+              },
+              {
+                "frame": 49,
+                "trailing": "L",
+                "profile": 1,
+                "roll_deg": 2.4,
+                "before_mm": 6.7295
+              }
+            ],
+            "before": {
+              "double": [
+                24,
+                61
+              ],
+              "flight": 0,
+              "sole_shift_mm": 0.0,
+              "peak_shin_deg": 7.7627,
+              "shin_accel_p95": 2.5699
+            },
+            "after": {
+              "double": [
+                12,
+                24,
+                37,
+                49,
+                61
+              ],
+              "flight": 0,
+              "sole_shift_mm": 0.0,
+              "peak_shin_deg": 7.7627,
+              "shin_accel_p95": 2.5699
+            },
+            "max_shift_mm": {
+              "Foot": 7.765,
+              "Shin": 10.847
+            },
+            "local_pose_before_spacing": "5be00f824444e5d3e3322a0fe8b04b6a67fa515d8ca098fdd32bfdcf8c659af7",
+            "lane_offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "archive_sha256": "eed72c55eea78642f6666d69c565f771556dc1ef41eabd07c651914aed856772"
+          },
+          "Senior": {
+            "actor": "Senior",
+            "source": "784bd6005a2de4be3adcd0d9473ee1b07ffdfb21391e2835e7a293ca987ffa28",
+            "pose": "1afaf3a91575c965d9e30c1053edb3f82c351ee135e614e7fcb59883c5a743e8",
+            "landings": [
+              7,
+              19,
+              32,
+              44,
+              56,
+              69
+            ],
+            "added": [
+              {
+                "frame": 7,
+                "trailing": "R",
+                "profile": 1,
+                "roll_deg": 1.4,
+                "before_mm": 5.4487
+              },
+              {
+                "frame": 32,
+                "trailing": "R",
+                "profile": 1,
+                "roll_deg": 1.6,
+                "before_mm": 6.1754
+              },
+              {
+                "frame": 44,
+                "trailing": "L",
+                "profile": 1,
+                "roll_deg": 1.6,
+                "before_mm": 4.8557
+              },
+              {
+                "frame": 69,
+                "trailing": "L",
+                "profile": 1,
+                "roll_deg": 1.4,
+                "before_mm": 5.6015
+              }
+            ],
+            "before": {
+              "double": [
+                19,
+                56
+              ],
+              "flight": 0,
+              "sole_shift_mm": 0.0,
+              "peak_shin_deg": 7.8955,
+              "shin_accel_p95": 2.5102
+            },
+            "after": {
+              "double": [
+                7,
+                19,
+                32,
+                44,
+                56,
+                69
+              ],
+              "flight": 0,
+              "sole_shift_mm": 0.0,
+              "peak_shin_deg": 7.8955,
+              "shin_accel_p95": 2.5102
+            },
+            "max_shift_mm": {
+              "Foot": 5.432,
+              "Shin": 8.933
+            },
+            "local_pose_before_spacing": "1afaf3a91575c965d9e30c1053edb3f82c351ee135e614e7fcb59883c5a743e8",
+            "lane_offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "archive_sha256": "d289fed98cebbd5c4988d9a294280d3cc6ebfa5078e2783673ec0a3827afa0c1"
+          },
+          "Bob": {
+            "actor": "Bob",
+            "source": "a611d9a1c23fbc2f12c82d052e8e175dab0c7f9cdecd27a32309b979397b343b",
+            "pose": "1056538437d24be8f8c7f4c879fc42c8b6b5988daebfa1e2d3a5033ca86a7945",
+            "landings": [
+              4,
+              16,
+              27,
+              39,
+              51,
+              62
+            ],
+            "added": [
+              {
+                "frame": 4,
+                "trailing": "L",
+                "profile": 2,
+                "roll_deg": 1.2,
+                "before_mm": 4.2397
+              },
+              {
+                "frame": 16,
+                "trailing": "R",
+                "profile": 2,
+                "roll_deg": 3.2,
+                "before_mm": 6.3393
+              },
+              {
+                "frame": 39,
+                "trailing": "R",
+                "profile": 2,
+                "roll_deg": 3.0,
+                "before_mm": 6.6586
+              },
+              {
+                "frame": 51,
+                "trailing": "L",
+                "profile": 2,
+                "roll_deg": 3.4,
+                "before_mm": 5.2587
+              },
+              {
+                "frame": 62,
+                "trailing": "R",
+                "profile": 1,
+                "roll_deg": 2.8,
+                "before_mm": 6.7803
+              }
+            ],
+            "before": {
+              "double": [
+                27
+              ],
+              "flight": 0,
+              "sole_shift_mm": 0.0,
+              "peak_shin_deg": 7.4894,
+              "shin_accel_p95": 2.559
+            },
+            "after": {
+              "double": [
+                4,
+                16,
+                27,
+                39,
+                51,
+                62
+              ],
+              "flight": 0,
+              "sole_shift_mm": 0.0,
+              "peak_shin_deg": 7.4894,
+              "shin_accel_p95": 2.559
+            },
+            "max_shift_mm": {
+              "Foot": 10.334,
+              "Shin": 11.442
+            },
+            "local_pose_before_spacing": "1056538437d24be8f8c7f4c879fc42c8b6b5988daebfa1e2d3a5033ca86a7945",
+            "lane_offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "archive_sha256": "3aea67747dad421b8dac3ef1ad24dbc76e66a089b2b2404940e1f59837b89eb8"
+          }
+        },
+        "upstream": "https://github.com/na-bey/gait-motion/tree/2f1475b6e930bafd5151a8ceb9dda7fef9072965",
+        "examples": {
+          "walk.bvh": "87e9560a3dbf3f90e3ea08f0060906e013863e5c1458ae807862e39aa369c76f",
+          "walk.csv": "d12cbea8812f082e4ea1363530aa50f8c1d8b20d6f7df37d46efd2ea8a52e5fb",
+          "mix.csv": "f8309a73ab263e4c64c6c15ca07af2b0d76809de0715b2562881b379ae45d233"
+        }
+      },
+      "shoes": {
+        "Junior": {
+          "frames": 72,
+          "minimum_clearance_mm": 0.75,
+          "peak_lower_shoe_gap_mm": 0.751,
+          "frames_with_both_shoes_above_3mm": 0,
+          "adjacent_planted_samples": 71,
+          "planted_motion_p95_mm": 0.001,
+          "peak_planted_motion_mm": 0.001
+        },
+        "Pony": {
+          "frames": 72,
+          "minimum_clearance_mm": 0.75,
+          "peak_lower_shoe_gap_mm": 0.75,
+          "frames_with_both_shoes_above_3mm": 0,
+          "adjacent_planted_samples": 72,
+          "planted_motion_p95_mm": 0.0,
+          "peak_planted_motion_mm": 0.0
+        },
+        "Lead": {
+          "frames": 72,
+          "minimum_clearance_mm": 0.75,
+          "peak_lower_shoe_gap_mm": 0.75,
+          "frames_with_both_shoes_above_3mm": 0,
+          "adjacent_planted_samples": 71,
+          "planted_motion_p95_mm": 0.0,
+          "peak_planted_motion_mm": 0.0
+        },
+        "Senior": {
+          "frames": 72,
+          "minimum_clearance_mm": 0.75,
+          "peak_lower_shoe_gap_mm": 0.75,
+          "frames_with_both_shoes_above_3mm": 0,
+          "adjacent_planted_samples": 71,
+          "planted_motion_p95_mm": 0.0,
+          "peak_planted_motion_mm": 0.0
+        },
+        "Bob": {
+          "frames": 72,
+          "minimum_clearance_mm": 0.75,
+          "peak_lower_shoe_gap_mm": 0.751,
+          "frames_with_both_shoes_above_3mm": 0,
+          "adjacent_planted_samples": 71,
+          "planted_motion_p95_mm": 0.001,
+          "peak_planted_motion_mm": 0.001
+        }
+      },
+      "arms": {
+        "Junior": {
+          "shot": "30a",
+          "actor": "Junior",
+          "take": "affbf0e3998e3ed6625eed6e753cc8ef680f5c968cffbcbe3dcfff30e2eb78cb",
+          "frames": 72,
+          "surfaces": [
+            "Arm.L",
+            "Arm.R",
+            "Barrel cuff.L",
+            "Barrel cuff.R",
+            "Coat forepart.L",
+            "Coat forepart.R",
+            "Leather belt",
+            "Pocket flap.L",
+            "Pocket flap.R",
+            "Rolled lapel.L",
+            "Rolled lapel.R",
+            "Set sleeve.L",
+            "Set sleeve.R",
+            "Shirt front.L",
+            "Shirt front.R",
+            "Shirt sleeve lining.L",
+            "Shirt sleeve lining.R",
+            "Sleeve hem.L",
+            "Sleeve hem.R",
+            "Trousers"
+          ],
+          "checks": 2808,
+          "hits": {},
+          "left_hand_to_coat_vertex_sample_mm": {}
+        },
+        "Pony": {
+          "shot": "30a",
+          "actor": "Pony",
+          "take": "8ceea72eefd1507cf7dc052cbec030254686f189743db9f15a3cb65aafb61489",
+          "frames": 72,
+          "surfaces": [
+            "Arm.L",
+            "Arm.R",
+            "Bunched sleeve.L",
+            "Bunched sleeve.R",
+            "Cardigan",
+            "Cuff return.L",
+            "Cuff return.R",
+            "Leather belt",
+            "Smocked cuff.L",
+            "Smocked cuff.R",
+            "Trousers"
+          ],
+          "checks": 1512,
+          "hits": {},
+          "left_hand_to_coat_vertex_sample_mm": {}
+        },
+        "Lead": {
+          "shot": "30a",
+          "actor": "Lead",
+          "take": "5be00f824444e5d3e3322a0fe8b04b6a67fa515d8ca098fdd32bfdcf8c659af7",
+          "frames": 72,
+          "surfaces": [
+            "Arm.L",
+            "Arm.R",
+            "Barrel cuff.L",
+            "Barrel cuff.R",
+            "Coat forepart.L",
+            "Coat forepart.R",
+            "Leather belt",
+            "Pocket flap.L",
+            "Pocket flap.R",
+            "Rolled lapel.L",
+            "Rolled lapel.R",
+            "Set sleeve.L",
+            "Set sleeve.R",
+            "Shirt front.L",
+            "Shirt front.R",
+            "Shirt sleeve lining.L",
+            "Shirt sleeve lining.R",
+            "Sleeve hem.L",
+            "Sleeve hem.R",
+            "Trousers"
+          ],
+          "checks": 2808,
+          "hits": {},
+          "left_hand_to_coat_vertex_sample_mm": {
+            "62": 11.733,
+            "63": 4.503,
+            "64": 4.561,
+            "65": 7.142
+          }
+        },
+        "Senior": {
+          "shot": "30a",
+          "actor": "Senior",
+          "take": "1afaf3a91575c965d9e30c1053edb3f82c351ee135e614e7fcb59883c5a743e8",
+          "frames": 72,
+          "surfaces": [
+            "Arm.L",
+            "Arm.R",
+            "Barrel cuff.L",
+            "Barrel cuff.R",
+            "Coat forepart.L",
+            "Coat forepart.R",
+            "Leather belt",
+            "Pocket flap.L",
+            "Pocket flap.R",
+            "Rolled lapel.L",
+            "Rolled lapel.R",
+            "Set sleeve.L",
+            "Set sleeve.R",
+            "Shirt front.L",
+            "Shirt front.R",
+            "Shirt sleeve lining.L",
+            "Shirt sleeve lining.R",
+            "Sleeve hem.L",
+            "Sleeve hem.R",
+            "Trousers"
+          ],
+          "checks": 2808,
+          "hits": {},
+          "left_hand_to_coat_vertex_sample_mm": {}
+        },
+        "Bob": {
+          "shot": "30a",
+          "actor": "Bob",
+          "take": "1056538437d24be8f8c7f4c879fc42c8b6b5988daebfa1e2d3a5033ca86a7945",
+          "frames": 72,
+          "surfaces": [
+            "Arm.L",
+            "Arm.R",
+            "Cuff return.L",
+            "Cuff return.R",
+            "Eight gore skirt",
+            "Gathered blouse",
+            "Lantern.L",
+            "Lantern.R",
+            "Leather belt",
+            "Legs",
+            "Smocked cuff.L",
+            "Smocked cuff.R"
+          ],
+          "checks": 1656,
+          "hits": {},
+          "left_hand_to_coat_vertex_sample_mm": {}
+        }
+      },
+      "scarf": {
+        "shot": "30a",
+        "frames": 72,
+        "pairs": 8352,
+        "lead": [
+          "Knotted tassels 0",
+          "Knotted tassels 1",
+          "Trailing muffler 0",
+          "Trailing muffler 1"
+        ],
+        "senior": [
+          "Arm.L",
+          "Arm.R",
+          "Barrel cuff.L",
+          "Barrel cuff.R",
+          "Breast welt",
+          "Coat forepart.L",
+          "Coat forepart.R",
+          "Collar stand",
+          "Jacket collar",
+          "Keeper",
+          "Leather belt",
+          "Placket",
+          "Pocket flap.L",
+          "Pocket flap.R",
+          "Puff",
+          "Rolled lapel.L",
+          "Rolled lapel.R",
+          "Set sleeve.L",
+          "Set sleeve.R",
+          "Shirt front.L",
+          "Shirt front.R",
+          "Shirt sleeve lining.L",
+          "Shirt sleeve lining.R",
+          "Sleeve hem.L",
+          "Sleeve hem.R",
+          "Trousers",
+          "Turn down collar.L",
+          "Turn down collar.R",
+          "Watch band.L"
+        ],
+        "intersections": []
+      },
+      "exposure": {
+        "shot": "30a",
+        "shutter_deg": 126,
+        "offsets": [
+          -0.175,
+          0.0,
+          0.175
+        ],
+        "actors": {
+          "Junior": {
+            "pose": "affbf0e3998e3ed6625eed6e753cc8ef680f5c968cffbcbe3dcfff30e2eb78cb",
+            "samples": 216,
+            "min_clearance_mm": 0.504,
+            "max_lower_sole_mm": 1.2404,
+            "worst_sample": 68.175,
+            "penetration_samples": 0,
+            "flight_samples": 0
+          },
+          "Pony": {
+            "pose": "8ceea72eefd1507cf7dc052cbec030254686f189743db9f15a3cb65aafb61489",
+            "samples": 216,
+            "min_clearance_mm": 0.4908,
+            "max_lower_sole_mm": 1.8683,
+            "worst_sample": 20.175,
+            "penetration_samples": 0,
+            "flight_samples": 0
+          },
+          "Lead": {
+            "pose": "5be00f824444e5d3e3322a0fe8b04b6a67fa515d8ca098fdd32bfdcf8c659af7",
+            "samples": 216,
+            "min_clearance_mm": 0.5146,
+            "max_lower_sole_mm": 1.6861,
+            "worst_sample": 8.175,
+            "penetration_samples": 0,
+            "flight_samples": 0
+          },
+          "Senior": {
+            "pose": "1afaf3a91575c965d9e30c1053edb3f82c351ee135e614e7fcb59883c5a743e8",
+            "samples": 216,
+            "min_clearance_mm": 0.5036,
+            "max_lower_sole_mm": 1.3125,
+            "worst_sample": 1.175,
+            "penetration_samples": 0,
+            "flight_samples": 0
+          },
+          "Bob": {
+            "pose": "1056538437d24be8f8c7f4c879fc42c8b6b5988daebfa1e2d3a5033ca86a7945",
+            "samples": 216,
+            "min_clearance_mm": 0.5154,
+            "max_lower_sole_mm": 1.2354,
+            "worst_sample": 58.175,
+            "penetration_samples": 0,
+            "flight_samples": 0
+          }
+        },
+        "projected_sole_and_heel_separation": {
+          "same_actor": {
+            "checks": 1080,
+            "minimum_mm": 68.5034,
+            "unseparated": 0,
+            "pair": [
+              "Lead.L",
+              "Lead.R"
+            ],
+            "worst_sample": 17.825
+          },
+          "different_actors": {
+            "checks": 8640,
+            "minimum_mm": 38.0637,
+            "unseparated": 0,
+            "pair": [
+              "Pony.L",
+              "Lead.L"
+            ],
+            "worst_sample": 61.175
+          }
+        }
+      },
+      "shoe_meshes": {
+        "shot": "30a",
+        "frames": 72,
+        "poses": {
+          "Lead": "5be00f824444e5d3e3322a0fe8b04b6a67fa515d8ca098fdd32bfdcf8c659af7",
+          "Pony": "8ceea72eefd1507cf7dc052cbec030254686f189743db9f15a3cb65aafb61489"
+        },
+        "checks": 86400,
+        "objects": {
+          "Lead": [
+            "Ankle",
+            "Ankle.001",
+            "Eyelet",
+            "Eyelet.001",
+            "Eyelet.002",
+            "Eyelet.003",
+            "Eyelet.004",
+            "Eyelet.005",
+            "Eyelet.006",
+            "Eyelet.007",
+            "Eyelet.008",
+            "Eyelet.009",
+            "Eyelet.010",
+            "Eyelet.011",
+            "Eyelet.012",
+            "Eyelet.013",
+            "Eyelet.014",
+            "Eyelet.015",
+            "Eyelet.016",
+            "Eyelet.017",
+            "Eyelet.018",
+            "Eyelet.019",
+            "Midsole",
+            "Midsole.001",
+            "Outsole.L",
+            "Outsole.R",
+            "Quarter",
+            "Quarter.001",
+            "Quarter.002",
+            "Quarter.003",
+            "Shoe upper.L",
+            "Shoe upper.R",
+            "Stacked heel",
+            "Stacked heel.001",
+            "Toe stitch",
+            "Toe stitch.001",
+            "Toe stitch.002",
+            "Toe stitch.003",
+            "Waxed lace",
+            "Waxed lace.001",
+            "Waxed lace.002",
+            "Waxed lace.003",
+            "Waxed lace.004",
+            "Waxed lace.005",
+            "Waxed lace.006",
+            "Waxed lace.007",
+            "Waxed lace.008",
+            "Waxed lace.009",
+            "Welt",
+            "Welt.001"
+          ],
+          "Pony": [
+            "Ankle.002",
+            "Ankle.003",
+            "Apron seam",
+            "Apron seam.001",
+            "Bit loafer.L | Pony",
+            "Bit loafer.R | Pony",
+            "Bridge",
+            "Bridge.001",
+            "Hinge",
+            "Hinge.001",
+            "Horsebit",
+            "Horsebit.001",
+            "Horsebit.002",
+            "Horsebit.003",
+            "Midsole.002",
+            "Midsole.003",
+            "Outsole.L.001",
+            "Outsole.R.001",
+            "Shoe upper.L.001",
+            "Shoe upper.R.001",
+            "Stacked heel.002",
+            "Stacked heel.003",
+            "Welt.002",
+            "Welt.003"
+          ]
+        },
+        "intersecting_frames": [],
+        "hits": []
+      },
+      "wardrobe": {
+        "actors": [
+          "Lead",
+          "Junior"
+        ],
+        "checks": {
+          "Lead": {
+            "shot": "30a",
+            "actor": "Lead",
+            "pose": "5be00f824444e5d3e3322a0fe8b04b6a67fa515d8ca098fdd32bfdcf8c659af7",
+            "frames": 72,
+            "samples": 216,
+            "offsets": [
+              -0.175,
+              0.0,
+              0.175
+            ],
+            "checks_each": 432,
+            "peak_change_mm": 36.699,
+            "intersects": {
+              "before": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64,
+                65,
+                66,
+                67,
+                68,
+                69,
+                70,
+                71,
+                72
+              ],
+              "after": []
+            },
+            "hits": {
+              "before": [
+                [
+                  1,
+                  -0.175,
+                  "L",
+                  682
+                ],
+                [
+                  1,
+                  0.0,
+                  "L",
+                  682
+                ],
+                [
+                  1,
+                  0.175,
+                  "L",
+                  640
+                ],
+                [
+                  2,
+                  -0.175,
+                  "L",
+                  345
+                ],
+                [
+                  2,
+                  0.0,
+                  "L",
+                  200
+                ],
+                [
+                  2,
+                  0.175,
+                  "L",
+                  235
+                ],
+                [
+                  3,
+                  -0.175,
+                  "L",
+                  508
+                ],
+                [
+                  3,
+                  0.0,
+                  "L",
+                  546
+                ],
+                [
+                  3,
+                  0.175,
+                  "L",
+                  548
+                ],
+                [
+                  4,
+                  -0.175,
+                  "L",
+                  538
+                ],
+                [
+                  4,
+                  0.0,
+                  "L",
+                  544
+                ],
+                [
+                  4,
+                  0.175,
+                  "L",
+                  527
+                ],
+                [
+                  5,
+                  -0.175,
+                  "L",
+                  469
+                ],
+                [
+                  5,
+                  0.0,
+                  "L",
+                  441
+                ],
+                [
+                  5,
+                  0.175,
+                  "L",
+                  429
+                ],
+                [
+                  6,
+                  -0.175,
+                  "L",
+                  407
+                ],
+                [
+                  6,
+                  0.0,
+                  "L",
+                  397
+                ],
+                [
+                  6,
+                  0.175,
+                  "L",
+                  369
+                ],
+                [
+                  7,
+                  -0.175,
+                  "R",
+                  34
+                ],
+                [
+                  7,
+                  -0.175,
+                  "L",
+                  290
+                ],
+                [
+                  7,
+                  0.0,
+                  "R",
+                  72
+                ],
+                [
+                  7,
+                  0.0,
+                  "L",
+                  272
+                ],
+                [
+                  7,
+                  0.175,
+                  "R",
+                  120
+                ],
+                [
+                  7,
+                  0.175,
+                  "L",
+                  226
+                ],
+                [
+                  8,
+                  -0.175,
+                  "R",
+                  338
+                ],
+                [
+                  8,
+                  -0.175,
+                  "L",
+                  50
+                ],
+                [
+                  8,
+                  0.0,
+                  "R",
+                  366
+                ],
+                [
+                  8,
+                  0.0,
+                  "L",
+                  20
+                ],
+                [
+                  8,
+                  0.175,
+                  "R",
+                  401
+                ],
+                [
+                  9,
+                  -0.175,
+                  "R",
+                  476
+                ],
+                [
+                  9,
+                  0.0,
+                  "R",
+                  496
+                ],
+                [
+                  9,
+                  0.175,
+                  "R",
+                  510
+                ],
+                [
+                  10,
+                  -0.175,
+                  "R",
+                  566
+                ],
+                [
+                  10,
+                  0.0,
+                  "R",
+                  578
+                ],
+                [
+                  10,
+                  0.175,
+                  "R",
+                  584
+                ],
+                [
+                  11,
+                  -0.175,
+                  "R",
+                  602
+                ],
+                [
+                  11,
+                  0.0,
+                  "R",
+                  612
+                ],
+                [
+                  11,
+                  0.175,
+                  "R",
+                  606
+                ],
+                [
+                  12,
+                  -0.175,
+                  "R",
+                  590
+                ],
+                [
+                  12,
+                  -0.175,
+                  "L",
+                  38
+                ],
+                [
+                  12,
+                  0.0,
+                  "R",
+                  580
+                ],
+                [
+                  12,
+                  0.0,
+                  "L",
+                  70
+                ],
+                [
+                  12,
+                  0.175,
+                  "R",
+                  578
+                ],
+                [
+                  12,
+                  0.175,
+                  "L",
+                  56
+                ],
+                [
+                  13,
+                  -0.175,
+                  "R",
+                  550
+                ],
+                [
+                  13,
+                  0.0,
+                  "R",
+                  542
+                ],
+                [
+                  13,
+                  0.175,
+                  "R",
+                  530
+                ],
+                [
+                  14,
+                  -0.175,
+                  "R",
+                  478
+                ],
+                [
+                  14,
+                  0.0,
+                  "R",
+                  458
+                ],
+                [
+                  14,
+                  0.175,
+                  "R",
+                  460
+                ],
+                [
+                  15,
+                  -0.175,
+                  "R",
+                  460
+                ],
+                [
+                  15,
+                  0.0,
+                  "R",
+                  454
+                ],
+                [
+                  15,
+                  0.175,
+                  "R",
+                  460
+                ],
+                [
+                  16,
+                  -0.175,
+                  "R",
+                  474
+                ],
+                [
+                  16,
+                  0.0,
+                  "R",
+                  474
+                ],
+                [
+                  16,
+                  0.175,
+                  "R",
+                  480
+                ],
+                [
+                  17,
+                  -0.175,
+                  "R",
+                  484
+                ],
+                [
+                  17,
+                  0.0,
+                  "R",
+                  488
+                ],
+                [
+                  17,
+                  0.175,
+                  "R",
+                  488
+                ],
+                [
+                  18,
+                  -0.175,
+                  "R",
+                  484
+                ],
+                [
+                  18,
+                  0.0,
+                  "R",
+                  484
+                ],
+                [
+                  18,
+                  0.175,
+                  "R",
+                  478
+                ],
+                [
+                  19,
+                  -0.175,
+                  "R",
+                  456
+                ],
+                [
+                  19,
+                  0.0,
+                  "R",
+                  450
+                ],
+                [
+                  19,
+                  0.175,
+                  "R",
+                  433
+                ],
+                [
+                  20,
+                  -0.175,
+                  "R",
+                  350
+                ],
+                [
+                  20,
+                  -0.175,
+                  "L",
+                  72
+                ],
+                [
+                  20,
+                  0.0,
+                  "R",
+                  314
+                ],
+                [
+                  20,
+                  0.0,
+                  "L",
+                  118
+                ],
+                [
+                  20,
+                  0.175,
+                  "R",
+                  222
+                ],
+                [
+                  20,
+                  0.175,
+                  "L",
+                  152
+                ],
+                [
+                  21,
+                  -0.175,
+                  "R",
+                  22
+                ],
+                [
+                  21,
+                  -0.175,
+                  "L",
+                  380
+                ],
+                [
+                  21,
+                  0.0,
+                  "L",
+                  434
+                ],
+                [
+                  21,
+                  0.175,
+                  "L",
+                  487
+                ],
+                [
+                  22,
+                  -0.175,
+                  "L",
+                  612
+                ],
+                [
+                  22,
+                  0.0,
+                  "L",
+                  610
+                ],
+                [
+                  22,
+                  0.175,
+                  "L",
+                  616
+                ],
+                [
+                  23,
+                  -0.175,
+                  "L",
+                  686
+                ],
+                [
+                  23,
+                  0.0,
+                  "L",
+                  674
+                ],
+                [
+                  23,
+                  0.175,
+                  "L",
+                  672
+                ],
+                [
+                  24,
+                  -0.175,
+                  "L",
+                  674
+                ],
+                [
+                  24,
+                  0.0,
+                  "L",
+                  674
+                ],
+                [
+                  24,
+                  0.175,
+                  "L",
+                  658
+                ],
+                [
+                  25,
+                  -0.175,
+                  "L",
+                  604
+                ],
+                [
+                  25,
+                  0.0,
+                  "L",
+                  602
+                ],
+                [
+                  25,
+                  0.175,
+                  "L",
+                  566
+                ],
+                [
+                  26,
+                  -0.175,
+                  "L",
+                  402
+                ],
+                [
+                  26,
+                  0.0,
+                  "L",
+                  361
+                ],
+                [
+                  26,
+                  0.175,
+                  "L",
+                  355
+                ],
+                [
+                  27,
+                  -0.175,
+                  "L",
+                  301
+                ],
+                [
+                  27,
+                  0.0,
+                  "L",
+                  295
+                ],
+                [
+                  27,
+                  0.175,
+                  "L",
+                  303
+                ],
+                [
+                  28,
+                  -0.175,
+                  "L",
+                  333
+                ],
+                [
+                  28,
+                  0.0,
+                  "L",
+                  337
+                ],
+                [
+                  28,
+                  0.175,
+                  "L",
+                  351
+                ],
+                [
+                  29,
+                  -0.175,
+                  "L",
+                  381
+                ],
+                [
+                  29,
+                  0.0,
+                  "L",
+                  383
+                ],
+                [
+                  29,
+                  0.175,
+                  "L",
+                  381
+                ],
+                [
+                  30,
+                  -0.175,
+                  "L",
+                  415
+                ],
+                [
+                  30,
+                  0.0,
+                  "L",
+                  417
+                ],
+                [
+                  30,
+                  0.175,
+                  "L",
+                  401
+                ],
+                [
+                  31,
+                  -0.175,
+                  "L",
+                  342
+                ],
+                [
+                  31,
+                  0.0,
+                  "L",
+                  324
+                ],
+                [
+                  31,
+                  0.175,
+                  "L",
+                  296
+                ],
+                [
+                  32,
+                  -0.175,
+                  "R",
+                  182
+                ],
+                [
+                  32,
+                  -0.175,
+                  "L",
+                  164
+                ],
+                [
+                  32,
+                  0.0,
+                  "R",
+                  230
+                ],
+                [
+                  32,
+                  0.0,
+                  "L",
+                  140
+                ],
+                [
+                  32,
+                  0.175,
+                  "R",
+                  286
+                ],
+                [
+                  32,
+                  0.175,
+                  "L",
+                  100
+                ],
+                [
+                  33,
+                  -0.175,
+                  "R",
+                  413
+                ],
+                [
+                  33,
+                  0.0,
+                  "R",
+                  427
+                ],
+                [
+                  33,
+                  0.175,
+                  "R",
+                  454
+                ],
+                [
+                  34,
+                  -0.175,
+                  "R",
+                  522
+                ],
+                [
+                  34,
+                  0.0,
+                  "R",
+                  544
+                ],
+                [
+                  34,
+                  0.175,
+                  "R",
+                  552
+                ],
+                [
+                  35,
+                  -0.175,
+                  "R",
+                  588
+                ],
+                [
+                  35,
+                  0.0,
+                  "R",
+                  596
+                ],
+                [
+                  35,
+                  0.175,
+                  "R",
+                  598
+                ],
+                [
+                  36,
+                  -0.175,
+                  "R",
+                  607
+                ],
+                [
+                  36,
+                  0.0,
+                  "R",
+                  614
+                ],
+                [
+                  36,
+                  0.0,
+                  "L",
+                  8
+                ],
+                [
+                  36,
+                  0.175,
+                  "R",
+                  612
+                ],
+                [
+                  36,
+                  0.175,
+                  "L",
+                  28
+                ],
+                [
+                  37,
+                  -0.175,
+                  "R",
+                  584
+                ],
+                [
+                  37,
+                  -0.175,
+                  "L",
+                  72
+                ],
+                [
+                  37,
+                  0.0,
+                  "R",
+                  576
+                ],
+                [
+                  37,
+                  0.0,
+                  "L",
+                  74
+                ],
+                [
+                  37,
+                  0.175,
+                  "R",
+                  560
+                ],
+                [
+                  37,
+                  0.175,
+                  "L",
+                  58
+                ],
+                [
+                  38,
+                  -0.175,
+                  "R",
+                  510
+                ],
+                [
+                  38,
+                  0.0,
+                  "R",
+                  484
+                ],
+                [
+                  38,
+                  0.175,
+                  "R",
+                  484
+                ],
+                [
+                  39,
+                  -0.175,
+                  "R",
+                  480
+                ],
+                [
+                  39,
+                  0.0,
+                  "R",
+                  476
+                ],
+                [
+                  39,
+                  0.175,
+                  "R",
+                  476
+                ],
+                [
+                  40,
+                  -0.175,
+                  "R",
+                  474
+                ],
+                [
+                  40,
+                  0.0,
+                  "R",
+                  476
+                ],
+                [
+                  40,
+                  0.175,
+                  "R",
+                  482
+                ],
+                [
+                  41,
+                  -0.175,
+                  "R",
+                  490
+                ],
+                [
+                  41,
+                  0.0,
+                  "R",
+                  494
+                ],
+                [
+                  41,
+                  0.175,
+                  "R",
+                  496
+                ],
+                [
+                  42,
+                  -0.175,
+                  "R",
+                  508
+                ],
+                [
+                  42,
+                  0.0,
+                  "R",
+                  508
+                ],
+                [
+                  42,
+                  0.175,
+                  "R",
+                  508
+                ],
+                [
+                  43,
+                  -0.175,
+                  "R",
+                  500
+                ],
+                [
+                  43,
+                  0.0,
+                  "R",
+                  498
+                ],
+                [
+                  43,
+                  0.175,
+                  "R",
+                  484
+                ],
+                [
+                  44,
+                  -0.175,
+                  "R",
+                  454
+                ],
+                [
+                  44,
+                  0.0,
+                  "R",
+                  448
+                ],
+                [
+                  44,
+                  0.175,
+                  "R",
+                  429
+                ],
+                [
+                  45,
+                  -0.175,
+                  "R",
+                  330
+                ],
+                [
+                  45,
+                  -0.175,
+                  "L",
+                  102
+                ],
+                [
+                  45,
+                  0.0,
+                  "R",
+                  252
+                ],
+                [
+                  45,
+                  0.0,
+                  "L",
+                  144
+                ],
+                [
+                  45,
+                  0.175,
+                  "R",
+                  184
+                ],
+                [
+                  45,
+                  0.175,
+                  "L",
+                  210
+                ],
+                [
+                  46,
+                  -0.175,
+                  "L",
+                  412
+                ],
+                [
+                  46,
+                  0.0,
+                  "L",
+                  479
+                ],
+                [
+                  46,
+                  0.175,
+                  "L",
+                  525
+                ],
+                [
+                  47,
+                  -0.175,
+                  "L",
+                  612
+                ],
+                [
+                  47,
+                  0.0,
+                  "L",
+                  614
+                ],
+                [
+                  47,
+                  0.175,
+                  "L",
+                  614
+                ],
+                [
+                  48,
+                  -0.175,
+                  "L",
+                  666
+                ],
+                [
+                  48,
+                  0.0,
+                  "L",
+                  668
+                ],
+                [
+                  48,
+                  0.175,
+                  "L",
+                  668
+                ],
+                [
+                  49,
+                  -0.175,
+                  "L",
+                  626
+                ],
+                [
+                  49,
+                  0.0,
+                  "L",
+                  628
+                ],
+                [
+                  49,
+                  0.175,
+                  "L",
+                  606
+                ],
+                [
+                  50,
+                  -0.175,
+                  "L",
+                  570
+                ],
+                [
+                  50,
+                  0.0,
+                  "L",
+                  544
+                ],
+                [
+                  50,
+                  0.175,
+                  "L",
+                  514
+                ],
+                [
+                  51,
+                  -0.175,
+                  "L",
+                  333
+                ],
+                [
+                  51,
+                  0.0,
+                  "L",
+                  237
+                ],
+                [
+                  51,
+                  0.175,
+                  "L",
+                  249
+                ],
+                [
+                  52,
+                  -0.175,
+                  "L",
+                  291
+                ],
+                [
+                  52,
+                  0.0,
+                  "L",
+                  291
+                ],
+                [
+                  52,
+                  0.175,
+                  "L",
+                  299
+                ],
+                [
+                  53,
+                  -0.175,
+                  "L",
+                  341
+                ],
+                [
+                  53,
+                  0.0,
+                  "L",
+                  349
+                ],
+                [
+                  53,
+                  0.175,
+                  "L",
+                  349
+                ],
+                [
+                  54,
+                  -0.175,
+                  "L",
+                  357
+                ],
+                [
+                  54,
+                  0.0,
+                  "L",
+                  361
+                ],
+                [
+                  54,
+                  0.175,
+                  "L",
+                  355
+                ],
+                [
+                  55,
+                  -0.175,
+                  "L",
+                  335
+                ],
+                [
+                  55,
+                  0.0,
+                  "L",
+                  338
+                ],
+                [
+                  55,
+                  0.175,
+                  "L",
+                  312
+                ],
+                [
+                  56,
+                  -0.175,
+                  "R",
+                  30
+                ],
+                [
+                  56,
+                  -0.175,
+                  "L",
+                  257
+                ],
+                [
+                  56,
+                  0.0,
+                  "R",
+                  60
+                ],
+                [
+                  56,
+                  0.0,
+                  "L",
+                  236
+                ],
+                [
+                  56,
+                  0.175,
+                  "R",
+                  100
+                ],
+                [
+                  56,
+                  0.175,
+                  "L",
+                  176
+                ],
+                [
+                  57,
+                  -0.175,
+                  "R",
+                  322
+                ],
+                [
+                  57,
+                  -0.175,
+                  "L",
+                  48
+                ],
+                [
+                  57,
+                  0.0,
+                  "R",
+                  348
+                ],
+                [
+                  57,
+                  0.0,
+                  "L",
+                  28
+                ],
+                [
+                  57,
+                  0.175,
+                  "R",
+                  382
+                ],
+                [
+                  58,
+                  -0.175,
+                  "R",
+                  466
+                ],
+                [
+                  58,
+                  0.0,
+                  "R",
+                  486
+                ],
+                [
+                  58,
+                  0.175,
+                  "R",
+                  504
+                ],
+                [
+                  59,
+                  -0.175,
+                  "R",
+                  562
+                ],
+                [
+                  59,
+                  0.0,
+                  "R",
+                  574
+                ],
+                [
+                  59,
+                  0.175,
+                  "R",
+                  588
+                ],
+                [
+                  60,
+                  -0.175,
+                  "R",
+                  602
+                ],
+                [
+                  60,
+                  0.0,
+                  "R",
+                  618
+                ],
+                [
+                  60,
+                  0.175,
+                  "R",
+                  616
+                ],
+                [
+                  61,
+                  -0.175,
+                  "R",
+                  612
+                ],
+                [
+                  61,
+                  -0.175,
+                  "L",
+                  40
+                ],
+                [
+                  61,
+                  0.0,
+                  "R",
+                  614
+                ],
+                [
+                  61,
+                  0.0,
+                  "L",
+                  74
+                ],
+                [
+                  61,
+                  0.175,
+                  "R",
+                  600
+                ],
+                [
+                  61,
+                  0.175,
+                  "L",
+                  74
+                ],
+                [
+                  62,
+                  -0.175,
+                  "R",
+                  566
+                ],
+                [
+                  62,
+                  -0.175,
+                  "L",
+                  62
+                ],
+                [
+                  62,
+                  0.0,
+                  "R",
+                  556
+                ],
+                [
+                  62,
+                  0.0,
+                  "L",
+                  54
+                ],
+                [
+                  62,
+                  0.175,
+                  "R",
+                  546
+                ],
+                [
+                  62,
+                  0.175,
+                  "L",
+                  18
+                ],
+                [
+                  63,
+                  -0.175,
+                  "R",
+                  508
+                ],
+                [
+                  63,
+                  0.0,
+                  "R",
+                  494
+                ],
+                [
+                  63,
+                  0.175,
+                  "R",
+                  492
+                ],
+                [
+                  64,
+                  -0.175,
+                  "R",
+                  484
+                ],
+                [
+                  64,
+                  0.0,
+                  "R",
+                  482
+                ],
+                [
+                  64,
+                  0.175,
+                  "R",
+                  482
+                ],
+                [
+                  65,
+                  -0.175,
+                  "R",
+                  496
+                ],
+                [
+                  65,
+                  0.0,
+                  "R",
+                  502
+                ],
+                [
+                  65,
+                  0.175,
+                  "R",
+                  502
+                ],
+                [
+                  66,
+                  -0.175,
+                  "R",
+                  518
+                ],
+                [
+                  66,
+                  0.0,
+                  "R",
+                  520
+                ],
+                [
+                  66,
+                  0.175,
+                  "R",
+                  522
+                ],
+                [
+                  67,
+                  -0.175,
+                  "R",
+                  532
+                ],
+                [
+                  67,
+                  0.0,
+                  "R",
+                  540
+                ],
+                [
+                  67,
+                  0.175,
+                  "R",
+                  534
+                ],
+                [
+                  68,
+                  -0.175,
+                  "R",
+                  528
+                ],
+                [
+                  68,
+                  0.0,
+                  "R",
+                  526
+                ],
+                [
+                  68,
+                  0.175,
+                  "R",
+                  514
+                ],
+                [
+                  69,
+                  -0.175,
+                  "R",
+                  484
+                ],
+                [
+                  69,
+                  0.0,
+                  "R",
+                  474
+                ],
+                [
+                  69,
+                  0.175,
+                  "R",
+                  454
+                ],
+                [
+                  69,
+                  0.175,
+                  "L",
+                  50
+                ],
+                [
+                  70,
+                  -0.175,
+                  "R",
+                  352
+                ],
+                [
+                  70,
+                  -0.175,
+                  "L",
+                  178
+                ],
+                [
+                  70,
+                  0.0,
+                  "R",
+                  282
+                ],
+                [
+                  70,
+                  0.0,
+                  "L",
+                  242
+                ],
+                [
+                  70,
+                  0.175,
+                  "R",
+                  178
+                ],
+                [
+                  70,
+                  0.175,
+                  "L",
+                  284
+                ],
+                [
+                  71,
+                  -0.175,
+                  "L",
+                  507
+                ],
+                [
+                  71,
+                  0.0,
+                  "L",
+                  545
+                ],
+                [
+                  71,
+                  0.175,
+                  "L",
+                  586
+                ],
+                [
+                  72,
+                  -0.175,
+                  "L",
+                  646
+                ],
+                [
+                  72,
+                  0.0,
+                  "L",
+                  684
+                ],
+                [
+                  72,
+                  0.175,
+                  "L",
+                  684
+                ]
+              ],
+              "after": []
+            },
+            "algorithm": "4f70c0e5d49b24eb31b1e29a8c8c784134492d349ee36a8a2af57dab4b0aebb4",
+            "scope": "Two ankle tubes against trouser shell only. F, F-0.175, F+0.175."
+          },
+          "Pony": {
+            "shot": "30a",
+            "actor": "Pony",
+            "pose": "8ceea72eefd1507cf7dc052cbec030254686f189743db9f15a3cb65aafb61489",
+            "frames": 72,
+            "samples": 216,
+            "offsets": [
+              -0.175,
+              0.0,
+              0.175
+            ],
+            "checks_each": 432,
+            "peak_change_mm": 41.472,
+            "intersects": {
+              "before": [],
+              "after": []
+            },
+            "hits": {
+              "before": [],
+              "after": []
+            },
+            "algorithm": "4f70c0e5d49b24eb31b1e29a8c8c784134492d349ee36a8a2af57dab4b0aebb4",
+            "scope": "Two ankle tubes against trouser shell only. F, F-0.175, F+0.175."
+          },
+          "Junior": {
+            "shot": "30a",
+            "actor": "Junior",
+            "pose": "affbf0e3998e3ed6625eed6e753cc8ef680f5c968cffbcbe3dcfff30e2eb78cb",
+            "frames": 72,
+            "samples": 216,
+            "offsets": [
+              -0.175,
+              0.0,
+              0.175
+            ],
+            "checks_each": 432,
+            "peak_change_mm": 36.253,
+            "intersects": {
+              "before": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                32,
+                33,
+                34,
+                35,
+                36,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                57,
+                58,
+                59,
+                60,
+                68,
+                69,
+                70,
+                71,
+                72
+              ],
+              "after": []
+            },
+            "hits": {
+              "before": [
+                [
+                  1,
+                  -0.175,
+                  "R",
+                  520
+                ],
+                [
+                  1,
+                  0.0,
+                  "R",
+                  520
+                ],
+                [
+                  1,
+                  0.175,
+                  "R",
+                  496
+                ],
+                [
+                  2,
+                  -0.175,
+                  "R",
+                  358
+                ],
+                [
+                  2,
+                  0.0,
+                  "R",
+                  253
+                ],
+                [
+                  2,
+                  0.175,
+                  "R",
+                  306
+                ],
+                [
+                  3,
+                  -0.175,
+                  "R",
+                  432
+                ],
+                [
+                  3,
+                  0.0,
+                  "R",
+                  450
+                ],
+                [
+                  3,
+                  0.175,
+                  "R",
+                  448
+                ],
+                [
+                  4,
+                  -0.175,
+                  "R",
+                  416
+                ],
+                [
+                  4,
+                  0.0,
+                  "R",
+                  414
+                ],
+                [
+                  4,
+                  0.175,
+                  "R",
+                  406
+                ],
+                [
+                  5,
+                  -0.175,
+                  "R",
+                  315
+                ],
+                [
+                  5,
+                  0.0,
+                  "R",
+                  271
+                ],
+                [
+                  5,
+                  0.175,
+                  "R",
+                  253
+                ],
+                [
+                  6,
+                  -0.175,
+                  "R",
+                  94
+                ],
+                [
+                  6,
+                  0.0,
+                  "R",
+                  68
+                ],
+                [
+                  6,
+                  0.175,
+                  "R",
+                  32
+                ],
+                [
+                  8,
+                  -0.175,
+                  "L",
+                  44
+                ],
+                [
+                  8,
+                  0.0,
+                  "L",
+                  62
+                ],
+                [
+                  8,
+                  0.175,
+                  "L",
+                  70
+                ],
+                [
+                  9,
+                  -0.175,
+                  "L",
+                  184
+                ],
+                [
+                  9,
+                  0.0,
+                  "L",
+                  246
+                ],
+                [
+                  9,
+                  0.175,
+                  "L",
+                  254
+                ],
+                [
+                  10,
+                  -0.175,
+                  "L",
+                  392
+                ],
+                [
+                  10,
+                  0.0,
+                  "L",
+                  429
+                ],
+                [
+                  10,
+                  0.175,
+                  "L",
+                  402
+                ],
+                [
+                  11,
+                  -0.175,
+                  "L",
+                  314
+                ],
+                [
+                  11,
+                  0.0,
+                  "L",
+                  264
+                ],
+                [
+                  11,
+                  0.175,
+                  "L",
+                  202
+                ],
+                [
+                  12,
+                  -0.175,
+                  "L",
+                  40
+                ],
+                [
+                  19,
+                  0.175,
+                  "R",
+                  40
+                ],
+                [
+                  20,
+                  -0.175,
+                  "R",
+                  285
+                ],
+                [
+                  20,
+                  0.0,
+                  "R",
+                  331
+                ],
+                [
+                  20,
+                  0.175,
+                  "R",
+                  362
+                ],
+                [
+                  21,
+                  -0.175,
+                  "R",
+                  452
+                ],
+                [
+                  21,
+                  0.0,
+                  "R",
+                  466
+                ],
+                [
+                  21,
+                  0.175,
+                  "R",
+                  482
+                ],
+                [
+                  22,
+                  -0.175,
+                  "R",
+                  508
+                ],
+                [
+                  22,
+                  0.0,
+                  "R",
+                  518
+                ],
+                [
+                  22,
+                  0.175,
+                  "R",
+                  512
+                ],
+                [
+                  23,
+                  -0.175,
+                  "R",
+                  502
+                ],
+                [
+                  23,
+                  0.0,
+                  "R",
+                  502
+                ],
+                [
+                  23,
+                  0.175,
+                  "R",
+                  490
+                ],
+                [
+                  24,
+                  -0.175,
+                  "R",
+                  448
+                ],
+                [
+                  24,
+                  0.0,
+                  "R",
+                  438
+                ],
+                [
+                  24,
+                  0.175,
+                  "R",
+                  428
+                ],
+                [
+                  25,
+                  -0.175,
+                  "R",
+                  366
+                ],
+                [
+                  25,
+                  0.0,
+                  "R",
+                  320
+                ],
+                [
+                  25,
+                  0.175,
+                  "R",
+                  316
+                ],
+                [
+                  26,
+                  -0.175,
+                  "R",
+                  297
+                ],
+                [
+                  26,
+                  0.0,
+                  "R",
+                  293
+                ],
+                [
+                  26,
+                  0.175,
+                  "R",
+                  303
+                ],
+                [
+                  27,
+                  -0.175,
+                  "R",
+                  315
+                ],
+                [
+                  27,
+                  0.0,
+                  "R",
+                  319
+                ],
+                [
+                  27,
+                  0.175,
+                  "R",
+                  319
+                ],
+                [
+                  28,
+                  -0.175,
+                  "R",
+                  323
+                ],
+                [
+                  28,
+                  0.0,
+                  "R",
+                  325
+                ],
+                [
+                  28,
+                  0.175,
+                  "R",
+                  327
+                ],
+                [
+                  29,
+                  -0.175,
+                  "R",
+                  311
+                ],
+                [
+                  29,
+                  0.0,
+                  "R",
+                  311
+                ],
+                [
+                  29,
+                  0.175,
+                  "R",
+                  281
+                ],
+                [
+                  30,
+                  -0.175,
+                  "R",
+                  204
+                ],
+                [
+                  30,
+                  0.0,
+                  "R",
+                  166
+                ],
+                [
+                  30,
+                  0.175,
+                  "R",
+                  118
+                ],
+                [
+                  32,
+                  0.0,
+                  "L",
+                  28
+                ],
+                [
+                  32,
+                  0.175,
+                  "L",
+                  52
+                ],
+                [
+                  33,
+                  -0.175,
+                  "L",
+                  140
+                ],
+                [
+                  33,
+                  0.0,
+                  "L",
+                  172
+                ],
+                [
+                  33,
+                  0.175,
+                  "L",
+                  194
+                ],
+                [
+                  34,
+                  -0.175,
+                  "L",
+                  364
+                ],
+                [
+                  34,
+                  0.0,
+                  "L",
+                  398
+                ],
+                [
+                  34,
+                  0.175,
+                  "L",
+                  404
+                ],
+                [
+                  35,
+                  -0.175,
+                  "L",
+                  400
+                ],
+                [
+                  35,
+                  0.0,
+                  "L",
+                  405
+                ],
+                [
+                  35,
+                  0.175,
+                  "L",
+                  302
+                ],
+                [
+                  36,
+                  -0.175,
+                  "L",
+                  92
+                ],
+                [
+                  36,
+                  0.0,
+                  "L",
+                  48
+                ],
+                [
+                  36,
+                  0.175,
+                  "L",
+                  24
+                ],
+                [
+                  44,
+                  -0.175,
+                  "R",
+                  180
+                ],
+                [
+                  44,
+                  0.0,
+                  "R",
+                  251
+                ],
+                [
+                  44,
+                  0.175,
+                  "R",
+                  327
+                ],
+                [
+                  45,
+                  -0.175,
+                  "R",
+                  422
+                ],
+                [
+                  45,
+                  0.0,
+                  "R",
+                  446
+                ],
+                [
+                  45,
+                  0.175,
+                  "R",
+                  454
+                ],
+                [
+                  46,
+                  -0.175,
+                  "R",
+                  502
+                ],
+                [
+                  46,
+                  0.0,
+                  "R",
+                  508
+                ],
+                [
+                  46,
+                  0.175,
+                  "R",
+                  510
+                ],
+                [
+                  47,
+                  -0.175,
+                  "R",
+                  518
+                ],
+                [
+                  47,
+                  0.0,
+                  "R",
+                  522
+                ],
+                [
+                  47,
+                  0.175,
+                  "R",
+                  510
+                ],
+                [
+                  48,
+                  -0.175,
+                  "R",
+                  482
+                ],
+                [
+                  48,
+                  0.0,
+                  "R",
+                  472
+                ],
+                [
+                  48,
+                  0.175,
+                  "R",
+                  450
+                ],
+                [
+                  49,
+                  -0.175,
+                  "R",
+                  322
+                ],
+                [
+                  49,
+                  0.0,
+                  "R",
+                  251
+                ],
+                [
+                  49,
+                  0.175,
+                  "R",
+                  271
+                ],
+                [
+                  50,
+                  -0.175,
+                  "R",
+                  322
+                ],
+                [
+                  50,
+                  0.0,
+                  "R",
+                  328
+                ],
+                [
+                  50,
+                  0.175,
+                  "R",
+                  338
+                ],
+                [
+                  51,
+                  -0.175,
+                  "R",
+                  356
+                ],
+                [
+                  51,
+                  0.0,
+                  "R",
+                  360
+                ],
+                [
+                  51,
+                  0.175,
+                  "R",
+                  372
+                ],
+                [
+                  52,
+                  -0.175,
+                  "R",
+                  388
+                ],
+                [
+                  52,
+                  0.0,
+                  "R",
+                  396
+                ],
+                [
+                  52,
+                  0.175,
+                  "R",
+                  396
+                ],
+                [
+                  53,
+                  -0.175,
+                  "R",
+                  392
+                ],
+                [
+                  53,
+                  0.0,
+                  "R",
+                  392
+                ],
+                [
+                  53,
+                  0.175,
+                  "R",
+                  388
+                ],
+                [
+                  54,
+                  -0.175,
+                  "R",
+                  333
+                ],
+                [
+                  54,
+                  0.0,
+                  "R",
+                  321
+                ],
+                [
+                  54,
+                  0.175,
+                  "R",
+                  287
+                ],
+                [
+                  55,
+                  -0.175,
+                  "R",
+                  126
+                ],
+                [
+                  55,
+                  0.0,
+                  "R",
+                  78
+                ],
+                [
+                  55,
+                  0.175,
+                  "R",
+                  32
+                ],
+                [
+                  57,
+                  -0.175,
+                  "L",
+                  48
+                ],
+                [
+                  57,
+                  0.0,
+                  "L",
+                  62
+                ],
+                [
+                  57,
+                  0.175,
+                  "L",
+                  70
+                ],
+                [
+                  58,
+                  -0.175,
+                  "L",
+                  186
+                ],
+                [
+                  58,
+                  0.0,
+                  "L",
+                  218
+                ],
+                [
+                  58,
+                  0.175,
+                  "L",
+                  236
+                ],
+                [
+                  59,
+                  -0.175,
+                  "L",
+                  342
+                ],
+                [
+                  59,
+                  0.0,
+                  "L",
+                  364
+                ],
+                [
+                  59,
+                  0.175,
+                  "L",
+                  334
+                ],
+                [
+                  60,
+                  -0.175,
+                  "L",
+                  192
+                ],
+                [
+                  60,
+                  0.0,
+                  "L",
+                  176
+                ],
+                [
+                  60,
+                  0.175,
+                  "L",
+                  130
+                ],
+                [
+                  68,
+                  -0.175,
+                  "R",
+                  94
+                ],
+                [
+                  68,
+                  0.0,
+                  "R",
+                  170
+                ],
+                [
+                  68,
+                  0.175,
+                  "R",
+                  223
+                ],
+                [
+                  69,
+                  -0.175,
+                  "R",
+                  398
+                ],
+                [
+                  69,
+                  0.0,
+                  "R",
+                  420
+                ],
+                [
+                  69,
+                  0.175,
+                  "R",
+                  442
+                ],
+                [
+                  70,
+                  -0.175,
+                  "R",
+                  496
+                ],
+                [
+                  70,
+                  0.0,
+                  "R",
+                  508
+                ],
+                [
+                  70,
+                  0.175,
+                  "R",
+                  514
+                ],
+                [
+                  71,
+                  -0.175,
+                  "R",
+                  530
+                ],
+                [
+                  71,
+                  0.0,
+                  "R",
+                  532
+                ],
+                [
+                  71,
+                  0.175,
+                  "R",
+                  532
+                ],
+                [
+                  72,
+                  -0.175,
+                  "R",
+                  514
+                ],
+                [
+                  72,
+                  0.0,
+                  "R",
+                  514
+                ],
+                [
+                  72,
+                  0.175,
+                  "R",
+                  514
+                ]
+              ],
+              "after": []
+            },
+            "algorithm": "4f70c0e5d49b24eb31b1e29a8c8c784134492d349ee36a8a2af57dab4b0aebb4",
+            "scope": "Two ankle tubes against trouser shell only. F, F-0.175, F+0.175."
+          },
+          "Senior": {
+            "shot": "30a",
+            "actor": "Senior",
+            "pose": "1afaf3a91575c965d9e30c1053edb3f82c351ee135e614e7fcb59883c5a743e8",
+            "frames": 72,
+            "samples": 216,
+            "offsets": [
+              -0.175,
+              0.0,
+              0.175
+            ],
+            "checks_each": 432,
+            "peak_change_mm": 44.882,
+            "intersects": {
+              "before": [],
+              "after": []
+            },
+            "hits": {
+              "before": [],
+              "after": []
+            },
+            "algorithm": "4f70c0e5d49b24eb31b1e29a8c8c784134492d349ee36a8a2af57dab4b0aebb4",
+            "scope": "Two ankle tubes against trouser shell only. F, F-0.175, F+0.175."
+          }
+        },
+        "unchanged_pumps": "Bob",
+        "neighbours": {
+          "shot": "30a",
+          "poses": {
+            "Junior": "affbf0e3998e3ed6625eed6e753cc8ef680f5c968cffbcbe3dcfff30e2eb78cb",
+            "Pony": "8ceea72eefd1507cf7dc052cbec030254686f189743db9f15a3cb65aafb61489",
+            "Lead": "5be00f824444e5d3e3322a0fe8b04b6a67fa515d8ca098fdd32bfdcf8c659af7",
+            "Senior": "1afaf3a91575c965d9e30c1053edb3f82c351ee135e614e7fcb59883c5a743e8",
+            "Bob": "1056538437d24be8f8c7f4c879fc42c8b6b5988daebfa1e2d3a5033ca86a7945"
+          },
+          "frame_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72
+          ],
+          "offsets": [
+            -0.175,
+            0.0,
+            0.175
+          ],
+          "samples": 216,
+          "actor_pairs": 10,
+          "meshes": {
+            "Junior": [
+              "Ankle",
+              "Ankle.001",
+              "Arm.L | Junior",
+              "Arm.R | Junior",
+              "Bar tack",
+              "Bar tack.001",
+              "Bar tack.002",
+              "Bar tack.003",
+              "Bar tack.004",
+              "Bar tack.005",
+              "Bar tack.006",
+              "Bar tack.007",
+              "Bar tack.008",
+              "Bar tack.009",
+              "Bar tack.010",
+              "Bar tack.011",
+              "Bar tack.012",
+              "Bar tack.013",
+              "Bar tack.014",
+              "Bar tack.015",
+              "Barrel cuff.L | Junior",
+              "Barrel cuff.R | Junior",
+              "Breast welt | Junior",
+              "Buckle",
+              "Button stand",
+              "Button stand.001",
+              "Centre back",
+              "Coat forepart.L | Junior",
+              "Coat forepart.R | Junior",
+              "Collar fall",
+              "Collar roll",
+              "Collar roll.001",
+              "Collar stand | Junior",
+              "Collar stand | Junior.001",
+              "Double fold",
+              "Double fold.001",
+              "Eyelet",
+              "Eyelet.001",
+              "Eyelet.002",
+              "Eyelet.003",
+              "Eyelet.004",
+              "Eyelet.005",
+              "Eyelet.006",
+              "Eyelet.007",
+              "Eyelet.008",
+              "Eyelet.009",
+              "Eyelet.010",
+              "Eyelet.011",
+              "Eyelet.012",
+              "Eyelet.013",
+              "Eyelet.014",
+              "Eyelet.015",
+              "Eyelet.016",
+              "Eyelet.017",
+              "Eyelet.018",
+              "Eyelet.019",
+              "Facing",
+              "Facing.001",
+              "Fell stitch",
+              "Fold",
+              "Fold.001",
+              "Gorge seam",
+              "Gorge seam.001",
+              "Hem",
+              "Hem.001",
+              "Hem.002",
+              "Hem.003",
+              "Iron crease.L",
+              "Iron crease.R",
+              "Jacket collar | Junior",
+              "Jetted edge",
+              "Keeper | Junior",
+              "Keeper | Junior.001",
+              "Keeper | Junior.002",
+              "Keeper | Junior.003",
+              "Keeper | Junior.004",
+              "Keeper | Junior.005",
+              "Keeper | Junior.006",
+              "Keeper | Junior.007",
+              "Keyhole",
+              "Keyhole.001",
+              "Kissing button",
+              "Kissing button bore",
+              "Kissing button bore.001",
+              "Kissing button bore.002",
+              "Kissing button bore.003",
+              "Kissing button bore.004",
+              "Kissing button bore.005",
+              "Kissing button bore.006",
+              "Kissing button bore.007",
+              "Kissing button bore.008",
+              "Kissing button bore.009",
+              "Kissing button bore.010",
+              "Kissing button bore.011",
+              "Kissing button rim",
+              "Kissing button rim.001",
+              "Kissing button rim.002",
+              "Kissing button rim.003",
+              "Kissing button rim.004",
+              "Kissing button rim.005",
+              "Kissing button.001",
+              "Kissing button.002",
+              "Kissing button.003",
+              "Kissing button.004",
+              "Kissing button.005",
+              "Lapel buttonhole",
+              "Leather belt | Junior",
+              "Lining | Coat forepart.L | Junior",
+              "Lining | Coat forepart.R | Junior",
+              "Lining | Set sleeve.L | Junior",
+              "Lining | Set sleeve.R | Junior",
+              "Lining | Shirt front.L | Junior",
+              "Lining | Shirt front.R | Junior",
+              "Lining | Trouser fronts and backs | Junior",
+              "Midsole",
+              "Midsole.001",
+              "Nail Finger.1.3.L",
+              "Nail Finger.1.3.R",
+              "Nail Finger.2.3.L",
+              "Nail Finger.2.3.R",
+              "Nail Finger.3.3.L",
+              "Nail Finger.3.3.R",
+              "Nail Finger.4.3.L",
+              "Nail Finger.4.3.R",
+              "Nail Finger.5.3.L",
+              "Nail Finger.5.3.R",
+              "Outseam.L",
+              "Outseam.R",
+              "Outsole.L",
+              "Outsole.R",
+              "Pearl button",
+              "Pearl button bore",
+              "Pearl button bore.001",
+              "Pearl button bore.002",
+              "Pearl button bore.003",
+              "Pearl button bore.004",
+              "Pearl button bore.005",
+              "Pearl button bore.006",
+              "Pearl button bore.007",
+              "Pearl button bore.008",
+              "Pearl button bore.009",
+              "Pearl button rim",
+              "Pearl button rim.001",
+              "Pearl button rim.002",
+              "Pearl button rim.003",
+              "Pearl button rim.004",
+              "Pearl button.001",
+              "Pearl button.002",
+              "Pearl button.003",
+              "Pearl button.004",
+              "Pick stitch",
+              "Pick stitch.001",
+              "Pin",
+              "Placket | Junior",
+              "Placket | Junior.001",
+              "Pocket flap.L | Junior",
+              "Pocket flap.R | Junior",
+              "Press",
+              "Press.001",
+              "Punch",
+              "Punch.001",
+              "Punch.002",
+              "Punch.003",
+              "Quarter",
+              "Quarter.001",
+              "Quarter.002",
+              "Quarter.003",
+              "Rolled lapel.L | Junior",
+              "Rolled lapel.R | Junior",
+              "Saddle stitch",
+              "Saddle stitch.001",
+              "Set sleeve.L | Junior",
+              "Set sleeve.R | Junior",
+              "Shirt edge",
+              "Shirt edge.001",
+              "Shirt front.L | Junior",
+              "Shirt front.R | Junior",
+              "Shirt sleeve lining.L | Junior",
+              "Shirt sleeve lining.R | Junior",
+              "Shoe upper.L",
+              "Shoe upper.R",
+              "Sleeve hem.L | Junior",
+              "Sleeve hem.R | Junior",
+              "Sleeve insertion.L",
+              "Sleeve insertion.R",
+              "Sleeve seam.L",
+              "Sleeve seam.R",
+              "Stacked heel",
+              "Stacked heel.001",
+              "Throat and collarbones",
+              "Toe stitch",
+              "Toe stitch.001",
+              "Toe stitch.002",
+              "Toe stitch.003",
+              "Trouser fronts and backs | Junior",
+              "Turn down collar.L | Junior",
+              "Turn down collar.R | Junior",
+              "Waist dart",
+              "Waist dart.001",
+              "Waist fastening",
+              "Waist fastening bore",
+              "Waist fastening bore.001",
+              "Waist fastening bore.002",
+              "Waist fastening bore.003",
+              "Waist fastening rim",
+              "Waist fastening rim.001",
+              "Waist fastening.001",
+              "Waxed lace",
+              "Waxed lace.001",
+              "Waxed lace.002",
+              "Waxed lace.003",
+              "Waxed lace.004",
+              "Waxed lace.005",
+              "Waxed lace.006",
+              "Waxed lace.007",
+              "Waxed lace.008",
+              "Waxed lace.009",
+              "Welt",
+              "Welt.001",
+              "Welt.002",
+              "Welt.003"
+            ],
+            "Pony": [
+              "Ankle.002",
+              "Ankle.003",
+              "Apron seam",
+              "Apron seam.001",
+              "Arm.L | Pony",
+              "Arm.R | Pony",
+              "Bar tack.016",
+              "Bar tack.017",
+              "Bar tack.018",
+              "Bar tack.019",
+              "Bar tack.020",
+              "Bar tack.021",
+              "Bar tack.022",
+              "Bar tack.023",
+              "Bar tack.024",
+              "Bar tack.025",
+              "Bar tack.026",
+              "Bar tack.027",
+              "Bar tack.028",
+              "Bar tack.029",
+              "Bar tack.030",
+              "Bar tack.031",
+              "Bit loafer.L | Pony",
+              "Bit loafer.R | Pony",
+              "Bound neckline | Pony",
+              "Bridge",
+              "Bridge.001",
+              "Buckle.001",
+              "Bunched sleeve.L | Pony",
+              "Bunched sleeve.R | Pony",
+              "Button stand | Pony",
+              "Cardigan | Pony",
+              "Chain stitch",
+              "Chain stitch.001",
+              "Cuff return.L | Pony",
+              "Cuff return.R | Pony",
+              "Edge stitch",
+              "Edge stitch.001",
+              "Fold.002",
+              "Fold.003",
+              "Fold.004",
+              "Fold.005",
+              "Hinge",
+              "Hinge.001",
+              "Horsebit",
+              "Horsebit.001",
+              "Horsebit.002",
+              "Horsebit.003",
+              "Iron crease.L.001",
+              "Iron crease.R.001",
+              "Jetted back pocket | Pony",
+              "Jetted back pocket | Pony.001",
+              "Keeper | Pony",
+              "Keeper | Pony.001",
+              "Keeper | Pony.002",
+              "Keeper | Pony.003",
+              "Keeper | Pony.004",
+              "Keeper | Pony.005",
+              "Keeper | Pony.006",
+              "Keeper | Pony.007",
+              "Leather belt | Pony",
+              "Lining | Bunched sleeve.L | Pony",
+              "Lining | Bunched sleeve.R | Pony",
+              "Lining | Cardigan | Pony",
+              "Lining | Trouser fronts and backs | Pony",
+              "Midsole.002",
+              "Midsole.003",
+              "Nail Finger.1.3.L.001",
+              "Nail Finger.1.3.R.001",
+              "Nail Finger.2.3.L.001",
+              "Nail Finger.2.3.R.001",
+              "Nail Finger.3.3.L.001",
+              "Nail Finger.3.3.R.001",
+              "Nail Finger.4.3.L.001",
+              "Nail Finger.4.3.R.001",
+              "Nail Finger.5.3.L.001",
+              "Nail Finger.5.3.R.001",
+              "Outseam.L.001",
+              "Outseam.R.001",
+              "Outsole.L.001",
+              "Outsole.R.001",
+              "Pearl snap",
+              "Pearl snap bore",
+              "Pearl snap bore.001",
+              "Pearl snap bore.002",
+              "Pearl snap bore.003",
+              "Pearl snap bore.004",
+              "Pearl snap bore.005",
+              "Pearl snap bore.006",
+              "Pearl snap bore.007",
+              "Pearl snap bore.008",
+              "Pearl snap bore.009",
+              "Pearl snap rim",
+              "Pearl snap rim.001",
+              "Pearl snap rim.002",
+              "Pearl snap rim.003",
+              "Pearl snap rim.004",
+              "Pearl snap.001",
+              "Pearl snap.002",
+              "Pearl snap.003",
+              "Pearl snap.004",
+              "Pin.001",
+              "Pocket welt",
+              "Pocket welt.001",
+              "Punch.004",
+              "Punch.005",
+              "Punch.006",
+              "Punch.007",
+              "Saddle stitch.002",
+              "Saddle stitch.003",
+              "Shoe upper.L.001",
+              "Shoe upper.R.001",
+              "Sleeve insertion.L.001",
+              "Sleeve insertion.R.001",
+              "Smocked cuff.L | Pony",
+              "Smocked cuff.R | Pony",
+              "Stacked heel.002",
+              "Stacked heel.003",
+              "Throat and collarbones.001",
+              "Trouser fronts and backs | Pony",
+              "Welt.004",
+              "Welt.005"
+            ],
+            "Lead": [
+              "Ankle.004",
+              "Ankle.005",
+              "Arm.L | Lead",
+              "Arm.R | Lead",
+              "Bar tack.032",
+              "Bar tack.033",
+              "Bar tack.034",
+              "Bar tack.035",
+              "Bar tack.036",
+              "Bar tack.037",
+              "Bar tack.038",
+              "Bar tack.039",
+              "Bar tack.040",
+              "Bar tack.041",
+              "Bar tack.042",
+              "Bar tack.043",
+              "Bar tack.044",
+              "Bar tack.045",
+              "Bar tack.046",
+              "Bar tack.047",
+              "Barrel cuff.L | Lead",
+              "Barrel cuff.R | Lead",
+              "Blade",
+              "Breast welt | Lead",
+              "Buckle.002",
+              "Button stand.002",
+              "Centre back.001",
+              "Coat forepart.L | Lead",
+              "Coat forepart.R | Lead",
+              "Collar fall.001",
+              "Collar roll.002",
+              "Collar roll.003",
+              "Collar stand | Lead",
+              "Collar stand | Lead.001",
+              "Double fold.002",
+              "Double fold.003",
+              "Eyelet.020",
+              "Eyelet.021",
+              "Eyelet.022",
+              "Eyelet.023",
+              "Eyelet.024",
+              "Eyelet.025",
+              "Eyelet.026",
+              "Eyelet.027",
+              "Eyelet.028",
+              "Eyelet.029",
+              "Eyelet.030",
+              "Eyelet.031",
+              "Eyelet.032",
+              "Eyelet.033",
+              "Eyelet.034",
+              "Eyelet.035",
+              "Eyelet.036",
+              "Eyelet.037",
+              "Eyelet.038",
+              "Eyelet.039",
+              "Facing.002",
+              "Facing.003",
+              "Fell stitch.001",
+              "Fold.006",
+              "Fold.007",
+              "Gorge seam.002",
+              "Gorge seam.003",
+              "Half Windsor",
+              "Hem.004",
+              "Hem.005",
+              "Hem.006",
+              "Hem.007",
+              "Inner selvedge | Lead",
+              "Iron crease.L.002",
+              "Iron crease.R.002",
+              "Jacket collar | Lead",
+              "Jetted edge.001",
+              "Keeper | Lead",
+              "Keeper | Lead.001",
+              "Keeper | Lead.002",
+              "Keeper | Lead.003",
+              "Keeper | Lead.004",
+              "Keeper | Lead.005",
+              "Keeper | Lead.006",
+              "Keeper | Lead.007",
+              "Keyhole.002",
+              "Keyhole.003",
+              "Kissing button bore.012",
+              "Kissing button bore.013",
+              "Kissing button bore.014",
+              "Kissing button bore.015",
+              "Kissing button bore.016",
+              "Kissing button bore.017",
+              "Kissing button bore.018",
+              "Kissing button bore.019",
+              "Kissing button bore.020",
+              "Kissing button bore.021",
+              "Kissing button bore.022",
+              "Kissing button bore.023",
+              "Kissing button rim.006",
+              "Kissing button rim.007",
+              "Kissing button rim.008",
+              "Kissing button rim.009",
+              "Kissing button rim.010",
+              "Kissing button rim.011",
+              "Kissing button.006",
+              "Kissing button.007",
+              "Kissing button.008",
+              "Kissing button.009",
+              "Kissing button.010",
+              "Kissing button.011",
+              "Knotted tassels 0",
+              "Knotted tassels 1",
+              "Lapel buttonhole.001",
+              "Leather belt | Lead",
+              "Lining | Coat forepart.L | Lead",
+              "Lining | Coat forepart.R | Lead",
+              "Lining | Set sleeve.L | Lead",
+              "Lining | Set sleeve.R | Lead",
+              "Lining | Shirt front.L | Lead",
+              "Lining | Shirt front.R | Lead",
+              "Lining | Trouser fronts and backs | Lead",
+              "Midsole.004",
+              "Midsole.005",
+              "Nail Finger.1.3.L.002",
+              "Nail Finger.1.3.R.002",
+              "Nail Finger.2.3.L.002",
+              "Nail Finger.2.3.R.002",
+              "Nail Finger.3.3.L.002",
+              "Nail Finger.3.3.R.002",
+              "Nail Finger.4.3.L.002",
+              "Nail Finger.4.3.R.002",
+              "Nail Finger.5.3.L.002",
+              "Nail Finger.5.3.R.002",
+              "Outseam.L.002",
+              "Outseam.R.002",
+              "Outsole.L.002",
+              "Outsole.R.002",
+              "Pick stitch.002",
+              "Pick stitch.003",
+              "Pin.002",
+              "Placket | Lead",
+              "Pocket flap.L | Lead",
+              "Pocket flap.R | Lead",
+              "Press.002",
+              "Press.003",
+              "Punch.008",
+              "Punch.009",
+              "Punch.010",
+              "Punch.011",
+              "Quarter.004",
+              "Quarter.005",
+              "Quarter.006",
+              "Quarter.007",
+              "Rolled lapel.L | Lead",
+              "Rolled lapel.R | Lead",
+              "Saddle stitch.004",
+              "Saddle stitch.005",
+              "Scarf bias wrap 0 | Lead",
+              "Scarf bias wrap 1 | Lead",
+              "Scarf tuck | Lead",
+              "Set sleeve.L | Lead",
+              "Set sleeve.R | Lead",
+              "Shirt edge.002",
+              "Shirt edge.003",
+              "Shirt front.L | Lead",
+              "Shirt front.R | Lead",
+              "Shirt sleeve lining.L | Lead",
+              "Shirt sleeve lining.R | Lead",
+              "Shoe upper.L.002",
+              "Shoe upper.R.002",
+              "Sleeve hem.L | Lead",
+              "Sleeve hem.R | Lead",
+              "Sleeve insertion.L.002",
+              "Sleeve insertion.R.002",
+              "Sleeve seam.L.001",
+              "Sleeve seam.R.001",
+              "Stacked heel.004",
+              "Stacked heel.005",
+              "Throat and collarbones.002",
+              "Toe stitch.004",
+              "Toe stitch.005",
+              "Toe stitch.006",
+              "Toe stitch.007",
+              "Trailing muffler 0",
+              "Trailing muffler 1",
+              "Trouser fronts and backs | Lead",
+              "Turn down collar.L | Lead",
+              "Turn down collar.R | Lead",
+              "Waist dart.002",
+              "Waist dart.003",
+              "Waist fastening bore.004",
+              "Waist fastening bore.005",
+              "Waist fastening bore.006",
+              "Waist fastening bore.007",
+              "Waist fastening rim.002",
+              "Waist fastening rim.003",
+              "Waist fastening.002",
+              "Waist fastening.003",
+              "Waxed lace.010",
+              "Waxed lace.011",
+              "Waxed lace.012",
+              "Waxed lace.013",
+              "Waxed lace.014",
+              "Waxed lace.015",
+              "Waxed lace.016",
+              "Waxed lace.017",
+              "Waxed lace.018",
+              "Waxed lace.019",
+              "Welt.006",
+              "Welt.007",
+              "Welt.008",
+              "Welt.009"
+            ],
+            "Senior": [
+              "Ankle.006",
+              "Ankle.007",
+              "Arm.L | Senior",
+              "Arm.R | Senior",
+              "Bar tack.048",
+              "Bar tack.049",
+              "Bar tack.050",
+              "Bar tack.051",
+              "Bar tack.052",
+              "Bar tack.053",
+              "Bar tack.054",
+              "Bar tack.055",
+              "Bar tack.056",
+              "Bar tack.057",
+              "Bar tack.058",
+              "Bar tack.059",
+              "Bar tack.060",
+              "Bar tack.061",
+              "Bar tack.062",
+              "Bar tack.063",
+              "Barrel cuff.L | Senior",
+              "Barrel cuff.R | Senior",
+              "Blade.001",
+              "Breast welt | Senior",
+              "Buckle.003",
+              "Button stand.003",
+              "Centre back.002",
+              "Coat forepart.L | Senior",
+              "Coat forepart.R | Senior",
+              "Collar fall.002",
+              "Collar roll.004",
+              "Collar roll.005",
+              "Collar stand | Senior",
+              "Collar stand | Senior.001",
+              "Double fold.004",
+              "Double fold.005",
+              "Eyelet.040",
+              "Eyelet.041",
+              "Eyelet.042",
+              "Eyelet.043",
+              "Eyelet.044",
+              "Eyelet.045",
+              "Eyelet.046",
+              "Eyelet.047",
+              "Eyelet.048",
+              "Eyelet.049",
+              "Eyelet.050",
+              "Eyelet.051",
+              "Eyelet.052",
+              "Eyelet.053",
+              "Eyelet.054",
+              "Eyelet.055",
+              "Eyelet.056",
+              "Eyelet.057",
+              "Eyelet.058",
+              "Eyelet.059",
+              "Facing.004",
+              "Facing.005",
+              "Fell stitch.002",
+              "Fold.008",
+              "Fold.009",
+              "Gorge seam.004",
+              "Gorge seam.005",
+              "Half Windsor.001",
+              "Hem.008",
+              "Hem.009",
+              "Hem.010",
+              "Hem.011",
+              "Iron crease.L.003",
+              "Iron crease.R.003",
+              "Jacket collar | Senior",
+              "Jetted edge.002",
+              "Keeper | Senior",
+              "Keeper | Senior.001",
+              "Keeper | Senior.002",
+              "Keeper | Senior.003",
+              "Keeper | Senior.004",
+              "Keeper | Senior.005",
+              "Keeper | Senior.006",
+              "Keeper | Senior.007",
+              "Keyhole.004",
+              "Keyhole.005",
+              "Kissing button bore.024",
+              "Kissing button bore.025",
+              "Kissing button bore.026",
+              "Kissing button bore.027",
+              "Kissing button bore.028",
+              "Kissing button bore.029",
+              "Kissing button bore.030",
+              "Kissing button bore.031",
+              "Kissing button bore.032",
+              "Kissing button bore.033",
+              "Kissing button bore.034",
+              "Kissing button bore.035",
+              "Kissing button rim.012",
+              "Kissing button rim.013",
+              "Kissing button rim.014",
+              "Kissing button rim.015",
+              "Kissing button rim.016",
+              "Kissing button rim.017",
+              "Kissing button.012",
+              "Kissing button.013",
+              "Kissing button.014",
+              "Kissing button.015",
+              "Kissing button.016",
+              "Kissing button.017",
+              "Lapel buttonhole.002",
+              "Leather belt | Senior",
+              "Lining | Coat forepart.L | Senior",
+              "Lining | Coat forepart.R | Senior",
+              "Lining | Set sleeve.L | Senior",
+              "Lining | Set sleeve.R | Senior",
+              "Lining | Shirt front.L | Senior",
+              "Lining | Shirt front.R | Senior",
+              "Lining | Trouser fronts and backs | Senior",
+              "Midsole.006",
+              "Midsole.007",
+              "Nail Finger.1.3.L.003",
+              "Nail Finger.1.3.R.003",
+              "Nail Finger.2.3.L.003",
+              "Nail Finger.2.3.R.003",
+              "Nail Finger.3.3.L.003",
+              "Nail Finger.3.3.R.003",
+              "Nail Finger.4.3.L.003",
+              "Nail Finger.4.3.R.003",
+              "Nail Finger.5.3.L.003",
+              "Nail Finger.5.3.R.003",
+              "Outseam.L.003",
+              "Outseam.R.003",
+              "Outsole.L.003",
+              "Outsole.R.003",
+              "Pick stitch.004",
+              "Pick stitch.005",
+              "Pin.003",
+              "Placket | Senior",
+              "Pocket flap.L | Senior",
+              "Pocket flap.R | Senior",
+              "Press.004",
+              "Press.005",
+              "Puff | Senior",
+              "Puff | Senior.001",
+              "Punch.012",
+              "Punch.013",
+              "Punch.014",
+              "Punch.015",
+              "Quarter.008",
+              "Quarter.009",
+              "Quarter.010",
+              "Quarter.011",
+              "Rolled lapel.L | Senior",
+              "Rolled lapel.R | Senior",
+              "Saddle stitch.006",
+              "Saddle stitch.007",
+              "Set sleeve.L | Senior",
+              "Set sleeve.R | Senior",
+              "Shirt edge.004",
+              "Shirt edge.005",
+              "Shirt front.L | Senior",
+              "Shirt front.R | Senior",
+              "Shirt sleeve lining.L | Senior",
+              "Shirt sleeve lining.R | Senior",
+              "Shoe upper.L.003",
+              "Shoe upper.R.003",
+              "Sleeve hem.L | Senior",
+              "Sleeve hem.R | Senior",
+              "Sleeve insertion.L.003",
+              "Sleeve insertion.R.003",
+              "Sleeve seam.L.002",
+              "Sleeve seam.R.002",
+              "Stacked heel.006",
+              "Stacked heel.007",
+              "Throat and collarbones.003",
+              "Toe stitch.008",
+              "Toe stitch.009",
+              "Toe stitch.010",
+              "Toe stitch.011",
+              "Trouser fronts and backs | Senior",
+              "Turn down collar.L | Senior",
+              "Turn down collar.R | Senior",
+              "Waist dart.004",
+              "Waist dart.005",
+              "Waist fastening bore.008",
+              "Waist fastening bore.009",
+              "Waist fastening bore.010",
+              "Waist fastening bore.011",
+              "Waist fastening rim.004",
+              "Waist fastening rim.005",
+              "Waist fastening.004",
+              "Waist fastening.005",
+              "Watch",
+              "Watch band.L | Senior",
+              "Watch rim",
+              "Waxed lace.020",
+              "Waxed lace.021",
+              "Waxed lace.022",
+              "Waxed lace.023",
+              "Waxed lace.024",
+              "Waxed lace.025",
+              "Waxed lace.026",
+              "Waxed lace.027",
+              "Waxed lace.028",
+              "Waxed lace.029",
+              "Welt.010",
+              "Welt.011",
+              "Welt.012",
+              "Welt.013"
+            ],
+            "Bob": [
+              "Almond pump.L | Bob",
+              "Almond pump.R | Bob",
+              "Arch",
+              "Arch.001",
+              "Arm.L | Bob",
+              "Arm.R | Bob",
+              "Bar tack.064",
+              "Bar tack.065",
+              "Bar tack.066",
+              "Bar tack.067",
+              "Bar tack.068",
+              "Bar tack.069",
+              "Bar tack.070",
+              "Bar tack.071",
+              "Bar tack.072",
+              "Bar tack.073",
+              "Bar tack.074",
+              "Bar tack.075",
+              "Bar tack.076",
+              "Bar tack.077",
+              "Bar tack.078",
+              "Bar tack.079",
+              "Binding pick stitch",
+              "Binding pick stitch.001",
+              "Bound neckline | Bob",
+              "Buckle.004",
+              "Cuff return.L | Bob",
+              "Cuff return.R | Bob",
+              "Edge stitch.002",
+              "Edge stitch.003",
+              "Eight gore skirt | Bob",
+              "Fold.010",
+              "Fold.011",
+              "Fold.012",
+              "Fold.013",
+              "French seam",
+              "French seam.001",
+              "French seam.002",
+              "French seam.003",
+              "French seam.004",
+              "Gathered blouse | Bob",
+              "Glazed edge",
+              "Glazed edge.001",
+              "Keeper | Bob",
+              "Keeper | Bob.001",
+              "Keeper | Bob.002",
+              "Keeper | Bob.003",
+              "Keeper | Bob.004",
+              "Keeper | Bob.005",
+              "Keeper | Bob.006",
+              "Keeper | Bob.007",
+              "Lantern.L | Bob",
+              "Lantern.R | Bob",
+              "Leather belt | Bob",
+              "Legs | Bob",
+              "Lining | Eight gore skirt | Bob",
+              "Lining | Gathered blouse | Bob",
+              "Lining | Lantern.L | Bob",
+              "Lining | Lantern.R | Bob",
+              "Louis heel",
+              "Louis heel.001",
+              "Matched pearls",
+              "Nail Finger.1.3.L.004",
+              "Nail Finger.1.3.R.004",
+              "Nail Finger.2.3.L.004",
+              "Nail Finger.2.3.R.004",
+              "Nail Finger.3.3.L.004",
+              "Nail Finger.3.3.R.004",
+              "Nail Finger.4.3.L.004",
+              "Nail Finger.4.3.R.004",
+              "Nail Finger.5.3.L.004",
+              "Nail Finger.5.3.R.004",
+              "Pin.004",
+              "Punch.016",
+              "Punch.017",
+              "Punch.018",
+              "Punch.019",
+              "Saddle stitch.008",
+              "Saddle stitch.009",
+              "Skive",
+              "Skive.001",
+              "Sleeve insertion.L.004",
+              "Sleeve insertion.R.004",
+              "Smocked cuff.L | Bob",
+              "Smocked cuff.R | Bob",
+              "Thread",
+              "Throat and collarbones.004",
+              "Top lift",
+              "Top lift.001",
+              "Turned hem"
+            ]
+          },
+          "scope": "Visible body and costume meshes incl. shoes and scarf. Excludes head, hair, environment and intra-actor contacts.",
+          "checks": 60605496,
+          "narrow_phase": {
+            "Junior/Pony": 0,
+            "Junior/Lead": 0,
+            "Junior/Senior": 0,
+            "Junior/Bob": 0,
+            "Pony/Lead": 285,
+            "Pony/Senior": 0,
+            "Pony/Bob": 0,
+            "Lead/Senior": 157,
+            "Lead/Bob": 0,
+            "Senior/Bob": 18
+          },
+          "hits": []
+        },
+        "verification": "e34aacfcf90cab28f951c0dd179b6437a7a66455e9dae07479e4e8d46b180fa0"
+      }
+    },
+    "cloth": {
+      "Junior": {
+        "frames": 72,
+        "patterns": 16,
+        "layers": 2,
+        "particles_per_layer": 6524,
+        "links_per_layer": 35290,
+        "darts": 419,
+        "capsules": 15,
+        "substeps": 3,
+        "iterations": 4,
+        "max_seam_mm": 0.0,
+        "layer_mm": [
+          2.9787,
+          2.9789,
+          4.1333,
+          12.709
+        ],
+        "outer_motion_mm": [
+          2.44,
+          6.4,
+          15.9
+        ],
+        "pulse_mm": 1.887,
+        "contacts": {
+          "point": 46039,
+          "capsule": 200632,
+          "interlining": 1529960
+        }
+      },
+      "Pony": {
+        "frames": 72,
+        "patterns": 10,
+        "layers": 2,
+        "particles_per_layer": 4380,
+        "links_per_layer": 23720,
+        "darts": 293,
+        "capsules": 15,
+        "substeps": 3,
+        "iterations": 4,
+        "max_seam_mm": 0.0,
+        "layer_mm": [
+          2.6043,
+          2.6045,
+          3.1706,
+          13.9319
+        ],
+        "outer_motion_mm": [
+          2.669,
+          6.465,
+          9.6
+        ],
+        "pulse_mm": 2.336,
+        "contacts": {
+          "point": 20223,
+          "capsule": 86188,
+          "interlining": 1212613
+        }
+      },
+      "Lead": {
+        "frames": 72,
+        "patterns": 16,
+        "layers": 2,
+        "particles_per_layer": 6468,
+        "links_per_layer": 34974,
+        "darts": 416,
+        "capsules": 15,
+        "substeps": 3,
+        "iterations": 4,
+        "max_seam_mm": 0.0,
+        "layer_mm": [
+          3.0066,
+          3.0067,
+          4.1725,
+          12.2642
+        ],
+        "outer_motion_mm": [
+          2.622,
+          6.5,
+          18.041
+        ],
+        "pulse_mm": 2.239,
+        "contacts": {
+          "point": 29945,
+          "capsule": 236818,
+          "interlining": 1539153
+        }
+      },
+      "Senior": {
+        "frames": 72,
+        "patterns": 16,
+        "layers": 2,
+        "particles_per_layer": 6524,
+        "links_per_layer": 35206,
+        "darts": 419,
+        "capsules": 15,
+        "substeps": 3,
+        "iterations": 4,
+        "max_seam_mm": 0.0,
+        "layer_mm": [
+          0.8049,
+          3.1425,
+          4.4013,
+          13.7846
+        ],
+        "outer_motion_mm": [
+          3.167,
+          6.945,
+          17.345
+        ],
+        "pulse_mm": 2.105,
+        "contacts": {
+          "point": 114761,
+          "capsule": 257608,
+          "interlining": 1766754
+        }
+      },
+      "Bob": {
+        "frames": 72,
+        "patterns": 14,
+        "layers": 2,
+        "particles_per_layer": 4470,
+        "links_per_layer": 23693,
+        "darts": 380,
+        "capsules": 15,
+        "substeps": 3,
+        "iterations": 4,
+        "max_seam_mm": 0.0,
+        "layer_mm": [
+          2.5857,
+          2.5859,
+          3.2652,
+          17.9393
+        ],
+        "outer_motion_mm": [
+          2.703,
+          14.377,
+          25.002
+        ],
+        "pulse_mm": 3.883,
+        "contacts": {
+          "point": 70615,
+          "capsule": 39632,
+          "interlining": 1387272
+        }
+      }
+    },
+    "costumes": {
+      "Junior": "30a",
+      "Pony": "30a",
+      "Lead": "30b",
+      "Senior": "30a",
+      "Bob": "30a"
+    },
+    "scarf": {
+      "substeps": 5,
+      "iterations": 10,
+      "dynamic_nodes": 792,
+      "self": 10303,
+      "body": 0,
+      "length_m": [
+        [
+          0.6275,
+          0.4097
+        ],
+        [
+          0.6508,
+          0.4361
+        ]
+      ],
+      "tip_range_m": [
+        [
+          0.54,
+          0.216,
+          0.239
+        ],
+        [
+          0.379,
+          0.193,
+          0.163
+        ]
+      ]
+    },
+    "animated_street_channels": 106
+  },
+  "settings_sha256": "1c060692060dcf4e1bb12728bf21575bb0106b7d033274e2df606d4e023def64",
+  "hair": {
+    "actor_frames": 360,
+    "audit_pairs": 14265727,
+    "after": 0,
+    "peak_after_um": 0.0
+  },
+  "timing": {
+    "total_frame_seconds": 18253.349,
+    "median_frame_seconds": 252.918
+  },
+  "native_frames": [
+    {
+      "frame": 1,
+      "sha256": "f203e59f2efd1b3d9851227a184a2de0c5052bdd96558d94712762640052a5f1"
+    },
+    {
+      "frame": 2,
+      "sha256": "74ec5f7bd20c18454fe225628a87d29a57c76db9685bf0e934332600f7f969d3"
+    },
+    {
+      "frame": 3,
+      "sha256": "15af97715301561fcf404563b5fc761b31cfd73ba160d28142ffa11ca551c8e9"
+    },
+    {
+      "frame": 4,
+      "sha256": "b34e54f9047a8e70351ef29f2bbeb6da4cfe4d50f663dfb0ef2f82e5d7dd5757"
+    },
+    {
+      "frame": 5,
+      "sha256": "ad2d71b6ea8930f36e42d7f919142c7f6867cb7eb89463d785e729619b6826ef"
+    },
+    {
+      "frame": 6,
+      "sha256": "295a0c5e161883596d3fb338e29bcf11dbe0b7d9a225ef209f1444c1537d007f"
+    },
+    {
+      "frame": 7,
+      "sha256": "9ad7134a16409f0723d91f291893a99a38ecf915acb562685ad370887f729a32"
+    },
+    {
+      "frame": 8,
+      "sha256": "5f2362f9bbff339c55eeb8e6d787923670e10cd11b73c755416d05b5d835fd8f"
+    },
+    {
+      "frame": 9,
+      "sha256": "d5f6536e8c8bd7c453e635ea39977ea698ed28c2ccae34b5f0c8e3c17e37ba77"
+    },
+    {
+      "frame": 10,
+      "sha256": "ca970f28ddcf05cbe9ea4c8ea86abefca40ef57c81e5b5caef6afaa06db63447"
+    },
+    {
+      "frame": 11,
+      "sha256": "3b0b12893b94f569cebb7abf3e759ab4b45921dd988ad7aef138ce02fb39be3c"
+    },
+    {
+      "frame": 12,
+      "sha256": "184b0e1276e9050111765f45edf4e02bde3fd95873ef485523a449765152434e"
+    },
+    {
+      "frame": 13,
+      "sha256": "ed874d793c2070837078b49575d6fb31a0226404c85fb82a15cde33b5fa5cbb0"
+    },
+    {
+      "frame": 14,
+      "sha256": "dd67ad952867ab6f17cff7bab0e7b7b6633213b3c878387fe3ffeb054dab0766"
+    },
+    {
+      "frame": 15,
+      "sha256": "7b8fbdd0eb7f80cddcaac15f90e5e15ffe05c3bc62035e7321d130f22c4e57de"
+    },
+    {
+      "frame": 16,
+      "sha256": "dd17ec1ce948c25dab5d965524e0e6e91bb9f74a7147cab0eb56551a9edde1bf"
+    },
+    {
+      "frame": 17,
+      "sha256": "26fdd3800b7480008aaa98abf76f4781934a580fce9673adfe5ddad007d903d7"
+    },
+    {
+      "frame": 18,
+      "sha256": "e09a60b111733d98607f2375d6ea94cb097210465bd6ddede752d5a0902e0f93"
+    },
+    {
+      "frame": 19,
+      "sha256": "3d9809a68ee6dcee6db603b84a05e1a9d03fdfad6a5d3108f9ba7b8784aa3e9c"
+    },
+    {
+      "frame": 20,
+      "sha256": "e4e507d21b0e6e62a41f3eff2ffd0fc85881cb08bdd4ff5096e17ce45b7c1849"
+    },
+    {
+      "frame": 21,
+      "sha256": "a8130761fb646219d59d8989794a0a44595f027706b61d5447bf9eef27133f2f"
+    },
+    {
+      "frame": 22,
+      "sha256": "83b8c4ec50c21f1d7b272024984766dcb0312a209847f11d3dc92bcf213f5e7c"
+    },
+    {
+      "frame": 23,
+      "sha256": "aeca5b15c3b1de4d45e03415c411c989e40548f609cb87c5fcaa65b6c089fc80"
+    },
+    {
+      "frame": 24,
+      "sha256": "2210199e760252f855da79264fa5fb41943dba2a9b2197f154ad23c84a0768cf"
+    },
+    {
+      "frame": 25,
+      "sha256": "60af49b7461a2c16b3eb05aeef4dddc34d8c7ea0f958295769a1cd3e9212adc0"
+    },
+    {
+      "frame": 26,
+      "sha256": "9dfe47a528f396833e3032bcc554f5c303beec98d766ab5e438665df9037e454"
+    },
+    {
+      "frame": 27,
+      "sha256": "be90be34b5194734eb8dfd36e8d6211ec2b5290a5182efc388d3d305f5a802fa"
+    },
+    {
+      "frame": 28,
+      "sha256": "cf845d053a941bad4111897d3d4244a63dcfd026cbe7371bdfc0cd29f909d692"
+    },
+    {
+      "frame": 29,
+      "sha256": "0f75b3515b6b0c96a134a425a3e3fd6f4989b6d4ba8715819de4f099d615c338"
+    },
+    {
+      "frame": 30,
+      "sha256": "e83b204ece8fd4344fc70c15c05e48c969b49319882beb753669c6ff1943da59"
+    },
+    {
+      "frame": 31,
+      "sha256": "7cb967dccbfd435a263effa1eb24a34ee5a10e2a0d6682a2def032e672b2aace"
+    },
+    {
+      "frame": 32,
+      "sha256": "601117639d66871d832569c89a8b1a5e9ae9558c6f6b2d4e78914d295d070ebb"
+    },
+    {
+      "frame": 33,
+      "sha256": "23170660018c7b263be190caf710390090c8b13a300c4d90c5ed0829641b977e"
+    },
+    {
+      "frame": 34,
+      "sha256": "d115c962d73ad948baa586bdce69dc5d6d288912796298a02af92bf912e3be0b"
+    },
+    {
+      "frame": 35,
+      "sha256": "9416d11fd5ad368f7038ee9700a9d2d076a6b88f8567641d1647f1b3d4b2ca37"
+    },
+    {
+      "frame": 36,
+      "sha256": "48e64bbdebb4935976627a2ebddc7599f12c0bf67e6b291d2ed42482fccf2957"
+    },
+    {
+      "frame": 37,
+      "sha256": "490758a255e62c6c534a824ce4c5ecfac919db9c25f5e2e438b973b006df4771"
+    },
+    {
+      "frame": 38,
+      "sha256": "b067dc27eae48a404d809576aed19173abda81161961dd35b396c6cecd63a419"
+    },
+    {
+      "frame": 39,
+      "sha256": "cc39d1a47137653e33624aaab7739d26ee717fdd8ba9a1da26993a644bcb134e"
+    },
+    {
+      "frame": 40,
+      "sha256": "daecbde9e0415911c5d35ffffe81144b820b3c2725ce055f29a2dd31f1a6a209"
+    },
+    {
+      "frame": 41,
+      "sha256": "c837ba87e23c53b6b028b3999b1b13980c853bbc10c75526742e498d490ab9f6"
+    },
+    {
+      "frame": 42,
+      "sha256": "a31179f3a9e8649b295879d1282c7689ee8780d42f03063c071fda2725f8c04b"
+    },
+    {
+      "frame": 43,
+      "sha256": "77c418c933a2f3d292571379fd241435c178d26c42e7345fb2a2e625d66a3553"
+    },
+    {
+      "frame": 44,
+      "sha256": "480d057726968e11f2aca5d08b51fc0c31caa48981ff7da86e0f4188dcb23838"
+    },
+    {
+      "frame": 45,
+      "sha256": "0d70715cc40106ac2639177752431f5e030b6c43962592f948ee996ebf8c157c"
+    },
+    {
+      "frame": 46,
+      "sha256": "2876e51f2b5069b874989375edca62bb23b49f76c21430ca4ba51848559edfda"
+    },
+    {
+      "frame": 47,
+      "sha256": "5a773ef9b7ce9ceed8a6ebbf26a3d884e8f641b2f54e1ef474f5a5d012502e71"
+    },
+    {
+      "frame": 48,
+      "sha256": "c94f9ada4824ce19d26e229587ddc948461b8e9634ee8e2ac697eb82796a635a"
+    },
+    {
+      "frame": 49,
+      "sha256": "f099960691a3b12d53296460751964f258ce80abbe1b01633ed85da42999d2ab"
+    },
+    {
+      "frame": 50,
+      "sha256": "0c480d384b0333676c3df3e60fb936812ca3f533570097dbc20a14139f64eefb"
+    },
+    {
+      "frame": 51,
+      "sha256": "a5fb0cc6a3e3b460fa192d6927ff7117d0e4488a809b6baf416500edf88d8efe"
+    },
+    {
+      "frame": 52,
+      "sha256": "06fd568fbc306b7638bfd0132d0ca7a3943011b9aa88f2594830bf6b18f4018c"
+    },
+    {
+      "frame": 53,
+      "sha256": "b36b84e0e68896b77b6fcd021010e8ae85451fc67f78be65d8fd6c5984f2d778"
+    },
+    {
+      "frame": 54,
+      "sha256": "1ab999534d15e61fbc68dfee9a4e69512300cd6da2ccdec92a04315152fb1d32"
+    },
+    {
+      "frame": 55,
+      "sha256": "1201e283107904e8f9b1c0de8c5ec787d548c2a226566dd2a0f2ffd97beacab7"
+    },
+    {
+      "frame": 56,
+      "sha256": "43c78c849bd6f0c5926009a9a9986781b2f1b95e3271378ee2c30f6ceca6e42b"
+    },
+    {
+      "frame": 57,
+      "sha256": "6dd71014e8fb5d960397c2ea6d4a66ec202c8c3d98ea66a4a9a3de029e4e0e84"
+    },
+    {
+      "frame": 58,
+      "sha256": "60dc7f2a364c8f2aa634816b04ab796a3972d47c869df3bbe7de4d83d0e7f5c0"
+    },
+    {
+      "frame": 59,
+      "sha256": "cf8ab790da1eec192b79a89d569eab1b0be7c3c6042088af4f8a278250030487"
+    },
+    {
+      "frame": 60,
+      "sha256": "fe9bebf51c657c901eb901faf62e420c4cb64e6f1637204bca726d48948dc495"
+    },
+    {
+      "frame": 61,
+      "sha256": "cfdca63b5dabd36575ece1e5909e2f79749fc580b0c17a44638b7e8378ad2971"
+    },
+    {
+      "frame": 62,
+      "sha256": "8cf1ea6c6926c9de22e981ca38fcd4757d5d36534223c7ac4be23feb65222824"
+    },
+    {
+      "frame": 63,
+      "sha256": "1d79a191febc794db4325e80469221f7464e818626c0164effe893b68a071b86"
+    },
+    {
+      "frame": 64,
+      "sha256": "068e613ef7c11a9dc2b0b3b3b404bb0297b289a05b6395d06d3b6fb2c66d0718"
+    },
+    {
+      "frame": 65,
+      "sha256": "19ae0472dd0944c9e871035b306c0eae3ad1739b91201bcb55ce9c6ca5a286c1"
+    },
+    {
+      "frame": 66,
+      "sha256": "1f52cc6ef3249eeca8f007de73efde14ac57984932f6d433ef7cca8602a5e9ad"
+    },
+    {
+      "frame": 67,
+      "sha256": "24051b579398aaa71709e594f590c351338f11c171547a2e5230b4c178e44e11"
+    },
+    {
+      "frame": 68,
+      "sha256": "68da0f0e5fa5ba525dc6426000178acdc81a793cd3a39a7f991cde0e09d73276"
+    },
+    {
+      "frame": 69,
+      "sha256": "7f2cf0cad2fc47b919cce30315fe239c1e512ea34f297449885033bcee064765"
+    },
+    {
+      "frame": 70,
+      "sha256": "3dbb28025896d561565d54f7a0803d846fb067d0d751292a0e683015e4848cef"
+    },
+    {
+      "frame": 71,
+      "sha256": "dedb9dcbfd9f02d49bc6cef60ca48afe351e25bfa9d2c4f4f5be49317dcbd9c7"
+    },
+    {
+      "frame": 72,
+      "sha256": "879edcef535a6ef19e0c11a61e1b2aac4245ad0381c8f0da8352edea827d4685"
+    }
+  ],
+  "edit": {
+    "source": "a7597f2e4a59fac7535a6cf131f87b31e937a74d26e5c223e3a2fee1bf7771c2",
+    "insert_sha256": "1ef03cdc5c904609f729ebc2e23976cc7a5103c263e56a089186d967afad98fa",
+    "windows": []
+  }
+}

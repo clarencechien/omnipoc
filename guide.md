@@ -1,16 +1,18 @@
 # 乾杯クエスト｜從一隻手到六位角色的 3D 動畫製作指南
 
-[**看六人的新版眼神和笑容 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-exchange-lyrics.mp4) · [全曲雙語 MV · 56.5 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv-exchange.mp4) · [無字幕片段](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-exchange.mp4) · [本輪前後對照 · 11.68 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-retake.mp4) · [設定稿與兩版表演對照 · 12.16 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-gaze.mp4)
+[**下載雙語全曲 · 3 分 17.60 秒 · 64.5 MB**](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-mv.mp4) · [兩個鏡位慢放對照 · 16.32 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-compare.mp4) · [河堤提包 · 4.64 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-river-lyrics.mp4) · [雪夜離店 · 2.88 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-departure.mp4)
 
-[怎麼檢查眼球和眼皮](#讓六個人先看彼此再看杯緣) · [鏡頭、檢查與 CPU 重拍方法](kanpai/blender/anime/casting/quest/motionlab/README.md#六人的眼神和笑容)
+**兩段走路已剪回正片。** 02:02.04 看主角提包過河堤，鏡頭等他走完六步才推近。03:05.40 看五個人走出居酒屋，留意馬尾女生和主角交錯的腳步。全曲保留原音軌、36 章、日文與正體中文燒字，以及 02:50.84 的六人碰杯。
 
-這次重拍的是居酒屋第 28d 鏡，從 02:50.84 到 02:56.68。全曲保留原音軌、36 章和日文、正體中文字幕。想比較兩版的角色表演，先看短髮女生笑完睜眼的那一刻，再看馬尾女生舉杯時眼神跟著杯緣移動的方向。
+[![河堤提包第 31 格和雪夜離店第 36 格](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-mv.mp4)
+
+[河堤的六次換腳](#從試演回到河堤正片) · [五人離店](#雪夜離店的五個人) · [查肩線](#舉杯時鼓起的是肩膀還是袖子) · [重做與驗證](kanpai/blender/anime/casting/quest/motionlab/README.md#河堤和雪夜的雙語正片)
 
 | 想做什麼 | 從哪裡開始 |
 | --- | --- |
 | 第一次替角色裝骨架 | [左手與 IK](#左手練習) · [從肩膀到手指](#真人抬手練習) · [換成自己的模型](#換成自己的模型) |
 | 用三視圖做自己的角色 | [Humanoit 建模與匯出](#用-humanoit-做自己的角色) · [接觸與穿模](#用-conceptual-smooth-rigging-檢查接觸) |
-| 讓走路換腳更自然 | [Gait Motion 的五種測法](#gait-motion-對走路有幫助嗎) · [從試演回到河堤正片](#從試演回到河堤正片) |
+| 讓走路換腳更自然 | [Gait Motion 的五種測法](#gait-motion-對走路有幫助嗎) · [河堤](#從試演回到河堤正片) · [離店](#雪夜離店的五個人) |
 | 查抬手時的肩膀 | [拆解居酒屋的四層變形](#舉杯時鼓起的是肩膀還是袖子) · [六人肩線對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-shoulder-six.jpg) |
 | 修握杯和手腕 | [轉動手掌看指節](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-review.zip) · [手掌與前臂受力](#從舉杯的重量修手指和前臂) · [檢查頂點對應](#換場景後手真的離開杯把了嗎) |
 | 學拍雙人戲 | [先定站位](#從排排站到同桌碰杯) · [再讓兩人對看](#讓六個人先看彼此再看杯緣) · [長時間算圖中斷後繼續](#長時間-cpu-算圖怎麼接著做) |
@@ -18,6 +20,14 @@
 
 <details>
 <summary>展開先前版本的影片、動作試驗與重拍紀錄</summary>
+
+**居酒屋的六人眼神和笑容**
+
+[**看六人的新版眼神和笑容 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-exchange-lyrics.mp4) · [上一版全曲 · 56.5 MB](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-mv-exchange.mp4) · [無字幕片段](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-exchange.mp4) · [本輪前後對照 · 11.68 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-retake.mp4) · [設定稿與兩版表演對照 · 12.16 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-cheers-gaze.mp4)
+
+[怎麼檢查眼球和眼皮](#讓六個人先看彼此再看杯緣) · [鏡頭、檢查與 CPU 重拍方法](kanpai/blender/anime/casting/quest/motionlab/README.md#六人的眼神和笑容)
+
+這一版重拍的是居酒屋第 28d 鏡，從 02:50.84 到 02:56.68。全曲保留原音軌、36 章和日文、正體中文字幕。想比較兩版的角色表演，先看短髮女生笑完睜眼的那一刻，再看馬尾女生舉杯時眼神跟著杯緣移動的方向。
 
 **圍桌初版與站位對照**
 
@@ -482,6 +492,18 @@ blender -b --factory-startup --python-exit-code 1 -P "$lab/check_cast_measure.py
 **步子調好，還得讓觀眾看得見。** 原鏡頭從第 49 格開始裁掉鞋底。把[推近時間](kanpai/blender/anime/casting/quest/motionlab/stride_camera.py)延到第六步之後，再把兩句歌詞移到畫面右下方。逐格檢查 116 格，兩種語言共用 94 格，換句時保留原曲的停頓。全段支撐腳相鄰格的水平位移最大約 0.011 毫米。這是從鞋底幾何算出的結果，實際觀看還要看重心、步幅和提包擺動。
 
 **重算會入鏡的部分。** 這次在第一輪算圖途中用[側拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-side.mp4)發現襪子穿過褲管。先讓第一輪完整算完，再以修好的襪口重拍前 83 個完整畫面。其餘 33 格已推近，連腳踝周圍預留的範圍都在畫面下方至少 75.72 像素，直接使用這輪走路的原生近景。從零開始可用 `--tail-only` 跳過原版前 83 格。
+
+### 雪夜離店的五個人
+
+[看離店正片 · 2.88 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-departure.mp4) · [從上方看鞋子](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-overhead.mp4) · [兩鏡慢放對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-stride-compare.mp4) · [72 格拍攝紀錄](kanpai/blender/anime/casting/quest/motionlab/stride-30a.json)
+
+**從慢放對照的 7.68 秒開始看。** 上排是原版和新版的正片，下排用俯拍追蹤馬尾女生和主角的鞋子。正片中有幾步看起來像踩到對方的鞋。俯拍能分辨是前後遮擋，還是真的走進對方的落腳範圍。
+
+1. **先保留每人的步調。** 用原表演的 29 次落腳安排支撐。五人各自雙腳同時著地的格數合計從 9 變成 30，招手和轉身沿用這一鏡的動作。
+2. **再決定整隊站位。** 單獨看每個人都踩穩了，[原版合拍](kanpai/blender/anime/casting/quest/motionlab/stride-shoes-before.json)仍有 10 格鞋子相交。把馬尾女生整條路徑沿場景 X、Y 軸分別移動 −10、−12 公分，保留步幅與節奏。用相同方法[重查鞋子](kanpai/blender/anime/casting/quest/motionlab/stride-shoes-after.json)後沒有再測到相交。
+3. **核對冬裝。** 主角在離店時就穿上下一鏡的冬裝。保留第 30a 鏡的動作，載入他在第 30b 鏡的服裝，再重算襪口、褲管、圍巾和髮絲。角色彼此的衣服和鞋子也要在快門期間檢查，見[五人合拍檢查](kanpai/blender/anime/casting/quest/motionlab/README.md#五人走在一起時怎麼檢查)。
+
+兩段加起來 188 格。剪回去時保留兩側剪接點，其餘 4,752 格逐格解碼比對。這兩段調整了步伐和取景，舉杯時的肩線仍沿用上一版，請看[肩線拆解](#舉杯時鼓起的是肩膀還是袖子)。
 
 ### 走路的改善來自哪裡
 

@@ -65,6 +65,73 @@ class Captions(unittest.TestCase):
 
 
 class ComparisonClock(unittest.TestCase):
+    def test_mp4_preserves_the_last_hold(self):
+        # An edit list can discard the last picture even when the raw graph
+        # and packet count are correct. Exercise the production MP4 encoder.
+        n = stride_review.COUNT
+        with tempfile.TemporaryDirectory() as tmp:
+            wd = Path(tmp)
+            # A 25 fps ramp, with enough frames to cover either panel.
+            inputs = []
+            for h in (720, 360):
+                path = wd / f"{h}.mp4"
+                subprocess.run(
+                    [
+                        "ffmpeg",
+                        "-v",
+                        "error",
+                        "-nostdin",
+                        "-filter_threads",
+                        "1",
+                        "-f",
+                        "lavfi",
+                        "-i",
+                        f"nullsrc=s=16x16:r=25:d={n/25},geq=lum=N*2+25:cb=128:cr=128",
+                        "-vf",
+                        f"scale=1280:{h}:flags=neighbor,setsar=1,format=yuv420p",
+                        "-c:v",
+                        "libx264",
+                        "-threads",
+                        "1",
+                        "-preset",
+                        "ultrafast",
+                        "-crf",
+                        "0",
+                        "-video_track_timescale",
+                        "12800",
+                        str(path),
+                    ],
+                    check=True,
+                )
+                inputs.append(path)
+            movie = wd / "comparison.mp4"
+            main, angle = inputs
+            stride_review.encode(wd, [main, main, angle] * 2, movie, HEADER)
+            pixels = subprocess.check_output(
+                [
+                    "ffmpeg",
+                    "-v",
+                    "error",
+                    "-nostdin",
+                    "-threads",
+                    "1",
+                    "-i",
+                    str(movie),
+                    "-vf",
+                    "crop=8:8:100:100,extractplanes=y",
+                    "-fps_mode",
+                    "passthrough",
+                    "-threads",
+                    "1",
+                    "-f",
+                    "rawvideo",
+                    "-",
+                ]
+            )
+        expected = np.r_[np.arange(stride_review.RIVER), np.arange(n)] * 2 + 25
+        signal = np.frombuffer(pixels, dtype=np.uint8).reshape(-1, 64).mean(axis=1)
+        np.testing.assert_allclose(signal, expected.repeat(stride_review.REPEAT), rtol=0, atol=1)
+
     def test_all_three_views_against_frame_number(self):
         # Synthetic luma ramps encode the input frame in each pane. Sample
         # inside all three after the actual concat, retiming and transitions.

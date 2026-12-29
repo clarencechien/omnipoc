@@ -1,0 +1,24 @@
+{
+  "shot": "30a",
+  "frames": 72,
+  "source_frames": [
+    4635,
+    4707
+  ],
+  "fps": 25,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "renderer": "CYCLES",
+  "device": "CPU",
+  "samples": 48,
+  "shutter": 126,
+  "lyrics": false,
+  "audio": "excerpt, 25 ms fade in and 160 ms fade out",
+  "soundtrack": "SHA256=b7e8edd070961008749be2f729ef1a2004a69638f59c74a2bf3c6d22a1bf48b9",
+  "source_sha256": "a7597f2e4a59fac7535a6cf131f87b31e937a74d26e5c223e3a2fee1bf7771c2",
+  "settings_sha256": "1c060692060dcf4e1bb12728bf21575bb0106b7d033274e2df606d4e023def64",
+  "sha256": "1ef03cdc5c904609f729ebc2e23976cc7a5103c263e56a089186d967afad98fa",
+  "bytes": 4666591
+}

@@ -6,7 +6,9 @@ interpolated poses and no audio in this comparison.
 """
 
 import argparse
+import json
 from pathlib import Path
+import subprocess
 import tempfile
 
 from cut_motion import BOUNDS, COLOUR, HERE, copy_range, digest, frame_hashes, inspect, note, run
@@ -167,6 +169,35 @@ def layout():
     return ";".join(paths)
 
 
+def inspect_review(result):
+    """A movie may list 408 packets while MP4 discards its padded last frame."""
+    inspect(result, 1280, 720, TOTAL, audio=False)
+    report = json.loads(
+        subprocess.check_output(
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-select_streams",
+                "v:0",
+                "-show_entries",
+                "stream=time_base,duration_ts:frame=pts",
+                "-of",
+                "json",
+                str(result),
+            ]
+        )
+    )
+    (stream,) = report["streams"]
+    # The review track uses 12,800 ticks per second, 512 ticks per picture.
+    if (
+        stream["time_base"] != "1/12800"
+        or stream["duration_ts"] != 512 * TOTAL
+        or [frame["pts"] for frame in report["frames"]] != list(range(0, 512 * TOTAL, 512))
+    ):
+        raise ValueError("Missing, mistimed or discarded frame in the slow comparison")
+
+
 def encode(wd, inputs, result, labels):
     (wd / "marks.ass").write_text(labels, encoding="utf-8")
     sources = []
@@ -186,6 +217,11 @@ def encode(wd, inputs, result, labels):
             "-map_chapters",
             "-1",
             "-an",
+            # Give the final cloned frame a full duration when writing the MP4 edit list.
+            "-r:v",
+            "25",
+            "-fps_mode",
+            "cfr",
             "-c:v",
             "libx264",
             "-threads",
@@ -203,7 +239,7 @@ def encode(wd, inputs, result, labels):
         ],
         cwd=wd,
     )
-    inspect(result, 1280, 720, TOTAL, audio=False)
+    inspect_review(result)
 
 
 def review(out, side, overhead, base=BASE):

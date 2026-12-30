@@ -1,0 +1,105 @@
+{
+  "frames": 312,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "fps": 25,
+  "audio": false,
+  "cards": [
+    {
+      "shot": "21",
+      "who": "\u7537\u4e3b\u89d2",
+      "first": 27,
+      "last": 78,
+      "source": 2735,
+      "count": 52,
+      "crop": [
+        390,
+        325,
+        433,
+        137
+      ]
+    },
+    {
+      "shot": "21",
+      "who": "\u5f8c\u8f29",
+      "first": 25,
+      "last": 76,
+      "source": 2733,
+      "count": 52,
+      "crop": [
+        384,
+        320,
+        216,
+        162
+      ]
+    },
+    {
+      "shot": "21",
+      "who": "\u524d\u8f29",
+      "first": 33,
+      "last": 84,
+      "source": 2741,
+      "count": 52,
+      "crop": [
+        468,
+        390,
+        646,
+        195
+      ]
+    },
+    {
+      "shot": "21",
+      "who": "\u77ed\u9aee\u5973\u751f",
+      "first": 27,
+      "last": 78,
+      "source": 2735,
+      "count": 52,
+      "crop": [
+        420,
+        350,
+        114,
+        351
+      ]
+    },
+    {
+      "shot": "21",
+      "who": "\u99ac\u5c3e\u5973\u751f",
+      "first": 27,
+      "last": 78,
+      "source": 2735,
+      "count": 52,
+      "crop": [
+        438,
+        365,
+        767,
+        333
+      ]
+    },
+    {
+      "shot": "21",
+      "who": "\u5e97\u9577",
+      "first": 44,
+      "last": 95,
+      "source": 2752,
+      "count": 52,
+      "crop": [
+        336,
+        280,
+        0,
+        180
+      ]
+    }
+  ],
+  "sources": [
+    "f8e389376626877b49f0048235cdb902a5d9938c104447455a2bacbbfc520230",
+    "f3576e9eaeb17cce9119c8d2276dbedb713421f6c24a8af17e4edc58efdd4429"
+  ],
+  "jump_before_lyrics": [
+    "2131ed7fa24009896c54ebae19ee1738a862517af779b008b2e1a868828356dc",
+    "8876fc2453e53a7b0d817e2bfa1eb9c48668bda6b3a43f9b318a394de362a8c8"
+  ],
+  "sha256": "335a39d6dfc644fac0a5d92a4709c1b4bddba6b76b003d1fef7caaa40c83e3ff",
+  "bytes": 10124006
+}

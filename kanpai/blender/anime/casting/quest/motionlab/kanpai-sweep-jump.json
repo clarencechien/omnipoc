@@ -1,0 +1,201 @@
+{
+  "frames": 225,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "fps": 25,
+  "takes": [
+    "21"
+  ],
+  "audio": "source excerpts with cut fades",
+  "languages": [
+    "ja",
+    "zh-Hant"
+  ],
+  "retakes": {
+    "21": {
+      "shot": "21",
+      "start": 2709,
+      "count": 225,
+      "windows": [
+        [
+          3,
+          28
+        ],
+        [
+          28,
+          55
+        ],
+        [
+          55,
+          216
+        ]
+      ],
+      "lines": {
+        "cue_frames": 9,
+        "gap_frames": 2,
+        "checked": [
+          "first",
+          "middle",
+          "last",
+          "adjacent pauses"
+        ],
+        "worst_mean_absolute_luma_error_in_pauses": 1.212,
+        "worst_mean_luma_error_over_contrast": {
+          "JP": 0.01903,
+          "TC": 0.01709
+        },
+        "all_frames": 225,
+        "captioned_frames": 213,
+        "max_error_by_line": [
+          0.01947,
+          0.0171
+        ]
+      },
+      "seconds": 10888.0,
+      "sources": [
+        {
+          "lo": 1,
+          "hi": 25,
+          "bytes": 1235182,
+          "sha256": "4df7df81171ac57bdcc2b0978efe9abd2037c709548c5ce1767cfa94d726b3db"
+        },
+        {
+          "lo": 26,
+          "hi": 50,
+          "bytes": 1302004,
+          "sha256": "a33972bc807ea977e75136854e339b2218ba8562cda9fc466d48d6311d186287"
+        },
+        {
+          "lo": 51,
+          "hi": 75,
+          "bytes": 1297412,
+          "sha256": "ce5175d218ed68595858a4ceeae139f1bf697de71b61b6cfb052fcc769a939f7"
+        },
+        {
+          "lo": 76,
+          "hi": 100,
+          "bytes": 1283917,
+          "sha256": "e83126d35f7ff2cc0eca35bb4e263450eb55ff5eebf2ecb741ec8bd5b659b2e0"
+        },
+        {
+          "lo": 101,
+          "hi": 125,
+          "bytes": 1246179,
+          "sha256": "92aa4bb5aa990f7f23f74cb28f9ea3bbd8dc064d41724cde899c303a9a0a9748"
+        },
+        {
+          "lo": 126,
+          "hi": 150,
+          "bytes": 1344039,
+          "sha256": "e4b919253e824a3200254a6705bb437b5c1129e01938f0d75cf6207d8c08d427"
+        },
+        {
+          "lo": 151,
+          "hi": 175,
+          "bytes": 1249747,
+          "sha256": "cd4f3ae83760ceb9f5da59ec39432e6375156345fa4ebdabe7545041b177b0e2"
+        },
+        {
+          "lo": 176,
+          "hi": 200,
+          "bytes": 1237220,
+          "sha256": "74d89f3f94bd38b73029b28fc565d073dc240ee15f331ca2f05ca51345da1460"
+        },
+        {
+          "lo": 201,
+          "hi": 225,
+          "bytes": 1199434,
+          "sha256": "a84e902e618f96423891eba30bb2fd4242ff7adcc9a3774ba9245513efb5ad92"
+        }
+      ],
+      "tables": {
+        "Lead": {
+          "checked": 225,
+          "touch": []
+        },
+        "Senior": {
+          "checked": 225,
+          "touch": []
+        },
+        "Junior": {
+          "checked": 225,
+          "touch": []
+        },
+        "Bob": {
+          "checked": 225,
+          "touch": [],
+          "mm": 18.0403,
+          "nearest": "Eight gore skirt | Bob",
+          "frame": 148
+        },
+        "Pony": {
+          "checked": 225,
+          "touch": []
+        },
+        "Host": {
+          "checked": 225,
+          "touch": [],
+          "mm": 4.7193,
+          "nearest": "Kitchen cuff.R | Host",
+          "frame": 65
+        }
+      },
+      "sleeves": {
+        "Lead": {
+          "checked": 225,
+          "review": []
+        },
+        "Senior": {
+          "checked": 225,
+          "review": []
+        },
+        "Junior": {
+          "checked": 225,
+          "review": []
+        },
+        "Bob": {
+          "checked": 225,
+          "review": []
+        },
+        "Pony": {
+          "checked": 225,
+          "review": []
+        },
+        "Host": {
+          "checked": 225,
+          "review": []
+        }
+      },
+      "hems": {},
+      "device": "cpu",
+      "samples": [
+        6
+      ],
+      "first_fitting_ticks": [],
+      "geometry": [
+        1280,
+        720
+      ],
+      "fps": 25,
+      "settings": [
+        {
+          "bounces": 5,
+          "diffuse": 2,
+          "first_fitting": false,
+          "glossy": 3,
+          "limit": null,
+          "minimum": 3,
+          "spp": 6,
+          "subdivision": null,
+          "threshold": 0.116
+        }
+      ],
+      "sha256": "c198c593e2a87593dd80afc94551ecd645250b555165feb537279080f7316ef1",
+      "bytes": 10322689
+    }
+  },
+  "sha256": "f3576e9eaeb17cce9119c8d2276dbedb713421f6c24a8af17e4edc58efdd4429",
+  "bytes": 10582845
+}

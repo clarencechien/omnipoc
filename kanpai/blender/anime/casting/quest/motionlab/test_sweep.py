@@ -64,6 +64,31 @@ class Frames(unittest.TestCase):
             lens_summary(rows, "hems")["Lead"], dict(checked=2, review=[[7, [[".L", "outer", 8]]]])
         )
 
+    def test_review_card_uses_the_same_clock_and_no_chapter_track(self):
+        import tempfile
+        from unittest.mock import patch
+        import sweep_compare as compare
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+            compare, "run"
+        ) as encode, patch.object(compare, "video_check") as validate:
+            wd = Path(tmp)
+            for row in compare.CAST:
+                start = compare.BOUNDS["21"][0]
+                item = compare.card(wd, "previous", "jump", row, start, "out.mp4")
+                cmd = encode.call_args.args[0]
+                seeks = [
+                    round(float(cmd[i + 1]) * compare.FPS) for i, v in enumerate(cmd) if v == "-ss"
+                ]
+                self.assertEqual(seeks, [item["source"], row[1] - 1])
+                self.assertEqual(item["count"], 52)
+                self.assertEqual(cmd[cmd.index("-map_chapters") + 1], "-1")
+                self.assertEqual(cmd[cmd.index("-fps_mode") + 1], "cfr")
+                self.assertEqual(cmd[cmd.index("-r") + 1], "25")
+                validate.assert_called_with("out.mp4", 52)
+                width, height, left, top = item["crop"]
+                self.assertTrue(0 <= left <= 1280 - width and 0 <= top <= 720 - height)
+
     def test_fittings(self):
         from sweep_edit import settings
 

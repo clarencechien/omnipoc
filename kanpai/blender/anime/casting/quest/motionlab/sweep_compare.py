@@ -17,9 +17,9 @@ CAST = [
     ("21", 27, 78, 628, 300, 65, "男主角", "起跳時右臂抬起，左手張開"),
     ("21", 25, 76, 408, 322, 64, "後輩", "看淺色外套從鎖骨延伸到手肘的弧線"),
     ("21", 33, 84, 880, 390, 78, "前輩", "留意左肩跟著酒杯抬高，右手慢一步放開"),
-    ("21", 27, 78, 298, 470, 74, "短髮女生", "看粉色袖口、前臂和托杯的手"),
-    ("21", 27, 78, 1046, 470, 74, "馬尾女生", "看黃衫的袖根和手肘如何轉向桌心"),
-    ("21", 3, 54, 188, 337, 59, "店長", "留意寬袖內的兩隻手臂"),
+    ("21", 27, 78, 324, 526, 70, "短髮女生", "看粉色袖口、前臂和托杯的手"),
+    ("21", 27, 78, 986, 516, 73, "馬尾女生", "看黃衫的袖根和手肘如何轉向桌心"),
+    ("21", 44, 95, 168, 320, 56, "店長", "留意寬袖內的兩隻手臂"),
 ]
 BEFORE = [
     ("02", 102, 146, 622, 374, 137, "掀暖簾", "看右肩帶起上臂，手肘在門口彎曲"),
@@ -146,6 +146,11 @@ def card(wd, reference, new, row, offset, dest, *, still=False):
         ";".join(filters),
         "-map",
         "[out]",
+        # Do not copy the master’s chapter track into a silent review card.
+        "-map_chapters",
+        "-1",
+        "-map_metadata",
+        "-1",
         "-frames:v",
         str(n),
         "-an",
@@ -154,6 +159,11 @@ def card(wd, reference, new, row, offset, dest, *, still=False):
         cmd += ["-q:v", "2", "-threads", "1"]
     else:
         cmd += [
+            # FrameSync on hstack leaves the last sample without a duration.
+            "-r",
+            str(FPS),
+            "-fps_mode",
+            "cfr",
             "-c:v",
             "libx264",
             "-threads",
@@ -178,7 +188,21 @@ def card(wd, reference, new, row, offset, dest, *, still=False):
     return dict(shot=k, who=title, first=start, last=last, source=source, count=n, crop=dims)
 
 
-def publish(new, output, *, jump_only=False):
+def clean_jump(prints, wd, source):
+    """Use both pre-lyric takes so fragments of subtitles do not cross the cuffs."""
+    from sweep_edit import interleave, patch_frames
+
+    old = BASE.parent.parent / "kanpai-quest-3d.mp4"
+    if digest(old) != "2131ed7fa24009896c54ebae19ee1738a862517af779b008b2e1a868828356dc":
+        raise ValueError("Expected the original uncaptioned Quest master")
+    latest, manifest, rows = interleave(prints, "21", wd)
+    latest = patch_frames(prints, "21", wd, latest, rows, manifest)
+    if manifest != source["sources"]:
+        raise ValueError("Jump clips differ from captioned edition")
+    return old, latest
+
+
+def publish(new, output, *, jump_only=False, prints=None):
     meta = json.loads(new.with_suffix(".json").read_bytes())
     if digest(new) != meta["sha256"] or digest(BASE) != SOURCE:
         raise ValueError("Recheck sources")
@@ -194,12 +218,19 @@ def publish(new, output, *, jump_only=False):
         wd = Path(tmp)
         parts = []
         cards = []
+        jump = clean_jump(prints, wd, meta["retakes"]["21"]) if prints else None
         for i, row in enumerate(rows):
+            if row[0] == "21" and jump:
+                left, right = jump
+                start = BOUNDS["21"][0]
+            else:
+                left, right = BASE, new
+                start = offset
             path = wd / f"part-{i:02d}.mp4"
-            cards.append(card(wd, BASE, new, row, offset, path))
+            cards.append(card(wd, left, right, row, start, path))
             parts.append(f'file {path.name}\nduration {cards[-1]["count"]/FPS:.4f}\n')
-            if row[0] == "21":
-                card(wd, BASE, new, row, offset, wd / f"cast-{CAST.index(row)}.jpg", still=True)
+            if jump_only:
+                card(wd, left, right, row, start, wd / f"cast-{CAST.index(row)}.jpg", still=True)
         (wd / "parts.txt").write_text("".join(parts))
         reel = wd / ("kanpai-sweep-cast.mp4" if jump_only else "kanpai-sweep-compare.mp4")
         run(
@@ -233,6 +264,7 @@ def publish(new, output, *, jump_only=False):
             audio=False,
             cards=cards,
             sources=[SOURCE, meta["sha256"]],
+            jump_before_lyrics=[digest(p) for p in jump] if jump else None,
         )
         paths = [reel, reel.with_suffix(".json")]
         if jump_only:
@@ -266,5 +298,6 @@ if __name__ == "__main__":
     a.add_argument("video", type=Path)
     a.add_argument("out", type=Path)
     a.add_argument("--jump-only", action="store_true")
+    a.add_argument("--prints", type=Path, help="Native renders for the pre-lyric jump comparison")
     args = a.parse_args()
-    publish(args.video.resolve(), args.out.resolve(), jump_only=args.jump_only)
+    publish(args.video.resolve(), args.out.resolve(), jump_only=args.jump_only, prints=args.prints)

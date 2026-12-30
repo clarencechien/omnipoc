@@ -6,6 +6,10 @@
 2. **穿上衣服後的網格**　比較細分後的表面。腋下內摺可能有接觸，鏡頭仍看不到皮膚。反過來，桌沿穿過裁片三角形，所有頂點仍可能在桌外。需要分別驗遮擋、邊面相交與桌內頂點。
 3. **剪回去的成片**　每對比較取相同的全曲格號。重拍過的章節跟新成片比，沿用的章節跟前版比，另外比對 AAC、章節時間和兩排歌詞。
 
+[**九秒跳杯片段**](kanpai-sweep-jump.mp4) · [**六人逐一對照**](kanpai-sweep-cast.mp4) · [對照圖](kanpai-sweep-cast.jpg) · [拍攝紀錄](kanpai-sweep-jump.json) · [每個人對應的格號](kanpai-sweep-cast.json)
+
+第 21 鏡在全曲 **01:48.36 至 01:57.36**。225 格全都重新拍攝，包含起跳、主角近景、回到全景和落地。每格都在實際攝影機上測六個人，共 1,350 個角色影格。袖管檢查沒有找到穿出布面的手臂，桌板與吧檯檢查也沒抓到相交。檢查範圍見下方說明。CPU 跑完這一版的 Cycles、布料、髮絲和檢查約 3 小時 5 分，另有試算。六人對照是兩版加歌詞之前的畫面，每人取連續 52 格，以正常速度播放，左為舊版，右為新版。廣角的攝影機也有調整，兩版同一個人的位置會有差異。
+
 ## 怎麼改角色
 
 [基礎角色](../../actor.py)原有完整的試衣人體和 51 根骨骼。正式顯示的上肢依服裝裁切，西裝只在袖口附近接上可見的手腕。當袖管彎折或看入袖口，試衣人體不會自動填補空洞。
@@ -82,11 +86,11 @@ blender_run sweep_cuffs.py "$work" "$out/ankles.json" 02 06 17 18 22 30b
 ## 只重做一鏡
 
 ```bash
-blender_run sweep_render.py "$work" "$out/prints" 21 --samples 8 --size 24
+blender_run sweep_render.py "$work" "$out/prints" 21 --samples 6 --minimum 3 --threshold 0.116 --size 26 --compact
 python3 sweep_edit.py "$out/prints" "$out/review" 21 --reel jump
-python3 sweep_compare.py "$out/review/kanpai-sweep-jump.mp4" "$out/review" --jump-only
+python3 sweep_compare.py "$out/review/kanpai-sweep-jump.mp4" "$out/review" --jump-only --prints "$out/prints"
 ```
 
 [算圖程式](sweep_render.py)每批寫完就核對張數、雜湊、尺寸、解碼和時間。重跑相同設定時會核對並跳過已完成批次。改了骨架、裁片或燈光就用新的輸出目錄。`--first-fitting` 只用於重現第 21 鏡早期的袖子處理順序，方便比較。
 
-[剪輯程式](sweep_edit.py)能用 `--only` 補拍的完整影格替換同一批中的指定格。補拍時在算圖命令加上 `--only 42 46`，程式會另寫到 `prints/pickups`。接片時先驗證替換前後的 YUV 雜湊，再燒錄日文和正體中文。要輸出整首，列出已完整算完的所有鏡號並將 `--reel jump` 改為 `--movie`。未列入的章節直接從 [上一版全曲](kanpai-lift-mv.mp4) 複製。輸出影片名稱為 `kanpai-sweep-mv.mp4`。比較影片是無聲的同步放大檢查，正片保留原曲。
+[剪輯程式](sweep_edit.py)能用 `--only` 補拍的完整影格替換同一批中的指定格。補拍時在算圖命令加上 `--only 42 46`，程式會另寫到 `prints/pickups`。接片時先驗證替換前後的 YUV 雜湊，再燒錄日文和正體中文。要輸出整首，列出已完整算完的所有鏡號並將 `--reel jump` 改為 `--movie`。未列入的章節直接從 [上一版全曲](kanpai-lift-mv.mp4) 複製。輸出影片名稱為 `kanpai-sweep-mv.mp4`。比較影片是無聲的同步放大檢查，正片保留原曲。若傳入 `--prints`，第 21 鏡會從[原版無字幕全曲](../kanpai-quest-3d.mp4)取左側畫面，核對拍攝紀錄中的每批來源後從新版拍攝目錄取右側畫面，避免放大時切到歌詞。省略此選項時直接用兩版帶字的影片。

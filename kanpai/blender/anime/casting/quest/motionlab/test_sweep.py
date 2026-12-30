@@ -445,6 +445,40 @@ class Arms(unittest.TestCase):
         np.testing.assert_allclose(d[1], [0.0, -0.0022, -0.018])
         self.assertTrue((np.diff((p + d)[:, 2]) < 0.0).all())
 
+    def test_standing_applause_keeps_the_pressure_under_the_sleeve(self):
+        # Right arm. x+ faces the chest and y- faces forward.
+        root, end = np.array([-0.156, -0.024, 1.33]), np.array([-0.182, -0.029, 1.11])
+        height = np.array([0.0, 0.18, 0.35, 0.35, 0.35, 0.66, 1.0, 2.0])
+        q = root + height[:, None] * (end - root)
+        q[:, 0] += 0.035
+        q[1, 1] -= 0.03
+        q[2, 0] -= 0.07
+        q[4, 1] += 0.026
+        d = stage.sleeve.inner_roll(q, height, root, end)
+        np.testing.assert_array_equal(d[[0, 2, 5, 6, 7]], 0.0)
+        self.assertLess(d[3, 0], 0.0)
+        self.assertGreater(d[1, 1], 0.0)
+        self.assertAlmostEqual(d[4, 1], 0.0)
+        self.assertLess(np.linalg.norm(d, axis=1).max(), 0.013)
+        # Scan across the entire section, including the blended boundaries.
+        strip = np.tile(root + 0.32 * (end - root), (151, 1))
+        strip[:, 0] += np.linspace(-0.041, 0.041, len(strip))
+        roll = stage.sleeve.inner_roll(strip, np.full(len(strip), 0.32), root, end)
+        self.assertGreater(np.diff((strip + roll)[:, 0]).min(), 0.00024)
+
+        out = stage.sleeve.outer_roll(q, height, root, end)
+        np.testing.assert_array_equal(out[[0, 1, 3, 4, 5, 6, 7]], 0.0)
+        np.testing.assert_allclose(out[2], [0.002, 0.0, 0.0])
+
+    def test_applause_load_switches_sides_with_adduction(self):
+        active = np.array([0.0, 0.75, 1.0, 1.0, 1.0])
+        angle = np.array([-0.24, 0.06, 0.1285, 0.19, 0.26])
+        axis = np.column_stack((angle, np.zeros_like(angle), -np.sqrt(1.0 - angle**2)))
+        inner, outer = stage.sleeve.arm_pressure(active, axis)
+        np.testing.assert_allclose(inner + outer, active)
+        np.testing.assert_allclose(outer, [0, 0, 0.5, 1, 1])
+        np.testing.assert_allclose(inner, [0, 0.75, 0.5, 0, 0])
+
     def test_junior_under_suit(self):
         block = SimpleNamespace(
             shoulder=[0.24, 0, 0],

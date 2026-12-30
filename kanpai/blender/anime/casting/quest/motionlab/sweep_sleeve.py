@@ -368,27 +368,73 @@ def tuck(a, amount=0.036):
         ob.data.update()
 
 
-def high_five(a):
-    """Keep both women's left deltoid behind the pitched sleeve opening."""
-    if a.who not in ("Bob", "Pony") or a.take.shot != "20":
+def inner_roll(q, height, start, end):
+    """Ease the medial upper arm under the right sleeve at the till.
+
+    Root and forearm are fixed. The chest-facing pad moves towards the
+    humerus and down along the arm. The small backwards roll only applies
+    to its front surface. Dimensions are in metres in the rest rig.
+    """
+    radial = q - start - height[:, None] * (end - start)
+    medial = smooth((radial[:, 0] + 0.022) / 0.036)
+    front = smooth((0.003 - radial[:, 1]) / 0.031)
+    span = smooth((height - 0.015) / 0.133) * smooth((0.66 - height) / 0.19)
+    return (span * medial)[:, None] * np.column_stack(
+        (np.full_like(front, -0.0105), 0.002 * front, np.full_like(front, -0.003))
+    )
+
+
+def outer_roll(q, height, start, end):
+    """At full adduction the pressure is on the outside of the right arm."""
+    radial = q - start - height[:, None] * (end - start)
+    lateral = smooth((0.014 - radial[:, 0]) / 0.038)
+    span = smooth((height - 0.015) / 0.12) * smooth((0.56 - height) / 0.19)
+    return (span * lateral)[:, None] * np.array([0.002, 0.0, 0.0])
+
+
+def arm_pressure(active, chest_axis):
+    """Blend the two pads with the cross-body reach, measured in chest space."""
+    across = smooth((chest_axis[:, 0] - 0.067) / 0.123)
+    return active * (1.0 - across), active * across
+
+
+def reach_fold(a):
+    """Fit the skin in a pitched cuff without moving the hand or elbow."""
+    till = (a.take.shot, a.who) == ("29a", "Junior")
+    if not till and (a.who not in ("Bob", "Pony") or a.take.shot != "20"):
         return
     from performer import keys
 
     t = a.take
-    skin = a.surfaces["Arm.L"]
-    start, end = t.rest["Arm.L"]
+    bone = "Arm.R" if till else "Arm.L"
+    skin = a.surfaces[bone]
+    start, end = t.rest[bone]
     base = np.empty((len(skin.data.vertices), 3), "f")
     skin.data.vertices.foreach_get("co", base.ravel())
     h = a.art(base)[:, 2]
     c = a.block
     arc = (h - c.shoulder[2]) / (c.elbow[2] - c.shoulder[2])
-    delta = deltoid_slide(base, arc, end - start, start, 0.018)
     if not skin.data.shape_keys:
         skin.shape_key_add(name="Basis", from_mix=False)
-    key = skin.shape_key_add(name="Deltoid | forward reach", from_mix=False)
-    key.data.foreach_set("co", (base + delta).astype("f").ravel())
-    amount = smooth((t.u - 0.512) / 0.115)
-    keys(skin.data.shape_keys, "value", amount, "Deltoid", key)
+
+    def fit(label, delta, amount):
+        key = skin.shape_key_add(name="Deltoid | " + label, from_mix=False)
+        key.data.foreach_set("co", (base + delta).astype("f").ravel())
+        keys(skin.data.shape_keys, "value", amount, "Deltoid", key)
+
+    if till:
+        from sweep_motion import APPLAUSE
+
+        start_tick, peak, *_ = APPLAUSE[t.shot, t.who]
+        amount = smooth((np.arange(t.F) + 1 - start_tick) / (peak - start_tick))
+        _, _, _, axis, _ = frame(t, ".R")
+        inner, outer = arm_pressure(amount, mul(T(t.R["Chest"]), axis))
+        fit("inner roll", inner_roll(base, arc, start, end), inner)
+        fit("outer roll", outer_roll(base, arc, start, end), outer)
+    else:
+        delta = deltoid_slide(base, arc, end - start, start, 0.018)
+        amount = smooth((t.u - 0.512) / 0.115)
+        fit("forward reach", delta, amount)
 
 
 def sleeve_head(a):
@@ -501,7 +547,7 @@ def relax(a):
     cheer = a.take.shot == "21" and first_fitting
     if not cheer:
         flexion(a)
-        high_five(a)
+        reach_fold(a)
         tuck(a)
         carry(a)
         sleeve_head(a)

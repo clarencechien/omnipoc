@@ -281,8 +281,10 @@ def sample(a, interval=9, *, table=False, arms=True, ticks=None, views=True):
                     key["overlaps"].append([i, count, faces])
     if arms:
         start["folds"] = result
-        for field in ("view_rays", "camera_rays"):
-            start[field] = sum(r[field] for r in result)
+        # The standalone probe only reconstructs the airborne camera.
+        # Distinguish an absent view from a view with zero exposed samples.
+        start["view_rays"] = sum(r["view_rays"] for r in result) if views else None
+        start["camera_rays"] = sum(r["camera_rays"] for r in result) if t.shot == "21" else None
     if desk:
         start["table"] = stops
         found = {k: len(v["overlaps"]) for k, v in stops.items() if v["overlaps"]}
@@ -426,13 +428,18 @@ def frame_contacts(stations, tick):
 
 
 def inspect(args):
-    import celebrate, applause
+    import celebrate, applause, finale
 
     stage.sleeve.first_fitting = args.first_fitting
     args.out.mkdir(exist_ok=True, parents=True)
     for item in args.shots:
         k, *names = item.split(":")
-        with patch.object(celebrate, "applaud", applause.applaud if k == "27" else applause.STOCK):
+        if args.camera_only and k != "21":
+            raise ValueError("For this camera use sweep_render.py to include the live set")
+        controller = applause.applaud if k == "27" else applause.STOCK
+        with patch.object(celebrate, "applaud", controller), patch.object(
+            finale, "applaud", controller
+        ):
             players = list(takes(args.work, k))
         if names and set(names) - {t.who for t in players}:
             raise ValueError(names)

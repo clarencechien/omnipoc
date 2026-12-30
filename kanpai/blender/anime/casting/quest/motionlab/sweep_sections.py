@@ -184,6 +184,13 @@ def require_fit(report, frames):
                 raise ValueError((side, name, "inspect sleeve", layer))
 
 
+def source_time(tick, samples, length):
+    """Use the shutter time of location.before, including its one-based origin."""
+    if min(samples, length) < 1 or not 1 <= tick <= length:
+        raise ValueError((tick, samples, length))
+    return 1.0 + (tick - 1.0) * samples / length
+
+
 def inspect(args):
     import bpy
     import sweep_probe as probe
@@ -201,19 +208,31 @@ def inspect(args):
         actor = probe.prepare(t, args.work)
     pair = probe.arm_grain(actor)
     layers = linings(actor, pair)
-    ticks = args.ticks or range(1, t.F + 1)
+    length = t.F
+    if args.edit_clock:
+        from score import CASTING, LENGTH
+
+        length = LENGTH[args.shot]
+        if args.shot not in CASTING and length != t.F:
+            raise ValueError("Unknown subframe timing")
+    ticks = args.ticks or range(1, length + 1)
     results = []
     for i in ticks:
-        if not 1 <= i <= t.F:
-            raise ValueError(i)
-        bpy.context.scene.frame_set(i)
+        now = source_time(i, t.F, length)
+        bpy.context.scene.frame_set(int(now), subframe=now - int(now))
         graph = bpy.context.evaluated_depsgraph_get()
-        row = frame(actor, pair, layers, graph, i)
+        row = frame(actor, pair, layers, graph, min(t.F, round(now)))
+        row.update(tick=i, source_time=round(now, 6))
         results.append(row)
         if i == ticks[0] or i % 25 == 0:
             print("SECTION", args.shot, args.who, i, row["view_rays"], flush=True)
     result = dict(
-        shot=args.shot, actor=args.who, frames=t.F, original_fit=args.original_fit, results=results
+        shot=args.shot,
+        actor=args.who,
+        frames=length,
+        samples=t.F,
+        original_fit=args.original_fit,
+        results=results,
     )
     if args.strict:
         result["sections"] = summary(results)
@@ -233,6 +252,9 @@ if __name__ == "__main__":
     parser.add_argument("who")
     parser.add_argument("--ticks", type=int, nargs="+")
     parser.add_argument("--original-fit", action="store_true")
+    parser.add_argument(
+        "--edit-clock", action="store_true", help="Sample the frames shown in the film"
+    )
     parser.add_argument(
         "--strict",
         action="store_true",

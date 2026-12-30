@@ -117,6 +117,42 @@ class Frames(unittest.TestCase):
                 width, height, left, top = item["crop"]
                 self.assertTrue(0 <= left <= 1280 - width and 0 <= top <= 720 - height)
 
+    def test_compare_without_lyrics_excludes_old_replacements(self):
+        import sweep_compare as compare
+        from unittest.mock import patch
+
+        reference = Path(__file__).with_name("kanpai-performance-source.json")
+        digest = json.loads(reference.read_bytes())["sha256"]
+        with patch.object(compare, "digest", return_value=digest):
+            self.assertEqual(compare.clean_reference(reference, audit.SHOTS), reference)
+            for shot in ("23", "28d", "30a"):
+                with self.assertRaises(ValueError):
+                    compare.clean_reference(reference, [shot])
+        with patch.object(compare, "digest", return_value="old"):
+            with self.assertRaises(ValueError):
+                compare.clean_reference(reference, ["27"])
+        # The reverse angles in shot 27 postdate the original Quest cut.
+        rows = compare.BEFORE + compare.CAST + compare.AFTER
+        self.assertEqual({r[0] for r in rows}, set(audit.SHOTS))
+        for k, lo, hi, x, y, size, *_ in rows:
+            self.assertTrue(1 <= lo <= hi <= LENGTH[k])
+            compare.crop(x, y, size)
+
+    def test_platform_proof_requires_uncaptioned_reference(self):
+        import sweep_compare as compare
+        import sweep_proof as proof
+        from unittest.mock import patch
+
+        rows = proof.FRAMES["22"]
+        self.assertEqual([r[0] for r in rows], [41, 43, 45, 48])
+        for _, x, y, size, *_ in rows:
+            width, height, left, top = compare.crop(x, y, size)
+            self.assertTrue(left <= 360 < 602 < left + width)
+            self.assertTrue(top <= 525 < 680 < top + height)
+        with patch.object(proof, "digest", return_value=proof.SOURCE):
+            with self.assertRaisesRegex(ValueError, "clean-base"):
+                proof.make(None, Path("not-a-published-test-picture.jpg"), "22")
+
     def test_cake_first_print_clock(self):
         import sweep_compare as compare
         import sweep_proof as proof
@@ -324,6 +360,38 @@ class Soles(unittest.TestCase):
             self.assertEqual(list(gait.early_landings(stance, 145)), expected)
             self.assertEqual(list(gait.early_landings(stance, 150)), [])
 
+    def test_running_roll(self):
+        # The scene starts mid-stride, then comes to a complete stop.
+        lock = np.zeros(75, dtype=bool)
+        lock[:1] = True
+        lock[10:16] = True
+        lock[27:32] = True
+        lock[44:] = True
+        add = gait.run_roll(lock, np.repeat(np.eye(3)[None], len(lock), axis=0))
+        self.assertGreater(add[0], 12)
+        self.assertLess(add[10], -2)
+        self.assertGreater(add[15], 12)
+        self.assertGreater(add[17], add[15])
+        np.testing.assert_allclose(add[50:], 0, atol=1.0e-10)
+
+    def test_platform_roll_on_actual_shoes(self):
+        data = json.loads(Path(__file__).with_name("kanpai-sweep-feet.json").read_bytes())
+        revised = data["updated"]["22"]["actors"]["Lead"]
+        self.assertEqual(revised["air_ticks"], 22)
+        for tag, side in revised["sides"].items():
+            old = data["original"]["22"]["actors"]["Lead"]["sides"][tag]["roll"]
+            roll = side["roll"]
+            self.assertLess(roll["max_pitch_step_deg"], old["max_pitch_step_deg"])
+            self.assertLess(roll["max_pitch_acceleration_deg_per_frame2"], 6)
+            self.assertFalse(side["through_floor"] or side["slide_over_1mm"])
+            for row in roll["transitions"]:
+                if row["phase"] == "release" and row["frame"] > 1:
+                    self.assertLess(row["forefoot_mm"], 2)
+                    self.assertGreater(row["heel_mm"], 50)
+                elif row["phase"] == "landing" and row["frame"] < 60:
+                    self.assertLess(row["heel_mm"], 2)
+                    self.assertGreater(row["forefoot_mm"], 15)
+
     def test_flight(self):
         gaps = np.array([[0, 0, 0, 0, 0.011, 0, 0, 0], [0, 0, 0, 0.011, 0, 0, 0, 0]])
         t = SimpleNamespace(shot="22")
@@ -374,6 +442,16 @@ class Soles(unittest.TestCase):
 
 
 class CrossSections(unittest.TestCase):
+    def test_fit_uses_the_insert_camera_clock(self):
+        from sweep_sections import source_time
+
+        self.assertEqual(source_time(1, 127, 116), 1.0)
+        self.assertEqual(source_time(59, 127, 116), 64.5)
+        self.assertAlmostEqual(source_time(116, 127, 116), 126.90517241379311)
+        self.assertEqual(source_time(218, 218, 218), 218.0)
+        with self.assertRaises(ValueError):
+            source_time(117, 127, 116)
+
     def test_interpolate_at_fixed_material_height(self):
         import sweep_sections as gauge
 
@@ -701,6 +779,22 @@ class Production(unittest.TestCase):
         t = Take(work / "motion", "30b", "Lead")
         stats = audit.check(t, work)["feet"]
         self.assertGreater(len(stats["load"]["landings"]), 1)
+        plants = t.powder_steps
+        self.assertEqual([(r[0], r[1]) for r in plants[:2]], [(1, ".L"), (1, ".R")])
+        self.assertEqual([r[0] for r in plants[2:]], stats["load"]["landings"])
+        self.assertEqual(len(plants), 14)
+        for shot, side, x, y, angle, profile in plants[2:]:
+            self.assertEqual(side, ".L" if y > 0 else ".R")
+            self.assertTrue(abs(angle) < 0.05)
+            curve = np.array(profile)[:, 1:]
+            np.testing.assert_array_equal(curve[0], 0.0)
+            np.testing.assert_array_equal(curve[-1], 1.0)
+            self.assertTrue((np.diff(curve, axis=0) >= 0).all())
+            self.assertTrue((curve[:, 0] > curve[:, 1]).any())
+            self.assertEqual(next(tick for tick, h, b in profile if h == 1.0), shot)
+        for tag in gait.SIDES:
+            steps = np.array([x for _, s, x, *_ in plants if s == tag])
+            np.testing.assert_allclose(np.diff(steps), 1.0484, atol=0.002)
         self.assertLess(max(s["max_contact_slip_mm"] for s in stats["after"].values()), 0.002)
         self.assertGreater(max(s["max_contact_slip_mm"] for s in stats["before"].values()), 1.0)
 

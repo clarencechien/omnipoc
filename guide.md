@@ -153,6 +153,8 @@
 
 [拍攝紀錄](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-jump.json)包含六人各 225 格，袖管可見性和桌面各檢查 1,350 次，沒有標出待查格。另做的[手部網格檢查](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-hands.json)共 2,700 次單手自交檢查，沒有量指腹到玻璃的距離。這兩項都不能代替原速看動作、慢放看關節和回看最終剪輯。
 
+**拿剪進去的那一格檢查。** 第 11 鏡碰杯的第 59 格，對應 Blender 的第 64.5 格。直接把動畫拉到第 59 格會看錯姿勢。用[輸出時刻](kanpai/blender/anime/casting/quest/motionlab/sweep.md#檢查輸出時刻)查子格插值，再比對同一時間的前版和新版。做手腕或腳底放大對照時，先拿掉歌詞遮擋。最後仍要在有歌詞的正片上看一次，確保觀眾看得到想傳達的動作。
+
 ### 把修正帶回其他鏡頭
 
 先列出所有出現同類動作的鏡頭，再決定哪些需要重拍。**骨架驗過、衣服驗過、已經剪回全曲要分開記。** [骨架紀錄](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-rig.json)涵蓋 29 鏡、83 次角色演出。另有 4 鏡外景及 3 鏡已有獨立修正版。如何判定這次換了哪些畫面，見[剪接程式](kanpai/blender/anime/casting/quest/motionlab/sweep_edit.py)產生的全曲 JSON 裡的 `replaced` 和 `retakes`。
@@ -161,6 +163,10 @@
 2. **桌邊重看道具進出。** 第 10 鏡店長前 61 格入鏡，托盤有 45 格受力。先檢查手指與盤緣，放手後再看前輩外套與桌板。第 11、28a 鏡先鎖碰杯位置，再讓腰背前傾。第 19、20、21 鏡逐人看舉手、擊掌、起跳和回落。
 3. **照正片時間驗腳底。** 第 30b 鏡用 150 個動作格播出 145 格，整數姿勢過關後仍可能在兩格間打滑。這輪用實際鞋底網格比了 8 鏡、2,517 個角色影格。每格最大水平滑移，進店從 58.335 降到 0.836 毫米，轉身從 38.067 降到 0.050 毫米，雪夜收步從 10.712 降到 0.330 毫米。進店舊值包含鞋底陷入門檻時的位移。跑步保留 22 格騰空，跳杯後排三人分別有 26、21、15 格騰空，前排兩人只移重心。[八鏡數據與定義](kanpai/blender/anime/casting/quest/motionlab/sweep.md#實測過哪些動作) · [鞋底原始紀錄](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-feet.json)
 4. **最後驗交付的 MP4。** 逐章核對起訖格號和來源。重拍段逐格比新版，沿用段逐格比前版。核對全曲 4,940 格、36 章、原 AAC、日文與正體中文歌詞。對照短片另驗左、右欄的來源格號和片尾時長，排除全曲章節軌，固定輸出 25 fps。[重做與量測命令](kanpai/blender/anime/casting/quest/motionlab/sweep.md#在本機重做) · [對照片程式](kanpai/blender/anime/casting/quest/motionlab/sweep_compare.py) · [用指定鏡號防止漏剪](kanpai/blender/anime/casting/quest/motionlab/sweep.md#防止剪回舊鏡頭)
+
+**腳底不滑，還可能像機器人。** 月台趕車的第一次試拍，支撐點每格滑動量不到 0.001 毫米。放大後才看出左腳幾乎整片平著抬起。重做時分開量鞋跟和前掌。第 41 格左腳前掌還在支撐時，鞋跟已離地約 6 公分。第 43 格兩腳都離開月台。第 45 格換右腳鞋跟先落地。這三個時刻連起來看，才能知道力量如何從後腳交到前腳。詳見[趕車的四個量測點](kanpai/blender/anime/casting/quest/motionlab/sweep.md#不滑的鞋也可能踏得很僵)。
+
+**改步態，也要查整個場景怎麼讀取腳步。** 第 30b 鏡換成鞋跟落地再滾到前掌後，鞋底已經著地，腳踝仍高於舊判斷的門檻，雪地程式找不到任何一步。這次從鞋底真正的承重位置推回腳印中心，分開驅動鞋跟和鞋尖壓雪，保留已經壓過的足跡。下次改步幅、鞋厚或鏡頭時間，記得重查[雪地的 12 次落腳](kanpai/blender/anime/casting/quest/motionlab/sweep.md#鞋底接地後才壓出腳印)。
 
 **看片時通過的片段，要能在最後一支 MP4 找回來。** 把每支短片的鏡號和所有補拍批次記在一起。全曲重新接片後，逐格比對短片和全曲裡的同一段，聲音則另與完整原曲比對。這次先用辦公室接跳杯做測試，兩鏡 349 格逐格相同，保留段也沒動。最後仍要按全部指定鏡號重驗一次。
 

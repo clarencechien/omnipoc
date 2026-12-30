@@ -91,6 +91,10 @@ def embankment():
 
 
 def contact_log(t):
+    if hasattr(t, "powder_steps"):
+        # Rolling feet can have ankle heights above the rest height for
+        # the entire shot. Use the measured sole contacts when available.
+        return [event[:5] for event in t.powder_steps]
     feet = []
     for tag in [".L", ".R"]:
         v = world(t, t.at("Foot" + tag))
@@ -102,6 +106,17 @@ def contact_log(t):
             head = t.world[k, :3, :3] @ t.R["Foot" + tag][k] @ [0.0, -1.0, 0.0]
             feet.append((k + 1, tag, v[k, 0], v[k, 1], np.arctan2(head[1], head[0])))
     return sorted(feet)
+
+
+def print_terms(x, y, x0, y0, theta, sign):
+    """Shoe coordinates and the normalised footprint contour."""
+    u = (x - x0) * cos(theta) + (y - y0) * sin(theta)
+    v = (-(x - x0) * sin(theta) + (y - y0) * cos(theta)) * sign
+    heel = ((abs(u + 0.014) / 0.061) ** 3.45 + (abs(v - 0.006) / 0.0536) ** 3.45) ** 0.29
+    ball = ((abs(u - 0.133) / 0.102) ** 2.51 + (abs(v - 0.022) / 0.071) ** 2.51) ** 0.4
+    bridge = np.hypot((u - 0.048) / 0.047, (v - 0.012) / 0.037)
+    b = np.minimum(np.minimum(heel, ball), bridge)
+    return u, bridge, b
 
 
 def track(s, t, snow):
@@ -138,15 +153,23 @@ def track(s, t, snow):
         sign = 1 if tag == ".L" else -1
         key = ob.shape_key_add(name=f"Step {i+1:02d} " + tag, from_mix=False)
         start = frame - 2.14
-        u = (x - x0) * cos(theta) + (y - y0) * sin(theta)
-        v = (-(x - x0) * sin(theta) + (y - y0) * cos(theta)) * sign
-        heel = ((abs(u + 0.014) / 0.061) ** 3.45 + (abs(v - 0.006) / 0.0536) ** 3.45) ** 0.29
-        ball = ((abs(u - 0.133) / 0.102) ** 2.51 + (abs(v - 0.022) / 0.071) ** 2.51) ** 0.4
-        bridge = np.hypot((u - 0.048) / 0.047, (v - 0.012) / 0.037)
-        b = np.minimum(np.minimum(heel, ball), bridge)
+        u, bridge, b = print_terms(x, y, x0, y0, theta, sign)
         lower = smooth((1.11 - b) / 0.24)
         empty = 0.00119 + 0.00321 * (1.0 - smooth((0.47 - bridge) / 0.443)) * gauss(u - 0.047, 0.023)
         shape = z + lower * (empty - z) + (0.0094 + 0.53 * rough) * gauss(b - 1.127, 0.091)
+        if frame > 1 and hasattr(t, "powder_steps"):
+            # Compress the back and front of the same print in sequence.
+            # Their displacements sum to the original compacted footprint.
+            toe = ob.shape_key_add(name=f"Roll {i+1:02d} " + tag, from_mix=False)
+            front = smooth((u - 0.018) / 0.087)
+            for part, weight in ((key, 1.0 - front), (toe, front)):
+                depth = z + weight * (shape - z)
+                part.data.foreach_set("co", vec(x, y, depth).astype("f").ravel())
+            for tick, heel_force, toe_force in t.powder_steps[i][-1]:
+                key.value, toe.value = heel_force, toe_force
+                key.keyframe_insert(data_path="value", frame=tick)
+                toe.keyframe_insert(data_path="value", frame=tick)
+            continue
         key.data.foreach_set("co", vec(x, y, shape).astype("f").ravel())
         if frame > 1:
             for index, amount in [(start, 0.0), (start + 0.98, 0.374), (frame, 1.0)]:

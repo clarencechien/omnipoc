@@ -245,6 +245,8 @@ def perform(t, work):
         pivot(t, soles)
     else:
         walk(t, soles, work)
+        if k == "30b":
+            t.powder_steps = powder_steps(t, soles)
 
 
 def step_marks(work):
@@ -272,6 +274,48 @@ def step_marks(work):
 
 def contact_spans(mask):
     return np.flatnonzero(np.diff(np.r_[0, mask, 0])).reshape(-1, 2)
+
+
+def powder_steps(t, soles):
+    """Locate the print under the support point, not the rolling ankle.
+
+    Each event carries monotone heel and forefoot pressure curves. The shoe
+    leaves a permanent impression, even after its heel lifts off the path.
+    Times below are the original 150 Blender samples. The camera reads them
+    at the same subframes as the body, for 145 output exposures.
+    """
+    events = []
+    for tag in SIDES:
+        v, R = shoe(t, tag)
+        p = soles[t.who + tag]
+        bottom = v[:, None, 2] + R[:, 2] @ p.T
+        support = bottom.min(axis=1) < 0.002
+        contact = pivots(t, v, R, p)
+        theta = np.arctan2(-R[:, 1, 1], -R[:, 0, 1])
+        flat = zr(theta + np.pi / 2)
+        # Keep the weighted point fixed when flattening the shoe into snow.
+        origin = v[:, :2] + mul(R - flat, contact)[:, :2]
+        height = np.stack([bottom[:, mask].min(1) for mask in (p[:, 1] > 0, p[:, 1] < -0.132)], 1)
+        for start, end in contact_spans(support):
+            xy = np.median(origin[start:end], axis=0)
+            drift = length(origin[start:end] - xy)
+            if drift.max() > 0.001:
+                raise ValueError(("Footprint moves under load", tag, start, drift.max()))
+            pressure = []
+            if start:
+                first = max(0, start - 3)
+                level = height[first : min(end, start + 4)]
+                # Mean depth of fresh powder, and the compacted sole plane.
+                press = np.maximum.accumulate(
+                    np.clip((0.0231 - level) / (0.0231 - 0.00119), 0, 1), 0
+                )
+                if np.any(press[0] > 0) or not np.allclose(press[-1], 1.0):
+                    raise ValueError(("Incomplete snow contact", tag, start, press.tolist()))
+                pressure = [(first + j + 1, float(h), float(b)) for j, (h, b) in enumerate(press)]
+            events.append(
+                (int(start) + 1, tag, float(xy[0]), float(xy[1]), float(theta[start]), pressure)
+            )
+    return sorted(events)
 
 
 def early_landings(stance, output):
@@ -404,6 +448,35 @@ def absorb(t, stance, targets):
     )
 
 
+def run_roll(lock, rotation):
+    """Roll off the loaded toe, then catch the weight on the next heel.
+
+    The capture was lengthened to chase the train. There is already a toe
+    dip partway through the swing, but the heel left the floor too late.
+    Blend pitch before fitting the contact path. Keep yaw and roll from
+    the capture and leave the final stationary shoe at its resting pitch.
+    """
+    keys = np.arange(len(lock))
+    added = np.zeros(len(keys))
+    fixed = np.zeros(len(keys), dtype=bool)
+    for start, end in contact_spans(lock):
+        if end == len(keys):
+            fixed[start + 6 :] = True
+            continue
+        if start == 0 and end <= 2:
+            # The opening right leg is already pushing off as we cut in.
+            added += 16.0 * np.exp(-((keys / 1.89) ** 2))
+            continue
+        if end - start < 3:
+            continue
+        toe_off = end - 1
+        added += 27.0 * np.exp(-(((keys - toe_off - 1.60) / 2.39) ** 2))
+        if start:
+            added -= 6.5 * np.exp(-(((keys - start + 0.95) / 1.85) ** 2))
+    pitch = np.rad2deg(np.arctan2(rotation[:, 2, 1], rotation[:, 2, 2]))
+    return fair_curve(pitch + added, 0.59, fixed=fixed) - pitch
+
+
 def walk(t, soles, work):
     k = t.shot
     run = k == "22"
@@ -426,13 +499,13 @@ def walk(t, soles, work):
     for j, (tag, (a, r)) in enumerate(zip(SIDES, captures)):
         p = soles[t.who + tag]
         lock = active[j]
-        angle = np.zeros(t.F)
+        angle = run_roll(lock, r) if run else np.zeros(t.F)
         # Pivot on the old shoe while weight reaches the new heel.
         # Do not add a second pivot after the character comes to rest.
-        for start, end in contact_spans(lock):
+        for start, end in (() if run else contact_spans(lock)):
             if end == t.F or end - start < 3:
                 continue
-            scale = 1.85 if run else 2.59
+            scale = 2.59
             if k == "02" and end >= 95:
                 scale = 4.1
             if k == "17" and start == 0:

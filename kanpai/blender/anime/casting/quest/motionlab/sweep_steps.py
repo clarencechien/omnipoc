@@ -14,7 +14,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sweep_audit import takes, stage, joins
-from sweep_gait import WALK, SIDES
+from sweep_gait import WALK, SIDES, shoe, contact_spans
 from inspect_steps import soles, elevation
 from joints import length, point
 from studio import clear
@@ -34,6 +34,31 @@ def height(k, vertices):
     return 0.0
 
 
+def roll_report(clearance, pitch):
+    """List what is actually supporting the foot as it loads and releases."""
+    low, heel, forefoot = clearance.T
+    spans = contact_spans(low < 2.0)
+    phases = []
+    for begin, end in spans:
+        for i, phase in ((begin, "landing"), (end - 1, "release")):
+            if i == 0 or i == len(low) - 1:
+                continue
+            phases.append(
+                dict(
+                    phase=phase,
+                    frame=int(i + 1),
+                    pitch_deg=round(float(pitch[i]), 2),
+                    heel_mm=round(float(heel[i]), 3),
+                    forefoot_mm=round(float(forefoot[i]), 3),
+                )
+            )
+    return dict(
+        transitions=phases,
+        max_pitch_step_deg=round(float(np.max(np.abs(np.diff(pitch)))), 3),
+        max_pitch_acceleration_deg_per_frame2=round(float(np.max(np.abs(np.diff(pitch, 2)))), 3),
+    )
+
+
 def measure(t):
     scene = clear()
     scene.frame_end = t.F
@@ -48,6 +73,12 @@ def measure(t):
     projection = np.stack([np.cos(axes), np.sin(axes)])
     bounds = {t.who + side: np.zeros((out, 2, len(axes))) for side in SIDES}
     previous = {}
+    chase = t.shot == "22"
+    if chase:
+        if t.F != out or t.who != "Lead":
+            raise ValueError("Refit running shoe samples to the new actor or clock")
+        axes = {s: shoe(t, s) for s in SIDES}
+        clearance = np.zeros((out, 2, 3))
     for index in range(out):
         tick = 1 + index * t.F / out
         scene.frame_set(int(tick), subframe=tick - int(tick))
@@ -62,6 +93,14 @@ def measure(t):
             )
             z = p[:, 2] - height(t.shot, p)
             gaps[index, j] = z.min() * 1.0e3
+            if chase:
+                # Classify the visible mesh by distance along the moving
+                # shoe in the Lead's ankle frame. The toe faces local -Y.
+                ankle, orientation = axes[tag]
+                y = (p - ankle[index]) @ orientation[index, :, 1]
+                clearance[index, j] = 1e3 * np.array(
+                    [z.min(), z[y > 0.015].min(), z[y < -0.172].min()]
+                )
             if index and gaps[index - 1, j] < 2.0 and gaps[index, j] < 2.0:
                 v, q = previous[tag]
                 skid[index, j] = length(p[v, :2] - q) * 1.0e3
@@ -79,6 +118,10 @@ def measure(t):
             slide_over_1mm=(np.flatnonzero(skid[:, j] > 1) + 1).tolist(),
             through_floor=(np.flatnonzero(gaps[:, j] < -0.05) + 1).tolist(),
         )
+        if chase:
+            R = axes[tag][1]
+            pitch = np.rad2deg(np.arctan2(R[:, 2, 1], R[:, 2, 2]))
+            rows[tag]["roll"] = roll_report(clearance[:, j], pitch)
     return dict(frames=out, keys=t.F, sides=rows, air_ticks=int((gaps.min(1) > 2.0).sum())), bounds
 
 

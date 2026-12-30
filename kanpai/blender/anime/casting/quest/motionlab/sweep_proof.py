@@ -10,10 +10,16 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from sweep_compare import BASE, SOURCE, BOUNDS, card, digest, run
+from sweep_compare import BASE, SOURCE, BOUNDS, card, clean_reference, digest, run
 from sweep_edit import interleave, patch_frames
 
 FRAMES = {
+    "22": [
+        (41, 494, 567, 68, "左腳最後一格承重", "左腳還在月台上，右腳往前擺。注意後腳的鞋跟和褲腳"),
+        (43, 493, 567, 68, "雙腳離地", "兩腳一起離開地面時，保留向前的速度。看公事包和右膝的位置"),
+        (45, 471, 567, 68, "換右腳承重", "右腳落到月台上，後腳繼續提起，鞋尖離開地面"),
+        (48, 471, 567, 68, "身體越過右腳", "攝影機跟著人移動。看支撐腿屈膝、後腿向前擺動"),
+    ],
     "10": [
         (40, 635, 198, 113, "把蛋糕接過來", "看兩邊袖管從上臂彎向袖口，手掌朝向蛋糕"),
         (68, 249, 392, 63, "後輩拍手", "左圖為這輪的第一次試拍。靠近腋下有一片皮膚穿出淺色的上衣"),
@@ -52,9 +58,12 @@ FRAMES = {
 }
 
 
-def make(prints, dest, shot):
+def make(prints, dest, shot, *, clean_base=None):
     if digest(BASE) != SOURCE or dest.exists():
         raise ValueError("Check reference and write to a fresh file")
+    reference = BASE if clean_base is None else clean_reference(clean_base, [shot])
+    if shot == "22" and clean_base is None:
+        raise ValueError("Use --clean-base to keep the lyrics off the shoes")
     with tempfile.TemporaryDirectory() as tmp:
         wd = Path(tmp)
         clip, parts, rows = interleave(prints, shot, wd)
@@ -72,7 +81,7 @@ def make(prints, dest, shot):
                 )
             item = card(
                 wd,
-                first if fitting else BASE,
+                first if fitting else reference,
                 clip,
                 row,
                 BOUNDS[shot][0],
@@ -81,7 +90,13 @@ def make(prints, dest, shot):
                 fitting=fitting,
             )
             item["source_pair"] = (
-                "first print and pickup" if fitting else "previous master and print"
+                "first print and pickup"
+                if fitting
+                else (
+                    "previous master and print"
+                    if clean_base is None
+                    else "previous clean picture and print"
+                )
             )
             entries.append(item)
         image = wd / dest.name
@@ -107,7 +122,9 @@ def make(prints, dest, shot):
         )
         with image.open("rb") as src, dest.open("xb") as output:
             shutil.copyfileobj(src, output)
-        return dict(shot=shot, sha256=digest(dest), earlier=SOURCE, clips=parts, stills=entries)
+        return dict(
+            shot=shot, sha256=digest(dest), earlier=digest(reference), clips=parts, stills=entries
+        )
 
 
 if __name__ == "__main__":
@@ -115,6 +132,9 @@ if __name__ == "__main__":
     ap.add_argument("prints", type=Path)
     ap.add_argument("destination", type=Path)
     ap.add_argument("shot", choices=FRAMES)
+    ap.add_argument("--clean-base", type=Path, help="Verified Performance picture before lyrics")
     opts = ap.parse_args()
-    result = make(opts.prints.resolve(), opts.destination.resolve(), opts.shot)
+    result = make(
+        opts.prints.resolve(), opts.destination.resolve(), opts.shot, clean_base=opts.clean_base
+    )
     print(json.dumps(result, ensure_ascii=False))

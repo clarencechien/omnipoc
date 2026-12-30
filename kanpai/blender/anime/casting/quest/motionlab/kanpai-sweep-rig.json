@@ -8103,14 +8103,14 @@
               "lowest_mm": 0.64,
               "max_contact_slip_mm": 0.0,
               "knee_flexion_deg": [
-                19.43,
-                74.01
+                19.44,
+                75.66
               ],
               "knee_change_two_frames_after_contact_deg": [
-                2.38,
-                2.59,
-                4.54,
-                2.51
+                3.45,
+                3.37,
+                1.59,
+                2.66
               ],
               "landing_ticks": [
                 20,
@@ -8124,14 +8124,14 @@
               "lowest_mm": 0.64,
               "max_contact_slip_mm": 0.0,
               "knee_flexion_deg": [
-                22.49,
-                74.05
+                28.63,
+                74.45
               ],
               "knee_change_two_frames_after_contact_deg": [
-                4.12,
-                3.62,
-                3.23,
-                1.55
+                1.59,
+                4.17,
+                3.99,
+                1.83
               ],
               "landing_ticks": [
                 11,
@@ -8147,19 +8147,19 @@
               ".L": {
                 "minimum_mm": 0.64,
                 "planted": 68,
-                "airborne_mm": 105.151,
+                "airborne_mm": 103.74,
                 "slip_mm": 0.0
               },
               ".R": {
                 "minimum_mm": 0.64,
                 "planted": 73,
-                "airborne_mm": 102.329,
+                "airborne_mm": 98.936,
                 "slip_mm": 0.0
               }
             },
             "shared": 46,
-            "lowering_mm": 5.609,
-            "swing_adjustment_mm": 6.555
+            "lowering_mm": 5.926,
+            "swing_adjustment_mm": 7.649
           }
         },
         "prop_space_bone_error_mm": {

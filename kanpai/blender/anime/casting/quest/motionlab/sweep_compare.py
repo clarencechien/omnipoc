@@ -207,19 +207,58 @@ def card(wd, reference, new, row, offset, dest, *, still=False, fitting=False):
 
 def clean_jump(prints, wd, source):
     """Use both pre-lyric takes so fragments of subtitles do not cross the cuffs."""
-    from sweep_edit import interleave, patch_frames
-
     old = BASE.parent.parent / "kanpai-quest-3d.mp4"
     if digest(old) != "2131ed7fa24009896c54ebae19ee1738a862517af779b008b2e1a868828356dc":
         raise ValueError("Expected the original uncaptioned Quest master")
-    latest, manifest, rows = interleave(prints, "21", wd)
-    latest = patch_frames(prints, "21", wd, latest, rows, manifest)
+    return old, clean_chapter(prints, "21", wd, source)
+
+
+def clean_chapter(prints, shot, wd, source):
+    """Match the exact pre-lyric prints to the batch ledger of the released cut."""
+    from sweep_edit import interleave, patch_frames
+
+    latest, manifest, rows = interleave(prints, shot, wd)
+    latest = patch_frames(prints, shot, wd, latest, rows, manifest)
     if manifest != source["sources"]:
-        raise ValueError("Jump clips differ from captioned edition")
-    return old, latest
+        raise ValueError((shot, "Prints differ from captioned edition"))
+    return latest
 
 
-def publish(new, output, *, jump_only=False, prints=None):
+def clean_reference(path, shots):
+    """Check the last uncaptioned cut and every subsequent picture replacement.
+
+    The Performance master already includes the revised reverse angles in
+    shot 27. The later exchanges only affect 23, 28d and 30a.
+    """
+
+    def read(name):
+        return json.loads(BASE.with_name("kanpai-" + name + ".json").read_bytes())
+
+    previous = read("performance-source")["sha256"]
+    if previous != digest(path):
+        raise ValueError("Expected the original uncaptioned Performance master")
+    for label in (
+        "performance-mv",
+        "izakaya-mv",
+        "grip-mv",
+        "cheers-mv-exchange",
+        "stride-mv",
+        "lift-mv",
+    ):
+        item = read(label)
+        if item["source_sha256"] != previous or item["frames"] != sum(LENGTH.values()):
+            raise ValueError(("Broken edit history", label))
+        if label != "performance-mv":
+            conflict = set(item["replaced"]).intersection(shots)
+            if conflict:
+                raise ValueError(("Use a newer reference for", sorted(conflict)))
+        previous = item["sha256"]
+    if previous != SOURCE:
+        raise ValueError("Reference does not lead to the approved master")
+    return path
+
+
+def publish(new, output, *, jump_only=False, prints=None, clean_base=None):
     meta = json.loads(new.with_suffix(".json").read_bytes())
     if digest(new) != meta["sha256"] or digest(BASE) != SOURCE:
         raise ValueError("Recheck sources")
@@ -230,14 +269,28 @@ def publish(new, output, *, jump_only=False, prints=None):
         raise ValueError("Expected jump excerpt")
     offset = BOUNDS["21"][0] if jump_only else 0
     rows = CAST if jump_only else [r for r in BEFORE + CAST + AFTER if r[0] in keys]
+    if clean_base:
+        if not prints or jump_only:
+            raise ValueError("A clean comparison needs the full movie and its native prints")
+        clean_reference(clean_base, keys)
     output.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory() as tmp:
         wd = Path(tmp)
         parts = []
         cards = []
-        jump = clean_jump(prints, wd, meta["retakes"]["21"]) if prints else None
+        jump = clean_jump(prints, wd, meta["retakes"]["21"]) if prints and not clean_base else None
+        verified = {}
         for i, row in enumerate(rows):
-            if row[0] == "21" and jump:
+            if clean_base:
+                shot = row[0]
+                folder = wd / shot
+                if shot not in verified:
+                    folder.mkdir()
+                    right = clean_chapter(prints, shot, folder, meta["retakes"][shot])
+                    verified[shot] = (right, digest(right))
+                left, right = clean_base, verified[shot][0]
+                start = BOUNDS[shot][0]
+            elif row[0] == "21" and jump:
                 left, right = jump
                 start = BOUNDS["21"][0]
             else:
@@ -282,6 +335,11 @@ def publish(new, output, *, jump_only=False, prints=None):
             cards=cards,
             sources=[SOURCE, meta["sha256"]],
             jump_before_lyrics=[digest(p) for p in jump] if jump else None,
+            all_before_lyrics=(
+                {"reference": digest(clean_base), "prints": {k: v[1] for k, v in verified.items()}}
+                if clean_base
+                else None
+            ),
         )
         paths = [reel, reel.with_suffix(".json")]
         if jump_only:
@@ -316,5 +374,12 @@ if __name__ == "__main__":
     a.add_argument("out", type=Path)
     a.add_argument("--jump-only", action="store_true")
     a.add_argument("--prints", type=Path, help="Native renders for the pre-lyric jump comparison")
+    a.add_argument("--clean-base", type=Path, help="Use pre-lyric images for every chapter")
     args = a.parse_args()
-    publish(args.video.resolve(), args.out.resolve(), jump_only=args.jump_only, prints=args.prints)
+    publish(
+        args.video.resolve(),
+        args.out.resolve(),
+        jump_only=args.jump_only,
+        prints=args.prints,
+        clean_base=args.clean_base.resolve() if args.clean_base else None,
+    )

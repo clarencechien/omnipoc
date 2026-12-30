@@ -300,6 +300,11 @@ class Actor(Model):
             r = (24.27 if self.senior else 16.73) + 0.04 * (c.wrist[2] - v)
             target = core + unit(rad) * np.minimum(r, 0.193 * r + 0.807 * dist)[:, None]
             q = mix(q, target, influence)
+        # Optionally keep a continuous, fitted arm under a dynamic sleeve.
+        # Operate after the cuff fit so fingers and wrist keep that original cut.
+        fit_arm = getattr(self, "fit_arm", None)
+        if fit_arm is not None:
+            arm = fit_arm(q, arm, hand, groups)
         mouth = mix(
             self.tint,
             col("f57054"),

@@ -1,0 +1,382 @@
+"""Arm, yoke and set-in sleeve corrections driven by the actual posed humerus.
+
+The arm is cut from the same fitted skin as the wrist. The outer panel and
+interlining run through the existing two-sheet solver at every time step.
+"""
+
+from contextlib import contextmanager
+from unittest.mock import patch
+import numpy as np
+from joints import T, mul, vec, dot, length, unit, smooth, aim, lowpass, angle, around
+from bones import side
+
+# Required to reconstruct the initial jump for before/after validation.
+first_fitting = False
+
+
+def fit_arm(a, q, visible, hand, groups):
+    c = a.block
+    sx = np.sign(q[:, 0])
+    v = q[:, 2]
+    s, e, w = c.shoulder, c.elbow, c.wrist
+    # The cuff fit in Actor is preserved, including each grip, nails and
+    # wrist weights. Retain the original CC0 arm's non-circular cross section.
+    t = np.interp(v, [s[2], e[2], w[2]], [0, 1, 2])
+    fill = (hand > 0.52) & (v > s[2] - 0.018 * (e[2] - s[2]))
+    pos = vec(
+        np.interp(t, [0, 1, 2], [s[0], e[0], w[0]]) * sx,
+        np.interp(t, [0, 1, 2], [s[1], e[1], w[1]]),
+        v,
+    )
+    rad = q - pos
+    b, h, m, r = c.arm
+    size = np.interp(
+        t,
+        [0, 0.18, 0.46, 0.74, 1.0, 1.28, 1.55, 1.77, 2.0],
+        [0.43 * b, 0.86 * b, b, 0.4 * b + 0.6 * h, h, 0.95 * m, 0.89 * m, 0.78 * m + 0.22 * r, r],
+    )
+    radius = length(rad)
+    compressed = np.minimum(1.052 * size, 0.73 * size + 0.27 * radius)
+    blend = fill * smooth(((1.93 if a.suit else 1.08 if not a.host else 0.54) - t) / 0.29)
+    q += (unit(rad) * (compressed - radius)[:, None]) * blend[:, None]
+    # Keep the deltoid high in its socket. Weights from a hanging arm
+    # would drag the inner border down against the lifting sleeve.
+    for sign in (-1, 1):
+        carried = (fill & (sx == sign)) * smooth((0.52 - t) / 0.26)
+        for k in groups:
+            groups[k] = groups[k] * (1.0 - carried)
+        groups["Arm" + side(sign)] += carried
+    return visible | fill
+
+
+def back(a, q, weights):
+    c = a.block
+    x, y, z = (a.xyz(q) / (c.unit * c.shoulder[0])).reshape(-1, 3).T
+    h = z - a.xyz(c.shoulder)[2] / (c.unit * c.shoulder[0])
+    express = smooth((abs(x) - 0.48) / 0.43) * smooth((h + 1.37) / 0.78)
+    inside = smooth((0.16 - h) / 0.57)
+    blade = express * (0.016 + 0.58 * inside + 0.143 * smooth((y + 0.28) / 0.72))
+    # Reserve some body weight under the armpit for the medial pivot.
+    # The front pocket must follow the breast and keep its straight lip.
+    central = (
+        smooth((1.04 - abs(x)) / 0.215) * smooth((-0.032 - y) / 0.244) * smooth((0.11 - h) / 0.38)
+    )
+    blade *= 1.0 - 0.965 * central
+    # Lock the same material field on the shell, socket, insertion piping
+    # and upper back. Points near the neck stay clear of the blade.
+    for s in (-1, 1):
+        k = "Clavicle" + side(s)
+        f = blade * (x * s > 0)
+        restore = 0.863 * central * weights[k]
+        weights["Chest"] += restore
+        weights[k] -= restore
+        lift = f * (weights[k] + weights["Chest"])
+        weights[k] = weights[k] * (1.0 - f)
+        weights["Chest"] = weights["Chest"] * (1.0 - f)
+        weights["Scapula" + side(s)] = lift
+    return weights
+
+
+def band(a, s, q, old):
+    """Slower changeover into the upper arm, especially on the gusset."""
+    r, m = q.shape[:2]
+    u = np.linspace(0.0, 1.0, r)[:, None]
+    v = np.sin(np.linspace(-np.pi, np.pi, m, endpoint=False))[None, :]
+    inner = 0.5 * (1 - v)
+    a0 = (0.281 if a.suit else 0.351) - 0.045 * inner
+    ease = smooth((u - 0.002) / a0).ravel()
+    mix = smooth((a0 + 0.065 - u) / 0.096).ravel()
+    wall, arm = a.torso(q), a.sleeve(q, s)
+    result = {}
+    for k in old.keys() | arm.keys() | wall.keys():
+        result[k] = mix * ((1 - ease) * wall.get(k, 0.0) + ease * arm.get(k, 0.0)) + (
+            1.0 - mix
+        ) * old.get(k, 0.0)
+    return result
+
+
+def frame(t, tag):
+    sh, el, wr = [t.at(k + tag) for k in ("Arm", "Forearm", "Wrist")]
+    axis = unit(el - sh)
+    return sh, el, wr, axis, length(el - sh)
+
+
+def fair(p, raw, hinge):
+    frac = p.rows / (len(p.q) - 1)
+    I = np.eye(len(frac))
+    D = np.diff(I, axis=0) / (np.diff(frac) * 25)[:, None]
+    H = np.diff(D, axis=0)
+    muscle = 3.4 * smooth((hinge + 0.21 - frac) / 0.137) * smooth((frac - hinge + 0.205) / 0.14)
+    weight = muscle + 4.6 * smooth((hinge * 0.73 - frac) / 0.18)
+    weight[[0, -1]] = 0
+    A = np.linalg.inv(I + weight[:, None] * (H.T @ H))
+    return (A @ raw.reshape(len(raw), len(frac), -1)).reshape(raw.shape)
+
+
+def crown(t, p, raw):
+    """Construct the sleeve over a rotated deltoid instead of bending a flat cap.
+
+    A ring partway down the biceps provides the loaded cloth direction.
+    Transport the armhole grain into its plane. Preserve the two sewn
+    boundaries exactly and blend back before the forearm twist.
+    """
+    a = p.associated
+    tag = p.name[-2:]
+    side_sign = 1 if tag == ".L" else -1
+    sh, e, w, axis, span = frame(t, tag)
+    control = t.shoulders[tag]
+    h = span.mean()
+    phi = p.cols * (2 * np.pi / p.q.shape[1]) - np.pi
+    basis = np.array([np.ones_like(phi), np.cos(phi), np.sin(phi)])
+    coeff = np.linalg.pinv(basis).T
+    mean = coeff[0] @ p.grid
+    rest = unit(t.bone("Arm" + tag))
+    u = ((mean - mean[0]) @ rest) / h
+    u = np.maximum.accumulate(u)
+    anchor = np.argmin(abs(u - 0.65))
+    original = fair(p, raw, np.interp(1.0, u, p.rows / (len(p.q) - 1)))
+    blend = smooth((control.angle - 19.0) / 47.0)
+    elbow = smooth((np.degrees(angle(e - sh, w - e)) - 27.0) / 68.0)
+    # A little compression is intentional at the inside elbow. Smooth
+    # the large pinches without ironing away the smaller bias folds.
+    ease = (0.21 + 0.51 * elbow)[:, None, None, None]
+    posed = raw + (original - raw) * ease
+    rim = raw[:, 0]
+    crown = mul(t.R["Chest"], [side_sign, 0.0, 0.0])
+    front = mul(t.R["Chest"], [0, -1.0, 0.0])
+    transit = aim(crown, axis)
+    normal = mul(transit, front)
+    seam = unit(np.einsum("c,fci->fi", coeff[1], posed[:, anchor]))
+    seam = unit(seam - dot(seam, axis)[:, None] * axis)
+    turn = np.arctan2(dot(axis, np.cross(normal, seam)), dot(seam, normal))
+    turn = np.unwrap(turn)
+    turn -= 2 * np.pi * np.round(np.median(turn) / (2 * np.pi))
+    end = 0.78
+    # Material distance from the armscye. Use separate spans so a
+    # three-quarter cuff and a suit do not share an elbow station.
+    v = np.clip(u / end, 0, 1)[None, :, None]
+    t0 = smooth(v)
+    across = mul(
+        around(axis[:, None, :], turn[:, None] * (0.19 + 0.81 * t0[..., 0])), normal[:, None, :]
+    )
+    up = side_sign * np.cross(across, axis[:, None, :])
+    normal3 = (
+        across[:, :, None, :] * np.cos(phi)[None, None, :, None]
+        + up[:, :, None, :] * np.sin(phi)[None, None, :, None]
+    )
+    radius = {
+        "Lead": 0.056,
+        "Junior": 0.052,
+        "Senior": 0.080,
+        "Bob": 0.0445,
+        "Pony": 0.0435,
+        "Host": 0.081,
+    }[a.who]
+    r = radius * (1 + 0.045 * np.sin(v * np.pi) - 0.024 * v)
+    v4 = v[..., None]
+    delta = normal3 * r[..., None]
+    center = sh[:, None, None, :] + axis[:, None, None, :] * (
+        (span * end)[:, None, None, None] * v4
+    )
+    # Connect the seam tangentially. At high reach remove the U-shaped
+    # fold over the crown, with the surplus eased along the underarm.
+    d0 = rim[:, None] - sh[:, None, None, :] - delta[:, :1]
+    direction = unit(crown * 0.57 + axis * 0.59)
+    weight = np.sin(phi)[None, None, :]
+    out = 0.625 + 0.375 * weight
+    arch = 4 * v * (1 - v) ** 2
+    sweep = delta + center + d0 * (1.0 - v4) ** 2
+    lift = unit(up[:, :1, :] + 0.08 * direction[:, None, :])
+    sweep += lift[:, :, None, :] * (arch * out * (0.33 * radius))[..., None]
+    target = sweep - posed
+    fade = smooth((0.845 - u) / 0.38)
+    correction = (target * fade[None, :, None, None]) * blend[:, None, None, None]
+    fitted = posed + correction
+    # Relax the sharp residual of the original cap at sparse-grid
+    # transitions. Keep wrist and ring supports pinned.
+    I = np.eye(len(u))
+    bend = np.diff(I, 2, axis=0)
+    cost = 1.67 * smooth((0.98 - u) / 0.45)
+    cost[[0, -1]] = 0
+    op = np.linalg.inv(I + cost[:, None] * (bend.T @ bend))
+    fitted = (op @ fitted.reshape(t.F, len(u), -1)).reshape(fitted.shape)
+    # Two shallow oblique folds trail from the underarm. Their scale is
+    # set in metres and the grain runs in opposite directions on each side.
+    j = u[None, :, None]
+    v = np.sin(phi)[None, None, :]
+    bias = np.cos(phi)[None, None, :]
+    lag = (control.load - control.drive)[:, None, None]
+    line = j - 0.246 - 0.24 * (v + 0.43) - 0.084 * bias - 0.19 * lag
+    tension = np.exp(-(((line - 0.015) / 0.072) ** 2)) - 0.74 * np.exp(
+        -(((line + 0.081) / 0.072) ** 2)
+    )
+    tension += 0.42 * np.exp(-(((line - 0.153) / 0.078) ** 2))
+    influence = smooth((0.71 - v) / 0.76) * smooth((v + 1.08) / 0.44)
+    envelope = smooth(j / 0.17) * smooth((0.887 - j) / 0.33)
+    shift = tension * envelope * influence * control.load[:, None, None] * radius * 0.077
+    fitted += normal3 * shift[..., None]
+    fitted[:, [0, -1]] = raw[:, [0, -1]]
+    fitted[:, :, -1] = fitted[:, :, 0]
+    return fitted
+
+
+def finish(a, panels, outer, inner):
+    from deform import skin
+
+    for p in panels:
+        if not p.sleeve:
+            continue
+        raw = skin(a.take, p.grid, p.groups)
+        fitted = crown(a.take, p, raw)
+        # Only damp common-mode point chatter. Keep slip and thickness.
+        off = outer[:, p.assign] - (fitted - raw)
+        shift = lowpass(off, 2) - off
+        shift *= np.minimum(1.0, 0.00165 / np.maximum(length(shift), 1e-9))[..., None]
+        shift[:, [0, -1]] = 0
+        outer[:, p.assign] += shift
+        inner[:, p.assign] += shift
+
+
+def flexion(a):
+    """Let the biceps and forearm compress each other in deep elbow flexion.
+
+    At full flexion the inner wall has room for two fabric layers on each
+    limb. Redistribute flesh away from that fold, retaining the olecranon
+    and the broad side of the arm. Leave the wrist and grip alone.
+    """
+    from performer import keys
+
+    t = a.take
+    for s in (-1, 1):
+        tag = side(s)
+        arm = "Arm" + tag
+        fore = "Forearm" + tag
+        sh, e, w, axis, span = frame(t, tag)
+        low = unit(w - e)
+        bend = np.degrees(angle(axis, low))
+        if bend.max() < 78:
+            continue
+        obj = a.surfaces[arm]
+        base = np.empty((len(obj.data.vertices), 3), "f")
+        obj.data.vertices.foreach_get("co", base.ravel())
+        center = t.rest[arm][1]
+        ray1 = -unit(t.bone(arm))
+        ray2 = unit(t.bone(fore))
+        height = (base - center) @ ray2
+        eff = np.clip((height + 0.025) / 0.05, 0, 1)
+        f = np.argmax(bend)
+        up = axis[f]
+        down = low[f]
+        across1 = T(t.R[arm][f]) @ unit(down - up * (down @ up))
+        across2 = T(t.R[fore][f]) @ unit(-up + down * (down @ up))
+        if not obj.data.shape_keys:
+            obj.shape_key_add(name="Basis", from_mix=False)
+        for start, end in [(76, 104), (104, 121), (121, 134), (134, 153)]:
+            if bend.max() <= start:
+                continue
+            # Clearance from the bisector of the inside angle. A gentle
+            # lateral falloff keeps the two masses from meeting edge-on.
+            disp = np.zeros_like(base)
+            for axis, normal, limb in ((ray1, across1, 1.0 - eff), (ray2, across2, eff)):
+                d = (base - center) @ axis
+                h = (base - center) @ normal
+                gap = (0.025 if a.suit else 0.011) * (1.35 if a.senior or a.host else 1.0)
+                limit = np.maximum(d, 0.011) * np.tan(np.radians((180 - end - 3) * 0.5)) - gap
+                payload = smooth((0.198 - d) / 0.048) * smooth((d + 0.006) / 0.037)
+                target = np.maximum(0.001 if a.suit else 0.009, limit)
+                diff = np.maximum(0, h - target)
+                disp -= (limb * payload * diff)[:, None] * normal
+            key = obj.shape_key_add(name=f"Elbow load {end}", from_mix=False)
+            key.data.foreach_set("co", (base + disp).astype("f").ravel())
+            keys(
+                obj.data.shape_keys,
+                "value",
+                smooth((bend - start) / (end - start)),
+                "Elbow load",
+                key,
+            )
+            key.relative_key = obj.data.shape_keys.key_blocks[-2]
+
+
+def relax(a):
+    # The airborne performance has a more open elbow. Its seam was fitted
+    # over the two shells and relaxed after contact, before subdivision.
+    cheer = a.take.shot == "21" and first_fitting
+    if not cheer:
+        flexion(a)
+    from blocks import panels
+
+    # Replace the coarse loose thread with the shaped seam on the shell.
+    for ob in a.rig.children:
+        if ob.name.startswith("Sleeve seam."):
+            ob.hide_render = True
+    for p in panels(a):
+        if not p.sleeve:
+            continue
+        n, m = p.q.shape[:2]
+        band = smooth(np.linspace(0, 1, n) / 0.085) * smooth((0.88 - np.linspace(0, 1, n)) / 0.31)
+        # Low-pass only the long ridges running across the deltoid.
+        for ob in a.rig.children:
+            if ob != p.ob and ob.name != "Lining | " + p.ob.name:
+                continue
+            area = ob.vertex_groups.new(name="Set-in | tension")
+            for i, v in enumerate(band):
+                if v > 0:
+                    area.add(list(range(i * m, i * m + m)), float(v), "REPLACE")
+
+            mod = ob.modifiers.new("Ease the crown", "CORRECTIVE_SMOOTH")
+            mod.use_only_smooth = True
+            mod.iterations = 14 if a.suit else 11
+            mod.factor = 0.76
+            mod.vertex_group = area.name
+            index = next(
+                (
+                    i
+                    for i, q in enumerate(ob.modifiers)
+                    if (not cheer and q.name.startswith("Contact | "))
+                    or q.type in ("SUBSURF", "SOLIDIFY")
+                ),
+                len(ob.modifiers) - 1,
+            )
+            ob.modifiers.move(len(ob.modifiers) - 1, index)
+
+
+@contextmanager
+def pattern():
+    import actor, armscye
+    import sweep_motion as motion
+    import tailor
+
+    old_face = tailor.facing
+
+    def facing(a, name, q, *args, **kwargs):
+        if name.startswith(("Barrel cuff", "Shirt sleeve lining")):
+            # Fit the shirt barrel at the wrist. Keep the facing, cuff
+            # seam, inside return, and their weights in the same cut.
+            if name.startswith("Barrel cuff"):
+                f = 1.0 if a.senior and name.endswith(".L") else 0.91 if a.senior else 0.856
+                center = q.mean(axis=1, keepdims=True)
+                q[..., :2] = center[..., :2] + (q[..., :2] - center[..., :2]) * f
+        return old_face(a, name, q, *args, **kwargs)
+
+    old_bones = actor.bones
+    old_torso = actor.Actor.torso
+    old_prepare = armscye.prepare
+
+    def bones(who, add):
+        old_bones(who, add)
+        for s in (-1, 1):
+            add(*motion.helper(who, s))
+
+    def torso(a, q, allow_shoulder=True):
+        weights = old_torso(a, q, allow_shoulder)
+        return back(a, q, weights) if allow_shoulder else weights
+
+    def prepare(a, s, q):
+        design, w = old_prepare(a, s, q)
+        return design, band(a, s, design, w)
+
+    with patch.object(tailor, "facing", facing), patch.object(actor, "bones", bones), patch.object(
+        actor.Actor, "fit_arm", fit_arm, create=True
+    ), patch.object(actor.Actor, "torso", torso), patch.object(armscye, "prepare", prepare):
+        yield

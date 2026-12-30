@@ -1,0 +1,343 @@
+"""One headless CPU Cycles stage, resumable short GOPs, full native frames.
+
+blender -b --factory-startup -t 4 --python-exit-code 1 -P sweep_render.py -- WORK OUT 21
+"""
+
+import argparse, contextlib, json, os, resource, shutil, subprocess, sys, tempfile, time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sweep_stage
+import spool
+from score import LENGTH, BOUNDS, CASTING
+
+
+def span(shot, lo, hi):
+    if shot not in LENGTH or not (1 <= lo <= hi <= LENGTH[shot]):
+        raise ValueError((shot, lo, hi))
+    return f"{shot}-{lo:03}-{hi:03}"
+
+
+def confirm(dest, shot, lo, hi, spp):
+    info = json.loads(dest.with_suffix(".json").read_text())
+    if (info["id"], info["shot"], info["lo"], info["hi"], info["spp"], info["device"]) != (
+        span(shot, lo, hi),
+        shot,
+        lo,
+        hi,
+        spp,
+        "cpu",
+    ):
+        raise ValueError(f"Wrong source {dest}")
+    if info.get("engine") != "CYCLES" or any(r.get("height", 720) != 720 for r in info["frames"]):
+        raise ValueError(f"Not a CPU Cycles 720p take {dest}")
+    if dest.stat().st_size != info["bytes"] or spool.digest(dest) != info["sha256"]:
+        raise ValueError(dest)
+    spool.validate_rows(info["frames"], shot, lo, hi, spp, "cpu")
+    spool.video_check(dest, hi - lo + 1)
+    return info
+
+
+def resumed(info, args):
+    """Refuse to append another exposure profile to a partial take."""
+    for row in info["frames"]:
+        if row["threshold"] != args.threshold:
+            raise ValueError("Adaptive threshold changed")
+        cfg = row.get("config")
+        if cfg is None:
+            if (
+                args.shot != "21"
+                or not args.first_fitting
+                or args.minimum != 4
+                or args.bounces is not None
+                or args.subdivision is not None
+            ):
+                raise ValueError("Use --first-fitting to resume the initial jump")
+            continue
+        if (
+            cfg["minimum"] != min(args.minimum, args.samples)
+            or cfg["first_fitting"] != args.first_fitting
+            or cfg["subdivision"] != args.subdivision
+            or cfg.get("limit") != args.bounces
+        ):
+            raise ValueError("Changed render settings")
+
+
+def save(folder, tmp, shot, lo, hi, spp, rows):
+    """Encode in scratch, check every decoded image, then publish to disk."""
+    name = span(shot, lo, hi)
+    dest = folder / f"{name}.mp4"
+    if dest.exists() or dest.with_suffix(".json").exists():
+        raise FileExistsError(dest)
+    preview = tmp / dest.name
+    cmd = spool.FF + [
+        "-n",
+        "-framerate",
+        "25",
+        "-start_number",
+        str(lo),
+        "-i",
+        str(tmp / "%04d.png"),
+        "-frames:v",
+        str(hi - lo + 1),
+        "-an",
+        "-vf",
+        "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1",
+        "-c:v",
+        "libx264",
+        "-threads",
+        "4",
+        "-preset",
+        "medium",
+        "-crf",
+        "14" if shot == "21" else "16.4",
+        "-g",
+        "48",
+        "-level:v",
+        "3.1",
+        "-color_range",
+        "tv",
+        "-colorspace",
+        "bt709",
+        "-color_trc",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-maxrate",
+        "8900k",
+        "-bufsize",
+        "5200k",
+        "-video_track_timescale",
+        "12800",
+        "-movflags",
+        "+faststart",
+        str(preview),
+    ]
+    subprocess.run(cmd, check=True)
+    data = dict(
+        id=name,
+        shot=shot,
+        lo=lo,
+        hi=hi,
+        spp=spp,
+        device="cpu",
+        engine="CYCLES",
+        frames=rows,
+        bytes=preview.stat().st_size,
+        sha256=spool.digest(preview),
+    )
+    preview.with_suffix(".json").write_text(json.dumps(data) + "\n")
+    confirm(preview, shot, lo, hi, spp)
+    for p in (preview, preview.with_suffix(".json")):
+        with p.open("rb") as f, (folder / p.name).open("xb") as d:
+            shutil.copyfileobj(f, d)
+    print("SWEEP saved", name, data["sha256"], flush=True)
+
+
+@contextlib.contextmanager
+def quiet():
+    # Cycles lists every object on every frame. Preserve errors on stderr.
+    sys.stdout.flush()
+    saved = os.dup(1)
+    try:
+        with open(os.devnull, "w") as f:
+            os.dup2(f.fileno(), 1)
+            yield
+            sys.stdout.flush()
+    finally:
+        os.dup2(saved, 1)
+        os.close(saved)
+
+
+def plans(shot, first, last, size):
+    if not (1 <= first <= last <= LENGTH[shot]) or size < 1:
+        raise ValueError("Invalid frame range")
+    n = (last - first + size) // size
+    return [
+        (first + (last - first + 1) * i // n, first - 1 + (last - first + 1) * (i + 1) // n)
+        for i in range(n)
+    ]
+
+
+def retakes(shot, ticks, size):
+    """Break sparse native pickups into strictly ordered, complete runs."""
+    if size < 1:
+        raise ValueError("Invalid batch size")
+    if not ticks or len(set(ticks)) != len(ticks):
+        raise ValueError("Missing or repeated pickup")
+    ranges = []
+    for i in sorted(ticks):
+        span(shot, i, i)
+        if ranges and i == ranges[-1][1] + 1 and i - ranges[-1][0] < size:
+            ranges[-1] = (ranges[-1][0], i)
+        else:
+            ranges.append((i, i))
+    return ranges
+
+
+def build(work, shot):
+    if shot in CASTING:
+        return sweep_stage.legacy(work, shot)
+    import shoot
+
+    sweep_stage.install(shot, work)
+    return shoot.make(shot, work, False)
+
+
+def run(args):
+    import bpy
+    from studio import shoot
+
+    shot = args.shot
+    if args.samples < 1 or args.minimum < 1 or not 0 <= args.threshold <= 1:
+        raise ValueError("Invalid path sampling settings")
+    if args.only and (args.first != 1 or args.last is not None):
+        raise ValueError("Pick either an interval or individual pickups")
+    folder = args.output / "pickups" if args.only else args.output
+    folder.mkdir(exist_ok=True, parents=True)
+    needed = []
+    groups = (
+        retakes(shot, args.only, args.size)
+        if args.only
+        else plans(shot, args.first, args.last or LENGTH[shot], args.size)
+    )
+    for lo, hi in groups:
+        dest = folder / (span(shot, lo, hi) + ".mp4")
+        if dest.exists():
+            resumed(confirm(dest, shot, lo, hi, args.samples), args)
+        else:
+            needed.append((lo, hi))
+    if not needed:
+        return
+    t0 = time.monotonic()
+    if args.first_fitting and shot != "21":
+        raise ValueError("Only 21 has a first fitting")
+    sweep_stage.sleeve.first_fitting = args.first_fitting
+    if args.compact:
+        from sequence import compact_pages
+
+        compact_pages(14)
+    stage = build(args.work, shot)
+    from sweep_probe import (
+        desks,
+        frame_contacts,
+        costume_rays,
+        lens_contacts,
+        hem_objects,
+        hem_contacts,
+    )
+
+    rays = costume_rays(stage, args.subdivision)
+    feet = hem_objects(stage, shot)
+    stations = desks(stage, args.subdivision)
+    s = stage.s
+    s.cycles.device = "CPU"
+    s.cycles.samples = args.samples
+    s.cycles.use_adaptive_sampling = args.threshold > 0
+    s.cycles.adaptive_threshold = args.threshold
+    s.cycles.adaptive_min_samples = min(args.samples, args.minimum)
+    if args.bounces:
+        s.cycles.max_bounces = min(s.cycles.max_bounces, args.bounces)
+        s.cycles.glossy_bounces = min(2, s.cycles.glossy_bounces)
+        s.cycles.diffuse_bounces = min(2, s.cycles.diffuse_bounces)
+    if args.subdivision:
+        s.render.use_simplify = True
+        s.render.simplify_subdivision_render = args.subdivision
+    s.render.image_settings.compression = 7
+    if s.render.engine != "CYCLES" or s.render.resolution_percentage != 100:
+        raise ValueError("Expected native Cycles")
+    config = dict(
+        minimum=s.cycles.adaptive_min_samples,
+        bounces=s.cycles.max_bounces,
+        diffuse=s.cycles.diffuse_bounces,
+        glossy=s.cycles.glossy_bounces,
+        limit=args.bounces,
+        subdivision=args.subdivision,
+        first_fitting=args.first_fitting,
+    )
+    print("SWEEP setup", config, flush=True)
+    print(
+        "SWEEP ready",
+        shot,
+        len(s.objects),
+        round(time.monotonic() - t0, 2),
+        s.cycles.device,
+        flush=True,
+    )
+    try:
+        for lo, hi in needed:
+            rows = []
+            with tempfile.TemporaryDirectory(prefix="sweep-") as d:
+                tmp = Path(d)
+                for i in range(lo, hi + 1):
+                    start = time.monotonic()
+                    stage.goto(i, (i - 1) / (LENGTH[shot] - 1))
+                    bpy.context.view_layer.update()
+                    checks = frame_contacts(stations, i)
+                    visibility = lens_contacts(rays, s, i)
+                    hems = hem_contacts(feet, i)
+                    pose = time.monotonic() - start
+                    dest = tmp / f"{i:04d}.png"
+                    with quiet():
+                        shoot(s, dest, 1280, 720)
+                    row = dict(
+                        shot=shot,
+                        index=i,
+                        master=BOUNDS[shot][0] + i,
+                        width=1280,
+                        height=720,
+                        spp=args.samples,
+                        threshold=args.threshold,
+                        draft=False,
+                        device="cpu",
+                        config=config,
+                        clearances=checks,
+                        sleeve_rays=visibility,
+                        hems=hems,
+                        seconds=round(time.monotonic() - start, 3),
+                        pose=round(pose, 3),
+                        bytes=dest.stat().st_size,
+                        sha256=spool.digest(dest),
+                    )
+                    rows.append(row)
+                    if i in args.stills:
+                        proof = folder / f"{shot}-{i:03}.png"
+                        if proof.exists() and spool.digest(proof) != row["sha256"]:
+                            raise ValueError(f"Different stored proof {proof}")
+                        if not proof.exists():
+                            with dest.open("rb") as f, proof.open("xb") as out:
+                                shutil.copyfileobj(f, out)
+                    print(
+                        "SWEEP frame",
+                        shot,
+                        i,
+                        row["seconds"],
+                        row["pose"],
+                        round(time.monotonic() - t0, 1),
+                        resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024,
+                        flush=True,
+                    )
+                save(folder, tmp, shot, lo, hi, args.samples, rows)
+    finally:
+        stage.close()
+    print("SWEEP done", shot, round(time.monotonic() - t0, 1), flush=True)
+
+
+if __name__ == "__main__":
+    a = argparse.ArgumentParser()
+    a.add_argument("work", type=Path)
+    a.add_argument("output", type=Path)
+    a.add_argument("shot")
+    a.add_argument("--only", type=int, nargs="+")
+    a.add_argument("--first", type=int, default=1)
+    a.add_argument("--last", type=int)
+    a.add_argument("--size", type=int, default=30)
+    a.add_argument("--samples", type=int, default=9)
+    a.add_argument("--minimum", type=int, default=4)
+    a.add_argument("--compact", action="store_true")
+    a.add_argument("--first-fitting", action="store_true", help="Match the first 21 elbow pattern")
+    a.add_argument("--bounces", type=int, choices=(3, 4, 5))
+    a.add_argument("--subdivision", type=int, choices=(1, 2))
+    a.add_argument("--threshold", type=float, default=0.107)
+    a.add_argument("--stills", type=int, nargs="*", default=[])
+    run(a.parse_args(sys.argv[sys.argv.index("--") + 1 :]))

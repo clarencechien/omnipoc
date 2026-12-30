@@ -1,0 +1,270 @@
+"""Side-by-side 25 fps review. Every pair shares the same master tick.
+
+No frame interpolation or correction happens here. The crops magnify genuine
+renders for the review reel only. The music video keeps the full frame.
+"""
+
+import argparse
+import json
+from pathlib import Path
+import shutil
+import tempfile
+from cut_motion import BOUNDS, LENGTH, FPS, COLOUR, digest, note, run, video_check, frame_hashes
+from sweep_edit import BASE, SOURCE
+
+# Shot, in and out inclusive, crop centre, unit (6:5), title, where to look.
+CAST = [
+    ("21", 27, 78, 628, 300, 65, "男主角", "起跳時右臂抬起，左手張開"),
+    ("21", 25, 76, 408, 322, 64, "後輩", "看淺色外套從鎖骨延伸到手肘的弧線"),
+    ("21", 33, 84, 880, 390, 78, "前輩", "留意左肩跟著酒杯抬高，右手慢一步放開"),
+    ("21", 27, 78, 298, 470, 74, "短髮女生", "看粉色袖口、前臂和托杯的手"),
+    ("21", 27, 78, 1046, 470, 74, "馬尾女生", "看黃衫的袖根和手肘如何轉向桌心"),
+    ("21", 3, 54, 188, 337, 59, "店長", "留意寬袖內的兩隻手臂"),
+]
+BEFORE = [
+    ("02", 102, 146, 622, 374, 137, "掀暖簾", "看右肩帶起上臂，手肘在門口彎曲"),
+    ("03", 19, 71, 367, 397, 119, "入座前招手", "看短髮女生抬手，後輩在她身後回應"),
+    ("06", 13, 60, 626, 350, 135, "抱著文件走", "重心左右交替，手臂跟著文件一起晃動"),
+    ("07", 31, 75, 662, 362, 134, "交出任務卡", "看手臂往前伸時的袖山和肘彎"),
+    ("08", 35, 83, 389, 357, 132, "櫃檯前", "看店長袖口與手掌離桌的高度"),
+    ("09", 14, 60, 566, 335, 125, "舉起團扇", "看袖根和腋下的輪廓"),
+    ("10", 62, 111, 1018, 423, 102, "靠近桌邊", "看前輩的外套下襬和桌面的交界"),
+    ("11", 33, 73, 644, 364, 139, "伸手碰杯", "看兩側靠桌的角度和手腕"),
+    ("12", 76, 117, 645, 367, 140, "伸手指向上方", "看右肩和手肘依序抬高"),
+    ("13", 58, 105, 654, 360, 140, "喝一口", "彎肘舉杯時，袖管仍要包住手臂"),
+    ("15", 57, 104, 641, 361, 141, "健檢報告", "看兩人轉身和伸手的動作"),
+    ("16", 14, 59, 745, 321, 128, "抓吊環", "看肩膀往上旋轉，袖根跟著伸長"),
+    ("17", 73, 117, 760, 360, 142, "摘下識別證", "轉身的重量從支撐腿轉到跨出的腳"),
+    ("18", 10, 48, 605, 360, 142, "從窗邊走過", "看後輩走過鏡頭時的重心起伏"),
+    ("19", 29, 73, 563, 360, 144, "會議室招手", "看兩位女生的上臂和淺色上衣的接縫"),
+    ("20", 73, 116, 645, 346, 99, "轉身歡呼", "主角的左右手先後發力，舉過頭再落下"),
+    ("20", 83, 120, 319, 400, 83, "左側擊掌", "短髮女生和後輩對掌時，留意袖根和肘部"),
+    ("20", 83, 120, 954, 403, 86, "右側擊掌", "馬尾女生和前輩兩手在最高點相遇"),
+]
+AFTER = [
+    ("22", 8, 58, 509, 371, 138, "趕車", "看落地、屈膝、蹬地與騰空"),
+    ("24", 22, 75, 677, 355, 141, "鏡前整理", "白色長袖抬起時，手臂和袖口一起轉動"),
+    ("28a", 49, 94, 644, 352, 139, "舉杯", "保留酒杯的接觸點，身體從腰部前傾"),
+    ("29a", 89, 138, 488, 377, 141, "結帳", "留意店長與客人抬手的高度"),
+    ("30b", 10, 62, 632, 365, 138, "雪夜散步", "看鞋底支撐和重心的交換"),
+]
+
+
+def clock(frame):
+    seconds, ix = divmod(frame, FPS)
+    return f"{seconds//60:02d}:{seconds%60:02d}.{ix*4:02d}"
+
+
+def labels(path, k, stamp, title, hint):
+    # Libass resolves the TC typeface within the CJK font collection.
+    styles = [
+        ("Title", 36, "FAFCFF", -1, 7),
+        ("Right", 25, "B6CEE4", 0, 9),
+        ("Before", 24, "CCDBE9", -1, 7),
+        ("After", 24, "69CAFF", -1, 7),
+        ("Info", 29, "ECF3FA", 0, 7),
+    ]
+    text = [
+        "[Script Info]",
+        "ScriptType: v4.00+",
+        "PlayResX: 1280",
+        "PlayResY: 720",
+        "ScaledBorderAndShadow: yes",
+        "YCbCr Matrix: TV.709",
+        "",
+        "[V4+ Styles]",
+        "Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,"
+        "Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,"
+        "Alignment,MarginL,MarginR,MarginV,Encoding",
+    ]
+    for key, size, tint, weight, align in styles:
+        text.append(
+            f"Style: {key},Noto Sans CJK TC,{size},&H00{tint},&H00FFFFFF,&H00000000,"
+            f"&H00000000,{weight},0,0,0,100,100,0,0,1,0,0,{align},0,0,0,1"
+        )
+    text += [
+        "",
+        "[Events]",
+        "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text",
+    ]
+    for face, x, y, line in [
+        ("Title", 32, 12, title),
+        ("Right", 1248, 23, f"第 {k} 鏡     {stamp}"),
+        ("Before", 32, 66, "前一版"),
+        ("After", 648, 66, "修正版"),
+        ("Info", 32, 639, hint),
+    ]:
+        text.append(f"Dialogue: 0,0:00:00.00,0:01:00.00,{face},,0,0,0,,{{\\pos({x},{y})}}{line}")
+    path.write_text("\n".join(text) + "\n", encoding="utf-8")
+
+
+def crop(x, y, size):
+    w, h = 6 * size, 5 * size
+    if w > 1280 or h > 720:
+        raise ValueError("Frame too small")
+    l, t = (max(0, min(m - d, int(v - 0.5 * d))) for m, d, v in [(1280, w, x), (720, h, y)])
+    return [w, h, l, t]
+
+
+def card(wd, reference, new, row, offset, dest, *, still=False):
+    k, start, last, x, y, size, title, hint = row
+    if not 1 <= start <= last <= LENGTH[k]:
+        raise ValueError(row)
+    if still:
+        start = last = (start + last) // 2
+    n = last - start + 1
+    source = BOUNDS[k][0] + start - 1
+    labels(wd / "card.ass", k, clock(source), title, hint)
+    dims = crop(x, y, size)
+    c = ":".join(map(str, dims))
+    filters = []
+    for j in (0, 1):
+        filters.append(
+            f"[{j}:v]trim=end_frame={n},setpts=PTS-STARTPTS,crop={c}:exact=1,"
+            f"scale=600:500:flags=lanczos,setsar=1[v{j}]"
+        )
+    filters.extend(
+        [
+            "[v0]pad=616:500:0:0:color=0x181921[left]",
+            "[left][v1]hstack=inputs=2:shortest=1,pad=1280:720:32:112:color=0x181921,"
+            "drawbox=32:104:600:3:color=0x857E79:t=fill,"
+            "drawbox=648:104:600:3:color=0xFFBE63:t=fill,ass=card.ass[out]",
+        ]
+    )
+    cmd = [
+        "-ss",
+        f"{source/FPS:.3f}",
+        "-i",
+        str(reference),
+        "-ss",
+        f"{(source-offset)/FPS:.3f}",
+        "-i",
+        str(new),
+        "-filter_complex_threads",
+        "1",
+        "-filter_complex",
+        ";".join(filters),
+        "-map",
+        "[out]",
+        "-frames:v",
+        str(n),
+        "-an",
+    ]
+    if still:
+        cmd += ["-q:v", "2", "-threads", "1"]
+    else:
+        cmd += [
+            "-c:v",
+            "libx264",
+            "-threads",
+            "3",
+            "-crf",
+            "17",
+            "-preset",
+            "fast",
+            "-pix_fmt",
+            "yuv420p",
+            "-level:v",
+            "3.1",
+            "-g",
+            "48",
+            "-video_track_timescale",
+            "12800",
+            *COLOUR,
+        ]
+    run(cmd + [str(dest)], cwd=wd)
+    if not still:
+        video_check(dest, n)
+    return dict(shot=k, who=title, first=start, last=last, source=source, count=n, crop=dims)
+
+
+def publish(new, output, *, jump_only=False):
+    meta = json.loads(new.with_suffix(".json").read_bytes())
+    if digest(new) != meta["sha256"] or digest(BASE) != SOURCE:
+        raise ValueError("Recheck sources")
+    keys = set(meta["retakes"])
+    if "21" not in keys:
+        raise ValueError("Need the jump")
+    if jump_only and (meta.get("takes") != ["21"] or len(keys) != 1):
+        raise ValueError("Expected jump excerpt")
+    offset = BOUNDS["21"][0] if jump_only else 0
+    rows = CAST if jump_only else [r for r in BEFORE + CAST + AFTER if r[0] in keys]
+    output.mkdir(exist_ok=True, parents=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        wd = Path(tmp)
+        parts = []
+        cards = []
+        for i, row in enumerate(rows):
+            path = wd / f"part-{i:02d}.mp4"
+            cards.append(card(wd, BASE, new, row, offset, path))
+            parts.append(f'file {path.name}\nduration {cards[-1]["count"]/FPS:.4f}\n')
+            if row[0] == "21":
+                card(wd, BASE, new, row, offset, wd / f"cast-{CAST.index(row)}.jpg", still=True)
+        (wd / "parts.txt").write_text("".join(parts))
+        reel = wd / ("kanpai-sweep-cast.mp4" if jump_only else "kanpai-sweep-compare.mp4")
+        run(
+            [
+                "-f",
+                "concat",
+                "-i",
+                "parts.txt",
+                "-c:v",
+                "copy",
+                "-map",
+                "0:v",
+                "-video_track_timescale",
+                "12800",
+                "-movflags",
+                "+faststart",
+                str(reel),
+            ],
+            cwd=wd,
+        )
+        n = sum(r["count"] for r in cards)
+        video_check(reel, n)
+        want = sum([frame_hashes(p) for p in sorted(wd.glob("part-*.mp4"))], [])
+        if frame_hashes(reel) != want:
+            raise ValueError("Unexpected frame at a join")
+        note(
+            reel,
+            frames=n,
+            dimensions=[1280, 720],
+            fps=FPS,
+            audio=False,
+            cards=cards,
+            sources=[SOURCE, meta["sha256"]],
+        )
+        paths = [reel, reel.with_suffix(".json")]
+        if jump_only:
+            photo = wd / "kanpai-sweep-cast.jpg"
+            run(
+                [
+                    "-i",
+                    "cast-%d.jpg",
+                    "-filter_threads",
+                    "1",
+                    "-vf",
+                    "scale=1024:576:flags=area,tile=2x3:padding=3:color=0x45434A",
+                    "-frames:v",
+                    "1",
+                    "-threads",
+                    "1",
+                    "-q:v",
+                    "2",
+                    str(photo),
+                ],
+                cwd=wd,
+            )
+            paths.append(photo)
+        for path in paths:
+            with path.open("rb") as src, (output / path.name).open("xb") as dest:
+                shutil.copyfileobj(src, dest)
+
+
+if __name__ == "__main__":
+    a = argparse.ArgumentParser(description=__doc__)
+    a.add_argument("video", type=Path)
+    a.add_argument("out", type=Path)
+    a.add_argument("--jump-only", action="store_true")
+    args = a.parse_args()
+    publish(args.video.resolve(), args.out.resolve(), jump_only=args.jump_only)

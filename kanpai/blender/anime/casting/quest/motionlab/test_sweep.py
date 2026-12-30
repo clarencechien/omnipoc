@@ -1,0 +1,294 @@
+"""Contracts for episode-wide retakes and the non-flat foot solve.
+
+Pure Python, no Cycles dependency. KANPAI_SWEEP may point at the local
+work directory to include the actual subframe performances and shoes.
+"""
+
+import os
+from pathlib import Path
+from types import SimpleNamespace
+import unittest
+import numpy as np
+
+import sweep_audit as audit
+import sweep_gait as gait
+import sweep_motion as motion
+import sweep_render as render
+import sweep_stage as stage
+import sweep_table as table
+from joints import mul, length, xr
+from score import LENGTH
+from blocking import Take
+
+ROOT = os.getenv("KANPAI_SWEEP")
+
+
+class Frames(unittest.TestCase):
+    def test_partition(self):
+        for k, count in LENGTH.items():
+            for size in (1, 21, 24, 30, 320):
+                parts = render.plans(k, 1, count, size)
+                self.assertTrue(all(0 < hi - lo + 1 <= size for lo, hi in parts))
+                self.assertEqual(
+                    [i for a, b in parts for i in range(a, b + 1)], list(range(1, count + 1))
+                )
+        self.assertEqual(render.plans("21", 23, 225, 24)[0][0], 23)
+
+    def test_pickups_are_native_whole_frames(self):
+        self.assertEqual(
+            render.retakes("21", [46, 42, 47, 48, 70], 2), [(42, 42), (46, 47), (48, 48), (70, 70)]
+        )
+        for bad in ((0,), (226,), (45, 45), ()):
+            with self.assertRaises(ValueError):
+                render.retakes("21", bad, 24)
+
+    def test_projection_maps_and_mesh_reports(self):
+        from sweep_edit import table_summary, lens_summary
+
+        risk = [".R", 2, [[105, 291], [108, 293]]]
+        rows = [
+            dict(index=6, clearances={"Lead": {}}, sleeve_rays={"Lead": [risk]}, hems={"Lead": []}),
+            dict(
+                index=7,
+                clearances={"Lead": {"mm": 7.3, "nearest": "Coat"}},
+                sleeve_rays={"Lead": []},
+                hems={"Lead": [[".L", "outer", 8]]},
+            ),
+            dict(index=8, clearances={"Lead": {"mm": 3.1, "nearest": "Shirt"}}),
+        ]
+        self.assertEqual(
+            table_summary(rows)["Lead"], dict(checked=3, touch=[], mm=3.1, nearest="Shirt", frame=8)
+        )
+        self.assertEqual(lens_summary(rows)["Lead"], dict(checked=2, review=[[6, [risk]]]))
+        self.assertEqual(
+            lens_summary(rows, "hems")["Lead"], dict(checked=2, review=[[7, [[".L", "outer", 8]]]])
+        )
+
+    def test_fittings(self):
+        from sweep_edit import settings
+
+        row = dict(shot="21", spp=8, threshold=0.107)
+        self.assertTrue(settings(row)["first_fitting"])
+        with self.assertRaises(ValueError):
+            settings(dict(row, shot="11"))
+        row["config"] = dict(first_fitting=False)
+        self.assertFalse(settings(row)["first_fitting"])
+
+    def test_which_shoes(self):
+        self.assertEqual(stage.walkers("18"), ("Junior",))
+        self.assertEqual(stage.walkers("17"), ("Lead",))
+        self.assertEqual(stage.walkers("30b"), ("Lead",))
+        self.assertEqual(stage.walkers("21"), ())
+
+    def test_coverage(self):
+        covered = set(audit.SHOTS) | audit.PRIOR | audit.EXTERIORS
+        self.assertEqual(set(LENGTH), covered)
+        self.assertFalse(set(audit.SHOTS) & audit.PRIOR)
+        self.assertIn("21", audit.SHOTS)
+        self.assertIn("20", audit.SHOTS)
+        self.assertEqual(audit.PRIOR, {"23", "28d", "30a"})
+        self.assertEqual(len(table.PUB), 12)
+        self.assertFalse(table.PUB & table.BARS.keys())
+
+    def test_changed_settings_cannot_resume(self):
+        args = SimpleNamespace(
+            shot="21",
+            first_fitting=True,
+            minimum=4,
+            samples=8,
+            threshold=0.107,
+            bounces=None,
+            subdivision=None,
+        )
+        rows = {"frames": [{"threshold": 0.107}]}
+        render.resumed(rows, args)
+        args.first_fitting = False
+        with self.assertRaises(ValueError):
+            render.resumed(rows, args)
+        rows["frames"][0]["config"] = dict(
+            minimum=4, first_fitting=False, subdivision=None, limit=None
+        )
+        render.resumed(rows, args)
+        args.bounces = 4
+        with self.assertRaises(ValueError):
+            render.resumed(rows, args)
+
+    def test_lift_rail_holds_insert(self):
+        def original(i, u, hero):
+            return 1, (1.0, 2.0, 3.0), hero, 50.0, 5.2, hero
+
+        cam = stage.lift_rail(original)
+        for i in range(98, 143):
+            self.assertEqual(cam(i, 0, "pose"), original(i, 0, "pose"))
+        self.assertGreater(cam(58, 0.2, "pose")[1][2], 3.6)
+        self.assertGreater(cam(170, 0.8, "pose")[1][2], 3.4)
+
+
+class Soles(unittest.TestCase):
+    def test_station_and_doorway(self):
+        r = np.eye(3)[None]
+        a = np.zeros((1, 3))
+        p = np.array([[0.0, 0.0, -0.033], [0.04, 0.077, -0.028]])
+        with self.subTest("platform edge"):
+            t = SimpleNamespace(shot="22")
+            np.testing.assert_allclose(gait.floor(t, a, r, p), [0.0337])
+            np.testing.assert_allclose(gait.pivots(t, a, r, p), p[1:])
+        with self.subTest("curb"):
+            t = SimpleNamespace(shot="02")
+            a[:, 0] = 2.1
+            np.testing.assert_allclose(gait.floor(t, a, r, p), [0.1335])
+            np.testing.assert_allclose(gait.pivots(t, a, r, p), p[1:])
+
+    def test_contact_is_at_the_real_height(self):
+        t = SimpleNamespace(shot="22")
+        p = np.array([[0, 0, -0.03], [0.005, 0.075, -0.028]])
+        r = xr(np.deg2rad(np.linspace(-1.0, 1.0, 12)))
+        a = np.column_stack((np.linspace(0.0, 0.03, 12), np.zeros((12, 2))))
+        lock = np.array([True] * 5 + [False] * 3 + [True] * 4)
+        v = gait.align_set(t, a, r, p, lock)
+        q = gait.pivots(t, v, r, p)[:-1]
+        displacement = np.diff(v, axis=0) + mul(np.diff(r, axis=0), q)
+        np.testing.assert_allclose(displacement[lock[1:] & lock[:-1], :2], 0, atol=1e-12)
+        self.assertGreater(np.max(displacement[:, 0]), 0.001)
+
+    def test_snow_shutter(self):
+        for strikes, expected in [
+            ([24, 49, 74, 98, 123, 148], [24, 148]),
+            ([11, 36, 61, 86, 111, 136], [86]),
+        ]:
+            stance = np.zeros(150, dtype=bool)
+            for start in strikes:
+                stance[start : start + 12] = True
+            self.assertEqual(list(gait.early_landings(stance, 145)), expected)
+            self.assertEqual(list(gait.early_landings(stance, 150)), [])
+
+    def test_flight(self):
+        gaps = np.array([[0, 0, 0, 0, 0.011, 0, 0, 0], [0, 0, 0, 0.011, 0, 0, 0, 0]])
+        t = SimpleNamespace(shot="22")
+        np.testing.assert_array_equal(gait.bridge_support(t, gaps, np.zeros((32, 2))), gaps < 0.003)
+        y = np.array([0.0, 0.0, 0.05, 0.13, 0.08, 0.01, 0.0])
+        contact = np.array([1, 1, 0, 0, 0, 1, 1], bool)
+        protected = gait.protect(y, contact)
+        self.assertTrue(np.all(protected >= y))
+        np.testing.assert_array_equal(y[contact], protected[contact])
+
+    def test_air_path_keeps_all_contacts_and_clears_the_threshold(self):
+        z = np.r_[np.zeros(6), 0.06, 0.015, 0.135, 0.16, 0.147, 0.1, 0.1, 0.1, 0.1]
+        lock = np.r_[np.ones(6), np.zeros(5), np.ones(4)] > 0.5
+        floor = np.r_[np.zeros(8), np.full(7, 0.10)]
+        fitted = gait.fair_curve(z, 1.95, lock, floor)
+        np.testing.assert_array_equal(fitted[lock], z[lock])
+        self.assertGreaterEqual(np.min(fitted - floor), -1.0e-9)
+        self.assertLess(np.abs(np.diff(fitted, n=2)).max(), np.abs(np.diff(z, n=2)).max())
+        with self.assertRaises(ValueError):
+            gait.fair_curve(z, 1.95, lock, floor + 0.001)
+
+    def test_knee_reserve_and_heel_contact(self):
+        n = 31
+        x = np.linspace(0, 1, n)
+        center = np.zeros((n, 3))
+        center[:, 2] = 0.84 + 0.012 * np.cos(6 * np.pi * x)
+        hips = np.stack([center + [0.10, 0, 0], center + [-0.10, 0, 0]])
+        shoes = hips.copy()
+        shoes[:, :, 2] = 0.064
+        # The toe can rise on one side as the other shoe takes the load.
+        shoes[0, 7:19, 2] += 0.04 * np.sin(np.linspace(0.18, 2.96, 12))
+        ground = np.full((2, n), 0.064)
+        legs = np.array([[0.39, 0.40], [0.39, 0.40]])
+        pelvis, adjust = gait.settle_knees(center, hips, shoes, ground, legs)
+        np.testing.assert_array_equal(adjust[1], 0.0)
+        np.testing.assert_array_equal(adjust[0, :7], 0.0)
+        height = hips[:, :, 2] + pelvis - shoes[:, :, 2] - adjust
+        cosine = (height**2 - (legs**2).sum(1, keepdims=True)) / (2 * legs.prod(1, keepdims=True))
+        self.assertLess(cosine.max(), np.cos(np.deg2rad(10.09)))
+        self.assertTrue((shoes[:, :, 2] + adjust >= ground - 1.0e-9).all())
+
+    def test_anchored_prop(self):
+        eye = np.tile(np.eye(4), (4, 1, 1))
+        t = SimpleNamespace(shot="17", world=eye.copy(), badge=eye.copy(), dial=np.zeros((4, 3)))
+        gait.translate(t, [0, 0.02, 0.01])
+        np.testing.assert_allclose(t.world, t.badge)
+        np.testing.assert_allclose(t.dial, t.world[:, :3, 3])
+
+
+class Arms(unittest.TestCase):
+    def test_two_link(self):
+        sh = np.zeros((5, 3))
+        wr = sh.copy()
+        wr[:, 1] = np.linspace(0.09, 0.49, len(sh))
+        p = sh + [1.0, 0.0, -0.62]
+        el = motion.hinge(sh, wr, 0.26, 0.24, p)
+        np.testing.assert_allclose(length(el - sh), 0.26)
+        np.testing.assert_allclose(length(wr - el), 0.24)
+        self.assertTrue((el[:, 0] > 0).all())
+        with self.assertRaises(ValueError):
+            motion.hinge(sh, wr + 0.8, 0.26, 0.24, p)
+
+    def test_scapulae(self):
+        self.assertEqual(set(motion.STYLE), {"Lead", "Bob", "Junior", "Senior", "Pony", "Host"})
+        for who in motion.STYLE:
+            (left, x, a, parent), (right, y, b, _) = map(lambda s: motion.helper(who, s), [1, -1])
+            self.assertEqual((left, right, parent), ("Scapula.L", "Scapula.R", "Chest"))
+            np.testing.assert_array_equal(x * [-1, 1, 1], y)
+            np.testing.assert_array_equal(a * [-1, 1, 1], b)
+
+    def test_service_counter(self):
+        host = SimpleNamespace(who="Host", shot="21")
+        self.assertEqual(table.surface(host), (table.PUB_BAR, 1))
+        host.shot = "10"
+        self.assertEqual(table.surface(host), (table.PUB_TABLE, -1))
+
+    def test_guard_excludes_hands(self):
+        for who in motion.STYLE:
+            for shot in table.PUB:
+                self.assertIsNone(table.classify("Arm.L | " + who, who, shot))
+                self.assertIsNone(table.classify("Glass", who, shot))
+                self.assertEqual(table.classify("Trouser", who, shot), "lap")
+                self.assertEqual(
+                    table.classify("Lining | Coat forepart.R | " + who, who, shot), "chest"
+                )
+        self.assertEqual(table.classify("Bunched sleeve.R | Pony", "Pony", "03"), "chest")
+        self.assertEqual(table.classify("Bunched sleeve.R | Pony", "Pony", "11"), "arm")
+        for trim in ("Pin.001", "Punch.002", "Bar tack", "Saddle stitch"):
+            self.assertEqual(table.classify(trim, "Pony", "11"), "inside")
+        self.assertEqual(table.classify("Chain stitch.001", "Pony", "11"), "chest")
+        self.assertIsNone(table.classify("Pinky", "Pony", "11"))
+
+
+@unittest.skipUnless(ROOT, "Set KANPAI_SWEEP to run production cache checks")
+class Production(unittest.TestCase):
+    def test_toast_constraints(self):
+        work = Path(ROOT)
+        for who in motion.STYLE:
+            t = Take(work / "motion", "11", who)
+            count = len(t.parents)
+            a = audit.check(t, work)
+            self.assertEqual(a["bones"], count + 2)
+            self.assertLess(a["max_joint_gap_mm"], 0.001)
+            if who == "Host":
+                self.assertEqual(set(a["counter_lift_deg"]), {".L", ".R"})
+                self.assertLess(max(a["counter_lift_deg"].values()), 15)
+                self.assertTrue(0 < a["counter_elbow_deg"] < 18)
+                e = audit.point(t.world, t.at("Forearm.R"))
+                self.assertGreater(e[:, 2].min(), table.PUB_BAR.top + 0.067)
+            else:
+                self.assertLess(a["clink_wrist_shift_mm"], 0.001)
+            for err in a.get("prop_space_bone_error_mm", {}).values():
+                self.assertLess(err, 0.001)
+            if who in ("Junior", "Senior", "Bob", "Pony"):
+                self.assertGreater(t.seating["back_mm"], 65)
+                self.assertLess(t.seating["rise_mm"], 31)
+            with self.assertRaises(ValueError):
+                motion.perform(t)
+
+    def test_snow(self):
+        work = Path(ROOT)
+        t = Take(work / "motion", "30b", "Lead")
+        stats = audit.check(t, work)["feet"]
+        self.assertGreater(len(stats["load"]["landings"]), 1)
+        self.assertLess(max(s["max_contact_slip_mm"] for s in stats["after"].values()), 0.002)
+        self.assertGreater(max(s["max_contact_slip_mm"] for s in stats["before"].values()), 1.0)
+
+
+if __name__ == "__main__":
+    unittest.main()

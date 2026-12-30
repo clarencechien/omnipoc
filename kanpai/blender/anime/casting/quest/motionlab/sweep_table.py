@@ -216,7 +216,7 @@ def park_elbow(t):
         ticks = np.arange(t.F) + 1
         ease = smooth((ticks - 34) / 6) * smooth((48 - ticks) / 7)
         rear = mul(T(t.world[:, :3, :3]), [0.0, 1.0, 0.0])
-        lift_back = unit(lift_back) + (0.017 * ease / t.L("Arm.L"))[:, None] * rear
+        lift_back = unit(lift_back) + (0.041 * ease / t.L("Arm.L"))[:, None] * rear
     after = unit(lift_back)
     t.place("Arm.L", aim(before, after) @ t.R["Arm.L"])
     linked = {"Arm.L"}

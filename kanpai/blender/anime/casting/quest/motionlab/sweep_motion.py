@@ -298,7 +298,7 @@ def outside_elbow(shoulder, wrist, direction, a, b, side_sign, size):
 APPLAUSE = {
     ("09", "Junior"): (43, 57, -32, -307, 260, 139),
     ("10", "Junior"): (31, 46, -32, -307, 260, 139),
-    ("10", "Senior"): (43, 56, 40, -391, 283, 241),
+    ("10", "Senior"): (39, 55, 40, -391, 283, 241),
     ("26", "Junior"): (183, 199, -32, -307, 260, 139),
     ("26", "Senior"): (193, 207, 40, -391, 295, 223),
     # The Lead holds his palms together for a wish in 26. A held prayer

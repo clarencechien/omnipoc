@@ -373,6 +373,86 @@ class Soles(unittest.TestCase):
         np.testing.assert_allclose(t.dial, t.world[:, :3, 3])
 
 
+class CrossSections(unittest.TestCase):
+    def test_interpolate_at_fixed_material_height(self):
+        import sweep_sections as gauge
+
+        angle = np.arange(24) * np.pi / 12
+        ring = np.column_stack((0.043 * np.cos(angle), 0.034 * np.sin(angle)))
+        edges = np.column_stack((np.arange(24), np.arange(24) + 24))
+        q = np.vstack((ring, ring + [0.005, 0.018]))
+        v = np.column_stack((q, np.repeat([0.10, 0.05], 24)))
+        points = gauge.loop(v, np.repeat([0.15, 0.35], 24), edges, 0.25)
+        np.testing.assert_allclose(points[:, :2], ring + [0.0025, 0.009], atol=1e-9)
+        c, d = gauge.compass(points)
+        np.testing.assert_allclose(c, [0.0025, 0.009, 0.075])
+        np.testing.assert_allclose(d[:16] + d[16:], 0.0, atol=1e-9)
+        np.testing.assert_allclose(d[:, 2], 0.0, atol=1e-9)
+        with self.assertRaises(ValueError):
+            gauge.compass(points, 15)
+        with self.assertRaises(ValueError):
+            gauge.compass(np.zeros_like(points))
+
+    def test_armhole_opening_is_distinct_from_an_inverted_fold(self):
+        import sweep_sections as gauge
+
+        arm = np.full(32, 36.0)
+        coat = np.full(32, 42.0)
+        coat[0] = np.nan
+        coat[1] = 7.0
+        note = gauge.compare(arm, coat)
+        self.assertEqual((note["arm_chord_mm"], note["sleeve_chord_mm"]), (72.0, 84.0))
+        self.assertEqual(note["paired"], 31)
+        self.assertEqual(note["fabric_missing"], 1)
+        self.assertEqual(note["cloth_before_skin"], 1)
+        self.assertEqual(note["minimum_gap_mm"], -29.0)
+        empty = gauge.compare(arm, np.full(32, np.nan))
+        self.assertEqual(empty["paired"], 0)
+        self.assertIsNone(empty["minimum_gap_mm"])
+        self.assertIsNone(empty["sleeve_chord_mm"])
+
+    def test_do_not_count_an_unseen_section_as_passed(self):
+        import sweep_sections as gauge
+
+        a = np.full(32, 40.0)
+        b = a + 2.0
+        b[:3] = np.nan
+        scan = [
+            dict(station=k, outer=gauge.compare(a, b), lining=gauge.compare(a, b))
+            for k in gauge.STATIONS
+        ]
+        row = dict(tick=3, arms={".L": scan, ".R": scan}, view_rays={".L": 0, ".R": 0})
+        sample = gauge.summary([row])
+        gauge.require_fit(sample, 1)
+        self.assertEqual(sample[".L"]["outer"]["least_paired"], 29)
+        with self.assertRaises(ValueError):
+            gauge.require_fit(sample, 2)
+        with self.assertRaises(ValueError):
+            gauge.summary([row, row])
+        for defect in (a - 0.1, np.full(32, np.nan)):
+            scan[0]["lining"] = gauge.compare(a, defect)
+            with self.assertRaises(ValueError):
+                gauge.require_fit(gauge.summary([row]), 1)
+        scan[0]["station"] = scan[-1]["station"]
+        with self.assertRaises(ValueError):
+            gauge.summary([row])
+
+    def test_armhole_allowance_mirrors_without_moving_the_placket(self):
+        from sweep_inset import armpit, shirt
+
+        pivot = np.array([0.15, -0.05, 1.28])
+        base = np.array([pivot, [0.0, -0.05, 1.28], [0.196, -0.05, 1.28]])
+        span = 0.156
+        distances = [0.115, 0.074, 0.058]
+        right = armpit(-base, -pivot, -1, distances, 0.032, span)
+        left = armpit(base, pivot, 1, distances, 0.032, span)
+        np.testing.assert_allclose(right, left)
+        np.testing.assert_allclose(left, [1, 0, 0])
+        mask = shirt(base, pivot + [0, 0, 0.055], 1, span)
+        self.assertGreater(mask[0], 0.89)
+        self.assertEqual(mask[1], 0.0)
+
+
 class Arms(unittest.TestCase):
     def test_two_link(self):
         sh = np.zeros((5, 3))
@@ -428,6 +508,9 @@ class Arms(unittest.TestCase):
             self.assertEqual(item["between_hands"], 218 * 5 * 5)
             self.assertEqual(len(audit.impact_bounds(item["nearest_mm"])), 16)
             self.assertFalse(item["arm_rays"] or item["desk"] or item["intersections"])
+            from sweep_sections import require_fit
+
+            require_fit(item["sections"], len(item["ticks"]))
         shirt = data["Senior"]["shirt"]
         self.assertEqual(sum(shirt.values()), 609)
         self.assertFalse(any("Shirt front" in s for s in shirt))
@@ -467,6 +550,27 @@ class Arms(unittest.TestCase):
         after[47, 1] += 0.002
         with self.assertRaises(ValueError):
             audit.applause_edge(elbow, before, after, edge)
+
+    def test_extend_the_wide_jacket_only_at_the_proximal_cut(self):
+        select = stage.sleeve.arm_selection
+        level = np.array([0.22, 0.25, 0.35, 0.6, 1.1, 2.0, 2.0])
+        weight = np.array([0.29, 0.41, 0.41, 0.41, 0.46, 0.51, 0.96])
+        original = weight > 0.52
+        wide = select("Senior", "10", level, weight)
+        np.testing.assert_array_equal(np.flatnonzero(wide != original), [1])
+        np.testing.assert_array_equal(select("Junior", "10", level, weight), original)
+        np.testing.assert_array_equal(select("Senior", "21", level, weight), original)
+
+    def test_forearm_pressure_leaves_wrist_elbow_and_fingers_untouched(self):
+        elbow = np.array([0.19, -0.06, 1.08])
+        axis = np.array([0.003, -0.006, -0.23])
+        along = np.array([0.0, 0.135, 0.33, 0.33, 0.55, 1.0, 1.24, 1.58])
+        base = elbow + along[:, None] * axis + [0.033, -0.033, 0.0]
+        base[3] -= [0.066, -0.066, 0.0]
+        delta = stage.sleeve.forearm_pad(base, elbow, elbow + axis)
+        np.testing.assert_allclose(delta[[0, 1, 3, 4, 5, 6, 7]], 0.0, atol=1e-10)
+        np.testing.assert_allclose(delta @ axis, 0.0, atol=1e-10)
+        self.assertAlmostEqual(float(np.linalg.norm(delta[2])), 0.012)
 
     def test_deltoid_correction_stays_high_on_arm(self):
         stations = np.array([-0.013, 0.06, 0.15, 0.36, 0.45, 1.0, 2.0])
@@ -528,7 +632,7 @@ class Arms(unittest.TestCase):
         exposed = stage.sleeve.fit_arm(a, rest, np.zeros(4, bool), np.ones(4), groups)
         self.assertTrue(exposed.all())
         np.testing.assert_allclose(sum(groups.values()), 1.0)
-        np.testing.assert_allclose(groups["Chest"], [0.535, 0.53, 0, 0])
+        np.testing.assert_allclose(groups["Chest"], [0.47, 0.53, 0, 0])
         np.testing.assert_allclose(groups["Wrist.L"], [0, 0, 0, 1])
 
     def test_guard_excludes_hands(self):

@@ -1,0 +1,241 @@
+"""Check the actual upper arm inside the sleeve after contact and subdivision.
+
+The camera can miss a folded-in seam. Slice the posed skin at constant material
+height, then trace radial rays to the first skin and fabric surfaces. An open
+armhole is allowed. Missing rays never count as measurements of zero clearance.
+"""
+
+import argparse
+import json
+from pathlib import Path
+import sys
+from unittest.mock import patch
+
+import numpy as np
+
+STATIONS = (0.25, 0.35, 0.45, 0.55)
+RAYS = 32
+
+
+def loop(points, height, edges, level):
+    """Interpolate the section in posed space from the bind-pose attribute."""
+    below = height < level
+    a, b = edges.T
+    crossing = below[a] != below[b]
+    source, end = a[crossing], b[crossing]
+    u = (level - height[source]) / (height[end] - height[source])
+    return points[source] + u[:, None] * (points[end] - points[source])
+
+
+def compass(section, count=RAYS):
+    if len(section) < 6 or not np.isfinite(section).all() or count < 4 or count % 2:
+        raise ValueError("Invalid arm section")
+    center = section.mean(axis=0)
+    _, span, basis = np.linalg.svd(section - center, full_matrices=False)
+    if span[1] <= 1e-6:
+        raise ValueError("Collapsed arm section")
+    relative = (section - center) @ basis.T
+    center = center + (relative.min(0) + relative.max(0)) * 0.5 @ basis
+    theta = np.arange(count) * (2 * np.pi / count)
+    directions = np.outer(np.cos(theta), basis[0]) + np.outer(np.sin(theta), basis[1])
+    return center, directions
+
+
+def compare(skin, fabric):
+    """Measurements in mm. Opposite rays give a chord through the same centre."""
+    if len(skin) != len(fabric) or not len(skin) or len(skin) % 2:
+        raise ValueError("Unpaired section rays")
+
+    def measured(fn, x):
+        x = x[np.isfinite(x)]
+        return round(float(fn(x)), 3) if len(x) else None
+
+    def diameter(radii):
+        a, b = np.split(radii, 2)
+        return measured(np.median, a + b)
+
+    gap = fabric - skin
+    return {
+        "rays": len(skin),
+        "paired": int(np.isfinite(gap).sum()),
+        "skin_missing": int(np.isnan(skin).sum()),
+        "fabric_missing": int(np.isnan(fabric).sum()),
+        "arm_chord_mm": diameter(skin),
+        "sleeve_chord_mm": diameter(fabric),
+        "minimum_gap_mm": measured(np.min, gap),
+        "median_gap_mm": measured(np.median, gap),
+        "cloth_before_skin": int((gap < 0).sum()),
+    }
+
+
+def arm_points(arm, graph):
+    mesh = arm.evaluated_get(graph).data
+    points = np.empty((len(mesh.vertices), 3), "f")
+    mesh.vertices.foreach_get("co", points.ravel())
+    height = np.empty(len(points), "f")
+    mesh.attributes["cut_height"].data.foreach_get("value", height)
+    edges = np.empty((len(mesh.edges), 2), "i")
+    mesh.edges.foreach_get("vertices", edges.ravel())
+    return points.astype(float), height.astype(float), edges
+
+
+def sections(arm, sleeve, graph, lining=None):
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+
+    posed = arm_points(arm, graph)
+    trees = {"arm": BVHTree.FromObject(arm, graph)}
+    for name, ob in (("outer", sleeve), ("lining", lining)):
+        if ob is None:
+            continue
+        if not np.allclose(
+            ob.evaluated_get(graph).matrix_world, arm.evaluated_get(graph).matrix_world, atol=1e-6
+        ):
+            raise ValueError("Cloth and skin must share local coordinates")
+        trees[name] = BVHTree.FromObject(ob, graph)
+
+    def distance(tree, origin, direction):
+        d = tree.ray_cast(origin, Vector(direction), 0.19)[3]
+        return np.nan if d is None else 1000 * d
+
+    for height in STATIONS:
+        center, directions = compass(loop(*posed, height))
+        origin = Vector(center)
+        radii = {
+            n: np.array([distance(tree, origin, v) for v in directions])
+            for n, tree in trees.items()
+        }
+        skin = radii.pop("arm")
+        yield {"station": height, **{n: compare(skin, fabric) for n, fabric in radii.items()}}
+
+
+def linings(actor, pair):
+    return {
+        s: next((ob for ob in actor.rig.children if ob.name == "Lining | " + cloth.name), None)
+        for s, (_, cloth) in pair.items()
+    }
+
+
+def frame(actor, pair, layers, graph, i):
+    from sweep_probe import sight
+
+    data = {s: list(sections(*objs, graph, layers[s])) for s, objs in pair.items()}
+    views = list(sight(actor, pair, graph, i, True))
+    return dict(
+        tick=i,
+        arms=data,
+        view_rays={s: sum(a["view_rays"] for a in views if a["side"] == s) for s in pair},
+    )
+
+
+def summary(rows):
+    if not rows or len({row["tick"] for row in rows}) != len(rows):
+        raise ValueError("Missing or repeated observations")
+    result = {}
+    for side in (".R", ".L"):
+        flat = [(r["tick"], s) for r in rows for s in r["arms"][side]]
+        if any(tuple(s["station"] for s in r["arms"][side]) != STATIONS for r in rows):
+            raise ValueError("Incomplete section sample")
+        item = result[side] = {
+            "exposure": [[r["tick"], r["view_rays"][side]] for r in rows if r["view_rays"][side]]
+        }
+        for layer in ("outer", "lining"):
+            records = [(i, s["station"], s[layer]) for i, s in flat]
+            # The armhole is open. Require at least one actual measurement
+            # per section in the strict check, independent of the overall sum.
+            clearances = [
+                (r["minimum_gap_mm"], i, k)
+                for i, k, r in records
+                if r["minimum_gap_mm"] is not None
+            ]
+            item[layer] = dict(
+                rays=sum(r["rays"] for _, _, r in records),
+                paired=sum(r["paired"] for _, _, r in records),
+                least_paired=min(r["paired"] for _, _, r in records),
+                skin_missing=sum(r["skin_missing"] for _, _, r in records),
+                fabric_missing=sum(r["fabric_missing"] for _, _, r in records),
+                closest_mm_tick_station=min(clearances, default=None),
+                cloth_before_skin=sum(r["cloth_before_skin"] for _, _, r in records),
+                review=sorted({i for i, k, r in records if r["cloth_before_skin"]}),
+            )
+    return result
+
+
+def require_fit(report, frames):
+    """Fail a missing scan, a hidden inward fold, or a leak on an extra view."""
+    if set(report) != {".R", ".L"} or frames < 1:
+        raise ValueError("Both arms are required")
+    expected = frames * len(STATIONS) * RAYS
+    for side, item in report.items():
+        if item["exposure"]:
+            raise ValueError((side, "inspect exposed skin", item["exposure"]))
+        for name in ("outer", "lining"):
+            layer = item[name]
+            if (
+                layer["rays"] != expected
+                or layer["paired"] + layer["fabric_missing"] != expected
+                or not 0 < layer["least_paired"] <= RAYS
+                or layer["skin_missing"]
+                or layer["cloth_before_skin"]
+                or layer["review"]
+                or not layer["closest_mm_tick_station"]
+                or layer["closest_mm_tick_station"][0] < 0
+            ):
+                raise ValueError((side, name, "inspect sleeve", layer))
+
+
+def inspect(args):
+    import bpy
+    import sweep_probe as probe
+    import applause, celebrate, finale
+
+    controller = applause.applaud if args.shot == "27" else applause.STOCK
+    with patch.object(celebrate, "applaud", controller), patch.object(
+        finale, "applaud", controller
+    ):
+        t = next(t for t in probe.takes(args.work, args.shot) if t.who == args.who)
+    if args.original_fit:
+        with patch.object(probe.stage.sleeve, "ease_inset", lambda actor: {}):
+            actor = probe.prepare(t, args.work)
+    else:
+        actor = probe.prepare(t, args.work)
+    pair = probe.arm_grain(actor)
+    layers = linings(actor, pair)
+    ticks = args.ticks or range(1, t.F + 1)
+    results = []
+    for i in ticks:
+        if not 1 <= i <= t.F:
+            raise ValueError(i)
+        bpy.context.scene.frame_set(i)
+        graph = bpy.context.evaluated_depsgraph_get()
+        row = frame(actor, pair, layers, graph, i)
+        results.append(row)
+        if i == ticks[0] or i % 25 == 0:
+            print("SECTION", args.shot, args.who, i, row["view_rays"], flush=True)
+    result = dict(
+        shot=args.shot, actor=args.who, frames=t.F, original_fit=args.original_fit, results=results
+    )
+    if args.strict:
+        result["sections"] = summary(results)
+    with args.output.open("x", encoding="utf-8") as f:
+        f.write(json.dumps(result, allow_nan=False, separators=(",", ":")) + "\n")
+    if args.strict:
+        # Preserve individual ticks for inspection even if a fit fails.
+        require_fit(result["sections"], len(results))
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("work", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("shot")
+    parser.add_argument("who")
+    parser.add_argument("--ticks", type=int, nargs="+")
+    parser.add_argument("--original-fit", action="store_true")
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="Require skin and two clean layers on both arms at every selected tick",
+    )
+    inspect(parser.parse_args(sys.argv[sys.argv.index("--") + 1 :]))

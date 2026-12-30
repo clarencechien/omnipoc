@@ -63,7 +63,7 @@ def armpit(scene, graph):
     return hits
 
 
-def inspect(work, who, ticks):
+def inspect(work, who, ticks, sections=None):
     platter = delivery(work).platter
     t = next(t for t in takes(work, "10") if t.who == who)
     # The controller already includes 8–11 mm for the thickness of the
@@ -78,6 +78,12 @@ def inspect(work, who, ticks):
     cam = camera(scene, "Service")
     crew = SimpleNamespace(s=scene, actors={who: a})
     rays = costume_rays(crew, None)
+    if sections is not None:
+        import sweep_sections as gauge
+
+        pair = rays[who][1]
+        layers = gauge.linings(a, pair)
+        rows = []
     stations = desks(crew, None)
     arms = surfaces(
         (k, ob)
@@ -107,6 +113,8 @@ def inspect(work, who, ticks):
         frame_camera(cam, i, platter)
         bpy.context.view_layer.update()
         graph = bpy.context.evaluated_depsgraph_get()
+        if sections is not None:
+            rows.append(gauge.frame(a, pair, layers, graph, i))
         if who == "Senior" and i == 186:
             report["shirt"] = armpit(scene, graph)
         hits = lens_contacts(rays, scene, i)[who]
@@ -139,6 +147,15 @@ def inspect(work, who, ticks):
                 len(report["desk"]),
                 flush=True,
             )
+    if sections is not None:
+        report["sections"] = gauge.summary(rows)
+        with sections.open("x", encoding="utf-8") as f:
+            f.write(
+                json.dumps(
+                    dict(shot="10", actor=who, results=rows), separators=(",", ":"), allow_nan=False
+                )
+                + "\n"
+            )
     return report
 
 
@@ -147,6 +164,9 @@ if __name__ == "__main__":
     cli.add_argument("work", type=Path)
     cli.add_argument("output", type=Path)
     cli.add_argument("who", choices=("Senior", "Junior"))
+    cli.add_argument(
+        "--sections", type=Path, help="Also sample the sleeve and lining around the upper arm"
+    )
     group = cli.add_mutually_exclusive_group()
     group.add_argument("--all", action="store_true")
     group.add_argument("--impacts", action="store_true")
@@ -155,8 +175,12 @@ if __name__ == "__main__":
     ticks = list(range(1, 219)) if args.all else sorted(set(args.ticks))
     if min(ticks) < 1 or max(ticks) > 218:
         raise ValueError("Outside shot 10")
-    report = inspect(args.work, args.who, None if args.impacts else ticks)
+    report = inspect(args.work, args.who, None if args.impacts else ticks, args.sections)
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    if args.sections is not None:
+        from sweep_sections import require_fit
+
+        require_fit(report["sections"], len(report["ticks"]))
     if args.all or args.impacts:
         impact_bounds(report["nearest_mm"])
     if args.all and args.who == "Senior" and sum(report["shirt"].values()) != 609:

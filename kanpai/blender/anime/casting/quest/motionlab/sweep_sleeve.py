@@ -19,7 +19,7 @@ first_fitting = False
 # have different humeral rotation even at the same elevation.
 YOKE = {
     ("09", "Junior"): (0.595, 0.595, 0.64, 0.56),
-    ("10", "Junior"): (0.535, 0.53, 0.72, 0.47),
+    ("10", "Junior"): (0.47, 0.53, 0.72, 0.47),
     ("11", "Junior"): (0.12, 0.0, 0.42, 0.28),
     ("20", "Junior"): (0.0, 0.22, 0.42, 0.28),
     ("26", "Lead"): (0.0, 0.34, 0.72, 0.47),
@@ -32,6 +32,19 @@ YOKE = {
 }
 
 
+# On the broad jacket the most proximal skin loop used to end 26.23%
+# down the arm, across the first sampled section. Keep the extra ring from
+# the original figure, using the same weights farther down the sleeve.
+BROAD_CUT = frozenset(("09", "10", "11", "12", "13", "15", "19", "26", "27", "28a", "28b", "28c"))
+
+
+def arm_selection(who, shot, fraction, weight):
+    shell = weight > 0.52
+    if who == "Senior" and shot in BROAD_CUT:
+        shell |= (fraction < 0.35) & (weight > 0.40)
+    return shell
+
+
 def fit_arm(a, q, visible, hand, groups):
     c = a.block
     sx = np.sign(q[:, 0])
@@ -40,7 +53,7 @@ def fit_arm(a, q, visible, hand, groups):
     # The cuff fit in Actor is preserved, including each grip, nails and
     # wrist weights. Retain the original CC0 arm's non-circular cross section.
     t = np.interp(v, [s[2], e[2], w[2]], [0, 1, 2])
-    fill = (hand > 0.52) & (v > s[2] - 0.018 * (e[2] - s[2]))
+    fill = arm_selection(a.who, a.shot, t, hand) & (v > s[2] - 0.018 * (e[2] - s[2]))
     pos = vec(
         np.interp(t, [0, 1, 2], [s[0], e[0], w[0]]) * sx,
         np.interp(t, [0, 1, 2], [s[1], e[1], w[1]]),
@@ -398,6 +411,45 @@ def arm_pressure(active, chest_axis):
     return active * (1.0 - across), active * across
 
 
+def forearm_pad(base, elbow, wrist):
+    """Flatten the diagonal pad pressed against the left sleeve in the low pose.
+
+    Restrict load to the proximal forearm, perpendicular to its long axis.
+    Keep the elbow, ulna and wrist still, even at maximum compression.
+    """
+    axis = wrist - elbow
+    p = base - elbow
+    fraction = (p @ axis) / (axis @ axis)
+    radial = p - fraction[:, None] * axis
+    direction = unit([1.0, -1.0, 0.0])
+    direction = unit(direction - unit(axis) * np.dot(unit(axis), direction))
+    patch = (
+        smooth((radial @ direction - 0.004) / 0.034)
+        * smooth((fraction - 0.142) / 0.16)
+        * smooth((0.55 - fraction) / 0.161)
+    )
+    return -0.012 * patch[:, None] * direction
+
+
+def low_pose(a):
+    """Release pressure before the arms come up for the first clap."""
+    if (a.take.shot, a.who) != ("10", "Senior"):
+        return
+    from performer import keys
+
+    t = a.take
+    skin = a.surfaces["Arm.L"]
+    base = np.empty((len(skin.data.vertices), 3), "f")
+    skin.data.vertices.foreach_get("co", base.ravel())
+    delta = forearm_pad(base, t.rest["Forearm.L"][0], t.rest["Wrist.L"][0])
+    if not skin.data.shape_keys:
+        skin.shape_key_add(name="Basis", from_mix=False)
+    key = skin.shape_key_add(name="Forearm | low pose", from_mix=False)
+    key.data.foreach_set("co", (base + delta).astype("f").ravel())
+    amount = 1.0 - smooth((np.arange(t.F) + 1 - 23) / 14.0)
+    keys(skin.data.shape_keys, "value", amount, "Forearm", key)
+
+
 def reach_fold(a):
     """Fit the skin in a pitched cuff without moving the hand or elbow."""
     till = (a.take.shot, a.who) == ("29a", "Junior")
@@ -536,21 +588,35 @@ SEAM_CLEARANCE = {
     ("20", "Junior", ".R"): (0.006, 0.024),
     ("20", "Pony", ".R"): (0.0038, 0.018),
     ("19", "Pony", ".R"): (0.0038, 0.018),
+    ("03", "Pony", ".L"): (0.0038, 0.018),
     ("11", "Junior", ".L"): (0.0095, 0.030),
     ("28a", "Junior", ".L"): (0.0105, 0.030),
 }
+
+
+def ease_inset(a):
+    from sweep_inset import fit
+
+    # The resting arm in the welcome shot has enough ease in the cut.
+    # Its tight inner seam needs clearance after final subdivision only.
+    if (a.take.shot, a.who) == ("03", "Junior"):
+        return {".L": (0.0075, 0.027)}
+    return fit(a)
 
 
 def relax(a):
     # The airborne performance has a more open elbow. Its seam was fitted
     # over the two shells and relaxed after contact, before subdivision.
     cheer = a.take.shot == "21" and first_fitting
+    allowances = {}
     if not cheer:
         flexion(a)
+        low_pose(a)
         reach_fold(a)
         tuck(a)
         carry(a)
         sleeve_head(a)
+        allowances = ease_inset(a) or {}
     from blocks import panels
 
     # Replace the coarse loose thread with the shaped seam on the shell.
@@ -586,7 +652,7 @@ def relax(a):
                 len(ob.modifiers) - 1,
             )
             ob.modifiers.move(len(ob.modifiers) - 1, index)
-        limits = SEAM_CLEARANCE.get((a.take.shot, a.who, p.name[-2:]))
+        limits = SEAM_CLEARANCE.get((a.take.shot, a.who, p.name[-2:]), allowances.get(p.name[-2:]))
         if not cheer and limits:
             # At tight reverse folds the limit surface can cut into the
             # arm even when the control mesh is clear. Check the shell a
@@ -594,7 +660,18 @@ def relax(a):
             from contact import clear_surface
 
             ob = p.ob
-            clear_surface(ob, a.surfaces["Arm" + p.name[-2:]], *limits)
+            arm = a.surfaces["Arm" + p.name[-2:]]
+            if p.name[-2:] in allowances:
+                # The original secondary lining has no subdivision step. A
+                # triangle between two clear corners may still cross the
+                # muscle. Project the subdivided lining independently.
+                under = next(item for item in a.rig.children if item.name == "Lining | " + ob.name)
+                sub = under.modifiers.new("Lining | limit surface", "SUBSURF")
+                sub.levels = sub.render_levels = 1
+                padding = 0.0046 if a.who == "Junior" and p.name.endswith(".L") else 0.0038
+                clear_surface(under, arm, padding, 0.032 if padding > 0.004 else 0.029)
+                under.modifiers.move(len(under.modifiers) - 2, len(under.modifiers) - 1)
+            clear_surface(ob, arm, *limits)
             after = next((i for i, m in enumerate(ob.modifiers) if m.type == "SUBSURF"), None)
             if after is not None:
                 if not ob.modifiers[after - 1].name.startswith("Contact | "):

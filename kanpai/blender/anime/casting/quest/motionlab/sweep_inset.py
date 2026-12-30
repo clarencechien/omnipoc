@@ -1,0 +1,86 @@
+"""Place the inner armhole before projecting the cloth onto the arm.
+
+A nearest-surface projection can push two adjacent vertices out through
+opposite sides of a limb. Bring the seam towards the ribs first. Apply
+the same displacement to the sleeve, body, facings and insertion thread.
+All offsets are in the character's rest frame in metres.
+"""
+
+import numpy as np
+from joints import smooth
+from bones import side
+
+# Right and left allowances. A smaller positive x is inboard on the left.
+ALLOWANCE = {
+    ("10", "Junior"): (0.023, 0.023),
+    ("09", "Junior"): (0.023, 0.023),
+    ("27", "Junior"): (0.023, 0.023),
+    ("26", "Junior"): (0.021, 0.021),
+    ("29a", "Junior"): (0.039, 0.022),
+    ("10", "Senior"): (0.062, 0.054),
+    ("26", "Senior"): (0.048, 0.043),
+    ("27", "Senior"): (0.045, 0.043),
+}
+
+
+def armpit(base, center, sign, extent, width, span):
+    relative = base - center
+    # Keep the exterior of the deltoid and the two sides of the placket fixed.
+    inside = smooth((width - sign * relative[:, 0]) / width)
+    side_panel = smooth((sign * base[:, 0] / span - 0.34) / 0.37)
+    return np.exp(-np.sum((relative / extent) ** 2, axis=1)) * inside * side_panel
+
+
+def shirt(base, head, sign, span):
+    x, y, z = ((base - head) / span).T
+    return (
+        smooth((sign * x + 0.58) / 0.53)
+        * smooth((1.03 - abs(y)) / 0.60)
+        * smooth((z + 1.37) / 0.76)
+        * smooth((0.13 - z) / 0.29)
+    )
+
+
+def fit(a):
+    values = ALLOWANCE.get((a.take.shot, a.who))
+    if values is None:
+        return {}
+    span = a.block.shoulder[0] * a.block.unit
+    senior = a.who == "Senior"
+    extent = (0.147, 0.106, 0.093) if senior else (0.115, 0.072, 0.058)
+    width = 0.052 if senior else 0.032
+    if not senior and a.take.shot in ("26", "29a"):
+        extent, width = (0.113, 0.079, 0.070), 0.020
+    limits = {}
+    for sign, amount in zip((-1, 1), values, strict=True):
+        if not amount:
+            continue
+        tag = side(sign)
+        head = a.take.rest["Arm" + tag][0]
+        name, path, theta, _ = a.inset[sign]
+        center = a.xyz(path[np.argmin(abs(theta + 1.16))])
+        for ob in a.rig.children:
+            if ob.type != "MESH" or ob.hide_render:
+                continue
+            label = ob.name.removeprefix("Lining | ")
+            under = label.startswith("Shirt front")
+            if not (
+                under or label.startswith((name, "Set sleeve" + tag, "Sleeve insertion" + tag))
+            ):
+                continue
+            base = np.empty((len(ob.data.vertices), 3), "f")
+            ob.data.vertices.foreach_get("co", base.ravel())
+            if under:
+                change = 0.030 * shirt(base, head, sign, span)
+            else:
+                change = amount * armpit(base, center, sign, extent, width, span)
+            if not np.any(change > 0.000001):
+                continue
+            if not ob.data.shape_keys:
+                ob.shape_key_add(name="Basis", from_mix=False)
+            key = ob.shape_key_add(name="Armhole | ease" + tag, from_mix=False)
+            base[:, 0] -= sign * change
+            key.data.foreach_set("co", base.ravel())
+            key.value = 1.0
+        limits[tag] = (0.006, 0.026)
+    return limits

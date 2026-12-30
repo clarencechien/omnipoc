@@ -273,6 +273,70 @@
       "204": 1.488,
       "215": 1.483,
       "216": 2.736
+    },
+    "sections": {
+      ".R": {
+        "exposure": [],
+        "outer": {
+          "rays": 27904,
+          "paired": 27598,
+          "least_paired": 26,
+          "skin_missing": 0,
+          "fabric_missing": 306,
+          "closest_mm_tick_station": [
+            2.36,
+            182,
+            0.35
+          ],
+          "cloth_before_skin": 0,
+          "review": []
+        },
+        "lining": {
+          "rays": 27904,
+          "paired": 27594,
+          "least_paired": 27,
+          "skin_missing": 0,
+          "fabric_missing": 310,
+          "closest_mm_tick_station": [
+            0.769,
+            181,
+            0.35
+          ],
+          "cloth_before_skin": 0,
+          "review": []
+        }
+      },
+      ".L": {
+        "exposure": [],
+        "outer": {
+          "rays": 27904,
+          "paired": 27648,
+          "least_paired": 25,
+          "skin_missing": 0,
+          "fabric_missing": 256,
+          "closest_mm_tick_station": [
+            2.573,
+            204,
+            0.25
+          ],
+          "cloth_before_skin": 0,
+          "review": []
+        },
+        "lining": {
+          "rays": 27904,
+          "paired": 27698,
+          "least_paired": 26,
+          "skin_missing": 0,
+          "fabric_missing": 206,
+          "closest_mm_tick_station": [
+            3.257,
+            202,
+            0.35
+          ],
+          "cloth_before_skin": 0,
+          "review": []
+        }
+      }
     }
   },
   "Senior": {
@@ -516,15 +580,14 @@
     "arm_rays": [],
     "desk": [],
     "shirt": {
-      "Set sleeve.L | Senior": 382,
+      "Set sleeve.L | Senior": 388,
       "Sleeve seam.L": 10,
-      "Lining | Set sleeve.L | Senior": 11,
-      "Sleeve insertion.L": 20,
-      "Coat forepart.L | Senior": 186
+      "Sleeve insertion.L": 29,
+      "Coat forepart.L | Senior": 182
     },
     "nearest_mm": {
-      "53": 2.869,
-      "54": 3.239,
+      "53": 2.868,
+      "54": 3.238,
       "64": 1.731,
       "65": 1.73,
       "75": 1.73,
@@ -554,6 +617,70 @@
       "207": 1.731,
       "208": 1.731,
       "218": 1.731
+    },
+    "sections": {
+      ".R": {
+        "exposure": [],
+        "outer": {
+          "rays": 27904,
+          "paired": 25103,
+          "least_paired": 19,
+          "skin_missing": 0,
+          "fabric_missing": 2801,
+          "closest_mm_tick_station": [
+            2.665,
+            43,
+            0.45
+          ],
+          "cloth_before_skin": 0,
+          "review": []
+        },
+        "lining": {
+          "rays": 27904,
+          "paired": 25325,
+          "least_paired": 20,
+          "skin_missing": 0,
+          "fabric_missing": 2579,
+          "closest_mm_tick_station": [
+            3.056,
+            43,
+            0.45
+          ],
+          "cloth_before_skin": 0,
+          "review": []
+        }
+      },
+      ".L": {
+        "exposure": [],
+        "outer": {
+          "rays": 27904,
+          "paired": 26233,
+          "least_paired": 20,
+          "skin_missing": 0,
+          "fabric_missing": 1671,
+          "closest_mm_tick_station": [
+            2.941,
+            42,
+            0.55
+          ],
+          "cloth_before_skin": 0,
+          "review": []
+        },
+        "lining": {
+          "rays": 27904,
+          "paired": 26292,
+          "least_paired": 19,
+          "skin_missing": 0,
+          "fabric_missing": 1612,
+          "closest_mm_tick_station": [
+            3.598,
+            42,
+            0.45
+          ],
+          "cloth_before_skin": 0,
+          "review": []
+        }
+      }
     }
   }
 }

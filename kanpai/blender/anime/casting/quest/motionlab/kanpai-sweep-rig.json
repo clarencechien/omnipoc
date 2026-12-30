@@ -2316,8 +2316,8 @@
           ".L": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                10.422,
-                107
+                10.478,
+                52
               ],
               "Forearm": [
                 13.428,
@@ -2329,7 +2329,7 @@
               ]
             },
             "elbow_step_change_mm": [
-              25.675,
+              26.427,
               53
             ],
             "lift_deg": 64.78,
@@ -2342,8 +2342,8 @@
           ".R": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                8.078,
-                217
+                9.151,
+                45
               ],
               "Forearm": [
                 8.085,
@@ -2355,7 +2355,7 @@
               ]
             },
             "elbow_step_change_mm": [
-              21.229,
+              21.936,
               53
             ],
             "lift_deg": 64.81,
@@ -2377,8 +2377,8 @@
             41
           ],
           "elbow_centre_past_edge_mm": [
-            46.4113,
-            40.7412
+            67.3977,
+            55.7617
           ],
           "max_wrist_vector_error_from_tick_48_mm": 0.0,
           "finger_keys": 30,

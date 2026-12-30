@@ -48,6 +48,10 @@ def activity(t, s):
     # Avoid double elevation on poses with a raised clavicle already.
     pre = mul(T(chest), t.at("Arm" + tag) - t.at("Clavicle" + tag))
     delta[:, 2] *= 1.0 - 0.29 * smooth((pre[:, 2] + 0.022) / 0.062)
+    if hasattr(t, "service"):
+        # Most shoulder travel here comes from leaning the torso over
+        # the tray. Keep room between the two loaded elbows and the wood.
+        delta *= 0.11
     return SimpleNamespace(
         side=s,
         angle=up,

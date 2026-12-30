@@ -217,8 +217,71 @@ def park_elbow(t):
             linked.add(bone)
 
 
+def serve(t):
+    """Bend from the hips as the platter advances, leaving both hands locked.
+
+    The serving insert follows the tray with the two shoulders. In that
+    coordinate system the feet used to follow it under the table as well.
+    Rotate the trunk around the common shoulder line. Place both shoes on
+    the floor and solve the knees with the feet slightly staggered.
+    """
+    from joints import T, mul, point, length, xr, zr
+    from sweep_gait import landing, shoe
+    from players import pulse
+
+    sides = (".L", ".R")
+    if t.props:
+        raise ValueError("Expected the two-handed tray")
+    targets = {s: point(t.world, t.at("Wrist" + s)) for s in sides}
+    pivots = [point(t.world, t.at("Arm" + s)) for s in sides]
+    centre = sum(pivots) * 0.5
+    if np.max(abs((pivots[0] - pivots[1])[:, 1:])) > 1.0e-7:
+        raise ValueError("Shoulder line moved off the tray axis")
+    base = point(t.world, t.at("Pelvis"))
+    R = t.world[:, :3, :3]
+    d = centre - base
+    radius = length(d[:, 1:])
+    # Lower the centre of mass a little as the plate comes to rest.
+    z = 0.743 - 0.009 * pulse(t.u, 0.104, 0.210, 0.247, 0.356)
+    angle = np.arccos(np.clip((centre[:, 2] - z) / radius, -1, 1)) - np.arctan2(d[:, 1], d[:, 2])
+    turn = xr(-angle)
+    lift = T(R) @ turn @ R
+    root = centre - mul(turn, d)
+    t.place("Pelvis", lift @ t.R["Pelvis"], t.tolocal(root))
+    for bone in t.parents:
+        if bone == "Pelvis":
+            continue
+        tilt = bone in ("Lumbar", "Chest", "Clavicle.L", "Clavicle.R")
+        t.place(bone, lift @ t.R[bone] if tilt else t.R[bone])
+    marks, axes = {}, {}
+    for s, x, y, q in ((".L", -0.170, -0.921, 0.144), (".R", 0.17, -0.985, -0.155)):
+        # This shoe has a single rubber outsole, with its ground datum
+        # defined by the rest foot, unlike the dress shoes' stacked heel.
+        height = t.rest["Foot" + s][0][2] + 0.00038
+        marks[s] = np.tile([x, y, height], (t.F, 1))
+        axes[s] = np.broadcast_to(zr(np.pi + q), (t.F, 3, 3))
+    lowered = landing(t, marks, axes)
+    if np.max(abs(lowered)) > 1.0e-7:
+        raise ValueError(
+            ("Unreachable service posture", lowered.min(), lowered.argmin(), root[lowered.argmin()])
+        )
+    error = max(length(point(t.world, t.at("Wrist" + s)) - targets[s]).max() for s in sides)
+    if error > 1.0e-7:
+        raise ValueError("Shifted tray")
+    t.service = dict(
+        max_lean_deg=round(float(np.degrees(angle.max())), 3),
+        shoes_fixed_mm=round(
+            1e3 * max(float(length(shoe(t, s)[0] - marks[s]).max()) for s in sides), 6
+        ),
+        wrist_shift_mm=round(1e3 * float(error), 6),
+    )
+
+
 def plan(t):
     """Re-seat the diners before building chairs, lighting or camera marks."""
+    if t.shot == "10" and t.who == "Host":
+        serve(t)
+        return
     if t.who == "Host" and t.shot in ("03", "11", "21", "28a"):
         from sweep_sleeve import first_fitting
 
@@ -258,6 +321,10 @@ def classify(name, who, shot):
     # Trim and turnbacks ride with their parent pieces. Never move a grip,
     # a finger, or a glass to make the clothing pass the table test.
     key = name.removeprefix("Lining | ").split(" | ")[0]
+    if who == "Host" and key.startswith(
+        ("Pocket binding", "Loop.", "Lockstitch", "Rolled canvas", "Wrap collar")
+    ):
+        return "chest"
     if key.startswith(
         (
             "Trouser",

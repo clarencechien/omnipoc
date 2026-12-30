@@ -1,0 +1,135 @@
+{
+  "10": {
+    "shot": "10",
+    "visible": 61,
+    "carried": 45,
+    "pairs": 15006,
+    "surfaces": [
+      "Arm.L",
+      "Arm.R",
+      "Indigo sleeve.R",
+      "Inside turn-up.R",
+      "Indigo sleeve.L",
+      "Inside turn-up.L"
+    ],
+    "sole_height_mm": 0.6986,
+    "sole_motion_mm": 0.0005,
+    "near_plane_mm": 16.014,
+    "board_mm": 1.546,
+    "digit_shift_mm": 0.0,
+    "plate_gap_upper_bounds_mm": {
+      "Arm.L": [
+        0.279,
+        0.244,
+        0.251,
+        0.25,
+        0.259
+      ],
+      "Arm.R": [
+        0.279,
+        0.244,
+        0.251,
+        0.251,
+        0.26
+      ]
+    },
+    "intersections": []
+  },
+  "20": {
+    "Bob-Junior": {
+      "frames": 124,
+      "surfaces": {
+        "Bob": [
+          "Arm",
+          "Lantern",
+          "Smocked cuff",
+          "Cuff return"
+        ],
+        "Junior": [
+          "Arm",
+          "Set sleeve",
+          "Sleeve hem",
+          "Barrel cuff",
+          "Shirt sleeve lining"
+        ]
+      },
+      "pairs": 2480,
+      "contact_frame_upper_bound_mm": {
+        "98": 0.322,
+        "99": 0.32,
+        "100": 0.32
+      },
+      "intersections": []
+    },
+    "Pony-Senior": {
+      "frames": 124,
+      "surfaces": {
+        "Pony": [
+          "Arm",
+          "Bunched sleeve",
+          "Smocked cuff",
+          "Cuff return"
+        ],
+        "Senior": [
+          "Arm",
+          "Set sleeve",
+          "Sleeve hem",
+          "Barrel cuff",
+          "Shirt sleeve lining"
+        ]
+      },
+      "pairs": 2480,
+      "contact_frame_upper_bound_mm": {
+        "105": 0.356,
+        "106": 0.356
+      },
+      "intersections": []
+    },
+    "Bob": {
+      "frames": 124,
+      "intersections": []
+    },
+    "Junior": {
+      "frames": 124,
+      "intersections": []
+    },
+    "Lead": {
+      "frames": 124,
+      "intersections": []
+    },
+    "Pony": {
+      "frames": 124,
+      "intersections": []
+    },
+    "Senior": {
+      "frames": 124,
+      "intersections": []
+    }
+  },
+  "21": {
+    "Lead": {
+      "frames": 225,
+      "intersections": []
+    },
+    "Junior": {
+      "frames": 225,
+      "intersections": []
+    },
+    "Senior": {
+      "frames": 225,
+      "intersections": []
+    },
+    "Bob": {
+      "frames": 225,
+      "intersections": []
+    },
+    "Pony": {
+      "frames": 225,
+      "intersections": []
+    },
+    "Host": {
+      "frames": 225,
+      "intersections": []
+    }
+  }
+}

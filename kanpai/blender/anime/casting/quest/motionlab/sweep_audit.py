@@ -164,6 +164,12 @@ def check(t, work):
         }
         if max(result["prop_space_bone_error_mm"].values()) > 0.001:
             raise ValueError(("handle changed", k, t.who))
+    if hasattr(t, "service"):
+        entry = result["tray"] = dict(t.service)
+        miss = max(float(length(point(t.world, t.at("Wrist" + s)) - hands[s]).max()) for s in SIDES)
+        if miss > 1.0e-6:
+            raise ValueError("Lost the platter while carrying")
+        entry["wrist_shift_mm"] = round(miss * 1.0e3, 6)
     if hasattr(t, "counter"):
         result["counter_lift_deg"] = t.counter
         result["counter_elbow_deg"] = t.counter_elbow_deg

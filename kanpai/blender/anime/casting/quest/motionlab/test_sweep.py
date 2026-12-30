@@ -281,6 +281,24 @@ class Production(unittest.TestCase):
             with self.assertRaises(ValueError):
                 motion.perform(t)
 
+    def test_serving_lean_preserves_tray(self):
+        from celebrate import delivery
+
+        work = Path(ROOT)
+        t = delivery(work)
+        before = t.platter.copy()
+        finger = t.world_at("Finger.5.3.L", 1)
+        record = audit.check(t, work)["tray"]
+        self.assertTrue(37 < record["max_lean_deg"] < 62)
+        self.assertLess(record["shoes_fixed_mm"], 0.001)
+        self.assertLess(record["wrist_shift_mm"], 0.001)
+        np.testing.assert_array_equal(t.platter, before)
+        np.testing.assert_allclose(finger, t.world_at("Finger.5.3.L", 1), atol=1.0e-7)
+        for s in gait.SIDES:
+            a, m = gait.shoe(t, s)
+            self.assertLess(abs(np.diff(a, axis=0)).max(), 1.0e-7)
+            self.assertLess(abs(np.diff(m, axis=0)).max(), 1.0e-7)
+
     def test_snow(self):
         work = Path(ROOT)
         t = Take(work / "motion", "30b", "Lead")

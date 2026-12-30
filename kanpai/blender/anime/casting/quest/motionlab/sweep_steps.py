@@ -5,6 +5,7 @@ Reuse the sole and heel geometry of inspect_steps, including both shoe styles.
 sweep_audit are on the solver clock and need this independent playback check.
 """
 
+from contextlib import nullcontext
 from itertools import combinations
 from pathlib import Path
 import argparse, json, sys
@@ -38,7 +39,7 @@ def measure(t):
     scene.frame_end = t.F
     if not hasattr(t, "audit"):
         t.audit = lambda: joins(t)
-    with stage.sleeve.pattern():
+    with stage.sleeve.pattern() if hasattr(t, "shoulders") else nullcontext():
         groups = soles(scene, t)
     out = LENGTH[t.shot]
     gaps = np.zeros((out, 2))
@@ -96,15 +97,19 @@ def separation(boxes):
     return out
 
 
-def run(work, out, shots):
+def run(work, out, shots, *, baseline=False):
     report = {}
     for k in shots or sorted(WALK | {"20", "21"}):
         all_feet = {}
         players = {}
         for t in takes(work, k):
-            stage.prepare(t, work)
-            if not hasattr(t, "footwork"):
-                continue
+            if baseline:
+                if t.who == "Host" or (k in WALK and t.who not in stage.walkers(k)):
+                    continue
+            else:
+                stage.prepare(t, work)
+                if not hasattr(t, "footwork"):
+                    continue
             stats, bounds = measure(t)
             players[t.who] = stats
             all_feet.update(bounds)
@@ -120,7 +125,7 @@ def run(work, out, shots):
             raise ValueError("Expected stepping action")
         gaps = separation(all_feet)
         print("WIDTH", k, {n: v["min_mm"] for n, v in gaps.items()}, flush=True)
-        report[k] = dict(actors=players, separation=gaps)
+        report[k] = dict(actors=players, separation=gaps, original=baseline)
         out.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
 
 
@@ -152,7 +157,12 @@ if __name__ == "__main__":
     p.add_argument("out", type=Path)
     p.add_argument("shots", nargs="*")
     p.add_argument("--strict", action="store_true")
+    p.add_argument(
+        "--baseline",
+        action="store_true",
+        help="Measure the stock motion on the same physical surfaces and output clock",
+    )
     opts = p.parse_args(sys.argv[sys.argv.index("--") + 1 :])
-    run(opts.work, opts.out, opts.shots)
+    run(opts.work, opts.out, opts.shots, baseline=opts.baseline)
     if opts.strict:
         require_support(json.loads(opts.out.read_bytes()))

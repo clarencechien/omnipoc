@@ -298,12 +298,102 @@ def flexion(a):
             key.relative_key = obj.data.shape_keys.key_blocks[-2]
 
 
+def sleeve_head(a):
+    """Ease the crown across both sides of the yoke seam.
+
+    Apply the same displacement field to cloth, lining, seam allowance
+    and topstitch in rest space. The low arm must retain its drape.
+    """
+    from performer import keys
+
+    t = a.take
+    if not a.suit or (first_fitting and t.shot == "21"):
+        return
+    for s in (-1, 1):
+        tag = side(s)
+        _, _, _, axis, _ = frame(t, tag)
+        elevation = np.degrees(angle(mul(T(t.R["Chest"]), axis), [0.0, 0.0, -1.0]))
+        amount = smooth((elevation - 39.0) / 77.0)
+        if amount.max() < 0.03:
+            continue
+        name, path, theta, _ = a.inset[s]
+        center = a.xyz(path[np.argmin(abs(theta - np.pi * 0.5))])
+        shoulder = a.block.shoulder[0] * a.block.unit
+        height = {"Lead": 0.093, "Junior": 0.086, "Senior": 0.068}[a.who]
+        for ob in a.rig.children:
+            if ob.type != "MESH" or ob.hide_render:
+                continue
+            label = ob.name.removeprefix("Lining | ")
+            if not label.startswith((name, "Set sleeve" + tag, "Sleeve insertion" + tag)):
+                continue
+            base = np.empty((len(ob.data.vertices), 3), "f")
+            ob.data.vertices.foreach_get("co", base.ravel())
+            p = (base - center) / shoulder
+            rad = np.sum((p / [0.306, 0.391, 0.307]) ** 2, axis=1)
+            peak = np.exp(-rad)
+            delta = peak[:, None] * np.array([0.004 * s, 0.0, height]) * shoulder
+            if not ob.data.shape_keys:
+                ob.shape_key_add(name="Basis", from_mix=False)
+            key = ob.shape_key_add(name="Set in | " + tag, from_mix=False)
+            key.data.foreach_set("co", (base + delta).astype("f").ravel())
+            keys(ob.data.shape_keys, "value", amount, "Tailoring", key)
+
+
+def carry(a):
+    """Load ten pads against the serving plate without moving the nails.
+
+    The tray design is symmetric. The thumb presses the lip, the index is
+    under its bevel, and three fingertips support the flat base. Directions
+    and pad compression in mm refer to the posed porcelain surface.
+    """
+    if not hasattr(a.take, "service"):
+        return
+    from performer import keys
+
+    t = a.take
+    held = 1.0 - smooth((t.u - 0.202) / 0.036)
+    for s in (-1, 1):
+        tag = side(s)
+        obj = a.surfaces["Arm" + tag]
+        if not obj.data.shape_keys:
+            obj.shape_key_add(name="Basis", from_mix=False)
+        points = np.empty((len(obj.data.vertices), 3), "f")
+        obj.data.vertices.foreach_get("co", points.ravel())
+        disp = np.zeros_like(points)
+        for d, mm in enumerate([0.424, 0.833, 1.02, 0.799, 0.542], 1):
+            k = f"Finger.{d}.3" + tag
+            n = unit(
+                [s * 0.47, 0.16, -0.50]
+                if d == 1
+                else [s * 0.83, 0.02, 0.69] if d == 2 else [s * 0.018, 0.0, 1.0]
+            )
+            normal = (t.world[0, :3, :3] @ t.R[k][0]).T @ n
+            idx = obj.vertex_groups[k].index
+            weight = np.fromiter(
+                (
+                    max((v.weight for v in vert.groups if v.group == idx), default=0)
+                    for vert in obj.data.vertices
+                ),
+                float,
+            )
+            # The broad side of the distal phalanx supports the plate.
+            # Feather out towards the cuticle and the flexion crease.
+            center = t.rest[k][0]
+            pad = smooth(((points - center) @ normal + 0.004) / 0.008)
+            disp += ((mm * 0.001) * pad * smooth(weight / 0.56))[:, None] * normal
+        key = obj.shape_key_add(name="Tray | finger pads", from_mix=False)
+        key.data.foreach_set("co", (points + disp).astype("f").ravel())
+        keys(obj.data.shape_keys, "value", held, "Tray", key)
+
+
 def relax(a):
     # The airborne performance has a more open elbow. Its seam was fitted
     # over the two shells and relaxed after contact, before subdivision.
     cheer = a.take.shot == "21" and first_fitting
     if not cheer:
         flexion(a)
+        carry(a)
+        sleeve_head(a)
     from blocks import panels
 
     # Replace the coarse loose thread with the shaped seam on the shell.
@@ -339,6 +429,17 @@ def relax(a):
                 len(ob.modifiers) - 1,
             )
             ob.modifiers.move(len(ob.modifiers) - 1, index)
+        if not cheer and a.senior and a.take.shot == "21" and p.name.endswith(".R"):
+            # At the inner elbow the limit surface cuts across a tight
+            # reverse fold. Re-project the smoothed shell, then thicken it.
+            from contact import clear_surface
+
+            ob = p.ob
+            clear_surface(ob, a.surfaces["Arm.R"], 0.0095, 0.023)
+            after = next(i for i, m in enumerate(ob.modifiers) if m.type == "SUBSURF")
+            if not ob.modifiers[after - 1].name.startswith("Contact | "):
+                raise ValueError("Expected a final elbow contact before subdivision")
+            ob.modifiers.move(after - 1, after)
 
 
 @contextmanager

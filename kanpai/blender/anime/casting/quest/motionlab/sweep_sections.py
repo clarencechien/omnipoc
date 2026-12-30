@@ -6,6 +6,7 @@ armhole is allowed. Missing rays never count as measurements of zero clearance.
 """
 
 import argparse
+import gzip
 import json
 from pathlib import Path
 import sys
@@ -236,7 +237,8 @@ def inspect(args):
     )
     if args.strict:
         result["sections"] = summary(results)
-    with args.output.open("x", encoding="utf-8") as f:
+    create = gzip.open if args.output.suffix == ".gz" else open
+    with create(args.output, "xt", encoding="utf-8") as f:
         f.write(json.dumps(result, allow_nan=False, separators=(",", ":")) + "\n")
     if args.strict:
         # Preserve individual ticks for inspection even if a fit fails.
@@ -247,7 +249,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path)
-    parser.add_argument("output", type=Path)
+    parser.add_argument("output", type=Path, help="JSON, optionally ending in .gz")
     parser.add_argument("shot")
     parser.add_argument("who")
     parser.add_argument("--ticks", type=int, nargs="+")

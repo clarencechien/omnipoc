@@ -20,6 +20,10 @@ ALLOWANCE = {
     ("10", "Senior"): (0.062, 0.054),
     ("26", "Senior"): (0.048, 0.043),
     ("27", "Senior"): (0.045, 0.043),
+    ("11", "Junior"): (0.0, 0.068),
+    ("28a", "Junior"): (0.0, 0.068),
+    ("11", "Senior"): (0.088, 0.0),
+    ("28a", "Senior"): (0.088, 0.0),
 }
 
 
@@ -52,13 +56,22 @@ def fit(a):
     if not senior and a.take.shot in ("26", "29a"):
         extent, width = (0.113, 0.079, 0.070), 0.020
     limits = {}
+    angle = 1.16
+    if a.take.shot in ("11", "28a"):
+        # The glasses meet across the table. The fold now starts at a
+        # different notch around the seam from a two-handed clap.
+        if senior:
+            angle, extent, width = 0.55, (0.147, 0.114, 0.093), 0.074
+        else:
+            angle, extent, width = 0.38, (0.115, 0.085, 0.078), 0.068
+            limits[".R"] = (0.006, 0.026)
     for sign, amount in zip((-1, 1), values, strict=True):
         if not amount:
             continue
         tag = side(sign)
         head = a.take.rest["Arm" + tag][0]
         name, path, theta, _ = a.inset[sign]
-        center = a.xyz(path[np.argmin(abs(theta + 1.16))])
+        center = a.xyz(path[np.argmin(abs(theta + angle))])
         for ob in a.rig.children:
             if ob.type != "MESH" or ob.hide_render:
                 continue

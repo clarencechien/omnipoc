@@ -1,0 +1,898 @@
+{
+  "clock": "25 fps. One-based output frames at the fractional source time.",
+  "positions": [
+    0.25,
+    0.35,
+    0.45,
+    0.55
+  ],
+  "rays_per_position": 32,
+  "actor_frames": 1398,
+  "layer_rays": 715776,
+  "paired": 682225,
+  "open_directions": 33551,
+  "shots": {
+    "11": {
+      "Senior": {
+        "frames": 116,
+        "keys": 127,
+        "hand": {
+          "side": ".R",
+          "wrist_shift_mm": 0.0,
+          "prop_space_bone_error_mm": 0.0
+        },
+        "sections": {
+          ".R": {
+            "exposure": [],
+            "outer": {
+              "rays": 14848,
+              "paired": 11779,
+              "least_paired": 20,
+              "skin_missing": 0,
+              "fabric_missing": 3069,
+              "closest_mm_tick_station": [
+                1.416,
+                48,
+                0.55
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14848,
+              "paired": 11639,
+              "least_paired": 20,
+              "skin_missing": 0,
+              "fabric_missing": 3209,
+              "closest_mm_tick_station": [
+                2.199,
+                55,
+                0.55
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          },
+          ".L": {
+            "exposure": [],
+            "outer": {
+              "rays": 14848,
+              "paired": 13202,
+              "least_paired": 21,
+              "skin_missing": 0,
+              "fabric_missing": 1646,
+              "closest_mm_tick_station": [
+                4.298,
+                114,
+                0.35
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14848,
+              "paired": 13243,
+              "least_paired": 21,
+              "skin_missing": 0,
+              "fabric_missing": 1605,
+              "closest_mm_tick_station": [
+                2.614,
+                113,
+                0.35
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          }
+        }
+      },
+      "Junior": {
+        "frames": 116,
+        "keys": 127,
+        "hand": {
+          "side": ".L",
+          "wrist_shift_mm": 0.0,
+          "prop_space_bone_error_mm": 0.0
+        },
+        "sections": {
+          ".R": {
+            "exposure": [],
+            "outer": {
+              "rays": 14848,
+              "paired": 14648,
+              "least_paired": 24,
+              "skin_missing": 0,
+              "fabric_missing": 200,
+              "closest_mm_tick_station": [
+                3.218,
+                27,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14848,
+              "paired": 14709,
+              "least_paired": 26,
+              "skin_missing": 0,
+              "fabric_missing": 139,
+              "closest_mm_tick_station": [
+                3.601,
+                105,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          },
+          ".L": {
+            "exposure": [],
+            "outer": {
+              "rays": 14848,
+              "paired": 14684,
+              "least_paired": 27,
+              "skin_missing": 0,
+              "fabric_missing": 164,
+              "closest_mm_tick_station": [
+                4.006,
+                57,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14848,
+              "paired": 14712,
+              "least_paired": 27,
+              "skin_missing": 0,
+              "fabric_missing": 136,
+              "closest_mm_tick_station": [
+                1.513,
+                59,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          }
+        }
+      },
+      "Lead": {
+        "frames": 116,
+        "keys": 127,
+        "hand": {
+          "side": ".R",
+          "wrist_shift_mm": 0.0,
+          "prop_space_bone_error_mm": 0.0
+        },
+        "sections": {
+          ".R": {
+            "exposure": [],
+            "outer": {
+              "rays": 14848,
+              "paired": 14683,
+              "least_paired": 27,
+              "skin_missing": 0,
+              "fabric_missing": 165,
+              "closest_mm_tick_station": [
+                3.048,
+                75,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14848,
+              "paired": 14679,
+              "least_paired": 27,
+              "skin_missing": 0,
+              "fabric_missing": 169,
+              "closest_mm_tick_station": [
+                1.286,
+                79,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          },
+          ".L": {
+            "exposure": [],
+            "outer": {
+              "rays": 14848,
+              "paired": 14764,
+              "least_paired": 26,
+              "skin_missing": 0,
+              "fabric_missing": 84,
+              "closest_mm_tick_station": [
+                4.928,
+                99,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14848,
+              "paired": 14783,
+              "least_paired": 27,
+              "skin_missing": 0,
+              "fabric_missing": 65,
+              "closest_mm_tick_station": [
+                2.958,
+                97,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          }
+        }
+      },
+      "Bob": {
+        "frames": 116,
+        "keys": 127,
+        "hand": {
+          "side": ".R",
+          "wrist_shift_mm": 0.0,
+          "prop_space_bone_error_mm": 0.0
+        },
+        "sections": {
+          ".R": {
+            "exposure": [],
+            "outer": {
+              "rays": 14848,
+              "paired": 14777,
+              "least_paired": 27,
+              "skin_missing": 0,
+              "fabric_missing": 71,
+              "closest_mm_tick_station": [
+                4.936,
+                74,
+                0.35
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14848,
+              "paired": 14784,
+              "least_paired": 27,
+              "skin_missing": 0,
+              "fabric_missing": 64,
+              "closest_mm_tick_station": [
+                2.935,
+                67,
+                0.35
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          },
+          ".L": {
+            "exposure": [],
+            "outer": {
+              "rays": 14848,
+              "paired": 14848,
+              "least_paired": 32,
+              "skin_missing": 0,
+              "fabric_missing": 0,
+              "closest_mm_tick_station": [
+                6.403,
+                12,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14848,
+              "paired": 14848,
+              "least_paired": 32,
+              "skin_missing": 0,
+              "fabric_missing": 0,
+              "closest_mm_tick_station": [
+                5.059,
+                19,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          }
+        }
+      },
+      "Host": {
+        "frames": 116,
+        "keys": 127,
+        "hand": {
+          "counter_lift_deg": {
+            ".L": 5.36,
+            ".R": 4.283
+          }
+        },
+        "sections": {
+          ".R": {
+            "exposure": [],
+            "outer": {
+              "rays": 14848,
+              "paired": 13445,
+              "least_paired": 22,
+              "skin_missing": 0,
+              "fabric_missing": 1403,
+              "closest_mm_tick_station": [
+                4.505,
+                8,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14848,
+              "paired": 13524,
+              "least_paired": 22,
+              "skin_missing": 0,
+              "fabric_missing": 1324,
+              "closest_mm_tick_station": [
+                2.562,
+                32,
+                0.35
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          },
+          ".L": {
+            "exposure": [],
+            "outer": {
+              "rays": 14848,
+              "paired": 13259,
+              "least_paired": 21,
+              "skin_missing": 0,
+              "fabric_missing": 1589,
+              "closest_mm_tick_station": [
+                3.907,
+                41,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14848,
+              "paired": 13359,
+              "least_paired": 21,
+              "skin_missing": 0,
+              "fabric_missing": 1489,
+              "closest_mm_tick_station": [
+                1.506,
+                46,
+                0.35
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          }
+        }
+      },
+      "Pony": {
+        "frames": 116,
+        "keys": 127,
+        "hand": {
+          "side": ".L",
+          "wrist_shift_mm": 0.0,
+          "prop_space_bone_error_mm": 0.0
+        },
+        "sections": {
+          ".R": {
+            "exposure": [],
+            "outer": {
+              "rays": 14848,
+              "paired": 14848,
+              "least_paired": 32,
+              "skin_missing": 0,
+              "fabric_missing": 0,
+              "closest_mm_tick_station": [
+                5.001,
+                3,
+                0.35
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14848,
+              "paired": 14848,
+              "least_paired": 32,
+              "skin_missing": 0,
+              "fabric_missing": 0,
+              "closest_mm_tick_station": [
+                3.065,
+                3,
+                0.35
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          },
+          ".L": {
+            "exposure": [],
+            "outer": {
+              "rays": 14848,
+              "paired": 14817,
+              "least_paired": 29,
+              "skin_missing": 0,
+              "fabric_missing": 31,
+              "closest_mm_tick_station": [
+                4.942,
+                101,
+                0.35
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14848,
+              "paired": 14821,
+              "least_paired": 29,
+              "skin_missing": 0,
+              "fabric_missing": 27,
+              "closest_mm_tick_station": [
+                2.994,
+                105,
+                0.35
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          }
+        }
+      }
+    },
+    "28a": {
+      "Junior": {
+        "frames": 117,
+        "keys": 117,
+        "hand": {
+          "side": ".L",
+          "wrist_shift_mm": 0.0,
+          "prop_space_bone_error_mm": 0.0
+        },
+        "sections": {
+          ".R": {
+            "exposure": [],
+            "outer": {
+              "rays": 14976,
+              "paired": 14600,
+              "least_paired": 24,
+              "skin_missing": 0,
+              "fabric_missing": 376,
+              "closest_mm_tick_station": [
+                2.158,
+                106,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14976,
+              "paired": 14680,
+              "least_paired": 26,
+              "skin_missing": 0,
+              "fabric_missing": 296,
+              "closest_mm_tick_station": [
+                3.62,
+                102,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          },
+          ".L": {
+            "exposure": [],
+            "outer": {
+              "rays": 14976,
+              "paired": 14881,
+              "least_paired": 27,
+              "skin_missing": 0,
+              "fabric_missing": 95,
+              "closest_mm_tick_station": [
+                3.977,
+                34,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14976,
+              "paired": 14925,
+              "least_paired": 28,
+              "skin_missing": 0,
+              "fabric_missing": 51,
+              "closest_mm_tick_station": [
+                1.662,
+                27,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          }
+        }
+      },
+      "Senior": {
+        "frames": 117,
+        "keys": 117,
+        "hand": {
+          "side": ".R",
+          "wrist_shift_mm": 0.0,
+          "prop_space_bone_error_mm": 0.0
+        },
+        "sections": {
+          ".R": {
+            "exposure": [],
+            "outer": {
+              "rays": 14976,
+              "paired": 12096,
+              "least_paired": 20,
+              "skin_missing": 0,
+              "fabric_missing": 2880,
+              "closest_mm_tick_station": [
+                1.445,
+                16,
+                0.55
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14976,
+              "paired": 11911,
+              "least_paired": 20,
+              "skin_missing": 0,
+              "fabric_missing": 3065,
+              "closest_mm_tick_station": [
+                2.207,
+                24,
+                0.55
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          },
+          ".L": {
+            "exposure": [],
+            "outer": {
+              "rays": 14976,
+              "paired": 13236,
+              "least_paired": 21,
+              "skin_missing": 0,
+              "fabric_missing": 1740,
+              "closest_mm_tick_station": [
+                4.418,
+                106,
+                0.35
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14976,
+              "paired": 13230,
+              "least_paired": 21,
+              "skin_missing": 0,
+              "fabric_missing": 1746,
+              "closest_mm_tick_station": [
+                2.726,
+                108,
+                0.35
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          }
+        }
+      },
+      "Lead": {
+        "frames": 117,
+        "keys": 117,
+        "hand": {
+          "side": ".R",
+          "wrist_shift_mm": 0.0,
+          "prop_space_bone_error_mm": 0.0
+        },
+        "sections": {
+          ".R": {
+            "exposure": [],
+            "outer": {
+              "rays": 14976,
+              "paired": 14845,
+              "least_paired": 27,
+              "skin_missing": 0,
+              "fabric_missing": 131,
+              "closest_mm_tick_station": [
+                3.029,
+                71,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14976,
+              "paired": 14822,
+              "least_paired": 27,
+              "skin_missing": 0,
+              "fabric_missing": 154,
+              "closest_mm_tick_station": [
+                1.287,
+                77,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          },
+          ".L": {
+            "exposure": [],
+            "outer": {
+              "rays": 14976,
+              "paired": 14788,
+              "least_paired": 26,
+              "skin_missing": 0,
+              "fabric_missing": 188,
+              "closest_mm_tick_station": [
+                4.927,
+                106,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14976,
+              "paired": 14831,
+              "least_paired": 27,
+              "skin_missing": 0,
+              "fabric_missing": 145,
+              "closest_mm_tick_station": [
+                2.958,
+                103,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          }
+        }
+      },
+      "Bob": {
+        "frames": 117,
+        "keys": 117,
+        "hand": {
+          "side": ".R",
+          "wrist_shift_mm": 0.0,
+          "prop_space_bone_error_mm": 0.0
+        },
+        "sections": {
+          ".R": {
+            "exposure": [],
+            "outer": {
+              "rays": 14976,
+              "paired": 14928,
+              "least_paired": 27,
+              "skin_missing": 0,
+              "fabric_missing": 48,
+              "closest_mm_tick_station": [
+                4.936,
+                67,
+                0.35
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14976,
+              "paired": 14930,
+              "least_paired": 27,
+              "skin_missing": 0,
+              "fabric_missing": 46,
+              "closest_mm_tick_station": [
+                2.94,
+                55,
+                0.35
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          },
+          ".L": {
+            "exposure": [],
+            "outer": {
+              "rays": 14976,
+              "paired": 14976,
+              "least_paired": 32,
+              "skin_missing": 0,
+              "fabric_missing": 0,
+              "closest_mm_tick_station": [
+                6.908,
+                74,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14976,
+              "paired": 14976,
+              "least_paired": 32,
+              "skin_missing": 0,
+              "fabric_missing": 0,
+              "closest_mm_tick_station": [
+                5.302,
+                1,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          }
+        }
+      },
+      "Pony": {
+        "frames": 117,
+        "keys": 117,
+        "hand": {
+          "side": ".L",
+          "wrist_shift_mm": 0.0,
+          "prop_space_bone_error_mm": 0.0
+        },
+        "sections": {
+          ".R": {
+            "exposure": [],
+            "outer": {
+              "rays": 14976,
+              "paired": 14976,
+              "least_paired": 32,
+              "skin_missing": 0,
+              "fabric_missing": 0,
+              "closest_mm_tick_station": [
+                5.012,
+                1,
+                0.35
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14976,
+              "paired": 14976,
+              "least_paired": 32,
+              "skin_missing": 0,
+              "fabric_missing": 0,
+              "closest_mm_tick_station": [
+                3.082,
+                1,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          },
+          ".L": {
+            "exposure": [],
+            "outer": {
+              "rays": 14976,
+              "paired": 14976,
+              "least_paired": 32,
+              "skin_missing": 0,
+              "fabric_missing": 0,
+              "closest_mm_tick_station": [
+                4.945,
+                103,
+                0.35
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14976,
+              "paired": 14976,
+              "least_paired": 32,
+              "skin_missing": 0,
+              "fabric_missing": 0,
+              "closest_mm_tick_station": [
+                2.989,
+                115,
+                0.35
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          }
+        }
+      },
+      "Host": {
+        "frames": 117,
+        "keys": 117,
+        "hand": {
+          "counter_lift_deg": {
+            ".L": 5.354,
+            ".R": 3.862
+          }
+        },
+        "sections": {
+          ".R": {
+            "exposure": [],
+            "outer": {
+              "rays": 14976,
+              "paired": 13531,
+              "least_paired": 22,
+              "skin_missing": 0,
+              "fabric_missing": 1445,
+              "closest_mm_tick_station": [
+                4.629,
+                102,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14976,
+              "paired": 13619,
+              "least_paired": 22,
+              "skin_missing": 0,
+              "fabric_missing": 1357,
+              "closest_mm_tick_station": [
+                2.619,
+                7,
+                0.35
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          },
+          ".L": {
+            "exposure": [],
+            "outer": {
+              "rays": 14976,
+              "paired": 13361,
+              "least_paired": 21,
+              "skin_missing": 0,
+              "fabric_missing": 1615,
+              "closest_mm_tick_station": [
+                3.914,
+                12,
+                0.25
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            },
+            "lining": {
+              "rays": 14976,
+              "paired": 13452,
+              "least_paired": 21,
+              "skin_missing": 0,
+              "fabric_missing": 1524,
+              "closest_mm_tick_station": [
+                1.504,
+                15,
+                0.35
+              ],
+              "cloth_before_skin": 0,
+              "review": []
+            }
+          }
+        }
+      }
+    }
+  }
+}

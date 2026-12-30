@@ -153,6 +153,8 @@
 
 [拍攝紀錄](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-jump.json)包含六人各 225 格，袖管可見性和桌面各檢查 1,350 次，沒有標出待查格。另做的[手部網格檢查](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-hands.json)共 2,700 次單手自交檢查，沒有量指腹到玻璃的距離。這兩項都不能代替原速看動作、慢放看關節和回看最終剪輯。
 
+**同樣是露出一點皮膚，先找出露在哪裡。** 店長短袖裡缺的是靠肩膀的一圈人體網格。馬尾女生的上臂剖面全都通過，從斜前方看，第 28a 鏡第 115、116 格仍然看到皮膚。加大布面間距沒用，追到手肘才找出袖口壓著的地方。重做時按彎肘角度讓局部皮膚最多內收 1.8 毫米。修完要看她從放下手到抬杯再收回來的每一格。見[兩次碰杯六人逐一試衣](kanpai/blender/anime/casting/quest/motionlab/sweep.md#兩次碰杯都逐人試衣)。
+
 **拿剪進去的那一格檢查。** 第 11 鏡碰杯的第 59 格，對應 Blender 的第 64.5 格。直接把動畫拉到第 59 格會看錯姿勢。用[輸出時刻](kanpai/blender/anime/casting/quest/motionlab/sweep.md#檢查輸出時刻)查子格插值，再比對同一時間的前版和新版。做手腕或腳底放大對照時，先拿掉歌詞遮擋。最後仍要在有歌詞的正片上看一次，確保觀眾看得到想傳達的動作。
 
 ### 把修正帶回其他鏡頭

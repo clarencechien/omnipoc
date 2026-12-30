@@ -442,6 +442,62 @@ class Soles(unittest.TestCase):
 
 
 class CrossSections(unittest.TestCase):
+    def test_clink_rejects_a_missing_performance_or_nearest_frame(self):
+        import sweep_clink as fit
+
+        with self.assertRaisesRegex(ValueError, "Missing"):
+            fit.publish({}, [])
+        rows = [dict(tick=i, source_time=round(1 + (i - 1) * 127 / 116, 6)) for i in range(1, 117)]
+        item = dict(
+            shot="11", actor="Junior", samples=127, frames=116, original_fit=False, results=rows
+        )
+        fit.check_clock(item, 127)
+        rows[58]["source_time"] = 65
+        with self.assertRaisesRegex(ValueError, "edit clock"):
+            fit.check_clock(item, 127)
+        rows.pop()
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            fit.check_clock(item, 127)
+
+    def test_release_clink_has_six_actors_at_both_clocks(self):
+        import sweep_clink as fit
+
+        report = fit.read(Path(__file__).with_name("kanpai-sweep-clink.json"))
+        rigs = fit.read(Path(__file__).with_name("kanpai-sweep-rig.json"))
+        count = pairs = rays = 0
+        for k in fit.SHOTS:
+            self.assertEqual(set(report["shots"][k]), set(fit.CAST))
+            for name, row in report["shots"][k].items():
+                self.assertEqual(row["frames"], LENGTH[k])
+                actor = rigs[k]["actors"][name]
+                self.assertEqual(row["keys"], actor["ticks"])
+                self.assertEqual(row["hand"], fit.check_hand(name, actor))
+                fit.require_fit(row["sections"], LENGTH[k])
+                count += LENGTH[k]
+                for section in row["sections"].values():
+                    for layer in ("outer", "lining"):
+                        pairs += section[layer]["paired"]
+                        rays += section[layer]["rays"]
+        self.assertEqual(report["actor_frames"], count)
+        self.assertEqual(report["layer_rays"], rays)
+        self.assertEqual(report["paired"], pairs)
+        self.assertEqual(report["open_directions"], rays - pairs)
+
+    def test_clink_rejects_a_switch_of_cup_hand(self):
+        import sweep_clink as fit
+
+        rig = json.loads(Path(__file__).with_name("kanpai-sweep-rig.json").read_bytes())
+        for k in fit.SHOTS:
+            for who in fit.CAST:
+                fit.check_hand(who, rig[k]["actors"][who])
+        actor = rig["28a"]["actors"]["Junior"]
+        actor["prop_space_bone_error_mm"] = {".R": 0.0}
+        with self.assertRaisesRegex(ValueError, "cup hand"):
+            fit.check_hand("Junior", actor)
+        actor["prop_space_bone_error_mm"] = {".L": 2.0}
+        with self.assertRaisesRegex(ValueError, "grip"):
+            fit.check_hand("Junior", actor)
+
     def test_fit_uses_the_insert_camera_clock(self):
         from sweep_sections import source_time
 
@@ -637,7 +693,20 @@ class Arms(unittest.TestCase):
         wide = select("Senior", "10", level, weight)
         np.testing.assert_array_equal(np.flatnonzero(wide != original), [1])
         np.testing.assert_array_equal(select("Junior", "10", level, weight), original)
+        for actor in ("Senior", "Host"):
+            for shot in ("03", "11", "28a"):
+                np.testing.assert_array_equal(select(actor, shot, level, weight), wide)
         np.testing.assert_array_equal(select("Senior", "21", level, weight), original)
+
+    def test_rolled_cuff_carries_only_the_flexing_band(self):
+        shoulder = np.array([0.18, 0, 1.4])
+        elbow = np.array([0.18, 0, 1.12])
+        arc = np.array([0.1, 0.59, 0.72, 0.924, 1.121, 1.42, 2.0])
+        surface = shoulder + arc[:, None] * (elbow - shoulder) + [0.021, -0.022, 0.0]
+        changes = stage.sleeve.cuff_pressure(surface, arc, shoulder, elbow)
+        np.testing.assert_allclose(changes @ (elbow - shoulder), 0, atol=1.0e-9)
+        self.assertAlmostEqual(np.linalg.norm(changes[3]), 0.0018, places=6)
+        np.testing.assert_allclose(np.delete(changes, 3, axis=0), 0, atol=1.0e-9)
 
     def test_forearm_pressure_leaves_wrist_elbow_and_fingers_untouched(self):
         elbow = np.array([0.19, -0.06, 1.08])

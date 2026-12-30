@@ -35,12 +35,18 @@ YOKE = {
 # On the broad jacket the most proximal skin loop used to end 26.23%
 # down the arm, across the first sampled section. Keep the extra ring from
 # the original figure, using the same weights farther down the sleeve.
-BROAD_CUT = frozenset(("09", "10", "11", "12", "13", "15", "19", "26", "27", "28a", "28b", "28c"))
+BROAD_CUT = frozenset(
+    ("03", "09", "10", "11", "12", "13", "15", "19", "26", "27", "28a", "28b", "28c")
+)
 
 
 def arm_selection(who, shot, fraction, weight):
     shell = weight > 0.52
-    if who == "Senior" and shot in BROAD_CUT:
+    # The same inner arm loop is missing on the cook's short jacket.
+    # Keep it on both sides of the counter, above the exposed forearm.
+    if (who == "Senior" and shot in BROAD_CUT) or (
+        who == "Host" and shot in ("03", "05", "08", "11", "28a", "29a")
+    ):
         shell |= (fraction < 0.35) & (weight > 0.40)
     return shell
 
@@ -450,10 +456,20 @@ def low_pose(a):
     keys(skin.data.shape_keys, "value", amount, "Forearm", key)
 
 
+def cuff_pressure(points, arc, start, end):
+    """Ease the flexing tissue under the turned cuff, away from the hand."""
+    axis = unit(end - start)
+    rel = points - start
+    radial = rel - (rel @ axis)[:, None] * axis
+    band = smooth((arc - 0.72) / 0.13) * smooth((1.121 - arc) / 0.163)
+    return -0.0018 * unit(radial) * band[:, None]
+
+
 def reach_fold(a):
     """Fit the skin in a pitched cuff without moving the hand or elbow."""
     till = (a.take.shot, a.who) == ("29a", "Junior")
-    if not till and (a.who not in ("Bob", "Pony") or a.take.shot != "20"):
+    cuff = (a.take.shot, a.who) == ("28a", "Pony")
+    if not (till or cuff) and (a.who not in ("Bob", "Pony") or a.take.shot != "20"):
         return
     from performer import keys
 
@@ -474,7 +490,11 @@ def reach_fold(a):
         key.data.foreach_set("co", (base + delta).astype("f").ravel())
         keys(skin.data.shape_keys, "value", amount, "Deltoid", key)
 
-    if till:
+    if cuff:
+        elbow = t.at("Forearm.L")
+        bend = np.degrees(angle(elbow - t.at(bone), t.at("Wrist.L") - elbow))
+        fit("cuff load", cuff_pressure(base, arc, start, end), smooth((bend - 40.0) / 27.0))
+    elif till:
         from sweep_motion import APPLAUSE
 
         start_tick, peak, *_ = APPLAUSE[t.shot, t.who]
@@ -589,6 +609,7 @@ SEAM_CLEARANCE = {
     ("20", "Pony", ".R"): (0.0038, 0.018),
     ("19", "Pony", ".R"): (0.0038, 0.018),
     ("03", "Pony", ".L"): (0.0038, 0.018),
+    ("11", "Pony", ".L"): (0.0038, 0.018),
     ("11", "Junior", ".L"): (0.0095, 0.030),
     ("28a", "Junior", ".L"): (0.0105, 0.030),
 }
@@ -601,6 +622,8 @@ def ease_inset(a):
     # Its tight inner seam needs clearance after final subdivision only.
     if (a.take.shot, a.who) == ("03", "Junior"):
         return {".L": (0.0075, 0.027)}
+    if (a.take.shot, a.who) == ("03", "Senior"):
+        return {".L": (0.006, 0.026)}
     return fit(a)
 
 

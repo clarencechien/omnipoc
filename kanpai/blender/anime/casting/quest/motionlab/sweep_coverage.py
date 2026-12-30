@@ -10,7 +10,7 @@ from pathlib import Path
 from cut_motion import HERE, BOUNDS, LENGTH, FPS, TOTAL, IDS
 from cut_motion import chapter_list, check_picture, digest, frame_hashes, sound
 from score import NAMES
-from sweep_edit import BASE, SOURCE
+from sweep_edit import BASE, SOURCE, review_paths, reviewed
 
 PRIOR = {"23": "河堤步態", "30a": "離店步態", "28d": "座位碰杯"}
 ESTABLISHING = {"01", "14", "29b", "30c"}
@@ -31,7 +31,7 @@ def stamp(frame):
     return f"{minute:02}:{r/FPS:05.2f}"
 
 
-def compare(previous, movie, replaced, required, jump=None):
+def compare(previous, movie, replaced, required, excerpts=None):
     """Count changed decoded frames, not packets, cuts or records."""
     if len(previous) != TOTAL or len(movie) != TOTAL:
         raise ValueError("Incomplete film")
@@ -48,10 +48,12 @@ def compare(previous, movie, replaced, required, jump=None):
         elif delta:
             raise ValueError(("Changed held chapter", k, delta[0]))
         changed[k] = len(delta)
-    if jump is not None:
-        a, b = BOUNDS["21"]
-        if jump != movie[a:b]:
-            raise ValueError("Jump excerpt differs from master")
+    for k, pictures in (excerpts or {}).items():
+        if k not in replaced:
+            raise ValueError((k, "Reviewed shot missing from new pictures"))
+        a, b = BOUNDS[k]
+        if pictures != movie[a:b]:
+            raise ValueError((k, "Reviewed excerpt differs from master"))
     return changed
 
 
@@ -114,7 +116,7 @@ def check_take(k, take, sha):
         raise ValueError((k, "Wrong chapter length"))
 
 
-def report(movie, required, jump=JUMP):
+def report(movie, required, jump=JUMP, matches=()):
     previous = read(BASE.with_suffix(".json"))
     meta = read(movie.with_suffix(".json"))
     if digest(movie) != meta["sha256"] or digest(BASE) != SOURCE or meta["source_sha256"] != SOURCE:
@@ -137,14 +139,26 @@ def report(movie, required, jump=JUMP):
         raise ValueError("Mismatch between retakes and chapter list")
     if set(shots) & (set(PRIOR) | ESTABLISHING):
         raise ValueError("Check separate earlier editions")
-    if "21" in shots and digest(jump) != read(jump.with_suffix(".json"))["sha256"]:
-        raise ValueError("Wrong reference clip")
+    references = review_paths(shots, matches=matches)
+    if "21" in shots:
+        references.setdefault("21", jump)
+    for k, take in takes.items():
+        signed = take.get("matched_excerpt")
+        if signed and k not in references:
+            default = {"20": "fives", "10": "cake"}.get(k)
+            if not default:
+                raise ValueError((k, "Pass the checked clip with --match"))
+            references[k] = HERE / f"kanpai-sweep-{default}.mp4"
+        if k in references:
+            check = reviewed(k, references[k], take["sources"])
+            if signed and check != signed:
+                raise ValueError((k, "Review differs from retake ledger"))
     delta = compare(
         frame_hashes(BASE),
         frame_hashes(movie),
         shots,
         required,
-        frame_hashes(jump) if "21" in shots else None,
+        {k: frame_hashes(path) for k, path in references.items()},
     )
     if sum(delta.values()) + meta["unmodified_frames"] != TOTAL:
         raise ValueError("Incorrect change count")
@@ -188,12 +202,15 @@ def report(movie, required, jump=JUMP):
         if warnings
         else "這批已記錄的檢查沒有標出待覆核的格號。"
     )
-    jump_text = "另將 225 格跳杯短片逐格比對全曲。" if "21" in shots else ""
+    review_text = ""
+    if references:
+        names = "、".join(f"第 {k} 鏡（{LENGTH[k]} 格）" for k in sorted(references))
+        review_text = f"{names}的畫面也與已發出的短片逐格相同。"
     return "\n".join(
         [
             "# 逐鏡交片紀錄",
             "",
-            f"[新版全曲]({movie.name}) 與[前一版]({BASE.name})的解碼畫面逐格比對，共 **{len(takes)} 鏡、{values:,} 格**換成重拍畫面。其餘 {TOTAL-values:,} 格完全相同。{jump_text}兩版的 AAC、36 章標題及時間相同。歌詞保留日文、正體中文兩排。",
+            f"[新版全曲]({movie.name}) 與[前一版]({BASE.name})的解碼畫面逐格比對，共 **{len(takes)} 鏡、{values:,} 格**換成重拍畫面。其餘 {TOTAL-values:,} 格完全相同。{review_text}兩版的 AAC、36 章標題及時間相同。歌詞保留日文、正體中文兩排。",
             "",
             f"**這次剪入步態修正的鏡頭**　{gait}。河堤和五人離店沿用已修過的第 23、30a 鏡。第 28d 鏡沿用上一次的碰杯。",
             "",
@@ -225,8 +242,9 @@ if __name__ == "__main__":
     ap.add_argument("report", type=Path)
     ap.add_argument("--require", nargs="+", choices=IDS, default=[])
     ap.add_argument("--jump", type=Path, default=JUMP)
+    ap.add_argument("--match", action="append", nargs=2, metavar=("SHOT", "CLIP"), default=[])
     opts = ap.parse_args()
-    text = report(opts.movie, opts.require, opts.jump)
+    text = report(opts.movie, opts.require, opts.jump, opts.match)
     with opts.report.open("x", encoding="utf-8") as out:
         out.write(text)
     print(text.splitlines()[2])

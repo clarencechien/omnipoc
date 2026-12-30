@@ -165,19 +165,47 @@ def settings(row):
     return config
 
 
-def match_jump(path, parts, dest):
-    """Use the signed-off H.264 pictures, not another variable-rate encode."""
+def review_paths(shots, jump=None, matches=()):
+    paths = {}
+    for k, path in ([("21", jump)] if jump else []) + list(matches):
+        if k not in shots or k in paths:
+            raise ValueError((k, "Unknown or repeated review shot"))
+        paths[k] = Path(path).resolve()
+    return paths
+
+
+def reviewed(shot, path, parts):
+    """Tie a published clip to its camera, pickup batches and bilingual timeline."""
     info = json.loads(path.with_suffix(".json").read_bytes())
-    if info.get("takes") != ["21"] or info.get("languages") != ["ja", "zh-Hant"]:
-        raise ValueError("Expected the bilingual standalone jump")
-    if digest(path) != info["sha256"] or info["retakes"]["21"]["sources"] != parts:
-        raise ValueError("Jump excerpt is stale or uses other renders")
-    copy_range(path, 0, LENGTH["21"], dest)
+    if (
+        info.get("takes") != [shot]
+        or info.get("languages") != ["ja", "zh-Hant"]
+        or info.get("dimensions") != [1280, 720]
+        or info.get("fps") != FPS
+        or info.get("frames") != LENGTH[shot]
+    ):
+        raise ValueError((shot, "Expected a bilingual standalone excerpt"))
+    take = info["retakes"][shot]
+    if (
+        digest(path) != info["sha256"]
+        or take["sources"] != parts
+        or take["start"] != BOUNDS[shot][0]
+        or take["count"] != LENGTH[shot]
+        or take["first_fitting_ticks"]
+    ):
+        raise ValueError((shot, "Excerpt is stale or uses other renders"))
+    return info["sha256"]
+
+
+def match_review(shot, path, parts, dest):
+    review_hash = reviewed(shot, path, parts)
+    copy_range(path, 0, LENGTH[shot], dest)
     if frame_hashes(path) != frame_hashes(dest):
-        raise ValueError("Jump picture mismatch after removing excerpt audio")
+        raise ValueError((shot, "Picture mismatch after removing excerpt audio"))
+    return review_hash
 
 
-def chapter(folder, out, shot, *, jump=None):
+def chapter(folder, out, shot, *, reference=None):
     dest = out / (shot + ".mp4")
     with tempfile.TemporaryDirectory(prefix="sweep-cut-") as tmp:
         wd = Path(tmp)
@@ -191,8 +219,9 @@ def chapter(folder, out, shot, *, jump=None):
         content, windows = typeset(lyrics)
         (wd / "lyrics.ass").write_text(content, encoding="utf-8")
         picture = wd / "title.mp4"
-        if shot == "21" and jump:
-            match_jump(jump, parts, picture)
+        matched = None
+        if reference:
+            matched = match_review(shot, reference, parts, picture)
         elif windows or clean.suffix == ".y4m":
             run(
                 [
@@ -251,7 +280,7 @@ def chapter(folder, out, shot, *, jump=None):
         lines=proof,
         seconds=round(sum(r["seconds"] for r in rows), 1),
         sources=parts,
-        matched_excerpt=digest(jump) if jump and shot == "21" else None,
+        matched_excerpt=matched,
         tables=table_summary(rows),
         sleeves=lens_summary(rows),
         hems=lens_summary(rows, "hems"),
@@ -267,9 +296,8 @@ def chapter(folder, out, shot, *, jump=None):
     return dest
 
 
-def publish(work, out, shots, *, movie=False, reel=None, jump=None):
-    if jump and "21" not in shots:
-        raise ValueError("--match-jump requires shot 21")
+def publish(work, out, shots, *, movie=False, reel=None, jump=None, matches=()):
+    references = review_paths(shots, jump, matches)
     if digest(BASE) != SOURCE:
         raise ValueError("Wrong master")
     if len(set(shots)) != len(shots):
@@ -285,7 +313,7 @@ def publish(work, out, shots, *, movie=False, reel=None, jump=None):
         titles = {}
         for shot in sorted(shots, key=lambda k: BOUNDS[k]):
             print("VERIFY", shot, flush=True)
-            title = titles[shot] = chapter(work, temp, shot, jump=jump)
+            title = titles[shot] = chapter(work, temp, shot, reference=references.get(shot))
             info[shot] = json.loads(title.with_suffix(".json").read_bytes())
         if movie:
             name = "kanpai-sweep-mv.mp4"
@@ -329,6 +357,14 @@ if __name__ == "__main__":
     p.add_argument(
         "--match-jump", type=Path, help="Copy the reviewed 21 picture and recheck both lyric lines"
     )
+    p.add_argument(
+        "--match",
+        action="append",
+        nargs=2,
+        metavar=("SHOT", "CLIP"),
+        default=[],
+        help="Reuse the checked pictures of one bilingual clip. Repeat for each shot.",
+    )
     args = p.parse_args()
     publish(
         args.folder.resolve(),
@@ -336,5 +372,6 @@ if __name__ == "__main__":
         args.shots,
         movie=args.movie,
         reel=args.reel,
-        jump=args.match_jump.resolve() if args.match_jump else None,
+        jump=args.match_jump,
+        matches=args.match,
     )

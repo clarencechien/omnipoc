@@ -181,7 +181,22 @@ python3 sweep_compare.py "$out/review/kanpai-sweep-jump.mp4" "$out/review" --jum
 
 **確認短片和全曲用同一份畫面。** 同一批畫面燒字後再編碼一次，即使用相同設定，解碼結果也可能不同。先照上節輸出九秒短片。製作全曲時，在 `sweep_edit.py` 的 `--movie` 後面加上 `--match-jump "$out/review/kanpai-sweep-jump.mp4"`。程式逐批檢查來源和雜湊，複製審過的視訊，再驗兩排字幕。這一步只沿用短片的影像，聲音仍來自完整原曲。
 
-只靠骨架報告容易把試演當成已交付的畫面。[逐鏡驗收程式](sweep_coverage.py)讀取兩版全曲，逐格比解碼後的 YUV。要重拍的鏡頭即使只混進一格前版，也會列出鏡號並停止。任何沿用鏡頭如果多換一格也要重查。第 21 鏡額外用已發布的九秒片段檢查剪接位置。音軌、章節時間和每鏡的歌詞檢查紀錄一起核對。
+**每一支看過的短片分開核對。** 多支短片加上多組 `--match 鏡號 片名`。短片旁邊的同名 JSON 記著原生批次、補拍批次及順序。漏掉一批補拍、拿錯機位、同鏡指定兩次或夾入早期試衣的版本，剪輯程式都會停止。舊的 `--match-jump` 等同指定第 21 鏡。
+
+下例讓第 20、21 鏡都沿用各自的短片。假設兩鏡的原生分批都在同一個 `prints` 目錄，輸出到獨立的測試資料夾。
+
+```bash
+python3 sweep_edit.py "$out/prints" "$out/two" 20 21 --movie \
+  --match 20 "$out/review/kanpai-sweep-fives.mp4" \
+  --match 21 "$out/review/kanpai-sweep-jump.mp4"
+python3 sweep_coverage.py "$out/two/kanpai-sweep-mv.mp4" "$out/two/check.md" --require 20 21 \
+  --match 20 "$out/review/kanpai-sweep-fives.mp4" \
+  --match 21 "$out/review/kanpai-sweep-jump.mp4"
+```
+
+這次兩鏡接片測試中，124 格辦公室和 225 格跳杯都和各自短片逐格相同。另有 4,591 格與前版相同。這個數字只代表兩鏡測試，整支 MV 要再讀一次最終輸出。
+
+只靠骨架報告容易把試演當成已交付的畫面。[逐鏡驗收程式](sweep_coverage.py)讀取兩版全曲，逐格比解碼後的 YUV。要重拍的鏡頭即使只混進一格前版，也會列出鏡號並停止。任何沿用鏡頭如果多換一格也要重查。凡是在剪輯時指定過的短片，都要另外比對剪接位置。音軌、章節時間和每鏡的歌詞檢查紀錄一起核對。
 
 ```bash
 python3 sweep_coverage.py "$out/review/kanpai-sweep-mv.mp4" "$out/review/check.md" --require 02 06 17 18 20 21 22 30b

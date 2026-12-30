@@ -148,8 +148,27 @@ class Frames(unittest.TestCase):
             return_value=json.loads(reference.with_suffix(".json").read_bytes())["sha256"],
         ), patch.object(edit, "copy_range") as copy:
             with self.assertRaisesRegex(ValueError, "stale"):
-                edit.match_jump(reference, [], "stale.mp4")
+                edit.match_review("21", reference, [], "stale.mp4")
             copy.assert_not_called()
+
+    def test_reviewed_shot_must_be_present_once_and_use_its_own_pickups(self):
+        import sweep_edit as edit
+        from unittest.mock import patch
+
+        reference = edit.HERE / "kanpai-sweep-fives.mp4"
+        receipt = json.loads(reference.with_suffix(".json").read_bytes())
+        parts = receipt["retakes"]["20"]["sources"]
+        self.assertTrue(any(p.get("pickup") for p in parts))
+        with patch.object(edit, "digest", return_value=receipt["sha256"]):
+            self.assertEqual(edit.reviewed("20", reference, parts), receipt["sha256"])
+            with self.assertRaisesRegex(ValueError, "standalone"):
+                edit.reviewed("21", reference, parts)
+            with self.assertRaisesRegex(ValueError, "stale"):
+                edit.reviewed("20", reference, [p for p in parts if not p.get("pickup")])
+        with self.assertRaisesRegex(ValueError, "repeated"):
+            edit.review_paths(["20"], matches=[("20", reference), ("20", reference)])
+        with self.assertRaisesRegex(ValueError, "Unknown"):
+            edit.review_paths(["21"], matches=[("20", reference)])
 
     def test_movie_requires_the_actual_new_frames(self):
         from sweep_coverage import BOUNDS, compare, TOTAL
@@ -160,17 +179,29 @@ class Frames(unittest.TestCase):
         jump = [x + TOTAL for x in range(lo, hi)]
         film[lo:hi] = jump
         shots = {"21": [lo, hi]}
-        observed = compare(previous, film, shots, ["21"], jump)
+        observed = compare(previous, film, shots, ["21"], {"21": jump})
         self.assertEqual(observed["21"], 225)
         self.assertEqual(sum(observed.values()), 225)
         for required, reference in [(["21", "02"], jump), (["21"], jump[::-1])]:
             with self.assertRaises(ValueError):
-                compare(previous, film, shots, required, reference)
+                compare(previous, film, shots, required, {"21": reference})
         for index in (lo - 1, lo, hi - 1, hi):
             mismatch = list(film)
             mismatch[index] = previous[index] if lo <= index < hi else -1
             with self.assertRaises(ValueError):
                 compare(previous, mismatch, shots, ["21"])
+
+        left = BOUNDS["20"][0]
+        earlier = [x + TOTAL for x in range(left, lo)]
+        film[left:lo] = earlier
+        shots["20"] = [left, lo]
+        self.assertEqual(
+            sum(compare(previous, film, shots, ["20", "21"], {"20": earlier, "21": jump}).values()),
+            349,
+        )
+        film[lo - 1] += 1
+        with self.assertRaisesRegex(ValueError, "excerpt differs"):
+            compare(previous, film, shots, ["21"], {"20": earlier, "21": jump})
 
     def test_missing_checks_are_not_clean_checks(self):
         from sweep_coverage import observations

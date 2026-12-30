@@ -28,6 +28,14 @@ FRAMES = {
         ),
     ],
     "20": [
+        (
+            90,
+            345,
+            371,
+            53,
+            "後輩舉起右手",
+            "左圖為初拍，白袖口融進白板。右圖保持相同手勢，改用偏冷的板面",
+        ),
         (99, 642, 351, 83, "中間的主角", "雙臂往上帶，留意肩頭、腋下和舉過頭頂的雙手"),
         (99, 334, 392, 84, "短髮女生與後輩", "左邊兩人在第 98 至 100 格拍合，看兩人的手和肩膀"),
         (105, 956, 399, 84, "馬尾女生與前輩", "右邊兩人晚一拍，第 105、106 格掌心最靠近"),
@@ -55,11 +63,13 @@ def make(prints, dest, shot):
         entries = []
         for index, (frame, x, y, size, title, hint) in enumerate(FRAMES[shot]):
             row = (shot, frame, frame, x, y, size, f"{title}　·　第 {frame} 格", hint)
-            fitting = shot == "10" and frame in (68, 186)
+            fitting = (shot == "10" and frame in (68, 186)) or (shot == "20" and frame == 90)
             if fitting and not any(
                 src.get("pickup") and src["lo"] <= frame <= src["hi"] for src in parts
             ):
-                raise ValueError("The applause comparison needs the replacement shoulder")
+                raise ValueError(
+                    "Missing replacement material or pose for the requested comparison"
+                )
             item = card(
                 wd,
                 first if fitting else BASE,

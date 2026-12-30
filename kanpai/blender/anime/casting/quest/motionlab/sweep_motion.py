@@ -240,6 +240,12 @@ def move(t, s):
     return c
 
 
+def chest_radius(p):
+    """Effective distance to the centreline in the chest's elliptical section."""
+    z = np.clip(p[..., 2], -0.02, 0.20)
+    return np.hypot(0.96 * p[..., 0], (1 + 1.38 * z) * p[..., 1])
+
+
 def outside_elbow(shoulder, wrist, direction, a, b, side_sign, size):
     """Solve the elbow pole on the circle between shoulder and wrist.
 
@@ -266,8 +272,7 @@ def outside_elbow(shoulder, wrist, direction, a, b, side_sign, size):
     bend = np.degrees(angle(wrist[:, None] - elbows, u[:, None]))
 
     def crowding(p, thickness):
-        z = np.clip(p[:, :, 2], -0.020, 0.20)
-        dist = np.hypot(0.96 * p[:, :, 0], (1 + 1.38 * z) * p[:, :, 1])
+        dist = chest_radius(p)
         return np.maximum(0, size + thickness - dist) * 1e3
 
     upper = crowding((elbows + shoulder[:, None]) * 0.5, 0.043)
@@ -286,31 +291,67 @@ def outside_elbow(shoulder, wrist, direction, a, b, side_sign, size):
     return low * np.cos(preferred)[:, None] + out * np.sin(preferred)[:, None]
 
 
+# Frames are inclusive take ticks. The first two marks delimit the ease-in.
+# The next four values are the new wrist-pair centre and the torso envelope
+# in millimetres, in the local chest frame. The measured neutral wrist-pair
+# positions vary with staging (standing, seated or facing across the cake).
+APPLAUSE = {
+    ("09", "Junior"): (43, 57, -32, -307, 260, 139),
+    ("10", "Junior"): (31, 46, -32, -307, 260, 139),
+    ("10", "Senior"): (43, 56, 40, -391, 283, 241),
+    ("26", "Junior"): (183, 199, -32, -307, 260, 139),
+    ("26", "Senior"): (193, 207, 40, -391, 295, 223),
+    # The Lead holds his palms together for a wish in 26. A held prayer
+    # has no active striking hand. Keep its original reach and timing.
+    ("27", "Lead"): (100, 119, 0, -309, 268, 133),
+    ("27", "Junior"): (0, 1, -48, -324, 272, 139),
+    ("27", "Senior"): (0, 1, 56, -391, 295, 223),
+    ("27", "Bob"): (0, 1, 16, -305, 198, 117),
+    ("27", "Pony"): (0, 1, -6, -301, 216, 115),
+    ("29a", "Junior"): (66, 81, -11, -302, 302, 139),
+    ("29a", "Bob"): (73, 88, -21, -292, 215, 117),
+    ("29a", "Pony"): (80, 95, 38, -265, 248, 115),
+}
+BENCH = {
+    "Junior": (-51, -240, 238),
+    "Senior": (46, -211, 234),
+    "Lead": (0, -250, 247),
+    "Bob": (29, -257, 144),
+    "Pony": (-18, -250, 182),
+}
+TILL = {"Junior": (0, -261, 282), "Bob": (-6, -257, 182), "Pony": (59, -245, 233)}
+
+
+def clap_path(shot, who, mid, width):
+    start, peak, x, y, z, radius = APPLAUSE[shot, who]
+    ticks = np.arange(len(mid)) + 1
+    go = smooth((ticks - start) / (peak - start))
+    if (shot, who) == ("27", "Lead"):
+        go *= smooth((266 - ticks) / 25)
+    anchor = TILL if shot == "29a" else BENCH
+    base = np.asarray(anchor[who]) / 1000
+    sway = {"Senior": (0.34, 0.56, 0.54), "Junior": (0.47, 0.68, 0.81)}
+    target = np.array([x, y, z]) / 1000 + (mid - base) * sway.get(who, (0.56, 0.66, 0.77))
+    if who == "Senior":
+        # Keep the opening hands clear of the smile.
+        away = lowpass(smooth((width - 0.087) / 0.154), 2)
+        target += away[:, None] * [-0.006, 0.0, -0.039]
+    return go, (target - mid) * go[:, None], radius * 0.001
+
+
 def applause(t):
     """Translate the hand pair together, keeping all relative finger keys."""
-    if t.shot != "10" or t.who not in ("Senior", "Junior"):
+    if (t.shot, t.who) not in APPLAUSE:
         return
+    if not hasattr(t, "clap_gap"):
+        raise ValueError("Missing applause controller")
     heavy = t.who == "Senior"
     chest = t.R["Chest"]
     center = t.at("Chest")
-    mid = mul(T(chest), 0.5 * (t.at("Wrist.R") + t.at("Wrist.L")) - center)
-    phase = np.arange(t.F) + 1
-    go = smooth((phase - 43) / 13) if heavy else smooth((phase - 31) / 15)
-    # Keep the authored beat and some sway. Match the two different
-    # seated chest depths and the intervening space above the table.
-    if heavy:
-        target = np.array([0.040, -0.391, 0.283])
-        distance = target + (mid - [0.046, -0.211, 0.234]) * [0.34, 0.56, 0.54]
-        # Drop the wrists on release so the open palm clears the smile.
-        away = lowpass(smooth((length(t.at("Wrist.R") - t.at("Wrist.L")) - 0.087) / 0.154), 2)
-        distance += away[:, None] * [-0.006, 0.0, -0.039]
-    else:
-        distance = np.array([-0.032, -0.307, 0.260]) + (mid - [-0.051, -0.24, 0.238]) * [
-            0.47,
-            0.68,
-            0.81,
-        ]
-    travel = mul(chest, (distance - mid) * go[:, None])
+    a, b = t.at("Wrist.R"), t.at("Wrist.L")
+    mid = mul(T(chest), 0.5 * (a + b) - center)
+    go, offset, radius = clap_path(t.shot, t.who, mid, length(a - b))
+    travel = mul(chest, offset)
     for s in (-1, 1):
         tag = side(s)
         clav, upper, fore, twist, wrist = [
@@ -335,7 +376,7 @@ def applause(t):
             a,
             b,
             s,
-            0.241 if heavy else 0.139,
+            radius,
         )
         pole = original + (mul(chest, outward) - original) * go[:, None]
         el = hinge(q, dest, a, b, pole)

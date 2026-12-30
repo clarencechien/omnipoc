@@ -25,6 +25,33 @@ ROOT = os.getenv("KANPAI_SWEEP")
 
 
 class Frames(unittest.TestCase):
+    def test_wall_and_sleeve_stay_separate_for_the_whole_take(self):
+        self.assertEqual(render.board_finish("20"), "98b7ca")
+        self.assertIsNone(render.board_finish("17"))
+        with self.assertRaises(ValueError):
+            render.board_finish("17", True)
+        args = SimpleNamespace(
+            shot="20",
+            threshold=0.157,
+            minimum=2,
+            samples=4,
+            first_fitting=False,
+            subdivision=None,
+            bounces=4,
+            ivory_board=False,
+        )
+        config = dict(minimum=2, first_fitting=False, subdivision=None, limit=4)
+        receipt = dict(frames=[dict(threshold=0.157, config=config)])
+        with self.assertRaises(ValueError):
+            render.resumed(receipt, args)
+        args.ivory_board = True
+        render.resumed(receipt, args)
+        config["board"] = render.WALL_BOARD
+        with self.assertRaises(ValueError):
+            render.resumed(receipt, args)
+        args.ivory_board = False
+        render.resumed(receipt, args)
+
     def test_partition(self):
         for k, count in LENGTH.items():
             for size in (1, 21, 24, 30, 320):
@@ -373,6 +400,26 @@ class Arms(unittest.TestCase):
         shirt = data["Senior"]["shirt"]
         self.assertEqual(sum(shirt.values()), 609)
         self.assertFalse(any("Shirt front" in s for s in shirt))
+
+    def test_each_clap_keeps_the_envelope_out_of_the_wrist_path(self):
+        self.assertNotIn(("26", "Lead"), motion.APPLAUSE)
+        for (k, name), cfg in motion.APPLAUSE.items():
+            mid = np.broadcast_to(np.array([0.01, -0.23, 0.22]), (LENGTH[k], 3))
+            go, delta, extent = motion.clap_path(k, name, mid, np.full(len(mid), 0.091))
+            self.assertAlmostEqual(go.max(), 1.0)
+            self.assertAlmostEqual(extent * 1000, cfg[-1])
+            self.assertTrue(np.isfinite(delta).all())
+            self.assertTrue((delta[go == 0] == 0).all())
+            if (k, name) == ("27", "Lead"):
+                np.testing.assert_array_equal(go[[0, -1]], 0)
+        # An apparently good world-space position can be inside a turned body.
+        r = xr(np.linspace(0.5, 1.5, 218))
+        center = np.zeros((218, 3))
+        center[:, 0] = 2.0
+        inside = mul(r, np.array([0.116, -0.079, 0.009])) + center
+        outside = mul(r, np.array([0.245, -0.24, 0.045])) + center
+        self.assertLess(audit.clap_envelope("10", "Senior", r, center, inside)[0], 0)
+        self.assertGreater(audit.clap_envelope("10", "Senior", r, center, outside)[0], 60)
 
     def test_cake_applause(self):
         edge = table.PUB_TABLE.high

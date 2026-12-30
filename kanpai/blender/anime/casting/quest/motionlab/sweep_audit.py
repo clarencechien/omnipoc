@@ -153,14 +153,35 @@ def impact_bounds(nearest, expected=16):
     return closest
 
 
+def clap_envelope(shoulder_shot, name, chest_rotation, chest_center, elbow):
+    """Score the elbow centre against a fitted torso, not actual cloth."""
+    key = shoulder_shot, name
+    start, peak, *_, radius_mm = stage.motion.APPLAUSE[key]
+    tick = np.arange(len(elbow)) + 1
+    active = tick >= peak
+    if key == ("27", "Lead"):
+        active &= tick <= 241
+    if not active.any():
+        raise ValueError(("No full clap", key))
+    local = mul(T(chest_rotation), elbow - chest_center)
+    score = stage.motion.chest_radius(local) * 1000 - radius_mm
+    j = int(np.where(active, score, np.inf).argmin())
+    return [round(float(score[j]), 3), j + 1]
+
+
 def check(t, work):
     k = t.shot
     old = grip(t)
     original = {s: arm(t, s) for s in SIDES}
     hands = {s: point(t.world, t.at("Wrist" + s)) for s in SIDES}
     prop = {s: t.world @ p for s, p in t.props.items()}
-    applause = k == "10" and t.who in ("Senior", "Junior")
+    applause = (k, t.who) in stage.motion.APPLAUSE
     if applause:
+
+        def envelope(s):
+            return clap_envelope(k, t.who, t.R["Chest"], t.at("Chest"), t.at("Forearm" + s))
+
+        envelope_before = {s: envelope(s) for s in SIDES}
         fingers = {
             name: point(t.world, t.at(name, 1)) for name in t.parents if name.startswith("Finger.")
         }
@@ -221,7 +242,12 @@ def check(t, work):
         # A shared shift changes the world position of both wrists. Check
         # the complete hand pair in one wrist frame, including the other
         # hand's fingertips and all intermediate joints.
-        first = 48 if t.who == "Senior" else 32
+        first = {("10", "Senior"): 48, ("10", "Junior"): 32, ("26", "Senior"): 206}.get(
+            (k, t.who), 1
+        )
+        envelope_after = {s: envelope(s) for s in SIDES}
+        if any(row[0] < 50 for row in envelope_after.values()):
+            raise ValueError(("Elbow inside coat", k, t.who, envelope_after))
         shift = point(t.world, t.at("Wrist.R")) - hands[".R"]
         drift = max(
             float(length((point(t.world, t.at(key, 1)) - before - shift)[first - 1 :]).max())
@@ -230,7 +256,10 @@ def check(t, work):
         if drift > 1e-6 or len(fingers) != 30:
             raise ValueError(("applause finger contact", t.who, drift))
         result.setdefault("applause", {}).update(
-            finger_keys=len(fingers), from_tick=first, max_relative_error_mm=round(1000 * drift, 6)
+            finger_keys=len(fingers),
+            from_tick=first,
+            max_relative_error_mm=round(1000 * drift, 6),
+            full_lift_elbow_margin_mm_at_tick={"before": envelope_before, "after": envelope_after},
         )
     if hasattr(t, "counter"):
         result["counter_lift_deg"] = t.counter

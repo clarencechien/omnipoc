@@ -11,6 +11,35 @@ import sweep_stage
 import spool
 from score import LENGTH, BOUNDS, CASTING
 
+# The cream-white cuff sits in front of the equally bright enamel board
+# in the high five. Use a cool enamel in the set for the whole take.
+STOCK_BOARD = "f5eedf"
+WALL_BOARD = "98b7ca"
+
+
+def board_finish(shot, ivory=False):
+    if shot == "20":
+        return STOCK_BOARD if ivory else WALL_BOARD
+    if ivory:
+        raise ValueError("Only shot 20 has this whiteboard")
+    return None
+
+
+def enamel(tint):
+    import bpy
+    import numpy as np
+    from shapes import col
+
+    panel = bpy.data.materials["Enamel board"]
+    base = panel.node_tree.nodes["Principled BSDF"].inputs["Base Color"]
+    if (
+        not panel.users
+        or base.is_linked
+        or not np.allclose(base.default_value[:3], col(STOCK_BOARD), atol=1e-5)
+    ):
+        raise ValueError("Board shader changed")
+    base.default_value = (*col(tint), 1.0)
+
 
 def span(shot, lo, hi):
     if shot not in LENGTH or not (1 <= lo <= hi <= LENGTH[shot]):
@@ -54,6 +83,10 @@ def resumed(info, args):
             ):
                 raise ValueError("Use --first-fitting to resume the initial jump")
             continue
+        if args.shot == "20" and cfg.get("board", STOCK_BOARD) != board_finish(
+            "20", args.ivory_board
+        ):
+            raise ValueError("Different whiteboard material")
         if (
             cfg["minimum"] != min(args.minimum, args.samples)
             or cfg["first_fitting"] != args.first_fitting
@@ -217,7 +250,10 @@ def run(args):
         from sequence import compact_pages
 
         compact_pages(14)
+    tint = board_finish(shot, args.ivory_board)
     stage = build(args.work, shot)
+    if tint is not None:
+        enamel(tint)
     from sweep_probe import (
         desks,
         frame_contacts,
@@ -255,6 +291,8 @@ def run(args):
         subdivision=args.subdivision,
         first_fitting=args.first_fitting,
     )
+    if tint is not None:
+        config["board"] = tint
     print("SWEEP setup", config, flush=True)
     print(
         "SWEEP ready",
@@ -335,6 +373,11 @@ if __name__ == "__main__":
     a.add_argument("--samples", type=int, default=9)
     a.add_argument("--minimum", type=int, default=4)
     a.add_argument("--compact", action="store_true")
+    a.add_argument(
+        "--ivory-board",
+        action="store_true",
+        help="Reproduce the original whiteboard material in 20",
+    )
     a.add_argument("--first-fitting", action="store_true", help="Match the first 21 elbow pattern")
     a.add_argument("--bounces", type=int, choices=(3, 4, 5))
     a.add_argument("--subdivision", type=int, choices=(1, 2))

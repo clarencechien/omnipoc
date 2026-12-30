@@ -1789,11 +1789,11 @@
           ".L": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                8.705,
-                76
+                10.546,
+                114
               ],
               "Forearm": [
-                13.999,
+                13.613,
                 76
               ],
               "Wrist": [
@@ -1802,24 +1802,24 @@
               ]
             },
             "elbow_step_change_mm": [
-              25.122,
-              76
+              28.15,
+              58
             ],
-            "lift_deg": 37.47,
-            "lift_tick": 111,
+            "lift_deg": 49.26,
+            "lift_tick": 72,
             "wrist_deg": 27.95,
-            "elbow_deg": 128.56,
-            "elbow_forward_mm_at_lift": 134.13,
-            "max_collar_shift_mm": 2.93
+            "elbow_deg": 114.01,
+            "elbow_forward_mm_at_lift": 162.35,
+            "max_collar_shift_mm": 16.28
           },
           ".R": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                6.369,
+                7.609,
                 98
               ],
               "Forearm": [
-                14.14,
+                14.669,
                 47
               ],
               "Wrist": [
@@ -1828,21 +1828,48 @@
               ]
             },
             "elbow_step_change_mm": [
-              20.936,
-              76
+              21.834,
+              95
             ],
-            "lift_deg": 33.24,
+            "lift_deg": 42.62,
             "lift_tick": 114,
-            "wrist_deg": 27.95,
-            "elbow_deg": 132.77,
-            "elbow_forward_mm_at_lift": 118.49,
-            "max_collar_shift_mm": 1.72
+            "wrist_deg": 29.12,
+            "elbow_deg": 117.22,
+            "elbow_forward_mm_at_lift": 147.12,
+            "max_collar_shift_mm": 15.73
           }
         },
         "support_surface": {
           "axis": 1,
           "edge": 0.55,
           "height": 0.72
+        },
+        "applause": {
+          "finger_keys": 30,
+          "from_tick": 1,
+          "max_relative_error_mm": 0.0,
+          "full_lift_elbow_margin_mm_at_tick": {
+            "before": {
+              ".L": [
+                13.55,
+                87
+              ],
+              ".R": [
+                16.47,
+                68
+              ]
+            },
+            "after": {
+              ".L": [
+                80.753,
+                86
+              ],
+              ".R": [
+                77.317,
+                68
+              ]
+            }
+          }
         }
       },
       "Senior": {
@@ -2204,7 +2231,29 @@
         "applause": {
           "finger_keys": 30,
           "from_tick": 32,
-          "max_relative_error_mm": 0.0
+          "max_relative_error_mm": 0.0,
+          "full_lift_elbow_margin_mm_at_tick": {
+            "before": {
+              ".L": [
+                8.274,
+                79
+              ],
+              ".R": [
+                12.361,
+                57
+              ]
+            },
+            "after": {
+              ".L": [
+                77.526,
+                147
+              ],
+              ".R": [
+                77.19,
+                79
+              ]
+            }
+          }
         }
       },
       "Senior": {
@@ -2334,7 +2383,29 @@
           "max_wrist_vector_error_from_tick_48_mm": 0.0,
           "finger_keys": 30,
           "from_tick": 48,
-          "max_relative_error_mm": 0.0
+          "max_relative_error_mm": 0.0,
+          "full_lift_elbow_margin_mm_at_tick": {
+            "before": {
+              ".L": [
+                -98.937,
+                186
+              ],
+              ".R": [
+                -72.892,
+                175
+              ]
+            },
+            "after": {
+              ".L": [
+                85.879,
+                186
+              ],
+              ".R": [
+                97.993,
+                98
+              ]
+            }
+          }
         }
       },
       "Host": {
@@ -8528,11 +8599,11 @@
           ".L": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                7.112,
+                9.596,
                 229
               ],
               "Forearm": [
-                12.327,
+                11.817,
                 229
               ],
               "Wrist": [
@@ -8541,24 +8612,24 @@
               ]
             },
             "elbow_step_change_mm": [
-              20.586,
+              25.503,
               203
             ],
-            "lift_deg": 37.09,
+            "lift_deg": 47.73,
             "lift_tick": 210,
             "wrist_deg": 28.01,
-            "elbow_deg": 125.02,
-            "elbow_forward_mm_at_lift": 136.04,
-            "max_collar_shift_mm": 2.92
+            "elbow_deg": 111.06,
+            "elbow_forward_mm_at_lift": 160.89,
+            "max_collar_shift_mm": 16.03
           },
           ".R": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                6.195,
+                7.184,
                 225
               ],
               "Forearm": [
-                12.163,
+                12.231,
                 217
               ],
               "Wrist": [
@@ -8567,21 +8638,48 @@
               ]
             },
             "elbow_step_change_mm": [
-              19.233,
+              21.671,
               203
             ],
-            "lift_deg": 31.88,
-            "lift_tick": 201,
+            "lift_deg": 40.9,
+            "lift_tick": 200,
             "wrist_deg": 28.03,
-            "elbow_deg": 130.51,
-            "elbow_forward_mm_at_lift": 113.54,
-            "max_collar_shift_mm": 1.36
+            "elbow_deg": 114.94,
+            "elbow_forward_mm_at_lift": 140.73,
+            "max_collar_shift_mm": 15.42
           }
         },
         "support_surface": {
           "axis": 1,
           "edge": 0.55,
           "height": 0.72
+        },
+        "applause": {
+          "finger_keys": 30,
+          "from_tick": 1,
+          "max_relative_error_mm": 0.0,
+          "full_lift_elbow_margin_mm_at_tick": {
+            "before": {
+              ".L": [
+                27.673,
+                216
+              ],
+              ".R": [
+                38.779,
+                215
+              ]
+            },
+            "after": {
+              ".L": [
+                81.068,
+                216
+              ],
+              ".R": [
+                79.022,
+                215
+              ]
+            }
+          }
         }
       },
       "Senior": {
@@ -8644,11 +8742,11 @@
           ".L": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                11.092,
-                195
+                12.57,
+                196
               ],
               "Forearm": [
-                13.691,
+                12.88,
                 211
               ],
               "Wrist": [
@@ -8657,24 +8755,24 @@
               ]
             },
             "elbow_step_change_mm": [
-              22.829,
+              24.891,
               198
             ],
-            "lift_deg": 38.88,
-            "lift_tick": 177,
-            "wrist_deg": 32.13,
-            "elbow_deg": 148.34,
-            "elbow_forward_mm_at_lift": -94.91,
-            "max_collar_shift_mm": 3.52
+            "lift_deg": 61.85,
+            "lift_tick": 218,
+            "wrist_deg": 33.41,
+            "elbow_deg": 140.04,
+            "elbow_forward_mm_at_lift": 182.14,
+            "max_collar_shift_mm": 45.36
           },
           ".R": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                7.231,
-                195
+                8.874,
+                222
               ],
               "Forearm": [
-                10.029,
+                10.021,
                 195
               ],
               "Wrist": [
@@ -8683,21 +8781,48 @@
               ]
             },
             "elbow_step_change_mm": [
-              15.432,
-              198
+              17.638,
+              218
             ],
-            "lift_deg": 39.36,
+            "lift_deg": 62.47,
             "lift_tick": 218,
             "wrist_deg": 30.34,
-            "elbow_deg": 123.93,
-            "elbow_forward_mm_at_lift": 72.65,
-            "max_collar_shift_mm": 3.73
+            "elbow_deg": 115.65,
+            "elbow_forward_mm_at_lift": 168.27,
+            "max_collar_shift_mm": 41.01
           }
         },
         "support_surface": {
           "axis": 1,
           "edge": 0.55,
           "height": 0.72
+        },
+        "applause": {
+          "finger_keys": 30,
+          "from_tick": 206,
+          "max_relative_error_mm": 0.0,
+          "full_lift_elbow_margin_mm_at_tick": {
+            "before": {
+              ".L": [
+                -61.922,
+                207
+              ],
+              ".R": [
+                -48.837,
+                219
+              ]
+            },
+            "after": {
+              ".L": [
+                97.081,
+                226
+              ],
+              ".R": [
+                107.765,
+                230
+              ]
+            }
+          }
         }
       }
     }
@@ -8769,11 +8894,11 @@
           ".L": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                3.857,
-                153
+                3.173,
+                111
               ],
               "Forearm": [
-                6.55,
+                6.531,
                 250
               ],
               "Wrist": [
@@ -8782,24 +8907,24 @@
               ]
             },
             "elbow_step_change_mm": [
-              18.492,
-              198
+              15.0,
+              154
             ],
-            "lift_deg": 47.52,
-            "lift_tick": 178,
-            "wrist_deg": 33.09,
-            "elbow_deg": 129.84,
-            "elbow_forward_mm_at_lift": 160.6,
-            "max_collar_shift_mm": 9.68
+            "lift_deg": 46.69,
+            "lift_tick": 176,
+            "wrist_deg": 29.22,
+            "elbow_deg": 116.49,
+            "elbow_forward_mm_at_lift": 138.43,
+            "max_collar_shift_mm": 22.7
           },
           ".R": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                5.291,
-                156
+                3.63,
+                163
               ],
               "Forearm": [
-                10.722,
+                10.386,
                 163
               ],
               "Wrist": [
@@ -8808,21 +8933,48 @@
               ]
             },
             "elbow_step_change_mm": [
-              20.004,
-              162
+              15.09,
+              190
             ],
-            "lift_deg": 40.57,
-            "lift_tick": 168,
-            "wrist_deg": 31.23,
-            "elbow_deg": 128.7,
-            "elbow_forward_mm_at_lift": 123.21,
-            "max_collar_shift_mm": 4.98
+            "lift_deg": 41.99,
+            "lift_tick": 177,
+            "wrist_deg": 30.39,
+            "elbow_deg": 114.55,
+            "elbow_forward_mm_at_lift": 145.52,
+            "max_collar_shift_mm": 18.24
           }
         },
         "support_surface": {
           "axis": 1,
           "edge": 0.55,
           "height": 0.72
+        },
+        "applause": {
+          "finger_keys": 30,
+          "from_tick": 1,
+          "max_relative_error_mm": 0.0,
+          "full_lift_elbow_margin_mm_at_tick": {
+            "before": {
+              ".L": [
+                43.092,
+                220
+              ],
+              ".R": [
+                47.092,
+                147
+              ]
+            },
+            "after": {
+              ".L": [
+                77.968,
+                135
+              ],
+              ".R": [
+                77.811,
+                147
+              ]
+            }
+          }
         }
       },
       "Junior": {
@@ -8885,12 +9037,12 @@
           ".L": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                5.21,
+                5.512,
                 77
               ],
               "Forearm": [
-                6.957,
-                170
+                7.677,
+                77
               ],
               "Wrist": [
                 2.176,
@@ -8898,24 +9050,24 @@
               ]
             },
             "elbow_step_change_mm": [
-              21.756,
+              23.658,
               216
             ],
-            "lift_deg": 34.81,
-            "lift_tick": 270,
-            "wrist_deg": 26.16,
-            "elbow_deg": 117.3,
-            "elbow_forward_mm_at_lift": 127.15,
-            "max_collar_shift_mm": 2.42
+            "lift_deg": 47.18,
+            "lift_tick": 211,
+            "wrist_deg": 13.71,
+            "elbow_deg": 96.91,
+            "elbow_forward_mm_at_lift": 164.39,
+            "max_collar_shift_mm": 15.91
           },
           ".R": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                7.634,
-                195
+                5.075,
+                225
               ],
               "Forearm": [
-                17.395,
+                17.974,
                 77
               ],
               "Wrist": [
@@ -8924,21 +9076,48 @@
               ]
             },
             "elbow_step_change_mm": [
-              36.004,
-              216
+              21.898,
+              248
             ],
-            "lift_deg": 33.61,
-            "lift_tick": 221,
-            "wrist_deg": 31.86,
-            "elbow_deg": 145.4,
-            "elbow_forward_mm_at_lift": 67.25,
-            "max_collar_shift_mm": 1.65
+            "lift_deg": 44.01,
+            "lift_tick": 260,
+            "wrist_deg": 27.56,
+            "elbow_deg": 125.85,
+            "elbow_forward_mm_at_lift": 154.88,
+            "max_collar_shift_mm": 15.67
           }
         },
         "support_surface": {
           "axis": 1,
           "edge": 0.55,
           "height": 0.72
+        },
+        "applause": {
+          "finger_keys": 30,
+          "from_tick": 1,
+          "max_relative_error_mm": 0.0,
+          "full_lift_elbow_margin_mm_at_tick": {
+            "before": {
+              ".L": [
+                21.894,
+                146
+              ],
+              ".R": [
+                26.935,
+                114
+              ]
+            },
+            "after": {
+              ".L": [
+                80.768,
+                157
+              ],
+              ".R": [
+                78.521,
+                57
+              ]
+            }
+          }
         }
       },
       "Senior": {
@@ -9001,11 +9180,11 @@
           ".L": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                12.426,
-                85
+                9.503,
+                86
               ],
               "Forearm": [
-                18.357,
+                16.3,
                 86
               ],
               "Wrist": [
@@ -9014,25 +9193,25 @@
               ]
             },
             "elbow_step_change_mm": [
-              45.443,
-              174
+              30.899,
+              86
             ],
-            "lift_deg": 43.68,
-            "lift_tick": 82,
-            "wrist_deg": 32.59,
-            "elbow_deg": 146.27,
-            "elbow_forward_mm_at_lift": 145.67,
-            "max_collar_shift_mm": 6.14
+            "lift_deg": 63.05,
+            "lift_tick": 1,
+            "wrist_deg": 34.93,
+            "elbow_deg": 103.84,
+            "elbow_forward_mm_at_lift": 185.78,
+            "max_collar_shift_mm": 48.89
           },
           ".R": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                5.615,
-                221
+                6.642,
+                86
               ],
               "Forearm": [
-                7.279,
-                78
+                7.999,
+                85
               ],
               "Wrist": [
                 2.44,
@@ -9040,21 +9219,48 @@
               ]
             },
             "elbow_step_change_mm": [
-              30.509,
-              86
+              31.876,
+              220
             ],
-            "lift_deg": 40.99,
+            "lift_deg": 67.65,
             "lift_tick": 42,
-            "wrist_deg": 30.82,
-            "elbow_deg": 108.24,
-            "elbow_forward_mm_at_lift": 91.51,
-            "max_collar_shift_mm": 4.69
+            "wrist_deg": 35.14,
+            "elbow_deg": 65.19,
+            "elbow_forward_mm_at_lift": 172.04,
+            "max_collar_shift_mm": 42.78
           }
         },
         "support_surface": {
           "axis": 1,
           "edge": 0.55,
           "height": 0.72
+        },
+        "applause": {
+          "finger_keys": 30,
+          "from_tick": 1,
+          "max_relative_error_mm": 0.0,
+          "full_lift_elbow_margin_mm_at_tick": {
+            "before": {
+              ".L": [
+                -62.66,
+                86
+              ],
+              ".R": [
+                -42.899,
+                273
+              ]
+            },
+            "after": {
+              ".L": [
+                89.421,
+                266
+              ],
+              ".R": [
+                104.205,
+                223
+              ]
+            }
+          }
         }
       },
       "Bob": {
@@ -9117,11 +9323,11 @@
           ".L": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                8.796,
-                82
+                8.212,
+                81
               ],
               "Forearm": [
-                17.378,
+                16.634,
                 82
               ],
               "Wrist": [
@@ -9130,24 +9336,24 @@
               ]
             },
             "elbow_step_change_mm": [
-              38.575,
+              25.389,
               73
             ],
-            "lift_deg": 44.77,
-            "lift_tick": 197,
-            "wrist_deg": 31.43,
-            "elbow_deg": 136.67,
-            "elbow_forward_mm_at_lift": 80.49,
-            "max_collar_shift_mm": 4.76
+            "lift_deg": 50.83,
+            "lift_tick": 22,
+            "wrist_deg": 26.18,
+            "elbow_deg": 120.32,
+            "elbow_forward_mm_at_lift": 149.47,
+            "max_collar_shift_mm": 17.35
           },
           ".R": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                4.297,
+                4.102,
                 203
               ],
               "Forearm": [
-                5.974,
+                6.725,
                 158
               ],
               "Wrist": [
@@ -9156,21 +9362,48 @@
               ]
             },
             "elbow_step_change_mm": [
-              17.773,
+              18.114,
               73
             ],
-            "lift_deg": 36.34,
-            "lift_tick": 258,
-            "wrist_deg": 34.26,
-            "elbow_deg": 98.13,
-            "elbow_forward_mm_at_lift": 102.95,
-            "max_collar_shift_mm": 1.95
+            "lift_deg": 47.48,
+            "lift_tick": 259,
+            "wrist_deg": 29.38,
+            "elbow_deg": 87.79,
+            "elbow_forward_mm_at_lift": 143.22,
+            "max_collar_shift_mm": 14.64
           }
         },
         "support_surface": {
           "axis": 1,
           "edge": -0.55,
           "height": 0.72
+        },
+        "applause": {
+          "finger_keys": 30,
+          "from_tick": 1,
+          "max_relative_error_mm": 0.0,
+          "full_lift_elbow_margin_mm_at_tick": {
+            "before": {
+              ".L": [
+                58.598,
+                223
+              ],
+              ".R": [
+                18.55,
+                136
+              ]
+            },
+            "after": {
+              ".L": [
+                78.909,
+                104
+              ],
+              ".R": [
+                78.353,
+                214
+              ]
+            }
+          }
         }
       },
       "Pony": {
@@ -9233,11 +9466,11 @@
           ".L": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                4.323,
-                175
+                4.042,
+                102
               ],
               "Forearm": [
-                7.198,
+                7.82,
                 175
               ],
               "Wrist": [
@@ -9246,24 +9479,24 @@
               ]
             },
             "elbow_step_change_mm": [
-              19.234,
+              18.447,
               101
             ],
-            "lift_deg": 32.25,
-            "lift_tick": 91,
-            "wrist_deg": 27.46,
-            "elbow_deg": 108.8,
-            "elbow_forward_mm_at_lift": 89.14,
-            "max_collar_shift_mm": 1.42
+            "lift_deg": 43.82,
+            "lift_tick": 1,
+            "wrist_deg": 27.81,
+            "elbow_deg": 95.52,
+            "elbow_forward_mm_at_lift": 131.81,
+            "max_collar_shift_mm": 15.16
           },
           ".R": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                9.218,
+                7.533,
                 57
               ],
               "Forearm": [
-                14.796,
+                14.599,
                 57
               ],
               "Wrist": [
@@ -9272,21 +9505,48 @@
               ]
             },
             "elbow_step_change_mm": [
-              35.072,
-              184
+              23.836,
+              101
             ],
-            "lift_deg": 49.92,
+            "lift_deg": 51.63,
             "lift_tick": 13,
-            "wrist_deg": 33.29,
-            "elbow_deg": 125.44,
-            "elbow_forward_mm_at_lift": 105.04,
-            "max_collar_shift_mm": 7.54
+            "wrist_deg": 29.06,
+            "elbow_deg": 108.01,
+            "elbow_forward_mm_at_lift": 142.98,
+            "max_collar_shift_mm": 20.7
           }
         },
         "support_surface": {
           "axis": 1,
           "edge": -0.55,
           "height": 0.72
+        },
+        "applause": {
+          "finger_keys": 30,
+          "from_tick": 1,
+          "max_relative_error_mm": 0.0,
+          "full_lift_elbow_margin_mm_at_tick": {
+            "before": {
+              ".L": [
+                9.379,
+                153
+              ],
+              ".R": [
+                63.387,
+                184
+              ]
+            },
+            "after": {
+              ".L": [
+                77.276,
+                184
+              ],
+              ".R": [
+                83.361,
+                202
+              ]
+            }
+          }
         }
       }
     }
@@ -10933,11 +11193,11 @@
           ".L": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                6.408,
-                99
+                9.124,
+                172
               ],
               "Forearm": [
-                11.259,
+                11.014,
                 159
               ],
               "Wrist": [
@@ -10946,24 +11206,24 @@
               ]
             },
             "elbow_step_change_mm": [
-              19.632,
+              22.644,
               84
             ],
-            "lift_deg": 52.2,
-            "lift_tick": 93,
-            "wrist_deg": 23.31,
-            "elbow_deg": 127.78,
-            "elbow_forward_mm_at_lift": 178.34,
-            "max_collar_shift_mm": 11.76
+            "lift_deg": 58.08,
+            "lift_tick": 103,
+            "wrist_deg": 19.81,
+            "elbow_deg": 117.3,
+            "elbow_forward_mm_at_lift": 184.17,
+            "max_collar_shift_mm": 24.87
           },
           ".R": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                5.262,
-                123
+                7.799,
+                83
               ],
               "Forearm": [
-                10.074,
+                9.303,
                 84
               ],
               "Wrist": [
@@ -10972,15 +11232,42 @@
               ]
             },
             "elbow_step_change_mm": [
-              18.122,
+              23.969,
               84
             ],
-            "lift_deg": 42.24,
-            "lift_tick": 84,
-            "wrist_deg": 30.35,
-            "elbow_deg": 126.81,
-            "elbow_forward_mm_at_lift": 150.95,
-            "max_collar_shift_mm": 5.81
+            "lift_deg": 48.84,
+            "lift_tick": 80,
+            "wrist_deg": 26.11,
+            "elbow_deg": 117.36,
+            "elbow_forward_mm_at_lift": 154.93,
+            "max_collar_shift_mm": 19.16
+          }
+        },
+        "applause": {
+          "finger_keys": 30,
+          "from_tick": 1,
+          "max_relative_error_mm": 0.0,
+          "full_lift_elbow_margin_mm_at_tick": {
+            "before": {
+              ".L": [
+                60.929,
+                133
+              ],
+              ".R": [
+                45.055,
+                110
+              ]
+            },
+            "after": {
+              ".L": [
+                83.256,
+                133
+              ],
+              ".R": [
+                81.241,
+                109
+              ]
+            }
           }
         }
       },
@@ -11044,12 +11331,12 @@
           ".L": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                7.813,
-                112
+                11.44,
+                87
               ],
               "Forearm": [
-                14.414,
-                90
+                13.458,
+                112
               ],
               "Wrist": [
                 4.839,
@@ -11057,24 +11344,24 @@
               ]
             },
             "elbow_step_change_mm": [
-              26.079,
+              32.961,
               89
             ],
-            "lift_deg": 49.73,
-            "lift_tick": 85,
+            "lift_deg": 59.32,
+            "lift_tick": 128,
             "wrist_deg": 24.81,
-            "elbow_deg": 122.92,
-            "elbow_forward_mm_at_lift": 151.13,
-            "max_collar_shift_mm": 7.6
+            "elbow_deg": 112.27,
+            "elbow_forward_mm_at_lift": 159.58,
+            "max_collar_shift_mm": 20.53
           },
           ".R": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                7.421,
-                90
+                9.997,
+                87
               ],
               "Forearm": [
-                13.133,
+                12.004,
                 90
               ],
               "Wrist": [
@@ -11083,15 +11370,42 @@
               ]
             },
             "elbow_step_change_mm": [
-              24.628,
+              29.466,
               89
             ],
-            "lift_deg": 46.88,
-            "lift_tick": 87,
-            "wrist_deg": 29.46,
-            "elbow_deg": 111.79,
-            "elbow_forward_mm_at_lift": 146.03,
-            "max_collar_shift_mm": 5.82
+            "lift_deg": 53.03,
+            "lift_tick": 88,
+            "wrist_deg": 27.5,
+            "elbow_deg": 102.04,
+            "elbow_forward_mm_at_lift": 158.48,
+            "max_collar_shift_mm": 19.13
+          }
+        },
+        "applause": {
+          "finger_keys": 30,
+          "from_tick": 1,
+          "max_relative_error_mm": 0.0,
+          "full_lift_elbow_margin_mm_at_tick": {
+            "before": {
+              ".L": [
+                47.124,
+                166
+              ],
+              ".R": [
+                24.45,
+                122
+              ]
+            },
+            "after": {
+              ".L": [
+                77.974,
+                166
+              ],
+              ".R": [
+                80.941,
+                122
+              ]
+            }
           }
         }
       },
@@ -11155,11 +11469,11 @@
           ".L": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                8.55,
-                103
+                8.854,
+                121
               ],
               "Forearm": [
-                16.991,
+                16.906,
                 165
               ],
               "Wrist": [
@@ -11168,24 +11482,24 @@
               ]
             },
             "elbow_step_change_mm": [
-              26.062,
-              102
+              24.499,
+              121
             ],
-            "lift_deg": 44.33,
-            "lift_tick": 100,
-            "wrist_deg": 25.95,
-            "elbow_deg": 129.86,
-            "elbow_forward_mm_at_lift": 132.85,
-            "max_collar_shift_mm": 5.21
+            "lift_deg": 47.05,
+            "lift_tick": 101,
+            "wrist_deg": 30.35,
+            "elbow_deg": 126.44,
+            "elbow_forward_mm_at_lift": 137.7,
+            "max_collar_shift_mm": 18.92
           },
           ".R": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                7.873,
-                100
+                8.582,
+                162
               ],
               "Forearm": [
-                11.402,
+                11.133,
                 134
               ],
               "Wrist": [
@@ -11194,15 +11508,42 @@
               ]
             },
             "elbow_step_change_mm": [
-              21.245,
-              121
+              23.332,
+              143
             ],
-            "lift_deg": 60.99,
-            "lift_tick": 98,
-            "wrist_deg": 33.73,
-            "elbow_deg": 91.53,
-            "elbow_forward_mm_at_lift": 164.36,
-            "max_collar_shift_mm": 14.44
+            "lift_deg": 63.49,
+            "lift_tick": 97,
+            "wrist_deg": 33.31,
+            "elbow_deg": 88.15,
+            "elbow_forward_mm_at_lift": 169.14,
+            "max_collar_shift_mm": 27.66
+          }
+        },
+        "applause": {
+          "finger_keys": 30,
+          "from_tick": 1,
+          "max_relative_error_mm": 0.0,
+          "full_lift_elbow_margin_mm_at_tick": {
+            "before": {
+              ".L": [
+                42.409,
+                133
+              ],
+              ".R": [
+                46.453,
+                112
+              ]
+            },
+            "after": {
+              ".L": [
+                77.736,
+                133
+              ],
+              ".R": [
+                86.368,
+                112
+              ]
+            }
           }
         }
       },

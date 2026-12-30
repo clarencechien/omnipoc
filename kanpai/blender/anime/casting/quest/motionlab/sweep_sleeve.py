@@ -17,12 +17,18 @@ first_fitting = False
 # Left and right chest contribution, then end and width of the
 # transition in upper-arm lengths. Applause and a sideways greeting
 # have different humeral rotation even at the same elevation.
-JUNIOR_YOKE = {
-    "09": (0.61, 0.61, 0.72, 0.47),
-    "10": (0.535, 0.53, 0.72, 0.47),
-    "11": (0.12, 0.0, 0.42, 0.28),
-    "20": (0.0, 0.22, 0.42, 0.28),
-    "28a": (0.12, 0.0, 0.42, 0.28),
+YOKE = {
+    ("09", "Junior"): (0.595, 0.595, 0.64, 0.56),
+    ("10", "Junior"): (0.535, 0.53, 0.72, 0.47),
+    ("11", "Junior"): (0.12, 0.0, 0.42, 0.28),
+    ("20", "Junior"): (0.0, 0.22, 0.42, 0.28),
+    ("26", "Lead"): (0.0, 0.34, 0.72, 0.47),
+    ("26", "Junior"): (0.465, 0.45, 0.72, 0.47),
+    ("26", "Senior"): (0.16, 0.16, 0.72, 0.47),
+    ("27", "Lead"): (0.105, 0.39, 0.72, 0.47),
+    ("27", "Junior"): (0.571, 0.59, 0.64, 0.56),
+    ("28a", "Junior"): (0.12, 0.0, 0.42, 0.28),
+    ("29a", "Junior"): (0.535, 0.634, 0.64, 0.56),
 }
 
 
@@ -59,12 +65,11 @@ def fit_arm(a, q, visible, hand, groups):
             groups[k] = groups[k] * (1.0 - carried)
         upper = "Arm" + side(sign)
         groups[upper] += carried
-        # The junior applauds with his elbows tucked, shoulders pitched
-        # forward. The yoke moves with the thorax while the hand crosses
+        # The yoke moves with the thorax while the hand crosses
         # the chest. Carry the proximal flesh with it, easing out above
         # the elbow. Keep the original cross section and all hand weights.
-        if a.who == "Junior" and a.shot in JUNIOR_YOKE:
-            left, right, end, width = JUNIOR_YOKE[a.shot]
+        if (a.shot, a.who) in YOKE:
+            left, right, end, width = YOKE[a.shot, a.who]
             gain = left if sign == 1 else right
             load = gain * smooth((end - t) / width) * groups[upper] * (sx == sign)
             groups[upper] -= load
@@ -337,7 +342,7 @@ def deltoid_slide(q, height, axis, root, distance):
 
 def tuck(a, amount=0.036):
     """Take in the shirt at both armholes, preserving placket and cuffs."""
-    if a.who != "Senior" or a.take.shot != "10":
+    if a.who != "Senior" or a.take.shot not in ("10", "26", "27"):
         return
     t = a.take
     for ob in a.rig.children:
@@ -476,6 +481,11 @@ def carry(a):
 
 # Gap and search band, in metres, for the finished sleeve surface.
 SEAM_CLEARANCE = {
+    ("09", "Junior", ".L"): (0.0075, 0.026),
+    ("09", "Junior", ".R"): (0.005, 0.023),
+    ("26", "Junior", ".L"): (0.005, 0.022),
+    ("27", "Junior", ".L"): (0.005, 0.022),
+    ("29a", "Junior", ".R"): (0.009, 0.028),
     ("21", "Senior", ".R"): (0.0095, 0.023),
     ("20", "Junior", ".R"): (0.006, 0.024),
     ("20", "Pony", ".R"): (0.0038, 0.018),

@@ -61,6 +61,7 @@ def as_hands(take):
         actor = Actor(take.who, detail=1, shot=take.shot).setup(["skin"])
         bake(actor, take, props=False)
         stage.sleeve.flexion(actor)
+        stage.sleeve.high_five(actor)
     for name in ["Arm.L", "Arm.R"]:
         ob = actor.surfaces[name]
         for m in ob.modifiers:

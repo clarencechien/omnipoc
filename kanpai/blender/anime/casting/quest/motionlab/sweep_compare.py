@@ -55,7 +55,7 @@ def clock(frame):
     return f"{seconds//60:02d}:{seconds%60:02d}.{ix*4:02d}"
 
 
-def labels(path, k, stamp, title, hint):
+def labels(path, k, stamp, title, hint, earlier="前一版"):
     # Libass resolves the TC typeface within the CJK font collection.
     styles = [
         ("Title", 36, "FAFCFF", -1, 7),
@@ -90,7 +90,7 @@ def labels(path, k, stamp, title, hint):
     for face, x, y, line in [
         ("Title", 32, 12, title),
         ("Right", 1248, 23, f"第 {k} 鏡     {stamp}"),
-        ("Before", 32, 66, "前一版"),
+        ("Before", 32, 66, earlier),
         ("After", 648, 66, "修正版"),
         ("Info", 32, 639, hint),
     ]:
@@ -106,7 +106,7 @@ def crop(x, y, size):
     return [w, h, l, t]
 
 
-def card(wd, reference, new, row, offset, dest, *, still=False):
+def card(wd, reference, new, row, offset, dest, *, still=False, fitting=False):
     k, start, last, x, y, size, title, hint = row
     if not 1 <= start <= last <= LENGTH[k]:
         raise ValueError(row)
@@ -114,7 +114,12 @@ def card(wd, reference, new, row, offset, dest, *, still=False):
         start = last = (start + last) // 2
     n = last - start + 1
     source = BOUNDS[k][0] + start - 1
-    labels(wd / "card.ass", k, clock(source), title, hint)
+    earlier = source
+    if fitting:
+        if not still or offset != BOUNDS[k][0]:
+            raise ValueError("The first fitting and pickup must be from the same chapter")
+        earlier -= offset
+    labels(wd / "card.ass", k, clock(source), title, hint, "本輪初拍" if fitting else "前一版")
     dims = crop(x, y, size)
     c = ":".join(map(str, dims))
     filters = []
@@ -133,7 +138,7 @@ def card(wd, reference, new, row, offset, dest, *, still=False):
     )
     cmd = [
         "-ss",
-        f"{source/FPS:.3f}",
+        f"{earlier/FPS:.3f}",
         "-i",
         str(reference),
         "-ss",

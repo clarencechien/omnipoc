@@ -90,6 +90,26 @@ class Frames(unittest.TestCase):
                 width, height, left, top = item["crop"]
                 self.assertTrue(0 <= left <= 1280 - width and 0 <= top <= 720 - height)
 
+    def test_cake_first_print_clock(self):
+        import sweep_compare as compare
+        import sweep_proof as proof
+        import tempfile
+        from unittest.mock import patch
+
+        x = proof.FRAMES["10"][1]
+        self.assertEqual(x[0], 68)
+        row = ("10", x[0], *x)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(compare, "run") as encode:
+            wd = Path(tmp)
+            offset = compare.BOUNDS["10"][0]
+            compare.card(wd, "early", "new", row, offset, "new.jpg", still=True, fitting=True)
+            cmd = encode.call_args.args[0]
+            seeks = [cmd[i + 1] for i, v in enumerate(cmd) if v == "-ss"]
+            self.assertEqual(seeks, ["2.680", "2.680"])
+            self.assertIn("本輪初拍", (wd / "card.ass").read_text())
+            with self.assertRaises(ValueError):
+                compare.card(wd, "early", "new", row, 0, "new.jpg", still=True, fitting=True)
+
     def test_approved_excerpt_rejects_a_different_source(self):
         import sweep_edit as edit
         from unittest.mock import patch
@@ -337,6 +357,14 @@ class Arms(unittest.TestCase):
         after[47, 1] += 0.002
         with self.assertRaises(ValueError):
             audit.applause_edge(elbow, before, after, edge)
+
+    def test_deltoid_correction_stays_high_on_arm(self):
+        stations = np.array([-0.013, 0.06, 0.15, 0.36, 0.45, 1.0, 2.0])
+        p = np.array([[0.0, 0.022, -t * 0.20] for t in stations])
+        d = stage.sleeve.deltoid_slide(p, stations, [0, 0, -1], np.zeros(3), 0.018)
+        np.testing.assert_array_equal(d[[0, 4, 5, 6]], 0.0)
+        np.testing.assert_allclose(d[1], [0.0, -0.0022, -0.018])
+        self.assertTrue((np.diff((p + d)[:, 2]) < 0.0).all())
 
     def test_junior_under_suit(self):
         block = SimpleNamespace(

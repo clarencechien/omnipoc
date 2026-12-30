@@ -14,6 +14,18 @@ from bones import side
 first_fitting = False
 
 
+# Left and right chest contribution, then end and width of the
+# transition in upper-arm lengths. Applause and a sideways greeting
+# have different humeral rotation even at the same elevation.
+JUNIOR_YOKE = {
+    "09": (0.61, 0.61, 0.72, 0.47),
+    "10": (0.748, 0.53, 0.72, 0.47),
+    "11": (0.12, 0.0, 0.42, 0.28),
+    "20": (0.0, 0.22, 0.42, 0.28),
+    "28a": (0.12, 0.0, 0.42, 0.28),
+}
+
+
 def fit_arm(a, q, visible, hand, groups):
     c = a.block
     sx = np.sign(q[:, 0])
@@ -51,9 +63,10 @@ def fit_arm(a, q, visible, hand, groups):
         # forward. The yoke moves with the thorax while the hand crosses
         # the chest. Carry the proximal flesh with it, easing out above
         # the elbow. Keep the original cross section and all hand weights.
-        if a.who == "Junior" and a.shot in ("09", "10", "26", "27"):
-            gain = 0.748 if sign == 1 else 0.53
-            load = gain * smooth((0.72 - t) / 0.47) * groups[upper] * (sx == sign)
+        if a.who == "Junior" and a.shot in JUNIOR_YOKE:
+            left, right, end, width = JUNIOR_YOKE[a.shot]
+            gain = left if sign == 1 else right
+            load = gain * smooth((end - t) / width) * groups[upper] * (sx == sign)
             groups[upper] -= load
             groups["Chest"] += load
     return visible | fill
@@ -308,6 +321,43 @@ def flexion(a):
             key.relative_key = obj.data.shape_keys.key_blocks[-2]
 
 
+def deltoid_slide(q, height, axis, root, distance):
+    """Roll the proximal muscle along the humerus without shortening the arm.
+
+    Leave the ring inside the socket attached. At the start of the
+    turn the skin sits in its rest position. Only the raised arm needs
+    the roll, which dies out well above the elbow.
+    """
+    travel = smooth((height + 0.012) / 0.025) * smooth((0.45 - height) / 0.36)
+    axis = unit(axis)
+    radius = q - root
+    radius -= ((radius @ axis)[:, None]) * axis
+    return (distance * axis - 0.10 * radius) * travel[:, None]
+
+
+def high_five(a):
+    """Keep both women's left deltoid behind the pitched sleeve opening."""
+    if a.who not in ("Bob", "Pony") or a.take.shot != "20":
+        return
+    from performer import keys
+
+    t = a.take
+    skin = a.surfaces["Arm.L"]
+    start, end = t.rest["Arm.L"]
+    base = np.empty((len(skin.data.vertices), 3), "f")
+    skin.data.vertices.foreach_get("co", base.ravel())
+    h = a.art(base)[:, 2]
+    c = a.block
+    arc = (h - c.shoulder[2]) / (c.elbow[2] - c.shoulder[2])
+    delta = deltoid_slide(base, arc, end - start, start, 0.018)
+    if not skin.data.shape_keys:
+        skin.shape_key_add(name="Basis", from_mix=False)
+    key = skin.shape_key_add(name="Deltoid | forward reach", from_mix=False)
+    key.data.foreach_set("co", (base + delta).astype("f").ravel())
+    amount = smooth((t.u - 0.512) / 0.115)
+    keys(skin.data.shape_keys, "value", amount, "Deltoid", key)
+
+
 def sleeve_head(a):
     """Ease the crown across both sides of the yoke seam.
 
@@ -396,12 +446,24 @@ def carry(a):
         keys(obj.data.shape_keys, "value", held, "Tray", key)
 
 
+# Gap and search band, in metres, for the finished sleeve surface.
+SEAM_CLEARANCE = {
+    ("21", "Senior", ".R"): (0.0095, 0.023),
+    ("20", "Junior", ".R"): (0.006, 0.024),
+    ("20", "Pony", ".R"): (0.0038, 0.018),
+    ("19", "Pony", ".R"): (0.0038, 0.018),
+    ("11", "Junior", ".L"): (0.0095, 0.030),
+    ("28a", "Junior", ".L"): (0.0105, 0.030),
+}
+
+
 def relax(a):
     # The airborne performance has a more open elbow. Its seam was fitted
     # over the two shells and relaxed after contact, before subdivision.
     cheer = a.take.shot == "21" and first_fitting
     if not cheer:
         flexion(a)
+        high_five(a)
         carry(a)
         sleeve_head(a)
     from blocks import panels
@@ -439,17 +501,20 @@ def relax(a):
                 len(ob.modifiers) - 1,
             )
             ob.modifiers.move(len(ob.modifiers) - 1, index)
-        if not cheer and a.senior and a.take.shot == "21" and p.name.endswith(".R"):
-            # At the inner elbow the limit surface cuts across a tight
-            # reverse fold. Re-project the smoothed shell, then thicken it.
+        limits = SEAM_CLEARANCE.get((a.take.shot, a.who, p.name[-2:]))
+        if not cheer and limits:
+            # At tight reverse folds the limit surface can cut into the
+            # arm even when the control mesh is clear. Check the shell a
+            # second time *after* smoothing and before adding thickness.
             from contact import clear_surface
 
             ob = p.ob
-            clear_surface(ob, a.surfaces["Arm.R"], 0.0095, 0.023)
-            after = next(i for i, m in enumerate(ob.modifiers) if m.type == "SUBSURF")
-            if not ob.modifiers[after - 1].name.startswith("Contact | "):
-                raise ValueError("Expected a final elbow contact before subdivision")
-            ob.modifiers.move(after - 1, after)
+            clear_surface(ob, a.surfaces["Arm" + p.name[-2:]], *limits)
+            after = next((i for i, m in enumerate(ob.modifiers) if m.type == "SUBSURF"), None)
+            if after is not None:
+                if not ob.modifiers[after - 1].name.startswith("Contact | "):
+                    raise ValueError("Expected a final contact before subdivision")
+                ob.modifiers.move(after - 1, after)
 
 
 @contextmanager

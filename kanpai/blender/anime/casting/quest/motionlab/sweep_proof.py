@@ -14,6 +14,16 @@ from sweep_compare import BASE, SOURCE, BOUNDS, card, digest, run
 from sweep_edit import interleave, patch_frames
 
 FRAMES = {
+    "10": [
+        (40, 635, 198, 113, "把蛋糕接過來", "看兩邊袖管從上臂彎向袖口，手掌朝向蛋糕"),
+        (68, 249, 392, 63, "後輩拍手", "左圖為這輪的第一次試拍。靠近腋下有一片皮膚穿出淺色的上衣"),
+        (82, 1070, 466, 86, "前輩靠近桌沿", "看深色外套在桌沿前後的輪廓，注意手肘抬起時的衣襬"),
+    ],
+    "20": [
+        (99, 642, 351, 83, "中間的主角", "雙臂往上帶，留意肩頭、腋下和舉過頭頂的雙手"),
+        (99, 334, 392, 84, "短髮女生與後輩", "左邊兩人在第 98 至 100 格拍合，看兩人的手和肩膀"),
+        (105, 956, 399, 84, "馬尾女生與前輩", "右邊兩人晚一拍，第 105、106 格掌心最靠近"),
+    ],
     "16": [
         (41, 742, 290, 116, "抓穩吊環", "左手握在同一處，看鎖骨帶動肩頭和上臂"),
         (98, 741, 290, 116, "視線轉向窗外", "舉著的左臂繼續承重，看肩頭和手肘有沒有折成急角"),
@@ -32,11 +42,29 @@ def make(prints, dest, shot):
     with tempfile.TemporaryDirectory() as tmp:
         wd = Path(tmp)
         clip, parts, rows = interleave(prints, shot, wd)
-        clip = patch_frames(prints, shot, wd, clip, rows, parts)
+        first = clip
+        clip = patch_frames(prints, shot, wd, first, rows, parts)
         entries = []
         for index, (frame, x, y, size, title, hint) in enumerate(FRAMES[shot]):
             row = (shot, frame, frame, x, y, size, f"{title}　·　第 {frame} 格", hint)
-            item = card(wd, BASE, clip, row, BOUNDS[shot][0], wd / f"{index}.png", still=True)
+            fitting = (shot, frame) == ("10", 68)
+            if fitting and not any(
+                src.get("pickup") and src["lo"] <= frame <= src["hi"] for src in parts
+            ):
+                raise ValueError("The Junior comparison needs the replacement shoulder")
+            item = card(
+                wd,
+                first if fitting else BASE,
+                clip,
+                row,
+                BOUNDS[shot][0],
+                wd / f"{index}.png",
+                still=True,
+                fitting=fitting,
+            )
+            item["source_pair"] = (
+                "first print and pickup" if fitting else "previous master and print"
+            )
             entries.append(item)
         image = wd / dest.name
         run(

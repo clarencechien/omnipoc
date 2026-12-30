@@ -116,6 +116,8 @@
 
 前輩左肘在第 40、41 格經過桌沿，剛好落在兩個常用的檢查姿勢之間。讓肘先繞到桌角外面，接近拍掌時解除偏移。檢查兩件事，先看[記錄裡第 10 鏡前輩的 `applause`](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-rig.json)，第 48 格以後兩腕的相對位置應保持不變。再查細分後的衣袖和手臂有沒有真的碰桌，肘關節中心到桌邊的距離只用來追蹤姿勢。
 
+**同一個人換動作要再試衣。** 後輩在團扇、生日拍手、碰杯和辦公室擊掌四種動作裡，即使上臂抬得一樣高，手肘朝向和肩頭扭轉仍然不同。把生日那鏡的權重整套搬過去，團扇鏡頭反而從側面露出皮膚。先用正片鏡頭看，再繞著身體看袖山，最後回頭量拍合時的兩隻手。第 20 鏡兩組擊掌相差約四分之一秒，掌面距離上限分別為 0.322 和 0.356 毫米。[動作格與驗法](kanpai/blender/anime/casting/quest/motionlab/sweep.md#肩膀修好後要回頭驗掌心)
+
 ### 六個人分開驗收
 
 [第 21 鏡完整九秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-jump.mp4)在全曲 01:48.36 到 01:57.36。[六人對照影片](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cast.mp4)取兩版尚未燒字的畫面，左舊右新，正常速度，每人連續 52 格。下表第一欄是**對照影片**中的起點，第二欄是**第 21 鏡**內從 1 開始的格號。

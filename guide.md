@@ -1,6 +1,10 @@
 # 乾杯クエスト｜從一隻手到六位角色的 3D 動畫製作指南
 
-[**居酒屋舉杯新版 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-28d-lyrics.mp4) · [六人逐一比較 · 18.24 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-focus.mp4) · [**下載雙語全曲 · 3 分 17.60 秒 · 64.6 MB**](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-mv.mp4)
+**中段跳起來乾杯**　[九秒雙語片段](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-jump.mp4) · [六人逐一比較](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cast.mp4) · [肩膀、袖管、穿桌和步態的教訓](#這一輪學到的事) · [逐鏡檢查順序](#把修正帶回其他鏡頭)
+
+以下第 28d 鏡的全曲是這次比對的前一版。第 21 鏡的九秒重拍另列在上方。
+
+[**片尾居酒屋舉杯 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-28d-lyrics.mp4) · [六人逐一比較 · 18.24 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-focus.mp4) · [**下載雙語全曲 · 3 分 17.60 秒 · 64.6 MB**](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-mv.mp4)
 
 **看男主角舉杯的右肩。** 這次讓鎖骨和肩胛先帶動袖山，再用手腕的位置求出手肘。三套西裝、蓬袖、針織衫和店長的工作服都調整了袖根與腋下。逐人慢放左邊是原版，右邊是新版，可以直接比較手臂抬高時的肩線。
 
@@ -22,6 +26,7 @@
 
 | 想做什麼 | 從哪裡開始 |
 | --- | --- |
+| 避免一個鏡頭修好了，其他鏡頭還用舊動作 | [先查骨架和衣服](#先查哪一層出了錯) · [六人逐一驗收](#六個人分開驗收) · [逐鏡檢查](#把修正帶回其他鏡頭) |
 | 第一次替角色裝骨架 | [左手與 IK](#左手練習) · [從肩膀到手指](#真人抬手練習) · [換成自己的模型](#換成自己的模型) |
 | 用三視圖做自己的角色 | [Humanoit 建模與匯出](#用-humanoit-做自己的角色) · [接觸與穿模](#用-conceptual-smooth-rigging-檢查接觸) |
 | 讓走路換腳更自然 | [看落腳後的膝蓋](#鞋底踩穩了走起來為什麼還像機器人) · [Gait Motion 的五種測法](#gait-motion-對走路有幫助嗎) · [河堤](#從試演回到河堤正片) · [離店](#雪夜離店的五個人) |
@@ -86,6 +91,50 @@
 想修肩膀、拍手或走路，先看[哪些工具值得用](#哪些工具值得用)。想調笑眼，先看[單開 Humanoit 的差別](#怎麼分辨是哪一項起作用)，再看[GNM 能不能從成品讀出眨眼](#動畫裡的眨眼能讀回來嗎)。[日文與正體中文燒字全曲](kanpai/blender/anime/casting/quest/kanpai-quest-3d-lyrics.mp4)保留原版動作，適合拿來對照實驗鏡頭。
 
 第一次做，先從[左手練習](#左手練習)試兩套骨架。想知道為什麼手腕明明到位、手肘還是怪，先看[真人抬手練習](#真人抬手練習)的第 25 格。已有角色的人可以直接看[如何換模型](#換成自己的模型)和[如何接動捕](#接上真人動捕)。
+
+## 這一輪學到的事
+
+**用最後一次碰杯驗收整支 MV，會漏掉手抬得最高、衣服最容易穿過去的幾秒。** [上一版全曲](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-mv.mp4)有 36 章、4,940 格，[上次的剪接紀錄](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-mv.json)只換了第 28d 鏡的 146 格。開場掀暖簾、中段舉杯跳起來、坐下後前傾都還是原來的畫面。即使六人都在第 28d 鏡出場，這也只驗證了一次碰杯。
+
+[![六人同一時刻的新舊對照，左舊右新](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cast.jpg)](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cast.mp4)
+
+**先看右上角的後輩，再看右邊中間的短髮女生。** 淺色西裝舊版的肩頭折成凹口，粉色蓬袖舊版的肘部朝鏡頭擠成一團。兩件衣服用不同的裁片。改手臂抬起的方向、讓肩胛帶動鎖骨和袖根，再讓外布跟內襯一起變形，兩處的輪廓才接得起來。第 21 鏡也調高了廣角機位，看片時要把透視變化一起算進去。可用第 98 至 142 格機位不變的男主角近景複查肩線。
+
+### 先查哪一層出了錯
+
+| 在正片看到的問題 | 回 Blender 做的第一個測試 | 這次有效的修法 |
+| --- | --- | --- |
+| 彎肘時，袖管像空的 | 同時顯示試衣人體和實際會渲染的皮膚，從袖口往裡看 | 原本就有 51 根骨骼。西裝只保留袖口附近的腕部皮膚，碰撞用人台不會出現在成片。從[同一套人體網格](kanpai/blender/anime/casting/quest/motionlab/sweep_sleeve.py)保留肩下到指端的皮膚，再查彎肘時有沒有穿出布面 |
+| 一舉手就有肩頭凹口或腋下鼓包 | 固定鏡位與手的目標，依序看人體、純蒙皮、雙層布料、細分後的結果 | 原骨架補上左右肩胛控制。先解[鎖骨、肘和腕](kanpai/blender/anime/casting/quest/motionlab/sweep_motion.py)，再把衣身、袖山和內襯接縫兩側一起調。手肘在平滑或細分後仍可能露膚，最後要用[實際機位](kanpai/blender/anime/casting/quest/motionlab/sweep_probe.py)再測 |
+| 衣服穿桌，或指尖過關但前臂沉進吧檯 | 同時看桌邊側面和原攝影機。查衣襬、腰帶、扣子、前臂與桌板交叉的面，只查衣服頂點可能漏掉整片三角形 | 先調[椅子、骨盆和上身的支點](kanpai/blender/anime/casting/quest/motionlab/sweep_table.py)，再調肘、腕和小指。衣襬往座位側讓，桌上的袖子往上讓，腿上的布料留在桌下 |
+| 酒杯握得穩，空手卻像還握著另一個杯子 | 分左右手單獨播放，記下各自拿什麼、何時放開 | 第 21 鏡讓空手隨起跳張開。碰杯的第 11、28a 鏡要額外鎖住兩杯相遇的世界座標。第 20 鏡兩對擊掌各自對準拍合時間，掌心接觸後再分開 |
+| 鞋底不滑，走路還是僵 | 看落地前、落地格、兩格後的膝蓋和骨盆，再看另一腳是否已卸重 | 用[承重點](kanpai/blender/anime/casting/quest/motionlab/sweep_gait.py)限制腳底滑移，保留腳跟轉動、腳尖離地、跑跳騰空，再用[腿部 IK](kanpai/blender/anime/casting/quest/motionlab/sweep_balance.py)分配屈膝和骨盆起伏。改上肢後也要重驗雙腳 |
+
+### 六個人分開驗收
+
+[第 21 鏡完整九秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-jump.mp4)在全曲 01:48.36 到 01:57.36。[六人對照影片](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cast.mp4)取兩版尚未燒字的畫面，左舊右新，正常速度，每人連續 52 格。下表第一欄是**對照影片**中的起點，第二欄是**第 21 鏡**內從 1 開始的格號。
+
+| 對照片 | 動作格 | 逐人看什麼 |
+| --- | --- | --- |
+| 00:00.00 | 27–78 | 男主角起跳時右肩上旋，左手放鬆。落地時看膝蓋能不能接住身體 |
+| 00:02.08 | 25–76 | 後輩的酒杯經過臉旁時，看淺色外套有沒有從肩頭折斷 |
+| 00:04.16 | 33–84 | 前輩用左手舉杯，右肘彎向胸前。另查第 212 格的袖管外側 |
+| 00:06.24 | 27–78 | 短髮女生的右袖口、前臂和手掌要接得起來。蓬袖留布量，避免肘部擠成圓球 |
+| 00:08.32 | 27–78 | 馬尾女生用左手，從側後方看針織袖根和手肘轉向桌心 |
+| 00:10.40 | 44–95 | 店長沒有杯子。兩側的寬袖、手指、前臂都要跟吧檯保有合理的距離 |
+
+[拍攝紀錄](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-jump.json)包含六人各 225 格，袖管可見性和桌面各檢查 1,350 次，沒有標出待查格。另做的[手部網格檢查](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-hands.json)共 2,700 次單手自交檢查，沒有量指腹到玻璃的距離。這兩項都不能代替原速看動作、慢放看關節和回看最終剪輯。
+
+### 把修正帶回其他鏡頭
+
+先列出所有出現同類動作的鏡頭，再決定哪些需要重拍。**骨架驗過、衣服驗過、已經剪回全曲要分開記。** [骨架紀錄](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-rig.json)涵蓋 29 鏡、83 次角色演出。另有 4 鏡外景及 3 鏡已有獨立修正版。如何判定這次換了哪些畫面，見[剪接程式](kanpai/blender/anime/casting/quest/motionlab/sweep_edit.py)產生的全曲 JSON 裡的 `replaced` 和 `retakes`。
+
+1. **開場就開始驗。** 第 02 鏡盯第 125、126、129、137 格。掀暖簾同時跨門檻，要一起查右肩、肘窩、襪口和落腳。再看第 03 鏡招手、第 09 鏡舉團扇、第 12 鏡指向上方和第 16 鏡抓吊環。不同角度會露出不同的接縫。
+2. **桌邊重看道具進出。** 第 10 鏡店長前 61 格入鏡，托盤有 45 格受力。先檢查手指與盤緣，放手後再看前輩外套與桌板。第 11、28a 鏡先鎖碰杯位置，再讓腰背前傾。第 19、20、21 鏡逐人看舉手、擊掌、起跳和回落。
+3. **照正片時間驗腳底。** 第 30b 鏡用 150 個動作格播出 145 格，整數姿勢過關後仍可能在兩格間打滑。這輪用實際鞋底網格比了 8 鏡、2,517 個角色影格。每格最大水平滑移，進店從 58.335 降到 0.836 毫米，轉身從 38.067 降到 0.050 毫米，雪夜收步從 10.712 降到 0.330 毫米。進店舊值包含鞋底陷入門檻時的位移。跑步保留 22 格騰空，跳杯後排三人分別有 26、21、15 格騰空，前排兩人只移重心。[八鏡數據與定義](kanpai/blender/anime/casting/quest/motionlab/sweep.md#實測過哪些動作) · [鞋底原始紀錄](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-feet.json)
+4. **最後驗交付的 MP4。** 逐章核對起訖格號和來源。重拍段逐格比新版，沿用段逐格比前版。核對全曲 4,940 格、36 章、原 AAC、日文與正體中文歌詞。對照短片另驗左、右欄的來源格號和片尾時長，排除全曲章節軌，固定輸出 25 fps。[重做與量測命令](kanpai/blender/anime/casting/quest/motionlab/sweep.md#在本機重做) · [對照片程式](kanpai/blender/anime/casting/quest/motionlab/sweep_compare.py)
+
+見到一次穿模，就把鏡號、角色、左右側、問題格、前後相鄰格、機位和檢查方式一併留存。下一次換骨架、衣服、鏡位或剪接時間，先重跑這些格，再掃過該鏡完整動作。
 
 ## 先分清這三版
 
@@ -336,7 +385,7 @@ python3 casting/fit.py "$work/makehuman" --download --output "$work/fit-test"
 
 [六人拆解圖](kanpai/blender/anime/casting/quest/motionlab/kanpai-shoulder-six.jpg)各取持杯側上臂相對胸口抬得最高的一格。後輩的西裝和男主角很像。前輩和店長要另外看袖根的圓弧。兩位女生的蓬袖與針織衫有自己的布量，不適合照西裝的幅度收窄。第一欄顯示原片隱藏的人台，其他三欄用顏色分開衣身和袖子，保留修形前後的表面，省略細分、布厚和裝飾。
 
-**為什麼抬手才出現？** [袖子接到衣身的第一圈](kanpai/blender/anime/casting/armscye.py)沿用[胸口與鎖骨的權重](kanpai/blender/anime/casting/actor.py)。往下才逐漸跟著上臂轉。手放低時兩邊方向相近，抬起時大部分轉角集中在這一小段布上。[這套骨架](kanpai/blender/anime/casting/bones.py)用[鎖骨和胸廓帶出肩帶動作](kanpai/blender/anime/casting/quest/motionlab/grip_motion.py)，沒有獨立的肩胛骨控制。骨頭的端點接得上，袖子依舊可能折成尖角。
+**為什麼抬手才出現？** [袖子接到衣身的第一圈](kanpai/blender/anime/casting/armscye.py)沿用[胸口與鎖骨的權重](kanpai/blender/anime/casting/actor.py)。往下才逐漸跟著上臂轉。手放低時兩邊方向相近，抬起時大部分轉角集中在這一小段布上。[這裡拆解的舊版骨架](kanpai/blender/anime/casting/bones.py)用[鎖骨和胸廓帶出肩帶動作](kanpai/blender/anime/casting/quest/motionlab/grip_motion.py)，當時沒有獨立的肩胛骨控制。後續的[逐鏡修正](#先查哪一層出了錯)已在原骨架加上左右肩胛。骨頭的端點接得上，袖子依舊可能折成尖角。
 
 檢查時先固定杯把、手腕和鏡位，關掉布料看抬手過程，再開布料看哪裡被擠皺。若第二欄已經有凹口，先調整袖根的權重過渡，讓上臂抬到不同高度時各有合適的肩頭和腋下形狀。最後重算布料，回原機位檢查抬起和放下時是否跳動。[查看分層量測與重做方法](kanpai/blender/anime/casting/quest/motionlab/README.md#拆開舉杯時的肩線)。這份拆解保留了原版舉杯的動作。
 

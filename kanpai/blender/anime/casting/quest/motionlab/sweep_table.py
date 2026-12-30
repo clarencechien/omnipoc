@@ -208,7 +208,16 @@ def park_elbow(t):
     shoulder = t.at("Arm.L")
     before = unit(t.at("Forearm.L") - shoulder)
     side = mul(T(t.world[:, :3, :3]), unit([0.626, -0.004, -0.811]))
-    after = unit(before + rest[:, None] * (side - before))
+    lift_back = before + rest[:, None] * (side - before)
+    if t.shot == "10":
+        # Follow the *outside* of the rear tabletop corner on the way
+        # from the parked pose to the first clap. The hand is still open
+        # here. Both palm targets are unmodified by the time of contact.
+        ticks = np.arange(t.F) + 1
+        ease = smooth((ticks - 34) / 6) * smooth((48 - ticks) / 7)
+        rear = mul(T(t.world[:, :3, :3]), [0.0, 1.0, 0.0])
+        lift_back = unit(lift_back) + (0.017 * ease / t.L("Arm.L"))[:, None] * rear
+    after = unit(lift_back)
     t.place("Arm.L", aim(before, after) @ t.R["Arm.L"])
     linked = {"Arm.L"}
     for bone, parent in t.parents.items():

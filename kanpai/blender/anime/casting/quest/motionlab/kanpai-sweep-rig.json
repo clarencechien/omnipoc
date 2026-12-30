@@ -2316,6 +2316,17 @@
           "axis": 1,
           "edge": 0.55,
           "height": 0.72
+        },
+        "applause": {
+          "ticks": [
+            40,
+            41
+          ],
+          "elbow_centre_past_edge_mm": [
+            46.4113,
+            40.7412
+          ],
+          "max_wrist_vector_error_from_tick_48_mm": 0.0
         }
       },
       "Host": {

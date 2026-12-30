@@ -45,7 +45,17 @@ def fit_arm(a, q, visible, hand, groups):
         carried = (fill & (sx == sign)) * smooth((0.52 - t) / 0.26)
         for k in groups:
             groups[k] = groups[k] * (1.0 - carried)
-        groups["Arm" + side(sign)] += carried
+        upper = "Arm" + side(sign)
+        groups[upper] += carried
+        # The junior applauds with his elbows tucked, shoulders pitched
+        # forward. The yoke moves with the thorax while the hand crosses
+        # the chest. Carry the proximal flesh with it, easing out above
+        # the elbow. Keep the original cross section and all hand weights.
+        if a.who == "Junior" and a.shot in ("09", "10", "26", "27"):
+            gain = 0.748 if sign == 1 else 0.53
+            load = gain * smooth((0.72 - t) / 0.47) * groups[upper] * (sx == sign)
+            groups[upper] -= load
+            groups["Chest"] += load
     return visible | fill
 
 

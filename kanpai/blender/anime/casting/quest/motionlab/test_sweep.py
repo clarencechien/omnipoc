@@ -322,6 +322,43 @@ class Arms(unittest.TestCase):
         host.shot = "10"
         self.assertEqual(table.surface(host), (table.PUB_TABLE, -1))
 
+    def test_cake_applause(self):
+        edge = table.PUB_TABLE.high
+        elbow = np.tile([0.77, edge + 0.043, 0.74], (218, 1))
+        before = np.zeros_like(elbow)
+        after = before.copy()
+        after[39:42, 1] = 0.017
+        result = audit.applause_edge(elbow, before, after, edge)
+        self.assertEqual(result["elbow_centre_past_edge_mm"], [43.0, 43.0])
+        elbow[40, 1] -= 0.014
+        with self.assertRaises(ValueError):
+            audit.applause_edge(elbow, before, after, edge)
+        elbow[40, 1] += 0.014
+        after[47, 1] += 0.002
+        with self.assertRaises(ValueError):
+            audit.applause_edge(elbow, before, after, edge)
+
+    def test_junior_under_suit(self):
+        block = SimpleNamespace(
+            shoulder=[0.24, 0, 0],
+            elbow=[0.24, 0, 0.27],
+            wrist=[0.24, 0, 0.55],
+            arm=[0.05, 0.044, 0.045, 0.033],
+        )
+        a = SimpleNamespace(shot="10", who="Junior", block=block, suit=True)
+        rest = np.array([[0.28, 0, 0.06], [-0.28, 0, 0.06], [0.28, 0, 0.21], [0.27, 0, 0.55]])
+        groups = {
+            "Chest": np.zeros(4),
+            "Arm.L": np.array([1.0, 0, 1, 0]),
+            "Arm.R": np.array([0.0, 1, 0, 0]),
+            "Wrist.L": np.array([0.0, 0, 0, 1]),
+        }
+        exposed = stage.sleeve.fit_arm(a, rest, np.zeros(4, bool), np.ones(4), groups)
+        self.assertTrue(exposed.all())
+        np.testing.assert_allclose(sum(groups.values()), 1.0)
+        np.testing.assert_allclose(groups["Chest"], [0.748, 0.53, 0, 0])
+        np.testing.assert_allclose(groups["Wrist.L"], [0, 0, 0, 1])
+
     def test_guard_excludes_hands(self):
         for who in motion.STYLE:
             for shot in table.PUB:

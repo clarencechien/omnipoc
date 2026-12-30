@@ -118,6 +118,24 @@ def supports(t, work):
     return steps
 
 
+def applause_edge(elbow, before, after, rear):
+    """Keep the lift above the rear corner without moving the first clap.
+
+    Positive y is away from the centre of the table. Wrist separation is
+    a world-space vector so a shared chair translation cancels out.
+    """
+    ticks = (40, 41)
+    space = (elbow[np.array(ticks) - 1, 1] - rear) * 1000
+    slip = float(length((after - before)[47:]).max()) * 1000
+    if space.min() < 40.0 or slip > 0.001:
+        raise ValueError(("Senior", "10", "elbow or clap", space, slip))
+    return dict(
+        ticks=list(ticks),
+        elbow_centre_past_edge_mm=space.round(4).tolist(),
+        max_wrist_vector_error_from_tick_48_mm=round(slip, 6),
+    )
+
+
 def check(t, work):
     k = t.shot
     old = grip(t)
@@ -170,6 +188,13 @@ def check(t, work):
         if miss > 1.0e-6:
             raise ValueError("Lost the platter while carrying")
         entry["wrist_shift_mm"] = round(miss * 1.0e3, 6)
+    if k == "10" and t.who == "Senior":
+        result["applause"] = applause_edge(
+            point(t.world, t.at("Forearm.L")),
+            hands[".L"] - hands[".R"],
+            point(t.world, t.at("Wrist.L")) - point(t.world, t.at("Wrist.R")),
+            stage.table.PUB_TABLE.high,
+        )
     if hasattr(t, "counter"):
         result["counter_lift_deg"] = t.counter
         result["counter_elbow_deg"] = t.counter_elbow_deg

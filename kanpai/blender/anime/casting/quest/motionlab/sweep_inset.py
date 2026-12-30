@@ -20,6 +20,7 @@ ALLOWANCE = {
     ("27", "Junior"): (0.023, 0.023),
     ("26", "Junior"): (0.021, 0.021),
     ("29a", "Junior"): (0.039, 0.022),
+    ("19", "Senior"): (0.052, 0.052),
     ("10", "Senior"): (0.062, 0.054),
     ("26", "Senior"): (0.048, 0.043),
     ("27", "Senior"): (0.045, 0.043),
@@ -60,11 +61,12 @@ def fit(a):
         extent, width = (0.113, 0.079, 0.070), 0.020
     limits = {}
     angle = 1.16
-    if senior and a.take.shot in SEATED_REST:
-        # His right hand is parked alongside the thigh, with the inside
-        # of the upper arm turned under the armhole. Keep the left drape.
+    if senior and (a.take.shot == "19" or a.take.shot in SEATED_REST):
+        # Typing brings both elbows forward. At the pub only his right
+        # arm turns under the armhole and we keep the original left drape.
         angle, extent, width = 0.55, (0.147, 0.114, 0.093), 0.074
-        limits[".L"] = (0.006, 0.026)
+        if a.take.shot in SEATED_REST:
+            limits[".L"] = (0.006, 0.026)
     elif a.take.shot in ("11", "28a") or (not senior and a.take.shot in SEATED_REST[1:]):
         # The glasses meet across the table. The fold now starts at a
         # different notch around the seam from a two-handed clap.

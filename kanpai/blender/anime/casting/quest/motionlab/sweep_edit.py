@@ -122,10 +122,10 @@ def patch_frames(folder, shot, wd, source, rows, batches):
 
 
 def lap_summary(rows):
-    """Require the waist check throughout each fitted take."""
-    from sweep_lap import FITTED
+    """Require the waist check throughout each take with a seated coat."""
+    from sweep_lap import MEASURED
 
-    if rows[0]["shot"] not in FITTED:
+    if rows[0]["shot"] not in MEASURED:
         return None
     touched = []
     for row in rows:

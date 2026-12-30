@@ -623,6 +623,8 @@ def ease_inset(a):
     # Its tight inner seam needs clearance after final subdivision only.
     if (a.take.shot, a.who) == ("03", "Junior"):
         return {".L": (0.0075, 0.027)}
+    if (a.take.shot, a.who) == ("19", "Junior"):
+        return {".R": (0.006, 0.026)}
     if (a.take.shot, a.who) == ("18", "Junior"):
         return {".R": (0.006, 0.026), ".L": (0.006, 0.026)}
     if (a.take.shot, a.who) == ("17", "Lead"):

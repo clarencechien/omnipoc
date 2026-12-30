@@ -17,6 +17,9 @@ import sweep_stage
 from joints import smooth
 
 FITTED = {"03", "09", "10", "11", "12", "13", "26", "27", "28a", "28b", "28c"}
+# The desk pose already clears the lap without turning the corner.
+# Measure it on set without changing its drape.
+MEASURED = FITTED | {"19"}
 
 
 def active(t):

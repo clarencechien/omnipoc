@@ -194,14 +194,14 @@ def report(movie, required, jump=JUMP, matches=()):
         rows.append(
             f"| {k} {name} | {stamp(BOUNDS[k][0])} | {outcome} | {delta[k]}/{LENGTH[k]} | {len(cast) or '—'} | {detail['sleeves']} | {detail['tables']} | {detail['hems']} | {feet_n} |"
         )
-    from sweep_lap import FITTED
+    from sweep_lap import MEASURED
 
-    fitted = [k for k in IDS if k in FITTED and k in takes]
-    for k in fitted:
+    measured = [k for k in IDS if k in MEASURED and k in takes]
+    for k in measured:
         expected = dict(actor="Senior", checked=LENGTH[k], panel_pairs=6 * LENGTH[k], touch=[])
         if takes[k].get("lap") != expected:
             raise ValueError((k, "Unverified lap during photography"))
-    checks = sum(takes[k]["lap"]["panel_pairs"] for k in fitted)
+    checks = sum(takes[k]["lap"]["panel_pairs"] for k in measured)
     values = sum(delta.values())
     gait = "、".join(seen) or "無"
     carried = "、".join(k for k in rig if k not in shots) or "無"
@@ -234,7 +234,7 @@ def report(movie, required, jump=JUMP, matches=()):
             "",
             *(
                 [
-                    f"另外在第 {'、'.join(fitted)} 鏡量了前輩的左右外套前襟、內襯和口袋蓋與褲子的交界，合計 {checks:,} 對面料檢查，沒有偵測到這六處相交。桌板檢查另計。",
+                    f"另外在第 {'、'.join(measured)} 鏡量了前輩的左右外套前襟、內襯和口袋蓋與褲子的交界，合計 {checks:,} 對面料檢查，沒有偵測到這六處相交。桌板檢查另計。",
                     "",
                 ]
                 if checks

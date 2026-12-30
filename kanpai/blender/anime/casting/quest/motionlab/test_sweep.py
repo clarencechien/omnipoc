@@ -587,7 +587,88 @@ class CrossSections(unittest.TestCase):
         self.assertEqual(mask[1], 0.0)
 
 
+class WardrobeLedger(unittest.TestCase):
+    @staticmethod
+    def scan(shot, name):
+        from sweep_sections import STATIONS, RAYS, source_time, compare
+
+        x = np.full(RAYS, 0.04)
+        valid = compare(x, x + 0.004)
+        slices = [dict(station=k, outer=valid, lining=valid) for k in STATIONS]
+        samples = LENGTH[shot] + 2
+        results = [
+            dict(
+                tick=i,
+                source_time=round(source_time(i, samples, LENGTH[shot]), 6),
+                arms={".R": slices, ".L": slices},
+                view_rays={".R": 0, ".L": 0},
+            )
+            for i in range(1, LENGTH[shot] + 1)
+        ]
+        return dict(
+            shot=shot,
+            actor=name,
+            samples=samples,
+            frames=LENGTH[shot],
+            original_fit=False,
+            results=results,
+        )
+
+    def test_section_failures_and_angled_views_are_preserved(self):
+        from sweep_fittings import publish
+        from sweep_sections import compare, RAYS
+
+        x = self.scan("19", "Junior")
+        rig = {"19": {"actors": {"Junior": {"ticks": x["samples"]}}}}
+        ok = publish(rig, [x], ["19"], strict=True)
+        self.assertEqual(ok["counts"]["sections"], 116 * 8)
+        self.assertEqual(ok["counts"]["paired"], 116 * 8 * 2 * RAYS)
+        self.assertEqual(ok["review"], [])
+        section = x["results"][40]
+        ray = np.full(RAYS, 0.04)
+        failed = dict(section["arms"][".R"][0], lining=compare(ray, ray - 0.002))
+        section["arms"][".R"] = [failed] + section["arms"][".R"][1:]
+        section["view_rays"][".L"] = 3
+        info = publish(rig, [x], ["19"])
+        self.assertEqual(info["review"], [["19", "Junior"]])
+        defect = info["shots"]["19"]["Junior"]["review"]
+        self.assertEqual(defect[".L views"], [[41, 3]])
+        self.assertEqual(defect[".R lining"]["frames"], [41])
+        with self.assertRaisesRegex(ValueError, "Review these fittings"):
+            publish(rig, [x], ["19"], strict=True)
+        with self.assertRaisesRegex(ValueError, "repeated"):
+            publish(rig, [x, x], ["19"])
+        with self.assertRaisesRegex(ValueError, "Missing performance"):
+            publish(rig, [], ["19"])
+        x["results"][10]["source_time"] = 11.0
+        with self.assertRaisesRegex(ValueError, "clock"):
+            publish(rig, [x], ["19"])
+
+    def test_tray_insert_ends_at_the_exit(self):
+        from sweep_fittings import assess
+
+        x = self.scan("10", "Host")
+        x["results"][61]["view_rays"][".R"] = 1
+        data, counts = assess(x, x["samples"])
+        self.assertEqual(data["frames"], 61)
+        self.assertEqual(counts["actor_frames"], 61)
+        self.assertFalse(data["review"])
+        x["results"][60]["view_rays"][".R"] = 1
+        self.assertEqual(assess(x, x["samples"])[0]["review"][".R views"], [[61, 1]])
+
+
 class SeatedCoat(unittest.TestCase):
+    def test_desktop_lap_requires_coverage_without_the_pub_fold(self):
+        from sweep_lap import active
+        from sweep_edit import lap_summary
+
+        self.assertFalse(active(SimpleNamespace(shot="19", who="Senior", seated=True)))
+        row = dict(shot="19", index=116, clearances={"Senior": {}})
+        with self.assertRaisesRegex(ValueError, "Missing trouser check"):
+            lap_summary([row])
+        row["clearances"]["Senior"]["lap"] = []
+        self.assertEqual(lap_summary([row])["panel_pairs"], 6)
+
     def test_free_corner_softens_with_the_opening_and_back_held(self):
         from sweep_lap import return_fold
 

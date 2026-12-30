@@ -121,6 +121,24 @@ def patch_frames(folder, shot, wd, source, rows, batches):
     return raw
 
 
+def lap_summary(rows):
+    """Require the waist check throughout each fitted take."""
+    from sweep_lap import FITTED
+
+    if rows[0]["shot"] not in FITTED:
+        return None
+    touched = []
+    for row in rows:
+        senior = row["clearances"]["Senior"]
+        if "lap" not in senior:
+            raise ValueError((row["shot"], row["index"], "Missing trouser check"))
+        for panel, hits in senior["lap"]:
+            touched.append([row["index"], panel, hits])
+    if touched:
+        raise ValueError(("Inspect coat on trousers", touched[:5]))
+    return dict(actor="Senior", checked=len(rows), panel_pairs=6 * len(rows), touch=touched)
+
+
 def table_summary(rows):
     proof = {}
     for row in rows:
@@ -282,6 +300,7 @@ def chapter(folder, out, shot, *, reference=None):
         sources=parts,
         matched_excerpt=matched,
         tables=table_summary(rows),
+        lap=lap_summary(rows),
         sleeves=lens_summary(rows),
         hems=lens_summary(rows, "hems"),
         device="cpu",

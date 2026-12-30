@@ -468,7 +468,7 @@ def cuff_pressure(points, arc, start, end):
 def reach_fold(a):
     """Fit the skin in a pitched cuff without moving the hand or elbow."""
     till = (a.take.shot, a.who) == ("29a", "Junior")
-    cuff = (a.take.shot, a.who) == ("28a", "Pony")
+    cuff = a.who == "Pony" and a.take.shot in ("17", "28a")
     if not (till or cuff) and (a.who not in ("Bob", "Pony") or a.take.shot != "20"):
         return
     from performer import keys
@@ -610,6 +610,7 @@ SEAM_CLEARANCE = {
     ("19", "Pony", ".R"): (0.0038, 0.018),
     ("03", "Pony", ".L"): (0.0038, 0.018),
     ("11", "Pony", ".L"): (0.0038, 0.018),
+    ("17", "Pony", ".L"): (0.0038, 0.018),
     ("11", "Junior", ".L"): (0.0095, 0.030),
     ("28a", "Junior", ".L"): (0.0105, 0.030),
 }
@@ -622,6 +623,10 @@ def ease_inset(a):
     # Its tight inner seam needs clearance after final subdivision only.
     if (a.take.shot, a.who) == ("03", "Junior"):
         return {".L": (0.0075, 0.027)}
+    if (a.take.shot, a.who) == ("18", "Junior"):
+        return {".R": (0.006, 0.026), ".L": (0.006, 0.026)}
+    if (a.take.shot, a.who) == ("17", "Lead"):
+        return {".R": (0.0052, 0.022)}
     if (a.take.shot, a.who) == ("03", "Senior"):
         return {".L": (0.006, 0.026)}
     return fit(a)
@@ -690,8 +695,13 @@ def relax(a):
                 # muscle. Project the subdivided lining independently.
                 under = next(item for item in a.rig.children if item.name == "Lining | " + ob.name)
                 sub = under.modifiers.new("Lining | limit surface", "SUBSURF")
-                sub.levels = sub.render_levels = 1
+                # The last open pose in 09 runs a deep diagonal across
+                # the sparse lining. Subdivide before projecting it.
+                bent_lining = a.take.shot == "09" and a.who == "Junior" and p.name.endswith(".L")
+                sub.levels = sub.render_levels = 2 if bent_lining else 1
                 padding = 0.0046 if a.who == "Junior" and p.name.endswith(".L") else 0.0038
+                if bent_lining:
+                    padding, limits = 0.0055, (0.0074, 0.029)
                 clear_surface(under, arm, padding, 0.032 if padding > 0.004 else 0.029)
                 under.modifiers.move(len(under.modifiers) - 2, len(under.modifiers) - 1)
             clear_surface(ob, arm, *limits)

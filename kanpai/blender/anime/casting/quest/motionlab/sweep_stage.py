@@ -41,6 +41,9 @@ def prepare(t, work):
         if original:
             original(a, panels, outer, inner)
         sleeve.finish(a, panels, outer, inner)
+        from sweep_lap import settle
+
+        settle(a, panels, outer, inner)
 
     t.finish_hem = finish
     return t

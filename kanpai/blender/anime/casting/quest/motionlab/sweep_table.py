@@ -450,11 +450,11 @@ def classify(name, who, shot):
     return None
 
 
-def group(facing, zone, lining, bench=PUB_TABLE):
+def group(facing, zone, lining, bench=PUB_TABLE, *, over_lap=False):
     """Same post-thickness constraint for shell, lining, stitch and trim."""
     import bpy
 
-    name = f"Table | {facing} {zone} {int(lining)} {bench.axis} {bench.top} {bench.high}"
+    name = f"Table | {facing} {zone} {int(lining)} {bench.axis} {bench.top} {bench.high} {int(over_lap)}"
     if name in bpy.data.node_groups:
         return bpy.data.node_groups[name]
     g = bpy.data.node_groups.new(name, "GeometryNodeTree")
@@ -559,6 +559,12 @@ def group(facing, zone, lining, bench=PUB_TABLE):
         depth = (0.018 if zone == "inside" else 0.006) + pad
         contact = mul(ramp(z, bottom - 0.148, bottom - 0.016), ramp(z, top + 0.202, top + 0.017))
         dy = mul(mul(facing, contact), positive(sub(depth, distance), 0.016))
+        if over_lap:
+            # Where the front folds back over the thigh, the table edge
+            # alone would project both layers into the trouser surface.
+            near = ramp(distance, 0.147, 0.041)
+            front = ramp(z, bottom - 0.225, bottom - 0.055)
+            dz = mul(mul(near, front), positive(sub(bottom + 0.015 - pad, z), 0.009))
     v = node("ShaderNodeCombineXYZ", dy, dz, width)
     if dy != 0.0:
         setval(v.inputs[bench.axis], mul(width, dy))
@@ -574,6 +580,8 @@ def group(facing, zone, lining, bench=PUB_TABLE):
 
 
 def guard(a):
+    from sweep_lap import active
+
     t = a.take
     contact = surface(t)
     if not contact:
@@ -592,4 +600,10 @@ def guard(a):
         if t.shot == "21" and zone == "lap":
             zone = "chest"
         mod = ob.modifiers.new("Izakaya | table clearance", "NODES")
-        mod.node_group = group(sign, zone, ob.name.startswith("Lining | "), bench)
+        mod.node_group = group(
+            sign,
+            zone,
+            ob.name.startswith("Lining | "),
+            bench,
+            over_lap=active(t) and zone in ("chest", "inside"),
+        )

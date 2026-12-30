@@ -159,7 +159,7 @@ class Frames(unittest.TestCase):
         import tempfile
         from unittest.mock import patch
 
-        x = proof.FRAMES["10"][1]
+        x = next(row for row in proof.FRAMES["10"] if row[0] == 68)
         self.assertEqual(x[0], 68)
         row = ("10", x[0], *x)
         with tempfile.TemporaryDirectory() as tmp, patch.object(compare, "run") as encode:
@@ -585,6 +585,36 @@ class CrossSections(unittest.TestCase):
         mask = shirt(base, pivot + [0, 0, 0.055], 1, span)
         self.assertGreater(mask[0], 0.89)
         self.assertEqual(mask[1], 0.0)
+
+
+class SeatedCoat(unittest.TestCase):
+    def test_free_corner_softens_with_the_opening_and_back_held(self):
+        from sweep_lap import return_fold
+
+        points = np.zeros((2, 29, 27, 3))
+        points[..., 0] = -0.29
+        points[..., 2] = np.linspace(1.15, 0.66, 29)[None, :, None]
+        correction = return_fold(points)
+        np.testing.assert_allclose(correction[:, :, [0, -1]], 0, atol=1.0e-10)
+        np.testing.assert_allclose(correction[:, :12], 0, atol=1.0e-10)
+        self.assertGreater(correction[0, -1, 7, 0], 0.03)
+        self.assertLess(correction[0, -1, 7, 2], -0.03)
+        np.testing.assert_array_equal(correction[0], correction[1])
+
+    def test_waist_contact_and_table_contact_are_independent(self):
+        from sweep_edit import table_summary, lap_summary
+
+        payload = dict(mm=5.2, nearest="Set sleeve.L | Senior")
+        row = dict(shot="10", index=41, clearances={"Senior": payload})
+        self.assertEqual(table_summary([row])["Senior"]["touch"], [])
+        with self.assertRaisesRegex(ValueError, "Missing trouser check"):
+            lap_summary([row])
+        payload["lap"] = [["Coat forepart.L", 4]]
+        with self.assertRaisesRegex(ValueError, "coat on trousers"):
+            lap_summary([row])
+        payload["lap"] = []
+        self.assertEqual(lap_summary([row])["panel_pairs"], 6)
+        self.assertIsNone(lap_summary([dict(row, shot="16")]))
 
 
 class Arms(unittest.TestCase):

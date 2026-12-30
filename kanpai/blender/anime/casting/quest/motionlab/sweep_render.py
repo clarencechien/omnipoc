@@ -69,7 +69,11 @@ def confirm(dest, shot, lo, hi, spp):
 
 def resumed(info, args):
     """Refuse to append another exposure profile to a partial take."""
+    from sweep_lap import FITTED
+
     for row in info["frames"]:
+        if row.get("shot") in FITTED and "lap" not in row.get("clearances", {}).get("Senior", {}):
+            raise ValueError("The earlier fitting has no trouser measurements")
         if row["threshold"] != args.threshold:
             raise ValueError("Adaptive threshold changed")
         cfg = row.get("config")

@@ -22,8 +22,17 @@ FRAMES = {
     ],
     "10": [
         (40, 635, 198, 113, "把蛋糕接過來", "看兩邊袖管從上臂彎向袖口，手掌朝向蛋糕"),
+        (
+            41,
+            1041,
+            305,
+            67,
+            "前輩的外套下襬",
+            "左圖為初拍。看酒杯把手後面的衣摺，右前襟沿大腿側面垂下來",
+        ),
         (68, 249, 392, 63, "後輩拍手", "左圖為這輪的第一次試拍。靠近腋下有一片皮膚穿出淺色的上衣"),
         (82, 1070, 466, 86, "前輩靠近桌沿", "看深色外套在桌沿前後的輪廓，注意手肘抬起時的衣襬"),
+        (115, 479, 292, 79, "主角舉手", "注意肩膀帶動上臂時，肘窩、白襯衫袖口和手腕是否連成一體"),
         (
             186,
             1047,
@@ -72,7 +81,7 @@ def make(prints, dest, shot, *, clean_base=None):
         entries = []
         for index, (frame, x, y, size, title, hint) in enumerate(FRAMES[shot]):
             row = (shot, frame, frame, x, y, size, f"{title}　·　第 {frame} 格", hint)
-            fitting = (shot == "10" and frame in (68, 186)) or (shot == "20" and frame == 90)
+            fitting = (shot == "10" and frame in (41, 68, 186)) or (shot == "20" and frame == 90)
             if fitting and not any(
                 src.get("pickup") and src["lo"] <= frame <= src["hi"] for src in parts
             ):

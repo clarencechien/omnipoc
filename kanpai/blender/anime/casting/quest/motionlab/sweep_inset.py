@@ -11,7 +11,10 @@ from joints import smooth
 from bones import side
 
 # Right and left allowances. A smaller positive x is inboard on the left.
+SEATED_REST = ("09", "12", "13", "28b", "28c")
 ALLOWANCE = {
+    **{(shot, "Senior"): (0.088, 0.0) for shot in SEATED_REST},
+    **{(shot, "Junior"): (0.0, 0.048) for shot in SEATED_REST if shot != "09"},
     ("10", "Junior"): (0.023, 0.023),
     ("09", "Junior"): (0.023, 0.023),
     ("27", "Junior"): (0.023, 0.023),
@@ -57,7 +60,12 @@ def fit(a):
         extent, width = (0.113, 0.079, 0.070), 0.020
     limits = {}
     angle = 1.16
-    if a.take.shot in ("11", "28a"):
+    if senior and a.take.shot in SEATED_REST:
+        # His right hand is parked alongside the thigh, with the inside
+        # of the upper arm turned under the armhole. Keep the left drape.
+        angle, extent, width = 0.55, (0.147, 0.114, 0.093), 0.074
+        limits[".L"] = (0.006, 0.026)
+    elif a.take.shot in ("11", "28a") or (not senior and a.take.shot in SEATED_REST[1:]):
         # The glasses meet across the table. The fold now starts at a
         # different notch around the seam from a two-handed clap.
         if senior:

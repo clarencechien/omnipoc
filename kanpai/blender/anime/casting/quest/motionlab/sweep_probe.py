@@ -423,6 +423,13 @@ def frame_contacts(stations, tick):
             if n or faces:
                 near.setdefault("touch", []).append([name, zone, mm, n, faces])
                 print("CONTACT", a.take.shot, who, tick, name, zone, mm, n, faces, flush=True)
+        from sweep_lap import active, pieces, scan
+
+        if active(a.take):
+            trousers, panels = pieces(a)
+            near["lap"] = scan(trousers, panels, graph)
+            if near["lap"]:
+                print("LAP CONTACT", a.take.shot, who, tick, near["lap"], flush=True)
         result[who] = near
     return result
 

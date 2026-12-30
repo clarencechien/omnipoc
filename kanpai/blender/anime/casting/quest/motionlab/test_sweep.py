@@ -5,6 +5,7 @@ work directory to include the actual subframe performances and shoes.
 """
 
 import os
+import json
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -88,6 +89,64 @@ class Frames(unittest.TestCase):
                 validate.assert_called_with("out.mp4", 52)
                 width, height, left, top = item["crop"]
                 self.assertTrue(0 <= left <= 1280 - width and 0 <= top <= 720 - height)
+
+    def test_approved_excerpt_rejects_a_different_source(self):
+        import sweep_edit as edit
+        from unittest.mock import patch
+
+        reference = edit.HERE / "kanpai-sweep-jump.mp4"
+        with patch.object(
+            edit,
+            "digest",
+            return_value=json.loads(reference.with_suffix(".json").read_bytes())["sha256"],
+        ), patch.object(edit, "copy_range") as copy:
+            with self.assertRaisesRegex(ValueError, "stale"):
+                edit.match_jump(reference, [], "stale.mp4")
+            copy.assert_not_called()
+
+    def test_movie_requires_the_actual_new_frames(self):
+        from sweep_coverage import BOUNDS, compare, TOTAL
+
+        previous = list(range(TOTAL))
+        film = list(previous)
+        lo, hi = BOUNDS["21"]
+        jump = [x + TOTAL for x in range(lo, hi)]
+        film[lo:hi] = jump
+        shots = {"21": [lo, hi]}
+        observed = compare(previous, film, shots, ["21"], jump)
+        self.assertEqual(observed["21"], 225)
+        self.assertEqual(sum(observed.values()), 225)
+        for required, reference in [(["21", "02"], jump), (["21"], jump[::-1])]:
+            with self.assertRaises(ValueError):
+                compare(previous, film, shots, required, reference)
+        for index in (lo - 1, lo, hi - 1, hi):
+            mismatch = list(film)
+            mismatch[index] = previous[index] if lo <= index < hi else -1
+            with self.assertRaises(ValueError):
+                compare(previous, mismatch, shots, ["21"])
+
+    def test_missing_checks_are_not_clean_checks(self):
+        from sweep_coverage import observations
+
+        role = {"Lead": {"feet": {}}}
+        shown = dict(tables={}, hems={}, sleeves={"Lead": dict(checked=146, review=[])})
+        total, messages = observations("02", shown, role)
+        self.assertEqual(total["sleeves"], 146)
+        self.assertEqual(len(messages), 1)
+        shown["hems"] = {"Lead": dict(checked=146, review=[])}
+        self.assertEqual(observations("02", shown, role)[1], [])
+        shown["hems"]["Lead"]["review"] = [[125, [[".R", "outer", 1]]]]
+        self.assertIn("125", observations("02", shown, role)[1][0])
+
+    def test_21_delivery_records(self):
+        from sweep_coverage import observations, read, check_take, HERE
+
+        rig = read(HERE / "kanpai-sweep-rig.json")
+        take = read(HERE / "kanpai-sweep-jump.json")["retakes"]["21"]
+        check_take("21", take, take["sha256"])
+        counts, messages = observations("21", take, rig["21"]["actors"])
+        self.assertEqual(counts, dict(tables=1350, sleeves=1350, hems=0))
+        self.assertEqual(messages, [])
 
     def test_fittings(self):
         from sweep_edit import settings

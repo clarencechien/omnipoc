@@ -18,6 +18,14 @@ FRAMES = {
         (40, 635, 198, 113, "把蛋糕接過來", "看兩邊袖管從上臂彎向袖口，手掌朝向蛋糕"),
         (68, 249, 392, 63, "後輩拍手", "左圖為這輪的第一次試拍。靠近腋下有一片皮膚穿出淺色的上衣"),
         (82, 1070, 466, 86, "前輩靠近桌沿", "看深色外套在桌沿前後的輪廓，注意手肘抬起時的衣襬"),
+        (
+            186,
+            1047,
+            396,
+            87,
+            "前輩合掌",
+            "左圖為初拍。留意外套正面遮住的前臂，以及左腋下露出的白襯衫",
+        ),
     ],
     "20": [
         (99, 642, 351, 83, "中間的主角", "雙臂往上帶，留意肩頭、腋下和舉過頭頂的雙手"),
@@ -47,11 +55,11 @@ def make(prints, dest, shot):
         entries = []
         for index, (frame, x, y, size, title, hint) in enumerate(FRAMES[shot]):
             row = (shot, frame, frame, x, y, size, f"{title}　·　第 {frame} 格", hint)
-            fitting = (shot, frame) == ("10", 68)
+            fitting = shot == "10" and frame in (68, 186)
             if fitting and not any(
                 src.get("pickup") and src["lo"] <= frame <= src["hi"] for src in parts
             ):
-                raise ValueError("The Junior comparison needs the replacement shoulder")
+                raise ValueError("The applause comparison needs the replacement shoulder")
             item = card(
                 wd,
                 first if fitting else BASE,

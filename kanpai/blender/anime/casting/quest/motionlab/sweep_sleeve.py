@@ -19,7 +19,7 @@ first_fitting = False
 # have different humeral rotation even at the same elevation.
 JUNIOR_YOKE = {
     "09": (0.61, 0.61, 0.72, 0.47),
-    "10": (0.748, 0.53, 0.72, 0.47),
+    "10": (0.535, 0.53, 0.72, 0.47),
     "11": (0.12, 0.0, 0.42, 0.28),
     "20": (0.0, 0.22, 0.42, 0.28),
     "28a": (0.12, 0.0, 0.42, 0.28),
@@ -335,6 +335,34 @@ def deltoid_slide(q, height, axis, root, distance):
     return (distance * axis - 0.10 * radius) * travel[:, None]
 
 
+def tuck(a, amount=0.036):
+    """Take in the shirt at both armholes, preserving placket and cuffs."""
+    if a.who != "Senior" or a.take.shot != "10":
+        return
+    t = a.take
+    for ob in a.rig.children:
+        if ob.type != "MESH" or not ob.name.startswith(("Shirt front.", "Lining | Shirt front.")):
+            continue
+        base = np.empty((len(ob.data.vertices), 3), "f")
+        ob.data.vertices.foreach_get("co", base.ravel())
+        x, y, z = (base - t.rest["Chest"][0]).T
+        mask = (
+            smooth((np.abs(x) - 0.114) / 0.083)
+            * smooth((0.179 - np.abs(y)) / 0.118)
+            * smooth((z - 0.026) / 0.071)
+            * smooth((0.272 - z) / 0.048)
+        )
+        if not ob.data.shape_keys:
+            ob.shape_key_add(name="Basis", from_mix=False)
+        key = ob.data.shape_keys.key_blocks.get("Tuck") or ob.shape_key_add(
+            name="Tuck", from_mix=False
+        )
+        base[:, 0] -= np.sign(x) * amount * mask
+        key.data.foreach_set("co", base.ravel())
+        key.value = 1.0
+        ob.data.update()
+
+
 def high_five(a):
     """Keep both women's left deltoid behind the pitched sleeve opening."""
     if a.who not in ("Bob", "Pony") or a.take.shot != "20":
@@ -464,6 +492,7 @@ def relax(a):
     if not cheer:
         flexion(a)
         high_five(a)
+        tuck(a)
         carry(a)
         sleeve_head(a)
     from blocks import panels

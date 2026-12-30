@@ -240,6 +240,123 @@ def move(t, s):
     return c
 
 
+def outside_elbow(shoulder, wrist, direction, a, b, side_sign, size):
+    """Solve the elbow pole on the circle between shoulder and wrist.
+
+    Screen feasible poles against an elliptical jacket envelope. Weight
+    the elbow and the forearm separately so the sleeve does not tunnel
+    through the waistcoat as the hands meet. Distances are in metres.
+    """
+    axis = unit(wrist - shoulder)
+    d = length(wrist - shoulder)
+    if np.any((d <= abs(a - b)) | (d >= a + b)):
+        raise ValueError(("elbow reach", side_sign, d.min(), d.max(), a + b))
+    u = unit(direction)
+    along = (d * d + a * a - b * b) / (2 * d)
+    center = shoulder + axis * along[:, None]
+    radius = np.sqrt(a * a - along * along)
+    ref = unit([side_sign * 0.66, -0.20, -1.0])
+    low = unit(ref - dot(axis, ref)[:, None] * axis)
+    out = np.cross(axis, low) * side_sign
+    # Stay on one side of the pole singularity, smooth in angle space.
+    theta = np.deg2rad(np.arange(-124, 125, 2))[None, :, None]
+    elbows = center[:, None] + radius[:, None, None] * (
+        np.cos(theta) * low[:, None] + np.sin(theta) * out[:, None]
+    )
+    bend = np.degrees(angle(wrist[:, None] - elbows, u[:, None]))
+
+    def crowding(p, thickness):
+        z = np.clip(p[:, :, 2], -0.020, 0.20)
+        dist = np.hypot(0.96 * p[:, :, 0], (1 + 1.38 * z) * p[:, :, 1])
+        return np.maximum(0, size + thickness - dist) * 1e3
+
+    upper = crowding((elbows + shoulder[:, None]) * 0.5, 0.043)
+    fore = crowding((elbows + wrist[:, None]) * 0.5, 0.073)
+    hinge = crowding(elbows, 0.08)
+    loss = (
+        bend**2
+        + 13 * np.maximum(0, bend - 31) ** 2
+        + 8 * hinge**2
+        + 10 * fore**2
+        + 2 * upper**2
+        + 0.21 * np.degrees(theta[..., 0]) ** 2
+    )
+    choice = theta[0, np.argmin(loss, axis=1), 0]
+    preferred = lowpass(choice, 4)
+    return low * np.cos(preferred)[:, None] + out * np.sin(preferred)[:, None]
+
+
+def applause(t):
+    """Translate the hand pair together, keeping all relative finger keys."""
+    if t.shot != "10" or t.who not in ("Senior", "Junior"):
+        return
+    heavy = t.who == "Senior"
+    chest = t.R["Chest"]
+    center = t.at("Chest")
+    mid = mul(T(chest), 0.5 * (t.at("Wrist.R") + t.at("Wrist.L")) - center)
+    phase = np.arange(t.F) + 1
+    go = smooth((phase - 43) / 13) if heavy else smooth((phase - 31) / 15)
+    # Keep the authored beat and some sway. Match the two different
+    # seated chest depths and the intervening space above the table.
+    if heavy:
+        target = np.array([0.040, -0.391, 0.283])
+        distance = target + (mid - [0.046, -0.211, 0.234]) * [0.34, 0.56, 0.54]
+        # Drop the wrists on release so the open palm clears the smile.
+        away = lowpass(smooth((length(t.at("Wrist.R") - t.at("Wrist.L")) - 0.087) / 0.154), 2)
+        distance += away[:, None] * [-0.006, 0.0, -0.039]
+    else:
+        distance = np.array([-0.032, -0.307, 0.260]) + (mid - [-0.051, -0.24, 0.238]) * [
+            0.47,
+            0.68,
+            0.81,
+        ]
+    travel = mul(chest, (distance - mid) * go[:, None])
+    for s in (-1, 1):
+        tag = side(s)
+        clav, upper, fore, twist, wrist = [
+            n + tag for n in ("Clavicle", "Arm", "Forearm", "Twist", "Wrist")
+        ]
+        pivot, p, e, w = [t.at(n) for n in (clav, upper, fore, wrist)]
+        dest = w + travel
+        tip = mul(t.R[wrist], t.bone(wrist))
+        shoulder = mul(chest, go[:, None] * ([0, -0.046, 0.015] if heavy else [0, -0.012, 0.008]))
+        forward = aim(p - pivot, p - pivot + shoulder)
+        t.place(clav, forward @ t.R[clav])
+        q = t.joint(upper)
+        axis = unit(dest - q)
+        original = mul(aim(w - p, axis), e - p)
+        original = unit(original - axis * dot(original, axis)[:, None])
+        a = t.L(upper)
+        b = length(w - e)
+        outward = outside_elbow(
+            mul(T(chest), q - center),
+            mul(T(chest), dest - center),
+            mul(T(chest), tip),
+            a,
+            b,
+            s,
+            0.241 if heavy else 0.139,
+        )
+        pole = original + (mul(chest, outward) - original) * go[:, None]
+        el = hinge(q, dest, a, b, pole)
+        t.place(upper, aim(e - p, el - q) @ t.R[upper])
+        motion = aim(w - e, dest - el)
+        for key in (fore, twist):
+            t.place(key, motion @ t.R[key])
+        for key in t.parents:
+            if key.endswith(tag) and key.startswith(("Wrist", "Finger")):
+                t.place(key, t.R[key])
+        c = t.shoulders[tag]
+        c.angle = np.degrees(angle(mul(T(chest), el - q), [0.0, 0.0, -1.0]))
+        c.rotation = partial(forward, 0.71) @ c.rotation
+        c.displacement += q - p
+        c.hinge += el - e
+        c.wrist_deg = np.degrees(angle(dest - el, tip))
+        c.error = length(t.joint(wrist) - dest)
+        if c.error.max() > 1.0e-7:
+            raise ValueError((t.who, tag, "clap target", c.error.max()))
+
+
 def release(t):
     """Give the unladen hand its own phrasing at the apex and on the rebound."""
     if t.shot != "21" or t.who == "Host":
@@ -398,6 +515,7 @@ def animate(t):
     palm_pad(t)
     pump(t)
     t.shoulders = {side(s): move(t, s) for s in (-1, 1)}
+    applause(t)
     release(t)
     for s in (-1, 1):
         key, p, q, parent = helper(t.who, s)

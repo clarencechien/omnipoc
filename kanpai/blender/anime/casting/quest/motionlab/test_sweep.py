@@ -342,6 +342,38 @@ class Arms(unittest.TestCase):
         host.shot = "10"
         self.assertEqual(table.surface(host), (table.PUB_TABLE, -1))
 
+    def test_applause_sleeves_keep_an_outward_pole(self):
+        p = np.tile([0.192, -0.072, 0.219], (9, 1))
+        w = np.tile([0.075, -0.351, 0.278], (9, 1))
+        tip = np.tile([0.216, -0.617, 0.747], (9, 1))
+        pole = motion.outside_elbow(p, w, tip, 0.212, 0.23, 1, 0.241)
+        e = motion.hinge(p, w, 0.212, 0.23, pole)
+        np.testing.assert_allclose(length(e - p), 0.212)
+        np.testing.assert_allclose(length(e - w), 0.23)
+        self.assertTrue((e[:, 1] < -0.232).all())
+        np.testing.assert_allclose(pole @ (w - p)[0], 0.0, atol=1e-7)
+        with self.assertRaises(ValueError):
+            motion.outside_elbow(p, w + 0.8, tip, 0.212, 0.23, 1, 0.241)
+
+    def test_applause_beats_group_adjacent_frames_and_read_both_mesh_reports(self):
+        self.assertEqual(
+            audit.impact_bounds({"10": 2.7, "11": 1.2, "19": 1.6}, 2), [(11, 1.2), (19, 1.6)]
+        )
+        for sample in [{}, {1: 1.2}, {1: 0, 3: 0.6}, {1: None, 3: 0.6}, {1: 0.7, 4: 3.5}]:
+            with self.assertRaises(ValueError):
+                audit.impact_bounds(sample, 2)
+        data = json.loads(Path(__file__).with_name("kanpai-sweep-applause.json").read_text())
+        self.assertEqual(set(data), {"Junior", "Senior"})
+        for name, item in data.items():
+            self.assertEqual(item["ticks"], list(range(1, 219)))
+            self.assertEqual(item["props"], 218 * 10 * 41)
+            self.assertEqual(item["between_hands"], 218 * 5 * 5)
+            self.assertEqual(len(audit.impact_bounds(item["nearest_mm"])), 16)
+            self.assertFalse(item["arm_rays"] or item["desk"] or item["intersections"])
+        shirt = data["Senior"]["shirt"]
+        self.assertEqual(sum(shirt.values()), 609)
+        self.assertFalse(any("Shirt front" in s for s in shirt))
+
     def test_cake_applause(self):
         edge = table.PUB_TABLE.high
         elbow = np.tile([0.77, edge + 0.043, 0.74], (218, 1))
@@ -384,7 +416,7 @@ class Arms(unittest.TestCase):
         exposed = stage.sleeve.fit_arm(a, rest, np.zeros(4, bool), np.ones(4), groups)
         self.assertTrue(exposed.all())
         np.testing.assert_allclose(sum(groups.values()), 1.0)
-        np.testing.assert_allclose(groups["Chest"], [0.748, 0.53, 0, 0])
+        np.testing.assert_allclose(groups["Chest"], [0.535, 0.53, 0, 0])
         np.testing.assert_allclose(groups["Wrist.L"], [0, 0, 0, 1])
 
     def test_guard_excludes_hands(self):

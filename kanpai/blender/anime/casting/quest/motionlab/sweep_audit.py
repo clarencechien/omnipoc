@@ -136,12 +136,34 @@ def applause_edge(elbow, before, after, rear):
     )
 
 
+def impact_bounds(nearest, expected=16):
+    """One smallest vertex-to-surface distance per distinct clap in shot 10."""
+    groups = []
+    previous = 0
+    for tick, gap in sorted((int(k), value) for k, value in nearest.items()):
+        if tick <= previous or gap is None or not np.isfinite(gap) or gap <= 0:
+            raise ValueError(("Unresolved hand separation", tick, gap))
+        if not groups or tick > previous + 1:
+            groups.append([])
+        groups[-1].append((tick, gap))
+        previous = tick
+    closest = [min(g, key=lambda r: r[1]) for g in groups]
+    if len(closest) != expected or any(v > 3.0 for i, v in closest):
+        raise ValueError(("Review claps", closest))
+    return closest
+
+
 def check(t, work):
     k = t.shot
     old = grip(t)
     original = {s: arm(t, s) for s in SIDES}
     hands = {s: point(t.world, t.at("Wrist" + s)) for s in SIDES}
     prop = {s: t.world @ p for s, p in t.props.items()}
+    applause = k == "10" and t.who in ("Senior", "Junior")
+    if applause:
+        fingers = {
+            name: point(t.world, t.at(name, 1)) for name in t.parents if name.startswith("Finger.")
+        }
     legs = stage.table.surface(t)
     import sweep_gait as g
 
@@ -194,6 +216,21 @@ def check(t, work):
             hands[".L"] - hands[".R"],
             point(t.world, t.at("Wrist.L")) - point(t.world, t.at("Wrist.R")),
             stage.table.PUB_TABLE.high,
+        )
+    if applause:
+        # A shared shift changes the world position of both wrists. Check
+        # the complete hand pair in one wrist frame, including the other
+        # hand's fingertips and all intermediate joints.
+        first = 48 if t.who == "Senior" else 32
+        shift = point(t.world, t.at("Wrist.R")) - hands[".R"]
+        drift = max(
+            float(length((point(t.world, t.at(key, 1)) - before - shift)[first - 1 :]).max())
+            for key, before in fingers.items()
+        )
+        if drift > 1e-6 or len(fingers) != 30:
+            raise ValueError(("applause finger contact", t.who, drift))
+        result.setdefault("applause", {}).update(
+            finger_keys=len(fingers), from_tick=first, max_relative_error_mm=round(1000 * drift, 6)
         )
     if hasattr(t, "counter"):
         result["counter_lift_deg"] = t.counter

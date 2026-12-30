@@ -63,6 +63,10 @@ blender_run sweep_steps.py "$work" "$out/stock.json" --baseline
 blender_run sweep_steps.py "$work" "$out/shoes.json" --strict
 blender_run sweep_fives.py "$work" "$out/fives.json"
 blender_run sweep_service.py "$work" "$out/tray.json"
+for actor in Junior Senior
+do
+    blender_run sweep_applause.py "$work" "$out/10-$actor.json" "$actor" --all
+done
 blender_run sweep_fives.py "$work" "$out/jump-fingers.json" --mode jump
 blender_run sweep_probe.py "$work" "$out/rays" 21 --all --camera-only
 blender_run sweep_probe.py "$work" "$out/edges" 03 09 10 11 12 13 21 28a --table --interval 8
@@ -90,6 +94,16 @@ blender_run sweep_cuffs.py "$work" "$out/ankles.json" 02 06 17 18 22 30b
 第 10 鏡最早出現的問題在前 61 格的端盤近景。攝影機跟著盤子移動，畫面角落也看得到後輩。第 32 格的左肩和第 68 格換到全景後的雙肩，是重現上臂穿出淺色西裝的兩個位置。按上臂長度分配權重，近端讓一部分皮膚隨胸廓轉，距肩頭 72% 的地方退回原權重。兩邊的軀幹權重取自這位角色的合掌姿勢，其他演員要另外試穿。
 
 第 40、41 格，前輩的左手肘正在離開桌沿。先看相交面，第 40 格沒有桌內頂點，已經有 14 對面交叉。第 41 格有兩個頂點進到桌板裡。這次把第 34 到 48 格的肘部路徑往桌板後緣外側帶。修後肘關節中心比桌沿往外 46.41 和 40.74 毫米，實際衣料最近處約 5.1 毫米。這兩種距離要分開量。第 48 格以後兩腕相對向量的最大變化為 0.000 毫米。可以在 [sweep_audit.py](sweep_audit.py) 搜尋 `applause_edge`，核對[骨架紀錄](kanpai-sweep-rig.json)中 `10 → actors → Senior → applause` 和拍攝時的 `tables`。
+
+### 手肘被衣身遮住時
+
+第 10 鏡前輩在第 186 格，最初的手掌和袖口還在畫面裡，手肘卻已經收進西裝。用[手肘求解](sweep_motion.py)在肩、腕之間改變肘部朝向。先限制關節可達的圓，再用胸廓和衣料的近似範圍選方向，沿時間平滑角度。這個近似只用來選姿勢，表面接觸要在布料解算和細分以後另測。
+
+[拍手檢查](sweep_applause.py)沿用端盤近景和換鏡後的攝影機。第 186 格在前輩左腋下每兩個像素投一條射線，橫向 29 點、縱向 21 點。609 個取樣點都落在外套、袖子與縫線，沒有打到襯衫前片。此處只驗證原攝影機的這塊範圍。只要機位、構圖或表演改了，請先重找像素範圍。
+
+看拍手距離時，先找出動作控制器間距小於 14 毫米的連續格。這個間距包含預留的掌厚。再從左右兩個方向，找一隻手的頂點到另一隻手三角面的最近距離。每組連續格取最小值，作為該次拍合距離的上界。後輩和前輩各有 16 次，後輩為 1.483 至 1.521 毫米，前輩第一次為 2.869 毫米，後 15 次為 1.730 至 1.732 毫米。這些數字表示掌面靠得很近，不能證明已經接觸或有壓力。
+
+[兩位演員的完整紀錄](kanpai-sweep-applause.json)把上方命令輸出的兩份資料依角色名合在一起。每位演員有 218 格。每格每側各取手臂、外袖、袖口、襯衫袖口及襯裡五個表面，左右互查共 5,450 對。每個表面再與 27 件桌上物件及 14 個蛋糕部件比對，共 89,380 對。兩人這兩組檢查都沒有找到相交，桌板另計。只要改變拿東西的手、肘部路徑、厚度或桌位，就要重新執行 `--all`。單獨用 `--impacts` 只會看接近拍合的時間，無法發現準備時手肘擦桌。
 
 ### 肩膀修好後要回頭驗掌心
 

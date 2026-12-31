@@ -42,7 +42,9 @@ def ass_time(cs):
     return f"{cs//360000}:{cs//6000%60:02}:{cs//100%60:02}.{cs%100:02}"
 
 
-def typeset(rows):
+def typeset(rows, *, center_x=640):
+    if type(center_x) is not int or not 60 <= center_x <= 1220:
+        raise ValueError("Lyric anchor outside the 1280px safe area")
     lines, windows = [HEADER], []
     last = 0
     for stamp, japanese, chinese in rows:
@@ -55,7 +57,7 @@ def typeset(rows):
                 raise ValueError(f"Unsafe ASS text at {stamp}")
             lines.append(
                 f"Dialogue: 0,{ass_time(start)},{ass_time(end)},{name},,0,0,0,,"
-                f"{{\\pos(640,{y})}}{lyric}\n"
+                f"{{\\pos({center_x},{y})}}{lyric}\n"
             )
         # Half-open bounds expressed as zero-based presentation frame numbers.
         windows.append(((start * FPS + 99) // 100, (end * FPS + 99) // 100))

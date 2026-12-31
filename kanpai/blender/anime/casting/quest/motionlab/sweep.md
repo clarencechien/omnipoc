@@ -65,6 +65,14 @@
 
 [鞋底實測](kanpai-sweep-feet.json)的 `updated → 22 → actors → Lead → sides → .L / .R → roll` 逐步記錄兩區高度和鞋子俯仰角。離地高度來自 [Blender 的可見鞋底網格](sweep_steps.py)，以腳踝座標系 Y 大於 15 毫米取鞋跟，Y 小於負 172 毫米取前掌，分別扣掉頂點下方月台的高度。這兩個位置只適用這雙男鞋。俯仰角取自腳踝的世界旋轉。左右腳單格轉角的變化量峰值從 12.79、13.51 降到 4.34、5.20 度／格²。這些數字適合回查突兀的轉角，最後仍要看整個人、提包和跑步節奏。
 
+### 用燒完歌詞的畫面驗腳步
+
+[月台跑步，4.68 秒](kanpai-sweep-sprint.mp4) · [四個時刻的鞋底對照](kanpai-sweep-sprint.jpg) · [畫面與歌詞檢查](kanpai-sweep-sprint.json)
+
+第 22 鏡舊版的兩排歌詞擋住後腳蹬地和前腳著地。先用沒有字幕的畫面檢查姿勢，再看同一格正式輸出，兩次都要看。這鏡的兩句歌詞都在鏡頭內開始、結束，因此可以整句移往右下，避開腳步。跨鏡的歌詞維持原位，避免讀到一半文字跳動。
+
+[sweep_edit.py](sweep_edit.py) 只把第 22 鏡兩行的中心從 x = 640 移到 956，基線位置、字型、字級、四個進出點都保留。輸出後逐格對照兩排文字與 libass 的標準畫面。檢查文字的高對比區是否留在 x = 704 至 1219，兩句間的空白也要看。這項空間限制只適用現在的構圖。相機改位、歌詞換行或演員換鞋後，都要重看成片再決定留白。
+
 ### 鞋底接地後才壓出腳印
 
 第 30b 鏡發生在雪夜。原本[堤岸場景](../../river.py)以腳踝是否低於靜止高度加 0.21 毫米來觸發腳印。換成會滾動的鞋底後，兩隻腳踝最低都比靜止位置高約 0.64 毫米，舊判定整段找不到一次落腳，建場當場中止。這是步態解算和場景效果使用了不同的接地條件。
@@ -85,7 +93,7 @@ export KANPAI_SWEEP="$work"
 out="$work/sweep"
 mkdir -p "$out"
 blender_run check_motion.py "$work" soles
-python3 -m unittest -v test_sweep
+python3 -m unittest -v test_sweep test_sweep_titles
 blender_run sweep_audit.py "$work" "$out/rig.json"
 blender_run sweep_steps.py "$work" "$out/stock.json" --baseline
 blender_run sweep_steps.py "$work" "$out/shoes.json" --strict

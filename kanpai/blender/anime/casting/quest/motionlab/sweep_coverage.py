@@ -105,6 +105,8 @@ def check_take(k, take, sha):
         raise ValueError((k, "Trial shots still present"))
     if take["lines"]["all_frames"] != LENGTH[k]:
         raise ValueError((k, "Missing caption checks"))
+    if k == "22" and (take["lines"].get("center_x"), take["lines"].get("clear_left")) != (956, 704):
+        raise ValueError((k, "Keep both lines clear of the runner's feet"))
     cursor = 1
     for clip in take["sources"]:
         if clip.get("pickup"):

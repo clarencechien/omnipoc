@@ -1,0 +1,166 @@
+{
+  "frames": 117,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "fps": 25,
+  "takes": [
+    "22"
+  ],
+  "audio": "source excerpts with fades at the ends of noncontiguous runs",
+  "languages": [
+    "ja",
+    "zh-Hant"
+  ],
+  "retakes": {
+    "22": {
+      "shot": "22",
+      "start": 2934,
+      "count": 117,
+      "windows": [
+        [
+          5,
+          55
+        ],
+        [
+          63,
+          107
+        ]
+      ],
+      "lines": {
+        "cue_frames": 6,
+        "gap_frames": 4,
+        "checked": [
+          "first",
+          "middle",
+          "last",
+          "adjacent pauses"
+        ],
+        "worst_mean_absolute_luma_error_in_pauses": 2.46,
+        "worst_mean_luma_error_over_contrast": {
+          "JP": 0.02307,
+          "TC": 0.02488
+        },
+        "all_frames": 117,
+        "captioned_frames": 94,
+        "max_error_by_line": [
+          0.02589,
+          0.02759
+        ],
+        "center_x": 956,
+        "clear_left": 704
+      },
+      "seconds": 2151.4,
+      "sources": [
+        {
+          "lo": 1,
+          "hi": 23,
+          "bytes": 582045,
+          "sha256": "577a29aad6de8ae1130ccb83279e38f9f4158d9d258c0176bc0a3fb65ebe01f0"
+        },
+        {
+          "lo": 24,
+          "hi": 46,
+          "bytes": 639815,
+          "sha256": "5255f512c7c36f0501f8bb3d8a11945e8dae826923025bf5a2242af061173599"
+        },
+        {
+          "lo": 47,
+          "hi": 70,
+          "bytes": 698895,
+          "sha256": "8fdefb0cfbec767b43577b19e9570da541c1f807230518c4911b7c0de5edb34b"
+        },
+        {
+          "lo": 71,
+          "hi": 93,
+          "bytes": 663623,
+          "sha256": "475aeeb442b94ec8150b31ba959e89c91305c1a45cd4acf16a447a3168a3df52"
+        },
+        {
+          "lo": 94,
+          "hi": 117,
+          "bytes": 803364,
+          "sha256": "7ad159945975a39d560abf39f3bb4361a77a641738e1b4428d12a165c4cb6298"
+        },
+        {
+          "pickup": true,
+          "lo": 1,
+          "hi": 29,
+          "bytes": 732846,
+          "sha256": "437fe572f45c56a5cf40606d126f7573cef173ef9edbcf203845cecf24996e12"
+        },
+        {
+          "pickup": true,
+          "lo": 30,
+          "hi": 58,
+          "bytes": 847365,
+          "sha256": "7c7ffc3813f69cb903c0d284f421821cfcc8346b3d91098fbf8abb3aecc36393"
+        },
+        {
+          "pickup": true,
+          "lo": 59,
+          "hi": 87,
+          "bytes": 820476,
+          "sha256": "09f2c49e1606fc57b82c080634d38f20f8c660a27d8f5d3eb9ad590c60427910"
+        },
+        {
+          "pickup": true,
+          "lo": 88,
+          "hi": 116,
+          "bytes": 983576,
+          "sha256": "de5cf5f06a7030c449fa131631a7df7980defd88c36463280e34d83e9ce5bab4"
+        },
+        {
+          "pickup": true,
+          "lo": 117,
+          "hi": 117,
+          "bytes": 37941,
+          "sha256": "3d1a53dd5fe448d1a20d31fbdfe120f76825fe39f2bcca5ddee0a20d5ff2bde2"
+        }
+      ],
+      "matched_excerpt": null,
+      "tables": {},
+      "lap": null,
+      "sleeves": {
+        "Lead": {
+          "checked": 117,
+          "review": []
+        }
+      },
+      "hems": {
+        "Lead": {
+          "checked": 117,
+          "review": []
+        }
+      },
+      "device": "cpu",
+      "samples": [
+        3
+      ],
+      "first_fitting_ticks": [],
+      "geometry": [
+        1280,
+        720
+      ],
+      "fps": 25,
+      "settings": [
+        {
+          "bounces": 3,
+          "diffuse": 2,
+          "first_fitting": false,
+          "glossy": 2,
+          "limit": 3,
+          "minimum": 2,
+          "spp": 3,
+          "subdivision": null,
+          "threshold": 0.18
+        }
+      ],
+      "sha256": "87177498360dc1070541cc5d1dba81524c78a518bd17f177251439fe8c5926dc",
+      "bytes": 3137044
+    }
+  },
+  "sha256": "0b8bcc209c99c118eefe5aa2d71535e5507b9489ab5a91ab325390c84df3a4bc",
+  "bytes": 3275186
+}

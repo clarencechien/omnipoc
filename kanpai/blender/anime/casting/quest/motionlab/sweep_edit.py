@@ -244,6 +244,11 @@ def match_review(shot, path, parts, dest):
     return review_hash
 
 
+def caption_layout(shot):
+    """The two self-contained platform cues must leave space for the shoes."""
+    return (956, 704) if shot == "22" else (640, 60)
+
+
 def chapter(folder, out, shot, *, reference=None):
     dest = out / (shot + ".mp4")
     with tempfile.TemporaryDirectory(prefix="sweep-cut-") as tmp:
@@ -255,7 +260,8 @@ def chapter(folder, out, shot, *, reference=None):
             raise ValueError("Duplicate render")
         lyrics = lyrics_for_edit([shot], subtitle_rows(WORDS))
         require_fonts(lyrics)
-        content, windows = typeset(lyrics)
+        center_x, clear_left = caption_layout(shot)
+        content, windows = typeset(lyrics, center_x=center_x)
         (wd / "lyrics.ass").write_text(content, encoding="utf-8")
         picture = wd / "title.mp4"
         matched = None
@@ -307,7 +313,8 @@ def chapter(folder, out, shot, *, reference=None):
         video_check(picture, count)
         if len(set(frame_hashes(picture))) != count:
             raise ValueError("Duplicate encoded frame")
-        proof = check_text(clean, picture, wd, windows, count=count)
+        proof = check_text(clean, picture, wd, windows, count=count, clear_left=clear_left)
+        proof.update(center_x=center_x, clear_left=clear_left)
         with picture.open("rb") as src, dest.open("xb") as f:
             shutil.copyfileobj(src, f)
     note(

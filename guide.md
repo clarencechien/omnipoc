@@ -181,6 +181,10 @@
 
 ### 把修正帶回其他鏡頭
 
+**手放下時也要看。** 前輩伸手和大家碰杯，肩膀撐得住、手指也沒滑開。再播半秒，撤回來的手肘把襯衫擠到了外套外側。從側面檢查，第 11 鏡有 8 格、第 28a 鏡有 12 格需要修。這次只調襯衫的右側接縫。把[兩次試衣](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-shirts.json)和[查找破口的方法](kanpai/blender/anime/casting/quest/motionlab/sweep.md#看完碰杯要多播半秒)留下來，下一次換動作就知道要查哪一層。
+
+**交片前按人名對帳。** 用[試衣表](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fittings.json)列出哪一鏡有誰，再核對[全曲的檢查方式](kanpai/blender/anime/casting/quest/motionlab/sweep.md#逐人核對完再剪全曲)。漏掉一位配角、一隻鞋、一段試衣或一個實際鏡位，就先找出缺哪一筆。通過這些檢查之後再看正常速度的動作，留意手到位前的預備、碰杯和放回桌邊的重量。
+
 先列出所有出現同類動作的鏡頭，再決定哪些需要重拍。**骨架驗過、衣服驗過、已經剪回全曲要分開記。** [骨架紀錄](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-rig.json)涵蓋 29 鏡、83 次角色演出。另有 4 鏡外景及 3 鏡已有獨立修正版。如何判定這次換了哪些畫面，見[剪接程式](kanpai/blender/anime/casting/quest/motionlab/sweep_edit.py)產生的全曲 JSON 裡的 `replaced` 和 `retakes`。
 
 1. **開場就開始驗。** 第 02 鏡盯第 125、126、129、137 格。掀暖簾同時跨門檻，要一起查右肩、肘窩、襪口和落腳。再看第 03 鏡招手、第 09 鏡舉團扇、第 12 鏡指向上方和[第 16 鏡抓吊環](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-train.jpg)。第 16 鏡把抓握位置固定後，左臂相對胸廓的最高角度從 136.44° 降到 123.53°。肩線從脖子一路連到袖管，手仍然抓住吊環。不同角度會露出不同的接縫。

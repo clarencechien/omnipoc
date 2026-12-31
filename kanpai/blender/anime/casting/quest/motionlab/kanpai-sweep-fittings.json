@@ -1,0 +1,582 @@
+{
+  "clock": "One-based edit ticks, 25 fps. 10 Host enters the test only on 1\u201361.",
+  "mode": "strict",
+  "stations": [
+    0.25,
+    0.35,
+    0.45,
+    0.55
+  ],
+  "directions": 32,
+  "counts": {
+    "actor_frames": 12496,
+    "sides": 166,
+    "sections": 99968,
+    "extra_view_frames": 0,
+    "layer_rays": 6397952,
+    "paired": 6158169,
+    "open_directions": 239783,
+    "missing_skin": 0,
+    "inward_rays": 0
+  },
+  "performances": 83,
+  "review": [],
+  "shots": {
+    "02": {
+      "Lead": {
+        "frames": 146,
+        "keys": 146,
+        "paired": 74717,
+        "review": {}
+      }
+    },
+    "03": {
+      "Bob": {
+        "frames": 102,
+        "keys": 102,
+        "paired": 51522,
+        "review": {}
+      },
+      "Pony": {
+        "frames": 102,
+        "keys": 102,
+        "paired": 52224,
+        "review": {}
+      },
+      "Junior": {
+        "frames": 102,
+        "keys": 102,
+        "paired": 52091,
+        "review": {}
+      },
+      "Senior": {
+        "frames": 102,
+        "keys": 102,
+        "paired": 43356,
+        "review": {}
+      },
+      "Host": {
+        "frames": 102,
+        "keys": 102,
+        "paired": 48268,
+        "review": {}
+      }
+    },
+    "04": {
+      "Lead": {
+        "frames": 117,
+        "keys": 117,
+        "paired": 58646,
+        "review": {}
+      }
+    },
+    "05": {
+      "Host": {
+        "frames": 116,
+        "keys": 116,
+        "paired": 46746,
+        "review": {}
+      }
+    },
+    "06": {
+      "Lead": {
+        "frames": 131,
+        "keys": 131,
+        "paired": 67007,
+        "review": {}
+      }
+    },
+    "07": {
+      "Lead": {
+        "frames": 109,
+        "keys": 109,
+        "paired": 55561,
+        "review": {}
+      }
+    },
+    "08": {
+      "Host": {
+        "frames": 124,
+        "keys": 124,
+        "paired": 56971,
+        "review": {}
+      }
+    },
+    "09": {
+      "Lead": {
+        "frames": 116,
+        "keys": 116,
+        "paired": 59387,
+        "review": {}
+      },
+      "Junior": {
+        "frames": 116,
+        "keys": 116,
+        "paired": 58361,
+        "review": {}
+      },
+      "Senior": {
+        "frames": 116,
+        "keys": 116,
+        "paired": 51034,
+        "review": {}
+      }
+    },
+    "10": {
+      "Lead": {
+        "frames": 218,
+        "keys": 218,
+        "paired": 111608,
+        "review": {}
+      },
+      "Junior": {
+        "frames": 218,
+        "keys": 218,
+        "paired": 110540,
+        "review": {}
+      },
+      "Senior": {
+        "frames": 218,
+        "keys": 218,
+        "paired": 102953,
+        "review": {}
+      },
+      "Host": {
+        "frames": 61,
+        "keys": 218,
+        "paired": 26524,
+        "review": {}
+      }
+    },
+    "11": {
+      "Lead": {
+        "frames": 116,
+        "keys": 127,
+        "paired": 58909,
+        "review": {}
+      },
+      "Junior": {
+        "frames": 116,
+        "keys": 127,
+        "paired": 58753,
+        "review": {}
+      },
+      "Senior": {
+        "frames": 116,
+        "keys": 127,
+        "paired": 49863,
+        "review": {}
+      },
+      "Bob": {
+        "frames": 116,
+        "keys": 127,
+        "paired": 59257,
+        "review": {}
+      },
+      "Pony": {
+        "frames": 116,
+        "keys": 127,
+        "paired": 59334,
+        "review": {}
+      },
+      "Host": {
+        "frames": 116,
+        "keys": 127,
+        "paired": 53587,
+        "review": {}
+      }
+    },
+    "12": {
+      "Lead": {
+        "frames": 117,
+        "keys": 117,
+        "paired": 59876,
+        "review": {}
+      },
+      "Junior": {
+        "frames": 117,
+        "keys": 117,
+        "paired": 59857,
+        "review": {}
+      },
+      "Senior": {
+        "frames": 117,
+        "keys": 117,
+        "paired": 51479,
+        "review": {}
+      }
+    },
+    "13": {
+      "Lead": {
+        "frames": 247,
+        "keys": 247,
+        "paired": 126031,
+        "review": {}
+      },
+      "Junior": {
+        "frames": 247,
+        "keys": 247,
+        "paired": 126360,
+        "review": {}
+      },
+      "Senior": {
+        "frames": 247,
+        "keys": 247,
+        "paired": 108501,
+        "review": {}
+      }
+    },
+    "15": {
+      "Lead": {
+        "frames": 116,
+        "keys": 116,
+        "paired": 59220,
+        "review": {}
+      },
+      "Senior": {
+        "frames": 116,
+        "keys": 116,
+        "paired": 51922,
+        "review": {}
+      }
+    },
+    "16": {
+      "Lead": {
+        "frames": 116,
+        "keys": 116,
+        "paired": 59277,
+        "review": {}
+      }
+    },
+    "17": {
+      "Lead": {
+        "frames": 117,
+        "keys": 117,
+        "paired": 59746,
+        "review": {}
+      },
+      "Junior": {
+        "frames": 117,
+        "keys": 117,
+        "paired": 59713,
+        "review": {}
+      },
+      "Pony": {
+        "frames": 117,
+        "keys": 117,
+        "paired": 59904,
+        "review": {}
+      }
+    },
+    "18": {
+      "Lead": {
+        "frames": 116,
+        "keys": 116,
+        "paired": 59392,
+        "review": {}
+      },
+      "Junior": {
+        "frames": 116,
+        "keys": 116,
+        "paired": 59018,
+        "review": {}
+      }
+    },
+    "19": {
+      "Lead": {
+        "frames": 116,
+        "keys": 118,
+        "paired": 58191,
+        "review": {}
+      },
+      "Junior": {
+        "frames": 116,
+        "keys": 118,
+        "paired": 57655,
+        "review": {}
+      },
+      "Senior": {
+        "frames": 116,
+        "keys": 118,
+        "paired": 47719,
+        "review": {}
+      },
+      "Bob": {
+        "frames": 116,
+        "keys": 118,
+        "paired": 57692,
+        "review": {}
+      },
+      "Pony": {
+        "frames": 116,
+        "keys": 118,
+        "paired": 58424,
+        "review": {}
+      }
+    },
+    "20": {
+      "Bob": {
+        "frames": 124,
+        "keys": 124,
+        "paired": 63488,
+        "review": {}
+      },
+      "Junior": {
+        "frames": 124,
+        "keys": 124,
+        "paired": 63476,
+        "review": {}
+      },
+      "Lead": {
+        "frames": 124,
+        "keys": 124,
+        "paired": 63149,
+        "review": {}
+      },
+      "Pony": {
+        "frames": 124,
+        "keys": 124,
+        "paired": 63475,
+        "review": {}
+      },
+      "Senior": {
+        "frames": 124,
+        "keys": 124,
+        "paired": 57584,
+        "review": {}
+      }
+    },
+    "21": {
+      "Lead": {
+        "frames": 225,
+        "keys": 225,
+        "paired": 115200,
+        "review": {}
+      },
+      "Junior": {
+        "frames": 225,
+        "keys": 225,
+        "paired": 115198,
+        "review": {}
+      },
+      "Senior": {
+        "frames": 225,
+        "keys": 225,
+        "paired": 109747,
+        "review": {}
+      },
+      "Bob": {
+        "frames": 225,
+        "keys": 225,
+        "paired": 115200,
+        "review": {}
+      },
+      "Pony": {
+        "frames": 225,
+        "keys": 225,
+        "paired": 115200,
+        "review": {}
+      },
+      "Host": {
+        "frames": 225,
+        "keys": 225,
+        "paired": 104293,
+        "review": {}
+      }
+    },
+    "22": {
+      "Lead": {
+        "frames": 117,
+        "keys": 117,
+        "paired": 59904,
+        "review": {}
+      }
+    },
+    "24": {
+      "Lead": {
+        "frames": 116,
+        "keys": 116,
+        "paired": 58682,
+        "review": {}
+      }
+    },
+    "25": {
+      "Lead": {
+        "frames": 116,
+        "keys": 116,
+        "paired": 58439,
+        "review": {}
+      }
+    },
+    "26": {
+      "Lead": {
+        "frames": 233,
+        "keys": 233,
+        "paired": 117812,
+        "review": {}
+      },
+      "Junior": {
+        "frames": 233,
+        "keys": 233,
+        "paired": 116070,
+        "review": {}
+      },
+      "Senior": {
+        "frames": 233,
+        "keys": 233,
+        "paired": 101151,
+        "review": {}
+      }
+    },
+    "27": {
+      "Lead": {
+        "frames": 290,
+        "keys": 290,
+        "paired": 146477,
+        "review": {}
+      },
+      "Junior": {
+        "frames": 290,
+        "keys": 290,
+        "paired": 147146,
+        "review": {}
+      },
+      "Senior": {
+        "frames": 290,
+        "keys": 290,
+        "paired": 134440,
+        "review": {}
+      },
+      "Bob": {
+        "frames": 290,
+        "keys": 290,
+        "paired": 148413,
+        "review": {}
+      },
+      "Pony": {
+        "frames": 290,
+        "keys": 290,
+        "paired": 148457,
+        "review": {}
+      }
+    },
+    "28a": {
+      "Lead": {
+        "frames": 117,
+        "keys": 117,
+        "paired": 59286,
+        "review": {}
+      },
+      "Junior": {
+        "frames": 117,
+        "keys": 117,
+        "paired": 59086,
+        "review": {}
+      },
+      "Senior": {
+        "frames": 117,
+        "keys": 117,
+        "paired": 50473,
+        "review": {}
+      },
+      "Bob": {
+        "frames": 117,
+        "keys": 117,
+        "paired": 59810,
+        "review": {}
+      },
+      "Pony": {
+        "frames": 117,
+        "keys": 117,
+        "paired": 59904,
+        "review": {}
+      },
+      "Host": {
+        "frames": 117,
+        "keys": 117,
+        "paired": 53963,
+        "review": {}
+      }
+    },
+    "28b": {
+      "Lead": {
+        "frames": 116,
+        "keys": 116,
+        "paired": 59392,
+        "review": {}
+      },
+      "Junior": {
+        "frames": 116,
+        "keys": 116,
+        "paired": 59354,
+        "review": {}
+      },
+      "Senior": {
+        "frames": 116,
+        "keys": 116,
+        "paired": 51034,
+        "review": {}
+      }
+    },
+    "28c": {
+      "Lead": {
+        "frames": 116,
+        "keys": 116,
+        "paired": 58078,
+        "review": {}
+      },
+      "Junior": {
+        "frames": 116,
+        "keys": 116,
+        "paired": 59351,
+        "review": {}
+      },
+      "Senior": {
+        "frames": 116,
+        "keys": 116,
+        "paired": 51034,
+        "review": {}
+      }
+    },
+    "29a": {
+      "Lead": {
+        "frames": 174,
+        "keys": 174,
+        "paired": 88684,
+        "review": {}
+      },
+      "Junior": {
+        "frames": 174,
+        "keys": 174,
+        "paired": 87729,
+        "review": {}
+      },
+      "Bob": {
+        "frames": 174,
+        "keys": 174,
+        "paired": 89061,
+        "review": {}
+      },
+      "Pony": {
+        "frames": 174,
+        "keys": 174,
+        "paired": 88976,
+        "review": {}
+      },
+      "Host": {
+        "frames": 174,
+        "keys": 174,
+        "paired": 78695,
+        "review": {}
+      }
+    },
+    "30b": {
+      "Lead": {
+        "frames": 145,
+        "keys": 150,
+        "paired": 74062,
+        "review": {}
+      }
+    }
+  }
+}

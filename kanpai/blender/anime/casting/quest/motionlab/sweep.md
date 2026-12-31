@@ -34,6 +34,7 @@
 以下數字來自 Blender 的動作與網格檢查。最後剪入哪些鏡頭，以成片旁的 JSON 內 `retakes` 為準。
 
 - [骨架和道具](kanpai-sweep-rig.json)涵蓋 29 個鏡頭，共 83 次角色演出。第 11 和 28a 鏡各五名客人的手腕、杯子、握把相對指節位置都逐格檢查。跳杯的兩段廣角共 180 格，另外量前排的兩個杯子有沒有遮到後排的臉。
+- **改腳步也要重查手。** 第 06 鏡男主角抱文件、第 17 鏡摘識別證、第 18 鏡後輩搬文件。重心移動時，手會跟著身體走，道具卻可能留在舊位置。把左右手各 17 個骨架位置換算到每件道具的局部座標，逐格比對修正前後的軌跡。這樣也能檢查有意放手的格子。[重算程式](sweep_audit.py)另查吊環、手錶等共 11 組軌跡，結果在骨架紀錄的 `world_prop_drift_mm`。上限為 0.001 毫米。這只檢查原有接觸有沒有被改變，道具表面和手指是否剛好相貼要另外量。
 - [端盤、擊掌和跳杯的手](kanpai-sweep-hands.json)涵蓋店長送盤的 61 格、兩對擊掌的 124 格和跳杯六人的 225 格。托住蛋糕的 45 格，十指指腹到盤面的距離上界都小於 0.28 毫米。擊掌時兩組掌面最近距離上界分別為 0.322、0.356 毫米。跳杯的 2,700 次單手檢查排除了相鄰三角形，未發現手掌和手指自交。這項檢查沒有量手指對杯身的間隙。
 - [實際播出時間的鞋底](kanpai-sweep-feet.json)涵蓋 16 次演出、2,517 個角色影格。計算時同一腳連兩格都在地表 2 毫米以內，取前一格的承重頂點，看它到下一格水平移動多少。下表按鏡頭取所有受測鞋子的最大值，單位為毫米。超過 0.05 毫米的穿地也會記錄。投影下界為正代表兩鞋在水平面分得開。
 
@@ -116,6 +117,8 @@ python3 -m unittest -v test_sweep test_sweep_titles
 blender_run sweep_audit.py "$work" "$out/rig.json"
 blender_run sweep_steps.py "$work" "$out/stock.json" --baseline
 blender_run sweep_steps.py "$work" "$out/shoes.json" --strict
+python3 sweep_steps.py "$out/stock.json" "$out/shoes.json" "$out/kanpai-sweep-feet.json"
+cp -n "$out/rig.json" "$out/kanpai-sweep-rig.json"
 blender_run sweep_snow.py "$work" "$out/snow.json"
 blender_run sweep_fives.py "$work" "$out/fives.json"
 blender_run sweep_service.py "$work" "$out/tray.json"
@@ -393,6 +396,51 @@ blender_run sweep_sections.py "$work" "$out/fan-senior.json.gz" 09 Senior --edit
 python3 sweep_shirt.py "$out/shirt-check.json" "$out/fan-senior.json.gz"
 ```
 
+### 看完碰杯要多播半秒
+
+第 11 鏡前輩的杯子離開之後，肘部往回收，襯衫右前片的一小塊跟著腋下往前擠。原來的上臂截面、指節和杯柄檢查都通過。第 28a 鏡用相似的動作，出現的時間卻不同。重做時固定肩膀和手腕的世界座標，只讓襯衫靠腋下那段再往後收。最外側的修正上限從 8 改為 18 毫米，越接近領口、前襟和腰部，位移越小。
+
+| 前輩右側的襯衫 | 調整前需要複查的格號 | 調整前的外露頂點次數 | 修後需複查的格數 |
+| --- | --- | ---: | ---: |
+| 第 11 鏡 | 83 至 90 | 40 | 0 |
+| 第 28a 鏡 | 82 至 93 | 59 | 0 |
+
+[兩次試衣的紀錄](kanpai-sweep-shirts.json)把舊結果放在 `previous`，新結果放在 `shots`。頂點次數按格累加，同一頂點在同一格有多條視線露出也只計一次。這是從六個方向找的幾何破口。畫面還有其他角色、杯子、桌子和景深，不能把這些次數換算成正片上的白色像素數。
+
+### 逐人核對完再剪全曲
+
+[全組試衣表](kanpai-sweep-fittings.json)每一筆都對應一個分鏡裡的一個人。依照[骨架表](kanpai-sweep-rig.json)逐筆取出，店長在第 10 鏡只算入鏡的前 61 格。每隻上臂查四處，每處查 32 個方向，外布與裡布分開。在 12,496 個角色影格中，6,397,952 次取樣有 6,158,169 次能同時量到皮膚和指定布面。另有 239,783 次往開口或沒有布面的方向，需配合實際機位檢查。兩個數字都要保留，才能區分「沒碰到布」和「量到正間距」。
+
+重跑時選新的輸出目錄。以下用 Bash 逐人產生試衣檔。第 11、28a 鏡與五個同樣使用坐姿裁片的鏡頭多查一層襯衫。任何人缺一格、使用另一個鏡頭的時間，或射線沒找到手臂，先回到試衣檔找原因。
+
+```bash
+mkdir -p "$out/fittings"
+python3 - "$out/rig.json" > "$out/cast.txt" <<'PY'
+import json, sys
+from pathlib import Path
+for shot, data in json.loads(Path(sys.argv[1]).read_bytes()).items():
+    for actor in data["actors"]:
+        print(shot, actor)
+PY
+shirts=()
+while read -r shot actor; do
+    file="$out/fittings/$shot-$actor.json.gz"
+    flags=()
+    case "$shot-$actor" in
+        09-Senior|11-Senior|12-Senior|13-Senior|28a-Senior|28b-Senior|28c-Senior)
+            flags+=(--shirt)
+            shirts+=("$file")
+            ;;
+    esac
+    blender_run sweep_sections.py "$work" "$file" "$shot" "$actor" --edit-clock "${flags[@]}" </dev/null
+done < "$out/cast.txt"
+python3 sweep_fittings.py "$out/rig.json" "$out/kanpai-sweep-fittings.json" \
+    "$out/fittings/"*.json.gz --strict
+python3 sweep_shirt.py "$out/kanpai-sweep-shirts.json" "${shirts[@]}"
+```
+
+只重現後一版可略過舊檔。若已有同一鏡頭、同一時刻的舊襯衫紀錄，在最後一行加上 `--previous` 和該批檔名。剪輯完用 [sweep_coverage.py](sweep_coverage.py) 的 `--strict` 要求全部角色鏡頭有重拍、通過試衣和鞋底檢查，並核對實際機位與桌板。動作節奏、人物表情和構圖另看成片。
+
 ### 肩膀修好後要回頭驗掌心
 
 [五人擊掌初拍](kanpai-sweep-fives.mp4) · [四個位置的放大對照](kanpai-sweep-fives.jpg) · [124 格拍攝紀錄](kanpai-sweep-fives.json)
@@ -475,6 +523,8 @@ python3 sweep_edit.py "$out/prints" "$out/intro" 02 03 --movie \
 同一個片段裡可以切鏡位。把兩個沒有相鄰的章節接成試看片時，樂曲會有中斷，這種試看片無法當成連續鏡頭的來源。
 
 ## 防止剪回舊鏡頭
+
+交全曲時，加上 `--strict`。核對自己重建的四份檢查表時，加上 `--checks "$out"`。省略 `--checks` 會讀取本目錄隨版本保存的骨架、鞋底、試衣和襯衫紀錄。
 
 **確認短片和全曲用同一份畫面。** 同一批畫面燒字後再編碼一次，即使用相同設定，解碼結果也可能不同。先照上節輸出九秒短片。製作全曲時，在 `sweep_edit.py` 的 `--movie` 後面加上 `--match-jump "$out/review/kanpai-sweep-jump.mp4"`。程式逐批檢查來源和雜湊，複製審過的視訊，再驗兩排字幕。這一步只沿用短片的影像，聲音仍來自完整原曲。
 

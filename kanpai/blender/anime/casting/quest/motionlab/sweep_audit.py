@@ -41,6 +41,62 @@ def grip(t):
     }
 
 
+# Props animated directly in world space are absent from take.props.
+# A stable local wrist is insufficient when a step translates the pelvis.
+WORLD_PROPS = {
+    ("06", "Lead"): ("stack",),
+    ("07", "Lead"): ("card",),
+    ("15", "Senior"): ("report", "scope"),
+    ("16", "Lead"): ("triangle",),
+    ("17", "Lead"): ("badge",),
+    ("18", "Lead"): ("pot",),
+    ("18", "Junior"): ("stack",),
+    ("25", "Lead"): ("pot",),
+    ("28b", "Lead"): ("watch",),
+    ("29a", "Host"): ("receipt",),
+}
+
+
+def hand_paths(t):
+    """Both ends of the wrist and the fifteen distal joint samples per hand."""
+    result = {}
+    for name in WORLD_PROPS.get((t.shot, t.who), ()):
+        prop = getattr(t, name)
+        if prop.shape != (t.F, 4, 4) or not np.isfinite(prop).all():
+            raise ValueError((t.shot, t.who, name, "Incomplete prop"))
+        local = np.linalg.inv(prop) @ t.world
+        for side in SIDES:
+            points = [t.at("Wrist" + side)] + [t.at(k, 1) for k in tipkeys(side)]
+            result[name, side] = np.stack([point(local, p) for p in points], axis=1)
+    return result
+
+
+def motion_error(before, after):
+    """Detect a change to the authored grasp, including its intentional releases."""
+    if before.keys() != after.keys():
+        raise ValueError("Check the prop and cast list")
+    records = {}
+    for (name, side), old in before.items():
+        new = after[name, side]
+        if old.shape != new.shape or old.shape[1:] != (17, 3) or not len(old):
+            raise ValueError((name, side, "Incomplete hand path"))
+        mm = 1000.0 * length(old - new)
+        if not np.isfinite(mm).all() or mm.max() > 0.001:
+            frame, marker = np.unravel_index(mm.argmax(), mm.shape)
+            raise ValueError(
+                (
+                    name,
+                    side,
+                    int(frame) + 1,
+                    int(marker),
+                    "Relative hand motion",
+                    float(mm[frame, marker]),
+                )
+            )
+        records.setdefault(name, {})[side] = round(float(mm.max()), 6)
+    return records
+
+
 def joins(t):
     maxima = {}
     for name, parent in t.parents.items():
@@ -282,6 +338,7 @@ def strike_report(previous, current, work):
 def check(t, work):
     k = t.shot
     old = grip(t)
+    carried = hand_paths(t)
     original = {s: arm(t, s) for s in SIDES}
     hands = {s: point(t.world, t.at("Wrist" + s)) for s in SIDES}
     prop = {s: t.world @ p for s, p in t.props.items()}
@@ -313,6 +370,8 @@ def check(t, work):
         original=original,
         arms={s: arm(t, s) for s in SIDES},
     )
+    if carried:
+        result["world_prop_drift_mm"] = motion_error(carried, hand_paths(t))
     for s, control in t.shoulders.items():
         result["arms"][s]["max_collar_shift_mm"] = round(
             float(length(control.displacement).max() * 1000), 2

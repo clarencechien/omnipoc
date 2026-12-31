@@ -237,7 +237,59 @@ def require_support(proof):
         raise ValueError(failures)
 
 
-if __name__ == "__main__":
+def ledger(original, updated):
+    """Rebuild the published movement summary from the two Blender passes."""
+    from sweep_edit import SOURCE
+
+    if set(original) != WALK | {"20", "21"} or set(original) != set(updated):
+        raise ValueError("Expected all walks, pivots and jumps")
+    require_support(updated)
+    rows = {}
+    for k in sorted(original):
+        old, new = original[k], updated[k]
+        if not old["actors"] or set(old["actors"]) != set(new["actors"]):
+            raise ValueError((k, "Different casts"))
+        rows[k] = {}
+        for label, take in (("original", old), ("updated", new)):
+            if take["original"] != (label == "original"):
+                raise ValueError((k, "Check the baseline switch"))
+            for who, actor in take["actors"].items():
+                if (
+                    actor["frames"] != LENGTH[k]
+                    or actor["keys"] != old["actors"][who]["keys"]
+                    or set(actor["sides"]) != set(SIDES)
+                ):
+                    raise ValueError((k, who, "Invalid shoe coverage"))
+            shoes = [s for a in take["actors"].values() for s in a["sides"].values()]
+            rows[k][label] = dict(
+                actor_frames=LENGTH[k] * len(take["actors"]),
+                peak_slip_mm=max(s["max_contact_slip_mm"] for s in shoes),
+                shoes_below_floor=sum(len(s["through_floor"]) for s in shoes),
+            )
+    return dict(
+        clock="Blender at 25 fps, one-based output frames",
+        baseline_master=SOURCE,
+        summary=rows,
+        original=original,
+        updated=updated,
+    )
+
+
+def publish():
+    parser = argparse.ArgumentParser(description=ledger.__doc__)
+    parser.add_argument("stock", type=Path)
+    parser.add_argument("updated", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    data = ledger(json.loads(args.stock.read_bytes()), json.loads(args.updated.read_bytes()))
+    with args.output.open("x", encoding="utf-8") as out:
+        json.dump(data, out, allow_nan=False, indent=2)
+        out.write("\n")
+
+
+if __name__ == "__main__" and "--" not in sys.argv:
+    publish()
+elif __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("work", type=Path)
     p.add_argument("out", type=Path)

@@ -1203,6 +1203,12 @@
             "max_collar_shift_mm": 3.44
           }
         },
+        "world_prop_drift_mm": {
+          "stack": {
+            ".L": 0.0,
+            ".R": 0.0
+          }
+        },
         "feet": {
           "before": {
             ".L": {
@@ -1468,6 +1474,12 @@
             "elbow_deg": 101.53,
             "elbow_forward_mm_at_lift": 214.9,
             "max_collar_shift_mm": 42.99
+          }
+        },
+        "world_prop_drift_mm": {
+          "card": {
+            ".L": 0.0,
+            ".R": 0.0
           }
         },
         "support_surface": {
@@ -4225,6 +4237,16 @@
             "elbow_forward_mm_at_lift": 193.46,
             "max_collar_shift_mm": 29.35
           }
+        },
+        "world_prop_drift_mm": {
+          "report": {
+            ".L": 0.0,
+            ".R": 0.0
+          },
+          "scope": {
+            ".L": 0.0,
+            ".R": 0.0
+          }
         }
       }
     }
@@ -4344,6 +4366,12 @@
             "elbow_deg": 146.28,
             "elbow_forward_mm_at_lift": 51.36,
             "max_collar_shift_mm": 3.55
+          }
+        },
+        "world_prop_drift_mm": {
+          "triangle": {
+            ".L": 0.0,
+            ".R": 0.0
           }
         },
         "prop_space_bone_error_mm": {
@@ -4467,6 +4495,12 @@
             "elbow_deg": 136.44,
             "elbow_forward_mm_at_lift": 209.17,
             "max_collar_shift_mm": 23.64
+          }
+        },
+        "world_prop_drift_mm": {
+          "badge": {
+            ".L": 0.0,
+            ".R": 0.0
           }
         },
         "feet": {
@@ -4916,6 +4950,12 @@
             "max_collar_shift_mm": 27.33
           }
         },
+        "world_prop_drift_mm": {
+          "pot": {
+            ".L": 0.0,
+            ".R": 0.0
+          }
+        },
         "support_surface": {
           "axis": 1,
           "edge": 0.6335,
@@ -5033,6 +5073,12 @@
             "elbow_deg": 119.04,
             "elbow_forward_mm_at_lift": 125.31,
             "max_collar_shift_mm": 6.16
+          }
+        },
+        "world_prop_drift_mm": {
+          "stack": {
+            ".L": 0.0,
+            ".R": 0.0
           }
         },
         "feet": {
@@ -8571,6 +8617,12 @@
             "max_collar_shift_mm": 7.28
           }
         },
+        "world_prop_drift_mm": {
+          "pot": {
+            ".L": 0.0,
+            ".R": 0.0
+          }
+        },
         "support_surface": {
           "axis": 1,
           "edge": 0.147,
@@ -10584,6 +10636,12 @@
             "max_collar_shift_mm": 15.23
           }
         },
+        "world_prop_drift_mm": {
+          "watch": {
+            ".L": 0.0,
+            ".R": 0.0
+          }
+        },
         "support_surface": {
           "axis": 1,
           "edge": 0.55,
@@ -11821,6 +11879,12 @@
             "elbow_deg": 81.69,
             "elbow_forward_mm_at_lift": 220.94,
             "max_collar_shift_mm": 22.79
+          }
+        },
+        "world_prop_drift_mm": {
+          "receipt": {
+            ".L": 0.0,
+            ".R": 0.0
           }
         }
       }

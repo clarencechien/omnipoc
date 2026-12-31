@@ -51,7 +51,7 @@ def right_tuck(base, chest, *, clink=False):
         # would fold the shirt across itself at the edge of the rib cage.
         notch = band * smooth((-x - 0.095) / 0.105)
         p[:, 0] += 0.024 * band * smooth((-x - 0.170) / 0.067)
-        p[:, 1] += 0.008 * notch
+        p[:, 1] += 0.018 * notch
         p[:, 2] += 0.043 * notch
     return p
 
@@ -143,25 +143,43 @@ def summary(rows, frames):
     return dict(frames=frames, sides=result)
 
 
+def report(scans):
+    """A full row count alone cannot distinguish edit ticks from rig ticks."""
+    from score import LENGTH
+    from sweep_clink import check_clock
+
+    reports = {}
+    for data in scans:
+        k = data["shot"]
+        if data["actor"] != "Senior" or k in reports:
+            raise ValueError(("Check shirt scan", k, data["actor"]))
+        check_clock(data, data["samples"])
+        reports[k] = dict(keys=data["samples"], **summary(data["results"], LENGTH[k]))
+    return reports
+
+
 if __name__ == "__main__":
     import argparse
-    from score import LENGTH
     from sweep_clink import read
 
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("output", type=Path)
     cli.add_argument("scans", type=Path, nargs="+")
+    cli.add_argument(
+        "--previous",
+        type=Path,
+        nargs="+",
+        default=[],
+        help="Optional earlier fitting at the same shutter times",
+    )
     args = cli.parse_args()
-    reports = {}
-    for path in args.scans:
-        data = read(path)
-        k = data["shot"]
-        if data["actor"] != "Senior" or k in reports or data["original_fit"]:
-            raise ValueError(("Check shirt scan", path))
-        reports[k] = summary(data["results"], LENGTH[k])
+    reports = report(map(read, args.scans))
+    previous = report(map(read, args.previous))
+    if any(k not in reports or reports[k]["keys"] != row["keys"] for k, row in previous.items()):
+        raise ValueError("Previous scan has a different source clock")
     with args.output.open("x") as f:
         json.dump(
-            dict(actor="Senior", directions=VIEWS, surfaces=COAT, shots=reports),
+            dict(actor="Senior", directions=VIEWS, surfaces=COAT, shots=reports, previous=previous),
             f,
             indent=2,
             allow_nan=False,

@@ -406,6 +406,108 @@ class Frames(unittest.TestCase):
         self.assertGreater(cam(170, 0.8, "pose")[1][2], 3.4)
 
 
+class Release(unittest.TestCase):
+    def setUp(self):
+        from sweep_coverage import read, HERE, signoff
+
+        self.rig, self.feet, self.sleeves, self.shirts = [
+            read(HERE / ("kanpai-sweep-" + label + ".json"))
+            for label in ("rig", "feet", "fittings", "shirts")
+        ]
+        self.takes = {
+            k: {
+                "sleeves": {
+                    who: {"checked": 61 if (k, who) == ("10", "Host") else LENGTH[k]}
+                    for who in entry["actors"]
+                }
+            }
+            for k, entry in self.rig.items()
+        }
+        self.check = signoff
+
+    def verify(self, warnings=()):
+        return self.check(self.rig, self.feet, self.sleeves, self.shirts, self.takes, warnings)
+
+    def test_carried_props_move_with_the_hands(self):
+        held = {
+            (k, who): actor["world_prop_drift_mm"]
+            for k, shot in self.rig.items()
+            for who, actor in shot["actors"].items()
+            if "world_prop_drift_mm" in actor
+        }
+        self.assertEqual(set(held), set(audit.WORLD_PROPS))
+        for pair, props in held.items():
+            self.assertEqual(set(props), set(audit.WORLD_PROPS[pair]))
+            for readings in props.values():
+                self.assertEqual(set(readings), set(gait.SIDES))
+                self.assertLessEqual(max(readings.values()), 0.001)
+
+    def test_local_hand_path_detects_one_slipping_digit(self):
+        ticks = 5
+        base = np.repeat(np.eye(4)[None], ticks, axis=0)
+        pose = SimpleNamespace(
+            shot="06",
+            who="Lead",
+            F=ticks,
+            stack=base.copy(),
+            world=base.copy(),
+            at=lambda name, end=0: np.zeros((ticks, 3)),
+        )
+        start = audit.hand_paths(pose)
+        pose.stack[:, 1, 3] = pose.world[:, 1, 3] = np.linspace(0, 0.26, ticks)
+        finish = audit.hand_paths(pose)
+        self.assertEqual(audit.motion_error(start, finish), {"stack": {".L": 0.0, ".R": 0.0}})
+        finish["stack", ".L"][3, 14, 1] += 0.002
+        with self.assertRaisesRegex(ValueError, "Relative hand motion"):
+            audit.motion_error(start, finish)
+        pose.stack[3, 1, 3] -= 0.02
+        with self.assertRaisesRegex(ValueError, "Relative hand motion"):
+            audit.motion_error(start, audit.hand_paths(pose))
+
+    def test_feet_summary_is_reproducible(self):
+        from sweep_steps import ledger
+
+        self.assertEqual(self.feet, ledger(self.feet["original"], self.feet["updated"]))
+        with self.assertRaises(ValueError):
+            ledger(self.feet["updated"], self.feet["original"])
+
+    def test_fitting_files_cover_the_film(self):
+        self.assertIn("99,968", self.verify())
+        self.assertEqual(self.sleeves["performances"], 83)
+        with self.assertRaises(ValueError):
+            self.verify(["unresolved camera sample"])
+        self.takes.pop("02")
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_each_side_and_each_guest_are_required(self):
+        self.shirts["shots"]["11"]["sides"][".R"]["review"] = [[86, 1]]
+        with self.assertRaisesRegex(ValueError, "inside shirt"):
+            self.verify()
+        self.shirts["shots"]["11"]["sides"][".R"]["review"] = []
+        self.sleeves["shots"]["21"].pop("Pony")
+        with self.assertRaisesRegex(ValueError, "sleeve fitting"):
+            self.verify()
+
+    def test_footwork_is_checked_on_the_output_clock(self):
+        self.feet["updated"]["30b"]["actors"]["Lead"]["frames"] = 150
+        with self.assertRaisesRegex(ValueError, "playback"):
+            self.verify()
+        self.feet["updated"]["30b"]["actors"]["Lead"]["frames"] = 145
+        self.feet["updated"]["17"]["actors"]["Lead"]["sides"][".L"].pop("roll")
+        with self.assertRaisesRegex(ValueError, "heel"):
+            self.verify()
+
+    def test_collected_checks_cannot_hide_a_missed_actor(self):
+        self.takes["10"]["sleeves"]["Host"]["checked"] = 60
+        with self.assertRaisesRegex(ValueError, "coverage"):
+            self.verify()
+        self.takes["10"]["sleeves"]["Host"]["checked"] = 61
+        self.sleeves["counts"]["inward_rays"] = 1
+        with self.assertRaisesRegex(ValueError, "totals"):
+            self.verify()
+
+
 class Soles(unittest.TestCase):
     def test_station_and_doorway(self):
         r = np.eye(3)[None]
@@ -1185,6 +1287,26 @@ class Arms(unittest.TestCase):
             )
             self.assertGreater(float(np.linalg.det(np.stack(edges, -2)).min()), 0.04)
             self.assertEqual(np.max(moved[:, 2] - p[:, 2]) > 0, clink)
+
+    def test_shirt_coverage_catches_an_integer_rig_clock_in_the_clink(self):
+        from sweep_sections import source_time
+        from sweep_shirt import report
+
+        n, keys = LENGTH["11"], 127
+        sides = {tag: {"tested": 1, "uncovered": 0} for tag in (".R", ".L")}
+        rows = [
+            dict(tick=i, source_time=round(source_time(i, keys, n), 6), shirt=sides)
+            for i in range(1, n + 1)
+        ]
+        sample = dict(
+            shot="11", actor="Senior", samples=keys, results=rows, original_fit=False, frames=n
+        )
+        self.assertEqual(report([sample])["11"]["keys"], keys)
+        with self.assertRaises(ValueError):
+            report([sample, sample])
+        rows[84]["source_time"] = 85.0
+        with self.assertRaisesRegex(ValueError, "Wrong edit clock"):
+            report([sample])
 
     def test_shirt_side_scan_cannot_lose_a_frame_or_underreport_exposure(self):
         from sweep_shirt import summary

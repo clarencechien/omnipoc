@@ -130,14 +130,134 @@ def locate_review(folder, shot, signed):
         if not sidecar.is_file():
             continue
         info = read(sidecar)
-        if isinstance(info, dict) and info.get("sha256") == signed and shot in info.get("retakes", {}):
+        if (
+            isinstance(info, dict)
+            and info.get("sha256") == signed
+            and shot in info.get("retakes", {})
+        ):
             candidates.append(path)
     if len(candidates) != 1:
         raise ValueError((shot, "Pass the checked clip with --match"))
     return candidates[0]
 
 
-def report(movie, required, jump=None, matches=()):
+def signoff(rig, feet, fittings, shirts, takes, warnings):
+    """Compare the independent rehearsal ledgers against every on-screen role.
+
+    Only the full film may use this gate. Partial reels may be reviewed before
+    the other shots have been animated. Geometry samples do not certify acting.
+    """
+    from sweep_audit import WORLD_PROPS
+    from sweep_clink import SHOTS as TOASTS
+    from sweep_gait import WALK, SIDES
+    from sweep_inset import SEATED_REST
+    from sweep_sections import STATIONS, RAYS
+    from sweep_shirt import VIEWS, COAT
+    from sweep_steps import ledger
+
+    expected = set(IDS) - set(PRIOR) - ESTABLISHING
+    if set(takes) != expected or set(rig) != expected or warnings:
+        raise ValueError(("Review the full cast, timeline and camera checks", warnings))
+    if (
+        fittings["mode"] != "strict"
+        or set(fittings["shots"]) != expected
+        or tuple(fittings["stations"]) != STATIONS
+        or fittings["directions"] != RAYS
+        or fittings["review"]
+    ):
+        raise ValueError("Need a complete, strict fitting report")
+    artists = frames = paired = 0
+    gait = {}
+    for k, shot in rig.items():
+        cast = shot["actors"]
+        record = fittings["shots"][k]
+        if not cast or set(record) != set(cast):
+            raise ValueError((k, "Missing a sleeve fitting"))
+        for who, actor in cast.items():
+            drift = actor.get("world_prop_drift_mm", {})
+            if set(drift) != set(WORLD_PROPS.get((k, who), ())) or any(
+                set(values) != set(SIDES) or not all(0 <= v <= 0.001 for v in values.values())
+                for values in drift.values()
+            ):
+                raise ValueError((k, who, "Check carried prop trajectories"))
+            sample = record[who]
+            n = 61 if (k, who) == ("10", "Host") else LENGTH[k]
+            rays = n * 2 * len(STATIONS) * RAYS * 2
+            if (
+                (sample["frames"], sample["keys"]) != (n, actor["ticks"])
+                or sample["review"]
+                or not n * 4 * len(STATIONS) <= sample["paired"] <= rays
+                or takes[k]["sleeves"][who]["checked"] != n
+            ):
+                raise ValueError((k, who, "Sleeve coverage mismatch"))
+            artists += 1
+            frames += n
+            paired += sample["paired"]
+            if "feet" in actor:
+                gait.setdefault(k, set()).add(who)
+    sections = frames * 2 * len(STATIONS)
+    possible = sections * RAYS * 2
+    counts = dict(
+        actor_frames=frames,
+        sides=artists * 2,
+        sections=sections,
+        extra_view_frames=0,
+        layer_rays=possible,
+        paired=paired,
+        open_directions=possible - paired,
+        missing_skin=0,
+        inward_rays=0,
+    )
+    if fittings["performances"] != artists or fittings["counts"] != counts:
+        raise ValueError("Fitting totals disagree with the cast")
+    if (
+        shirts["actor"] != "Senior"
+        or set(shirts["shots"]) != set(TOASTS) | set(SEATED_REST)
+        or tuple(map(tuple, shirts["directions"])) != VIEWS
+        or tuple(shirts["surfaces"]) != COAT
+    ):
+        raise ValueError("Missing shirt tests")
+    tested = 0
+    for k, record in shirts["shots"].items():
+        sides = record["sides"]
+        if (
+            record["frames"] != LENGTH[k]
+            or record["keys"] != rig[k]["actors"]["Senior"]["ticks"]
+            or set(sides) != set(SIDES)
+        ):
+            raise ValueError((k, "Incomplete shirt sample"))
+        if any(side["review"] or side["tested"] < 0 for side in sides.values()):
+            raise ValueError((k, "Check the inside shirt"))
+        tested += record["frames"]
+    if not set(gait) == set(feet["updated"]) == set(feet["summary"]) == WALK | {"20", "21"}:
+        raise ValueError("Check the walking, pivot and jump shots")
+    if feet != ledger(feet["original"], feet["updated"]):
+        raise ValueError("Check step totals and both movement passes")
+    for k, who in gait.items():
+        actors = feet["updated"][k]["actors"]
+        if set(actors) != who or feet["summary"][k]["updated"]["actor_frames"] != LENGTH[k] * len(
+            who
+        ):
+            raise ValueError((k, "Missing footwork"))
+        for actor, report in actors.items():
+            if (
+                set(report["sides"]) != set(SIDES)
+                or report["keys"] != rig[k]["actors"][actor]["ticks"]
+            ):
+                raise ValueError((k, actor, "Check both shoes at the edit clock"))
+            if k in WALK and any(
+                not side.get("roll", {}).get("transitions") for side in report["sides"].values()
+            ):
+                raise ValueError((k, actor, "Missing heel or forefoot tracking"))
+    return (
+        f"另查[上臂試衣紀錄](kanpai-sweep-fittings.json)的 {artists} 組角色動作。"
+        f"左右臂共 {sections:,} 個截面，皮膚與布面可成對量測 {paired:,} 次。"
+        f"其餘 {possible-paired:,} 個方向遇到開口或沒有對應布面，不能推論整片布都沒有穿模。"
+        f"[前輩的襯衫](kanpai-sweep-shirts.json)另查 {len(shirts['shots'])} 鏡、{tested:,} 格。"
+    )
+
+
+def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE):
     previous = read(BASE.with_suffix(".json"))
     meta = read(movie.with_suffix(".json"))
     if digest(movie) != meta["sha256"] or digest(BASE) != SOURCE or meta["source_sha256"] != SOURCE:
@@ -180,8 +300,8 @@ def report(movie, required, jump=None, matches=()):
     )
     if sum(delta.values()) + meta["unmodified_frames"] != TOTAL:
         raise ValueError("Incorrect change count")
-    rig = read(HERE / "kanpai-sweep-rig.json")
-    feet = read(HERE / "kanpai-sweep-feet.json")
+    rig = read(checks / "kanpai-sweep-rig.json")
+    feet = read(checks / "kanpai-sweep-feet.json")
     if set(rig) != set(IDS) - set(PRIOR) - ESTABLISHING or feet["baseline_master"] != SOURCE:
         raise ValueError("Unexpected test selection")
     steps = feet["summary"]
@@ -228,9 +348,22 @@ def report(movie, required, jump=None, matches=()):
         if warnings
         else "這批已記錄的檢查沒有標出待覆核的格號。"
     )
+    receipt = []
+    if strict:
+        message = signoff(
+            rig,
+            feet,
+            read(checks / "kanpai-sweep-fittings.json"),
+            read(checks / "kanpai-sweep-shirts.json"),
+            takes,
+            warnings,
+        )
+        receipt = [message, ""]
     review_text = ""
     if references:
-        names = "、".join(f"[第 {k} 鏡]({references[k].name})（{LENGTH[k]} 格）" for k in sorted(references))
+        names = "、".join(
+            f"[第 {k} 鏡]({references[k].name})（{LENGTH[k]} 格）" for k in sorted(references)
+        )
         review_text = f"{names}的畫面也與已發出的短片逐格相同。"
     return "\n".join(
         [
@@ -258,6 +391,7 @@ def report(movie, required, jump=None, matches=()):
                 if checks
                 else []
             ),
+            *receipt,
             *["- " + msg for msg in warnings],
             "",
             "袖管檢查使用拍攝鏡位，桌板檢查使用已登記的場景表面。遮擋、道具與手指的接觸、動作自然度仍要回看成片。詳見[製作筆記](sweep.md)、[正片剪接紀錄]("
@@ -277,8 +411,21 @@ if __name__ == "__main__":
     ap.add_argument("--require", nargs="+", choices=IDS, default=[])
     ap.add_argument("--jump", type=Path)
     ap.add_argument("--match", action="append", nargs=2, metavar=("SHOT", "CLIP"), default=[])
+    ap.add_argument(
+        "--strict",
+        action="store_true",
+        help="Require the full film, both shirt and arm reports, and no open camera reviews",
+    )
+    ap.add_argument(
+        "--checks",
+        type=Path,
+        default=HERE,
+        help="Directory of the published rig, feet, fitting and shirt reports",
+    )
     opts = ap.parse_args()
-    text = report(opts.movie, opts.require, opts.jump, opts.match)
+    text = report(
+        opts.movie, opts.require, opts.jump, opts.match, strict=opts.strict, checks=opts.checks
+    )
     with opts.report.open("x", encoding="utf-8") as out:
         out.write(text)
     print(text.splitlines()[2])

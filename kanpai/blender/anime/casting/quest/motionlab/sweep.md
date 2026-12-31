@@ -609,13 +609,21 @@ blender_run sweep_neighbour.py "$work" "$out/kanpai-sweep-neighbour.json"
 
 每版都核對全部 247 格。每格驗六塊布面對手臂、三塊襯衫布面對三塊外套布面，共 15 對。取樣間距量的是寬鬆程度，另外會用三角形檢查相交。這一項只涵蓋主角的右袖，不含手掌對杯柄或其他人的袖口。剪接驗收會檢查這 247 格的裁片版本，包含放下杯子後的轉身。
 
+同一張右袖裁片也要看手掌張開的時候。第 12 鏡和第 28b 鏡裡，觀眾容易盯著戴錶的左手。把視線轉到另一側，右手抬起或指向錶面時，兩層布之間留下的開口最容易看清楚。[兩個動作的 233 格紀錄](kanpai-sweep-point.json)分開列出白袖口內緣到手腕、外套折邊到白袖口的距離。戴錶的左手另外查[捲袖與袖口收邊](kanpai-sweep-roll.json)。
+
+| 全曲時間 | 右手動作 | 內緣到手腕最大值，毫米 | 折邊到白袖口最大值，毫米 |
+| --- | --- | ---: | ---: |
+| 01:05.04 | 第 12 鏡第 89 格，手指朝上 | 17.327 → 8.751 | 13.891 → 9.422 |
+| 02:44.28 | 第 28b 鏡第 69 格，指向手錶 | 17.796 → 9.195 | 13.893 → 9.436 |
+
 ```bash
 blender_run sweep_barrel_check.py "$work" "$out/patterns.json" --redraft
 blender_run sweep_barrel_check.py "$work" "$out/barrel.json"
 blender_run sweep_barrel_check.py "$work" "$out/kanpai-sweep-sip.json" --sip
+blender_run sweep_barrel_check.py "$work" "$out/kanpai-sweep-point.json" --watch
 ```
 
-第一行重做兩次試穿，第二行讀入本目錄已存的裁片重測碰杯。第三行把同一版右袖穿到第 13 鏡的主角身上。要換衣版，先比對兩份裁片，更新 `kanpai-sweep-patterns.json` 再開新的 Blender 行程。局部補拍若跨過原來的分批邊界，放進 `inserts/pickups`。每層分別查重疊，剪輯時依序用初拍、整段重拍和局部補拍。
+第一行重做兩次試穿，第二行讀入本目錄已存的裁片重測碰杯。第三行把同一版右袖穿到第 13 鏡的主角身上，第四行查兩次看錶的動作。要換衣版，先比對兩份裁片，更新 `kanpai-sweep-patterns.json` 再開新的 Blender 行程。局部補拍若跨過原來的分批邊界，放進 `inserts/pickups`。每層分別查重疊，剪輯時依序用初拍、整段重拍和局部補拍。
 
 ### 逐人核對完再剪全曲
 
@@ -780,7 +788,7 @@ python3 sweep_edit.py "$out/prints" "$out/review" 06 17 18 --reel workwalk
 
 ## 防止剪回舊鏡頭
 
-交全曲時，加上 `--strict`。核對自己重建的十二份檢查表時，加上 `--checks "$out"`。省略 `--checks` 會讀取本目錄隨版本保存的骨架、鞋底、試衣、襯衫、手指捏合、右手腕、捲袖、碰杯袖口、喝酒時的右袖、手肘裡布、工作時的右袖和擊掌紀錄。自行試穿的袖口檔要以 `kanpai-sweep-barrel.json` 為名放在 `--checks` 的目錄內。
+交全曲時，加上 `--strict`。核對自己重建的十三份檢查表時，加上 `--checks "$out"`。省略 `--checks` 會讀取本目錄隨版本保存的骨架、鞋底、試衣、襯衫、手指捏合、右手腕、捲袖、碰杯袖口、喝酒時的右袖、看錶時的右袖、手肘裡布、工作時的右袖和擊掌紀錄。自行試穿的袖口檔要以 `kanpai-sweep-barrel.json` 為名放在 `--checks` 的目錄內。
 
 **確認短片和全曲用同一份畫面。** 同一批畫面燒字後再編碼一次，即使用相同設定，解碼結果也可能不同。先照上節輸出九秒短片。製作全曲時，在 `sweep_edit.py` 的 `--movie` 後面加上 `--match-jump "$out/review/kanpai-sweep-jump.mp4"`。程式逐批檢查來源和雜湊，複製審過的視訊，再驗兩排字幕。這一步只沿用短片的影像，聲音仍來自完整原曲。
 

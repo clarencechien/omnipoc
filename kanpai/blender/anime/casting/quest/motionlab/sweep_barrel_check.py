@@ -2,7 +2,7 @@
 
 Blender -- WORK OUTPUT [--redraft]. The optional redraft reconstructs the
 sector minima in two fittings. Use --sip for the subsequent drink with
-the same right sleeve as the clink.
+the same right sleeve as the clink, --watch for the two gestures opposite the watch.
 """
 
 import argparse
@@ -247,15 +247,16 @@ def publish(measured, trials):
     )
 
 
-def sip(work):
-    """Keep the clink pattern through the lift, drink, return and turn."""
-    clock = range(1, LENGTH["13"] + 1)
-    result = dict(shot="13", who="Lead", side=".R", pattern=cut.REVISION)
+def working_sleeve(work, shot):
+    """Keep the clink pattern through the reach, drink or pointing gesture."""
+    name, tick = cut.RIGHT[shot]
+    clock = range(1, LENGTH[shot] + 1)
+    result = dict(shot=shot, who="Lead", side=".R", pattern=cut.REVISION)
     for stage in ("stock", "both"):
-        take = measure(work, "13", "Lead", clock, stage)
+        take = measure(work, shot, "Lead", clock, stage)
         result[stage] = summarize(take, clock)
-        result[stage]["at_mouth"] = summarize(dict(take, readings=[take["readings"][85]]), [86])
-    cut.check_sip(result)
+        result[stage][name] = summarize(dict(take, readings=[take["readings"][tick - 1]]), [tick])
+    cut.check_right(shot, result)
     return result
 
 
@@ -266,9 +267,12 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--redraft", action="store_true")
     mode.add_argument("--sip", action="store_true")
+    mode.add_argument("--watch", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     if args.sip:
-        result = sip(args.work)
+        result = working_sleeve(args.work, "13")
+    elif args.watch:
+        result = {k: working_sleeve(args.work, k) for k in ("12", "28b")}
     elif args.redraft:
         result = reconstruction(args.work)
     else:

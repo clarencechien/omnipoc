@@ -1,0 +1,246 @@
+{
+  "12": {
+    "shot": "12",
+    "who": "Lead",
+    "side": ".R",
+    "pattern": "barrel and jacket v1",
+    "stock": {
+      "ticks": [
+        1,
+        117
+      ],
+      "checked": 117,
+      "shirt_mm": [
+        4.311,
+        8.911,
+        17.644
+      ],
+      "edge_mm": [
+        4.311,
+        9.058,
+        17.644
+      ],
+      "jacket_to_shirt_mm": [
+        1.012,
+        7.244,
+        13.892
+      ],
+      "jacket_to_arm_mm": [
+        5.43,
+        18.194,
+        28.031
+      ],
+      "upper_contact_ticks": [],
+      "closest_upper_contact_mm": null,
+      "point_up": {
+        "ticks": [
+          89,
+          89
+        ],
+        "checked": 1,
+        "shirt_mm": [
+          4.418,
+          8.803,
+          17.327
+        ],
+        "edge_mm": [
+          4.837,
+          8.699,
+          17.327
+        ],
+        "jacket_to_shirt_mm": [
+          1.065,
+          7.245,
+          13.891
+        ],
+        "jacket_to_arm_mm": [
+          5.507,
+          18.245,
+          26.275
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      }
+    },
+    "both": {
+      "ticks": [
+        1,
+        117
+      ],
+      "checked": 117,
+      "shirt_mm": [
+        4.348,
+        6.408,
+        10.071
+      ],
+      "edge_mm": [
+        4.372,
+        6.872,
+        10.003
+      ],
+      "jacket_to_shirt_mm": [
+        1.012,
+        5.498,
+        9.429
+      ],
+      "jacket_to_arm_mm": [
+        5.43,
+        12.053,
+        19.351
+      ],
+      "upper_contact_ticks": [],
+      "closest_upper_contact_mm": null,
+      "point_up": {
+        "ticks": [
+          89,
+          89
+        ],
+        "checked": 1,
+        "shirt_mm": [
+          4.382,
+          6.396,
+          9.097
+        ],
+        "edge_mm": [
+          4.382,
+          6.601,
+          8.751
+        ],
+        "jacket_to_shirt_mm": [
+          1.068,
+          5.499,
+          9.422
+        ],
+        "jacket_to_arm_mm": [
+          5.507,
+          11.892,
+          17.735
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      }
+    }
+  },
+  "28b": {
+    "shot": "28b",
+    "who": "Lead",
+    "side": ".R",
+    "pattern": "barrel and jacket v1",
+    "stock": {
+      "ticks": [
+        1,
+        116
+      ],
+      "checked": 116,
+      "shirt_mm": [
+        4.149,
+        8.582,
+        18.481
+      ],
+      "edge_mm": [
+        4.149,
+        8.57,
+        17.957
+      ],
+      "jacket_to_shirt_mm": [
+        1.127,
+        7.244,
+        13.893
+      ],
+      "jacket_to_arm_mm": [
+        5.744,
+        17.328,
+        29.941
+      ],
+      "upper_contact_ticks": [],
+      "closest_upper_contact_mm": null,
+      "watch": {
+        "ticks": [
+          69,
+          69
+        ],
+        "checked": 1,
+        "shirt_mm": [
+          4.263,
+          8.017,
+          18.336
+        ],
+        "edge_mm": [
+          4.263,
+          7.619,
+          17.796
+        ],
+        "jacket_to_shirt_mm": [
+          1.127,
+          7.244,
+          13.893
+        ],
+        "jacket_to_arm_mm": [
+          5.834,
+          16.961,
+          29.562
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      }
+    },
+    "both": {
+      "ticks": [
+        1,
+        116
+      ],
+      "checked": 116,
+      "shirt_mm": [
+        4.062,
+        6.277,
+        11.86
+      ],
+      "edge_mm": [
+        4.062,
+        6.277,
+        10.693
+      ],
+      "jacket_to_shirt_mm": [
+        1.178,
+        5.499,
+        9.437
+      ],
+      "jacket_to_arm_mm": [
+        5.744,
+        11.942,
+        21.569
+      ],
+      "upper_contact_ticks": [],
+      "closest_upper_contact_mm": null,
+      "watch": {
+        "ticks": [
+          69,
+          69
+        ],
+        "checked": 1,
+        "shirt_mm": [
+          4.259,
+          5.857,
+          11.785
+        ],
+        "edge_mm": [
+          4.259,
+          5.489,
+          9.195
+        ],
+        "jacket_to_shirt_mm": [
+          1.178,
+          5.501,
+          9.436
+        ],
+        "jacket_to_arm_mm": [
+          5.834,
+          11.195,
+          21.494
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      }
+    }
+  }
+}

@@ -19,11 +19,33 @@ class Tailoring(unittest.TestCase):
         self.assertTrue(cut.active("13", "Lead"))
         for who in ("Junior", "Senior", "Bob", "Pony"):
             self.assertFalse(cut.active("13", who))
-        self.assertFalse(cut.active("12", "Lead"))
+        self.assertFalse(cut.active("28c", "Lead"))
         with self.assertRaises(ValueError):
             cut.confirm({"Lead": SimpleNamespace()}, "13")
         lead = SimpleNamespace(clink_barrel=cut.REVISION, jacket_offset=True)
         cut.confirm({"Lead": lead}, "13")
+
+    def test_two_pointing_gestures_keep_the_watch_on_the_other_wrist(self):
+        from score import LENGTH
+
+        report = json.loads(Path(cut.__file__).with_name("kanpai-sweep-point.json").read_text())
+        takes = {}
+        for shot in ("12", "28b"):
+            self.assertTrue(cut.active(shot, "Lead"))
+            for who in ("Junior", "Senior"):
+                self.assertFalse(cut.active(shot, who))
+            takes[shot] = dict(
+                barrel_ticks=list(range(1, LENGTH[shot] + 1)),
+                settings=[dict(clink_barrel=cut.REVISION)],
+            )
+        self.assertIn("233", cut.require_watch(takes, report))
+        with self.assertRaises(ValueError):
+            cut.require_watch(takes, {"12": report["28b"], "28b": report["12"]})
+        with self.assertRaises(ValueError):
+            cut.require_watch(takes, {"12": report["12"]})
+        takes["28b"]["barrel_ticks"].remove(69)
+        with self.assertRaises(ValueError):
+            cut.require_watch(takes, report)
 
     def test_drink_rejects_early_cut_or_wrong_jacket(self):
         from copy import deepcopy

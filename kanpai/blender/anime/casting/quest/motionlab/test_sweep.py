@@ -730,11 +730,11 @@ class Release(unittest.TestCase):
             if k in sweep_lining.CUTS:
                 take["lining_ticks"] = list(range(1, n + 1))
                 take["settings"][0]["elbow_backing"] = sweep_lining.REVISION
-            if k in ("11", "13", "28a"):
+            if k in ("11", "12", "13", "28a", "28b"):
                 import sweep_barrel
 
                 take["barrel_ticks"] = list(
-                    range(1, n + 1) if k == "13" else sweep_barrel.needed(k)
+                    range(1, n + 1) if k in sweep_barrel.RIGHT else sweep_barrel.needed(k)
                 )
                 take["settings"][0]["clink_barrel"] = sweep_barrel.REVISION
             if k in ("11", "28a"):

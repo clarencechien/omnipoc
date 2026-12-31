@@ -14,10 +14,11 @@ from joints import smooth
 SIDES = {"Lead": ".R", "Junior": ".L", "Senior": ".R"}
 RECORD = Path(__file__).with_name("kanpai-sweep-patterns.json")
 REVISION = "barrel and jacket v1"
+RIGHT = {"12": ("point_up", 89), "13": ("at_mouth", 86), "28b": ("watch", 69)}
 
 
 def active(shot, who):
-    return (shot in ("11", "28a") and who in SIDES) or (shot == "13" and who == "Lead")
+    return (shot in ("11", "28a") and who in SIDES) or (shot in RIGHT and who == "Lead")
 
 
 def sectors(rows):
@@ -215,22 +216,23 @@ def verify_range(row):
         raise ValueError("Missing sleeve distances")
 
 
-def check_sip(report):
+def check_right(shot, report):
     """The hem can look closed with an open, intersecting shirt inside it."""
     from score import LENGTH
 
     if (report["shot"], report["who"], report["side"], report["pattern"]) != (
-        "13",
+        shot,
         "Lead",
         ".R",
         REVISION,
     ):
-        raise ValueError("Wrong drinking sleeve")
-    for part, lo, hi in (("", 1, LENGTH["13"]), ("at_mouth", 86, 86)):
+        raise ValueError("Wrong working sleeve")
+    name, tick = RIGHT[shot]
+    for part, lo, hi in (("", 1, LENGTH[shot]), (name, tick, tick)):
         rows = [report[s][part] if part else report[s] for s in ("stock", "both")]
         for r in rows:
             if r["ticks"] != [lo, hi] or r["checked"] != hi - lo + 1:
-                raise ValueError("Missing drink poses")
+                raise ValueError("Missing poses of the working arm")
             if r["upper_contact_ticks"] or r["closest_upper_contact_mm"] is not None:
                 raise ValueError("Recheck arm and shirt surfaces")
             for key in ("edge_mm", "shirt_mm", "jacket_to_shirt_mm", "jacket_to_arm_mm"):
@@ -240,14 +242,34 @@ def check_sip(report):
                 raise ValueError("Fit the wrist and jacket together")
 
 
+def require_right(shot, take, report):
+    from score import LENGTH
+
+    if take.get("barrel_ticks") != list(range(1, LENGTH[shot] + 1)) or {
+        r.get("clink_barrel") for r in take["settings"]
+    } != {REVISION}:
+        raise ValueError((shot, "A prior wrist is still in the picture"))
+    check_right(shot, report)
+
+
+def require_watch(takes, report):
+    from score import LENGTH
+
+    keys = ("12", "28b")
+    if set(report) != set(keys):
+        raise ValueError("Check the two watch gestures")
+    for k in keys:
+        require_right(k, takes[k], report[k])
+    return (
+        f"第 12、28b 鏡的 {sum(LENGTH[k] for k in keys)} 格另外核對了主角[指向上方與手錶的右袖](kanpai-sweep-point.json)。"
+        "戴錶的左手另查錶帶與捲袖的位置。"
+    )
+
+
 def require_sip(take, report):
     from score import LENGTH
 
-    if take.get("barrel_ticks") != list(range(1, LENGTH["13"] + 1)) or {
-        r.get("clink_barrel") for r in take["settings"]
-    } != {REVISION}:
-        raise ValueError("A prior wrist is still in the drinking shot")
-    check_sip(report)
+    require_right("13", take, report)
     before, after = (report[key]["at_mouth"]["edge_mm"][2] for key in ("stock", "both"))
     return (
         f"第 13 鏡主角從拿杯到轉頭的 {LENGTH['13']} 格沿用碰杯時的右袖。"

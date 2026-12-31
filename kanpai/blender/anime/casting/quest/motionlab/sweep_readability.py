@@ -6,6 +6,7 @@ Use --fan for the same test at the restaurant in shot 09, tick 48.
 
 Run in Blender with WORK MASK.json to sample the surface IDs. Run under
 regular Python with PRINTS MASK.json REPORT.json to measure two native takes.
+Add --reel CLIP.mp4 to compare the last camera pass with its subtitled release.
 The colour measurement uses full-scene decoded pictures, never the solo rig.
 """
 
@@ -111,6 +112,10 @@ def measure(folder, ids, expected):
     row = info["frames"][offset]
     if row["index"] != FRAME or row["config"].get("board", STOCK_BOARD) != expected:
         raise ValueError("Unexpected whiteboard")
+    return decoded(path, offset, ids, expected, info["sha256"])
+
+
+def decoded(path, offset, ids, expected, checksum):
     raw = subprocess.check_output(
         [
             "ffmpeg",
@@ -134,7 +139,7 @@ def measure(folder, ids, expected):
         ]
     )
     rgb = np.frombuffer(raw, np.uint8).reshape(720, 1280, 3)[Y : Y + H, X : X + W]
-    result = dict(board_tint=expected, source=path.name, sha256=info["sha256"])
+    result = dict(board_tint=expected, source=path.name, sha256=checksum)
     for name, code in [("board", "."), ("cuff", "c")]:
         subset = rgb[pixels(ids, code)]
         mean = subset.mean(0)
@@ -144,6 +149,49 @@ def measure(folder, ids, expected):
             luma=round(float(mean @ [0.2126, 0.7152, 0.0722]), 3),
         )
     result["absolute_luma_gap"] = round(abs(result["board"]["luma"] - result["cuff"]["luma"]), 3)
+    return result
+
+
+def check_contrast(proof):
+    from sweep_render import WALL_BOARD
+
+    ids = validate(proof)
+    for label in ("camera", "encoded"):
+        result = proof[label]
+        if result["board_tint"] != WALL_BOARD:
+            raise ValueError("Unexpected background tint")
+        for panel, code in (("board", "."), ("cuff", "c")):
+            v = result[panel]
+            if (
+                v["points"] != int(pixels(ids, code).sum())
+                or np.shape(v["rgb"]) != (3,)
+                or not all(0 <= c <= 255 for c in v["rgb"])
+                or not abs(float(np.asarray(v["rgb"]) @ [0.2126, 0.7152, 0.0722]) - v["luma"])
+                < 0.002
+            ):
+                raise ValueError("Recheck interior colours")
+        gap = round(result["cuff"]["luma"] - result["board"]["luma"], 3)
+        if gap != result["absolute_luma_gap"] or gap < 12:
+            raise ValueError("Check the white cuff after encoding")
+
+
+def print_and_reel(folder, mask, path):
+    """Do not reuse a material mask from a different arm pose."""
+    from sweep_edit import reviewed, review_offset
+    from sweep_render import WALL_BOARD
+
+    ids = validate(mask)
+    photo = measure(folder, ids, WALL_BOARD)
+    info = json.loads(path.with_suffix(".json").read_bytes())
+    start = review_offset("20", info)
+    parts = info["retakes"]["20"]["sources"]
+    active = [s for s in parts if s["lo"] <= FRAME <= s["hi"]]
+    if not active or active[-1]["sha256"] != photo["sha256"]:
+        raise ValueError("This shot uses a different camera batch")
+    sha = reviewed("20", path, parts)
+    cut = decoded(path, start + FRAME - 1, ids, WALL_BOARD, sha)
+    result = dict(mask, camera=photo, encoded=cut)
+    check_contrast(result)
     return result
 
 
@@ -242,10 +290,18 @@ if __name__ == "__main__":
     cli.add_argument("mask", type=Path)
     cli.add_argument("report", type=Path, nargs="?")
     seam = cli.add_mutually_exclusive_group()
+    seam.add_argument(
+        "--reel", type=Path, help="Check the same pose before and after the bilingual edit"
+    )
     seam.add_argument("--jacket", action="store_true", help="Check the high five in Blender")
     seam.add_argument("--fan", action="store_true", help="Check the fan scene in Blender")
     args = cli.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else None)
-    if args.jacket or args.fan:
+    if args.reel:
+        if not args.report:
+            cli.error("Use NATIVE_DIR MASK.json REPORT.json --reel CLIP.mp4")
+        proof = print_and_reel(args.folder, json.loads(args.mask.read_bytes()), args.reel)
+        path = args.report
+    elif args.jacket or args.fan:
         if args.report:
             cli.error("Use WORK REPORT.json with --jacket or --fan")
         proof = check_jacket(args.folder, "09" if args.fan else "20")

@@ -1,0 +1,317 @@
+{
+  "frames": 124,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "fps": 25,
+  "takes": [
+    "20"
+  ],
+  "picture_spans": [
+    {
+      "shot": "20",
+      "review": [
+        0,
+        124
+      ],
+      "song": [
+        2585,
+        2709
+      ]
+    }
+  ],
+  "audio": "source excerpts with fades at the ends of noncontiguous runs",
+  "languages": [
+    "ja",
+    "zh-Hant"
+  ],
+  "retakes": {
+    "20": {
+      "shot": "20",
+      "start": 2585,
+      "count": 124,
+      "windows": [
+        [
+          11,
+          55
+        ],
+        [
+          64,
+          114
+        ]
+      ],
+      "lines": {
+        "cue_frames": 6,
+        "gap_frames": 4,
+        "checked": [
+          "first",
+          "middle",
+          "last",
+          "adjacent pauses"
+        ],
+        "worst_mean_absolute_luma_error_in_pauses": 3.935,
+        "worst_mean_luma_error_over_contrast": {
+          "JP": 0.0201,
+          "TC": 0.02605
+        },
+        "all_frames": 124,
+        "captioned_frames": 94,
+        "max_error_by_line": [
+          0.02169,
+          0.02781
+        ],
+        "center_x": 640,
+        "clear_left": 60
+      },
+      "seconds": 3349.6,
+      "sources": [
+        {
+          "lo": 1,
+          "hi": 31,
+          "bytes": 671916,
+          "sha256": "9d02e922eaee58b0400eb1646a21f81c171827c8325077b7846eb9b5d89d2d32"
+        },
+        {
+          "lo": 32,
+          "hi": 62,
+          "bytes": 943825,
+          "sha256": "7d5b8f55dd15ef726d0a0566ca2b96dda41b2f30edec01ea5b424804c48ee7e9"
+        },
+        {
+          "lo": 63,
+          "hi": 93,
+          "bytes": 890009,
+          "sha256": "95707e6822e209bacf82f7f631e2c1c4d8ca21edbbc28ee2ad6bd6cdaf80e34f"
+        },
+        {
+          "lo": 94,
+          "hi": 124,
+          "bytes": 693738,
+          "sha256": "6fd2baf3fe40353a1459e7c560d6e6cc00bb1175bc2c4604e323dde72feef40b"
+        },
+        {
+          "pickup": true,
+          "lo": 1,
+          "hi": 29,
+          "bytes": 499278,
+          "sha256": "2cc3ea89cfc69b74bbc6dca9591cfccaad3d03728a440bac96bbe765f4e39755"
+        },
+        {
+          "pickup": true,
+          "lo": 30,
+          "hi": 58,
+          "bytes": 703979,
+          "sha256": "1e062d63168c1db794739edaddb849c3fe62e575c0fc349c9d162b41501fcf9c"
+        },
+        {
+          "pickup": true,
+          "lo": 59,
+          "hi": 87,
+          "bytes": 715010,
+          "sha256": "2e37d6544c319edc1ce68be38945e0d31e8045b6df582170c6ee4a7519dd971b"
+        },
+        {
+          "pickup": true,
+          "lo": 88,
+          "hi": 116,
+          "bytes": 563818,
+          "sha256": "3e17dee0ce5502d1c5f106bfaef516f3238b24f41b3dc05fa2bd48e22ad26073"
+        },
+        {
+          "pickup": true,
+          "lo": 117,
+          "hi": 124,
+          "bytes": 194501,
+          "sha256": "0688a650e86de68088593ff4f7193d162d4ac51da866b2bdfdc6c84b942444c7"
+        }
+      ],
+      "matched_excerpt": null,
+      "chapter_crf": 18.5,
+      "tables": {},
+      "lap": null,
+      "collars": null,
+      "barrel_ticks": [],
+      "lining_ticks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124
+      ],
+      "office_ticks": [],
+      "sleeves": {
+        "Bob": {
+          "checked": 124,
+          "review": []
+        },
+        "Junior": {
+          "checked": 124,
+          "review": []
+        },
+        "Lead": {
+          "checked": 124,
+          "review": []
+        },
+        "Pony": {
+          "checked": 124,
+          "review": []
+        },
+        "Senior": {
+          "checked": 124,
+          "review": []
+        }
+      },
+      "hems": {},
+      "device": "cpu",
+      "samples": [
+        3
+      ],
+      "first_fitting_ticks": [],
+      "geometry": [
+        1280,
+        720
+      ],
+      "fps": 25,
+      "settings": [
+        {
+          "board": "98b7ca",
+          "bounces": 3,
+          "diffuse": 2,
+          "elbow_backing": "elbow lining v1",
+          "first_fitting": false,
+          "glossy": 2,
+          "limit": 3,
+          "minimum": 2,
+          "print_crf": 18.5,
+          "spp": 3,
+          "subdivision": null,
+          "threshold": 0.157
+        }
+      ],
+      "sha256": "5271c921414d9d40c4208b929fd0f336a68f71d36d83bb225fc8124512a64605",
+      "bytes": 2636575
+    }
+  },
+  "sha256": "7f8f2678a970bfc931d4158e271414cccf66492e93d2317ef21eeeca619733a5",
+  "bytes": 2784437
+}

@@ -1,0 +1,100 @@
+{
+  "shot": "20",
+  "tick": 90,
+  "rect": [
+    316,
+    351,
+    44,
+    30
+  ],
+  "legend": {
+    "w": "Arm.R",
+    "e": "Shirt edge",
+    "c": "Barrel cuff.R",
+    "h": "Hem.",
+    "s": "Set sleeve.R",
+    "b": "Sleeve hem.R",
+    "l": "Lining | Set sleeve.R",
+    ".": "Whiteboard"
+  },
+  "rows": [
+    "..........wwwwwwwwwwwwwwwwww................",
+    "...........wwwwwwwwwwwwwwwww................",
+    "...........wwwwwwwwwwwwwwww.................",
+    "............wwwwwwwwwwwwwww.................",
+    "............wwwwwwwwwwwwwww.................",
+    ".............wwwwwwwwwwwwww.................",
+    "..............wwwwwwwwwwwww.................",
+    "................wwwwwwwwwww....ee...........",
+    "................wwwwwwwwwww.eeccc...........",
+    "................wwwwwwwwwweeccccc...........",
+    "................wwwwwwwwecccccccc...lsh.....",
+    "................wwwwweecccccccccccsbhhs.....",
+    "................wwweecccccccccccccshsss.....",
+    "................weeccccccccccccclhbssss.....",
+    "...............eccccccccccccccchssssssss....",
+    "...............cccccccccccccchssssssssss....",
+    "...............cccccccccccchssssssssssss....",
+    "................cccccccchhsssssssssssssss...",
+    "................cccccchhsssssssssssssssss...",
+    "................cccchssssssssssssssssssss...",
+    "..............hbchhssssssssssssssssssssss...",
+    "............lbhhssssssssssssssssssssssssss..",
+    "............lllsssssssssssssssssssssssssss..",
+    ".............lssssssssssssssssssssssssssss..",
+    ".............ssssssssssssssssssssssssssssss.",
+    ".............ssssssssssssssssssssssssssssss.",
+    "..............sssssssssssssssssssssssssssss.",
+    "..............sssssssssssssssssssssssssssss.",
+    "..............ssssssssssssssssssssssssssssss",
+    "..............ssssssssssssssssssssssssssssss"
+  ],
+  "camera": {
+    "board_tint": "98b7ca",
+    "source": "20-088-116.mp4",
+    "sha256": "3e17dee0ce5502d1c5f106bfaef516f3238b24f41b3dc05fa2bd48e22ad26073",
+    "board": {
+      "points": 471,
+      "rgb": [
+        172.265,
+        174.036,
+        168.429
+      ],
+      "luma": 173.255
+    },
+    "cuff": {
+      "points": 70,
+      "rgb": [
+        209.014,
+        193.543,
+        181.571
+      ],
+      "luma": 195.968
+    },
+    "absolute_luma_gap": 22.713
+  },
+  "encoded": {
+    "board_tint": "98b7ca",
+    "source": "kanpai-sweep-pairs.mp4",
+    "sha256": "7f8f2678a970bfc931d4158e271414cccf66492e93d2317ef21eeeca619733a5",
+    "board": {
+      "points": 471,
+      "rgb": [
+        169.845,
+        172.329,
+        163.639
+      ],
+      "luma": 171.174
+    },
+    "cuff": {
+      "points": 70,
+      "rgb": [
+        207.6,
+        190.529,
+        176.171
+      ],
+      "luma": 193.121
+    },
+    "absolute_luma_gap": 21.947
+  }
+}

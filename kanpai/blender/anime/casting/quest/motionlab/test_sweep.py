@@ -108,6 +108,31 @@ class Frames(unittest.TestCase):
         with self.assertRaises(ValueError):
             jacket_check({**receipt, "frames": frames[:1]})
 
+    def test_use_the_latest_material_map_after_titles(self):
+        from copy import deepcopy
+        from sweep_readability import check_contrast
+
+        folder = Path(__file__).parent
+        report = json.loads((folder / "kanpai-sweep-pairs-contrast.json").read_bytes())
+        receipt = json.loads((folder / "kanpai-sweep-pairs.json").read_bytes())
+        check_contrast(report)
+        self.assertEqual(report["encoded"]["sha256"], receipt["sha256"])
+        self.assertIn(
+            report["camera"]["sha256"],
+            [part["sha256"] for part in receipt["retakes"]["20"]["sources"]],
+        )
+        for change in (
+            lambda r: r["encoded"]["board"].update(points=1),
+            lambda r: r["camera"]["cuff"].update(luma=127.5),
+            lambda r: r["encoded"].update(absolute_luma_gap=5.0),
+            lambda r: r["camera"].update(board_tint="f5eedf"),
+            lambda r: r["rows"].pop(),
+        ):
+            bad = deepcopy(report)
+            change(bad)
+            with self.assertRaises(ValueError):
+                check_contrast(bad)
+
     def test_wall_and_sleeve_stay_separate_for_the_whole_take(self):
         self.assertEqual(render.board_finish("20"), "98b7ca")
         self.assertIsNone(render.board_finish("17"))

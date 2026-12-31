@@ -142,6 +142,8 @@
 
 **站著拍手和坐著拍手，要分開試衣。** 結帳時，後輩雙手張開，右腋下露出一點皮膚。把整段上臂往外挪，正面看起來好了，側面卻穿得更多。單修內側也會漏掉合掌前後三格的外側破口。現在用手肘相對胸口的方向切換內外兩個修正形狀。[結帳的試衣紀錄](kanpai/blender/anime/casting/quest/motionlab/sweep.md#拍手時要看兩邊受力)說明如何驗這兩個極端和中間的過渡。
 
+**調過手臂角度，量顏色的位置也要跟著換。** [五人轉身擊掌的新版](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-pairs.mp4)重調了兩位女生轉身時的肩膀和袖管，也改了後輩接掌的方向。看[六個位置的對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-pairs.jpg)，第 90 格白袖口下方只差幾個像素就會量到背景。從新動作重算材質遮罩，在同一批像素量原生影格和有歌詞的短片。袖口與板面的平均亮度差從 22.71 到 21.95，壓縮後仍能分辨。[編碼前後的取樣位置和數據](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-pairs-contrast.json)
+
 **把圖縮回播放大小再看一次。** [辦公室第 20 鏡](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fives.mp4)第 90 格，後輩的右手像是懸在袖口上。[四組對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fives.jpg)第一排看袖口，第二排看主角的雙肩和手肘，最後兩排看左右兩組擊掌。用原攝影機沿八條直線看，手腕、襯衫袖口和西裝袖子連續接在一起，沒有看到背景。問題出在顏色。初拍時，白襯衫袖口和白板在 0 到 255 的亮度範圍裡只差 1.55。保留手勢和衣服，把白板換成偏冷的琺瑯板，重算後在同一批像素[量到的亮度差](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cuff.json)是 29.46。這類問題要先看[材質與畫面對比](kanpai/blender/anime/casting/quest/motionlab/sweep.md#手腕接著袖口卻像斷掉)，避免誤調手臂長度。
 
 **手掌碰到了，也要看肩膀和手肘在畫面上有多遠。** 辦公室擊掌初拍的第 98 格，短髮女生的肩和肘在 720p 畫面只隔 2.4 像素，袖子像一顆球。讓她在轉身時向外踏一步，等雙手要拍合再把掌心帶回原位。重新投影後肩和肘相距 42.4 像素，拍合時手指位置不變。換站位後，前輩腋下反而多出一條白邊。沿攝影機射線查到是外套側邊收太深，襯衫露了出來。修正後把腳、掌心、兩層袖子都重驗一遍。[四位演員的站位和肩肘對照](kanpai/blender/anime/casting/quest/motionlab/sweep.md#手掌接住了肩膀和手肘卻疊在一起) · [白邊來自哪一層](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-jacket.json)

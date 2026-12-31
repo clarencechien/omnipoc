@@ -649,6 +649,10 @@ python3 sweep_lining.py "$out/reverse.json" "$out/kanpai-sweep-lining.json" \
 
 ### 肩膀修好後要回頭驗掌心
 
+[**新版兩組擊掌 · 4.96 秒**](kanpai-sweep-pairs.mp4) · [六組對照](kanpai-sweep-pairs.jpg) · [剪接紀錄](kanpai-sweep-pairs.json)
+
+第 20 鏡裡，短髮女生先轉身再跟後輩拍合，馬尾女生和前輩晚一拍。第一組看左上臂有沒有橫在臉前。第二組看前輩有沒有把手掌拉到眼鏡旁，兩人分開後再看黃色左袖的肘彎。中間的主角雙臂上舉，手指和手肘不必左右同時伸到最遠。
+
 [五人擊掌初拍](kanpai-sweep-fives.mp4) · [四個位置的放大對照](kanpai-sweep-fives.jpg) · [124 格拍攝紀錄](kanpai-sweep-fives.json)
 
 第 20 鏡主角原先雙手像各握著東西，轉過來之後兩側上臂還往身體縮。這次保留轉身的節奏，雙手改成有先後的歡呼動作。短髮女生和馬尾女生抬左手時，肩頭表面在袖山裡沿上臂滑動。用修正形狀做出這段位移，肩窩邊界和手肘以後的網格不跟著移。若調整後從正面看不見破口，仍用身體周圍八個方向抽查。後輩第 79 格的袖根要等布面細分後再檢查，原本只差一條射線就會漏掉。
@@ -678,7 +682,7 @@ python3 sweep_lining.py "$out/reverse.json" "$out/kanpai-sweep-lining.json" \
 
 第 20 鏡第 90 格，先找出淺色外套右手從腕部到袖口的那條白帶。用[相機取樣程式](sweep_readability.py)把這一小段放在原機位。取 44 × 30 個像素中心，辨認手、襯衫、車線、外套及後方琺瑯板。從 x = 334 到 341 的八個直行都可以從手腕走到袖口，再走到外套，沒有一格空隙露出板面。取樣遮罩只用來辨認位置，亮度取自五人同框的實際算圖。
 
-再比較面積夠大的兩塊表面。邊緣混有抗鋸齒和背景，先捨去外圍一個像素，留下 70 個袖口像素與 472 個板面像素。用 BT.709 的係數計算解碼 RGB 的亮度分量。初拍時袖口平均 197.51，板面 195.97，相差 1.55。保持手勢、鏡位、光源和衣服不變，改用偏冷的琺瑯板後，袖口平均 196.95，板面 167.49，相差 29.46。可從[兩次拍攝的取樣紀錄](kanpai-sweep-cuff.json)核對像素位置及數字。這個構圖要求相差至少 12 階，這是本鏡採用的看片門檻。換構圖或輸出尺寸要重新挑範圍。
+以下數據來自最早的板面試色，當時前後兩次只有板面顏色不同。比較面積夠大的兩塊表面。邊緣混有抗鋸齒和背景，先捨去外圍一個像素，留下 70 個袖口像素與 472 個板面像素。用 BT.709 的係數計算解碼 RGB 的亮度分量。初拍時袖口平均 197.51，板面 195.97，相差 1.55。保持手勢、鏡位、光源和衣服不變，改用偏冷的琺瑯板後，袖口平均 196.95，板面 167.49，相差 29.46。可從[兩次拍攝的取樣紀錄](kanpai-sweep-cuff.json)核對像素位置及數字。這個構圖要求相差至少 12 階，這是本鏡採用的看片門檻。換構圖或輸出尺寸要重新挑範圍。
 
 ```bash
 blender_run sweep_render.py "$work" "$out/wall" 20 --samples 4 --minimum 2 --threshold 0.157 --bounces 4 --size 32 --compact --ivory-board
@@ -687,11 +691,19 @@ blender_run sweep_readability.py "$work" "$out/cuff-grid.json"
 python3 sweep_readability.py "$out/wall" "$out/cuff-grid.json" "$out/contrast.json"
 ```
 
-只要冷色板面時，在新目錄重拍第 20 鏡，省略 `--ivory-board` 和 `--only` 即可。需要做材質比較時才拍兩次。在兩次試拍的目錄可以重做四張對照和有字幕的正常速度短片。
+只要冷色板面時，在新目錄重拍第 20 鏡，省略 `--ivory-board` 和 `--only` 即可。需要做材質比較時才拍兩次。在兩次試拍的目錄可以重做六張對照和有字幕的正常速度短片。
 
 ```bash
-python3 sweep_proof.py "$out/wall" "$out/review/kanpai-sweep-fives.jpg" 20
-python3 sweep_edit.py "$out/wall" "$out/review" 20 --reel fives
+python3 sweep_proof.py "$out/wall" "$out/review/kanpai-sweep-pairs.jpg" 20
+python3 sweep_edit.py "$out/wall" "$out/review" 20 --reel pairs --crf 18.5
+```
+
+後來重調動作，拍攝視角相同，袖口在畫面上覆蓋的像素已經變了。保留歷史試色表，為新版重新取樣。這次檢查同一個姿勢在兩次編碼後的可讀性。第 90 格，70 個袖口像素與 471 個板面像素的[平均亮度差](kanpai-sweep-pairs-contrast.json)，在重拍影格是 22.713，剪進雙語短片後是 21.947。比較時讀取短片的來源批次，確認用的是最後重拍的那一格。把 `$prints` 指到最新的無字批次，若使用 `--only` 補拍，應指向存放該格的 `pickups` 子目錄。
+
+```bash
+blender_run sweep_readability.py "$work" "$out/pairs-grid.json"
+python3 sweep_readability.py "$prints" "$out/pairs-grid.json" "$out/kanpai-sweep-pairs-contrast.json" \
+    --reel "$out/review/kanpai-sweep-pairs.mp4"
 ```
 
 ## 只重做一鏡

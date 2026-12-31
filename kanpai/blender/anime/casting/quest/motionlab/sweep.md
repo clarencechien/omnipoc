@@ -629,13 +629,14 @@ blender_run sweep_barrel_check.py "$work" "$out/kanpai-sweep-point.json" --watch
 
 ### 同一個人換上棉衫
 
-第 24 鏡的主角在鏡子前用左手抓起一根白髮。外層白色棉布和袖口羅紋的厚度與辦公室西裝不同。沿用[量測程式](sweep_barrel_check.py)，把量測手改成左手，另取 34 個姿勢建立[這件衣服自己的裁片資料](kanpai-sweep-cotton.json)。白色內圈先收，再量外布折邊。每區從外布到內圈的餘量扣掉 2.4 毫米，到手臂的餘量扣掉 5 毫米。取兩者較小值的 94%，限制在 0 至 12 毫米，沿袖口兩側平滑。這組試穿數字只用在這件棉衫。
+[第 24 鏡左手的兩個角度](kanpai-sweep-knit.jpg)在同一批試拍和補拍中各取一格。主角在鏡子前用左手抓起一根白髮。外層白色棉布和袖口羅紋的厚度與辦公室西裝不同。沿用[量測程式](sweep_barrel_check.py)，把量測手改成左手，另取 34 個姿勢建立[這件衣服自己的裁片資料](kanpai-sweep-cotton.json)。白色內圈先收，再量外布折邊。每區從外布到內圈的餘量扣掉 2.4 毫米，到手臂的餘量扣掉 5 毫米。取兩者較小值的 94%，限制在 0 至 12 毫米，沿袖口兩側平滑。這組試穿數字只用在這件棉衫。
 
 [逐格試穿](kanpai-sweep-mirror.json)保留兩版各 116 格的統計。第 93 格在全曲 **02:10.36**，內圈到手腕的最大取樣間距從 17.018 縮到 10.699 毫米，外層到內圈從 13.184 縮到 9.640 毫米。表內沿用 `shirt_mm`、`jacket_to_shirt_mm` 欄位，這裡代表羅紋內圈和棉衫外層。這兩圈仍有深度和陰影。拍攝紀錄的 `clink_barrel` 欄位會記 `cotton rib v1`，以免剪回先前的寬袖口。
 
 ```bash
 blender_run sweep_barrel_check.py "$work" "$out/kanpai-sweep-cotton.json" --rib-cut
 blender_run sweep_barrel_check.py "$work" "$out/kanpai-sweep-mirror.json" --mirror
+python3 sweep_proof.py "$out/prints" "$out/kanpai-sweep-knit.jpg" 24
 ```
 
 ### 逐人核對完再剪全曲

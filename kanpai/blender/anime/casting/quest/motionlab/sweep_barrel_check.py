@@ -64,7 +64,7 @@ def dress(work, shot, who, stage):
         valid = (
             getattr(a, "working_jacket", None) == work_jacket
             if cut.office(shot, who)
-            else getattr(a, "clink_barrel", None) == cut.REVISION
+            else getattr(a, "clink_barrel", None) == cut.version(shot)
         )
         if not valid or not hasattr(a, "jacket_offset"):
             raise ValueError("The actor is wearing an earlier sleeve")
@@ -73,7 +73,7 @@ def dress(work, shot, who, stage):
         raise ValueError("Expected the original sleeve or its trial shirt")
 
     def shirt(a, name, q):
-        if isinstance(stage, np.ndarray) and name == "Barrel cuff" + cut.SIDES[who]:
+        if isinstance(stage, np.ndarray) and name == "Barrel cuff" + cut.side(shot, who):
             q[:] = take_in(q, a.axes, stage)
 
     with patch.object(cut, "tailor_panel", shirt), patch.object(
@@ -89,7 +89,7 @@ def measure(work, shot, who, ticks, stage):
     from izakaya_palm import read
 
     a = dress(work, shot, who, stage)
-    tag = cut.SIDES[who]
+    tag = cut.side(shot, who)
     arm = a.surfaces["Arm" + tag]
     shirt = a.surfaces["Barrel cuff" + tag]
     pieces = dict(
@@ -247,16 +247,66 @@ def publish(measured, trials):
     )
 
 
+def rib_fitting(work):
+    from sweep_wrist import measure_sectors, trim
+
+    ticks = (
+        1,
+        12,
+        16,
+        20,
+        23,
+        28,
+        32,
+        35,
+        38,
+        41,
+        44,
+        48,
+        49,
+        51,
+        56,
+        60,
+        63,
+        68,
+        70,
+        73,
+        76,
+        78,
+        81,
+        85,
+        89,
+        92,
+        93,
+        96,
+        99,
+        103,
+        106,
+        108,
+        112,
+        116,
+    )
+    raw = measure(work, "24", "Lead", ticks, "stock")["readings"]
+    grid = measure_sectors([r["d"] for r in raw])
+    band = measure(work, "24", "Lead", ticks, trim(grid))["readings"]
+    lip, skin = (
+        cut.sectors([r[label] for r in band]).round(3).tolist() for label in ("lip", "under")
+    )
+    return dict(
+        shot="24", side=".L", shirt_mm=grid.tolist(), coat_to_shirt_mm=lip, coat_to_arm_mm=skin
+    )
+
+
 def working_sleeve(work, shot):
-    """Keep the clink pattern through the reach, drink or pointing gesture."""
-    name, tick = cut.RIGHT[shot]
+    """Follow the hand up to the face and back down."""
+    name, tick = cut.POSES[shot]
     clock = range(1, LENGTH[shot] + 1)
-    result = dict(shot=shot, who="Lead", side=".R", pattern=cut.REVISION)
+    result = dict(shot=shot, who="Lead", side=cut.side(shot, "Lead"), pattern=cut.version(shot))
     for stage in ("stock", "both"):
         take = measure(work, shot, "Lead", clock, stage)
         result[stage] = summarize(take, clock)
         result[stage][name] = summarize(dict(take, readings=[take["readings"][tick - 1]]), [tick])
-    cut.check_right(shot, result)
+    cut.check_sleeve(shot, result)
     return result
 
 
@@ -268,11 +318,17 @@ if __name__ == "__main__":
     mode.add_argument("--redraft", action="store_true")
     mode.add_argument("--sip", action="store_true")
     mode.add_argument("--watch", action="store_true")
+    mode.add_argument("--rib-cut", action="store_true")
+    mode.add_argument("--mirror", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     if args.sip:
         result = working_sleeve(args.work, "13")
     elif args.watch:
         result = {k: working_sleeve(args.work, k) for k in ("12", "28b")}
+    elif args.rib_cut:
+        result = rib_fitting(args.work)
+    elif args.mirror:
+        result = working_sleeve(args.work, "24")
     elif args.redraft:
         result = reconstruction(args.work)
     else:

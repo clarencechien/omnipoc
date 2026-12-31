@@ -1,0 +1,122 @@
+{
+  "shot": "24",
+  "who": "Lead",
+  "side": ".L",
+  "pattern": "cotton rib v1",
+  "stock": {
+    "ticks": [
+      1,
+      116
+    ],
+    "checked": 116,
+    "shirt_mm": [
+      3.739,
+      8.544,
+      17.781
+    ],
+    "edge_mm": [
+      3.739,
+      7.994,
+      17.781
+    ],
+    "jacket_to_shirt_mm": [
+      1.218,
+      7.43,
+      13.184
+    ],
+    "jacket_to_arm_mm": [
+      5.609,
+      16.256,
+      26.611
+    ],
+    "upper_contact_ticks": [],
+    "closest_upper_contact_mm": null,
+    "mirror": {
+      "ticks": [
+        93,
+        93
+      ],
+      "checked": 1,
+      "shirt_mm": [
+        3.758,
+        8.288,
+        17.027
+      ],
+      "edge_mm": [
+        3.758,
+        7.5,
+        17.018
+      ],
+      "jacket_to_shirt_mm": [
+        1.467,
+        7.43,
+        13.184
+      ],
+      "jacket_to_arm_mm": [
+        5.925,
+        15.549,
+        25.175
+      ],
+      "upper_contact_ticks": [],
+      "closest_upper_contact_mm": null
+    }
+  },
+  "both": {
+    "ticks": [
+      1,
+      116
+    ],
+    "checked": 116,
+    "shirt_mm": [
+      3.734,
+      6.419,
+      11.961
+    ],
+    "edge_mm": [
+      3.734,
+      6.65,
+      11.961
+    ],
+    "jacket_to_shirt_mm": [
+      1.211,
+      3.803,
+      9.641
+    ],
+    "jacket_to_arm_mm": [
+      5.609,
+      10.465,
+      19.408
+    ],
+    "upper_contact_ticks": [],
+    "closest_upper_contact_mm": null,
+    "mirror": {
+      "ticks": [
+        93,
+        93
+      ],
+      "checked": 1,
+      "shirt_mm": [
+        3.932,
+        6.337,
+        10.699
+      ],
+      "edge_mm": [
+        3.932,
+        6.051,
+        10.699
+      ],
+      "jacket_to_shirt_mm": [
+        1.476,
+        3.803,
+        9.64
+      ],
+      "jacket_to_arm_mm": [
+        5.919,
+        10.463,
+        16.697
+      ],
+      "upper_contact_ticks": [],
+      "closest_upper_contact_mm": null
+    }
+  }
+}

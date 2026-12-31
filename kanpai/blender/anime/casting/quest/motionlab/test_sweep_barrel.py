@@ -15,6 +15,41 @@ from sweep_edit import ordered_pickups
 
 
 class Tailoring(unittest.TestCase):
+    def test_ribbed_cotton_has_its_own_left_hand_fitting(self):
+        root = Path(cut.__file__).parent
+        data = json.loads((root / "kanpai-sweep-cotton.json").read_text())
+        self.assertEqual(cut.side("24", "Lead"), ".L")
+        self.assertEqual(cut.side("13", "Lead"), ".R")
+        band, trim = cut.rib_draft(data)
+        self.assertEqual(band.shape, (16, 68))
+        self.assertEqual(trim.shape, (68,))
+        self.assertTrue((trim >= 0).all() and (trim <= 12).all())
+        with self.assertRaises(ValueError):
+            cut.rib_draft(dict(data, side=".R"))
+        with self.assertRaises(ValueError):
+            cut.rib_draft(dict(data, coat_to_arm_mm=[0] * 16))
+        actor = SimpleNamespace(who="Lead", shot="24", axes=np.full(3, 0.001))
+        theta = np.arange(68) * np.pi / 34
+        ring = 55 * np.column_stack((np.cos(theta), np.sin(theta), np.zeros_like(theta)))
+        for label, n in (("Set sleeve", 81), ("Barrel cuff", 16)):
+            raw = np.tile(ring, (n, 1, 1))
+            raw[:, :, 2] = np.linspace(10.0, 440.0, n)[:, None]
+            fitted = raw.copy()
+            cut.tailor_panel(actor, label + ".R", fitted)
+            np.testing.assert_array_equal(raw, fitted)
+            cut.tailor_panel(actor, label + ".L", fitted)
+            np.testing.assert_array_equal(raw[:, :, 2], fitted[:, :, 2])
+            self.assertGreater(np.linalg.norm(raw[-1] - fitted[-1]), 1)
+        cut.confirm({"Lead": actor}, "24")
+        report = json.loads((root / "kanpai-sweep-mirror.json").read_text())
+        take = dict(
+            barrel_ticks=list(range(1, 117)), settings=[dict(clink_barrel=cut.version("24"))]
+        )
+        self.assertIn("93", cut.require_mirror(take, report))
+        take["settings"][0]["clink_barrel"] = cut.REVISION
+        with self.assertRaises(ValueError):
+            cut.require_mirror(take, report)
+
     def test_glass_to_mouth_follows_only_the_drinking_arm(self):
         self.assertTrue(cut.active("13", "Lead"))
         for who in ("Junior", "Senior", "Bob", "Pony"):

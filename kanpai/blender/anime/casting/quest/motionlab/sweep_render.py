@@ -355,12 +355,12 @@ def run(args):
 
         sweep_lining.confirm(cast_of(stage), shot)
         config["elbow_backing"] = sweep_lining.REVISION
-    if shot in ("11", "12", "13", "28a", "28b"):
+    if shot in ("11", "12", "13", "24", "28a", "28b"):
         from sweep_probe import cast_of
         import sweep_barrel
 
         sweep_barrel.confirm(cast_of(stage), shot)
-        config["clink_barrel"] = sweep_barrel.REVISION
+        config["clink_barrel"] = sweep_barrel.version(shot)
     if shot in ("17", "12", "28b"):
         from sweep_roll import PULL_MM
         from sweep_foldcheck import require_keys

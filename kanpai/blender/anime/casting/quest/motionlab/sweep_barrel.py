@@ -14,11 +14,39 @@ from joints import smooth
 SIDES = {"Lead": ".R", "Junior": ".L", "Senior": ".R"}
 RECORD = Path(__file__).with_name("kanpai-sweep-patterns.json")
 REVISION = "barrel and jacket v1"
-RIGHT = {"12": ("point_up", 89), "13": ("at_mouth", 86), "28b": ("watch", 69)}
+POSES = {"12": ("point_up", 89), "13": ("at_mouth", 86), "24": ("mirror", 93), "28b": ("watch", 69)}
 
 
 def active(shot, who):
-    return (shot in ("11", "28a") and who in SIDES) or (shot in RIGHT and who == "Lead")
+    return (shot in ("11", "28a") and who in SIDES) or (shot in POSES and who == "Lead")
+
+
+def side(shot, who):
+    if shot == "24" and who == "Lead":
+        return ".L"
+    return SIDES[who]
+
+
+def version(shot):
+    return "cotton rib v1" if shot == "24" else REVISION
+
+
+def rib_draft(record):
+    """The unbuttoned cotton return can sit closer than a lined jacket."""
+    from sweep_wrist import trim, periodic
+
+    if (record["shot"], record["side"]) != ("24", ".L"):
+        raise ValueError("Expected the mirror-side cotton cuff")
+    gaps = np.asarray([record["coat_to_shirt_mm"], record["coat_to_arm_mm"]], dtype=float)
+    if gaps.shape != (2, 17) or not np.isfinite(gaps).all() or gaps.min() < 0:
+        raise ValueError("Missing rib stations")
+    room = np.minimum(gaps[0] - 2.4, gaps[1] - 5.0)
+    return trim(record["shirt_mm"]), periodic(np.clip(0.94 * room, 0.0, 12.0))
+
+
+@lru_cache(maxsize=1)
+def cotton_band():
+    return rib_draft(json.loads(RECORD.with_name("kanpai-sweep-cotton.json").read_text()))
 
 
 def sectors(rows):
@@ -126,23 +154,24 @@ def tailor_panel(a, label, q):
         a.working_jacket = office_pass
     if not active(a.shot, a.who):
         return
-    tag = SIDES[a.who]
+    tag = side(a.shot, a.who)
+    band, outer = cotton_band() if a.shot == "24" else pattern(a.who)
     if label == "Set sleeve" + tag:
-        delta = close_coat(q, a.axes, pattern(a.who)[1])
+        delta = close_coat(q, a.axes, outer)
         a.jacket_offset = q.copy(), delta
         q[:] += delta
     if label == "Barrel cuff" + tag:
         from sweep_wrist import take_in
 
-        q[:] = take_in(q, a.axes, pattern(a.who)[0])
-        a.clink_barrel = REVISION
+        q[:] = take_in(q, a.axes, band)
+        a.clink_barrel = version(a.shot)
 
 
 def move_button(a, label, center):
     if (
         label == "Kissing button"
         and (active(a.shot, a.who) or office(a.shot, a.who))
-        and (center[0] > 0) == (SIDES[a.who] == ".L")
+        and (center[0] > 0) == (side(a.shot, a.who) == ".L")
     ):
         pos = np.asarray(center)
         return pos + medallion_delta(pos, *a.jacket_offset)
@@ -164,7 +193,7 @@ def confirm(actors, shot):
     for who in SIDES:
         if active(shot, who):
             actor = actors[who]
-            if getattr(actor, "clink_barrel", None) != REVISION or not hasattr(
+            if getattr(actor, "clink_barrel", None) != version(shot) or not hasattr(
                 actor, "jacket_offset"
             ):
                 raise ValueError((shot, who, "Missing sleeve and jacket fitting"))
@@ -216,18 +245,18 @@ def verify_range(row):
         raise ValueError("Missing sleeve distances")
 
 
-def check_right(shot, report):
+def check_sleeve(shot, report):
     """The hem can look closed with an open, intersecting shirt inside it."""
     from score import LENGTH
 
     if (report["shot"], report["who"], report["side"], report["pattern"]) != (
         shot,
         "Lead",
-        ".R",
-        REVISION,
+        side(shot, "Lead"),
+        version(shot),
     ):
         raise ValueError("Wrong working sleeve")
-    name, tick = RIGHT[shot]
+    name, tick = POSES[shot]
     for part, lo, hi in (("", 1, LENGTH[shot]), (name, tick, tick)):
         rows = [report[s][part] if part else report[s] for s in ("stock", "both")]
         for r in rows:
@@ -242,14 +271,14 @@ def check_right(shot, report):
                 raise ValueError("Fit the wrist and jacket together")
 
 
-def require_right(shot, take, report):
+def require_sleeve(shot, take, report):
     from score import LENGTH
 
     if take.get("barrel_ticks") != list(range(1, LENGTH[shot] + 1)) or {
         r.get("clink_barrel") for r in take["settings"]
-    } != {REVISION}:
+    } != {version(shot)}:
         raise ValueError((shot, "A prior wrist is still in the picture"))
-    check_right(shot, report)
+    check_sleeve(shot, report)
 
 
 def require_watch(takes, report):
@@ -259,17 +288,26 @@ def require_watch(takes, report):
     if set(report) != set(keys):
         raise ValueError("Check the two watch gestures")
     for k in keys:
-        require_right(k, takes[k], report[k])
+        require_sleeve(k, takes[k], report[k])
     return (
         f"第 12、28b 鏡的 {sum(LENGTH[k] for k in keys)} 格另外核對了主角[指向上方與手錶的右袖](kanpai-sweep-point.json)。"
         "戴錶的左手另查錶帶與捲袖的位置。"
     )
 
 
+def require_mirror(take, report):
+    require_sleeve("24", take, report)
+    before, after = (report[s]["mirror"]["edge_mm"][2] for s in ("stock", "both"))
+    return (
+        f"第 24 鏡的棉衫另量[左袖口和手腕](kanpai-sweep-mirror.json)。第 93 格手心轉向鏡子時，"
+        f"內圈到手腕的最大取樣間距從 {before:.3f} 降至 {after:.3f} 毫米。"
+    )
+
+
 def require_sip(take, report):
     from score import LENGTH
 
-    require_right("13", take, report)
+    require_sleeve("13", take, report)
     before, after = (report[key]["at_mouth"]["edge_mm"][2] for key in ("stock", "both"))
     return (
         f"第 13 鏡主角從拿杯到轉頭的 {LENGTH['13']} 格沿用碰杯時的右袖。"

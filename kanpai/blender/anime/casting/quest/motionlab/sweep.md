@@ -625,6 +625,17 @@ blender_run sweep_barrel_check.py "$work" "$out/kanpai-sweep-point.json" --watch
 
 第一行重做兩次試穿，第二行讀入本目錄已存的裁片重測碰杯。第三行把同一版右袖穿到第 13 鏡的主角身上，第四行查兩次看錶的動作。要換衣版，先比對兩份裁片，更新 `kanpai-sweep-patterns.json` 再開新的 Blender 行程。局部補拍若跨過原來的分批邊界，放進 `inserts/pickups`。每層分別查重疊，剪輯時依序用初拍、整段重拍和局部補拍。
 
+### 同一個人換上棉衫
+
+第 24 鏡的主角在鏡子前用左手抓起一根白髮。外層白色棉布和袖口羅紋的厚度與辦公室西裝不同。沿用[量測程式](sweep_barrel_check.py)，把量測手改成左手，另取 34 個姿勢建立[這件衣服自己的裁片資料](kanpai-sweep-cotton.json)。白色內圈先收，再量外布折邊。每區從外布到內圈的餘量扣掉 2.4 毫米，到手臂的餘量扣掉 5 毫米。取兩者較小值的 94%，限制在 0 至 12 毫米，沿袖口兩側平滑。這組試穿數字只用在這件棉衫。
+
+[逐格試穿](kanpai-sweep-mirror.json)保留兩版各 116 格的統計。第 93 格在全曲 **02:10.36**，內圈到手腕的最大取樣間距從 17.018 縮到 10.699 毫米，外層到內圈從 13.184 縮到 9.640 毫米。表內沿用 `shirt_mm`、`jacket_to_shirt_mm` 欄位，這裡代表羅紋內圈和棉衫外層。這兩圈仍有深度和陰影。拍攝紀錄的 `clink_barrel` 欄位會記 `cotton rib v1`，以免剪回先前的寬袖口。
+
+```bash
+blender_run sweep_barrel_check.py "$work" "$out/kanpai-sweep-cotton.json" --rib-cut
+blender_run sweep_barrel_check.py "$work" "$out/kanpai-sweep-mirror.json" --mirror
+```
+
 ### 逐人核對完再剪全曲
 
 [全組試衣表](kanpai-sweep-fittings.json)每一筆都對應一個分鏡裡的一個人。依照[骨架表](kanpai-sweep-rig.json)逐筆取出，店長在第 10 鏡只算入鏡的前 61 格。每隻上臂查四處，每處查 32 個方向，外布與裡布分開。在 12,496 個角色影格中，6,397,952 次取樣有 6,160,008 次能同時量到皮膚和指定布面。另有 237,944 次往開口或沒有布面的方向，需配合實際機位檢查。兩個數字都要保留，才能區分「沒碰到布」和「量到正間距」。
@@ -788,7 +799,7 @@ python3 sweep_edit.py "$out/prints" "$out/review" 06 17 18 --reel workwalk
 
 ## 防止剪回舊鏡頭
 
-交全曲時，加上 `--strict`。核對自己重建的十三份檢查表時，加上 `--checks "$out"`。省略 `--checks` 會讀取本目錄隨版本保存的骨架、鞋底、試衣、襯衫、手指捏合、右手腕、捲袖、碰杯袖口、喝酒時的右袖、看錶時的右袖、手肘裡布、工作時的右袖和擊掌紀錄。自行試穿的袖口檔要以 `kanpai-sweep-barrel.json` 為名放在 `--checks` 的目錄內。
+交全曲時，加上 `--strict`。核對自己重建的十四份檢查表時，加上 `--checks "$out"`。省略 `--checks` 會讀取本目錄隨版本保存的骨架、鞋底、試衣、襯衫、手指捏合、右手腕、捲袖、碰杯袖口、喝酒時的右袖、看錶時的右袖、棉衫左袖、手肘裡布、工作時的右袖和擊掌紀錄。自行試穿的袖口檔要以 `kanpai-sweep-barrel.json` 為名放在 `--checks` 的目錄內。
 
 **確認短片和全曲用同一份畫面。** 同一批畫面燒字後再編碼一次，即使用相同設定，解碼結果也可能不同。先照上節輸出九秒短片。製作全曲時，在 `sweep_edit.py` 的 `--movie` 後面加上 `--match-jump "$out/review/kanpai-sweep-jump.mp4"`。程式逐批檢查來源和雜湊，複製審過的視訊，再驗兩排字幕。這一步只沿用短片的影像，聲音仍來自完整原曲。
 

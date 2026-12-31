@@ -42,6 +42,7 @@ class Screen(unittest.TestCase):
         self.assertEqual(ticks("11"), [30, 59, 105, 96])
         self.assertEqual(ticks("12"), [89])
         self.assertEqual(ticks("13"), [86])
+        self.assertEqual(ticks("24"), [93])
         self.assertEqual(ticks("28b"), [69])
         self.assertEqual(ticks("17")[0], 56)
         self.assertEqual(len(desk.readings([scenes["21"]], True)), 1)

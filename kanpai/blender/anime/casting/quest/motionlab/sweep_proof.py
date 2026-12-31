@@ -69,6 +69,10 @@ FRAMES = {
         (86, 436, 424, 45, "杯子送到嘴邊", "白袖口內側的空隙縮小。比較手背上方的暗色三角形"),
         (117, 445, 543, 64, "喝完放下杯子", "手腕角度改變時，白色袖口與深色外套要跟著手一起轉"),
     ],
+    "24": [
+        (49, 693, 296, 48, "棉衫抬手", "手碰到頭髮時，留意白色袖管和內圈之間的空隙"),
+        (93, 932, 508, 47, "左手轉向鏡子", "同一角度比較手腕內側和棉衫下緣的距離"),
+    ],
     "28a": [
         (
             17,
@@ -195,7 +199,7 @@ def make(prints, dest, shot, *, clean_base=None):
         for index, (frame, x, y, size, title, hint) in enumerate(FRAMES[shot]):
             row = (shot, frame, frame, x, y, size, f"{title}　·　第 {frame} 格", hint)
             fitting = (
-                shot == "17"
+                shot in ("17", "24")
                 or (shot == "11" and frame in (30, 31, 96))
                 or (shot == "12" and title in ("後輩的左肩", "舉高後的右袖口"))
                 or (shot == "28a" and frame == 17)

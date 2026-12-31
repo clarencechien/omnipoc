@@ -22,7 +22,7 @@ from cut_motion import (
 )
 from burn_lyrics import WORDS, require_fonts, typeset
 from izakaya_edit import check_text, conform_shots
-from sweep_render import confirm
+from sweep_render import confirm, compression
 
 BASE = HERE / "kanpai-lift-mv.mp4"
 SOURCE = "f8e389376626877b49f0048235cdb902a5d9938c104447455a2bacbbfc520230"
@@ -289,7 +289,7 @@ def caption_layout(shot):
     return (956, 704) if shot == "22" else (640, 60)
 
 
-def chapter(folder, out, shot, *, reference=None):
+def chapter(folder, out, shot, *, reference=None, crf=None):
     dest = out / (shot + ".mp4")
     with tempfile.TemporaryDirectory(prefix="sweep-cut-") as tmp:
         wd = Path(tmp)
@@ -309,9 +309,11 @@ def chapter(folder, out, shot, *, reference=None):
         (wd / "lyrics.ass").write_text(content, encoding="utf-8")
         picture = wd / "title.mp4"
         matched = None
+        encoded_crf = None
         if reference:
             matched = match_review(shot, reference, parts, picture)
         elif windows or clean.suffix == ".y4m":
+            encoded_crf = compression(crf) if crf is not None else (15.5 if shot == "21" else 16.8)
             run(
                 [
                     "-i",
@@ -330,7 +332,7 @@ def chapter(folder, out, shot, *, reference=None):
                     "-threads",
                     "3",
                     "-crf",
-                    "15.5" if shot == "21" else "16.8",
+                    str(encoded_crf),
                     "-pix_fmt",
                     "yuv420p",
                     "-g",
@@ -371,6 +373,7 @@ def chapter(folder, out, shot, *, reference=None):
         seconds=round(sum(r["seconds"] for r in rows), 1),
         sources=parts,
         matched_excerpt=matched,
+        chapter_crf=encoded_crf,
         tables=tables,
         lap=lap,
         sleeves=lens_summary(rows),
@@ -387,7 +390,7 @@ def chapter(folder, out, shot, *, reference=None):
     return dest
 
 
-def publish(work, out, shots, *, movie=False, reel=None, jump=None, matches=()):
+def publish(work, out, shots, *, movie=False, reel=None, jump=None, matches=(), crf=None):
     references = review_paths(shots, jump, matches)
     if digest(BASE) != SOURCE:
         raise ValueError("Wrong master")
@@ -404,7 +407,9 @@ def publish(work, out, shots, *, movie=False, reel=None, jump=None, matches=()):
         titles = {}
         for shot in sorted(shots, key=lambda k: BOUNDS[k]):
             print("VERIFY", shot, flush=True)
-            title = titles[shot] = chapter(work, temp, shot, reference=references.get(shot))
+            title = titles[shot] = chapter(
+                work, temp, shot, reference=references.get(shot), crf=crf
+            )
             info[shot] = json.loads(title.with_suffix(".json").read_bytes())
         if movie:
             name = "kanpai-sweep-mv.mp4"
@@ -444,6 +449,11 @@ if __name__ == "__main__":
     p.add_argument("folder", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("shots", nargs="+")
+    p.add_argument(
+        "--crf",
+        type=compression,
+        help="x264 quality for new encodes only. Matched excerpts are copied.",
+    )
     p.add_argument("--movie", action="store_true")
     p.add_argument("--reel")
     p.add_argument(
@@ -466,4 +476,5 @@ if __name__ == "__main__":
         reel=args.reel,
         jump=args.match_jump,
         matches=args.match,
+        crf=args.crf,
     )

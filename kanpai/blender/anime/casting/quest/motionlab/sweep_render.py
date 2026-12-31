@@ -17,6 +17,18 @@ STOCK_BOARD = "f5eedf"
 WALL_BOARD = "98b7ca"
 
 
+def compression(value):
+    """Check user-specified x264 quantization before starting a long shoot."""
+    factor = float(value)
+    if not 0 < factor <= 51:
+        raise ValueError("Choose a finite x264 CRF above 0 and at most 51")
+    return factor
+
+
+def print_crf(shot, override=None):
+    return compression(override) if override is not None else (14 if shot == "21" else 16.4)
+
+
 def board_finish(shot, ivory=False):
     if shot == "20":
         return STOCK_BOARD if ivory else WALL_BOARD
@@ -77,6 +89,9 @@ def resumed(info, args):
         if row["threshold"] != args.threshold:
             raise ValueError("Adaptive threshold changed")
         cfg = row.get("config")
+        previous = (cfg or {}).get("print_crf")
+        if print_crf(args.shot, previous) != print_crf(args.shot, getattr(args, "crf", None)):
+            raise ValueError("Print CRF changed")
         if cfg is None:
             if (
                 args.shot != "21"
@@ -130,7 +145,7 @@ def save(folder, tmp, shot, lo, hi, spp, rows):
         "-preset",
         "medium",
         "-crf",
-        "14" if shot == "21" else "16.4",
+        str(print_crf(shot, rows[0]["config"].get("print_crf"))),
         "-g",
         "48",
         "-level:v",
@@ -298,6 +313,8 @@ def run(args):
         subdivision=args.subdivision,
         first_fitting=args.first_fitting,
     )
+    if args.crf is not None:
+        config["print_crf"] = print_crf(shot, args.crf)
     if tint is not None:
         config["board"] = tint
     if shot in ("17", "12", "28b"):
@@ -391,6 +408,9 @@ if __name__ == "__main__":
     a.add_argument("--first", type=int, default=1)
     a.add_argument("--last", type=int)
     a.add_argument("--size", type=int, default=30)
+    a.add_argument(
+        "--crf", type=compression, help="x264 quality for clean batches, default 16.4 (14 in 21)"
+    )
     a.add_argument("--samples", type=int, default=9)
     a.add_argument("--minimum", type=int, default=4)
     a.add_argument("--compact", action="store_true")

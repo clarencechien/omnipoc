@@ -417,6 +417,34 @@ class Frames(unittest.TestCase):
         self.assertEqual(len(table.PUB), 12)
         self.assertFalse(table.PUB & table.BARS.keys())
 
+    def test_x264_defaults_resume_and_reject_non_finite_rates(self):
+        self.assertEqual(render.print_crf("21"), 14)
+        self.assertEqual(render.print_crf("16"), 16.4)
+        self.assertEqual(render.print_crf("21", "19.75"), 19.75)
+        for bad in ("nan", "inf", "-1", "0", 52):
+            with self.assertRaises(ValueError):
+                render.compression(bad)
+        args = SimpleNamespace(
+            shot="06",
+            samples=3,
+            threshold=0.18,
+            minimum=2,
+            first_fitting=False,
+            subdivision=None,
+            bounces=3,
+            crf=None,
+        )
+        config = dict(minimum=2, first_fitting=False, subdivision=None, limit=3)
+        info = dict(frames=[dict(threshold=0.18, config=config)])
+        render.resumed(info, args)
+        args.crf = 16.4
+        render.resumed(info, args)
+        args.crf = 18.5
+        with self.assertRaisesRegex(ValueError, "CRF"):
+            render.resumed(info, args)
+        config["print_crf"] = 18.5
+        render.resumed(info, args)
+
     def test_changed_settings_cannot_resume(self):
         args = SimpleNamespace(
             shot="21",

@@ -11,6 +11,7 @@ import shutil
 import tempfile
 from cut_motion import BOUNDS, LENGTH, FPS, COLOUR, digest, note, run, video_check, frame_hashes
 from sweep_edit import BASE, SOURCE
+from sweep_render import compression
 
 # Shot, in and out inclusive, crop centre, unit (6:5), title, where to look.
 CAST = [
@@ -119,7 +120,7 @@ def crop(x, y, size):
     return [w, h, l, t]
 
 
-def card(wd, reference, new, row, offset, dest, *, still=False, fitting=False):
+def card(wd, reference, new, row, offset, dest, *, still=False, fitting=False, crf=17):
     k, start, last, x, y, size, title, hint = row
     if not 1 <= start <= last <= LENGTH[k]:
         raise ValueError(row)
@@ -187,7 +188,7 @@ def card(wd, reference, new, row, offset, dest, *, still=False, fitting=False):
             "-threads",
             "3",
             "-crf",
-            "17",
+            str(compression(crf)),
             "-preset",
             "fast",
             "-pix_fmt",
@@ -259,7 +260,7 @@ def clean_reference(path, shots):
     return path
 
 
-def publish(new, output, *, jump_only=False, prints=None, clean_base=None):
+def publish(new, output, *, jump_only=False, prints=None, clean_base=None, crf=17):
     meta = json.loads(new.with_suffix(".json").read_bytes())
     if digest(new) != meta["sha256"] or digest(BASE) != SOURCE:
         raise ValueError("Recheck sources")
@@ -298,7 +299,7 @@ def publish(new, output, *, jump_only=False, prints=None, clean_base=None):
                 left, right = BASE, new
                 start = offset
             path = wd / f"part-{i:02d}.mp4"
-            cards.append(card(wd, left, right, row, start, path))
+            cards.append(card(wd, left, right, row, start, path, crf=crf))
             parts.append(f'file {path.name}\nduration {cards[-1]["count"]/FPS:.4f}\n')
             if jump_only:
                 card(wd, left, right, row, start, wd / f"cast-{CAST.index(row)}.jpg", still=True)
@@ -333,6 +334,7 @@ def publish(new, output, *, jump_only=False, prints=None, clean_base=None):
             dimensions=[1280, 720],
             fps=FPS,
             audio=False,
+            crf=crf,
             cards=cards,
             sources=[SOURCE, meta["sha256"]],
             jump_before_lyrics=[digest(p) for p in jump] if jump else None,
@@ -374,6 +376,9 @@ if __name__ == "__main__":
     a.add_argument("video", type=Path)
     a.add_argument("out", type=Path)
     a.add_argument("--jump-only", action="store_true")
+    a.add_argument(
+        "--crf", type=compression, default=17, help="x264 quality of the side-by-side reel"
+    )
     a.add_argument("--prints", type=Path, help="Native renders for the pre-lyric jump comparison")
     a.add_argument("--clean-base", type=Path, help="Use pre-lyric images for every chapter")
     args = a.parse_args()
@@ -381,6 +386,7 @@ if __name__ == "__main__":
         args.video.resolve(),
         args.out.resolve(),
         jump_only=args.jump_only,
+        crf=args.crf,
         prints=args.prints,
         clean_base=args.clean_base.resolve() if args.clean_base else None,
     )

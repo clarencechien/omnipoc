@@ -651,6 +651,40 @@ class WardrobeLedger(unittest.TestCase):
             results=results,
         )
 
+    def test_inset_follows_the_sewn_sleeve_on_either_side(self):
+        from sweep_inset import sleeve_names
+
+        for name in ("Indigo sleeve", "Set sleeve", "Bunched sleeve", "Lantern"):
+            left, right = [SimpleNamespace(name=name + tag, sleeve=True) for tag in (".L", ".R")]
+            front = SimpleNamespace(name="Jinbei.R", sleeve=False)
+            self.assertEqual(
+                sleeve_names([right, front, left]), {".L": left.name, ".R": right.name}
+            )
+            with self.assertRaisesRegex(ValueError, "Incomplete"):
+                sleeve_names([front, left])
+            with self.assertRaisesRegex(ValueError, "Ambiguous"):
+                sleeve_names([left, right, right])
+
+    def test_armhole_and_post_subdivision_repairs_do_not_shadow_each_other(self):
+        from sweep_inset import ALLOWANCE
+        from sweep_sleeve import FINISHED_FIT, LINING_CLEARANCE, ease_inset
+
+        self.assertFalse(set(FINISHED_FIT).intersection(ALLOWANCE))
+        for (k, who), repairs in FINISHED_FIT.items():
+            a = SimpleNamespace(who=who, take=SimpleNamespace(shot=k))
+            fitted = ease_inset(a)
+            self.assertEqual(fitted, repairs)
+            self.assertIsNot(fitted, repairs)
+            for side, (clearance, width) in repairs.items():
+                self.assertIn(side, (".L", ".R"))
+                self.assertTrue(0 < clearance < width)
+        for (k, who, tag), gap in LINING_CLEARANCE.items():
+            if (k, who) in FINISHED_FIT:
+                self.assertIn(tag, FINISHED_FIT[k, who])
+            else:
+                self.assertGreater(ALLOWANCE[k, who][int(tag == ".L")], 0)
+            self.assertGreater(gap, 0)
+
     def test_section_failures_and_angled_views_are_preserved(self):
         from sweep_fittings import publish
         from sweep_sections import compare, RAYS
@@ -695,6 +729,16 @@ class WardrobeLedger(unittest.TestCase):
 
 
 class SeatedCoat(unittest.TestCase):
+    def test_parked_forearm_follows_the_clap_in_either_cake_take(self):
+        from sweep_sleeve import rest_pressure
+
+        for shot, end, fall in (("10", 23, 14), ("26", 182, 10)):
+            t = SimpleNamespace(shot=shot, who="Senior", F=LENGTH[shot])
+            load = rest_pressure(t)
+            self.assertTrue(np.all(load[:end] == 1.0))
+            self.assertTrue(np.all(np.diff(load[end - 1 : end + fall]) < 0.0))
+            self.assertTrue(np.all(load[end + fall - 1 :] == 0.0))
+
     def test_desktop_lap_requires_coverage_without_the_pub_fold(self):
         from sweep_lap import active
         from sweep_edit import lap_summary

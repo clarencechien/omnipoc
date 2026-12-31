@@ -15,15 +15,19 @@ SEATED_REST = ("09", "12", "13", "28b", "28c")
 ALLOWANCE = {
     **{(shot, "Senior"): (0.088, 0.0) for shot in SEATED_REST},
     **{(shot, "Junior"): (0.0, 0.048) for shot in SEATED_REST if shot != "09"},
+    ("05", "Host"): (0.058, 0.0),
     ("10", "Junior"): (0.023, 0.023),
     ("09", "Junior"): (0.023, 0.023),
+    ("27", "Lead"): (0.024, 0.024),
     ("27", "Junior"): (0.023, 0.023),
+    ("26", "Lead"): (0.024, 0.024),
     ("26", "Junior"): (0.021, 0.021),
     ("29a", "Junior"): (0.039, 0.022),
+    ("15", "Senior"): (0.052, 0.052),
     ("19", "Senior"): (0.052, 0.052),
     ("10", "Senior"): (0.062, 0.054),
     ("26", "Senior"): (0.048, 0.043),
-    ("27", "Senior"): (0.045, 0.043),
+    ("27", "Senior"): (0.052, 0.043),
     ("11", "Junior"): (0.0, 0.068),
     ("28a", "Junior"): (0.0, 0.068),
     ("11", "Senior"): (0.088, 0.0),
@@ -49,10 +53,29 @@ def shirt(base, head, sign, span):
     )
 
 
+def sleeve_names(parts):
+    result = {}
+    for panel in parts:
+        if not panel.sleeve:
+            continue
+        tag = panel.name[-2:]
+        if tag not in (".L", ".R") or tag in result:
+            raise ValueError(("Ambiguous sleeve", panel.name))
+        result[tag] = panel.name
+    if len(result) != 2:
+        raise ValueError(("Incomplete sleeves", result))
+    return result
+
+
 def fit(a):
     values = ALLOWANCE.get((a.take.shot, a.who))
     if values is None:
         return {}
+    from blocks import panels
+
+    # The innkeeper's sleeve is cut from his jinbei, not a suit block.
+    # Propagate the inset to the sleeve that is actually sewn to this side.
+    sleeves = sleeve_names(panels(a))
     span = a.block.shoulder[0] * a.block.unit
     senior = a.who == "Senior"
     extent = (0.147, 0.106, 0.093) if senior else (0.115, 0.072, 0.058)
@@ -61,7 +84,12 @@ def fit(a):
         extent, width = (0.113, 0.079, 0.070), 0.020
     limits = {}
     angle = 1.16
-    if senior and (a.take.shot == "19" or a.take.shot in SEATED_REST):
+    if (a.take.shot, a.who) == ("05", "Host"):
+        # Let the inside fold of the wide indigo sleeve sit behind the
+        # raised arm, leaving the grip and the cuff free to rotate.
+        angle, extent, width = 0.38, (0.115, 0.114, 0.093), 0.072
+        limits[".L"] = (0.006, 0.027)
+    elif senior and (a.take.shot in ("15", "19") or a.take.shot in SEATED_REST):
         # Typing brings both elbows forward. At the pub only his right
         # arm turns under the armhole and we keep the original left drape.
         angle, extent, width = 0.55, (0.147, 0.114, 0.093), 0.074
@@ -87,9 +115,7 @@ def fit(a):
                 continue
             label = ob.name.removeprefix("Lining | ")
             under = label.startswith("Shirt front")
-            if not (
-                under or label.startswith((name, "Set sleeve" + tag, "Sleeve insertion" + tag))
-            ):
+            if not (under or label.startswith((name, sleeves[tag], "Sleeve insertion" + tag))):
                 continue
             base = np.empty((len(ob.data.vertices), 3), "f")
             ob.data.vertices.foreach_get("co", base.ravel())

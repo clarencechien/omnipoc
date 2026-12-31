@@ -24,11 +24,12 @@ YOKE = {
     ("20", "Junior"): (0.0, 0.22, 0.42, 0.28),
     ("26", "Lead"): (0.0, 0.34, 0.72, 0.47),
     ("26", "Junior"): (0.465, 0.45, 0.72, 0.47),
-    ("26", "Senior"): (0.16, 0.16, 0.72, 0.47),
+    ("26", "Senior"): (0.16, 0.10, 0.72, 0.47),
+    ("27", "Bob"): (0.0, 0.09, 0.64, 0.56),
     ("27", "Lead"): (0.105, 0.39, 0.72, 0.47),
-    ("27", "Junior"): (0.571, 0.59, 0.64, 0.56),
+    ("27", "Junior"): (0.555, 0.59, 0.64, 0.56),
     ("28a", "Junior"): (0.12, 0.0, 0.42, 0.28),
-    ("29a", "Junior"): (0.535, 0.634, 0.64, 0.56),
+    ("29a", "Junior"): (0.535, 0.542, 0.64, 0.56),
 }
 
 
@@ -417,7 +418,7 @@ def arm_pressure(active, chest_axis):
     return active * (1.0 - across), active * across
 
 
-def forearm_pad(base, elbow, wrist):
+def forearm_pad(base, elbow, wrist, approach=0.142, depth=0.012):
     """Flatten the diagonal pad pressed against the left sleeve in the low pose.
 
     Restrict load to the proximal forearm, perpendicular to its long axis.
@@ -431,15 +432,24 @@ def forearm_pad(base, elbow, wrist):
     direction = unit(direction - unit(axis) * np.dot(unit(axis), direction))
     patch = (
         smooth((radial @ direction - 0.004) / 0.034)
-        * smooth((fraction - 0.142) / 0.16)
+        * smooth((fraction - approach) / 0.16)
         * smooth((0.55 - fraction) / 0.161)
     )
-    return -0.012 * patch[:, None] * direction
+    return -depth * patch[:, None] * direction
+
+
+def rest_pressure(t):
+    """Release the proximal forearm as the parked elbow leaves the table."""
+    from sweep_motion import APPLAUSE
+
+    start, *_ = APPLAUSE[t.shot, t.who]
+    advance, span = (11, 10.0) if t.shot == "26" else (16, 14.0)
+    return 1.0 - smooth((np.arange(t.F) + 1 - (start - advance)) / span)
 
 
 def low_pose(a):
     """Release pressure before the arms come up for the first clap."""
-    if (a.take.shot, a.who) != ("10", "Senior"):
+    if a.take.shot not in ("10", "26") or a.who != "Senior":
         return
     from performer import keys
 
@@ -447,12 +457,20 @@ def low_pose(a):
     skin = a.surfaces["Arm.L"]
     base = np.empty((len(skin.data.vertices), 3), "f")
     skin.data.vertices.foreach_get("co", base.ravel())
-    delta = forearm_pad(base, t.rest["Forearm.L"][0], t.rest["Wrist.L"][0])
+    # The forearm stays down for the whole wish. Spread the same load
+    # towards the elbow while preserving the anchors at either joint.
+    delta = forearm_pad(
+        base,
+        t.rest["Forearm.L"][0],
+        t.rest["Wrist.L"][0],
+        approach=0.084 if t.shot == "26" else 0.142,
+        depth=0.013 if t.shot == "26" else 0.012,
+    )
     if not skin.data.shape_keys:
         skin.shape_key_add(name="Basis", from_mix=False)
     key = skin.shape_key_add(name="Forearm | low pose", from_mix=False)
     key.data.foreach_set("co", (base + delta).astype("f").ravel())
-    amount = 1.0 - smooth((np.arange(t.F) + 1 - 23) / 14.0)
+    amount = rest_pressure(t)
     keys(skin.data.shape_keys, "value", amount, "Forearm", key)
 
 
@@ -602,8 +620,8 @@ SEAM_CLEARANCE = {
     ("09", "Junior", ".L"): (0.0075, 0.026),
     ("09", "Junior", ".R"): (0.005, 0.023),
     ("26", "Junior", ".L"): (0.005, 0.022),
-    ("27", "Junior", ".L"): (0.005, 0.022),
-    ("29a", "Junior", ".R"): (0.009, 0.028),
+    ("27", "Junior", ".L"): (0.011, 0.030),
+    ("29a", "Junior", ".R"): (0.012, 0.032),
     ("21", "Senior", ".R"): (0.0095, 0.023),
     ("20", "Junior", ".R"): (0.006, 0.024),
     ("20", "Pony", ".R"): (0.0038, 0.018),
@@ -616,22 +634,33 @@ SEAM_CLEARANCE = {
 }
 
 
+# When the seam already has enough ease in the cut, keep the existing
+# armhole. Project these two layers after smoothing and subdivision only.
+FINISHED_FIT = {
+    ("03", "Junior"): {".L": (0.0075, 0.027)},
+    ("03", "Senior"): {".L": (0.006, 0.026)},
+    ("17", "Lead"): {".R": (0.0052, 0.022)},
+    ("18", "Junior"): {".R": (0.006, 0.026), ".L": (0.006, 0.026)},
+    ("19", "Junior"): {".R": (0.006, 0.026)},
+    ("27", "Bob"): {".R": (0.006, 0.027), ".L": (0.004, 0.020)},
+    ("28c", "Lead"): {".L": (0.005, 0.023)},
+    ("29a", "Bob"): {".L": (0.004, 0.020)},
+    ("29a", "Pony"): {".L": (0.004, 0.020)},
+    ("29a", "Host"): {".R": (0.004, 0.020)},
+}
+
+LINING_CLEARANCE = {
+    ("27", "Junior", ".L"): 0.0052,
+    ("27", "Bob", ".R"): 0.0050,
+    ("29a", "Junior", ".R"): 0.0062,
+}
+
+
 def ease_inset(a):
     from sweep_inset import fit
 
-    # The resting arm in the welcome shot has enough ease in the cut.
-    # Its tight inner seam needs clearance after final subdivision only.
-    if (a.take.shot, a.who) == ("03", "Junior"):
-        return {".L": (0.0075, 0.027)}
-    if (a.take.shot, a.who) == ("19", "Junior"):
-        return {".R": (0.006, 0.026)}
-    if (a.take.shot, a.who) == ("18", "Junior"):
-        return {".R": (0.006, 0.026), ".L": (0.006, 0.026)}
-    if (a.take.shot, a.who) == ("17", "Lead"):
-        return {".R": (0.0052, 0.022)}
-    if (a.take.shot, a.who) == ("03", "Senior"):
-        return {".L": (0.006, 0.026)}
-    return fit(a)
+    final = FINISHED_FIT.get((a.take.shot, a.who))
+    return final.copy() if final is not None else fit(a)
 
 
 def relax(a):
@@ -701,7 +730,8 @@ def relax(a):
                 # the sparse lining. Subdivide before projecting it.
                 bent_lining = a.take.shot == "09" and a.who == "Junior" and p.name.endswith(".L")
                 sub.levels = sub.render_levels = 2 if bent_lining else 1
-                padding = 0.0046 if a.who == "Junior" and p.name.endswith(".L") else 0.0038
+                base = 0.0046 if a.who == "Junior" and p.name.endswith(".L") else 0.0038
+                padding = LINING_CLEARANCE.get((a.take.shot, a.who, p.name[-2:]), base)
                 if bent_lining:
                     padding, limits = 0.0055, (0.0074, 0.029)
                 clear_surface(under, arm, padding, 0.032 if padding > 0.004 else 0.029)

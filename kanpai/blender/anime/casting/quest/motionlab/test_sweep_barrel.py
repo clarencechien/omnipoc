@@ -15,6 +15,44 @@ from sweep_edit import ordered_pickups
 
 
 class Tailoring(unittest.TestCase):
+    def test_glass_to_mouth_follows_only_the_drinking_arm(self):
+        self.assertTrue(cut.active("13", "Lead"))
+        for who in ("Junior", "Senior", "Bob", "Pony"):
+            self.assertFalse(cut.active("13", who))
+        self.assertFalse(cut.active("12", "Lead"))
+        with self.assertRaises(ValueError):
+            cut.confirm({"Lead": SimpleNamespace()}, "13")
+        lead = SimpleNamespace(clink_barrel=cut.REVISION, jacket_offset=True)
+        cut.confirm({"Lead": lead}, "13")
+
+    def test_drink_rejects_early_cut_or_wrong_jacket(self):
+        from copy import deepcopy
+        from score import LENGTH
+
+        report = json.loads(Path(cut.__file__).with_name("kanpai-sweep-sip.json").read_text())
+        ticks = list(range(1, LENGTH["13"] + 1))
+        take = dict(barrel_ticks=ticks, settings=[dict(clink_barrel=cut.REVISION)])
+        self.assertIn("第 86 格", cut.require_sip(take, report))
+        for invalid in (ticks[1:], ticks[:85] + ticks[86:], ticks[:-1], ticks + [1]):
+            with self.assertRaises(ValueError):
+                cut.require_sip(dict(take, barrel_ticks=invalid), report)
+        with self.assertRaises(ValueError):
+            cut.require_sip(dict(take, settings=take["settings"] + [{}]), report)
+        for key, bad in (
+            ("checked", 246),
+            ("upper_contact_ticks", [83]),
+            ("jacket_to_shirt_mm", [2, 4, float("nan")]),
+            ("edge_mm", report["stock"]["edge_mm"]),
+        ):
+            invalid = deepcopy(report)
+            invalid["both"][key] = bad
+            with self.assertRaises(ValueError):
+                cut.require_sip(take, invalid)
+        invalid = deepcopy(report)
+        invalid["both"]["at_mouth"]["ticks"] = [87, 87]
+        with self.assertRaises(ValueError):
+            cut.require_sip(take, invalid)
+
     def test_front_deltoid_yields_locally_without_a_foldover(self):
         from sweep_sleeve import loaded_shoulder
 

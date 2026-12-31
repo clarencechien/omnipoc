@@ -357,7 +357,7 @@ def run(args):
 
         sweep_lining.confirm(cast_of(stage), shot)
         config["elbow_backing"] = sweep_lining.REVISION
-    if shot in ("11", "28a"):
+    if shot in ("11", "13", "28a"):
         from sweep_probe import cast_of
         import sweep_barrel
 

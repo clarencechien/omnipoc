@@ -481,7 +481,7 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
         )
         from sweep_wrist import compare as check_wrist
         from sweep_collar import require as require_collars
-        from sweep_barrel import require as require_barrels
+        from sweep_barrel import require as require_barrels, require_sip
         from sweep_lining import require as require_lining
         from sweep_office import require as require_office
 
@@ -494,6 +494,8 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
             require_collars(takes),
             "",
             require_barrels(takes, read(checks / "kanpai-sweep-barrel.json")),
+            "",
+            require_sip(takes["13"], read(checks / "kanpai-sweep-sip.json")),
             "",
             require_lining(takes, read(checks / "kanpai-sweep-lining.json")),
             "",

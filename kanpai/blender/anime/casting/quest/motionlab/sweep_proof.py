@@ -50,6 +50,16 @@ FRAMES = {
             "左圖為本輪初拍。看粉色外袖上露出的深色三角形，注意袖口的細摺",
         ),
     ],
+    "12": [
+        (42, 726, 533, 74, "看手錶", "順著手臂看向錶帶，裡布和袖口要一起退到錶帶後面"),
+        (89, 442, 418, 92, "主角指向上方", "從領口沿著肩線往外看，再看高舉的前臂和袖口"),
+        (108, 473, 449, 59, "抬臂後的肩頭和肘彎", "比較袖山和手肘之間的輪廓與腋下布摺"),
+    ],
+    "13": [
+        (57, 480, 478, 68, "主角舉杯", "看手握住把手時，白色襯衫和外套怎麼包住手腕"),
+        (86, 436, 424, 45, "杯子送到嘴邊", "白袖口內側的空隙縮小。比較手背上方的暗色三角形"),
+        (117, 445, 543, 64, "喝完放下杯子", "手腕角度改變時，白色袖口與深色外套要跟著手一起轉"),
+    ],
     "28a": [
         (
             17,
@@ -165,7 +175,7 @@ def make(prints, dest, shot, *, clean_base=None):
     if digest(BASE) != SOURCE or dest.exists():
         raise ValueError("Check reference and write to a fresh file")
     reference = BASE if clean_base is None else clean_reference(clean_base, [shot])
-    if shot in {"11", "22", "28a"} and clean_base is None:
+    if shot in {"11", "12", "13", "22", "28a"} and clean_base is None:
         raise ValueError("Use --clean-base to keep the lyrics clear of the comparison")
     with tempfile.TemporaryDirectory() as tmp:
         wd = Path(tmp)

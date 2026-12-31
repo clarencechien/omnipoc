@@ -1,7 +1,8 @@
 """Measure the shirt opening, inner jacket return and wrist independently.
 
 Blender -- WORK OUTPUT [--redraft]. The optional redraft reconstructs the
-sector minima in two fittings, without having to render any beauty images.
+sector minima in two fittings. Use --sip for the subsequent drink with
+the same right sleeve as the clink.
 """
 
 import argparse
@@ -246,13 +247,29 @@ def publish(measured, trials):
     )
 
 
+def sip(work):
+    """Keep the clink pattern through the lift, drink, return and turn."""
+    clock = range(1, LENGTH["13"] + 1)
+    result = dict(shot="13", who="Lead", side=".R", pattern=cut.REVISION)
+    for stage in ("stock", "both"):
+        take = measure(work, "13", "Lead", clock, stage)
+        result[stage] = summarize(take, clock)
+        result[stage]["at_mouth"] = summarize(dict(take, readings=[take["readings"][85]]), [86])
+    cut.check_sip(result)
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--redraft", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--redraft", action="store_true")
+    mode.add_argument("--sip", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
-    if args.redraft:
+    if args.sip:
+        result = sip(args.work)
+    elif args.redraft:
         result = reconstruction(args.work)
     else:
         measured = {}

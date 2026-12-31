@@ -17,7 +17,7 @@ REVISION = "barrel and jacket v1"
 
 
 def active(shot, who):
-    return shot in ("11", "28a") and who in SIDES
+    return (shot in ("11", "28a") and who in SIDES) or (shot == "13" and who == "Lead")
 
 
 def sectors(rows):
@@ -213,6 +213,47 @@ def verify_range(row):
         or (np.diff(bounds) < 0).any()
     ):
         raise ValueError("Missing sleeve distances")
+
+
+def check_sip(report):
+    """The hem can look closed with an open, intersecting shirt inside it."""
+    from score import LENGTH
+
+    if (report["shot"], report["who"], report["side"], report["pattern"]) != (
+        "13",
+        "Lead",
+        ".R",
+        REVISION,
+    ):
+        raise ValueError("Wrong drinking sleeve")
+    for part, lo, hi in (("", 1, LENGTH["13"]), ("at_mouth", 86, 86)):
+        rows = [report[s][part] if part else report[s] for s in ("stock", "both")]
+        for r in rows:
+            if r["ticks"] != [lo, hi] or r["checked"] != hi - lo + 1:
+                raise ValueError("Missing drink poses")
+            if r["upper_contact_ticks"] or r["closest_upper_contact_mm"] is not None:
+                raise ValueError("Recheck arm and shirt surfaces")
+            for key in ("edge_mm", "shirt_mm", "jacket_to_shirt_mm", "jacket_to_arm_mm"):
+                verify_range(r[key])
+        for key in ("edge_mm", "shirt_mm", "jacket_to_shirt_mm"):
+            if rows[1][key][2] >= rows[0][key][2]:
+                raise ValueError("Fit the wrist and jacket together")
+
+
+def require_sip(take, report):
+    from score import LENGTH
+
+    if take.get("barrel_ticks") != list(range(1, LENGTH["13"] + 1)) or {
+        r.get("clink_barrel") for r in take["settings"]
+    } != {REVISION}:
+        raise ValueError("A prior wrist is still in the drinking shot")
+    check_sip(report)
+    before, after = (report[key]["at_mouth"]["edge_mm"][2] for key in ("stock", "both"))
+    return (
+        f"第 13 鏡主角從拿杯到轉頭的 {LENGTH['13']} 格沿用碰杯時的右袖。"
+        f"第 86 格白袖口邊緣到手臂的最大取樣間距從 {before:.3f} 降至 {after:.3f} 毫米。"
+        "見[喝酒時的右袖試穿紀錄](kanpai-sweep-sip.json)。"
+    )
 
 
 def require(takes, report=None):

@@ -550,6 +550,24 @@ def cup_pressure(a):
     keys(arm.data.shape_keys, "value", weight, "Deltoid", key)
 
 
+def shoulder_return(base, start, end):
+    """Keep the short inward fold off the upper arm after the second high five.
+
+    The side facing the armhole gives way while the outside keeps its
+    original radial direction. Release the displacement above the elbow.
+    """
+    axis = unit(end - start)
+    rel = base - start
+    h = rel @ axis
+    radial = rel - h[:, None] * axis
+    fade = smooth((0.110 - h) / 0.075) * smooth((h + 0.033) / 0.021)
+    return fade[:, None] * (np.array([0.008, -0.005, -0.016]) - 0.18 * radial)
+
+
+def return_load(phase):
+    return smooth((phase - 0.605) / 0.078)
+
+
 def reach_fold(a):
     """Fit the skin in a pitched cuff without moving the hand or elbow."""
     cuffs = loaded_cuffs(a.take.shot, a.who)
@@ -602,6 +620,8 @@ def reach_side(a, tag, *, till=False, cuff=False):
         delta = deltoid_slide(base, arc, end - start, start, travel, compression)
         amount = smooth((t.u - 0.512) / 0.115)
         fit("forward reach", delta, amount)
+        if a.who == "Pony" and t.shot == "20" and tag == ".L":
+            fit("shoulder return", shoulder_return(base, start, end), return_load(t.u))
 
 
 def turn_seam(base, center, piping):
@@ -735,8 +755,8 @@ FINISHED_FIT = {
     ("17", "Lead"): {".R": (0.0052, 0.022)},
     ("18", "Junior"): {".R": (0.006, 0.026), ".L": (0.006, 0.026)},
     ("19", "Junior"): {".R": (0.006, 0.026)},
-    ("20", "Bob"): {".L": (0.005, 0.024)},
-    ("20", "Pony"): {".L": (0.007, 0.027)},
+    ("20", "Bob"): {".L": (0.0065, 0.024)},
+    ("20", "Pony"): {".L": (0.01175, 0.027)},
     ("21", "Senior"): {".R": (0.0095, 0.023)},
     ("21", "Bob"): {".L": (0.008, 0.031)},
     ("21", "Pony"): {".L": (0.005, 0.024), ".R": (0.004, 0.020)},
@@ -857,6 +877,15 @@ def relax(a):
                     padding, limits = 0.0055, (0.0074, 0.029)
                 clear_surface(under, arm, padding, 0.032 if padding > 0.004 else 0.029)
                 under.modifiers.move(len(under.modifiers) - 2, len(under.modifiers) - 1)
+            if (a.take.shot, a.who, p.name[-2:]) == ("29a", "Pony", ".L"):
+                # A long chord at 33% of the upper arm crosses the lining
+                # on the return from applause. Keep the gathered shape and
+                # give the second contact pass midpoints to project.
+                edge = next(i for i, m in enumerate(ob.modifiers) if m.type == "SOLIDIFY")
+                refine = ob.modifiers.new("Set sleeve | inner clearance", "SUBSURF")
+                refine.subdivision_type = "SIMPLE"
+                refine.levels = refine.render_levels = 1
+                ob.modifiers.move(len(ob.modifiers) - 1, edge)
             clear_surface(ob, arm, *limits)
             after = next((i for i, m in enumerate(ob.modifiers) if m.type == "SUBSURF"), None)
             if after is not None:

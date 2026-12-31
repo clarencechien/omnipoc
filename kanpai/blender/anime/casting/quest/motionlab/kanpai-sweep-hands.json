@@ -43,17 +43,19 @@
           "Arm",
           "Lantern",
           "Smocked cuff",
-          "Cuff return"
+          "Cuff return",
+          "Sleeve lining"
         ],
         "Junior": [
           "Arm",
           "Set sleeve",
           "Sleeve hem",
           "Barrel cuff",
-          "Shirt sleeve lining"
+          "Shirt sleeve lining",
+          "Sleeve lining"
         ]
       },
-      "pairs": 2480,
+      "pairs": 3720,
       "contact_frame_upper_bound_mm": {
         "98": 0.322,
         "99": 0.32,
@@ -68,17 +70,19 @@
           "Arm",
           "Bunched sleeve",
           "Smocked cuff",
-          "Cuff return"
+          "Cuff return",
+          "Sleeve lining"
         ],
         "Senior": [
           "Arm",
           "Set sleeve",
           "Sleeve hem",
           "Barrel cuff",
-          "Shirt sleeve lining"
+          "Shirt sleeve lining",
+          "Sleeve lining"
         ]
       },
-      "pairs": 2480,
+      "pairs": 3720,
       "contact_frame_upper_bound_mm": {
         "105": 0.356,
         "106": 0.356

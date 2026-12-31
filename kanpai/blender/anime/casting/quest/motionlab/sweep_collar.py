@@ -155,7 +155,7 @@ def draw(fn, out, points, triangles, tag):
         raise ValueError(("Invalid projected triangle", rc))
 
 
-def project(fn, parts, graph, view):
+def project(fn, parts, graph, view, *, labels_only=False):
     out = np.zeros((720, 1280, 3), "f")
     for tag, ob in parts:
         if ob.hide_render:
@@ -176,7 +176,7 @@ def project(fn, parts, graph, view):
         points = np.zeros((len(p), 4), "f")
         points[:, :2] = uv * [640, -360] + [640, 360]
         points[:, 2] = 1 / clip[:, 3]
-        if tag != COVER:
+        if not labels_only and tag != COVER:
             attr = np.empty(len(p), "f")
             mesh.attributes[REFERENCE].data.foreach_get("value", attr)
             points[:, 3] = attr

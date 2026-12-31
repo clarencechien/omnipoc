@@ -41,7 +41,14 @@ FRAMES = {
         ),
         (59, 144, 159, 53, "吧檯後的店長", "看雙手、寬袖和吧檯上緣，留意前臂伸出袖口的位置"),
         (93, 321, 393, 91, "馬尾女生收手", "舉杯的手肘往回彎，另一手還撐在桌面。看兩邊肩頭的高度"),
-        (106, 1000, 449, 86, "短髮女生收手", "看粉色上衣的袖口和手肘，另一隻手放在桌上"),
+        (
+            96,
+            1122,
+            503,
+            49,
+            "短髮女生的左手肘",
+            "左圖為本輪初拍。看粉色外袖上露出的深色三角形，注意袖口的細摺",
+        ),
     ],
     "28a": [
         (
@@ -170,7 +177,7 @@ def make(prints, dest, shot, *, clean_base=None):
             row = (shot, frame, frame, x, y, size, f"{title}　·　第 {frame} 格", hint)
             fitting = (
                 shot == "17"
-                or (shot == "11" and frame in (30, 31))
+                or (shot == "11" and frame in (30, 31, 96))
                 or (shot == "28a" and frame == 17)
                 or (shot == "10" and frame in (41, 68, 186))
                 or (shot == "20" and frame in (90, 98, 106))

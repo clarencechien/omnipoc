@@ -101,6 +101,9 @@ def finish(a):
 
         fit_watch(a)
     table.guard(a)
+    import sweep_lining
+
+    sweep_lining.attach(a)
     return a
 
 

@@ -270,6 +270,55 @@ def signoff(rig, feet, fittings, shirts, takes, warnings):
     )
 
 
+def high_fives(checks):
+    """The sleeve lining can be closer to the other hand than a cuff."""
+    people = ("Bob", "Junior", "Lead", "Pony", "Senior")
+    n = LENGTH["20"]
+    report = checks["20"]
+    for who in people:
+        if report[who] != {"frames": n, "intersections": []}:
+            raise ValueError((who, "Check high five fingers"))
+    totals = []
+    gaps = []
+    for first, other, panel, beats in (
+        ("Bob", "Junior", "Lantern", [98, 99, 100]),
+        ("Pony", "Senior", "Bunched sleeve", [105, 106]),
+    ):
+        key = first + "-" + other
+        row = report[key]
+        required = {
+            first: ["Arm", panel, "Smocked cuff", "Cuff return", "Sleeve lining"],
+            other: [
+                "Arm",
+                "Set sleeve",
+                "Sleeve hem",
+                "Barrel cuff",
+                "Shirt sleeve lining",
+                "Sleeve lining",
+            ],
+        }
+        count = n * len(required[first]) * len(required[other])
+        stamps = row["contact_frame_upper_bound_mm"]
+        if (
+            row["frames"] != n
+            or row["pairs"] != count
+            or row["surfaces"] != required
+            or row["intersections"]
+            or set(stamps) != set(map(str, beats))
+            or any(
+                isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 <= v <= 1
+                for v in stamps.values()
+            )
+        ):
+            raise ValueError((key, "Recheck upper arms, sleeves and palm contact"))
+        totals.append(count)
+        gaps.append(max(stamps.values()))
+    return (
+        f"第 20 鏡兩組擊掌共查了 {sum(totals):,} 對手臂與袖子表面，包含長袖裡布。"
+        f"兩組[掌面最短距離的上界](kanpai-sweep-hands.json)在接觸格分別不超過 {gaps[0]:.3f}、{gaps[1]:.3f} 毫米。"
+    )
+
+
 def handoff(pinch, roll):
     """Do not drop either the fingertip test or the moving cloth when cutting."""
     from sweep_roll import CONTACT, PULL_MM
@@ -433,6 +482,7 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
         from sweep_wrist import compare as check_wrist
         from sweep_collar import require as require_collars
         from sweep_barrel import require as require_barrels
+        from sweep_lining import require as require_lining
 
         wrist = read(checks / "kanpai-sweep-wrist.json")
         if wrist != check_wrist(wrist["initial"], wrist["revised"]):
@@ -443,6 +493,10 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
             require_collars(takes),
             "",
             require_barrels(takes, read(checks / "kanpai-sweep-barrel.json")),
+            "",
+            require_lining(takes, read(checks / "kanpai-sweep-lining.json")),
+            "",
+            high_fives(read(checks / "kanpai-sweep-hands.json")),
             "",
             cuffs + "第 07、17 鏡另查[右襯衫袖口的間距](kanpai-sweep-wrist.json)。",
             "",

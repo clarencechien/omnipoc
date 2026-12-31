@@ -1,0 +1,311 @@
+{
+  "revision": "elbow lining v1",
+  "shot": "11",
+  "ticks": [
+    74,
+    116
+  ],
+  "dimensions": [
+    1280,
+    720
+  ],
+  "note": "Affected frames and triangle-pair counts. Both arms tested in all 43 poses. Swatches count garment labels, not illuminated pixels. Cuff openings are not closed.",
+  "shots": {
+    "Bob": {
+      "initial": {
+        "marks": {
+          "96": {
+            "xyxy": [
+              1162,
+              516,
+              1174,
+              525
+            ],
+            "samples": 108,
+            "lining": 108,
+            "shell": 0
+          },
+          "105": {
+            "xyxy": [
+              1170,
+              523,
+              1185,
+              532
+            ],
+            "samples": 135,
+            "lining": 127,
+            "shell": 8
+          }
+        },
+        ".L": {
+          "shell_lining": {
+            "frames": 43,
+            "pairs": 155747
+          },
+          "lining_skin": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "shell_skin": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "skin_self": {
+            "frames": 13,
+            "pairs": 55
+          },
+          "lining_self": {
+            "frames": 43,
+            "pairs": 10452
+          }
+        },
+        ".R": {
+          "shell_lining": {
+            "frames": 43,
+            "pairs": 151872
+          },
+          "lining_skin": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "shell_skin": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "skin_self": {
+            "frames": 17,
+            "pairs": 303
+          },
+          "lining_self": {
+            "frames": 43,
+            "pairs": 12261
+          }
+        }
+      },
+      "fitted": {
+        "marks": {
+          "96": {
+            "xyxy": [
+              1162,
+              516,
+              1174,
+              525
+            ],
+            "samples": 108,
+            "lining": 0,
+            "shell": 108
+          },
+          "105": {
+            "xyxy": [
+              1170,
+              523,
+              1185,
+              532
+            ],
+            "samples": 135,
+            "lining": 0,
+            "shell": 135
+          }
+        },
+        ".L": {
+          "shell_lining": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "lining_skin": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "shell_skin": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "skin_self": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "lining_self": {
+            "frames": 0,
+            "pairs": 0
+          }
+        },
+        ".R": {
+          "shell_lining": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "lining_skin": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "shell_skin": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "skin_self": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "lining_self": {
+            "frames": 0,
+            "pairs": 0
+          }
+        }
+      }
+    },
+    "Pony": {
+      "initial": {
+        "marks": {},
+        ".L": {
+          "shell_lining": {
+            "frames": 43,
+            "pairs": 149356
+          },
+          "lining_skin": {
+            "frames": 8,
+            "pairs": 175
+          },
+          "shell_skin": {
+            "frames": 8,
+            "pairs": 115
+          },
+          "skin_self": {
+            "frames": 11,
+            "pairs": 22
+          },
+          "lining_self": {
+            "frames": 43,
+            "pairs": 12040
+          }
+        },
+        ".R": {
+          "shell_lining": {
+            "frames": 43,
+            "pairs": 202352
+          },
+          "lining_skin": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "shell_skin": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "skin_self": {
+            "frames": 17,
+            "pairs": 78
+          },
+          "lining_self": {
+            "frames": 43,
+            "pairs": 21434
+          }
+        }
+      },
+      "fitted": {
+        "marks": {},
+        ".L": {
+          "shell_lining": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "lining_skin": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "shell_skin": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "skin_self": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "lining_self": {
+            "frames": 0,
+            "pairs": 0
+          }
+        },
+        ".R": {
+          "shell_lining": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "lining_skin": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "shell_skin": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "skin_self": {
+            "frames": 0,
+            "pairs": 0
+          },
+          "lining_self": {
+            "frames": 0,
+            "pairs": 0
+          }
+        }
+      }
+    }
+  },
+  "all_sleeves": {
+    "11": {
+      "Bob": {
+        "tested": 116,
+        "review": []
+      },
+      "Pony": {
+        "tested": 116,
+        "review": []
+      }
+    },
+    "17": {
+      "Pony": {
+        "tested": 117,
+        "review": []
+      }
+    },
+    "19": {
+      "Bob": {
+        "tested": 116,
+        "review": []
+      },
+      "Pony": {
+        "tested": 116,
+        "review": []
+      }
+    },
+    "20": {
+      "Bob": {
+        "tested": 124,
+        "review": []
+      },
+      "Pony": {
+        "tested": 124,
+        "review": []
+      }
+    },
+    "27": {
+      "Bob": {
+        "tested": 290,
+        "review": []
+      },
+      "Pony": {
+        "tested": 290,
+        "review": []
+      }
+    },
+    "29a": {
+      "Bob": {
+        "tested": 174,
+        "review": []
+      },
+      "Pony": {
+        "tested": 174,
+        "review": []
+      }
+    }
+  }
+}

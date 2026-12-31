@@ -123,7 +123,15 @@ class Frames(unittest.TestCase):
             bounces=4,
             ivory_board=False,
         )
-        config = dict(minimum=2, first_fitting=False, subdivision=None, limit=4)
+        import sweep_lining
+
+        config = dict(
+            minimum=2,
+            first_fitting=False,
+            subdivision=None,
+            limit=4,
+            elbow_backing=sweep_lining.REVISION,
+        )
         receipt = dict(frames=[dict(threshold=0.157, config=config)])
         with self.assertRaises(ValueError):
             render.resumed(receipt, args)
@@ -134,6 +142,9 @@ class Frames(unittest.TestCase):
             render.resumed(receipt, args)
         args.ivory_board = False
         render.resumed(receipt, args)
+        config.pop("elbow_backing")
+        with self.assertRaisesRegex(ValueError, "lining"):
+            render.resumed(receipt, args)
 
     def test_partition(self):
         for k, count in LENGTH.items():
@@ -684,6 +695,11 @@ class Release(unittest.TestCase):
                 tables={},
                 hems={},
             )
+            import sweep_lining
+
+            if k in sweep_lining.CUTS:
+                take["lining_ticks"] = list(range(1, n + 1))
+                take["settings"][0]["elbow_backing"] = sweep_lining.REVISION
             if k in ("11", "28a"):
                 import sweep_barrel
 

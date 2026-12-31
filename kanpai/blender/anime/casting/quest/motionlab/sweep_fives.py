@@ -47,6 +47,16 @@ def bind(work, scene, take):
             if m.type == "SUBSURF":
                 m.levels = m.render_levels
         group[name] = (ob, Triangles())
+    # The wrist-facing strip is a separate object from the long lining.
+    # Include both even when the fingers are a long way from the elbow.
+    shell = next(
+        group[name][0] for name in ("Set sleeve", "Lantern", "Bunched sleeve") if name in group
+    )
+    lining = next(ob for ob in a.rig.children if ob.name == "Lining | " + shell.name)
+    for mod in lining.modifiers:
+        if mod.type == "SUBSURF":
+            mod.levels = mod.render_levels
+    group["Sleeve lining"] = (lining, Triangles())
     selected = {v[0] for v in group.values()}
     for ob in a.rig.children:
         if ob.type == "MESH" and ob not in selected:

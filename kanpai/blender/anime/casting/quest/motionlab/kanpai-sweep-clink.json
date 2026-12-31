@@ -9,8 +9,8 @@
   "rays_per_position": 32,
   "actor_frames": 1398,
   "layer_rays": 715776,
-  "paired": 682509,
-  "open_directions": 33267,
+  "paired": 682600,
+  "open_directions": 33176,
   "shots": {
     "11": {
       "Lead": {
@@ -259,13 +259,13 @@
             },
             "lining": {
               "rays": 14848,
-              "paired": 14784,
-              "least_paired": 27,
+              "paired": 14848,
+              "least_paired": 32,
               "skin_missing": 0,
-              "fabric_missing": 64,
+              "fabric_missing": 0,
               "closest_mm_tick_station": [
-                2.935,
-                67,
+                1.988,
+                77,
                 0.35
               ],
               "cloth_before_skin": 0,
@@ -295,8 +295,8 @@
               "skin_missing": 0,
               "fabric_missing": 0,
               "closest_mm_tick_station": [
-                5.059,
-                19,
+                2.573,
+                12,
                 0.25
               ],
               "cloth_before_skin": 0,
@@ -337,9 +337,9 @@
               "skin_missing": 0,
               "fabric_missing": 0,
               "closest_mm_tick_station": [
-                3.065,
-                3,
-                0.35
+                2.032,
+                18,
+                0.25
               ],
               "cloth_before_skin": 0,
               "review": []
@@ -363,13 +363,13 @@
             },
             "lining": {
               "rays": 14848,
-              "paired": 14821,
-              "least_paired": 29,
+              "paired": 14848,
+              "least_paired": 32,
               "skin_missing": 0,
-              "fabric_missing": 27,
+              "fabric_missing": 0,
               "closest_mm_tick_station": [
-                2.994,
-                105,
+                2.009,
+                64,
                 0.35
               ],
               "cloth_before_skin": 0,

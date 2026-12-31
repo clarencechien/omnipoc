@@ -83,6 +83,7 @@ def resumed(info, args):
     """Refuse to append another exposure profile to a partial take."""
     from sweep_lap import MEASURED
     import sweep_collar
+    import sweep_lining
 
     for row in info["frames"]:
         if row.get("shot") in sweep_collar.SHOTS and sweep_collar.forward(
@@ -111,6 +112,12 @@ def resumed(info, args):
         from sweep_roll import require_pull
 
         require_pull(args.shot, [cfg])
+        if (
+            args.shot in sweep_lining.CUTS
+            and (args.shot != "11" or row.get("index", 74) >= 74)
+            and cfg.get("elbow_backing") != sweep_lining.REVISION
+        ):
+            raise ValueError("Cannot resume an earlier sleeve lining")
         if args.shot == "20" and cfg.get("board", STOCK_BOARD) != board_finish(
             "20", args.ivory_board
         ):
@@ -343,6 +350,13 @@ def run(args):
         config["print_crf"] = print_crf(shot, args.crf)
     if tint is not None:
         config["board"] = tint
+    import sweep_lining
+
+    if shot in sweep_lining.CUTS:
+        from sweep_probe import cast_of
+
+        sweep_lining.confirm(cast_of(stage), shot)
+        config["elbow_backing"] = sweep_lining.REVISION
     if shot in ("11", "28a"):
         from sweep_probe import cast_of
         import sweep_barrel

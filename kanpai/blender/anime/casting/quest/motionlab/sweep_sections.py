@@ -255,6 +255,12 @@ def inspect(args):
         bpy.context.scene.frame_set(int(now), subframe=now - int(now))
         graph = bpy.context.evaluated_depsgraph_get()
         row = frame(actor, pair, layers, graph, min(t.F, round(now)))
+        if getattr(actor, "elbow_backing", None):
+            from sweep_lining import surfaces
+
+            row["layers"] = surfaces(pair, layers, graph)
+            if any(any(v) for v in row["layers"].values()):
+                print("LAYERS", args.shot, args.who, i, row["layers"], flush=True)
         if args.shirt:
             row["shirt"] = sweep_shirt.inspect(actor, sides, graph, min(t.F, round(now)))
         row.update(tick=i, source_time=round(now, 6))

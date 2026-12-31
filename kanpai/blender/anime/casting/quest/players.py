@@ -14,6 +14,7 @@ from blocking import Take
 from bones import side
 from handpose import Hand
 from score import LENGTH
+import strand_tasks
 
 deg=np.deg2rad
 
@@ -261,14 +262,13 @@ class Troupe:
         return a
 
     def pose(self,i):
-        requests=[self.prepared.pop((h,i),None) or self.pool.submit(h.prepare,i) for h in self.hair]
+        requests=strand_tasks.prepare_at(self.prepared,self.pool,self.hair,i)
         self.s.frame_set(i)
         self.contacts={}
         for h,r in zip(self.hair,requests):
             self.contacts[h.a.who]=h.pose(i,r.result())
         if self.hair and i<self.s.frame_end:
-            for h in self.hair:
-                self.prepared[h,i+1]=self.pool.submit(h.prepare,i+1)
+            strand_tasks.prefetch(self.prepared,self.pool,self.hair,i+1)
     def close(self):
         self.pool.shutdown(wait=True)
         for h in self.hair:h.dump()

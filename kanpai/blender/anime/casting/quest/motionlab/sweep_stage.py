@@ -151,5 +151,5 @@ def legacy(work, shot, *, names=None):
     ), sleeve.pattern():
         stage = sequence.Company(work, shot, names=names)
     goto = stage.goto
-    stage.goto = lambda i, u: goto(i)
+    stage.goto = lambda i, u: goto(i, prefetch=True)
     return stage

@@ -554,6 +554,15 @@ def reach_side(a, tag, *, till=False, cuff=False):
         fit("forward reach", delta, amount)
 
 
+def turn_seam(base, center, piping):
+    """Taper the last few millimetres of the turned seam, keeping both edges."""
+    x, y, z = (base - center).T
+    weight = np.exp(-((x * x + z * z) / 0.012**2 + (y / 0.039) ** 2))
+    result = base.copy()
+    result[:, 2] -= weight * (0.00210 + 0.00095 * piping)
+    return result
+
+
 def sleeve_head(a):
     """Ease the crown across both sides of the yoke seam.
 
@@ -593,6 +602,12 @@ def sleeve_head(a):
             key = ob.shape_key_add(name="Set in | " + tag, from_mix=False)
             key.data.foreach_set("co", (base + delta).astype("f").ravel())
             keys(ob.data.shape_keys, "value", amount, "Tailoring", key)
+            relief = t.shoulders[tag].cup_relief
+            if relief.max() > 0:
+                seam = turn_seam(base, center, label.startswith("Sleeve insertion"))
+                key = ob.shape_key_add(name="Seam return | " + tag, from_mix=False)
+                key.data.foreach_set("co", seam.astype("f").ravel())
+                key.value = 1.0
 
 
 def carry(a):

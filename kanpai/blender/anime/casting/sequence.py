@@ -11,6 +11,7 @@ from performer import bake, check
 from location import load, on_laptops, before
 from blocking import CAST, BOUNDS, Take
 from wisp import Hair
+import strand_tasks
 from drape import costume
 from studio import shoot
 from lens import expose, lens
@@ -96,6 +97,7 @@ class Company:
         self.actors = actors
         self.cam = lens(s)
         self.worker = None
+        self.prepared = {}
         if self.hair:
             self.worker = ThreadPoolExecutor(max_workers=min(4, len(self.hair)))
         self.notes = []
@@ -107,15 +109,21 @@ class Company:
             self.stage = dress(s, self)
         print("READY", shot, "memory", memory(), "objects", len(s.objects), flush=True)
 
-    def goto(self, j):
+    def goto(self, j, *, prefetch=False):
         s = self.s
         now = before(s, j)
-        futures = [self.worker.submit(h.prepare, now) for h in self.hair]
+        futures = strand_tasks.prepare_at(self.prepared, self.worker, self.hair, now)
         expose(s, self.cam, self.actors, j, now)
         if not self.original:
             self.stage.pose(j, now)
         for h, p in zip(self.hair, futures):
             h.pose(now, p.result())
+        if prefetch and self.hair and j < self.F:
+            # The arrays above are now copied into Blender. As in Troupe.pose,
+            # use only the numerical hair solver off the main thread, at the
+            # fractional sample used by location.before for the next exposure.
+            next_time = 1.0 + j * s.frame_end / self.F
+            strand_tasks.prefetch(self.prepared, self.worker, self.hair, next_time)
         bpy.context.view_layer.update()
         return now
 

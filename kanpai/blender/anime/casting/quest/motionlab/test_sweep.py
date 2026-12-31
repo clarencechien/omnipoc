@@ -1440,6 +1440,68 @@ class SeatedCoat(unittest.TestCase):
         self.assertIsNone(lap_summary([dict(row, shot="16")]))
 
 
+class CameraTests(unittest.TestCase):
+    def test_outline_hits_interpolated_edges_and_keeps_the_highest(self):
+        import sweep_outline as outline
+
+        points = np.array([[0, 4], [6, 10], [6, 20], [0, 30]], dtype=float)
+        contour = outline.top(points, np.array([[0, 1, 2], [0, 2, 3]]), np.array([1, 3, 5]))
+        np.testing.assert_allclose(contour, [5, 7, 9])
+        result = outline.metrics(0.125 * (555 - outline.GRID) + 510)
+        self.assertEqual(result, {"turn_deg": 0.0, "rise_px": 0.0})
+        with self.assertRaisesRegex(ValueError, "covers"):
+            outline.metrics(np.full(outline.GRID.shape, np.inf))
+
+    def test_relief_tracks_the_clavicle_on_the_loaded_side_only(self):
+        h = np.array([-0.060, -0.030, 0.0])
+        for shot in ("11", "28a", "21"):
+            t = SimpleNamespace(shot=shot, who="Lead", props={".R": None})
+            np.testing.assert_allclose(
+                motion.cup_relief(t, ".R", h), [0, 0.5, 1] if shot != "21" else [0, 0, 0]
+            )
+            np.testing.assert_array_equal(motion.cup_relief(t, ".L", h), np.zeros(3))
+
+    def test_seam_taper_does_not_move_the_lower_sleeve(self):
+        from sweep_sleeve import turn_seam
+
+        center = np.array([-0.18, 0.0, 1.39])
+        base = center + np.array([[0.0, 0.0, 0.0], [0.01, 0.01, -0.1]])
+        cloth, piping = [turn_seam(base, center, trim) for trim in (False, True)]
+        np.testing.assert_allclose(cloth[1], base[1])
+        self.assertAlmostEqual(1000 * (base[0, 2] - cloth[0, 2]), 2.10)
+        self.assertAlmostEqual(1000 * (cloth[0, 2] - piping[0, 2]), 0.95)
+
+    def test_hair_jobs_are_drained_when_a_pickup_skips_a_frame(self):
+        import strand_tasks
+
+        events = []
+
+        class Worker:
+            def submit(self, f, time):
+                events.append(("submit", time))
+                return SimpleNamespace(result=lambda: f(time))
+
+        class Style:
+            def prepare(self, time):
+                events.append(("fill", time))
+                return time
+
+        cache = {}
+        worker, hair = Worker(), [Style()]
+        t = 1 + 127 / 116
+        strand_tasks.prefetch(cache, worker, hair, t)
+        with self.assertRaisesRegex(ValueError, "preceding"):
+            strand_tasks.prefetch(cache, worker, hair, t + 1)
+        (ready,) = strand_tasks.prepare_at(cache, worker, hair, t)
+        self.assertEqual(ready.result(), t)
+        self.assertEqual(events, [("submit", t), ("fill", t)])
+        strand_tasks.prefetch(cache, worker, hair, 4)
+        (ready,) = strand_tasks.prepare_at(cache, worker, hair, 13)
+        self.assertEqual(events[-2:], [("fill", 4), ("submit", 13)])
+        self.assertEqual(ready.result(), 13)
+        self.assertEqual(cache, {})
+
+
 class Arms(unittest.TestCase):
     def test_two_link(self):
         sh = np.zeros((5, 3))

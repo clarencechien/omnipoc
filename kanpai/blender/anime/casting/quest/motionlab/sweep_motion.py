@@ -31,6 +31,13 @@ def helper(who, s):
     return "Scapula" + side(s), origin, tip, "Chest"
 
 
+def cup_relief(t, tag, collar_height):
+    """The long reach already includes clavicle elevation in the source."""
+    if t.who == "Lead" and t.shot in ("11", "28a") and tag in t.props:
+        return smooth((collar_height + 0.050) / 0.040)
+    return np.zeros_like(collar_height)
+
+
 def activity(t, s):
     tag = side(s)
     chest = t.R["Chest"]
@@ -48,6 +55,10 @@ def activity(t, s):
     # Avoid double elevation on poses with a raised clavicle already.
     pre = mul(T(chest), t.at("Arm" + tag) - t.at("Clavicle" + tag))
     delta[:, 2] *= 1.0 - 0.29 * smooth((pre[:, 2] + 0.022) / 0.062)
+    # Preserve anticipation and protraction. During the overlap with the
+    # existing shrug, let the shoulder settle under the weight of the mug.
+    relief = cup_relief(t, tag, pre[:, 2])
+    delta[:, 2] -= relief * (delta[:, 2] + 0.0075)
     if hasattr(t, "service"):
         # Most shoulder travel here comes from leaning the torso over
         # the tray. Keep room between the two loaded elbows and the wood.
@@ -55,6 +66,7 @@ def activity(t, s):
     return SimpleNamespace(
         side=s,
         angle=up,
+        cup_relief=relief,
         drive=drive,
         load=load,
         velocity=speed,

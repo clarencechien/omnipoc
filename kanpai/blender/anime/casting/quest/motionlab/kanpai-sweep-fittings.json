@@ -14,8 +14,8 @@
     "sections": 99968,
     "extra_view_frames": 0,
     "layer_rays": 6397952,
-    "paired": 6158169,
-    "open_directions": 239783,
+    "paired": 6158424,
+    "open_directions": 239528,
     "missing_skin": 0,
     "inward_rays": 0
   },
@@ -152,7 +152,7 @@
       "Lead": {
         "frames": 116,
         "keys": 127,
-        "paired": 58909,
+        "paired": 59027,
         "review": {}
       },
       "Junior": {
@@ -464,7 +464,7 @@
       "Lead": {
         "frames": 117,
         "keys": 117,
-        "paired": 59286,
+        "paired": 59423,
         "review": {}
       },
       "Junior": {

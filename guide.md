@@ -167,6 +167,8 @@
 
 [**看第 10 鏡的 8.72 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cake.mp4) · [六個位置的放大對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cake.jpg)。先看第 41 格前輩杯後的衣角，第 68 格後輩的腋下，再看第 115 格主角抬手。對照圖區分了上一版與這一輪的初拍，右邊是重拍後的同一格。
 
+**肩膀會抬兩次。** 主角碰杯時，原動作已經抬高鎖骨。再加通用抬肩控制，袖山的接縫也會一起頂起來。第 11 鏡近景先保留杯子和手腕的位置，減少重複的上提，重算手肘，最後才把袖山和接縫收順。第 30 格肩頭高出靠領口那一側的幅度從 16.46 像素降到 5.00 像素。換機位要重新量，不能沿用這個數字當作所有角色的標準。[近景肩線怎麼量](kanpai/blender/anime/casting/quest/motionlab/sweep.md#肩線從哪裡折起來)
+
 **改了衣襬高度，原本過關的桌沿也要重查。** 第 11 鏡初拍時，前輩彎腰去碰杯，程式先把衣服推離桌沿，再把前襟托到大腿上方。第二步把原先低於桌板的腰帶環抬進了桌板。切開第 62 格的實際網格才看清楚。現在先算托高後的位置，再把腰帶、縫線和扣環一起約束在襯衫與外套之間。兩個檢查要用同一格、同一份變形後的網格。第 28a 鏡有同樣的前傾，也要從伸手查到鬆手。
 
 [![第 11 鏡前輩的腰帶、襯衫、前襟與桌沿剖面](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-edge.png)](kanpai/blender/anime/casting/quest/motionlab/sweep.md#抬高衣襬後再查桌沿)

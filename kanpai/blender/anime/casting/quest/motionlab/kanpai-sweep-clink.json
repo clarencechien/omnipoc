@@ -9,8 +9,8 @@
   "rays_per_position": 32,
   "actor_frames": 1398,
   "layer_rays": 715776,
-  "paired": 682225,
-  "open_directions": 33551,
+  "paired": 682480,
+  "open_directions": 33296,
   "shots": {
     "11": {
       "Senior": {
@@ -172,13 +172,13 @@
             "exposure": [],
             "outer": {
               "rays": 14848,
-              "paired": 14683,
-              "least_paired": 27,
+              "paired": 14731,
+              "least_paired": 28,
               "skin_missing": 0,
-              "fabric_missing": 165,
+              "fabric_missing": 117,
               "closest_mm_tick_station": [
-                3.048,
-                75,
+                3.971,
+                78,
                 0.25
               ],
               "cloth_before_skin": 0,
@@ -186,12 +186,12 @@
             },
             "lining": {
               "rays": 14848,
-              "paired": 14679,
-              "least_paired": 27,
+              "paired": 14749,
+              "least_paired": 28,
               "skin_missing": 0,
-              "fabric_missing": 169,
+              "fabric_missing": 99,
               "closest_mm_tick_station": [
-                1.286,
+                1.987,
                 79,
                 0.25
               ],
@@ -613,13 +613,13 @@
             "exposure": [],
             "outer": {
               "rays": 14976,
-              "paired": 14845,
-              "least_paired": 27,
+              "paired": 14901,
+              "least_paired": 28,
               "skin_missing": 0,
-              "fabric_missing": 131,
+              "fabric_missing": 75,
               "closest_mm_tick_station": [
-                3.029,
-                71,
+                3.954,
+                74,
                 0.25
               ],
               "cloth_before_skin": 0,
@@ -627,12 +627,12 @@
             },
             "lining": {
               "rays": 14976,
-              "paired": 14822,
-              "least_paired": 27,
+              "paired": 14903,
+              "least_paired": 28,
               "skin_missing": 0,
-              "fabric_missing": 154,
+              "fabric_missing": 73,
               "closest_mm_tick_station": [
-                1.287,
+                1.965,
                 77,
                 0.25
               ],

@@ -26,7 +26,7 @@ from actor import Actor
 from performer import bake, check
 from drape import costume
 from joints import zr, unit
-from sweep_table import surface, classify, crossing_mesh
+from sweep_table import surface, classify, crossing_mesh, may_cross
 
 
 def prepare(t, work, *, dress=True):
@@ -202,6 +202,25 @@ def table_tree(b):
     return BVHTree.FromPolygons(corners, faces)
 
 
+def face_candidates(mesh, points, lower, upper):
+    """Try a conservative polygon test before requesting every loop triangle."""
+    if not len(mesh.polygons):
+        return False
+    corners = mesh.attributes.get(".corner_vert")
+    if (
+        len(points) < 2048
+        or corners is None
+        or corners.domain != "CORNER"
+        or corners.data_type != "INT"
+    ):
+        return True
+    ids = np.empty(len(mesh.loops), np.int32)
+    corners.data.foreach_get("value", ids)
+    starts = np.empty(len(mesh.polygons), np.int32)
+    mesh.polygons.foreach_get("loop_start", starts)
+    return may_cross(points, lower, upper, ids, starts)
+
+
 def clearance(a, graph, b, solid):
     for ob in a.rig.children:
         if ob.type != "MESH" or ob.hide_render:
@@ -220,15 +239,16 @@ def clearance(a, graph, b, solid):
         if np.any(bb.min(0) > upper + 0.018) or np.any(bb.max(0) < lower - 0.018):
             continue
         p = np.empty((len(q.vertices), 3), "f")
-        q.vertices.foreach_get("co", p.ravel())
+        q.attributes["position"].data.foreach_get("vector", p.ravel())
         points = p @ m[:3, :3].T + m[:3, 3]
         gaps = np.maximum(points - upper, lower - points)
-        d = gaps.max(1)
+        d = np.maximum(np.maximum(gaps[:, 0], gaps[:, 1]), gaps[:, 2])
         distance = float(d.min())
         # A long triangle can cross the edge even when its vertices are
         # all outside the prism. Test crossings in addition to point depth.
         faces = 0
-        if np.all(points.min(0) < upper) and np.all(points.max(0) > lower):
+        overlaps = all(v.min() < hi and v.max() > lo for v, lo, hi in zip(points.T, lower, upper))
+        if overlaps and face_candidates(q, points, lower, upper):
             tri = np.empty((len(q.loop_triangles), 3), np.int32)
             q.loop_triangles.foreach_get("vertices", tri.ravel())
             vertices, possible = crossing_mesh(points, tri, lower, upper)

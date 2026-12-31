@@ -173,6 +173,8 @@
 
 [![第 11 鏡前輩的腰帶、襯衫、前襟與桌沿剖面](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-edge.png)](kanpai/blender/anime/casting/quest/motionlab/sweep.md#抬高衣襬後再查桌沿)
 
+**拿一個一定會出錯的姿勢測檢查工具。** 只看「零穿模」會分不清是修好了，還是檢查漏掉了。保留原來的桌子，另外做一塊較大的測試桌板，讓衣角和手肘穿進去。這次用六人的 38 個姿勢交叉檢查，測試桌板確實抓到 32 個姿勢穿模。[怎麼驗證每個相交面](kanpai/blender/anime/casting/quest/motionlab/sweep.md#只查頂點會漏掉桌邊)
+
 **同一格裡可能有兩個人的手。** 送蛋糕的近景裡，端盤子的是店長，桌後抬手的是客人。試衣時發現店長上臂有內摺，便把每一格的近裁切面和上臂三角形放在一起量。最靠近時，上臂還在裁切面後方約 14.6 毫米。這個角度能驗證他放下盤子的動作，肩膀還得另查。補回袖內缺掉的皮膚，讓肩頭跟著胸廓轉，兩邊的甚平袖窿也一起改。重查入鏡的 61 格，488 個上臂截面的皮膚取樣都齊全，[手指和盤底的距離](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-service.json)維持在原來的範圍內。換反打鏡頭前要重做[人體、袖管和餐具的分項檢查](kanpai/blender/anime/casting/quest/motionlab/sweep.md#先確認畫面能證明什麼)。
 
 **從準備動作開始看。** 端蛋糕時前輩很快就拍手，許願時他還要等主角吹蠟燭。用第一鏡的時間讓手臂卸力，第二鏡的左前臂就會太早恢復原形，撐出袖子。現在從每次拍手的起點往前算，分開調整受力範圍和卸力速度。[兩鏡的實測格號](kanpai/blender/anime/casting/quest/motionlab/sweep.md#先檢查拍手前的那隻手)能用來重做檢查。

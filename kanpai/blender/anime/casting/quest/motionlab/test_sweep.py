@@ -1362,6 +1362,52 @@ class SeatedCoat(unittest.TestCase):
         mask = ((tri.max(axis=1) >= lo - 2e-6) & (tri.min(axis=1) <= hi + 2e-6)).all(axis=1)
         np.testing.assert_array_equal(verts[kept], tri[mask])
 
+    def test_table_rejection_handles_different_face_sizes_and_plane_tolerance(self):
+        # Each face can miss a different plane. A single crossing quad among
+        # triangles and pentagons must still send us to the real Blender mesh.
+        p = np.array(
+            [
+                [-2, 0, 0],
+                [-2, 0, 1],
+                [-2, 1, 1],
+                [-2, 1, 0],
+                [0, 2, 0],
+                [1, 2, 0],
+                [1, 2, 1],
+                [0.5, 2, 1.1],
+                [0, 2, 1],
+                [2, 1, 1],
+                [2, 1, 0],
+                [2, 0, 1],
+            ],
+            float,
+        )
+        starts = np.array([0, 4, 9], np.int32)
+        index = np.arange(len(p), dtype=np.int32)
+
+        def check():
+            return table.may_cross(p, np.zeros(3), np.ones(3), index, starts)
+
+        self.assertFalse(check())
+        index[1] = 9
+        self.assertTrue(check())
+        index[1] = 1
+        p[5, 1] = 1.0000001
+        self.assertTrue(check())
+
+    def test_table_polygon_rejection_cannot_drop_a_triangle_for_either_diagonal(self):
+        rng = np.random.default_rng(8178)
+        lo, hi = np.zeros(3), np.ones(3)
+        c = np.arange(4, dtype=np.int32)
+        starts = np.array([0], dtype=np.int32)
+        diagonals = np.array([[0, 1, 2], [0, 2, 3], [0, 1, 3], [1, 2, 3]], np.int32)
+        rejected = 0
+        for points in rng.uniform(-3, 4, (512, 4, 3)):
+            if not table.may_cross(points, lo, hi, c, starts):
+                rejected += 1
+                self.assertFalse(len(table.crossing_mesh(points, diagonals, lo, hi)[1]))
+        self.assertGreater(rejected, 0)
+
     def test_table_and_lap_are_rechecked_after_inserting_pickups(self):
         from sweep_edit import seating_checks
 

@@ -12,17 +12,33 @@ PUB = frozenset("03 09 10 11 12 13 21 26 27 28a 28b 28c".split())
 SIDES = {"Bob": -1, "Pony": -1, "Junior": 1, "Senior": 1, "Lead": 1, "Host": -1}
 
 
+def outside_planes(points, lower, upper):
+    """One bit per separating plane, allowing for the final single-precision BVH."""
+    radius = 2.0e-6
+    code = np.zeros(len(points), dtype=np.uint8)
+    for axis in range(3):
+        code |= (points[:, axis] < lower[axis] - radius).astype(np.uint8) << (2 * axis)
+        code |= (points[:, axis] > upper[axis] + radius).astype(np.uint8) << (2 * axis + 1)
+    return code
+
+
+def may_cross(points, lower, upper, corners, starts):
+    """Reject only if each polygon is wholly beyond one of the six planes.
+
+    A quad need not be planar. Blender can change its diagonal as it bends.
+    Test all corners of each polygon and never reuse an earlier triangulation.
+    """
+    code = outside_planes(points, lower, upper)
+    return bool(np.any(np.bitwise_and.reduceat(code[corners], starts) == 0))
+
+
 def crossing_mesh(points, triangles, lower, upper):
     """Trim only triangles entirely outside a single face of the table.
 
     Vertices can all miss the box while an edge or the interior crosses it.
     The final BVH uses single precision, so keep candidates close to a plane.
     """
-    radius = 2.0e-6
-    code = np.zeros(len(points), dtype=np.uint8)
-    for axis in range(3):
-        code |= (points[:, axis] < lower[axis] - radius).astype(np.uint8) << (2 * axis)
-        code |= (points[:, axis] > upper[axis] + radius).astype(np.uint8) << (2 * axis + 1)
+    code = outside_planes(points, lower, upper)
     a, b, c = triangles.T
     keep = (code[a] & code[b] & code[c]) == 0
     chosen = triangles[keep]

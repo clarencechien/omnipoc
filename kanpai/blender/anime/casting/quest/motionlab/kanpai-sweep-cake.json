@@ -1,0 +1,235 @@
+{
+  "frames": 218,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "fps": 25,
+  "takes": [
+    "10"
+  ],
+  "audio": "source excerpts with fades at the ends of noncontiguous runs",
+  "languages": [
+    "ja",
+    "zh-Hant"
+  ],
+  "retakes": {
+    "10": {
+      "shot": "10",
+      "start": 1204,
+      "count": 218,
+      "windows": [
+        [
+          20,
+          91
+        ],
+        [
+          103,
+          198
+        ]
+      ],
+      "lines": {
+        "cue_frames": 6,
+        "gap_frames": 4,
+        "checked": [
+          "first",
+          "middle",
+          "last",
+          "adjacent pauses"
+        ],
+        "worst_mean_absolute_luma_error_in_pauses": 6.744,
+        "worst_mean_luma_error_over_contrast": {
+          "JP": 0.02229,
+          "TC": 0.02252
+        },
+        "all_frames": 218,
+        "captioned_frames": 166,
+        "max_error_by_line": [
+          0.02372,
+          0.02252
+        ]
+      },
+      "seconds": 11293.9,
+      "sources": [
+        {
+          "lo": 1,
+          "hi": 31,
+          "bytes": 1266315,
+          "sha256": "87800e361cab4a8559cf12fcf27e7fe7e3b64d3dc30d622c9e56b352e0f0d440"
+        },
+        {
+          "lo": 32,
+          "hi": 62,
+          "bytes": 1333525,
+          "sha256": "0cd5d2dd801aa50e8df7da164890b58cd87f3cd3931d3331882b9c33a403b33d"
+        },
+        {
+          "lo": 63,
+          "hi": 93,
+          "bytes": 1506959,
+          "sha256": "491462d13d1dc826139312a52ebcdf9adc6a3453f543e09ec3fdbd831a9c997e"
+        },
+        {
+          "lo": 94,
+          "hi": 124,
+          "bytes": 1467233,
+          "sha256": "8060aaf38b127b6e17683279c3fb86101f0f0f31b25aec463facf5077c5e3503"
+        },
+        {
+          "lo": 125,
+          "hi": 155,
+          "bytes": 1548300,
+          "sha256": "72af8828c991e75cd37943ce7cbcbd64391c396237779afb896eb4487f6b43a6"
+        },
+        {
+          "lo": 156,
+          "hi": 186,
+          "bytes": 1473287,
+          "sha256": "9323b11fae1aba94108fbb03e3b002ae8d17d0c9ddfe64a467c11270ddee2f38"
+        },
+        {
+          "lo": 187,
+          "hi": 218,
+          "bytes": 1528591,
+          "sha256": "1e32409ca0fdf771bd8f6de7ffb376ccece4b3af8770c7887d6811e9c840c51d"
+        },
+        {
+          "pickup": true,
+          "lo": 1,
+          "hi": 29,
+          "bytes": 1185174,
+          "sha256": "b3fe45e921d6343341dce2a561533552d3fc7987aab746a79a686ec7606499d2"
+        },
+        {
+          "pickup": true,
+          "lo": 30,
+          "hi": 58,
+          "bytes": 1245644,
+          "sha256": "6ddca8ba67022f359cf8a7138ce2fe4482c1ad3cb06385e687d375dbae297a75"
+        },
+        {
+          "pickup": true,
+          "lo": 59,
+          "hi": 87,
+          "bytes": 1493457,
+          "sha256": "fca95cd7805244f314c1ac8625ca5beda473bc3cfb1916846899965bcdc763fc"
+        },
+        {
+          "pickup": true,
+          "lo": 88,
+          "hi": 116,
+          "bytes": 1416261,
+          "sha256": "5af70ff24f7be50048b30068ee895cb73e84eff484c067b76e96e5346ddb13b5"
+        },
+        {
+          "pickup": true,
+          "lo": 117,
+          "hi": 145,
+          "bytes": 1391373,
+          "sha256": "e650ddbddff3dfb8e1f0951cecc0f340a941b202759caa5dbb50faac4716b23a"
+        },
+        {
+          "pickup": true,
+          "lo": 146,
+          "hi": 174,
+          "bytes": 1392314,
+          "sha256": "fb293a3ec2ee714a1a4c68882a9c1ea516590bebe2078d4aa2f2b6f9bd5c6a55"
+        },
+        {
+          "pickup": true,
+          "lo": 175,
+          "hi": 203,
+          "bytes": 1395444,
+          "sha256": "990b0a3233e77b3ab6bb1d20d2f6eea4783eb90d51cdfd901c3c5f1c0b2567f7"
+        },
+        {
+          "pickup": true,
+          "lo": 204,
+          "hi": 218,
+          "bytes": 866053,
+          "sha256": "2bf02834dad903c41e8656d0e359387b105e6faa92a042da81534a8510ab591e"
+        }
+      ],
+      "matched_excerpt": null,
+      "tables": {
+        "Lead": {
+          "checked": 218,
+          "touch": []
+        },
+        "Junior": {
+          "checked": 218,
+          "touch": [],
+          "mm": 6.8445,
+          "nearest": "Coat forepart.R | Junior",
+          "frame": 106
+        },
+        "Senior": {
+          "checked": 218,
+          "touch": [],
+          "mm": 5.1941,
+          "nearest": "Set sleeve.L | Senior",
+          "frame": 41
+        },
+        "Host": {
+          "checked": 61,
+          "touch": [],
+          "mm": 6.0818,
+          "nearest": "Kitchen cuff.R | Host",
+          "frame": 46
+        }
+      },
+      "lap": {
+        "actor": "Senior",
+        "checked": 218,
+        "panel_pairs": 1308,
+        "touch": []
+      },
+      "sleeves": {
+        "Lead": {
+          "checked": 218,
+          "review": []
+        },
+        "Junior": {
+          "checked": 218,
+          "review": []
+        },
+        "Senior": {
+          "checked": 218,
+          "review": []
+        },
+        "Host": {
+          "checked": 61,
+          "review": []
+        }
+      },
+      "hems": {},
+      "device": "cpu",
+      "samples": [
+        4
+      ],
+      "first_fitting_ticks": [],
+      "geometry": [
+        1280,
+        720
+      ],
+      "fps": 25,
+      "settings": [
+        {
+          "bounces": 4,
+          "diffuse": 2,
+          "first_fitting": false,
+          "glossy": 2,
+          "limit": 4,
+          "minimum": 2,
+          "spp": 4,
+          "subdivision": null,
+          "threshold": 0.157
+        }
+      ],
+      "sha256": "bfc96b718e97de2293d4542fc6afeb397d99727dec3236a49531bd49ea3961d3",
+      "bytes": 9514474
+    }
+  },
+  "sha256": "fb359bc4906c628fcadb5990ee085c05adf4f79030eecb6098d23ad12721a3a2",
+  "bytes": 9767147
+}

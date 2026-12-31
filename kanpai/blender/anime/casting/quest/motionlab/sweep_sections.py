@@ -185,6 +185,34 @@ def require_fit(report, frames):
                 raise ValueError((side, name, "inspect sleeve", layer))
 
 
+def upper_arm_margin(vertices, triangles, arc, camera):
+    """Distance behind the near plane of every triangle touching the upper arm.
+
+    Use whole triangles, including those that run across the elbow. A positive
+    result proves the near plane excludes the entire upper arm in this view.
+    """
+    eye, target, _, near = camera
+    axis = np.asarray(target) - eye
+    if np.linalg.norm(axis) < 1.0e-8 or near <= 0:
+        raise ValueError("Invalid serving camera")
+    axis = axis / np.linalg.norm(axis)
+    if (
+        len(vertices) != len(arc)
+        or not np.isfinite(arc).all()
+        or np.min(arc) >= 0.25
+        or np.max(arc) <= 1.0
+    ):
+        raise ValueError("Missing upper arm or forearm")
+    faces = np.asarray(triangles)
+    upper = faces[(arc[faces] <= 1.0).any(axis=1)]
+    if not len(upper):
+        raise ValueError("No upper arm triangles")
+    depths = (vertices[upper] - eye) @ axis
+    if not np.all(np.isfinite(depths)):
+        raise ValueError("Invalid upper arm coordinates")
+    return float(near - depths.max())
+
+
 def source_time(tick, samples, length):
     """Use the shutter time of location.before, including its one-based origin."""
     if min(samples, length) < 1 or not 1 <= tick <= length:

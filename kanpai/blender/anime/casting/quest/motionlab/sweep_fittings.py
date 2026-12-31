@@ -16,7 +16,7 @@ from sweep_clink import check_clock, read
 from sweep_sections import RAYS, STATIONS, require_fit, summary
 
 
-def assess(scan, keys):
+def assess(scan, keys, *, diagnostic=False):
     check_clock(scan, keys)
     shot, who = scan["shot"], scan["actor"]
     # At the end of the tray insert the cook leaves. Tests against him
@@ -33,16 +33,26 @@ def assess(scan, keys):
         for name in ("outer", "lining"):
             layer = arm[name]
             measured = layer["paired"]
-            open_rays = layer["fabric_missing"]
+            missing = layer["skin_missing"]
+            # A direction missing both surfaces is counted once as absent
+            # skin. An open armhole can be measured only from valid skin.
+            open_rays = layer["rays"] - measured - missing
             if (
                 layer["rays"] != sections * RAYS
-                or measured + open_rays != layer["rays"]
+                or not 0 <= open_rays <= layer["fabric_missing"] <= open_rays + missing
                 or layer["least_paired"] < 1
-                or layer["skin_missing"]
+                or (missing and not diagnostic)
                 or layer["closest_mm_tick_station"] is None
             ):
                 raise ValueError((shot, who, side, name, "Incomplete skin or fabric sample"))
-            totals.update(layer_rays=layer["rays"], paired=measured, open_directions=open_rays)
+            if missing:
+                issues[side + " " + name + " missing skin"] = missing
+            totals.update(
+                layer_rays=layer["rays"],
+                paired=measured,
+                open_directions=open_rays,
+                missing_skin=missing,
+            )
             totals["inward_rays"] += layer["cloth_before_skin"]
             if layer["review"]:
                 issues[side + " " + name] = {
@@ -55,7 +65,9 @@ def assess(scan, keys):
     return dict(frames=n, keys=keys, paired=totals["paired"], review=issues), totals
 
 
-def publish(rigs, scans, shots=SHOTS, *, strict=False):
+def publish(rigs, scans, shots=SHOTS, *, strict=False, diagnostic=False):
+    if strict and diagnostic:
+        raise ValueError("Choose strict or diagnostic output")
     if not shots or len(set(shots)) != len(shots) or not set(shots) <= set(SHOTS):
         raise ValueError("Invalid shot list")
     ordered = {shot: {} for shot in shots}
@@ -64,7 +76,7 @@ def publish(rigs, scans, shots=SHOTS, *, strict=False):
         k, who = scan["shot"], scan["actor"]
         if k not in ordered or who not in rigs[k]["actors"] or who in ordered[k]:
             raise ValueError((k, who, "Unexpected or repeated scan"))
-        detail, counts = assess(scan, rigs[k]["actors"][who]["ticks"])
+        detail, counts = assess(scan, rigs[k]["actors"][who]["ticks"], diagnostic=diagnostic)
         ordered[k][who] = detail
         totals.update(counts)
     review = []
@@ -78,6 +90,7 @@ def publish(rigs, scans, shots=SHOTS, *, strict=False):
         raise ValueError(("Review these fittings", review))
     return dict(
         clock="One-based edit ticks, 25 fps. 10 Host enters the test only on 1–61.",
+        mode="diagnostic" if diagnostic else "strict" if strict else "review",
         stations=STATIONS,
         directions=RAYS,
         counts=dict(totals),
@@ -93,9 +106,21 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("scans", type=Path, nargs="+")
     parser.add_argument("--shots", nargs="+", default=SHOTS)
-    parser.add_argument("--strict", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--strict", action="store_true")
+    mode.add_argument(
+        "--diagnostic",
+        action="store_true",
+        help="Include and flag missing skin samples for investigation. Does not certify a fit.",
+    )
     args = parser.parse_args()
-    data = publish(read(args.rig), map(read, args.scans), args.shots, strict=args.strict)
+    data = publish(
+        read(args.rig),
+        map(read, args.scans),
+        args.shots,
+        strict=args.strict,
+        diagnostic=args.diagnostic,
+    )
     with args.output.open("x", encoding="utf-8") as f:
         json.dump(data, f, indent=2, allow_nan=False)
         f.write("\n")

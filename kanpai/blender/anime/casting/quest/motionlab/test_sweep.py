@@ -715,6 +715,41 @@ class WardrobeLedger(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "clock"):
             publish(rig, [x], ["19"])
 
+    def test_diagnostic_reports_missing_skin_separately_from_open_cloth(self):
+        from sweep_fittings import publish
+        from sweep_sections import RAYS, compare
+
+        x = self.scan("16", "Lead")
+        skin = np.full(RAYS, 0.04)
+        cloth = skin + 0.005
+        skin[:3] = np.nan
+        cloth[2:4] = np.nan
+        start = x["results"][0]["arms"][".L"]
+        x["results"][0]["arms"][".L"] = [dict(start[0], outer=compare(skin, cloth))] + start[1:]
+        rig = {"16": {"actors": {"Lead": {"ticks": x["samples"]}}}}
+        for opts in ({}, {"strict": True}):
+            with self.assertRaisesRegex(ValueError, "Incomplete skin"):
+                publish(rig, [x], ["16"], **opts)
+        d = publish(rig, [x], ["16"], diagnostic=True)
+        self.assertEqual(d["review"], [["16", "Lead"]])
+        self.assertEqual(d["counts"]["open_directions"], 1)
+        self.assertEqual(d["counts"]["missing_skin"], 3)
+        self.assertEqual(d["counts"]["paired"], d["counts"]["layer_rays"] - 4)
+
+    def test_tray_near_plane_includes_the_whole_elbow_triangle(self):
+        from sweep_sections import upper_arm_margin
+
+        eye, look = np.zeros(3), np.array([0.0, 0.0, 1.0])
+        camera = (eye, look, 50.0, 1.0)
+        faces = np.array([[0, 1, 2], [2, 3, 4]])
+        arc = np.array([0.1, 0.8, 1.02, 1.3, 1.9])
+        v = np.array([[0.0, 0.0, z] for z in (0.5, 0.7, 0.98, 1.05, 1.4)])
+        self.assertAlmostEqual(upper_arm_margin(v, faces, arc, camera), 0.02)
+        v[2, 2] = 1.04
+        self.assertAlmostEqual(upper_arm_margin(v, faces, arc, camera), -0.04)
+        with self.assertRaisesRegex(ValueError, "Missing upper arm"):
+            upper_arm_margin(v, faces, arc + 1, camera)
+
     def test_tray_insert_ends_at_the_exit(self):
         from sweep_fittings import assess
 

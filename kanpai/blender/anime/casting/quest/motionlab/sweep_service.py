@@ -12,7 +12,8 @@ import bpy
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from sweep_probe import prepare
+from sweep_probe import prepare, arm_grain
+from sweep_sections import upper_arm_margin
 from inspect_service import (
     delivery,
     LAST_SERVICE_FRAME,
@@ -32,6 +33,8 @@ def run(work, dest):
     tips = [f"Finger.{i}.3{s}" for s in (".L", ".R") for i in range(1, 6)]
     digits = {k: point(t.world, t.at(k, 1)) for k in tips}
     actor = prepare(t, work)
+    arm_grain(actor)
+    upper = {tag: [] for tag in ("Arm.L", "Arm.R")}
     t.audit()
     drift = max(length(point(t.world, t.at(k, 1)) - v).max() for k, v in digits.items())
     scene = bpy.context.scene
@@ -70,7 +73,12 @@ def run(work, dest):
             if len(over):
                 minimum = min(minimum, float(over[:, 2].min()) - 0.721)
             if name.startswith("Arm."):
-                margin = min(margin, clip_margin(area, service_lens(i, center)))
+                camera = service_lens(i, center)
+                margin = min(margin, clip_margin(area, camera))
+                arm = obj.evaluated_get(graph).data
+                arc = np.empty(len(arm.vertices), "f")
+                arm.attributes["cut_height"].data.foreach_get("value", arc)
+                upper[name].append(upper_arm_margin(area.vertices, area.tri.polys, arc, camera))
                 hits = area.self_hits()
                 if hits:
                     events.append(dict(frame=i, name=name, self_intersections=hits))
@@ -98,6 +106,14 @@ def run(work, dest):
         sole_height_mm=round(sole * 1e3, 4),
         sole_motion_mm=round(slide * 1e3, 5),
         near_plane_mm=round(float(margin) * 1e3, 3),
+        upper_arm_behind_near_mm={
+            name: dict(
+                checked=len(samples),
+                minimum=round(min(samples) * 1000, 3),
+                at_tick=int(np.argmin(samples)) + 1,
+            )
+            for name, samples in upper.items()
+        },
         board_mm=round(minimum * 1e3, 3),
         digit_shift_mm=round(float(drift) * 1e3, 6),
         plate_gap_upper_bounds_mm=bounds,
@@ -123,6 +139,9 @@ def run(work, dest):
         or drift > 1e-6
         or slide > 1.0e-5
         or margin < 0.006
+        or any(
+            len(samples) != LAST_SERVICE_FRAME or min(samples) <= 0 for samples in upper.values()
+        )
         or len(bounds) != 2
         or max(max(x) for x in bounds.values()) > 1.0
     ):

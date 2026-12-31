@@ -1,0 +1,48 @@
+{
+  "shot": "10",
+  "visible": 61,
+  "carried": 45,
+  "pairs": 15006,
+  "surfaces": [
+    "Arm.L",
+    "Arm.R",
+    "Indigo sleeve.R",
+    "Inside turn-up.R",
+    "Indigo sleeve.L",
+    "Inside turn-up.L"
+  ],
+  "sole_height_mm": 0.6986,
+  "sole_motion_mm": 0.0005,
+  "near_plane_mm": 16.014,
+  "upper_arm_behind_near_mm": {
+    "Arm.L": {
+      "checked": 61,
+      "minimum": 22.92,
+      "at_tick": 1
+    },
+    "Arm.R": {
+      "checked": 61,
+      "minimum": 14.579,
+      "at_tick": 46
+    }
+  },
+  "board_mm": 1.546,
+  "digit_shift_mm": 0.0,
+  "plate_gap_upper_bounds_mm": {
+    "Arm.L": [
+      0.279,
+      0.244,
+      0.251,
+      0.25,
+      0.259
+    ],
+    "Arm.R": [
+      0.279,
+      0.244,
+      0.251,
+      0.251,
+      0.26
+    ]
+  },
+  "intersections": []
+}

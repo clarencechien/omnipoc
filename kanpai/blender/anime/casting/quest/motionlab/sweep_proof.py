@@ -21,6 +21,25 @@ FRAMES = {
         (55, 965, 456, 74, "馬尾女生接著揮手", "留意左手從袖口伸出來的位置，袖根隨肩膀抬起"),
         (87, 173, 321, 77, "後輩的手腕近景", "看左腕和白色襯衫袖口的交界，外圈是西裝袖內側的陰影"),
     ],
+    "11": [
+        (28, 638, 527, 92, "主角舉杯", "順著領口往下看，兩邊肩線與上臂怎麼接起來"),
+        (59, 144, 159, 53, "吧檯後的店長", "看雙手、寬袖和吧檯上緣，留意前臂伸出袖口的位置"),
+        (93, 321, 393, 91, "馬尾女生收手", "舉杯的手肘往回彎，另一手還撐在桌面。看兩邊肩頭的高度"),
+        (106, 1000, 449, 86, "短髮女生收手", "看粉色上衣的袖口和手肘，另一隻手放在桌上"),
+    ],
+    "28a": [
+        (24, 285, 409, 83, "後輩再次碰杯", "沿著淺色外套的左肩看到手腕，注意腋下和領口的距離"),
+        (24, 998, 394, 88, "前輩伸手", "看紫色的右肩、肘彎和前襟，手從杯柄後面伸進來"),
+        (87, 821, 375, 61, "前輩收回手肘", "手往回收時，再看一次紫色外套右邊的腋下和白襯衫"),
+        (
+            113,
+            641,
+            473,
+            133,
+            "回到坐姿",
+            "看前排兩人的背面和後排三個人的袖口，注意手臂怎麼回到桌邊",
+        ),
+    ],
     "17": [
         (46, 615, 390, 101, "剛把識別證收好", "注意右手指尖和左手袖口之間還有一段距離"),
         (56, 592, 386, 90, "指腹抓住袖面", "左袖開始移動時，拇指要先靠到深色外布"),
@@ -107,8 +126,8 @@ def make(prints, dest, shot, *, clean_base=None):
     if digest(BASE) != SOURCE or dest.exists():
         raise ValueError("Check reference and write to a fresh file")
     reference = BASE if clean_base is None else clean_reference(clean_base, [shot])
-    if shot == "22" and clean_base is None:
-        raise ValueError("Use --clean-base to keep the lyrics off the shoes")
+    if shot in {"11", "22", "28a"} and clean_base is None:
+        raise ValueError("Use --clean-base to keep the lyrics clear of the comparison")
     with tempfile.TemporaryDirectory() as tmp:
         wd = Path(tmp)
         clip, parts, rows = interleave(prints, shot, wd)

@@ -212,6 +212,23 @@ class Frames(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "clean-base"):
                 proof.make(None, Path("not-a-published-test-picture.jpg"), "22")
 
+    def test_toast_stills_show_the_return_after_contact(self):
+        import sweep_compare as compare
+        import sweep_proof as proof
+        from unittest.mock import patch
+
+        for shot in ("11", "28a"):
+            rows = proof.FRAMES[shot]
+            self.assertTrue(any(item[0] < 62 for item in rows))
+            self.assertTrue(any(item[0] > 84 for item in rows))
+            for frame, x, y, size, *_ in rows:
+                self.assertTrue(1 <= frame <= compare.LENGTH[shot])
+                w, h, l, t = compare.crop(x, y, size)
+                self.assertTrue(l <= x < l + w and t <= y < t + h)
+            with patch.object(proof, "digest", return_value=proof.SOURCE):
+                with self.assertRaisesRegex(ValueError, "clean-base"):
+                    proof.make(None, Path("not-a-published-test-picture.jpg"), shot)
+
     def test_cake_first_print_clock(self):
         import sweep_compare as compare
         import sweep_proof as proof
@@ -1280,6 +1297,31 @@ class WardrobeLedger(unittest.TestCase):
 
 
 class SeatedCoat(unittest.TestCase):
+    def test_section_interpolates_edges_in_the_same_plane(self):
+        from sweep_edge import section
+
+        vertices = np.array([[1, 0, 2], [-1, 4, 2], [-1, 0, 4], [-1, 2, 2]], float)
+        triangles = np.array([[0, 1, 2], [1, 2, 3]])
+        np.testing.assert_allclose(section(vertices, triangles, 0), [[[2, 2], [0, 3]]])
+        self.assertEqual(section(vertices, triangles, 3).shape, (0, 2, 2))
+        # Only touching one vertex leaves no measurable cross-section.
+        self.assertEqual(section(-vertices, triangles, -1).shape, (0, 2, 2))
+
+    def test_belt_and_hardware_move_together_in_both_clinks(self):
+        for shot in ("11", "28a"):
+            for name in (
+                "Keeper | Senior.004",
+                "Bar tack.040",
+                "Leather belt",
+                "Buckle",
+                "Pin.002",
+            ):
+                self.assertEqual(table.classify(name, "Senior", shot), "waist")
+            self.assertEqual(table.classify("Pin.002", "Junior", shot), "inside")
+            self.assertEqual(table.classify("Pinky", "Senior", shot), None)
+            self.assertEqual(table.classify("Shirt front.L", "Senior", shot), "inside")
+            self.assertEqual(table.classify("Blade", "Senior", shot), "chest")
+
     def test_parked_forearm_follows_the_clap_in_either_cake_take(self):
         from sweep_sleeve import rest_pressure
 
@@ -1319,6 +1361,44 @@ class SeatedCoat(unittest.TestCase):
         tri = points[triangles]
         mask = ((tri.max(axis=1) >= lo - 2e-6) & (tri.min(axis=1) <= hi + 2e-6)).all(axis=1)
         np.testing.assert_array_equal(verts[kept], tri[mask])
+
+    def test_table_and_lap_are_rechecked_after_inserting_pickups(self):
+        from sweep_edit import seating_checks
+
+        senior = dict(lap=[], mm=4.8445, nearest="Coat forepart.L | Senior")
+        row = dict(
+            shot="11",
+            index=51,
+            sleeve_rays={"Senior": [], "Lead": []},
+            clearances={"Senior": senior},
+        )
+        with self.assertRaisesRegex(ValueError, "Missing table check"):
+            seating_checks([row])
+        row["clearances"]["Lead"] = {}
+        tables, lap = seating_checks([row])
+        self.assertEqual(tables["Senior"]["frame"], 51)
+        self.assertEqual(lap["panel_pairs"], 6)
+        # A stitch can cross the lip even when all its vertices are outside.
+        senior["touch"] = [["Saddle stitch.004", "inside", 0.2302, 0, 30]]
+        with self.assertRaisesRegex(ValueError, "Inspect table edge"):
+            seating_checks([row])
+        self.assertEqual(seating_checks([dict(shot="06")]), ({}, None))
+
+    def test_lap_and_table_must_clear_together(self):
+        from sweep_lap import validate
+
+        # A belt loop moved up with the coat, without intersecting the trousers.
+        hit = ["Keeper | Senior.004", "inside", -10.1631, 451, 62]
+        info = dict(frames=[28, 29], intersections=[], edge=[[28, 1.3, []], [29, 0.9, []]])
+        validate(info)
+        with self.assertRaisesRegex(ValueError, "every lap frame"):
+            validate(dict(info, edge=info["edge"][:1]))
+        with self.assertRaisesRegex(ValueError, "Trousers"):
+            validate(dict(info, intersections=[[29, "Pocket flap.L", 2]]))
+        with self.assertRaisesRegex(ValueError, "Table"):
+            validate(dict(info, edge=[info["edge"][0], [29, hit[2], [hit]]]))
+        with self.assertRaisesRegex(ValueError, "Shirt"):
+            validate(dict(info, shirt={"sides": {".R": {"review": [[29, 1]]}}}))
 
     def test_desktop_lap_requires_coverage_without_the_pub_fold(self):
         from sweep_lap import active

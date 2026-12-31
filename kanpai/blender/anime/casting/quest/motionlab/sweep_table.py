@@ -394,22 +394,14 @@ def classify(name, who, shot):
         ):
             return "chest"
         return "arm"
-    if key.split(".")[0] == "Pin":
-        return "inside"
-    if key.startswith(
-        (
-            "Shirt front",
-            "Placket",
-            "Shirt button",
-            "Leather belt",
-            "Saddle stitch",
-            "Bar tack",
-            "Punch",
-            "Belt buckle",
-            "Keeper",
-            "Buckle",
-        )
+    if key.split(".")[0] == "Pin" or key.startswith(
+        ("Leather belt", "Saddle stitch", "Bar tack", "Punch", "Belt buckle", "Keeper", "Buckle")
     ):
+        # The belt and hardware turn between the shirt and coat at full reach.
+        if who == "Senior" and shot in ("11", "28a"):
+            return "waist"
+        return "inside"
+    if key.startswith(("Shirt front", "Placket", "Shirt button")):
         return "inside"
     if key.startswith(
         (
@@ -470,11 +462,17 @@ def classify(name, who, shot):
     return None
 
 
-def group(facing, zone, lining, bench=PUB_TABLE, *, over_lap=False):
+def group(facing, zone, lining, bench=PUB_TABLE, *, over_lap=False, pre_lift=False):
     """Same post-thickness constraint for shell, lining, stitch and trim."""
     import bpy
 
+    if zone == "waist":
+        if pre_lift:
+            zone = "inside"
+        over_lap = True
     name = f"Table | {facing} {zone} {int(lining)} {bench.axis} {bench.top} {bench.high} {int(over_lap)}"
+    if pre_lift and over_lap:
+        name += " before"
     if name in bpy.data.node_groups:
         return bpy.data.node_groups[name]
     g = bpy.data.node_groups.new(name, "GeometryNodeTree")
@@ -576,15 +574,27 @@ def group(facing, zone, lining, bench=PUB_TABLE, *, over_lap=False):
     else:
         # Compression from the back edge decays into both the chest
         # and the lap. Do not project the chest onto the tabletop.
+        # Give the belt loop a softer turn between shell and shirt. A tight
+        # planar projection crushes the leather thickness along the edge.
         depth = (0.018 if zone == "inside" else 0.006) + pad
-        contact = mul(ramp(z, bottom - 0.148, bottom - 0.016), ramp(z, top + 0.202, top + 0.017))
-        dy = mul(mul(facing, contact), positive(sub(depth, distance), 0.016))
+        if zone == "waist":
+            depth = add(0.010, mul(0.005, ramp(distance, -0.103, -0.038)))
+        height = z
         if over_lap:
             # Where the front folds back over the thigh, the table edge
             # alone would project both layers into the trouser surface.
             near = ramp(distance, 0.147, 0.041)
             front = ramp(z, bottom - 0.225, bottom - 0.055)
             dz = mul(mul(near, front), positive(sub(bottom + 0.015 - pad, z), 0.009))
+            # A lifted belt may start below the lip yet finish level with the table.
+            # Resolve the edge against its new height, including the lateral fade.
+            if not pre_lift:  # Only the diagnostic section replays the earlier order.
+                height = add(z, mul(width, dz))
+        contact = mul(
+            ramp(height, bottom - 0.148, bottom - 0.016),
+            ramp(height, top + 0.202, top + 0.017),
+        )
+        dy = mul(mul(facing, contact), positive(sub(depth, distance), 0.016))
     v = node("ShaderNodeCombineXYZ", dy, dz, width)
     if dy != 0.0:
         setval(v.inputs[bench.axis], mul(width, dy))

@@ -152,6 +152,23 @@ def table_summary(rows):
     return proof
 
 
+def seating_checks(rows):
+    """A good sleeve or a clear lap cannot overrule a hit on the table."""
+    from sweep_table import PUB, BARS
+
+    for row in rows:
+        k = row["shot"]
+        if k in PUB or k in BARS:
+            actors = set(row.get("sleeve_rays", {}))
+            if not actors or actors != set(row.get("clearances", {})):
+                raise ValueError((k, row["index"], "Missing table check"))
+    tables = table_summary(rows)
+    for who, record in tables.items():
+        if record["touch"]:
+            raise ValueError((rows[0]["shot"], who, "Inspect table edge", record["touch"][:5]))
+    return tables, lap_summary(rows)
+
+
 def lens_summary(rows, field="sleeve_rays"):
     proof = {}
     for row in rows:
@@ -282,6 +299,7 @@ def chapter(folder, out, shot, *, reference=None):
         from sweep_roll import require_pull
 
         require_pull(shot, [settings(row) for row in rows])
+        tables, lap = seating_checks(rows)
         if len({r["sha256"] for r in rows}) != count:
             raise ValueError("Duplicate render")
         lyrics = lyrics_for_edit([shot], subtitle_rows(WORDS))
@@ -353,8 +371,8 @@ def chapter(folder, out, shot, *, reference=None):
         seconds=round(sum(r["seconds"] for r in rows), 1),
         sources=parts,
         matched_excerpt=matched,
-        tables=table_summary(rows),
-        lap=lap_summary(rows),
+        tables=tables,
+        lap=lap,
         sleeves=lens_summary(rows),
         hems=lens_summary(rows, "hems"),
         device="cpu",

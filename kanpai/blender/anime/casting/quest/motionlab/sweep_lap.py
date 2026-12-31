@@ -91,11 +91,24 @@ def scan(trousers, panels, graph):
     return collisions
 
 
-def inspect(work, shot, ticks=None, *, original=False):
+def validate(info):
+    """Check both sides of the seated coat on the same evaluated frames."""
+    rows = info["edge"]
+    if not rows or [r[0] for r in rows] != info["frames"]:
+        raise ValueError("Check the table on every lap frame")
+    if info["intersections"]:
+        raise ValueError(("Trousers", info["intersections"][:5]))
+    if found := [(i, p) for i, _, p in rows if p]:
+        raise ValueError(("Table", found[:5]))
+    if "shirt" in info and any(side["review"] for side in info["shirt"]["sides"].values()):
+        raise ValueError(("Shirt", info["shirt"]))
+
+
+def inspect(work, shot, ticks=None, *, original=False, shirt=False):
     import bpy
     from unittest.mock import patch
     from contextlib import nullcontext
-    from sweep_probe import takes, prepare
+    from sweep_probe import takes, prepare, surface, table_tree, clearance
     from score import LENGTH
     from sweep_sections import source_time
     import applause, celebrate, finale
@@ -112,16 +125,34 @@ def inspect(work, shot, ticks=None, *, original=False):
         actor = prepare(t, work)
     trousers, panels = pieces(actor)
     scene = bpy.context.scene
-    hits = []
+    bench, _ = surface(t)
+    solid = table_tree(bench)
+    hits, edge, sides = [], [], []
     times = list(ticks or range(1, LENGTH[shot] + 1))
+    if shirt:
+        import sweep_shirt
+
+        if times != list(range(1, LENGTH[shot] + 1)):
+            raise ValueError("The shirt audit needs all edit ticks")
+        landmarks = sweep_shirt.mark(actor)
     for i in times:
         now = source_time(i, t.F, LENGTH[shot])
         scene.frame_set(int(now), subframe=now - int(now))
         graph = bpy.context.evaluated_depsgraph_get()
         hits.extend([[i, name, count] for name, count in scan(trousers, panels, graph)])
-        if i == times[0] or i % 50 == 0:
-            print("LAP", shot, i, len(hits), flush=True)
+        # An upward correction over the lap changes which vertices are near
+        # the edge. Check the full outfit on this same graph, including trims.
+        near = list(clearance(actor, graph, bench, solid))
+        closest = min((mm for _, zone, mm, *_ in near if zone), default=None)
+        edge.append([i, closest, [list(row) for row in near if row[3] or row[4]]])
+        if shirt:
+            notes = sweep_shirt.inspect(actor, landmarks, graph, min(t.F, round(now)))
+            sides.append(dict(tick=i, shirt=notes))
+        if i == times[0] or i % 25 == 0:
+            print("LAP", shot, i, len(hits), sum(bool(e[2]) for e in edge), flush=True)
     return dict(
+        edge=edge,
+        **({"shirt": sweep_shirt.summary(sides, LENGTH[shot])} if shirt else {}),
         shot=shot,
         actor="Senior",
         keys=t.F,
@@ -139,11 +170,14 @@ if __name__ == "__main__":
     parser.add_argument("shot")
     parser.add_argument("--ticks", type=int, nargs="+")
     parser.add_argument("--original", action="store_true")
+    parser.add_argument(
+        "--shirt", action="store_true", help="Also scan the side seams at all ticks"
+    )
     parser.add_argument("--strict", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
-    info = inspect(args.work, args.shot, args.ticks, original=args.original)
+    info = inspect(args.work, args.shot, args.ticks, original=args.original, shirt=args.shirt)
     with args.out.open("x") as f:
         json.dump(info, f, indent=2)
         f.write("\n")
-    if args.strict and info["intersections"]:
-        raise ValueError(info["intersections"][:5])
+    if args.strict:
+        validate(info)

@@ -85,8 +85,8 @@ def turn_edge(ob, grid):
     ob.data.update()
 
 
-def left_yoke(base, chest):
-    """Pull the junior diner's shirt back under the raised left sleeve.
+def left_yoke(base, chest, *, resting=False):
+    """Fit the junior diner's shirt under the left sleeve at rest or reaching.
 
     Work in rest coordinates, before the armature. The front, lining and
     seam share the easing. The untouched strip at the centre holds the
@@ -94,7 +94,10 @@ def left_yoke(base, chest):
     """
     x, y, z = (base - chest).T
     ease = smooth((x - 0.045) / 0.092) * smooth((z - 0.014) / 0.14) * smooth((0.14 - y) / 0.09)
-    return base + ease[:, None] * [-0.039, 0.030, -0.017]
+    # With his elbow at the table the collar stands higher. Pulling the
+    # yoke down as far as the clink exposes the base of the neck.
+    offsets = [-0.029, 0.008, 0.0] if resting else [-0.039, 0.030, -0.017]
+    return base + ease[:, None] * offsets
 
 
 def right_tuck(base, chest, *, clink=False):

@@ -86,10 +86,8 @@ def resumed(info, args):
     import sweep_lining
 
     for row in info["frames"]:
-        if row.get("shot") in sweep_collar.SHOTS and sweep_collar.forward(
-            row["shot"], row["index"]
-        ):
-            if set(row.get("collar", {})) != set(sweep_collar.MEN):
+        if row.get("shot") and sweep_collar.forward(row["shot"], row["index"]):
+            if set(row.get("collar", {})) != set(sweep_collar.subjects(row["shot"])):
                 raise ValueError("Cannot resume a fitting without the collar inspection")
         if row.get("shot") in MEASURED and "lap" not in row.get("clearances", {}).get("Senior", {}):
             raise ValueError("The earlier fitting has no trouser measurements")

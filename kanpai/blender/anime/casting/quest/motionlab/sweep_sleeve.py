@@ -364,11 +364,13 @@ def deltoid_slide(q, height, axis, root, distance, compression=0.10):
 def tuck(a, amount=0.036):
     """Take in the shirt at both armholes, preserving placket and cuffs."""
     from sweep_inset import SEATED_REST
+    from sweep_collar import SIDE
     from sweep_shirt import left_yoke, right_tuck, under_yoke
 
     clink = a.take.shot in ("11", "28a")
     forward = clink or a.take.shot in SEATED_REST
-    junior = clink and a.who == "Junior"
+
+    junior = a.who == "Junior" and (clink or a.take.shot in SIDE)
     if junior:
         under_yoke(a)
     if not junior and (
@@ -396,7 +398,8 @@ def tuck(a, amount=0.036):
             name="Tuck", from_mix=False
         )
         if junior:
-            base = left_yoke(base, t.rest["Chest"][0])
+            chest = t.rest["Chest"][0]
+            base = left_yoke(base, chest) if clink else left_yoke(base, chest, resting=True)
         elif forward:
             base = right_tuck(base, t.rest["Chest"][0], clink=clink)
         else:

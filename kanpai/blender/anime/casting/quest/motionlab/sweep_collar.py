@@ -18,8 +18,18 @@ THROAT, SHIRT, COVER = 1, 2, 3
 END = {"Junior": 0.975, "Senior": 0.80}
 
 
+# The neighbouring diner remains at the edge of the frame while the
+# lead checks his watch, drinks, and turns. The macro is the watch alone.
+SIDE = ("12", "13", "28b", "28c")
+
+
+def subjects(shot):
+    return MEN if shot in SHOTS else ("Junior",) if shot in SIDE else ()
+
+
 def forward(shot, tick):
-    """Shot 11 switches to a reverse angle on the women at frame 74."""
+    if shot in SIDE:
+        return not (shot == "28b" and 28 <= tick <= 53)
     return shot in SHOTS and not (shot == "11" and tick >= 74)
 
 
@@ -121,10 +131,10 @@ def bind_kernel(lib):
 def prepare(work, stage, shot):
     from sweep_probe import cast_of
 
-    if shot not in SHOTS:
+    if not subjects(shot):
         return None
     actors = cast_of(stage)
-    return load(work), {who: mark(actors[who]) for who in MEN}
+    return load(work), {who: mark(actors[who]) for who in subjects(shot)}
 
 
 def draw(fn, out, points, triangles, tag):
@@ -214,10 +224,10 @@ def read(stations, scene, shot, tick):
 
 def summary(rows):
     shot = rows[0]["shot"]
-    if shot not in SHOTS:
+    if not subjects(shot):
         return None
     result = {}
-    for who in MEN:
+    for who in subjects(shot):
         checked = 0
         visible = 0
         review = []
@@ -238,15 +248,14 @@ def summary(rows):
     return result
 
 
-def require(takes):
-    """At conform, reject stale or unresolved frontal wardrobe plates."""
+def checked_views(takes, shots):
     from score import LENGTH
 
     checked = 0
-    for shot in SHOTS:
+    for shot in shots:
         item = takes[shot].get("collars")
         expected = sum(forward(shot, i) for i in range(1, LENGTH[shot] + 1))
-        if not item or set(item) != set(MEN):
+        if not item or set(item) != set(subjects(shot)):
             raise ValueError((shot, "Missing collar checks"))
         for who, note in item.items():
             if (
@@ -256,6 +265,21 @@ def require(takes):
             ):
                 raise ValueError((shot, who, "Check neckline or armhole", note))
             checked += expected
+    return checked
+
+
+def require_sides(takes):
+    """Do not let a clean central actor mask a stale performance on the left."""
+    total = checked_views(takes, SIDE)
+    return (
+        f"第 12、13、28b、28c 鏡另在本鏡攝影機檢查後輩左肩與領口，共 {total:,} 格。"
+        "包含人物在畫框外的時間。第 28b 鏡的第 28 至 53 格只拍手錶，不列入這項檢查。"
+    )
+
+
+def require(takes):
+    """At conform, reject stale or unresolved frontal wardrobe plates."""
+    checked = checked_views(takes, SHOTS)
     return (
         f"第 11 和 28a 鏡另從正面機位查了 {checked:,} 個角色影格。"
         "檢查前輩和後輩鎖骨下緣的皮膚，以及後輩左袖根內側的白襯衫。"

@@ -743,6 +743,12 @@ class Release(unittest.TestCase):
                     who: dict(checked=frontal, visible=frontal, review=[])
                     for who in ("Junior", "Senior")
                 }
+            import sweep_collar
+
+            if k in sweep_collar.SIDE:
+                take["collars"] = dict(
+                    Junior=dict(checked=n - (26 if k == "28b" else 0), visible=1, review=[])
+                )
             for who, entry in self.rig[k]["actors"].items():
                 take["sleeves"][who]["review"] = []
                 if "support_surface" in entry:

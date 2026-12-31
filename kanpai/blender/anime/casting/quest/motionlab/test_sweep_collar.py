@@ -147,6 +147,62 @@ class Clink(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "collar inspection"):
             sweep_render.resumed(receipt, args)
 
+    def test_edge_of_frame_rejects_the_shirt_under_the_neighbours_sleeve(self):
+        from score import LENGTH
+
+        takes = {}
+        for shot in view.SIDE:
+            self.assertEqual(view.subjects(shot), ("Junior",))
+            rows = []
+            for i in range(1, LENGTH[shot] + 1):
+                row = {"shot": shot, "index": i}
+                if shot != "28b" or not 28 <= i <= 53:
+                    row["collar"] = dict(Junior=dict(lower_neck=0, shirt_at_armhole=0, neck=8))
+                rows.append(row)
+            takes[shot] = dict(collars=view.summary(rows))
+            rows[0]["collar"]["Junior"]["shirt_at_armhole"] = 17
+            spot = view.summary(rows)
+            self.assertEqual(spot["Junior"]["review"], [[1, 0, 17]])
+            with self.assertRaisesRegex(ValueError, "Check neckline"):
+                view.checked_views({shot: dict(collars=spot)}, (shot,))
+            del rows[-1]["collar"]
+            with self.assertRaisesRegex(ValueError, "Missing collar"):
+                view.summary(rows)
+        self.assertIn("570", view.require_sides(takes))
+        takes["28b"]["collars"]["Junior"]["checked"] -= 1
+        with self.assertRaises(ValueError):
+            view.require_sides(takes)
+
+    def test_neighbour_has_a_positive_control_at_each_lens(self):
+        from copy import deepcopy
+        from sweep_neighbour import validate
+
+        report = json.loads((HERE / "kanpai-sweep-neighbour.json").read_text())
+        self.assertEqual(validate(report), 48)
+        frame = next(r for r in report["shots"]["12"] if r["tick"] == 42)
+        self.assertGreater(frame["first"]["shirt_at_armhole"], 0)
+        self.assertEqual(frame["revised"]["shirt_at_armhole"], 0)
+        invalid = deepcopy(report)
+        invalid["shots"]["13"][3]["revised"]["lower_neck"] = 1
+        with self.assertRaises(ValueError):
+            validate(invalid)
+        invalid = deepcopy(report)
+        for row in invalid["shots"]["28c"]:
+            row["first"]["shirt_at_armhole"] = 0
+        with self.assertRaisesRegex(ValueError, "Could not detect"):
+            validate(invalid)
+        invalid = deepcopy(report)
+        invalid["shots"]["28b"].pop(3)
+        with self.assertRaisesRegex(ValueError, "Missing poses"):
+            validate(invalid)
+
+    def test_shoulder_with_the_arm_at_rest_preserves_the_shirt_height(self):
+        p = np.array([[0.16, 0.00, 0.18], [-0.16, 0.00, 0.18], [0.029, -0.07, 0.16]])
+        fitted = left_yoke(p, 0, resting=True)
+        np.testing.assert_allclose(fitted[0] - p[0], [-0.029, 0.008, 0.0], atol=1e-7)
+        np.testing.assert_array_equal(fitted[1:], p[1:])
+        np.testing.assert_array_equal(fitted[:, 2], p[:, 2])
+
     def test_prints_are_checked_after_retake_selection(self):
         takes = {}
         for shot, n in (("11", 116), ("28a", 117)):

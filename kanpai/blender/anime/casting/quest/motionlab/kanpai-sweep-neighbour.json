@@ -1,0 +1,643 @@
+{
+  "guest": "Junior",
+  "projection": [
+    1280,
+    720
+  ],
+  "fps": 25,
+  "description": "Unobstructed guest, nearest triangle at pixel centres. Neck counts also include visible skin above the seam.",
+  "shots": {
+    "12": [
+      {
+        "tick": 1,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 554,
+          "neck": 12300
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 12168
+        }
+      },
+      {
+        "tick": 11,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 566,
+          "neck": 11964
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 11839
+        }
+      },
+      {
+        "tick": 21,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 596,
+          "neck": 11971
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 11845
+        }
+      },
+      {
+        "tick": 32,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 508,
+          "neck": 11382
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 11267
+        }
+      },
+      {
+        "tick": 42,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 452,
+          "neck": 11206
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 11078
+        }
+      },
+      {
+        "tick": 53,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 342,
+          "neck": 10919
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 10799
+        }
+      },
+      {
+        "tick": 64,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 366,
+          "neck": 10465
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 10339
+        }
+      },
+      {
+        "tick": 75,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 416,
+          "neck": 11173
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 11051
+        }
+      },
+      {
+        "tick": 86,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 549,
+          "neck": 11606
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 11469
+        }
+      },
+      {
+        "tick": 97,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 646,
+          "neck": 12077
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 11938
+        }
+      },
+      {
+        "tick": 108,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 674,
+          "neck": 12352
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 12204
+        }
+      },
+      {
+        "tick": 117,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 674,
+          "neck": 12501
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 12351
+        }
+      }
+    ],
+    "13": [
+      {
+        "tick": 1,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 559,
+          "neck": 10126
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 10022
+        }
+      },
+      {
+        "tick": 18,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 648,
+          "neck": 10567
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 10465
+        }
+      },
+      {
+        "tick": 28,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 629,
+          "neck": 10689
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 10573
+        }
+      },
+      {
+        "tick": 41,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 568,
+          "neck": 11082
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 10961
+        }
+      },
+      {
+        "tick": 55,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 465,
+          "neck": 10753
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 10635
+        }
+      },
+      {
+        "tick": 69,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 496,
+          "neck": 11255
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 11120
+        }
+      },
+      {
+        "tick": 86,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 681,
+          "neck": 10808
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 10672
+        }
+      },
+      {
+        "tick": 100,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 780,
+          "neck": 10952
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 10822
+        }
+      },
+      {
+        "tick": 110,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 702,
+          "neck": 12692
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 12566
+        }
+      },
+      {
+        "tick": 120,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 672,
+          "neck": 8812
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 8664
+        }
+      },
+      {
+        "tick": 130,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 575,
+          "neck": 10781
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 10631
+        }
+      },
+      {
+        "tick": 140,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 623,
+          "neck": 6106
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 5949
+        }
+      },
+      {
+        "tick": 141,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 0
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 0
+        }
+      },
+      {
+        "tick": 182,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 0
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 0
+        }
+      },
+      {
+        "tick": 247,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 0
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 0
+        }
+      }
+    ],
+    "28b": [
+      {
+        "tick": 1,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 554,
+          "neck": 12300
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 12168
+        }
+      },
+      {
+        "tick": 12,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 574,
+          "neck": 12089
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 11955
+        }
+      },
+      {
+        "tick": 27,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 578,
+          "neck": 10910
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 10775
+        }
+      },
+      {
+        "tick": 54,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 390,
+          "neck": 11330
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 11207
+        }
+      },
+      {
+        "tick": 65,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 427,
+          "neck": 9872
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 9743
+        }
+      },
+      {
+        "tick": 73,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 474,
+          "neck": 11917
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 11796
+        }
+      },
+      {
+        "tick": 92,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 727,
+          "neck": 13007
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 12878
+        }
+      },
+      {
+        "tick": 102,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 868,
+          "neck": 13828
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 13689
+        }
+      },
+      {
+        "tick": 116,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 834,
+          "neck": 13553
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 13397
+        }
+      }
+    ],
+    "28c": [
+      {
+        "tick": 1,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 0
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 0
+        }
+      },
+      {
+        "tick": 11,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 0
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 0
+        }
+      },
+      {
+        "tick": 21,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 0
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 0
+        }
+      },
+      {
+        "tick": 32,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 0
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 0
+        }
+      },
+      {
+        "tick": 42,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 0
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 0
+        }
+      },
+      {
+        "tick": 53,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 629,
+          "neck": 0
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 0
+        }
+      },
+      {
+        "tick": 64,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 603,
+          "neck": 0
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 0
+        }
+      },
+      {
+        "tick": 75,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 609,
+          "neck": 0
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 0
+        }
+      },
+      {
+        "tick": 86,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 748,
+          "neck": 163
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 0
+        }
+      },
+      {
+        "tick": 97,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 836,
+          "neck": 184
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 7
+        }
+      },
+      {
+        "tick": 108,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 873,
+          "neck": 828
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 649
+        }
+      },
+      {
+        "tick": 116,
+        "first": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 864,
+          "neck": 856
+        },
+        "revised": {
+          "lower_neck": 0,
+          "shirt_at_armhole": 0,
+          "neck": 668
+        }
+      }
+    ]
+  }
+}

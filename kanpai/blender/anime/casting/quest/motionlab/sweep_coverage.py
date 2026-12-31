@@ -480,7 +480,7 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
             read(checks / "kanpai-sweep-pinch.json"), read(checks / "kanpai-sweep-roll.json")
         )
         from sweep_wrist import compare as check_wrist
-        from sweep_collar import require as require_collars
+        from sweep_collar import require as require_collars, require_sides
         from sweep_barrel import require as require_barrels, require_sip
         from sweep_lining import require as require_lining
         from sweep_office import require as require_office
@@ -492,6 +492,8 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
             message,
             "",
             require_collars(takes),
+            "",
+            require_sides(takes),
             "",
             require_barrels(takes, read(checks / "kanpai-sweep-barrel.json")),
             "",

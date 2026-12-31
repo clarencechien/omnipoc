@@ -1,4 +1,8 @@
-"""Shot 20, tick 90. Separate a real opening in the sleeve from low contrast.
+"""Separate a real opening in the sleeve from low contrast.
+
+At ticks 98 and 105 pass --jacket to test the suit against the shirt using
+the same camera, arm pose and alternating foot placements in both fits.
+Use --fan for the same test at the restaurant in shot 09, tick 48.
 
 Run in Blender with WORK MASK.json to sample the surface IDs. Run under
 regular Python with PRINTS MASK.json REPORT.json to measure two native takes.
@@ -36,9 +40,7 @@ def sample(work):
     scene = bpy.context.scene
     launch.board((0.0, 1.75, 1.394), True)
     cam = camera(scene, "Read cuff")
-    point_camera(
-        cam, (0.036, -3.634, 1.563), (0.033, 1.434, 1.433), 38.57, 8.45, (0.0, 1.231, 1.391)
-    )
+    point_camera(cam, *launch.WALL_LENS)
     scene.frame_set(FRAME)
     bpy.context.view_layer.update()
     graph = bpy.context.evaluated_depsgraph_get()
@@ -145,13 +147,110 @@ def measure(folder, ids, expected):
     return result
 
 
+JACKET_ZONE = (996, 408, 26, 81)
+JACKET_TICKS = (98, 105)
+CHECKS = {"20": (JACKET_ZONE, JACKET_TICKS), "09": ((863, 461, 43, 114), (48,))}
+
+
+def jacket_check(receipt):
+    """Count the actual materials in the right armhole, excluding the lapel."""
+    zone, ticks = CHECKS[receipt.get("shot", "20")]
+    if tuple(receipt["rect"]) != zone or receipt["actor"] != "Senior":
+        raise ValueError("Wrong seam")
+    _, _, width, height = zone
+    if [row["frame"] for row in receipt["frames"]] != list(ticks):
+        raise ValueError("Missing contact frames")
+    for row in receipt["frames"]:
+        for key in ("fitting", "final"):
+            counts = row[key]
+            if sum(counts.values()) != width * height or any(n < 0 for n in counts.values()):
+                raise ValueError("Partial armhole check")
+            for surface in ("Coat forepart.R", "Set sleeve.R"):
+                if not any(n and k.startswith(surface) for k, n in counts.items()):
+                    raise ValueError("Armhole outside the crop")
+            shirt = sum(n for k, n in counts.items() if "Shirt front" in k)
+            if (key == "fitting" and not shirt) or (key == "final" and shirt):
+                raise ValueError(("Check the shirt under the jacket", row["frame"], key, shirt))
+
+
+def check_jacket(work, shot="20"):
+    """A sleeve can clear bare skin and still leave a stripe of shirt exposed."""
+    from collections import Counter
+    from unittest.mock import patch
+    import bpy
+    from mathutils import Vector
+    from sweep_probe import takes, prepare
+    from location import camera, point_camera
+    from sweep_inset import ALLOWANCE
+    from sweep_shirt import right_tuck
+    from launch import WALL_LENS
+    from party import FAN_LENS
+
+    zone, ticks = CHECKS[shot]
+    right, left = ALLOWANCE[shot, "Senior"]
+    old = 0.089 if shot == "20" else right
+    rows = [dict(frame=i) for i in ticks]
+    x0, y0, width, height = zone
+    for key, amount in (("fitting", old), ("final", right)):
+        t = next(t for t in takes(work, shot) if t.who == "Senior")
+        adjust = (
+            (lambda base, chest, **kwargs: base)
+            if shot == "09" and key == "fitting"
+            else right_tuck
+        )
+        with patch.dict(ALLOWANCE, {(shot, "Senior"): (amount, left)}), patch(
+            "sweep_shirt.right_tuck", adjust
+        ):
+            prepare(t, work)
+        scene = bpy.context.scene
+        cam = point_camera(camera(scene, "Read armpit"), *(FAN_LENS if shot == "09" else WALL_LENS))
+        for row in rows:
+            scene.frame_set(row["frame"])
+            bpy.context.view_layer.update()
+            graph = bpy.context.evaluated_depsgraph_get()
+            eye = cam.evaluated_get(graph)
+            inv = (
+                eye.calc_matrix_camera(graph, x=1280, y=720) @ eye.matrix_world.inverted()
+            ).inverted()
+            eye_point = eye.matrix_world.translation
+            visible = Counter()
+            for y in range(y0, y0 + height):
+                for x in range(x0, x0 + width):
+                    p = inv @ Vector([(x + 0.5) / 640 - 1, 1 - (y + 0.5) / 360, 0, 1])
+                    direction = (p.xyz / p.w - eye_point).normalized()
+                    hit = scene.ray_cast(graph, eye_point, direction)
+                    visible[hit[4].name if hit[0] else "Background"] += 1
+            row[key] = dict(visible)
+            print("JACKET", row["frame"], key, visible, flush=True)
+    result = dict(
+        shot=shot,
+        actor="Senior",
+        rect=zone,
+        frames=rows,
+        right_inset_mm=[old * 1000, right * 1000],
+        clock="Native 1280x720, 1-based",
+    )
+    if shot == "09":
+        result["changed"] = "The right side of the shirt and its lining only"
+    jacket_check(result)
+    return result
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("folder", type=Path)
     cli.add_argument("mask", type=Path)
     cli.add_argument("report", type=Path, nargs="?")
+    seam = cli.add_mutually_exclusive_group()
+    seam.add_argument("--jacket", action="store_true", help="Check the high five in Blender")
+    seam.add_argument("--fan", action="store_true", help="Check the fan scene in Blender")
     args = cli.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else None)
-    if args.report:
+    if args.jacket or args.fan:
+        if args.report:
+            cli.error("Use WORK REPORT.json with --jacket or --fan")
+        proof = check_jacket(args.folder, "09" if args.fan else "20")
+        path = args.mask
+    elif args.report:
         from sweep_render import STOCK_BOARD, WALL_BOARD
 
         proof = json.loads(args.mask.read_bytes())

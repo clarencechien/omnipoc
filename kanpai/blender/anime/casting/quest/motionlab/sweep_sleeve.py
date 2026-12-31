@@ -20,8 +20,9 @@ first_fitting = False
 YOKE = {
     ("09", "Junior"): (0.595, 0.595, 0.64, 0.56),
     ("10", "Junior"): (0.47, 0.53, 0.72, 0.47),
+    ("10", "Host"): (0.15, 0.15, 0.72, 0.47),
     ("11", "Junior"): (0.12, 0.0, 0.42, 0.28),
-    ("20", "Junior"): (0.0, 0.22, 0.42, 0.28),
+    ("20", "Junior"): (0.0, 0.2, 0.59, 0.43),
     ("26", "Lead"): (0.0, 0.34, 0.72, 0.47),
     ("26", "Junior"): (0.465, 0.45, 0.72, 0.47),
     ("26", "Senior"): (0.16, 0.10, 0.72, 0.47),
@@ -37,7 +38,7 @@ YOKE = {
 # down the arm, across the first sampled section. Keep the extra ring from
 # the original figure, using the same weights farther down the sleeve.
 BROAD_CUT = frozenset(
-    ("03", "09", "10", "11", "12", "13", "15", "19", "26", "27", "28a", "28b", "28c")
+    ("03", "09", "10", "11", "12", "13", "15", "19", "20", "21", "26", "27", "28a", "28b", "28c")
 )
 
 
@@ -46,7 +47,7 @@ def arm_selection(who, shot, fraction, weight):
     # The same inner arm loop is missing on the cook's short jacket.
     # Keep it on both sides of the counter, above the exposed forearm.
     if (who == "Senior" and shot in BROAD_CUT) or (
-        who == "Host" and shot in ("03", "05", "08", "11", "28a", "29a")
+        who == "Host" and shot in ("03", "05", "08", "10", "11", "21", "28a", "29a")
     ):
         shell |= (fraction < 0.35) & (weight > 0.40)
     return shell
@@ -346,7 +347,7 @@ def flexion(a):
             key.relative_key = obj.data.shape_keys.key_blocks[-2]
 
 
-def deltoid_slide(q, height, axis, root, distance):
+def deltoid_slide(q, height, axis, root, distance, compression=0.10):
     """Roll the proximal muscle along the humerus without shortening the arm.
 
     Leave the ring inside the socket attached. At the start of the
@@ -357,12 +358,17 @@ def deltoid_slide(q, height, axis, root, distance):
     axis = unit(axis)
     radius = q - root
     radius -= ((radius @ axis)[:, None]) * axis
-    return (distance * axis - 0.10 * radius) * travel[:, None]
+    return (distance * axis - compression * radius) * travel[:, None]
 
 
 def tuck(a, amount=0.036):
     """Take in the shirt at both armholes, preserving placket and cuffs."""
-    if a.who != "Senior" or a.take.shot not in ("10", "26", "27"):
+    from sweep_inset import SEATED_REST
+    from sweep_shirt import right_tuck
+
+    clink = a.take.shot in ("11", "28a")
+    forward = clink or a.take.shot in SEATED_REST
+    if a.who != "Senior" or (not forward and a.take.shot not in ("10", "26", "27")):
         return
     t = a.take
     for ob in a.rig.children:
@@ -382,7 +388,10 @@ def tuck(a, amount=0.036):
         key = ob.data.shape_keys.key_blocks.get("Tuck") or ob.shape_key_add(
             name="Tuck", from_mix=False
         )
-        base[:, 0] -= np.sign(x) * amount * mask
+        if forward:
+            base = right_tuck(base, t.rest["Chest"][0], clink=clink)
+        else:
+            base[:, 0] -= np.sign(x) * amount * mask
         key.data.foreach_set("co", base.ravel())
         key.value = 1.0
         ob.data.update()
@@ -483,16 +492,31 @@ def cuff_pressure(points, arc, start, end):
     return -0.0018 * unit(radial) * band[:, None]
 
 
+def loaded_cuffs(shot, who):
+    if who != "Pony":
+        return ()
+    if shot == "21":
+        return (".R", ".L")
+    return (".L",) if shot in ("17", "28a") else ()
+
+
 def reach_fold(a):
     """Fit the skin in a pitched cuff without moving the hand or elbow."""
-    till = (a.take.shot, a.who) == ("29a", "Junior")
-    cuff = a.who == "Pony" and a.take.shot in ("17", "28a")
-    if not (till or cuff) and (a.who not in ("Bob", "Pony") or a.take.shot != "20"):
+    cuffs = loaded_cuffs(a.take.shot, a.who)
+    if cuffs:
+        for tag in cuffs:
+            reach_side(a, tag, cuff=True)
         return
+    till = (a.take.shot, a.who) == ("29a", "Junior")
+    if till or (a.who in ("Bob", "Pony") and a.take.shot == "20"):
+        reach_side(a, ".R" if till else ".L", till=till)
+
+
+def reach_side(a, tag, *, till=False, cuff=False):
     from performer import keys
 
     t = a.take
-    bone = "Arm.R" if till else "Arm.L"
+    bone = "Arm" + tag
     skin = a.surfaces[bone]
     start, end = t.rest[bone]
     base = np.empty((len(skin.data.vertices), 3), "f")
@@ -509,8 +533,8 @@ def reach_fold(a):
         keys(skin.data.shape_keys, "value", amount, "Deltoid", key)
 
     if cuff:
-        elbow = t.at("Forearm.L")
-        bend = np.degrees(angle(elbow - t.at(bone), t.at("Wrist.L") - elbow))
+        elbow = t.at("Forearm" + tag)
+        bend = np.degrees(angle(elbow - t.at(bone), t.at("Wrist" + tag) - elbow))
         fit("cuff load", cuff_pressure(base, arc, start, end), smooth((bend - 40.0) / 27.0))
     elif till:
         from sweep_motion import APPLAUSE
@@ -522,7 +546,10 @@ def reach_fold(a):
         fit("inner roll", inner_roll(base, arc, start, end), inner)
         fit("outer roll", outer_roll(base, arc, start, end), outer)
     else:
-        delta = deltoid_slide(base, arc, end - start, start, 0.018)
+        # On the ponytail character the tiny exposed patch was at 5%
+        # of the humerus, closer to the socket than any of our sections.
+        travel, compression = (0.024, 0.11) if a.who == "Pony" else (0.018, 0.10)
+        delta = deltoid_slide(base, arc, end - start, start, travel, compression)
         amount = smooth((t.u - 0.512) / 0.115)
         fit("forward reach", delta, amount)
 
@@ -639,9 +666,15 @@ SEAM_CLEARANCE = {
 FINISHED_FIT = {
     ("03", "Junior"): {".L": (0.0075, 0.027)},
     ("03", "Senior"): {".L": (0.006, 0.026)},
+    ("16", "Lead"): {".R": (0.005, 0.024)},
     ("17", "Lead"): {".R": (0.0052, 0.022)},
     ("18", "Junior"): {".R": (0.006, 0.026), ".L": (0.006, 0.026)},
     ("19", "Junior"): {".R": (0.006, 0.026)},
+    ("20", "Bob"): {".L": (0.005, 0.024)},
+    ("20", "Pony"): {".L": (0.007, 0.027)},
+    ("21", "Senior"): {".R": (0.0095, 0.023)},
+    ("21", "Bob"): {".L": (0.008, 0.031)},
+    ("21", "Pony"): {".L": (0.005, 0.024), ".R": (0.004, 0.020)},
     ("27", "Bob"): {".R": (0.006, 0.027), ".L": (0.004, 0.020)},
     ("28c", "Lead"): {".L": (0.005, 0.023)},
     ("29a", "Bob"): {".L": (0.004, 0.020)},
@@ -650,6 +683,7 @@ FINISHED_FIT = {
 }
 
 LINING_CLEARANCE = {
+    ("21", "Bob", ".L"): 0.0052,
     ("27", "Junior", ".L"): 0.0052,
     ("27", "Bob", ".R"): 0.0050,
     ("29a", "Junior", ".R"): 0.0062,
@@ -729,7 +763,14 @@ def relax(a):
                 # The last open pose in 09 runs a deep diagonal across
                 # the sparse lining. Subdivide before projecting it.
                 bent_lining = a.take.shot == "09" and a.who == "Junior" and p.name.endswith(".L")
-                sub.levels = sub.render_levels = 2 if bent_lining else 1
+                # At the top of the toast, the pink sleeve bends over a
+                # short patch of the triceps. At one level the vertices
+                # clear the arm but a chord between them crosses it.
+                toast = (a.take.shot, a.who, p.name[-2:]) == ("21", "Bob", ".L")
+                if toast:
+                    outer = next(m for m in ob.modifiers if m.type == "SUBSURF")
+                    outer.levels = outer.render_levels = 2
+                sub.levels = sub.render_levels = 2 if bent_lining or toast else 1
                 base = 0.0046 if a.who == "Junior" and p.name.endswith(".L") else 0.0038
                 padding = LINING_CLEARANCE.get((a.take.shot, a.who, p.name[-2:]), base)
                 if bent_lining:

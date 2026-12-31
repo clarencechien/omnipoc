@@ -37,6 +37,53 @@ class Frames(unittest.TestCase):
         with self.assertRaises(ValueError):
             music([])
 
+    def test_can_distinguish_signed_cuts_of_the_same_shot(self):
+        from sweep_coverage import HERE, locate_review, read
+        from tempfile import TemporaryDirectory
+
+        for shot, reel in [("21", "jump"), ("20", "fives"), ("22", "sprint"), ("03", "welcome")]:
+            clip = HERE / ("kanpai-sweep-" + reel + ".mp4")
+            self.assertEqual(
+                locate_review(HERE, shot, read(clip.with_suffix(".json"))["sha256"]), clip
+            )
+        with TemporaryDirectory() as root:
+            for suffix, sha in [("a", "old"), ("b", "new")]:
+                clip = Path(root) / ("kanpai-sweep-" + suffix + ".mp4")
+                clip.write_bytes(b"cut")
+                clip.with_suffix(".json").write_text(
+                    json.dumps(dict(sha256=sha, retakes={"21": {}}))
+                )
+            self.assertEqual(locate_review(Path(root), "21", "new"), clip)
+            for shot, sha in [("21", "other"), ("20", "old")]:
+                with self.assertRaises(ValueError):
+                    locate_review(Path(root), shot, sha)
+            other = Path(root) / "kanpai-sweep-duplicate.mp4"
+            other.write_bytes(clip.read_bytes())
+            other.with_suffix(".json").write_text(clip.with_suffix(".json").read_text())
+            with self.assertRaises(ValueError):
+                locate_review(Path(root), "21", "new")
+
+    def test_read_the_shirt_separately_from_the_sleeve_and_skin(self):
+        from sweep_readability import JACKET_TICKS, JACKET_ZONE, jacket_check
+
+        def materials(shirt=0):
+            return {
+                "Set sleeve.R": 25,
+                "Coat forepart.R | Senior": 574 - shirt,
+                "Shirt front.R | Senior": shirt,
+                "Background": 1507,
+            }
+
+        frames = [dict(frame=i, fitting=materials(106), final=materials()) for i in JACKET_TICKS]
+        receipt = dict(actor="Senior", rect=JACKET_ZONE, frames=frames)
+        jacket_check(receipt)
+        for bad in (materials(1), {**materials(), "Background": 0}, {"Background": 2106}):
+            frames[1]["final"] = bad
+            with self.assertRaises(ValueError):
+                jacket_check(receipt)
+        with self.assertRaises(ValueError):
+            jacket_check({**receipt, "frames": frames[:1]})
+
     def test_wall_and_sleeve_stay_separate_for_the_whole_take(self):
         self.assertEqual(render.board_finish("20"), "98b7ca")
         self.assertIsNone(render.board_finish("17"))
@@ -774,6 +821,36 @@ class SeatedCoat(unittest.TestCase):
             self.assertTrue(np.all(np.diff(load[end - 1 : end + fall]) < 0.0))
             self.assertTrue(np.all(load[end + fall - 1 :] == 0.0))
 
+    def test_table_triangle_can_cross_even_with_all_vertices_far_outside(self):
+        # This first panel straddles a board, with no vertex near the actual desk.
+        points = np.array(
+            [
+                [-2.0, 0.1, 0.5],
+                [2.0, 0.1, 0.5],
+                [2.0, 0.9, 0.5],
+                [3.0, 0.3, 0.9],
+                [3.0, 0.3, 0.1],
+                [0.4, 1.0000001, 0.5],
+                [0.0, 2.0, 0.4],
+                [0.8, 2.0, 0.6],
+            ]
+        )
+        tri = np.array([[0, 1, 2], [1, 3, 4], [5, 6, 7]], np.int32)
+        verts, kept = table.crossing_mesh(points, tri, np.zeros(3), np.ones(3))
+        np.testing.assert_array_equal(verts[kept], points[tri[[0, 2]]])
+        empty, none = table.crossing_mesh(points, tri[1:2], np.zeros(3), np.ones(3))
+        self.assertEqual((len(empty), len(none)), (0, 0))
+
+    def test_table_broad_phase_keeps_every_overlapping_triangle_bounds(self):
+        rng = np.random.default_rng(983)
+        points = rng.normal(size=(800, 3))
+        triangles = rng.integers(0, len(points), (3000, 3), dtype=np.int32)
+        lo, hi = np.array([-0.44, -0.2, 0.55]), np.array([0.8, 0.2, 0.59])
+        verts, kept = table.crossing_mesh(points, triangles, lo, hi)
+        tri = points[triangles]
+        mask = ((tri.max(axis=1) >= lo - 2e-6) & (tri.min(axis=1) <= hi + 2e-6)).all(axis=1)
+        np.testing.assert_array_equal(verts[kept], tri[mask])
+
     def test_desktop_lap_requires_coverage_without_the_pub_fold(self):
         from sweep_lap import active
         from sweep_edit import lap_summary
@@ -826,6 +903,87 @@ class Arms(unittest.TestCase):
         self.assertTrue((el[:, 0] > 0).all())
         with self.assertRaises(ValueError):
             motion.hinge(sh, wr + 0.8, 0.26, 0.24, p)
+
+    def test_high_five_opens_only_the_striking_arm_after_the_board(self):
+        f = 124
+        sh = np.tile([0.11, -0.08, 1.35], (f, 1))
+        el = sh + [0.13, -0.165, 0.022]
+        wr = el + [-0.018, -0.085, 0.21]
+        for name, s in [("Pony", 1), ("Bob", 1), ("Senior", -1), ("Junior", -1)]:
+            hit = np.zeros(f)
+            hit[97:106] = 1.0
+            t = SimpleNamespace(who=name, sign=s, shot="20", F=f, hit=hit)
+            lifted = motion.strike_elbow(t, s, sh, el, wr)
+            np.testing.assert_allclose(lifted[:73], el[:73], atol=1e-9)
+            np.testing.assert_allclose(length(lifted - sh), length(el - sh), atol=1e-9)
+            np.testing.assert_allclose(length(wr - lifted), length(wr - el), atol=1e-9)
+            cross = np.cross(el - sh, lifted - sh)
+            self.assertGreater(s * np.dot(cross[98], (wr - sh)[98]), 0)
+            delta = length(lifted - el)
+            self.assertGreater(delta[98], delta[-1])
+            self.assertGreater(delta[-1], 0.0)
+            self.assertIs(motion.strike_elbow(t, -s, sh, el, wr), el)
+        for name, shot in [("Lead", "20"), ("Junior", "10"), ("Senior", "21")]:
+            other = SimpleNamespace(who=name, shot=shot)
+            self.assertIs(motion.strike_elbow(other, -1, sh, el, wr), el)
+
+    def test_board_marks_travel_with_the_turn_in_both_directions(self):
+        from joints import zr
+
+        for n, sign in [("Bob", 1), ("Senior", -1)]:
+            world = np.tile(np.eye(4), (5, 1, 1))
+            world[:, :3, :3] = zr(sign * np.deg2rad([173, 173, 190, 207, 207]))
+            t = SimpleNamespace(who=n, shot="20", world=world)
+            gait.board_mark(t)
+            np.testing.assert_allclose(t.mark_shift[:2], 0)
+            np.testing.assert_allclose(t.mark_shift[2], t.mark_shift[-1] * 0.5)
+            np.testing.assert_allclose(t.world[:, :3, 3], t.mark_shift)
+            np.testing.assert_allclose(t.world[-1, :3, 3], [*gait.BOARD_MARKS[n], 0.0])
+            np.testing.assert_allclose(t.world[:, :3, :3], world[:, :3, :3])
+            self.assertLess(t.world[-1, 0, 3] * sign, 0)
+        gait.board_mark(SimpleNamespace(who="Lead"))
+
+    def test_office_projection_uses_the_full_sensor_and_divides_by_depth(self):
+        m = np.eye(4)
+        m[3] = [0, 0, 1, 0]
+        points = np.array([[0, 0, 1], [1, 1, 2], [-1, -1, 4]])
+        np.testing.assert_allclose(
+            audit.projected_xy(m, points), [[640, 360], [960, 180], [480, 450]]
+        )
+        for z in [-1, 0, np.nan]:
+            with self.assertRaises(ValueError):
+                audit.projected_xy(m, np.array([[0, 0, z]]))
+
+    def test_compare_old_hand_only_during_shared_contact(self):
+        tag = ".R"
+        original = {name: np.zeros((124, 2, 3)) for name in audit.tipkeys(tag)}
+        after = {name: a.copy() for name, a in original.items()}
+        after["Wrist.R"][72, 1, 1] += 0.106
+        self.assertEqual(audit.strike_path(original, after, tag, ticks=[105, 106]), 0)
+        for invalid in ([], [0], [125], [73]):
+            with self.assertRaises(ValueError):
+                audit.strike_path(original, after, tag, ticks=invalid)
+        after["Finger.5.3.R"][105, 1, 0] += 0.0004
+        with self.assertRaises(ValueError):
+            audit.strike_path(original, after, tag, ticks=[105, 106])
+
+    def test_strike_audit_tracks_the_knuckles_and_fingertips(self):
+        tag = ".L"
+        original = {name: np.zeros((124, 2, 3)) for name in audit.tipkeys(tag)}
+        after = {name: values.copy() for name, values in original.items()}
+        self.assertEqual(audit.strike_path(original, after, tag), 0)
+        key = "Finger.5.3.L"
+        for endpoint in (0, 1):
+            after[key][101, endpoint, 2] = 0.00025
+            with self.assertRaises(ValueError):
+                audit.strike_path(original, after, tag)
+            after[key][101, endpoint, 2] = 0.0
+        after[key] = after[key][:-1]
+        with self.assertRaises(ValueError):
+            audit.strike_path(original, after, tag)
+        after.pop(key)
+        with self.assertRaises(ValueError):
+            audit.strike_path(original, after, tag)
 
     def test_scapulae(self):
         self.assertEqual(set(motion.STYLE), {"Lead", "Bob", "Junior", "Senior", "Pony", "Host"})
@@ -921,9 +1079,68 @@ class Arms(unittest.TestCase):
         np.testing.assert_array_equal(np.flatnonzero(wide != original), [1])
         np.testing.assert_array_equal(select("Junior", "10", level, weight), original)
         for actor in ("Senior", "Host"):
-            for shot in ("03", "11", "28a"):
+            for shot in ("03", "10", "11", "21", "28a"):
                 np.testing.assert_array_equal(select(actor, shot, level, weight), wide)
-        np.testing.assert_array_equal(select("Senior", "21", level, weight), original)
+        np.testing.assert_array_equal(select("Senior", "20", level, weight), wide)
+        np.testing.assert_array_equal(select("Pony", "21", level, weight), original)
+
+    def test_cuff_load_tracks_the_side_actually_bent(self):
+        active = stage.sleeve.loaded_cuffs
+        self.assertEqual(active("21", "Pony"), (".R", ".L"))
+        for k in ("17", "28a"):
+            self.assertEqual(active(k, "Pony"), (".L",))
+        for k, actor in [("20", "Pony"), ("21", "Bob"), ("11", "Junior")]:
+            self.assertEqual(active(k, actor), ())
+
+    def test_front_and_back_of_shirt_stay_in_order(self):
+        from sweep_shirt import right_tuck
+
+        xy = np.mgrid[-0.26:0.24:101j, -0.21:0.18:79j].reshape(2, -1).T
+        base = np.c_[xy, np.full(len(xy), 0.167)]
+        origin = np.array([0.07, -0.02, 1.04])
+        v = right_tuck(base + origin, origin) - origin
+        x, y = xy.T
+        self.assertAlmostEqual(v[:, 0].max(), 0.24)
+        fixed = x >= -0.062
+        np.testing.assert_allclose(v[fixed], base[fixed], atol=1e-12)
+        self.assertTrue((abs(v[:, 1]) <= abs(y) + 1e-10).all())
+        self.assertGreater(np.max(v[:, 0] - x), 0.04)
+        # A hard sign flip at the side could fold the two faces together.
+        dx, dy = np.gradient(v.reshape(101, 79, 3), 0.005, axis=(0, 1))
+        self.assertGreater(np.cross(dx, dy)[..., 2].min(), 0.25)
+
+    def test_shirt_notch_preserves_orientation_under_both_adjustments(self):
+        from sweep_shirt import right_tuck
+        from sweep_inset import shirt
+
+        # Sample the right torso with the existing armhole key also active.
+        grid = np.mgrid[-0.238:-0.06:0.006, -0.2:0.14:0.009, 0.025:0.295:0.009]
+        p = np.moveaxis(grid, 0, -1).reshape(-1, 3)
+        socket = np.array([-0.217768, 0.052928, 0.183401])
+        for clink in (True, False):
+            moved = right_tuck(p, 0, clink=clink)
+            moved[:, 0] += 0.030 * shirt(p, socket, -1, -socket[0])
+            edges = np.gradient(
+                moved.reshape(*grid.shape[1:], 3), 0.006, 0.009, 0.009, axis=(0, 1, 2)
+            )
+            self.assertGreater(float(np.linalg.det(np.stack(edges, -2)).min()), 0.04)
+            self.assertEqual(np.max(moved[:, 2] - p[:, 2]) > 0, clink)
+
+    def test_shirt_side_scan_cannot_lose_a_frame_or_underreport_exposure(self):
+        from sweep_shirt import summary
+
+        def row(i, hits):
+            return dict(
+                tick=i,
+                shirt={".R": dict(tested=4, uncovered=hits), ".L": dict(tested=0, uncovered=0)},
+            )
+
+        checked = summary([row(1, 2), row(2, 0)], 2)
+        self.assertEqual(checked["sides"][".R"], dict(tested=8, review=[[1, 2]]))
+        self.assertEqual(checked["sides"][".L"]["review"], [])
+        for rows in ([row(1, 0)], [row(1, 0), row(1, 0)], [row(1, 5), row(2, 0)]):
+            with self.assertRaises(ValueError):
+                summary(rows, 2)
 
     def test_rolled_cuff_carries_only_the_flexing_band(self):
         shoulder = np.array([0.18, 0, 1.4])

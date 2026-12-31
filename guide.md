@@ -4,7 +4,9 @@
 
 **中段跳起來乾杯**　[九秒雙語片段](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-jump.mp4) · [六人逐一比較](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cast.mp4) · [肩膀、袖管、穿桌和步態的教訓](#這一輪學到的事) · [逐鏡檢查順序](#把修正帶回其他鏡頭)
 
-以下第 28d 鏡的全曲是這次比對的前一版。第 02、03、20、21 鏡的短片列在上方。
+**其他檢查位置**　[團扇旁的白邊](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fan.jpg) · [生日蛋糕與拍手](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cake.mp4) · [月台跑步](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-sprint.mp4) · [放大看腳跟和腳尖](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-sprint.jpg)
+
+以下第 28d 鏡的全曲是這次比對的前一版。上方片段分開驗收，完整替換範圍以全曲逐格比對為準。
 
 [**片尾居酒屋舉杯 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-28d-lyrics.mp4) · [六人逐一比較 · 18.24 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-focus.mp4) · [**下載雙語全曲 · 3 分 17.60 秒 · 64.6 MB**](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-mv.mp4)
 
@@ -134,11 +136,15 @@
 2. 如果怎麼選肘部方向都太擠，就把兩隻手一起帶到胸前，再重算手肘。以其中一腕為原點，比對兩手共 30 節指骨的位置。放開時讓手略降，留出笑容。
 3. 外套和襯衫分開顯示。只收腋下的襯衫側邊，保留門襟和袖口。拿正常材質放回正片，再量掌面、袖口、桌沿和桌上物件。[拍手檢查的步驟與數據](kanpai/blender/anime/casting/quest/motionlab/sweep.md#手肘被衣身遮住時)
 
+**手臂沒有穿出來，襯衫還是可能露出一整條。** 第 09 鏡先看主角舉團扇，再看畫面右側前輩的酒紅色外套。試拍第 48 格時，皮膚和袖管的檢查都通過，腋下卻有一條白邊。沿著白邊追到襯衫前片，才發現收袖窿時還得配合胸廓的弧度調整內層。現在分別查皮膚、襯衫和外套，再把角色放回原機位。[放大比較白邊](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fan.jpg) · [同一格的材質檢查](kanpai/blender/anime/casting/quest/motionlab/sweep.md#順著白邊找到哪一層穿出來)
+
 **一種動作可能藏在好幾段不同的戲。** 在動作程式找出所有合掌、拍手的地方，再逐一看舊片。第 09 鏡舉團扇時，後輩已經在旁邊鼓掌。第 26 鏡先是主角許願，吹熄蠟燭後換兩側的人拍手。第 27 鏡兩位女生和三位男生分別出現在正反打，結帳的第 29a 鏡改成站著拍。這次把每個人何時抬手、手肘離胸口多遠寫入[動作與檢查紀錄](kanpai/blender/anime/casting/quest/motionlab/sweep.md#把同樣的問題找齊)。主角許願時雙掌停在面前，保留他原來的停頓。
 
 **站著拍手和坐著拍手，要分開試衣。** 結帳時，後輩雙手張開，右腋下露出一點皮膚。把整段上臂往外挪，正面看起來好了，側面卻穿得更多。單修內側也會漏掉合掌前後三格的外側破口。現在用手肘相對胸口的方向切換內外兩個修正形狀。[結帳的試衣紀錄](kanpai/blender/anime/casting/quest/motionlab/sweep.md#拍手時要看兩邊受力)說明如何驗這兩個極端和中間的過渡。
 
 **把圖縮回播放大小再看一次。** [辦公室第 20 鏡](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fives.mp4)第 90 格，後輩的右手像是懸在袖口上。[四組對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fives.jpg)第一排看袖口，第二排看主角的雙肩和手肘，最後兩排看左右兩組擊掌。用原攝影機沿八條直線看，手腕、襯衫袖口和西裝袖子連續接在一起，沒有看到背景。問題出在顏色。初拍時，白襯衫袖口和白板在 0 到 255 的亮度範圍裡只差 1.55。保留手勢和衣服，把白板換成偏冷的琺瑯板，重算後在同一批像素[量到的亮度差](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cuff.json)是 29.46。這類問題要先看[材質與畫面對比](kanpai/blender/anime/casting/quest/motionlab/sweep.md#手腕接著袖口卻像斷掉)，避免誤調手臂長度。
+
+**手掌碰到了，也要看肩膀和手肘在畫面上有多遠。** 辦公室擊掌初拍的第 98 格，短髮女生的肩和肘在 720p 畫面只隔 2.4 像素，袖子像一顆球。讓她在轉身時向外踏一步，等雙手要拍合再把掌心帶回原位。重新投影後肩和肘相距 42.4 像素，拍合時手指位置不變。換站位後，前輩腋下反而多出一條白邊。沿攝影機射線查到是外套側邊收太深，襯衫露了出來。修正後把腳、掌心、兩層袖子都重驗一遍。[四位演員的站位和肩肘對照](kanpai/blender/anime/casting/quest/motionlab/sweep.md#手掌接住了肩膀和手肘卻疊在一起) · [白邊來自哪一層](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-jacket.json)
 
 ### 六個人分開驗收
 
@@ -155,11 +161,13 @@
 
 [拍攝紀錄](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-jump.json)包含六人各 225 格，袖管可見性和桌面各檢查 1,350 次，沒有標出待查格。另做的[手部網格檢查](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-hands.json)共 2,700 次單手自交檢查，沒有量指腹到玻璃的距離。這兩項都不能代替原速看動作、慢放看關節和回看最終剪輯。
 
+**先定位出問題的那一圈。** 跳杯時，短髮女生的蓬袖和馬尾女生的針織袖都露出一小塊皮膚。前者要把外布與裡布分開細分，再處理接觸。後者的破口都靠近肘彎，讓捲袖按彎曲角度壓住手臂就有效。把兩人的袖子一起放寬，白費了布量又留下破口。[兩件袖子的試驗和格號](kanpai/blender/anime/casting/quest/motionlab/sweep.md#同一幕裡兩種袖子要分開試)
+
 **桌面沒有穿模，衣服仍可能穿進褲子。** 前輩外套有一塊從酒杯後面凸出來。用拍攝機位追到網格，發現是右側前襟、口袋蓋和下襬堆在大腿上。另一側衣角剛好在桌下與褲面相交。兩邊需要不同做法。右邊讓原本撐起來的布角垂下來，左邊保留前襟在褲面上方的次序。試穿時多收一點雖然輪廓變窄，卻又穿進大腿。以後拍坐姿，同時檢查[桌板、外套和長褲](kanpai/blender/anime/casting/quest/motionlab/sweep.md#桌子上衣長褲要分開檢查)，並在近景切回全景的第一格看衣襬。
 
 [**看第 10 鏡的 8.72 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cake.mp4) · [六個位置的放大對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cake.jpg)。先看第 41 格前輩杯後的衣角，第 68 格後輩的腋下，再看第 115 格主角抬手。對照圖區分了上一版與這一輪的初拍，右邊是重拍後的同一格。
 
-**同一格裡可能有兩個人的手。** 送蛋糕的近景裡，端盤子的是店長，桌後抬手的是客人。試衣時發現店長上臂有內摺，便把每一格的近裁切面和上臂三角形放在一起量。最靠近時，上臂還在裁切面後方約 14.6 毫米。這個角度能驗證他放下盤子的動作，肩膀還得另查。換反打鏡頭前要重做[人體、袖管和餐具的分項檢查](kanpai/blender/anime/casting/quest/motionlab/sweep.md#先確認畫面能證明什麼)。
+**同一格裡可能有兩個人的手。** 送蛋糕的近景裡，端盤子的是店長，桌後抬手的是客人。試衣時發現店長上臂有內摺，便把每一格的近裁切面和上臂三角形放在一起量。最靠近時，上臂還在裁切面後方約 14.6 毫米。這個角度能驗證他放下盤子的動作，肩膀還得另查。補回袖內缺掉的皮膚，讓肩頭跟著胸廓轉，兩邊的甚平袖窿也一起改。重查入鏡的 61 格，488 個上臂截面的皮膚取樣都齊全，[手指和盤底的距離](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-service.json)維持在原來的範圍內。換反打鏡頭前要重做[人體、袖管和餐具的分項檢查](kanpai/blender/anime/casting/quest/motionlab/sweep.md#先確認畫面能證明什麼)。
 
 **從準備動作開始看。** 端蛋糕時前輩很快就拍手，許願時他還要等主角吹蠟燭。用第一鏡的時間讓手臂卸力，第二鏡的左前臂就會太早恢復原形，撐出袖子。現在從每次拍手的起點往前算，分開調整受力範圍和卸力速度。[兩鏡的實測格號](kanpai/blender/anime/casting/quest/motionlab/sweep.md#先檢查拍手前的那隻手)能用來重做檢查。
 

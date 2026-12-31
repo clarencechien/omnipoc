@@ -1,0 +1,80 @@
+{
+  "shot": "20",
+  "actor": "Senior",
+  "rect": [
+    996,
+    408,
+    26,
+    81
+  ],
+  "frames": [
+    {
+      "frame": 98,
+      "fitting": {
+        "Background": 410,
+        "Coat forepart.R | Senior": 392,
+        "Set sleeve.R | Senior": 363,
+        "Shirt front.R | Senior": 356,
+        "Jacket collar | Senior": 52,
+        "Lining | Set sleeve.R | Senior": 93,
+        "Collar fall": 3,
+        "Fell stitch": 1,
+        "Gorge seam.001": 7,
+        "Rolled lapel.R | Senior": 392,
+        "Pick stitch": 3,
+        "Fold": 31,
+        "Waist dart": 3
+      },
+      "final": {
+        "Background": 171,
+        "Coat forepart.R | Senior": 1270,
+        "Set sleeve.R | Senior": 127,
+        "Jacket collar | Senior": 88,
+        "Collar fall": 9,
+        "Sleeve insertion.R": 1,
+        "Fell stitch": 4,
+        "Gorge seam.001": 7,
+        "Rolled lapel.R | Senior": 392,
+        "Pick stitch": 3,
+        "Fold": 31,
+        "Waist dart": 3
+      }
+    },
+    {
+      "frame": 105,
+      "fitting": {
+        "Set sleeve.R | Senior": 267,
+        "Background": 343,
+        "Coat forepart.R | Senior": 358,
+        "Lining | Set sleeve.R | Senior": 42,
+        "Collar fall": 6,
+        "Jacket collar | Senior": 135,
+        "Fell stitch": 3,
+        "Shirt front.R | Senior": 349,
+        "Gorge seam.001": 8,
+        "Rolled lapel.R | Senior": 554,
+        "Pick stitch": 8,
+        "Fold": 31,
+        "Waist dart": 2
+      },
+      "final": {
+        "Background": 121,
+        "Coat forepart.R | Senior": 1141,
+        "Set sleeve.R | Senior": 52,
+        "Collar fall": 11,
+        "Jacket collar | Senior": 172,
+        "Fell stitch": 6,
+        "Gorge seam.001": 8,
+        "Rolled lapel.R | Senior": 554,
+        "Pick stitch": 8,
+        "Fold": 31,
+        "Waist dart": 2
+      }
+    }
+  ],
+  "right_inset_mm": [
+    89.0,
+    14.0
+  ],
+  "clock": "Native 1280x720, 1-based"
+}

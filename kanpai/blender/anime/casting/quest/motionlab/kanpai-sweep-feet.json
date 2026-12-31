@@ -58,7 +58,7 @@
       },
       "updated": {
         "actor_frames": 620,
-        "peak_slip_mm": 0.0014,
+        "peak_slip_mm": 0.0015,
         "shoes_below_floor": 0
       }
     },
@@ -2203,18 +2203,18 @@
           "keys": 124,
           "sides": {
             ".L": {
-              "low_mm": 0.4497,
+              "low_mm": 0.4496,
               "contact_ticks": 103,
-              "max_contact_slip_mm": 0.0014,
-              "worst_tick": 75,
+              "max_contact_slip_mm": 0.0015,
+              "worst_tick": 59,
               "slide_over_1mm": [],
               "through_floor": []
             },
             ".R": {
               "low_mm": 0.4505,
               "contact_ticks": 103,
-              "max_contact_slip_mm": 0.0013,
-              "worst_tick": 66,
+              "max_contact_slip_mm": 0.0015,
+              "worst_tick": 83,
               "slide_over_1mm": [],
               "through_floor": []
             }
@@ -2297,16 +2297,16 @@
             ".L": {
               "low_mm": 0.4498,
               "contact_ticks": 103,
-              "max_contact_slip_mm": 0.0003,
-              "worst_tick": 61,
+              "max_contact_slip_mm": 0.0002,
+              "worst_tick": 85,
               "slide_over_1mm": [],
               "through_floor": []
             },
             ".R": {
               "low_mm": 0.4499,
               "contact_ticks": 103,
-              "max_contact_slip_mm": 0.0003,
-              "worst_tick": 76,
+              "max_contact_slip_mm": 0.0002,
+              "worst_tick": 77,
               "slide_over_1mm": [],
               "through_floor": []
             }
@@ -2317,7 +2317,7 @@
       "separation": {
         "own": {
           "checks": 620,
-          "min_mm": 40.4539,
+          "min_mm": 35.7128,
           "candidates": {},
           "pair": [
             "Bob.L",
@@ -2327,13 +2327,13 @@
         },
         "neighbour": {
           "checks": 4960,
-          "min_mm": 75.4052,
+          "min_mm": 152.31,
           "candidates": {},
           "pair": [
-            "Pony.L",
-            "Senior.R"
+            "Pony.R",
+            "Senior.L"
           ],
-          "tick": 91
+          "tick": 50
         }
       },
       "original": false

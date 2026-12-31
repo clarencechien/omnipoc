@@ -643,8 +643,26 @@ def turn_load(t, stance):
             t.place(name + tag, t.R[name + tag])
 
 
+# The two outside players finish farther apart and closer to the camera.
+# Both translations are baked into the alternating steps, before foot lock.
+BOARD_MARKS = {"Bob": (-0.112, -0.093), "Senior": (0.147, -0.107)}
+
+
+def board_mark(t):
+    mark = BOARD_MARKS.get(t.who)
+    if mark is None:
+        return
+    yaw = np.unwrap(np.arctan2(t.world[:, 1, 0], t.world[:, 0, 0]))
+    if abs(yaw[-1] - yaw[0]) < 1.0e-3:
+        raise ValueError("No turn to carry the new standing position")
+    turn = (yaw - yaw[0]) / (yaw[-1] - yaw[0])
+    t.mark_shift = turn[:, None] * np.asarray([*mark, 0.0])
+    translate(t, t.mark_shift)
+
+
 def pivot(t, soles):
     """Place two small turns on alternating feet for the notice-board reveal."""
+    board_mark(t)
     f = np.arange(t.F)
     previous = {s: shoe(t, s) for s in SIDES}
     turns = np.unwrap(np.arctan2(t.world[:, 1, 0], t.world[:, 0, 0]))

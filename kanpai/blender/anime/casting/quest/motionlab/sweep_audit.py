@@ -169,6 +169,116 @@ def clap_envelope(shoulder_shot, name, chest_rotation, chest_center, elbow):
     return [round(float(score[j]), 3), j + 1]
 
 
+def strike_tracks(t, tag):
+    """Save the wrist and every finger segment in world space for the full edit."""
+    return {
+        key: np.stack([point(t.world, t.at(key, endpoint)) for endpoint in (0, 1)], 1)
+        for key in tipkeys(tag)
+    }
+
+
+def strike_path(before, after, tag, *, ticks=None):
+    expected = (LENGTH["20"], 2, 3)
+    mask = np.ones(expected[0], dtype=bool)
+    if ticks is not None:
+        if not ticks or not 1 <= min(ticks) <= max(ticks) <= expected[0]:
+            raise ValueError("Invalid contact interval")
+        mask[:] = False
+        mask[np.asarray(ticks) - 1] = True
+    names = set(tipkeys(tag))
+    if set(before) != names or set(after) != names:
+        raise ValueError("Incomplete striking hand")
+    maximum = 0.0
+    for name in names:
+        a, b = before[name], after[name]
+        if a.shape != expected or b.shape != expected:
+            raise ValueError((name, "Incomplete strike coverage"))
+        error = float(np.max(length(a[mask] - b[mask]))) * 1000
+        if not np.isfinite(error) or error > 1.0e-4:
+            raise ValueError((name, "Strike drift in mm", error))
+        maximum = max(maximum, error)
+    return round(maximum, 6)
+
+
+def wall_projection():
+    """Use the actual office camera including sensor size and viewing direction."""
+    import bpy, launch
+    from location import camera, point_camera
+
+    scene = bpy.context.scene
+    cam = point_camera(camera(scene, "Check high fives"), *launch.WALL_LENS)
+    bpy.context.view_layer.update()
+    graph = bpy.context.evaluated_depsgraph_get()
+    eye = cam.evaluated_get(graph)
+    return np.asarray(eye.calc_matrix_camera(graph, x=1280, y=720) @ eye.matrix_world.inverted())
+
+
+def projected_xy(matrix, positions):
+    """Pixels in the original 1280 by 720 picture before any crop."""
+    clip = positions @ matrix[:, :3].T + matrix[:, 3]
+    if not np.isfinite(clip).all() or (clip[..., 3] <= 0).any():
+        raise ValueError("Joint is behind the camera")
+    return [640, 360] + clip[..., :2] * [640, -360] / clip[..., 3:4]
+
+
+def strike_blocking(previous, current, work, projection):
+    """Compare the first office print and the new staging during contact."""
+    from unittest.mock import patch
+    from bones import side
+    import sweep_gait
+
+    tag = side(current.sign)
+    ticks = [98, 99, 100] if current.who in ("Bob", "Junior") else [105, 106]
+    with patch.object(sweep_gait, "BOARD_MARKS", {}), patch.object(
+        stage.motion, "strike_elbow", lambda t, s, sh, el, w: el
+    ):
+        stage.prepare(previous, work)
+    drift = strike_path(strike_tracks(previous, tag), strike_tracks(current, tag), tag, ticks=ticks)
+
+    def read(t):
+        sh, el, wr = [
+            projected_xy(projection, point(t.world, t.at(k + tag))[np.asarray(ticks) - 1])
+            for k in ("Arm", "Forearm", "Wrist")
+        ]
+        return dict(
+            upper_px=length(el - sh).round(2).tolist(), forearm_px=length(wr - el).round(2).tolist()
+        )
+
+    before, after = read(previous), read(current)
+    if min(after["upper_px"]) < 30 or min(after["upper_px"]) <= min(before["upper_px"]):
+        raise ValueError((current.who, "Recheck shoulder and elbow in the wide shot"))
+    return dict(ticks=ticks, contact_endpoint_drift_mm=drift, before=before, after=after)
+
+
+def strike_report(previous, current, work):
+    """Run the same board, palm and foot solves without the extra elbow swivel."""
+    from unittest.mock import patch
+    from bones import side
+
+    tag = side(current.sign)
+    if previous.who != current.who or previous.sign != current.sign:
+        raise ValueError("Wrong strike partner")
+    with patch.object(stage.motion, "strike_elbow", lambda t, s, sh, el, w: el):
+        stage.prepare(previous, work)
+    error = strike_path(strike_tracks(previous, tag), strike_tracks(current, tag), tag)
+    delta = point(current.world, current.at("Forearm" + tag)) - point(
+        previous.world, previous.at("Forearm" + tag)
+    )
+    mm = length(delta) * 1000.0
+    if np.max(mm[:73]) > 1.0e-4 or np.max(mm) < 1.0:
+        raise ValueError((current.who, "Check elbow timing"))
+    i = int(mm.argmax())
+    return dict(
+        side=tag,
+        frames=current.F,
+        bones=len(tipkeys(tag)),
+        max_bone_endpoint_drift_mm=error,
+        elbow_shift_mm_at_tick=[round(float(mm[i]), 3), i + 1],
+        wrist_before_deg=arm(previous, tag)["wrist_deg"],
+        wrist_after_deg=arm(current, tag)["wrist_deg"],
+    )
+
+
 def check(t, work):
     k = t.shot
     old = grip(t)
@@ -298,6 +408,18 @@ def run(work, shots):
         for n, t in actors.items():
             scene["actors"][n] = check(t, work)
             print("CHECK", k, n, flush=True)
+        if k == "20":
+            lens = wall_projection()
+            for previous in takes(work, k):
+                name = previous.who
+                if name != "Lead":
+                    scene["actors"][name]["staging"] = strike_blocking(
+                        previous, actors[name], work, lens
+                    )
+            for previous in takes(work, k):
+                name = previous.who
+                if name != "Lead":
+                    scene["actors"][name]["strike"] = strike_report(previous, actors[name], work)
         if k == "21":
             new = defaultdict(dict)
             try:

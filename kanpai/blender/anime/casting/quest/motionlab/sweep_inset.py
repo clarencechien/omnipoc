@@ -16,6 +16,7 @@ ALLOWANCE = {
     **{(shot, "Senior"): (0.088, 0.0) for shot in SEATED_REST},
     **{(shot, "Junior"): (0.0, 0.048) for shot in SEATED_REST if shot != "09"},
     ("05", "Host"): (0.058, 0.0),
+    ("10", "Host"): (0.086, 0.086),
     ("10", "Junior"): (0.023, 0.023),
     ("09", "Junior"): (0.023, 0.023),
     ("27", "Lead"): (0.024, 0.024),
@@ -25,6 +26,10 @@ ALLOWANCE = {
     ("29a", "Junior"): (0.039, 0.022),
     ("15", "Senior"): (0.052, 0.052),
     ("19", "Senior"): (0.052, 0.052),
+    ("20", "Junior"): (0.048, 0.024),
+    # At the new board marks the right elbow clears the chest. Taking
+    # the old 89 mm here would uncover the shirt along the jacket side.
+    ("20", "Senior"): (0.014, 0.045),
     ("10", "Senior"): (0.062, 0.054),
     ("26", "Senior"): (0.048, 0.043),
     ("27", "Senior"): (0.052, 0.043),
@@ -84,7 +89,7 @@ def fit(a):
         extent, width = (0.113, 0.079, 0.070), 0.020
     limits = {}
     angle = 1.16
-    if (a.take.shot, a.who) == ("05", "Host"):
+    if a.who == "Host" and a.take.shot in ("05", "10"):
         # Let the inside fold of the wide indigo sleeve sit behind the
         # raised arm, leaving the grip and the cuff free to rotate.
         angle, extent, width = 0.38, (0.115, 0.114, 0.093), 0.072
@@ -109,7 +114,15 @@ def fit(a):
         tag = side(sign)
         head = a.take.rest["Arm" + tag][0]
         name, path, theta, _ = a.inset[sign]
-        center = a.xyz(path[np.argmin(abs(theta + angle))])
+        # The striking arm rises across the chest. Move the notch around
+        # this armhole without displacing the resting side of the jacket.
+        seam_angle, seam_extent, seam_width = angle, extent, width
+        if a.take.shot == "20" and tag == ".R":
+            if senior:
+                seam_angle, seam_extent, seam_width = 0.38, (0.147, 0.124, 0.104), 0.085
+            else:
+                seam_angle, seam_extent, seam_width = 0.80, (0.115, 0.085, 0.078), 0.039
+        center = a.xyz(path[np.argmin(abs(theta + seam_angle))])
         for ob in a.rig.children:
             if ob.type != "MESH" or ob.hide_render:
                 continue
@@ -122,7 +135,7 @@ def fit(a):
             if under:
                 change = 0.030 * shirt(base, head, sign, span)
             else:
-                change = amount * armpit(base, center, sign, extent, width, span)
+                change = amount * armpit(base, center, sign, seam_extent, seam_width, span)
             if not np.any(change > 0.000001):
                 continue
             if not ob.data.shape_keys:

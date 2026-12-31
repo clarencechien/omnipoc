@@ -8,6 +8,8 @@ from joints import T
 from dining import head_pos, pour
 import celebrate as cast
 
+FAN_LENS = ((-0.267, -2.384, 1.578), (-0.043, 0.631, 1.289), 47.1, 5.516, (0, 0.69, 1.41))
+
 
 def clear_reverse(s, visible=False):
     """A demountable wall behind the dining table, retained in glossy reflections."""
@@ -195,9 +197,7 @@ class Party:
         cam = self.cam
         shot = self.shot
         if shot == "09":
-            point_camera(
-                cam, (-0.267, -2.384, 1.578), (-0.043, 0.631, 1.289), 47.1, 5.516, (0, 0.69, 1.41)
-            )
+            point_camera(cam, *FAN_LENS)
 
         if shot == "10":
             # The close shot only builds the two serving arms. Keep the

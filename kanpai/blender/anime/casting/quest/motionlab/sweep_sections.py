@@ -237,6 +237,10 @@ def inspect(args):
         actor = probe.prepare(t, args.work)
     pair = probe.arm_grain(actor)
     layers = linings(actor, pair)
+    if args.shirt:
+        import sweep_shirt
+
+        sides = sweep_shirt.mark(actor)
     length = t.F
     if args.edit_clock:
         from score import CASTING, LENGTH
@@ -251,6 +255,8 @@ def inspect(args):
         bpy.context.scene.frame_set(int(now), subframe=now - int(now))
         graph = bpy.context.evaluated_depsgraph_get()
         row = frame(actor, pair, layers, graph, min(t.F, round(now)))
+        if args.shirt:
+            row["shirt"] = sweep_shirt.inspect(actor, sides, graph, min(t.F, round(now)))
         row.update(tick=i, source_time=round(now, 6))
         results.append(row)
         if i == ticks[0] or i % 25 == 0:
@@ -271,6 +277,8 @@ def inspect(args):
     if args.strict:
         # Preserve individual ticks for inspection even if a fit fails.
         require_fit(result["sections"], len(results))
+        if args.shirt and any(v["uncovered"] for row in results for v in row["shirt"].values()):
+            raise ValueError("A shirt triangle sticks out at the side seam")
 
 
 if __name__ == "__main__":
@@ -282,6 +290,9 @@ if __name__ == "__main__":
     parser.add_argument("who")
     parser.add_argument("--ticks", type=int, nargs="+")
     parser.add_argument("--original-fit", action="store_true")
+    parser.add_argument(
+        "--shirt", action="store_true", help="Check Senior's shirt against the jacket"
+    )
     parser.add_argument(
         "--edit-clock", action="store_true", help="Sample the frames shown in the film"
     )

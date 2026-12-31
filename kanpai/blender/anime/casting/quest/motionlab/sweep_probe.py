@@ -26,7 +26,7 @@ from actor import Actor
 from performer import bake, check
 from drape import costume
 from joints import zr, unit
-from sweep_table import surface, classify
+from sweep_table import surface, classify, crossing_mesh
 
 
 def prepare(t, work):
@@ -216,16 +216,18 @@ def clearance(a, graph, b, solid):
         gaps = np.maximum(points - upper, lower - points)
         d = gaps.max(1)
         distance = float(d.min())
-        if distance > 0.02:
-            continue
         # A long triangle can cross the edge even when its vertices are
         # all outside the prism. Test crossings in addition to point depth.
         faces = 0
         if np.all(points.min(0) < upper) and np.all(points.max(0) > lower):
             tri = np.empty((len(q.loop_triangles), 3), np.int32)
             q.loop_triangles.foreach_get("vertices", tri.ravel())
-            mesh = BVHTree.FromPolygons(points, tri, all_triangles=True)
-            faces = len(mesh.overlap(solid))
+            vertices, possible = crossing_mesh(points, tri, lower, upper)
+            if len(possible):
+                mesh = BVHTree.FromPolygons(vertices, possible, all_triangles=True)
+                faces = len(mesh.overlap(solid))
+        if distance > 0.02 and not faces:
+            continue
         zone = classify(name, a.who, a.take.shot)
         yield name, zone, round(1000 * distance, 4), int((d < 0).sum()), faces
 

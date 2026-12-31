@@ -1,0 +1,54 @@
+{
+  "shot": "09",
+  "actor": "Senior",
+  "rect": [
+    863,
+    461,
+    43,
+    114
+  ],
+  "frames": [
+    {
+      "frame": 48,
+      "fitting": {
+        "Background": 188,
+        "Coat forepart.R | Senior": 750,
+        "Collar fall": 10,
+        "Jacket collar | Senior": 86,
+        "Fell stitch": 4,
+        "Sleeve insertion.R": 3,
+        "Shirt front.R | Senior": 889,
+        "Gorge seam.001": 16,
+        "Set sleeve.R | Senior": 1904,
+        "Rolled lapel.R | Senior": 915,
+        "Pick stitch": 22,
+        "Fold": 78,
+        "Lining | Set sleeve.R | Senior": 13,
+        "Hem.001": 16,
+        "Sleeve hem.R | Senior": 8
+      },
+      "final": {
+        "Background": 188,
+        "Coat forepart.R | Senior": 899,
+        "Collar fall": 10,
+        "Jacket collar | Senior": 86,
+        "Fell stitch": 4,
+        "Sleeve insertion.R": 21,
+        "Gorge seam.001": 16,
+        "Set sleeve.R | Senior": 2626,
+        "Rolled lapel.R | Senior": 915,
+        "Pick stitch": 22,
+        "Fold": 78,
+        "Lining | Set sleeve.R | Senior": 13,
+        "Hem.001": 16,
+        "Sleeve hem.R | Senior": 8
+      }
+    }
+  ],
+  "right_inset_mm": [
+    88.0,
+    88.0
+  ],
+  "clock": "Native 1280x720, 1-based",
+  "changed": "The right side of the shirt and its lining only"
+}

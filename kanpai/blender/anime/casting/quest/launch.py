@@ -284,6 +284,9 @@ class Notes:
             else:r.scale=(1.,1.,1.)
 
 
+WALL_LENS = ((.036,-3.634,1.563),(.033,1.434,1.433),38.57,8.45,(0.,1.231,1.391))
+
+
 class Wall:
     def __init__(self,shot,w,preview=False):
         s,self.cam=studio(False,shot)
@@ -302,7 +305,7 @@ class Wall:
         for t in workday.team(w):
             self.players.add(t,detail=.701 if t.who=='Lead' else .523)
         self.shut=workday.blink(t.u,.063,.417,.729,width=.022)
-        point_camera(self.cam,(.036,-3.634,1.563),(.033,1.434,1.433),38.57,8.45,(0.,1.231,1.391))
+        point_camera(self.cam,*WALL_LENS)
     def goto(self,i,u):
         self.players.pose(i)
         self.notes.goto(u)

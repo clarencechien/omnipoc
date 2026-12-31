@@ -12,6 +12,26 @@ PUB = frozenset("03 09 10 11 12 13 21 26 27 28a 28b 28c".split())
 SIDES = {"Bob": -1, "Pony": -1, "Junior": 1, "Senior": 1, "Lead": 1, "Host": -1}
 
 
+def crossing_mesh(points, triangles, lower, upper):
+    """Trim only triangles entirely outside a single face of the table.
+
+    Vertices can all miss the box while an edge or the interior crosses it.
+    The final BVH uses single precision, so keep candidates close to a plane.
+    """
+    radius = 2.0e-6
+    code = np.zeros(len(points), dtype=np.uint8)
+    for axis in range(3):
+        code |= (points[:, axis] < lower[axis] - radius).astype(np.uint8) << (2 * axis)
+        code |= (points[:, axis] > upper[axis] + radius).astype(np.uint8) << (2 * axis + 1)
+    a, b, c = triangles.T
+    keep = (code[a] & code[b] & code[c]) == 0
+    chosen = triangles[keep]
+    if not len(chosen):
+        return points[:0], chosen
+    used, indices = np.unique(chosen.ravel(), return_inverse=True)
+    return points[used], indices.reshape(-1, 3).astype(np.int32)
+
+
 class Bench(NamedTuple):
     axis: int  # Normal at the seat side. 0 for X, 1 for Y.
     low: float

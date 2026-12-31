@@ -156,6 +156,21 @@ def wrist_pole(axis, shoulder, elbow, wrist, tip, b, preferred, passes=19):
     return mul(around(axis, lowpass(turn, passes)), v)
 
 
+def strike_elbow(t, sign, shoulder, elbow, wrist):
+    """Open the striking side without changing the two-person contact.
+
+    Both people finish the earlier board gesture before the shoulder opens.
+    Swivel about the wrist ray to leave each bone length, the landing and
+    the hand orientation intact. Ease part way back on the recoil.
+    """
+    if t.shot != "20" or t.who == "Lead" or t.sign != sign:
+        return elbow
+    swing = {"Senior": 66.0, "Junior": 18.0, "Pony": 15.0, "Bob": 56.0}[t.who]
+    active = smooth((np.arange(t.F) + 1 - 73) / 15.0)
+    outward = np.deg2rad(sign * swing) * active * (0.68 + 0.32 * t.hit)
+    return shoulder + mul(around(wrist - shoulder, outward), elbow - shoulder)
+
+
 def move(t, s):
     tag = side(s)
     clav, upper, fore, twist, wrist = [
@@ -213,6 +228,7 @@ def move(t, s):
     elif np.max(over) > np.deg2rad(1):
         gain = lowpass(1.0 - smooth((over - np.deg2rad(1.0)) / np.deg2rad(12.0)), 3)
         e = hinge(sh, w, a, b, original + gain[:, None] * (pole - original))
+    e = strike_elbow(t, s, sh, e, w)
     flow = t.shot == "21" and tag in t.props
     dest = w
     if flow:
@@ -451,7 +467,12 @@ def palm_pad(t):
     top, lower, twist, wrist = [n + side_name for n in ("Arm", "Forearm", "Twist", "Wrist")]
     sh, el, wr = [t.at(k) for k in (top, lower, wrist)]
     press = 0.001 * s * travel * smooth((t.hit - 0.66) / 0.34)
-    hand = wr + mul(T(t.world[:, :3, :3]), vec(press, 0, 0))
+    correction = vec(press, 0, 0)
+    if hasattr(t, "mark_shift"):
+        # The free hand follows the turn. By the time the fingers meet,
+        # its world-space destination is back on the original shared plane.
+        correction -= t.mark_shift * smooth(t.hit / 0.73)[:, None]
+    hand = wr + mul(T(t.world[:, :3, :3]), correction)
     new = hinge(sh, hand, t.L(top), length(wr - el), el - sh)
     t.place(top, aim(el - sh, new - sh) @ t.R[top])
     turn = aim(wr - el, hand - new)

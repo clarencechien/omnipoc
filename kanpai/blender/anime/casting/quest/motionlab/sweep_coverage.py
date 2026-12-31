@@ -118,7 +118,26 @@ def check_take(k, take, sha):
         raise ValueError((k, "Wrong chapter length"))
 
 
-def report(movie, required, jump=JUMP, matches=()):
+def locate_review(folder, shot, signed):
+    """Find the actual approved cut even when several versions share a shot.
+
+    The JSON is only a lookup index. The caller checks the selected MP4's
+    bytes, take sources, offset and decoded pictures before accepting it.
+    """
+    candidates = []
+    for path in sorted(folder.glob("kanpai-sweep-*.mp4")):
+        sidecar = path.with_suffix(".json")
+        if not sidecar.is_file():
+            continue
+        info = read(sidecar)
+        if isinstance(info, dict) and info.get("sha256") == signed and shot in info.get("retakes", {}):
+            candidates.append(path)
+    if len(candidates) != 1:
+        raise ValueError((shot, "Pass the checked clip with --match"))
+    return candidates[0]
+
+
+def report(movie, required, jump=None, matches=()):
     previous = read(BASE.with_suffix(".json"))
     meta = read(movie.with_suffix(".json"))
     if digest(movie) != meta["sha256"] or digest(BASE) != SOURCE or meta["source_sha256"] != SOURCE:
@@ -142,21 +161,12 @@ def report(movie, required, jump=JUMP, matches=()):
     if set(shots) & (set(PRIOR) | ESTABLISHING):
         raise ValueError("Check separate earlier editions")
     references = review_paths(shots, matches=matches)
-    if "21" in shots:
-        references.setdefault("21", jump)
+    if "21" in shots and (jump or not takes["21"].get("matched_excerpt")):
+        references.setdefault("21", jump or JUMP)
     for k, take in takes.items():
         signed = take.get("matched_excerpt")
         if signed and k not in references:
-            default = {
-                "02": "welcome",
-                "03": "welcome",
-                "20": "fives",
-                "10": "cake",
-                "22": "sprint",
-            }.get(k)
-            if not default:
-                raise ValueError((k, "Pass the checked clip with --match"))
-            references[k] = HERE / f"kanpai-sweep-{default}.mp4"
+            references[k] = locate_review(HERE, k, signed)
         if k in references:
             check = reviewed(k, references[k], take["sources"])
             if signed and check != signed:
@@ -220,7 +230,7 @@ def report(movie, required, jump=JUMP, matches=()):
     )
     review_text = ""
     if references:
-        names = "、".join(f"第 {k} 鏡（{LENGTH[k]} 格）" for k in sorted(references))
+        names = "、".join(f"[第 {k} 鏡]({references[k].name})（{LENGTH[k]} 格）" for k in sorted(references))
         review_text = f"{names}的畫面也與已發出的短片逐格相同。"
     return "\n".join(
         [
@@ -265,7 +275,7 @@ if __name__ == "__main__":
     ap.add_argument("movie", type=Path)
     ap.add_argument("report", type=Path)
     ap.add_argument("--require", nargs="+", choices=IDS, default=[])
-    ap.add_argument("--jump", type=Path, default=JUMP)
+    ap.add_argument("--jump", type=Path)
     ap.add_argument("--match", action="append", nargs=2, metavar=("SHOT", "CLIP"), default=[])
     opts = ap.parse_args()
     text = report(opts.movie, opts.require, opts.jump, opts.match)

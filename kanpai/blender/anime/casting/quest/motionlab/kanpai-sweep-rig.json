@@ -5850,7 +5850,7 @@
                 37
               ],
               "Forearm": [
-                7.557,
+                6.705,
                 81
               ],
               "Wrist": [
@@ -5864,7 +5864,7 @@
             ],
             "lift_deg": 107.24,
             "lift_tick": 39,
-            "wrist_deg": 31.97,
+            "wrist_deg": 28.36,
             "elbow_deg": 117.76,
             "elbow_forward_mm_at_lift": 191.53,
             "max_collar_shift_mm": 34.8
@@ -5935,10 +5935,10 @@
               "max_contact_slip_mm": 0.0,
               "knee_flexion_deg": [
                 27.31,
-                59.94
+                59.89
               ],
               "knee_change_two_frames_after_contact_deg": [
-                -2.48,
+                -2.01,
                 -0.72
               ],
               "landing_ticks": [
@@ -5952,11 +5952,11 @@
               "max_contact_slip_mm": 0.0,
               "knee_flexion_deg": [
                 23.15,
-                57.43
+                57.3
               ],
               "knee_change_two_frames_after_contact_deg": [
-                1.93,
-                -2.05
+                2.08,
+                -1.81
               ],
               "landing_ticks": [
                 59,
@@ -5983,6 +5983,50 @@
             "shared": 82,
             "lowering_mm": -0.0
           }
+        },
+        "staging": {
+          "ticks": [
+            98,
+            99,
+            100
+          ],
+          "contact_endpoint_drift_mm": 0.0,
+          "before": {
+            "upper_px": [
+              2.42,
+              2.42,
+              2.45
+            ],
+            "forearm_px": [
+              56.65,
+              56.73,
+              56.82
+            ]
+          },
+          "after": {
+            "upper_px": [
+              42.39,
+              42.54,
+              42.71
+            ],
+            "forearm_px": [
+              56.75,
+              56.76,
+              56.78
+            ]
+          }
+        },
+        "strike": {
+          "side": ".L",
+          "frames": 124,
+          "bones": 16,
+          "max_bone_endpoint_drift_mm": 0.0,
+          "elbow_shift_mm_at_tick": [
+            96.295,
+            108
+          ],
+          "wrist_before_deg": 43.53,
+          "wrist_after_deg": 28.36
         }
       },
       "Junior": {
@@ -6071,11 +6115,11 @@
           ".R": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                12.728,
+                11.893,
                 81
               ],
               "Forearm": [
-                14.115,
+                13.688,
                 82
               ],
               "Wrist": [
@@ -6089,7 +6133,7 @@
             ],
             "lift_deg": 83.4,
             "lift_tick": 44,
-            "wrist_deg": 31.94,
+            "wrist_deg": 25.43,
             "elbow_deg": 135.08,
             "elbow_forward_mm_at_lift": 141.2,
             "max_collar_shift_mm": 34.39
@@ -6182,6 +6226,50 @@
             "shared": 82,
             "lowering_mm": -0.0
           }
+        },
+        "staging": {
+          "ticks": [
+            98,
+            99,
+            100
+          ],
+          "contact_endpoint_drift_mm": 0.0,
+          "before": {
+            "upper_px": [
+              49.44,
+              49.69,
+              49.99
+            ],
+            "forearm_px": [
+              70.87,
+              70.87,
+              70.88
+            ]
+          },
+          "after": {
+            "upper_px": [
+              58.47,
+              58.67,
+              58.89
+            ],
+            "forearm_px": [
+              71.23,
+              71.23,
+              71.22
+            ]
+          }
+        },
+        "strike": {
+          "side": ".R",
+          "frames": 124,
+          "bones": 16,
+          "max_bone_endpoint_drift_mm": 0.0,
+          "elbow_shift_mm_at_tick": [
+            67.415,
+            100
+          ],
+          "wrist_before_deg": 31.94,
+          "wrist_after_deg": 25.43
         }
       },
       "Lead": {
@@ -6443,11 +6531,11 @@
           ".L": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                10.801,
-                81
+                10.376,
+                100
               ],
               "Forearm": [
-                12.988,
+                13.061,
                 100
               ],
               "Wrist": [
@@ -6456,12 +6544,12 @@
               ]
             },
             "elbow_step_change_mm": [
-              16.148,
+              15.83,
               110
             ],
             "lift_deg": 96.43,
             "lift_tick": 41,
-            "wrist_deg": 31.96,
+            "wrist_deg": 26.43,
             "elbow_deg": 123.65,
             "elbow_forward_mm_at_lift": 169.4,
             "max_collar_shift_mm": 34.66
@@ -6580,6 +6668,45 @@
             "shared": 82,
             "lowering_mm": -0.0
           }
+        },
+        "staging": {
+          "ticks": [
+            105,
+            106
+          ],
+          "contact_endpoint_drift_mm": 0.0,
+          "before": {
+            "upper_px": [
+              39.07,
+              38.77
+            ],
+            "forearm_px": [
+              60.56,
+              60.53
+            ]
+          },
+          "after": {
+            "upper_px": [
+              46.86,
+              46.64
+            ],
+            "forearm_px": [
+              61.48,
+              61.48
+            ]
+          }
+        },
+        "strike": {
+          "side": ".L",
+          "frames": 124,
+          "bones": 16,
+          "max_bone_endpoint_drift_mm": 0.0,
+          "elbow_shift_mm_at_tick": [
+            41.871,
+            107
+          ],
+          "wrist_before_deg": 31.96,
+          "wrist_after_deg": 26.43
         }
       },
       "Senior": {
@@ -6672,8 +6799,8 @@
                 35
               ],
               "Forearm": [
-                6.176,
-                81
+                6.032,
+                115
               ],
               "Wrist": [
                 4.929,
@@ -6684,12 +6811,12 @@
               15.183,
               35
             ],
-            "lift_deg": 103.82,
-            "lift_tick": 105,
-            "wrist_deg": 31.97,
+            "lift_deg": 103.84,
+            "lift_tick": 106,
+            "wrist_deg": 25.06,
             "elbow_deg": 125.49,
-            "elbow_forward_mm_at_lift": 112.81,
-            "max_collar_shift_mm": 50.23
+            "elbow_forward_mm_at_lift": 204.23,
+            "max_collar_shift_mm": 50.81
           }
         },
         "feet": {
@@ -6730,12 +6857,12 @@
               "lowest_mm": 0.45,
               "max_contact_slip_mm": 0.0,
               "knee_flexion_deg": [
-                25.53,
-                59.14
+                21.0,
+                59.37
               ],
               "knee_change_two_frames_after_contact_deg": [
-                3.7,
-                -2.27
+                6.27,
+                -1.16
               ],
               "landing_ticks": [
                 57,
@@ -6748,7 +6875,7 @@
               "max_contact_slip_mm": 0.0,
               "knee_flexion_deg": [
                 27.55,
-                62.88
+                62.74
               ],
               "knee_change_two_frames_after_contact_deg": [
                 -2.3,
@@ -6779,6 +6906,45 @@
             "shared": 82,
             "lowering_mm": -0.0
           }
+        },
+        "staging": {
+          "ticks": [
+            105,
+            106
+          ],
+          "contact_endpoint_drift_mm": 0.0,
+          "before": {
+            "upper_px": [
+              26.78,
+              26.86
+            ],
+            "forearm_px": [
+              61.09,
+              61.06
+            ]
+          },
+          "after": {
+            "upper_px": [
+              36.21,
+              36.14
+            ],
+            "forearm_px": [
+              66.17,
+              66.18
+            ]
+          }
+        },
+        "strike": {
+          "side": ".R",
+          "frames": 124,
+          "bones": 16,
+          "max_bone_endpoint_drift_mm": 0.0,
+          "elbow_shift_mm_at_tick": [
+            144.801,
+            110
+          ],
+          "wrist_before_deg": 45.32,
+          "wrist_after_deg": 25.06
         }
       }
     }

@@ -432,6 +432,7 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
         )
         from sweep_wrist import compare as check_wrist
         from sweep_collar import require as require_collars
+        from sweep_barrel import require as require_barrels
 
         wrist = read(checks / "kanpai-sweep-wrist.json")
         if wrist != check_wrist(wrist["initial"], wrist["revised"]):
@@ -440,6 +441,8 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
             message,
             "",
             require_collars(takes),
+            "",
+            require_barrels(takes, read(checks / "kanpai-sweep-barrel.json")),
             "",
             cuffs + "第 07、17 鏡另查[右襯衫袖口的間距](kanpai-sweep-wrist.json)。",
             "",

@@ -685,6 +685,10 @@ class Release(unittest.TestCase):
                 hems={},
             )
             if k in ("11", "28a"):
+                import sweep_barrel
+
+                take["barrel_ticks"] = list(sweep_barrel.needed(k))
+                take["settings"][0]["clink_barrel"] = sweep_barrel.REVISION
                 frontal = 73 if k == "11" else n
                 take["collars"] = {
                     who: dict(checked=frontal, visible=frontal, review=[])

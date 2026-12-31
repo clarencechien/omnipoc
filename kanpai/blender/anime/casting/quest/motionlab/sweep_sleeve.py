@@ -509,6 +509,47 @@ def loaded_cuffs(shot, who):
     return (".L",) if shot in ("17", "28a") else ()
 
 
+def loaded_shoulder(points, pivot):
+    """Yield locally at the front of the senior diner's raised right arm.
+
+    Rest coordinates in mm from the upper arm joint. The shift falls away
+    before the first measured biceps section. It never moves the cuff.
+    """
+    mm = (points - pivot) * 1000
+    d = (mm - [15.0, -37.0, -22.0]) / [29.0, 24.0, 30.0]
+    gain = np.exp(-np.sum(d * d, axis=1)) * smooth((mm[:, 2] + 52.0) / 16.0)
+    return gain[:, None] * np.array([-0.003, 0.008, -0.0055])
+
+
+def sleeve_return(points, pivot):
+    """Yield to the opposite fold halfway down the upper arm, up to 4 mm."""
+    mm = (points - pivot) * 1000
+    q = (mm - [1.0, 39.0, -104.0]) / [40.0, 32.0, 31.0]
+    fade = smooth((-mm[:, 2] - 57.0) / 20.0) * smooth((mm[:, 2] + 173.0) / 24.0)
+    weight = fade * np.exp(-np.sum(q * q, axis=1))
+    return weight[:, None] * np.array([0.0, -0.004, 0.0])
+
+
+def cup_pressure(a):
+    from performer import keys
+
+    t = a.take
+    if t.who != "Senior" or t.shot not in ("11", "28a") or ".R" not in t.props:
+        return
+    arm = a.surfaces["Arm.R"]
+    base = np.empty((len(arm.data.vertices), 3), "f")
+    arm.data.vertices.foreach_get("co", base.ravel())
+    if not arm.data.shape_keys:
+        arm.shape_key_add(name="Basis", from_mix=False)
+    pivot = t.rest["Arm.R"][0]
+    offset = loaded_shoulder(base, pivot) + sleeve_return(base, pivot)
+    # Release the deformation as he lowers the glass, in arm space.
+    weight = smooth((t.shoulders[".R"].angle - 53.0) / 19.0)
+    key = arm.shape_key_add(name="Deltoid | jacket fold", from_mix=False)
+    key.data.foreach_set("co", (base + offset).astype("f").ravel())
+    keys(arm.data.shape_keys, "value", weight, "Deltoid", key)
+
+
 def reach_fold(a):
     """Fit the skin in a pitched cuff without moving the hand or elbow."""
     cuffs = loaded_cuffs(a.take.shot, a.who)
@@ -707,11 +748,17 @@ FINISHED_FIT = {
 }
 
 LINING_CLEARANCE = {
+    ("11", "Junior", ".L"): 0.0055,
+    ("28a", "Junior", ".L"): 0.0055,
     ("21", "Bob", ".L"): 0.0052,
     ("27", "Junior", ".L"): 0.0052,
     ("27", "Bob", ".R"): 0.0050,
     ("29a", "Junior", ".R"): 0.0062,
 }
+
+
+def clink_lining(shot, who, side):
+    return 0.0073 if shot in ("11", "28a") and who == "Junior" and side == ".L" else None
 
 
 def ease_inset(a):
@@ -730,6 +777,7 @@ def relax(a):
         flexion(a)
         low_pose(a)
         reach_fold(a)
+        cup_pressure(a)
         tuck(a)
         carry(a)
         sleeve_head(a)
@@ -798,9 +846,13 @@ def relax(a):
                 if toast:
                     outer = next(m for m in ob.modifiers if m.type == "SUBSURF")
                     outer.levels = outer.render_levels = 2
-                sub.levels = sub.render_levels = 2 if bent_lining or toast else 1
+                # The raised left arm crosses the upper lining on the
+                # return. Give the inner arc enough vertices to follow
+                # the contact without pushing it out to the coat.
+                clink = clink_lining(a.take.shot, a.who, p.name[-2:])
+                sub.levels = sub.render_levels = 2 if bent_lining or toast or clink else 1
                 base = 0.0046 if a.who == "Junior" and p.name.endswith(".L") else 0.0038
-                padding = LINING_CLEARANCE.get((a.take.shot, a.who, p.name[-2:]), base)
+                padding = clink or LINING_CLEARANCE.get((a.take.shot, a.who, p.name[-2:]), base)
                 if bent_lining:
                     padding, limits = 0.0055, (0.0074, 0.029)
                 clear_surface(under, arm, padding, 0.032 if padding > 0.004 else 0.029)
@@ -819,7 +871,13 @@ def pattern():
     import sweep_motion as motion
     import tailor
 
+    import sweep_barrel
+
     old_face = tailor.facing
+    old_button = tailor.medallion
+
+    def button(a, label, center, *args, **kwargs):
+        return old_button(a, label, sweep_barrel.move_button(a, label, center), *args, **kwargs)
 
     def facing(a, name, q, *args, **kwargs):
         if name.startswith(("Barrel cuff", "Shirt sleeve lining")):
@@ -833,6 +891,8 @@ def pattern():
                     from sweep_wrist import shape
 
                     shape(a, name, q)
+        if name.startswith(("Set sleeve", "Barrel cuff")):
+            sweep_barrel.tailor_panel(a, name, q)
         return old_face(a, name, q, *args, **kwargs)
 
     old_bones = actor.bones
@@ -852,7 +912,13 @@ def pattern():
         design, w = old_prepare(a, s, q)
         return design, band(a, s, design, w)
 
-    with patch.object(tailor, "facing", facing), patch.object(actor, "bones", bones), patch.object(
+    with patch.object(tailor, "medallion", button), patch.object(
+        tailor, "facing", facing
+    ), patch.object(actor, "bones", bones), patch.object(
         actor.Actor, "fit_arm", fit_arm, create=True
-    ), patch.object(actor.Actor, "torso", torso), patch.object(armscye, "prepare", prepare):
+    ), patch.object(
+        actor.Actor, "torso", torso
+    ), patch.object(
+        armscye, "prepare", prepare
+    ):
         yield

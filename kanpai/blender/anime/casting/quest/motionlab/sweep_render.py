@@ -343,6 +343,12 @@ def run(args):
         config["print_crf"] = print_crf(shot, args.crf)
     if tint is not None:
         config["board"] = tint
+    if shot in ("11", "28a"):
+        from sweep_probe import cast_of
+        import sweep_barrel
+
+        sweep_barrel.confirm(cast_of(stage), shot)
+        config["clink_barrel"] = sweep_barrel.REVISION
     if shot in ("17", "12", "28b"):
         from sweep_roll import PULL_MM
         from sweep_foldcheck import require_keys

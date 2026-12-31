@@ -1,0 +1,249 @@
+{
+  "order": "min, median, max in mm. Shirt at four rows, edge at last row, jacket at the inside return.",
+  "contact": "The wrist check rejects overlapping shirt layers and arm contact within 150 mm of the cuff centre. The listed upper contacts are separate mesh intersections farther up the arm. A surface visibility test is also needed.",
+  "revision": "barrel and jacket v1",
+  "comparison": {
+    "shot": "11",
+    "who": "Lead",
+    "tick": 29,
+    "fittings": {
+      "stock": {
+        "shirt_mm": [
+          4.399,
+          9.057,
+          16.833
+        ],
+        "jacket_to_shirt_mm": [
+          1.128,
+          7.244,
+          13.891
+        ],
+        "jacket_to_arm_mm": [
+          5.93,
+          18.387,
+          25.24
+        ]
+      },
+      "shirt": {
+        "shirt_mm": [
+          4.399,
+          6.469,
+          8.454
+        ],
+        "jacket_to_shirt_mm": [
+          1.179,
+          11.662,
+          18.205
+        ],
+        "jacket_to_arm_mm": [
+          5.93,
+          18.387,
+          25.24
+        ]
+      },
+      "both": {
+        "shirt_mm": [
+          4.399,
+          6.469,
+          8.454
+        ],
+        "jacket_to_shirt_mm": [
+          1.179,
+          5.499,
+          9.427
+        ],
+        "jacket_to_arm_mm": [
+          5.93,
+          12.217,
+          16.497
+        ]
+      }
+    }
+  },
+  "shots": {
+    "11": {
+      "Lead": {
+        "arm": ".R",
+        "ticks": [
+          23,
+          73
+        ],
+        "checked": 51,
+        "shirt_mm": [
+          4.385,
+          6.623,
+          9.125
+        ],
+        "edge_mm": [
+          5.03,
+          7.643,
+          9.125
+        ],
+        "jacket_to_shirt_mm": [
+          1.168,
+          5.499,
+          9.427
+        ],
+        "jacket_to_arm_mm": [
+          5.603,
+          12.413,
+          17.132
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      },
+      "Junior": {
+        "arm": ".L",
+        "ticks": [
+          23,
+          73
+        ],
+        "checked": 51,
+        "shirt_mm": [
+          4.299,
+          5.711,
+          8.477
+        ],
+        "edge_mm": [
+          4.299,
+          6.263,
+          8.477
+        ],
+        "jacket_to_shirt_mm": [
+          2.697,
+          5.204,
+          7.273
+        ],
+        "jacket_to_arm_mm": [
+          7.04,
+          10.992,
+          13.046
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      },
+      "Senior": {
+        "arm": ".R",
+        "ticks": [
+          23,
+          73
+        ],
+        "checked": 51,
+        "shirt_mm": [
+          4.798,
+          6.755,
+          9.6
+        ],
+        "edge_mm": [
+          5.955,
+          7.717,
+          9.6
+        ],
+        "jacket_to_shirt_mm": [
+          4.158,
+          8.384,
+          14.848
+        ],
+        "jacket_to_arm_mm": [
+          10.745,
+          14.548,
+          22.038
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      }
+    },
+    "28a": {
+      "Lead": {
+        "arm": ".R",
+        "ticks": [
+          1,
+          117
+        ],
+        "checked": 117,
+        "shirt_mm": [
+          4.379,
+          6.564,
+          9.12
+        ],
+        "edge_mm": [
+          5.024,
+          7.569,
+          9.12
+        ],
+        "jacket_to_shirt_mm": [
+          1.169,
+          5.498,
+          9.428
+        ],
+        "jacket_to_arm_mm": [
+          5.604,
+          12.32,
+          17.388
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      },
+      "Junior": {
+        "arm": ".L",
+        "ticks": [
+          1,
+          117
+        ],
+        "checked": 117,
+        "shirt_mm": [
+          4.288,
+          5.747,
+          8.48
+        ],
+        "edge_mm": [
+          4.288,
+          6.231,
+          8.48
+        ],
+        "jacket_to_shirt_mm": [
+          2.581,
+          5.204,
+          7.274
+        ],
+        "jacket_to_arm_mm": [
+          6.916,
+          11.064,
+          13.466
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      },
+      "Senior": {
+        "arm": ".R",
+        "ticks": [
+          1,
+          117
+        ],
+        "checked": 117,
+        "shirt_mm": [
+          4.881,
+          6.787,
+          9.733
+        ],
+        "edge_mm": [
+          6.346,
+          7.726,
+          9.733
+        ],
+        "jacket_to_shirt_mm": [
+          4.158,
+          8.385,
+          14.848
+        ],
+        "jacket_to_arm_mm": [
+          10.909,
+          14.559,
+          21.818
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      }
+    }
+  }
+}

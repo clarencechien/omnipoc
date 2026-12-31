@@ -107,7 +107,7 @@
         "tick": 84,
         "table_min_mm": 6.5669,
         "lower_neck": 0,
-        "shirt_at_armhole": 150,
+        "shirt_at_armhole": 149,
         "neck": 2113
       }
     ],
@@ -199,7 +199,7 @@
       },
       {
         "tick": 84,
-        "table_min_mm": 6.5669,
+        "table_min_mm": 6.5668,
         "lower_neck": 0,
         "shirt_at_armhole": 0,
         "neck": 2111
@@ -263,25 +263,25 @@
       {
         "mm": 0,
         "lower_neck": 0,
-        "shirt_at_armhole": 106,
+        "shirt_at_armhole": 108,
         "neck": 0
       },
       {
         "mm": 2,
         "lower_neck": 0,
-        "shirt_at_armhole": 68,
+        "shirt_at_armhole": 70,
         "neck": 0
       },
       {
         "mm": 4,
         "lower_neck": 0,
-        "shirt_at_armhole": 36,
+        "shirt_at_armhole": 40,
         "neck": 0
       },
       {
         "mm": 6,
         "lower_neck": 0,
-        "shirt_at_armhole": 7,
+        "shirt_at_armhole": 10,
         "neck": 0
       },
       {

@@ -6,6 +6,7 @@ The pixels describe a perspective projection of geometry, not final colour.
 """
 
 import ctypes as C
+from contextlib import contextmanager
 import numpy as np
 
 SHOTS = ("11", "28a")
@@ -262,6 +263,18 @@ def require(takes):
     )
 
 
+@contextmanager
+def before_cuffs():
+    """Isolate the original shoulder and collar from later jacket corrections."""
+    from unittest.mock import patch
+    import sweep_sleeve, sweep_barrel
+
+    with patch.object(sweep_sleeve, "cup_pressure", lambda a: None), patch.object(
+        sweep_sleeve, "clink_lining", return_value=None
+    ), patch.object(sweep_barrel, "active", return_value=False):
+        yield
+
+
 def try_allowances(work):
     """Measure the same seam at five widths without moving the camera or arm."""
     import bpy, location
@@ -277,7 +290,9 @@ def try_allowances(work):
     from unittest.mock import patch
     import sweep_motion
 
-    with patch.object(sweep_motion, "cup_relief", lambda t, tag, h: np.zeros_like(h)):
+    with before_cuffs(), patch.object(
+        sweep_motion, "cup_relief", lambda t, tag, h: np.zeros_like(h)
+    ):
         a = dress(t, work)
     parts = mark(a)
     station = load(work), {who: parts}
@@ -347,6 +362,7 @@ def reprise(work, who, initial):
             stack.enter_context(
                 patch.object(sweep_motion, "cup_relief", lambda t, tag, h: np.zeros_like(h))
             )
+            stack.enter_context(before_cuffs())
             stack.enter_context(patch.object(sweep_table, "neckline_piece", return_value=None))
             stack.enter_context(patch.object(sweep_shirt, "left_yoke", lambda p, chest: p))
             stack.enter_context(patch.object(sweep_shirt, "under_yoke", lambda a: None))

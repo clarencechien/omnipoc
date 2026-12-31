@@ -71,13 +71,31 @@ def interleave(folder, shot, wd):
     return movie, batches, rows
 
 
+def ordered_pickups(folder, shot, length):
+    """Allow a second close insert within a revised wide shot, in that order."""
+    covered = set()
+    for insert, root in ((False, folder), (True, folder / "inserts")):
+        last = 0
+        for path in sorted((root / "pickups").glob(f"{shot}-???-???.mp4")):
+            j = json.loads(path.with_suffix(".json").read_bytes())
+            lo, hi = j["lo"], j["hi"]
+            if not last < lo <= hi <= length or j["engine"] != "CYCLES":
+                raise ValueError("Invalid pickup sequence")
+            span = range(lo, hi + 1)
+            if insert and not covered.issuperset(span):
+                raise ValueError("An insert must replace a checked pickup")
+            covered.update(span)
+            last = hi
+            yield path, j, insert
+
+
 def patch_frames(folder, shot, wd, source, rows, batches):
     """Swap entire separately photographed frames, preserving untouched YUV.
 
     This is an uncompressed, fixed-size intermediate in the working tmpfs.
     The SHA-256 of every decoded frame is compared before any titles are added.
     """
-    paths = sorted((folder / "pickups").glob(f"{shot}-???-???.mp4"))
+    paths = list(ordered_pickups(folder, shot, len(rows)))
     if not paths:
         return source
     expected = frame_hashes(source)
@@ -86,7 +104,6 @@ def patch_frames(folder, shot, wd, source, rows, batches):
     raw = wd / "retake.y4m"
     run(["-i", str(source), "-map", "0:v:0", "-pix_fmt", "yuv420p", "-f", "yuv4mpegpipe", str(raw)])
     size = 1280 * 720 * 3 // 2
-    last = 0
     with raw.open("rb+") as f:
         header = f.readline()
         start = f.tell()
@@ -94,11 +111,8 @@ def patch_frames(folder, shot, wd, source, rows, batches):
             raise ValueError(header)
         if raw.stat().st_size != start + (size + 6) * len(rows):
             raise ValueError("Y4M frame stride")
-        for path in paths:
-            j = json.loads(path.with_suffix(".json").read_bytes())
+        for path, j, insert in paths:
             lo, hi = j["lo"], j["hi"]
-            if lo <= last or j["engine"] != "CYCLES":
-                raise ValueError("Invalid pickup sequence")
             data = confirm(path, shot, lo, hi, j["spp"])
             rows[lo - 1 : hi] = data["frames"]
             expected[lo - 1 : hi] = frame_hashes(path)
@@ -115,7 +129,8 @@ def patch_frames(folder, shot, wd, source, rows, batches):
                     f.write(yuv)
                 if inp.stdout.read(1) or inp.wait():
                     raise ValueError("Wrong pickup length")
-            last = hi
+            if insert:
+                batches[-1]["insert"] = True
     if frame_hashes(raw) != expected:
         raise ValueError("Unintended picture change")
     return raw
@@ -380,6 +395,7 @@ def chapter(folder, out, shot, *, reference=None, crf=None):
         tables=tables,
         lap=lap,
         collars=collars,
+        barrel_ticks=[r["index"] for r in rows if settings(r).get("clink_barrel")],
         sleeves=lens_summary(rows),
         hems=lens_summary(rows, "hems"),
         device="cpu",

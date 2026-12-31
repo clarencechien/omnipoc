@@ -300,6 +300,9 @@ def chapter(folder, out, shot, *, reference=None, crf=None):
 
         require_pull(shot, [settings(row) for row in rows])
         tables, lap = seating_checks(rows)
+        import sweep_collar
+
+        collars = sweep_collar.summary(rows)
         if len({r["sha256"] for r in rows}) != count:
             raise ValueError("Duplicate render")
         lyrics = lyrics_for_edit([shot], subtitle_rows(WORDS))
@@ -376,6 +379,7 @@ def chapter(folder, out, shot, *, reference=None, crf=None):
         chapter_crf=encoded_crf,
         tables=tables,
         lap=lap,
+        collars=collars,
         sleeves=lens_summary(rows),
         hems=lens_summary(rows, "hems"),
         device="cpu",

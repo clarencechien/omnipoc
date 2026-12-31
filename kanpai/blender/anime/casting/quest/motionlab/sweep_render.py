@@ -82,8 +82,14 @@ def confirm(dest, shot, lo, hi, spp):
 def resumed(info, args):
     """Refuse to append another exposure profile to a partial take."""
     from sweep_lap import MEASURED
+    import sweep_collar
 
     for row in info["frames"]:
+        if row.get("shot") in sweep_collar.SHOTS and sweep_collar.forward(
+            row["shot"], row["index"]
+        ):
+            if set(row.get("collar", {})) != set(sweep_collar.MEN):
+                raise ValueError("Cannot resume a fitting without the collar inspection")
         if row.get("shot") in MEASURED and "lap" not in row.get("clearances", {}).get("Senior", {}):
             raise ValueError("The earlier fitting has no trouser measurements")
         if row["threshold"] != args.threshold:
@@ -239,6 +245,23 @@ def build(work, shot):
     return shoot.make(shot, work, False)
 
 
+def temporary_passes(scene, tmp):
+    """Skip ZIP on the three transient EXRs when rendering in shared memory.
+
+    This changes only the storage of half floats before Open Image Denoise.
+    On disk or in a small tmpfs keep Blender's normal compression.
+    """
+    ram = Path("/dev/shm")
+    if not tmp.resolve().is_relative_to(ram):
+        return
+    codec = "NONE" if shutil.disk_usage(tmp).free >= 512 * 1024**2 else "ZIP"
+    from light import guides
+
+    guides(scene, tmp)
+    scene.render.image_settings.exr_codec = codec
+    scene.node_tree.nodes["Contact signals"].format.exr_codec = codec
+
+
 def run(args):
     import bpy
     from studio import shoot
@@ -285,9 +308,12 @@ def run(args):
         hem_contacts,
     )
 
+    import sweep_collar
+
     rays = costume_rays(stage, args.subdivision)
     feet = hem_objects(stage, shot)
     stations = desks(stage, args.subdivision)
+    collars = sweep_collar.prepare(args.work, stage, shot)
     s = stage.s
     s.cycles.device = "CPU"
     s.cycles.samples = args.samples
@@ -345,6 +371,7 @@ def run(args):
             rows = []
             with tempfile.TemporaryDirectory(prefix="sweep-") as d:
                 tmp = Path(d)
+                temporary_passes(s, tmp)
                 for i in range(lo, hi + 1):
                     start = time.monotonic()
                     stage.goto(i, (i - 1) / (LENGTH[shot] - 1))
@@ -352,6 +379,7 @@ def run(args):
                     checks = frame_contacts(stations, i)
                     visibility = lens_contacts(rays, s, i)
                     hems = hem_contacts(feet, i)
+                    neckline = sweep_collar.read(collars, s, shot, i)
                     pose = time.monotonic() - start
                     dest = tmp / f"{i:04d}.png"
                     with quiet():
@@ -375,6 +403,8 @@ def run(args):
                         bytes=dest.stat().st_size,
                         sha256=spool.digest(dest),
                     )
+                    if neckline:
+                        row["collar"] = neckline
                     rows.append(row)
                     if i in args.stills:
                         proof = folder / f"{shot}-{i:03}.png"

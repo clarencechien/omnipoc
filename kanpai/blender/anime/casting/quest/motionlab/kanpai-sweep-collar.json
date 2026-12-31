@@ -1,0 +1,295 @@
+{
+  "shot": "28a",
+  "projection": [
+    1280,
+    720
+  ],
+  "fps": 25,
+  "note": "Nearest triangle at each pixel centre. Isolated torso and suit, no glasses, table or other actors in the projection. Table contact tested separately.",
+  "skin_station": {
+    "Junior": 0.975,
+    "Senior": 0.8
+  },
+  "shirt_region_m": {
+    "actor": "Junior",
+    "side": "L",
+    "min_x": 0.107,
+    "min_z": 0.06
+  },
+  "Junior": {
+    "initial": [
+      {
+        "tick": 1,
+        "table_min_mm": 6.7767,
+        "lower_neck": 0,
+        "shirt_at_armhole": 1064,
+        "neck": 10928
+      },
+      {
+        "tick": 17,
+        "table_min_mm": 6.1627,
+        "lower_neck": 554,
+        "shirt_at_armhole": 297,
+        "neck": 16925,
+        "left_shoulder": {
+          "rise_px": 21.08,
+          "x_px": [
+            219,
+            222,
+            225,
+            228,
+            231,
+            234,
+            237,
+            240,
+            243,
+            246,
+            249,
+            252,
+            255,
+            258,
+            261,
+            264,
+            267,
+            270,
+            273,
+            276,
+            279,
+            282,
+            285,
+            288,
+            291,
+            294,
+            297,
+            300,
+            303,
+            306,
+            309,
+            312
+          ],
+          "y_px": [
+            381.13,
+            381.41,
+            381.15,
+            380.78,
+            380.21,
+            379.51,
+            378.66,
+            377.62,
+            376.45,
+            375.08,
+            373.56,
+            371.93,
+            370.21,
+            368.44,
+            366.66,
+            364.95,
+            363.4,
+            362.03,
+            360.97,
+            360.36,
+            360.33,
+            361.14,
+            362.53,
+            364.13,
+            366.86,
+            371.14,
+            375.19,
+            379.39,
+            383.37,
+            387.12,
+            388.39,
+            389.35
+          ]
+        }
+      },
+      {
+        "tick": 84,
+        "table_min_mm": 6.5669,
+        "lower_neck": 0,
+        "shirt_at_armhole": 150,
+        "neck": 2113
+      }
+    ],
+    "revised": [
+      {
+        "tick": 1,
+        "table_min_mm": 6.7767,
+        "lower_neck": 0,
+        "shirt_at_armhole": 0,
+        "neck": 10859
+      },
+      {
+        "tick": 17,
+        "table_min_mm": 6.1627,
+        "lower_neck": 0,
+        "shirt_at_armhole": 0,
+        "neck": 15243,
+        "left_shoulder": {
+          "rise_px": 13.25,
+          "x_px": [
+            219,
+            222,
+            225,
+            228,
+            231,
+            234,
+            237,
+            240,
+            243,
+            246,
+            249,
+            252,
+            255,
+            258,
+            261,
+            264,
+            267,
+            270,
+            273,
+            276,
+            279,
+            282,
+            285,
+            288,
+            291,
+            294,
+            297,
+            300,
+            303,
+            306,
+            309,
+            312
+          ],
+          "y_px": [
+            381.33,
+            382.12,
+            382.12,
+            381.99,
+            381.73,
+            381.37,
+            380.92,
+            380.34,
+            379.67,
+            378.89,
+            378.03,
+            377.11,
+            376.14,
+            375.14,
+            374.12,
+            373.1,
+            372.09,
+            371.13,
+            370.25,
+            369.59,
+            369.06,
+            368.87,
+            369.18,
+            370.04,
+            371.47,
+            373.19,
+            375.53,
+            377.95,
+            386.58,
+            389.43,
+            392.48,
+            395.65
+          ]
+        }
+      },
+      {
+        "tick": 84,
+        "table_min_mm": 6.5669,
+        "lower_neck": 0,
+        "shirt_at_armhole": 0,
+        "neck": 2111
+      }
+    ]
+  },
+  "Senior": {
+    "initial": [
+      {
+        "tick": 1,
+        "table_min_mm": 5.3889,
+        "lower_neck": 0,
+        "shirt_at_armhole": 0,
+        "neck": 11003
+      },
+      {
+        "tick": 17,
+        "table_min_mm": 4.848,
+        "lower_neck": 2954,
+        "shirt_at_armhole": 0,
+        "neck": 23443
+      },
+      {
+        "tick": 84,
+        "table_min_mm": 4.9702,
+        "lower_neck": 0,
+        "shirt_at_armhole": 0,
+        "neck": 3422
+      }
+    ],
+    "revised": [
+      {
+        "tick": 1,
+        "table_min_mm": 5.3889,
+        "lower_neck": 0,
+        "shirt_at_armhole": 0,
+        "neck": 10999
+      },
+      {
+        "tick": 17,
+        "table_min_mm": 4.848,
+        "lower_neck": 0,
+        "shirt_at_armhole": 0,
+        "neck": 20479
+      },
+      {
+        "tick": 84,
+        "table_min_mm": 4.9702,
+        "lower_neck": 0,
+        "shirt_at_armhole": 0,
+        "neck": 3421
+      }
+    ]
+  },
+  "left_seam": {
+    "shot": "11",
+    "actor": "Junior",
+    "tick": 31,
+    "secondary_relief": false,
+    "samples": [
+      {
+        "mm": 0,
+        "lower_neck": 0,
+        "shirt_at_armhole": 106,
+        "neck": 0
+      },
+      {
+        "mm": 2,
+        "lower_neck": 0,
+        "shirt_at_armhole": 68,
+        "neck": 0
+      },
+      {
+        "mm": 4,
+        "lower_neck": 0,
+        "shirt_at_armhole": 36,
+        "neck": 0
+      },
+      {
+        "mm": 6,
+        "lower_neck": 0,
+        "shirt_at_armhole": 7,
+        "neck": 0
+      },
+      {
+        "mm": 8,
+        "lower_neck": 0,
+        "shirt_at_armhole": 0,
+        "neck": 0
+      }
+    ]
+  }
+}

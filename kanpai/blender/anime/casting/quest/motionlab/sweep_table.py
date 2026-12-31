@@ -362,10 +362,28 @@ def plan(t):
         t.world[:, 1, 3] += gap * SIDES[t.who]
 
 
+def neckline_piece(key, who, shot):
+    if shot in ("11", "28a") and who in ("Junior", "Senior"):
+        # The seated chest retreats at the table lip. Carry the clavicular
+        # patch, folded collar and tie knot with it. Driving only the shirt
+        # pulls the fabric behind the skin when the guest bends forwards.
+        if key.startswith("Throat and collarbones"):
+            return "sternum"
+        if key.startswith(
+            ("Half Windsor", "Turn down collar", "Double fold", "Collar roll", "Collar stand")
+        ):
+            return "chest"
+        if key.startswith(("Button stand", "Pearl button")):
+            return "inside"
+    return None
+
+
 def classify(name, who, shot):
     # Trim and turnbacks ride with their parent pieces. Never move a grip,
     # a finger, or a glass to make the clothing pass the table test.
     key = name.removeprefix("Lining | ").split(" | ")[0]
+    if zone := neckline_piece(key, who, shot):
+        return zone
     if who == "Host" and key.startswith(
         ("Pocket binding", "Loop.", "Lockstitch", "Rolled canvas", "Wrap collar")
     ):
@@ -593,6 +611,10 @@ def group(facing, zone, lining, bench=PUB_TABLE, *, over_lap=False, pre_lift=Fal
         # Give the belt loop a softer turn between shell and shirt. A tight
         # planar projection crushes the leather thickness along the edge.
         depth = (0.018 if zone == "inside" else 0.006) + pad
+        if zone == "sternum":
+            # Ease the covered part another 18 mm behind the shirt. The
+            # existing upper falloff leaves the neck at the jaw untouched.
+            depth = 0.036
         if zone == "waist":
             depth = add(0.010, mul(0.005, ramp(distance, -0.103, -0.038)))
         height = z

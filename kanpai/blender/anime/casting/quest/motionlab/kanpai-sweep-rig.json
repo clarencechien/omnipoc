@@ -2739,12 +2739,12 @@
           ".L": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                3.36,
-                105
+                3.775,
+                104
               ],
               "Forearm": [
-                2.775,
-                22
+                2.809,
+                39
               ],
               "Wrist": [
                 1.872,
@@ -2752,15 +2752,15 @@
               ]
             },
             "elbow_step_change_mm": [
-              1.743,
-              99
+              2.396,
+              100
             ],
-            "lift_deg": 88.06,
-            "lift_tick": 66,
-            "wrist_deg": 33.55,
+            "lift_deg": 91.6,
+            "lift_tick": 67,
+            "wrist_deg": 33.59,
             "elbow_deg": 108.04,
-            "elbow_forward_mm_at_lift": 198.33,
-            "max_collar_shift_mm": 25.88
+            "elbow_forward_mm_at_lift": 198.52,
+            "max_collar_shift_mm": 13.18
           },
           ".R": {
             "peak_step_deg_at_tick": {
@@ -9974,12 +9974,12 @@
           ".L": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                4.725,
+                5.709,
                 6
               ],
               "Forearm": [
-                4.615,
-                7
+                4.974,
+                6
               ],
               "Wrist": [
                 3.086,
@@ -9987,15 +9987,15 @@
               ]
             },
             "elbow_step_change_mm": [
-              4.958,
+              6.319,
               2
             ],
-            "lift_deg": 88.08,
+            "lift_deg": 91.61,
             "lift_tick": 40,
-            "wrist_deg": 33.59,
+            "wrist_deg": 33.74,
             "elbow_deg": 107.21,
-            "elbow_forward_mm_at_lift": 198.48,
-            "max_collar_shift_mm": 25.9
+            "elbow_forward_mm_at_lift": 198.49,
+            "max_collar_shift_mm": 12.63
           },
           ".R": {
             "peak_step_deg_at_tick": {

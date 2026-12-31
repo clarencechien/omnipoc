@@ -364,15 +364,22 @@ def deltoid_slide(q, height, axis, root, distance, compression=0.10):
 def tuck(a, amount=0.036):
     """Take in the shirt at both armholes, preserving placket and cuffs."""
     from sweep_inset import SEATED_REST
-    from sweep_shirt import right_tuck
+    from sweep_shirt import left_yoke, right_tuck, under_yoke
 
     clink = a.take.shot in ("11", "28a")
     forward = clink or a.take.shot in SEATED_REST
-    if a.who != "Senior" or (not forward and a.take.shot not in ("10", "26", "27")):
+    junior = clink and a.who == "Junior"
+    if junior:
+        under_yoke(a)
+    if not junior and (
+        a.who != "Senior" or (not forward and a.take.shot not in ("10", "26", "27"))
+    ):
         return
     t = a.take
     for ob in a.rig.children:
         if ob.type != "MESH" or not ob.name.startswith(("Shirt front.", "Lining | Shirt front.")):
+            continue
+        if junior and not ob.name.removeprefix("Lining | ").startswith("Shirt front.L"):
             continue
         base = np.empty((len(ob.data.vertices), 3), "f")
         ob.data.vertices.foreach_get("co", base.ravel())
@@ -388,7 +395,9 @@ def tuck(a, amount=0.036):
         key = ob.data.shape_keys.key_blocks.get("Tuck") or ob.shape_key_add(
             name="Tuck", from_mix=False
         )
-        if forward:
+        if junior:
+            base = left_yoke(base, t.rest["Chest"][0])
+        elif forward:
             base = right_tuck(base, t.rest["Chest"][0], clink=clink)
         else:
             base[:, 0] -= np.sign(x) * amount * mask
@@ -740,6 +749,10 @@ def relax(a):
         for ob in a.rig.children:
             if ob != p.ob and ob.name != "Lining | " + p.ob.name:
                 continue
+            if a.who == "Junior" and a.take.shot in ("11", "28a") and p.name == "Set sleeve.L":
+                from sweep_shirt import turn_edge
+
+                turn_edge(ob, (n, m))
             area = ob.vertex_groups.new(name="Set-in | tension")
             for i, v in enumerate(band):
                 if v > 0:

@@ -47,7 +47,7 @@ def top(vertices, faces, grid=GRID):
     return result
 
 
-def contour(mesh, graph, view):
+def contour(mesh, graph, view, grid=GRID):
     obj = mesh.evaluated_get(graph)
     data = obj.data
     m = view @ np.asarray(obj.matrix_world)
@@ -59,7 +59,7 @@ def contour(mesh, graph, view):
     xy = (vertices @ m[:2, :3].T + m[:2, 3]) / w[:, None]
     faces = np.empty((len(data.loop_triangles), 3), np.int32)
     data.loop_triangles.foreach_get("vertices", faces.ravel())
-    return top((1 + xy * [1, -1]) * [640, 360], faces)
+    return top((1 + xy * [1, -1]) * [640, 360], faces, grid)
 
 
 def metrics(y):

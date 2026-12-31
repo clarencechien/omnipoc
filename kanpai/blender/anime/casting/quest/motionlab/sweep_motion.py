@@ -35,6 +35,10 @@ def cup_relief(t, tag, collar_height):
     """The long reach already includes clavicle elevation in the source."""
     if t.who == "Lead" and t.shot in ("11", "28a") and tag in t.props:
         return smooth((collar_height + 0.050) / 0.040)
+    if t.who == "Junior" and t.shot in ("11", "28a") and tag == ".L" and tag in t.props:
+        # His left shoulder starts lower. Let him initiate the reach and
+        # settle into the cup only as the clavicle comes above horizontal.
+        return 0.87 * smooth((collar_height + 0.020) / 0.040)
     return np.zeros_like(collar_height)
 
 

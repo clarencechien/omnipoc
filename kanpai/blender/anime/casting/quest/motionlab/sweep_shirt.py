@@ -27,6 +27,76 @@ COAT = ("Coat forepart", "Set sleeve", "Rolled lapel")
 ATTRIBUTE = "inside_shirt_rest"
 
 
+def clavicle(base, grid):
+    """Taper the hidden lower left edge into the shirt under the raised arm.
+
+    Keep the neck, centre of the open V and right side fixed. Use the cloth
+    designer's longitudinal coordinate so this follows a turn of the head.
+    """
+    rows, cols = grid
+    if rows != 61 or len(base) != rows * cols:
+        raise ValueError("Unexpected clavicular rings")
+    u = np.repeat(np.linspace(0.0, 1.0, rows), cols)
+    taper = smooth((u - 0.708) / 0.263) * smooth((base[:, 0] - 0.042) / 0.063)
+    return base + taper[:, None] * [-0.026, 0.013, 0.0]
+
+
+def under_yoke(a):
+    (ob,) = (
+        o
+        for o in a.rig.children
+        if o.type == "MESH" and o.name.startswith("Throat and collarbones")
+    )
+    q = np.empty((len(ob.data.vertices), 3), "f")
+    ob.data.vertices.foreach_get("co", q.ravel())
+    if not ob.data.shape_keys:
+        ob.shape_key_add(name="Basis", from_mix=False)
+    p = clavicle(q, a.collar_surface.shape[:2])
+    shape = ob.shape_key_add(name="Clavicle under poplin", from_mix=False)
+    shape.data.foreach_set("co", p.astype("f").ravel())
+    shape.value = 1.0
+    ob.data.update()
+
+
+def underlap(base):
+    """Turn 8 mm of the leading sleeve edge under the jacket opening.
+
+    The two independently smoothed edges can part in projection even
+    with a common sewing line on the coarse grid. Continue each column
+    along its own tangent. Leave the rest of the sleeve untouched.
+    """
+    if base.ndim != 3 or base.shape[0] < 5 or base.shape[2] != 3:
+        raise ValueError("Expected the sleeve pattern in rings")
+    axis = base[0] - base[2]
+    if np.any(np.linalg.norm(axis, axis=1) < 1.0e-6):
+        raise ValueError("Collapsed sleeve columns")
+    fade = smooth(1.0 - np.arange(len(base)) / 4.0)
+    return base + 0.008 * fade[:, None, None] * unit(axis)
+
+
+def turn_edge(ob, grid):
+    q = np.empty((len(ob.data.vertices), 3), "f")
+    ob.data.vertices.foreach_get("co", q.ravel())
+    if not ob.data.shape_keys:
+        ob.shape_key_add(name="Basis", from_mix=False)
+    key = ob.shape_key_add(name="Turned allowance", from_mix=False)
+    key.data.foreach_set("co", underlap(q.reshape(*grid, 3)).astype("f").ravel())
+    key.value = 1.0
+    ob.data.update()
+
+
+def left_yoke(base, chest):
+    """Pull the junior diner's shirt back under the raised left sleeve.
+
+    Work in rest coordinates, before the armature. The front, lining and
+    seam share the easing. The untouched strip at the centre holds the
+    open placket, and the back retains its length across the shoulders.
+    """
+    x, y, z = (base - chest).T
+    ease = smooth((x - 0.045) / 0.092) * smooth((z - 0.014) / 0.14) * smooth((0.14 - y) / 0.09)
+    return base + ease[:, None] * [-0.039, 0.030, -0.017]
+
+
 def right_tuck(base, chest, *, clink=False):
     """Take in the shirt around the rear of the right lapel only.
 

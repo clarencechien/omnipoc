@@ -25,6 +25,30 @@ ROOT = os.getenv("KANPAI_SWEEP")
 
 
 class Frames(unittest.TestCase):
+    def test_only_drop_exr_zip_with_room_in_shared_memory(self):
+        from unittest.mock import Mock, patch
+
+        scene = SimpleNamespace(
+            render=SimpleNamespace(image_settings=SimpleNamespace(exr_codec="ZIP")),
+            node_tree=SimpleNamespace(
+                nodes={"Contact signals": SimpleNamespace(format=SimpleNamespace(exr_codec="ZIP"))}
+            ),
+        )
+        tmp = Path("/dev/shm/sweep-trial")
+        guides = Mock()
+        with patch.dict("sys.modules", {"light": SimpleNamespace(guides=guides)}), patch.object(
+            render.shutil, "disk_usage"
+        ) as space:
+            render.temporary_passes(scene, Path("/tmp/sweep-trial"))
+            space.assert_not_called()
+            guides.assert_not_called()
+            for mb, codec in ((512, "NONE"), (511, "ZIP")):
+                space.return_value = SimpleNamespace(free=mb * 1024**2)
+                render.temporary_passes(scene, tmp)
+                guides.assert_called_with(scene, tmp)
+                self.assertEqual(scene.render.image_settings.exr_codec, codec)
+                self.assertEqual(scene.node_tree.nodes["Contact signals"].format.exr_codec, codec)
+
     def test_continuous_intro_audio_and_separate_excerpts(self):
         from cut_motion import music
 
@@ -660,6 +684,12 @@ class Release(unittest.TestCase):
                 tables={},
                 hems={},
             )
+            if k in ("11", "28a"):
+                frontal = 73 if k == "11" else n
+                take["collars"] = {
+                    who: dict(checked=frontal, visible=frontal, review=[])
+                    for who in ("Junior", "Senior")
+                }
             for who, entry in self.rig[k]["actors"].items():
                 take["sleeves"][who]["review"] = []
                 if "support_surface" in entry:
@@ -695,6 +725,7 @@ class Release(unittest.TestCase):
         ):
             result = coverage.report(movie, shots, strict=True)
         self.assertIn("99,968", result)
+        self.assertIn("380 個角色影格", result)
         self.assertIn(f"{sum(6*LENGTH[k] for k in MEASURED):,} 對面料", result)
 
     def test_each_side_and_each_guest_are_required(self):
@@ -1534,6 +1565,16 @@ class CameraTests(unittest.TestCase):
                 motion.cup_relief(t, ".R", h), [0, 0.5, 1] if shot != "21" else [0, 0, 0]
             )
             np.testing.assert_array_equal(motion.cup_relief(t, ".L", h), np.zeros(3))
+
+    def test_junior_reaches_before_the_loaded_shoulder_settles(self):
+        heights = np.array([-0.022, 0, 0.021])
+        for shot in ("11", "28a", "09", "20", "21", "28d"):
+            t = SimpleNamespace(shot=shot, who="Junior", props={".L": None})
+            target = [0.0, 0.435, 0.87] if shot in ("11", "28a") else [0, 0, 0]
+            np.testing.assert_allclose(motion.cup_relief(t, ".L", heights), target)
+            np.testing.assert_array_equal(motion.cup_relief(t, ".R", heights), np.zeros(3))
+            t.props = {}
+            np.testing.assert_array_equal(motion.cup_relief(t, ".L", heights), np.zeros(3))
 
     def test_seam_taper_does_not_move_the_lower_sleeve(self):
         from sweep_sleeve import turn_seam

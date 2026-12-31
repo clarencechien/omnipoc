@@ -192,17 +192,37 @@ def review_paths(shots, jump=None, matches=()):
     return paths
 
 
-def reviewed(shot, path, parts):
-    """Tie a published clip to its camera, pickup batches and bilingual timeline."""
-    info = json.loads(path.with_suffix(".json").read_bytes())
+def review_offset(shot, info):
+    """Locate one cut in a continuous, independently published excerpt."""
+    takes = info.get("takes")
     if (
-        info.get("takes") != [shot]
+        not isinstance(takes, list)
+        or shot not in takes
+        or any(k not in BOUNDS for k in takes)
+        or any(BOUNDS[a][1] != BOUNDS[b][0] for a, b in zip(takes, takes[1:]))
+        or set(info.get("retakes", {})) != set(takes)
         or info.get("languages") != ["ja", "zh-Hant"]
         or info.get("dimensions") != [1280, 720]
         or info.get("fps") != FPS
-        or info.get("frames") != LENGTH[shot]
+        or info.get("frames") != sum(LENGTH[k] for k in takes)
     ):
-        raise ValueError((shot, "Expected a bilingual standalone excerpt"))
+        raise ValueError((shot, "Expected a bilingual standalone excerpt with continuous cuts"))
+    return BOUNDS[shot][0] - BOUNDS[takes[0]][0]
+
+
+def review_frames(shot, path):
+    info = json.loads(path.with_suffix(".json").read_bytes())
+    offset = review_offset(shot, info)
+    frames = frame_hashes(path)
+    if len(frames) != info["frames"]:
+        raise ValueError((shot, "Truncated review"))
+    return frames[offset : offset + LENGTH[shot]]
+
+
+def reviewed(shot, path, parts):
+    """Tie a published clip to its camera, pickup batches and bilingual timeline."""
+    info = json.loads(path.with_suffix(".json").read_bytes())
+    review_offset(shot, info)
     take = info["retakes"][shot]
     if (
         digest(path) != info["sha256"]
@@ -217,8 +237,9 @@ def reviewed(shot, path, parts):
 
 def match_review(shot, path, parts, dest):
     review_hash = reviewed(shot, path, parts)
-    copy_range(path, 0, LENGTH[shot], dest)
-    if frame_hashes(path) != frame_hashes(dest):
+    start = review_offset(shot, json.loads(path.with_suffix(".json").read_bytes()))
+    copy_range(path, start, LENGTH[shot], dest)
+    if review_frames(shot, path) != frame_hashes(dest):
         raise ValueError((shot, "Picture mismatch after removing excerpt audio"))
     return review_hash
 
@@ -359,7 +380,7 @@ def publish(work, out, shots, *, movie=False, reel=None, jump=None, matches=()):
                 dimensions=[1280, 720],
                 fps=FPS,
                 takes=list(titles),
-                audio="source excerpts with cut fades",
+                audio="source excerpts with fades at the ends of noncontiguous runs",
                 languages=["ja", "zh-Hant"],
                 retakes=info,
             )

@@ -1,8 +1,10 @@
 # 乾杯クエスト｜從一隻手到六位角色的 3D 動畫製作指南
 
+**從第一個抬手動作看起**　[掀暖簾接五人招手 · 9.92 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-welcome.mp4) · [主角肩線](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-door.jpg) · [店內五處放大](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-welcome.jpg) · [辦公室擊掌 · 4.96 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fives.mp4)
+
 **中段跳起來乾杯**　[九秒雙語片段](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-jump.mp4) · [六人逐一比較](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cast.mp4) · [肩膀、袖管、穿桌和步態的教訓](#這一輪學到的事) · [逐鏡檢查順序](#把修正帶回其他鏡頭)
 
-以下第 28d 鏡的全曲是這次比對的前一版。第 21 鏡的九秒重拍另列在上方。
+以下第 28d 鏡的全曲是這次比對的前一版。第 02、03、20、21 鏡的短片列在上方。
 
 [**片尾居酒屋舉杯 · 5.84 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-28d-lyrics.mp4) · [六人逐一比較 · 18.24 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-focus.mp4) · [**下載雙語全曲 · 3 分 17.60 秒 · 64.6 MB**](kanpai/blender/anime/casting/quest/motionlab/kanpai-lift-mv.mp4)
 

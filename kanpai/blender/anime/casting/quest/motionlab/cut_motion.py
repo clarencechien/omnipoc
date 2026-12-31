@@ -65,12 +65,20 @@ def clips(work, shots):
 
 
 def music(shots, stream=1):
-    """Assemble noncontiguous audio, keeping the original clock inside each take."""
-    n = len(shots)
+    """Keep the recording continuous across adjacent picture cuts."""
+    runs = []
+    for shot in shots:
+        start, after = BOUNDS[shot]
+        if runs and runs[-1][1] == start:
+            runs[-1] = (runs[-1][0], after)
+        else:
+            runs.append((start, after))
+    if not runs:
+        raise ValueError("Nothing to excerpt")
+    n = len(runs)
     taps = "".join(f"[t{i}]" for i in range(n))
     graph = [f"[{stream}:a]asplit={n}{taps}"]
-    for i, shot in enumerate(shots):
-        start, after = BOUNDS[shot]
+    for i, (start, after) in enumerate(runs):
         fi = 0.025 if i == 0 else 0.075
         fo = 0.160 if i == n - 1 else 0.10
         fade = (after - start) / FPS - fo

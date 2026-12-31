@@ -25,6 +25,18 @@ ROOT = os.getenv("KANPAI_SWEEP")
 
 
 class Frames(unittest.TestCase):
+    def test_continuous_intro_audio_and_separate_excerpts(self):
+        from cut_motion import music
+
+        continuous = music({"02": None, "03": None})
+        self.assertEqual(continuous, music(iter(["02", "03"])))
+        self.assertIn("atrim=start=9.7200:end=19.6400", continuous)
+        self.assertEqual(continuous.count("afade"), 2)
+        self.assertEqual(music(["02", "03", "10"]).count("atrim"), 2)
+        self.assertEqual(music(["03", "02"]).count("atrim"), 2)
+        with self.assertRaises(ValueError):
+            music([])
+
     def test_wall_and_sleeve_stay_separate_for_the_whole_take(self):
         self.assertEqual(render.board_finish("20"), "98b7ca")
         self.assertIsNone(render.board_finish("17"))
@@ -172,6 +184,31 @@ class Frames(unittest.TestCase):
             self.assertIn("本輪初拍", (wd / "card.ass").read_text())
             with self.assertRaises(ValueError):
                 compare.card(wd, "early", "new", row, 0, "new.jpg", still=True, fitting=True)
+
+    def test_continuous_review_locates_each_shot_and_rejects_skips(self):
+        import sweep_edit as edit
+
+        receipt = dict(
+            takes=["02", "03"],
+            retakes={"02": {}, "03": {}},
+            languages=["ja", "zh-Hant"],
+            dimensions=[1280, 720],
+            fps=25,
+            frames=248,
+        )
+        self.assertEqual(edit.review_offset("02", receipt), 0)
+        self.assertEqual(edit.review_offset("03", receipt), 146)
+        for seq in (["03", "02"], ["02", "04"], ["02", "02"], ["02", "missing"]):
+            wrong = dict(
+                receipt,
+                takes=seq,
+                retakes=dict.fromkeys(seq),
+                frames=sum(LENGTH.get(k, 0) for k in seq),
+            )
+            with self.assertRaises(ValueError):
+                edit.review_offset("02", wrong)
+        with self.assertRaises(ValueError):
+            edit.review_offset("03", dict(receipt, frames=249))
 
     def test_approved_excerpt_rejects_a_different_source(self):
         import sweep_edit as edit

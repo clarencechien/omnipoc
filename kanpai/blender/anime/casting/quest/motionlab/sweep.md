@@ -6,6 +6,10 @@
 2. **穿上衣服後的網格**　比較細分後的表面。腋下內摺可能有接觸，鏡頭仍看不到皮膚。反過來，桌沿穿過裁片三角形，所有頂點仍可能在桌外。需要分別驗遮擋、邊面相交與桌內頂點。
 3. **剪回去的成片**　每對比較取相同的全曲格號。重拍過的章節跟新成片比，沿用的章節跟前版比，另外比對 AAC、章節時間和兩排歌詞。
 
+[**開場進門與招手 · 9.92 秒**](kanpai-sweep-welcome.mp4) · [掀簾肩線](kanpai-sweep-door.jpg) · [店內五處放大](kanpai-sweep-welcome.jpg) · [兩鏡紀錄](kanpai-sweep-welcome.json)
+
+第 02、03 鏡在全曲 **00:09.72 至 00:19.64**。主角的背面先看鎖骨和袖山怎麼抬起。進門後，先看店長、後輩和前輩，再看前排兩人。粉紅色上衣的右袖向外展開，黃色上衣的左手晚幾拍才揮起來。最後在啤酒近景左側看後輩的手腕。第一次試拍的第 03 鏡有 14 格在攝影機方向測到上臂皮膚，其中後輩 13 格、馬尾女生 1 格。重拍後五人各 102 格，共 510 個角色影格，袖管、桌板和吧檯檢查都沒再標出這類問題。
+
 [**九秒跳杯片段**](kanpai-sweep-jump.mp4) · [**六人逐一對照**](kanpai-sweep-cast.mp4) · [對照圖](kanpai-sweep-cast.jpg) · [拍攝紀錄](kanpai-sweep-jump.json) · [每個人對應的格號](kanpai-sweep-cast.json)
 
 第 21 鏡在全曲 **01:48.36 至 01:57.36**。225 格全都重新拍攝，包含起跳、主角近景、回到全景和落地。每格都在實際攝影機上測六個人，共 1,350 個角色影格。袖管檢查沒有找到穿出布面的手臂，桌板與吧檯檢查也沒抓到相交。檢查範圍見下方說明。CPU 跑完這一版的 Cycles、布料、髮絲和檢查約 3 小時 5 分，另有試算。六人對照是兩版加歌詞之前的畫面，每人取連續 52 格，以正常速度播放，左為舊版，右為新版。廣角的攝影機也有調整，兩版同一個人的位置會有差異。
@@ -335,6 +339,21 @@ python3 sweep_compare.py "$out/review/kanpai-sweep-jump.mp4" "$out/review" --jum
 python3 sweep_compare.py "$out/kanpai-sweep-mv.mp4" "$out" \
     --prints "$out/prints" --clean-base "$work/kanpai-performance-source.mp4"
 ```
+
+## 讓相鄰的鏡頭連續播放
+
+第 02 鏡有 146 格，第 03 鏡有 102 格。這段短片只需要在兩端淡入與淡出。讓[音訊剪輯](cut_motion.py)把相鄰的歌詞與音樂時段合成一段，保留第 146、147 格之間的連續聲音。畫面仍可各自驗收，全曲接片時可以對同一支短片指定兩次 `--match`。
+
+```bash
+python3 sweep_edit.py "$out/prints" "$out/review" 02 03 --reel welcome
+python3 sweep_proof.py "$out/prints" "$out/review/kanpai-sweep-welcome.jpg" 03 \
+    --clean-base "$work/kanpai-performance-source.mp4"
+clip="$out/review/kanpai-sweep-welcome.mp4"
+python3 sweep_edit.py "$out/prints" "$out/intro" 02 03 --movie \
+    --match 02 "$clip" --match 03 "$clip"
+```
+
+同一個片段裡可以切鏡位。把兩個沒有相鄰的章節接成試看片時，樂曲會有中斷，這種試看片無法當成連續鏡頭的來源。
 
 ## 防止剪回舊鏡頭
 

@@ -10,7 +10,7 @@ from pathlib import Path
 from cut_motion import HERE, BOUNDS, LENGTH, FPS, TOTAL, IDS
 from cut_motion import chapter_list, check_picture, digest, frame_hashes, sound
 from score import NAMES
-from sweep_edit import BASE, SOURCE, review_paths, reviewed
+from sweep_edit import BASE, SOURCE, review_paths, reviewed, review_frames
 
 PRIOR = {"23": "河堤步態", "30a": "離店步態", "28d": "座位碰杯"}
 ESTABLISHING = {"01", "14", "29b", "30c"}
@@ -145,7 +145,13 @@ def report(movie, required, jump=JUMP, matches=()):
     for k, take in takes.items():
         signed = take.get("matched_excerpt")
         if signed and k not in references:
-            default = {"20": "fives", "10": "cake", "22": "sprint"}.get(k)
+            default = {
+                "02": "welcome",
+                "03": "welcome",
+                "20": "fives",
+                "10": "cake",
+                "22": "sprint",
+            }.get(k)
             if not default:
                 raise ValueError((k, "Pass the checked clip with --match"))
             references[k] = HERE / f"kanpai-sweep-{default}.mp4"
@@ -158,7 +164,7 @@ def report(movie, required, jump=JUMP, matches=()):
         frame_hashes(movie),
         shots,
         required,
-        {k: frame_hashes(path) for k, path in references.items()},
+        {k: review_frames(k, path) for k, path in references.items()},
     )
     if sum(delta.values()) + meta["unmodified_frames"] != TOTAL:
         raise ValueError("Incorrect change count")

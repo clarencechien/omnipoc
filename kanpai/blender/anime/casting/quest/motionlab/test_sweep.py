@@ -458,6 +458,66 @@ class Soles(unittest.TestCase):
         self.assertGreater(add[17], add[15])
         np.testing.assert_allclose(add[50:], 0, atol=1.0e-10)
 
+    def test_shoe_roll_uses_the_subframe_that_was_drawn(self):
+        from sweep_steps import ShoeTrack, roll_report
+
+        local = np.array(
+            [[x, y, z] for x in (-0.04, 0.04) for y in (-0.20, 0.05) for z in (-0.114, -0.09)]
+        )
+        start = np.array([0.14, 0.58, 1.12])
+        rotation = xr(0.012)
+        first = local @ rotation.T + start
+        track = ShoeTrack(first, start, rotation)
+        gaps = []
+        pitch = []
+        for i, deg in enumerate((-8.0, -3.65, 0, 8.2, 13.1)):
+            p = local @ xr(np.radians(deg)).T + [1.3, 0.24, 0.2]
+            z = p[:, 2] - p[:, 2].min() + (0.01 if i in (0, 4) else 0.0007)
+            h, angle = track.sample(p, z)
+            gaps.append(h)
+            pitch.append(angle)
+            self.assertAlmostEqual(deg, angle)
+        result = roll_report(np.asarray(gaps), np.asarray(pitch))
+        self.assertEqual(
+            [(r["frame"], r["phase"]) for r in result["transitions"]],
+            [(2, "landing"), (4, "release")],
+        )
+        self.assertAlmostEqual(result["transitions"][0]["heel_mm"], 0.7)
+        self.assertAlmostEqual(result["transitions"][1]["forefoot_mm"], 0.7)
+        self.assertLess(track.worst_mm, 0.0001)
+        for bad in [p[1:], p * [1, 1, -1], p * [1, 0.96, 1], p[[1, 0, 2, 3, 4, 5, 6, 7]]]:
+            with self.assertRaises(ValueError):
+                track.sample(bad, bad[:, 2])
+        with self.assertRaises(ValueError):
+            ShoeTrack(local[local[:, 1] > 0.01], np.zeros(3), np.eye(3))
+
+    def test_release_records_the_mesh_support_on_every_walking_shot(self):
+        data = json.loads(Path(__file__).with_name("kanpai-sweep-feet.json").read_bytes())
+        for edition in ("original", "updated"):
+            for k in gait.WALK:
+                actors = data[edition][k]["actors"]
+                self.assertEqual(set(actors), set(stage.walkers(k)))
+                for stats in actors.values():
+                    self.assertEqual(stats["frames"], LENGTH[k])
+                    for s in gait.SIDES:
+                        report = stats["sides"][s]["roll"]
+                        self.assertLess(report["max_rigid_error_mm"], 0.025)
+                        for row in report["transitions"]:
+                            self.assertIn(row["support"], ("heel", "forefoot", "middle"))
+                            self.assertIn(row["phase"], ("release", "landing"))
+                            self.assertTrue(1 < row["frame"] < LENGTH[k])
+                            self.assertLessEqual(
+                                row["minimum_mm"], min(2.0, row["heel_mm"], row["forefoot_mm"])
+                            )
+        walk = data["updated"]["30b"]["actors"]["Lead"]
+        self.assertEqual((walk["keys"], walk["frames"]), (150, 145))
+        hit = next(t for t in walk["sides"][".L"]["roll"]["transitions"] if t["frame"] == 49)
+        self.assertEqual((hit["phase"], hit["support"]), ("landing", "heel"))
+        self.assertGreater(hit["forefoot_mm"], 10)
+        import sweep_proof
+
+        self.assertIn(49, [frame[0] for frame in sweep_proof.FRAMES["30b"]])
+
     def test_platform_roll_on_actual_shoes(self):
         data = json.loads(Path(__file__).with_name("kanpai-sweep-feet.json").read_bytes())
         revised = data["updated"]["22"]["actors"]["Lead"]

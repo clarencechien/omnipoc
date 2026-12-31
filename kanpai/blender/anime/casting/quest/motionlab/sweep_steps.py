@@ -9,20 +9,19 @@ from contextlib import nullcontext
 from itertools import combinations
 from pathlib import Path
 import argparse, json, sys
-import bpy
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sweep_audit import takes, stage, joins
 from sweep_gait import WALK, SIDES, shoe, contact_spans
-from inspect_steps import soles, elevation
 from joints import length, point
-from studio import clear
 from score import LENGTH
 
 
 def height(k, vertices):
     if k == "22":
+        from inspect_steps import elevation
+
         return elevation(k, vertices)
     if k == "02":
         x = np.abs(vertices[:, 0])
@@ -48,6 +47,12 @@ def roll_report(clearance, pitch):
                     phase=phase,
                     frame=int(i + 1),
                     pitch_deg=round(float(pitch[i]), 2),
+                    minimum_mm=round(float(low[i]), 3),
+                    support=(
+                        "heel"
+                        if heel[i] == low[i]
+                        else "forefoot" if forefoot[i] == low[i] else "middle"
+                    ),
                     heel_mm=round(float(heel[i]), 3),
                     forefoot_mm=round(float(forefoot[i]), 3),
                 )
@@ -59,7 +64,49 @@ def roll_report(clearance, pitch):
     )
 
 
+class ShoeTrack:
+    """Read the angle of the drawn sole even between two animation keys.
+
+    The heel and outsole have constant topology. Identify their regions
+    on the first displayed frame, then use the positions Blender evaluated
+    at each presentation time. Reject an index change or a deforming sole.
+    """
+
+    def __init__(self, points, ankle, rotation):
+        local = (points - ankle) @ rotation
+        self.heel = local[:, 1] > 0.015
+        self.forefoot = local[:, 1] < -0.172
+        if not self.heel.any() or not self.forefoot.any():
+            raise ValueError("Refit the shoe regions for this character")
+        self.centered = local - local.mean(0)
+        if np.linalg.matrix_rank(self.centered) != 3:
+            raise ValueError("Need the thickness of the outsole")
+        self.inverse = np.linalg.pinv(self.centered)
+        self.worst_mm = 0.0
+
+    def sample(self, points, z):
+        if points.shape != self.centered.shape:
+            raise ValueError("Changed shoe topology")
+        centered = points - points.mean(0)
+        rt = self.inverse @ centered
+        error = float(length(centered - self.centered @ rt).max() * 1000)
+        if (
+            not np.isfinite(error)
+            or error > 0.025
+            or np.linalg.det(rt) < 0
+            or not np.allclose(rt.T @ rt, np.eye(3), atol=0.0001)
+        ):
+            raise ValueError(("The shoe regions moved relative to one another", error))
+        self.worst_mm = max(self.worst_mm, error)
+        gaps = 1000 * np.array([z.min(), z[self.heel].min(), z[self.forefoot].min()])
+        return gaps, np.rad2deg(np.arctan2(rt[1, 2], rt[2, 2]))
+
+
 def measure(t):
+    import bpy
+    from inspect_steps import soles
+    from studio import clear
+
     scene = clear()
     scene.frame_end = t.F
     if not hasattr(t, "audit"):
@@ -73,12 +120,11 @@ def measure(t):
     projection = np.stack([np.cos(axes), np.sin(axes)])
     bounds = {t.who + side: np.zeros((out, 2, len(axes))) for side in SIDES}
     previous = {}
-    chase = t.shot == "22"
-    if chase:
-        if t.F != out or t.who != "Lead":
-            raise ValueError("Refit running shoe samples to the new actor or clock")
-        axes = {s: shoe(t, s) for s in SIDES}
+    walking = t.shot in WALK
+    if walking:
+        tracks = {}
         clearance = np.zeros((out, 2, 3))
+        pitch = np.zeros((out, 2))
     for index in range(out):
         tick = 1 + index * t.F / out
         scene.frame_set(int(tick), subframe=tick - int(tick))
@@ -93,14 +139,11 @@ def measure(t):
             )
             z = p[:, 2] - height(t.shot, p)
             gaps[index, j] = z.min() * 1.0e3
-            if chase:
-                # Classify the visible mesh by distance along the moving
-                # shoe in the Lead's ankle frame. The toe faces local -Y.
-                ankle, orientation = axes[tag]
-                y = (p - ankle[index]) @ orientation[index, :, 1]
-                clearance[index, j] = 1e3 * np.array(
-                    [z.min(), z[y > 0.015].min(), z[y < -0.172].min()]
-                )
+            if walking:
+                if index == 0:
+                    ankle, rotation = shoe(t, tag)
+                    tracks[tag] = ShoeTrack(p, ankle[0], rotation[0])
+                clearance[index, j], pitch[index, j] = tracks[tag].sample(p, z)
             if index and gaps[index - 1, j] < 2.0 and gaps[index, j] < 2.0:
                 v, q = previous[tag]
                 skid[index, j] = length(p[v, :2] - q) * 1.0e3
@@ -118,10 +161,10 @@ def measure(t):
             slide_over_1mm=(np.flatnonzero(skid[:, j] > 1) + 1).tolist(),
             through_floor=(np.flatnonzero(gaps[:, j] < -0.05) + 1).tolist(),
         )
-        if chase:
-            R = axes[tag][1]
-            pitch = np.rad2deg(np.arctan2(R[:, 2, 1], R[:, 2, 2]))
-            rows[tag]["roll"] = roll_report(clearance[:, j], pitch)
+        if walking:
+            result = roll_report(clearance[:, j], pitch[:, j])
+            result["max_rigid_error_mm"] = round(tracks[tag].worst_mm, 6)
+            rows[tag]["roll"] = result
     return dict(frames=out, keys=t.F, sides=rows, air_ticks=int((gaps.min(1) > 2.0).sum())), bounds
 
 

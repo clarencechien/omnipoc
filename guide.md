@@ -4,7 +4,7 @@
 
 **中段跳起來乾杯**　[九秒雙語片段](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-jump.mp4) · [六人逐一比較](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cast.mp4) · [肩膀、袖管、穿桌和步態的教訓](#這一輪學到的事) · [逐鏡檢查順序](#把修正帶回其他鏡頭)
 
-**其他檢查位置**　[團扇旁的白邊](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fan.jpg) · [生日蛋糕與拍手](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cake.mp4) · [月台跑步](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-sprint.mp4) · [放大看腳跟和腳尖](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-sprint.jpg)
+**其他檢查位置**　[團扇旁的白邊](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fan.jpg) · [生日蛋糕與拍手](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cake.mp4) · [月台跑步](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-sprint.mp4) · [放大看腳跟和腳尖](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-sprint.jpg) · [雪夜步行 · 5.80 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-snowwalk.mp4) · [踩雪時的四處對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-snowwalk.jpg)
 
 以下第 28d 鏡的全曲是這次比對的前一版。上方片段分開驗收，完整替換範圍以全曲逐格比對為準。
 
@@ -191,6 +191,8 @@
 **腳底不滑，還可能像機器人。** 月台趕車的第一次試拍，支撐點每格滑動量不到 0.001 毫米。放大後才看出左腳幾乎整片平著抬起。重做時分開量鞋跟和前掌。第 41 格左腳前掌還在支撐時，鞋跟已離地約 6 公分。第 43 格兩腳都離開月台。第 45 格換右腳鞋跟先落地。這三個時刻連起來看，才能知道力量如何從後腳交到前腳。詳見[趕車的四個量測點](kanpai/blender/anime/casting/quest/motionlab/sweep.md#不滑的鞋也可能踏得很僵)。
 
 **最後要連歌詞一起看。** [月台跑步的鞋底對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-sprint.jpg)能看清蹬地和落腳，舊版全曲的歌詞卻擋住了兩隻鞋。這鏡右下方有空間，兩句歌詞也都在鏡頭內唱完，因此把日文與正體中文一起移過去。看[燒好歌詞的 4.68 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-sprint.mp4)，再查[兩行位置與進出時間](kanpai/blender/anime/casting/quest/motionlab/sweep.md#用燒完歌詞的畫面驗腳步)。跨鏡的歌詞要留在同一位置，避免讀到一半跳動。
+
+**鞋跟落地與雪面壓低各有一個時間。** 把這次六段進店、走路、轉身和跑步的 772 格逐格讀回，在第一格標出鞋跟和前掌，後面跟著同一批頂點。雪地的第 48 格，前腳鞋跟下方的鬆雪已經壓低，左鞋到第 49 格才進入承重範圍。這時鞋跟離基準面 0.42 毫米，前掌還有 10.43 毫米。做比較圖要用[這一格的鞋底位置](kanpai/blender/anime/casting/quest/motionlab/sweep.md#跟著同一批鞋底頂點)，別把場景特效的時間當成接觸時間。
 
 **改步態，也要查整個場景怎麼讀取腳步。** 第 30b 鏡換成鞋跟落地再滾到前掌後，鞋底已經著地，腳踝仍高於舊判斷的門檻，雪地程式找不到任何一步。這次從鞋底真正的承重位置推回腳印中心，分開驅動鞋跟和鞋尖壓雪，保留已經壓過的足跡。下次改步幅、鞋厚或鏡頭時間，記得重查[雪地的 12 次落腳](kanpai/blender/anime/casting/quest/motionlab/sweep.md#鞋底接地後才壓出腳印)。
 

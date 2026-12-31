@@ -189,7 +189,41 @@
                 144,
                 145,
                 146
-              ]
+              ],
+              "roll": {
+                "transitions": [
+                  {
+                    "phase": "landing",
+                    "frame": 89,
+                    "pitch_deg": -12.58,
+                    "minimum_mm": -13.553,
+                    "support": "forefoot",
+                    "heel_mm": 25.68,
+                    "forefoot_mm": -13.553
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 121,
+                    "pitch_deg": 0.0,
+                    "minimum_mm": -8.508,
+                    "support": "middle",
+                    "heel_mm": 77.709,
+                    "forefoot_mm": -5.499
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 139,
+                    "pitch_deg": -7.65,
+                    "minimum_mm": -4.187,
+                    "support": "heel",
+                    "heel_mm": -4.187,
+                    "forefoot_mm": 30.183
+                  }
+                ],
+                "max_pitch_step_deg": 6.851,
+                "max_pitch_acceleration_deg_per_frame2": 4.645,
+                "max_rigid_error_mm": 6.7e-05
+              }
             },
             ".R": {
               "low_mm": -17.713,
@@ -233,7 +267,50 @@
                 139,
                 140,
                 143
-              ]
+              ],
+              "roll": {
+                "transitions": [
+                  {
+                    "phase": "landing",
+                    "frame": 113,
+                    "pitch_deg": 4.61,
+                    "minimum_mm": -17.713,
+                    "support": "forefoot",
+                    "heel_mm": 96.053,
+                    "forefoot_mm": -17.713
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 116,
+                    "pitch_deg": -3.73,
+                    "minimum_mm": 1.367,
+                    "support": "middle",
+                    "heel_mm": 82.577,
+                    "forefoot_mm": 14.564
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 125,
+                    "pitch_deg": -8.37,
+                    "minimum_mm": 0.091,
+                    "support": "forefoot",
+                    "heel_mm": 168.304,
+                    "forefoot_mm": 0.091
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 143,
+                    "pitch_deg": 13.91,
+                    "minimum_mm": -0.465,
+                    "support": "forefoot",
+                    "heel_mm": 254.822,
+                    "forefoot_mm": -0.465
+                  }
+                ],
+                "max_pitch_step_deg": 5.444,
+                "max_pitch_acceleration_deg_per_frame2": 4.426,
+                "max_rigid_error_mm": 8.9e-05
+              }
             }
           },
           "air_ticks": 91
@@ -314,7 +391,104 @@
                 129,
                 130,
                 131
-              ]
+              ],
+              "roll": {
+                "transitions": [
+                  {
+                    "phase": "release",
+                    "frame": 10,
+                    "pitch_deg": 0.48,
+                    "minimum_mm": 0.627,
+                    "support": "middle",
+                    "heel_mm": 1.693,
+                    "forefoot_mm": 3.369
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 22,
+                    "pitch_deg": -5.36,
+                    "minimum_mm": 1.271,
+                    "support": "heel",
+                    "heel_mm": 1.271,
+                    "forefoot_mm": 26.36
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 35,
+                    "pitch_deg": 0.38,
+                    "minimum_mm": 0.63,
+                    "support": "middle",
+                    "heel_mm": 1.422,
+                    "forefoot_mm": 3.426
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 47,
+                    "pitch_deg": -4.53,
+                    "minimum_mm": 1.11,
+                    "support": "heel",
+                    "heel_mm": 1.11,
+                    "forefoot_mm": 22.863
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 60,
+                    "pitch_deg": 0.18,
+                    "minimum_mm": 0.467,
+                    "support": "middle",
+                    "heel_mm": 0.707,
+                    "forefoot_mm": 3.372
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 72,
+                    "pitch_deg": -3.58,
+                    "minimum_mm": 0.919,
+                    "support": "heel",
+                    "heel_mm": 0.919,
+                    "forefoot_mm": 18.805
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 85,
+                    "pitch_deg": 0.6,
+                    "minimum_mm": 0.947,
+                    "support": "middle",
+                    "heel_mm": 2.361,
+                    "forefoot_mm": 3.619
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 97,
+                    "pitch_deg": -2.65,
+                    "minimum_mm": 0.655,
+                    "support": "heel",
+                    "heel_mm": 0.655,
+                    "forefoot_mm": 14.737
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 109,
+                    "pitch_deg": -0.0,
+                    "minimum_mm": -0.072,
+                    "support": "heel",
+                    "heel_mm": -0.072,
+                    "forefoot_mm": 3.22
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 122,
+                    "pitch_deg": -1.74,
+                    "minimum_mm": 0.369,
+                    "support": "heel",
+                    "heel_mm": 0.369,
+                    "forefoot_mm": 10.745
+                  }
+                ],
+                "max_pitch_step_deg": 7.152,
+                "max_pitch_acceleration_deg_per_frame2": 6.233,
+                "max_rigid_error_mm": 9.3e-05
+              }
             },
             ".R": {
               "low_mm": -0.2523,
@@ -365,7 +539,104 @@
                 120,
                 121,
                 122
-              ]
+              ],
+              "roll": {
+                "transitions": [
+                  {
+                    "phase": "landing",
+                    "frame": 10,
+                    "pitch_deg": -2.68,
+                    "minimum_mm": 0.568,
+                    "support": "heel",
+                    "heel_mm": 0.568,
+                    "forefoot_mm": 14.769
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 22,
+                    "pitch_deg": 0.11,
+                    "minimum_mm": 0.052,
+                    "support": "middle",
+                    "heel_mm": 0.154,
+                    "forefoot_mm": 3.062
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 35,
+                    "pitch_deg": -1.69,
+                    "minimum_mm": 0.355,
+                    "support": "heel",
+                    "heel_mm": 0.355,
+                    "forefoot_mm": 10.542
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 47,
+                    "pitch_deg": 0.12,
+                    "minimum_mm": 0.237,
+                    "support": "middle",
+                    "heel_mm": 0.347,
+                    "forefoot_mm": 3.222
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 59,
+                    "pitch_deg": -7.31,
+                    "minimum_mm": 1.858,
+                    "support": "heel",
+                    "heel_mm": 1.858,
+                    "forefoot_mm": 34.858
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 72,
+                    "pitch_deg": 0.03,
+                    "minimum_mm": 0.074,
+                    "support": "middle",
+                    "heel_mm": 0.101,
+                    "forefoot_mm": 3.291
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 84,
+                    "pitch_deg": -6.52,
+                    "minimum_mm": 1.757,
+                    "support": "heel",
+                    "heel_mm": 1.757,
+                    "forefoot_mm": 31.569
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 97,
+                    "pitch_deg": 0.0,
+                    "minimum_mm": -0.095,
+                    "support": "middle",
+                    "heel_mm": -0.095,
+                    "forefoot_mm": 3.197
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 109,
+                    "pitch_deg": -5.66,
+                    "minimum_mm": 1.636,
+                    "support": "heel",
+                    "heel_mm": 1.636,
+                    "forefoot_mm": 27.973
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 122,
+                    "pitch_deg": 0.0,
+                    "minimum_mm": -0.252,
+                    "support": "heel",
+                    "heel_mm": -0.252,
+                    "forefoot_mm": 3.04
+                  }
+                ],
+                "max_pitch_step_deg": 7.169,
+                "max_pitch_acceleration_deg_per_frame2": 6.344,
+                "max_rigid_error_mm": 6.8e-05
+              }
             }
           },
           "air_ticks": 0
@@ -521,7 +792,41 @@
                 106,
                 107,
                 108
-              ]
+              ],
+              "roll": {
+                "transitions": [
+                  {
+                    "phase": "release",
+                    "frame": 87,
+                    "pitch_deg": 1.04,
+                    "minimum_mm": 1.086,
+                    "support": "middle",
+                    "heel_mm": 3.78,
+                    "forefoot_mm": 3.534
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 98,
+                    "pitch_deg": -3.76,
+                    "minimum_mm": 0.649,
+                    "support": "heel",
+                    "heel_mm": 0.649,
+                    "forefoot_mm": 19.241
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 108,
+                    "pitch_deg": 0.0,
+                    "minimum_mm": -0.471,
+                    "support": "middle",
+                    "heel_mm": -0.471,
+                    "forefoot_mm": 2.821
+                  }
+                ],
+                "max_pitch_step_deg": 8.483,
+                "max_pitch_acceleration_deg_per_frame2": 5.65,
+                "max_rigid_error_mm": 6.8e-05
+              }
             },
             ".R": {
               "low_mm": -0.3242,
@@ -569,7 +874,41 @@
                 115,
                 116,
                 117
-              ]
+              ],
+              "roll": {
+                "transitions": [
+                  {
+                    "phase": "landing",
+                    "frame": 86,
+                    "pitch_deg": -5.99,
+                    "minimum_mm": 1.334,
+                    "support": "heel",
+                    "heel_mm": 1.334,
+                    "forefoot_mm": 28.985
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 98,
+                    "pitch_deg": 0.44,
+                    "minimum_mm": -0.013,
+                    "support": "middle",
+                    "heel_mm": 0.957,
+                    "forefoot_mm": 2.748
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 108,
+                    "pitch_deg": -3.2,
+                    "minimum_mm": 0.655,
+                    "support": "heel",
+                    "heel_mm": 0.655,
+                    "forefoot_mm": 16.987
+                  }
+                ],
+                "max_pitch_step_deg": 8.462,
+                "max_pitch_acceleration_deg_per_frame2": 6.128,
+                "max_rigid_error_mm": 7.1e-05
+              }
             }
           },
           "air_ticks": 0
@@ -662,7 +1001,104 @@
                 114,
                 115,
                 116
-              ]
+              ],
+              "roll": {
+                "transitions": [
+                  {
+                    "phase": "release",
+                    "frame": 9,
+                    "pitch_deg": 0.66,
+                    "minimum_mm": 0.93,
+                    "support": "middle",
+                    "heel_mm": 2.342,
+                    "forefoot_mm": 5.134
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 20,
+                    "pitch_deg": -2.53,
+                    "minimum_mm": 0.046,
+                    "support": "heel",
+                    "heel_mm": 0.046,
+                    "forefoot_mm": 15.618
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 31,
+                    "pitch_deg": -0.0,
+                    "minimum_mm": -0.045,
+                    "support": "heel",
+                    "heel_mm": -0.045,
+                    "forefoot_mm": 4.929
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 42,
+                    "pitch_deg": -2.88,
+                    "minimum_mm": 0.103,
+                    "support": "heel",
+                    "heel_mm": 0.103,
+                    "forefoot_mm": 17.096
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 53,
+                    "pitch_deg": 0.0,
+                    "minimum_mm": -0.549,
+                    "support": "middle",
+                    "heel_mm": -0.549,
+                    "forefoot_mm": 4.425
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 63,
+                    "pitch_deg": -9.32,
+                    "minimum_mm": 1.99,
+                    "support": "heel",
+                    "heel_mm": 1.99,
+                    "forefoot_mm": 45.724
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 75,
+                    "pitch_deg": 0.39,
+                    "minimum_mm": -0.088,
+                    "support": "middle",
+                    "heel_mm": 0.63,
+                    "forefoot_mm": 4.318
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 86,
+                    "pitch_deg": -2.29,
+                    "minimum_mm": 0.29,
+                    "support": "heel",
+                    "heel_mm": 0.29,
+                    "forefoot_mm": 14.86
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 97,
+                    "pitch_deg": 0.85,
+                    "minimum_mm": 0.62,
+                    "support": "middle",
+                    "heel_mm": 2.525,
+                    "forefoot_mm": 4.69
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 108,
+                    "pitch_deg": -2.03,
+                    "minimum_mm": 0.195,
+                    "support": "heel",
+                    "heel_mm": 0.195,
+                    "forefoot_mm": 13.67
+                  }
+                ],
+                "max_pitch_step_deg": 7.916,
+                "max_pitch_acceleration_deg_per_frame2": 6.07,
+                "max_rigid_error_mm": 7.9e-05
+              }
             },
             ".R": {
               "low_mm": -0.429,
@@ -725,7 +1161,104 @@
                 106,
                 107,
                 108
-              ]
+              ],
+              "roll": {
+                "transitions": [
+                  {
+                    "phase": "landing",
+                    "frame": 8,
+                    "pitch_deg": -9.3,
+                    "minimum_mm": 1.3,
+                    "support": "heel",
+                    "heel_mm": 1.3,
+                    "forefoot_mm": 44.936
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 20,
+                    "pitch_deg": 0.69,
+                    "minimum_mm": 0.399,
+                    "support": "middle",
+                    "heel_mm": 1.9,
+                    "forefoot_mm": 4.577
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 31,
+                    "pitch_deg": -1.93,
+                    "minimum_mm": 0.287,
+                    "support": "heel",
+                    "heel_mm": 0.287,
+                    "forefoot_mm": 13.311
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 42,
+                    "pitch_deg": 0.96,
+                    "minimum_mm": 0.91,
+                    "support": "middle",
+                    "heel_mm": 3.121,
+                    "forefoot_mm": 4.904
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 53,
+                    "pitch_deg": -1.91,
+                    "minimum_mm": 0.105,
+                    "support": "heel",
+                    "heel_mm": 0.105,
+                    "forefoot_mm": 13.06
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 64,
+                    "pitch_deg": 0.81,
+                    "minimum_mm": 1.025,
+                    "support": "middle",
+                    "heel_mm": 2.838,
+                    "forefoot_mm": 5.118
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 75,
+                    "pitch_deg": -2.33,
+                    "minimum_mm": 0.053,
+                    "support": "heel",
+                    "heel_mm": 0.053,
+                    "forefoot_mm": 14.769
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 86,
+                    "pitch_deg": 0.25,
+                    "minimum_mm": 0.555,
+                    "support": "middle",
+                    "heel_mm": 0.92,
+                    "forefoot_mm": 5.063
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 97,
+                    "pitch_deg": -2.85,
+                    "minimum_mm": 0.117,
+                    "support": "heel",
+                    "heel_mm": 0.117,
+                    "forefoot_mm": 17.019
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 108,
+                    "pitch_deg": 0.0,
+                    "minimum_mm": -0.383,
+                    "support": "heel",
+                    "heel_mm": -0.383,
+                    "forefoot_mm": 4.591
+                  }
+                ],
+                "max_pitch_step_deg": 7.967,
+                "max_pitch_acceleration_deg_per_frame2": 5.953,
+                "max_rigid_error_mm": 6.5e-05
+              }
             }
           },
           "air_ticks": 0
@@ -1710,49 +2243,63 @@
                   {
                     "phase": "release",
                     "frame": 7,
-                    "pitch_deg": -0.0,
+                    "pitch_deg": 0.0,
+                    "minimum_mm": 0.799,
+                    "support": "heel",
                     "heel_mm": 0.799,
                     "forefoot_mm": 4.091
                   },
                   {
                     "phase": "landing",
                     "frame": 20,
-                    "pitch_deg": -0.0,
+                    "pitch_deg": 0.0,
+                    "minimum_mm": 0.462,
+                    "support": "heel",
                     "heel_mm": 0.462,
                     "forefoot_mm": 3.754
                   },
                   {
                     "phase": "release",
                     "frame": 24,
-                    "pitch_deg": -0.0,
+                    "pitch_deg": 0.0,
+                    "minimum_mm": 1.036,
+                    "support": "middle",
                     "heel_mm": 1.036,
                     "forefoot_mm": 4.328
                   },
                   {
                     "phase": "landing",
                     "frame": 37,
-                    "pitch_deg": -0.0,
+                    "pitch_deg": 0.0,
+                    "minimum_mm": 0.462,
+                    "support": "heel",
                     "heel_mm": 0.462,
                     "forefoot_mm": 3.754
                   },
                   {
                     "phase": "release",
                     "frame": 41,
-                    "pitch_deg": -0.0,
+                    "pitch_deg": 0.0,
+                    "minimum_mm": 1.264,
+                    "support": "heel",
                     "heel_mm": 1.264,
                     "forefoot_mm": 4.556
                   },
                   {
                     "phase": "landing",
                     "frame": 54,
-                    "pitch_deg": -0.0,
+                    "pitch_deg": 0.0,
+                    "minimum_mm": 0.462,
+                    "support": "heel",
                     "heel_mm": 0.462,
                     "forefoot_mm": 3.754
                   },
                   {
                     "phase": "release",
                     "frame": 58,
-                    "pitch_deg": -0.0,
+                    "pitch_deg": 0.0,
+                    "minimum_mm": 1.687,
+                    "support": "heel",
                     "heel_mm": 1.687,
                     "forefoot_mm": 4.979
                   },
@@ -1760,12 +2307,15 @@
                     "phase": "landing",
                     "frame": 73,
                     "pitch_deg": -1.96,
+                    "minimum_mm": 1.961,
+                    "support": "middle",
                     "heel_mm": 3.868,
                     "forefoot_mm": 6.969
                   }
                 ],
                 "max_pitch_step_deg": 13.293,
-                "max_pitch_acceleration_deg_per_frame2": 12.792
+                "max_pitch_acceleration_deg_per_frame2": 12.792,
+                "max_rigid_error_mm": 9.5e-05
               }
             },
             ".R": {
@@ -1781,6 +2331,8 @@
                     "phase": "landing",
                     "frame": 11,
                     "pitch_deg": -0.0,
+                    "minimum_mm": 1.758,
+                    "support": "heel",
                     "heel_mm": 1.758,
                     "forefoot_mm": 5.05
                   },
@@ -1788,6 +2340,8 @@
                     "phase": "release",
                     "frame": 15,
                     "pitch_deg": -0.0,
+                    "minimum_mm": 0.462,
+                    "support": "heel",
                     "heel_mm": 0.462,
                     "forefoot_mm": 3.754
                   },
@@ -1795,6 +2349,8 @@
                     "phase": "landing",
                     "frame": 28,
                     "pitch_deg": -0.0,
+                    "minimum_mm": 1.379,
+                    "support": "heel",
                     "heel_mm": 1.379,
                     "forefoot_mm": 4.671
                   },
@@ -1802,6 +2358,8 @@
                     "phase": "release",
                     "frame": 32,
                     "pitch_deg": -0.0,
+                    "minimum_mm": 0.462,
+                    "support": "heel",
                     "heel_mm": 0.462,
                     "forefoot_mm": 3.754
                   },
@@ -1809,6 +2367,8 @@
                     "phase": "landing",
                     "frame": 45,
                     "pitch_deg": -0.0,
+                    "minimum_mm": 1.024,
+                    "support": "heel",
                     "heel_mm": 1.024,
                     "forefoot_mm": 4.315
                   },
@@ -1816,6 +2376,8 @@
                     "phase": "release",
                     "frame": 49,
                     "pitch_deg": -0.0,
+                    "minimum_mm": 0.487,
+                    "support": "heel",
                     "heel_mm": 0.487,
                     "forefoot_mm": 3.779
                   },
@@ -1823,12 +2385,15 @@
                     "phase": "landing",
                     "frame": 62,
                     "pitch_deg": -0.0,
+                    "minimum_mm": 0.758,
+                    "support": "heel",
                     "heel_mm": 0.758,
                     "forefoot_mm": 4.05
                   }
                 ],
                 "max_pitch_step_deg": 14.959,
-                "max_pitch_acceleration_deg_per_frame2": 13.508
+                "max_pitch_acceleration_deg_per_frame2": 13.508,
+                "max_rigid_error_mm": 6e-05
               }
             }
           },
@@ -1932,7 +2497,113 @@
                 130,
                 131,
                 132
-              ]
+              ],
+              "roll": {
+                "transitions": [
+                  {
+                    "phase": "release",
+                    "frame": 13,
+                    "pitch_deg": 1.74,
+                    "minimum_mm": 1.727,
+                    "support": "middle",
+                    "heel_mm": 6.442,
+                    "forefoot_mm": 3.846
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 25,
+                    "pitch_deg": -1.02,
+                    "minimum_mm": 0.064,
+                    "support": "heel",
+                    "heel_mm": 0.064,
+                    "forefoot_mm": 7.508
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 37,
+                    "pitch_deg": 1.29,
+                    "minimum_mm": 1.478,
+                    "support": "middle",
+                    "heel_mm": 4.888,
+                    "forefoot_mm": 3.809
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 49,
+                    "pitch_deg": -1.65,
+                    "minimum_mm": 0.108,
+                    "support": "heel",
+                    "heel_mm": 0.108,
+                    "forefoot_mm": 10.113
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 61,
+                    "pitch_deg": 0.45,
+                    "minimum_mm": 0.727,
+                    "support": "middle",
+                    "heel_mm": 1.703,
+                    "forefoot_mm": 3.486
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 73,
+                    "pitch_deg": -1.87,
+                    "minimum_mm": 0.131,
+                    "support": "heel",
+                    "heel_mm": 0.131,
+                    "forefoot_mm": 11.04
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 85,
+                    "pitch_deg": 0.54,
+                    "minimum_mm": 0.565,
+                    "support": "middle",
+                    "heel_mm": 1.824,
+                    "forefoot_mm": 3.268
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 96,
+                    "pitch_deg": -7.2,
+                    "minimum_mm": 1.66,
+                    "support": "heel",
+                    "heel_mm": 1.66,
+                    "forefoot_mm": 34.196
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 109,
+                    "pitch_deg": 1.32,
+                    "minimum_mm": 1.109,
+                    "support": "middle",
+                    "heel_mm": 4.605,
+                    "forefoot_mm": 3.427
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 120,
+                    "pitch_deg": -7.33,
+                    "minimum_mm": 1.79,
+                    "support": "heel",
+                    "heel_mm": 1.79,
+                    "forefoot_mm": 34.858
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 133,
+                    "pitch_deg": 1.67,
+                    "minimum_mm": 1.503,
+                    "support": "middle",
+                    "heel_mm": 6.011,
+                    "forefoot_mm": 3.656
+                  }
+                ],
+                "max_pitch_step_deg": 7.199,
+                "max_pitch_acceleration_deg_per_frame2": 6.128,
+                "max_rigid_error_mm": 8.7e-05
+              }
             },
             ".R": {
               "low_mm": -0.6301,
@@ -2014,7 +2685,113 @@
                 143,
                 144,
                 145
-              ]
+              ],
+              "roll": {
+                "transitions": [
+                  {
+                    "phase": "landing",
+                    "frame": 12,
+                    "pitch_deg": -7.03,
+                    "minimum_mm": 1.617,
+                    "support": "heel",
+                    "heel_mm": 1.617,
+                    "forefoot_mm": 33.483
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 25,
+                    "pitch_deg": 1.01,
+                    "minimum_mm": 0.957,
+                    "support": "middle",
+                    "heel_mm": 3.539,
+                    "forefoot_mm": 3.423
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 36,
+                    "pitch_deg": -7.14,
+                    "minimum_mm": 1.672,
+                    "support": "heel",
+                    "heel_mm": 1.672,
+                    "forefoot_mm": 33.994
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 49,
+                    "pitch_deg": 1.59,
+                    "minimum_mm": 1.408,
+                    "support": "middle",
+                    "heel_mm": 5.688,
+                    "forefoot_mm": 3.598
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 60,
+                    "pitch_deg": -7.28,
+                    "minimum_mm": 1.846,
+                    "support": "heel",
+                    "heel_mm": 1.846,
+                    "forefoot_mm": 34.73
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 73,
+                    "pitch_deg": 1.74,
+                    "minimum_mm": 1.682,
+                    "support": "middle",
+                    "heel_mm": 6.416,
+                    "forefoot_mm": 3.798
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 85,
+                    "pitch_deg": -0.67,
+                    "minimum_mm": 0.05,
+                    "support": "heel",
+                    "heel_mm": 0.05,
+                    "forefoot_mm": 6.064
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 97,
+                    "pitch_deg": 1.48,
+                    "minimum_mm": 1.622,
+                    "support": "middle",
+                    "heel_mm": 5.592,
+                    "forefoot_mm": 3.862
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 109,
+                    "pitch_deg": -1.47,
+                    "minimum_mm": 0.125,
+                    "support": "heel",
+                    "heel_mm": 0.125,
+                    "forefoot_mm": 9.428
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 121,
+                    "pitch_deg": 0.81,
+                    "minimum_mm": 1.087,
+                    "support": "middle",
+                    "heel_mm": 3.113,
+                    "forefoot_mm": 3.644
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 133,
+                    "pitch_deg": -1.88,
+                    "minimum_mm": 0.169,
+                    "support": "heel",
+                    "heel_mm": 0.169,
+                    "forefoot_mm": 11.132
+                  }
+                ],
+                "max_pitch_step_deg": 7.197,
+                "max_pitch_acceleration_deg_per_frame2": 6.149,
+                "max_rigid_error_mm": 6.2e-05
+              }
             }
           },
           "air_ticks": 0
@@ -2048,7 +2825,86 @@
               "max_contact_slip_mm": 0.5132,
               "worst_tick": 23,
               "slide_over_1mm": [],
-              "through_floor": []
+              "through_floor": [],
+              "roll": {
+                "transitions": [
+                  {
+                    "phase": "release",
+                    "frame": 3,
+                    "pitch_deg": 3.15,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 9.482,
+                    "forefoot_mm": 2.108
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 18,
+                    "pitch_deg": -7.11,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 32.851
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 35,
+                    "pitch_deg": 2.59,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 7.841,
+                    "forefoot_mm": 2.354
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 50,
+                    "pitch_deg": -6.91,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 32.008
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 68,
+                    "pitch_deg": 4.87,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 14.666,
+                    "forefoot_mm": 1.444
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 92,
+                    "pitch_deg": -8.03,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 66.268,
+                    "forefoot_mm": 15.661
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 127,
+                    "pitch_deg": 28.92,
+                    "minimum_mm": 0.64,
+                    "support": "forefoot",
+                    "heel_mm": 195.395,
+                    "forefoot_mm": 0.64
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 139,
+                    "pitch_deg": -7.65,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 35.011
+                  }
+                ],
+                "max_pitch_step_deg": 11.906,
+                "max_pitch_acceleration_deg_per_frame2": 5.263,
+                "max_rigid_error_mm": 7.9e-05
+              }
             },
             ".R": {
               "low_mm": 0.6398,
@@ -2056,7 +2912,86 @@
               "max_contact_slip_mm": 0.8358,
               "worst_tick": 18,
               "slide_over_1mm": [],
-              "through_floor": []
+              "through_floor": [],
+              "roll": {
+                "transitions": [
+                  {
+                    "phase": "landing",
+                    "frame": 2,
+                    "pitch_deg": -7.18,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 33.123
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 19,
+                    "pitch_deg": 3.27,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 9.862,
+                    "forefoot_mm": 2.058
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 34,
+                    "pitch_deg": -7.09,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 32.741
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 51,
+                    "pitch_deg": 3.61,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 10.875,
+                    "forefoot_mm": 1.926
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 66,
+                    "pitch_deg": -7.6,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 34.815
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 96,
+                    "pitch_deg": 6.11,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 18.455,
+                    "forefoot_mm": 0.672
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 126,
+                    "pitch_deg": 8.57,
+                    "minimum_mm": 0.64,
+                    "support": "forefoot",
+                    "heel_mm": 234.101,
+                    "forefoot_mm": 0.64
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 140,
+                    "pitch_deg": 4.94,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 220.371,
+                    "forefoot_mm": 1.423
+                  }
+                ],
+                "max_pitch_step_deg": 5.444,
+                "max_pitch_acceleration_deg_per_frame2": 4.426,
+                "max_rigid_error_mm": 9.2e-05
+              }
             }
           },
           "air_ticks": 0
@@ -2088,7 +3023,104 @@
               "max_contact_slip_mm": 0.0004,
               "worst_tick": 3,
               "slide_over_1mm": [],
-              "through_floor": []
+              "through_floor": [],
+              "roll": {
+                "transitions": [
+                  {
+                    "phase": "release",
+                    "frame": 10,
+                    "pitch_deg": 3.07,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 9.243,
+                    "forefoot_mm": 2.139
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 22,
+                    "pitch_deg": -5.36,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 25.73
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 35,
+                    "pitch_deg": 2.97,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 8.953,
+                    "forefoot_mm": 2.177
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 47,
+                    "pitch_deg": -4.53,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 22.393
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 60,
+                    "pitch_deg": 2.77,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 8.38,
+                    "forefoot_mm": 2.266
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 72,
+                    "pitch_deg": -3.58,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 18.526
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 85,
+                    "pitch_deg": 3.19,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 9.611,
+                    "forefoot_mm": 2.091
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 96,
+                    "pitch_deg": -9.15,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 41.068
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 110,
+                    "pitch_deg": 4.31,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 12.96,
+                    "forefoot_mm": 1.654
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 121,
+                    "pitch_deg": -8.39,
+                    "minimum_mm": 0.641,
+                    "support": "heel",
+                    "heel_mm": 0.641,
+                    "forefoot_mm": 38.003
+                  }
+                ],
+                "max_pitch_step_deg": 7.152,
+                "max_pitch_acceleration_deg_per_frame2": 5.356,
+                "max_rigid_error_mm": 7.9e-05
+              }
             },
             ".R": {
               "low_mm": 0.6398,
@@ -2096,7 +3128,104 @@
               "max_contact_slip_mm": 0.0004,
               "worst_tick": 117,
               "slide_over_1mm": [],
-              "through_floor": []
+              "through_floor": [],
+              "roll": {
+                "transitions": [
+                  {
+                    "phase": "landing",
+                    "frame": 9,
+                    "pitch_deg": -8.74,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 39.386
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 23,
+                    "pitch_deg": 4.43,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 13.321,
+                    "forefoot_mm": 1.606
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 34,
+                    "pitch_deg": -8.04,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 36.593
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 47,
+                    "pitch_deg": 2.71,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 8.199,
+                    "forefoot_mm": 2.295
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 59,
+                    "pitch_deg": -7.31,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 33.639
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 72,
+                    "pitch_deg": 2.62,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 7.928,
+                    "forefoot_mm": 2.339
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 84,
+                    "pitch_deg": -6.52,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 30.452
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 97,
+                    "pitch_deg": 2.59,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 7.841,
+                    "forefoot_mm": 2.353
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 109,
+                    "pitch_deg": -5.66,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 26.977
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 122,
+                    "pitch_deg": 2.59,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 7.841,
+                    "forefoot_mm": 2.353
+                  }
+                ],
+                "max_pitch_step_deg": 7.169,
+                "max_pitch_acceleration_deg_per_frame2": 6.344,
+                "max_rigid_error_mm": 6.3e-05
+              }
             }
           },
           "air_ticks": 0
@@ -2128,7 +3257,41 @@
               "max_contact_slip_mm": 0.0003,
               "worst_tick": 87,
               "slide_over_1mm": [],
-              "through_floor": []
+              "through_floor": [],
+              "roll": {
+                "transitions": [
+                  {
+                    "phase": "release",
+                    "frame": 87,
+                    "pitch_deg": 3.99,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 12.019,
+                    "forefoot_mm": 1.777
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 98,
+                    "pitch_deg": -3.76,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 19.232
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 108,
+                    "pitch_deg": 2.59,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 7.841,
+                    "forefoot_mm": 2.353
+                  }
+                ],
+                "max_pitch_step_deg": 8.483,
+                "max_pitch_acceleration_deg_per_frame2": 5.65,
+                "max_rigid_error_mm": 5.8e-05
+              }
             },
             ".R": {
               "low_mm": 0.6398,
@@ -2136,7 +3299,50 @@
               "max_contact_slip_mm": 0.0498,
               "worst_tick": 65,
               "slide_over_1mm": [],
-              "through_floor": []
+              "through_floor": [],
+              "roll": {
+                "transitions": [
+                  {
+                    "phase": "release",
+                    "frame": 69,
+                    "pitch_deg": 4.3,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 12.951,
+                    "forefoot_mm": 1.659
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 86,
+                    "pitch_deg": -6.7,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 31.188
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 98,
+                    "pitch_deg": 3.03,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 9.14,
+                    "forefoot_mm": 2.153
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 108,
+                    "pitch_deg": -3.2,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 16.971
+                  }
+                ],
+                "max_pitch_step_deg": 8.462,
+                "max_pitch_acceleration_deg_per_frame2": 5.422,
+                "max_rigid_error_mm": 6.3e-05
+              }
             }
           },
           "air_ticks": 0
@@ -2168,7 +3374,104 @@
               "max_contact_slip_mm": 0.0008,
               "worst_tick": 31,
               "slide_over_1mm": [],
-              "through_floor": []
+              "through_floor": [],
+              "roll": {
+                "transitions": [
+                  {
+                    "phase": "release",
+                    "frame": 9,
+                    "pitch_deg": 3.25,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 8.927,
+                    "forefoot_mm": 3.146
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 20,
+                    "pitch_deg": -2.53,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 16.212
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 31,
+                    "pitch_deg": 2.59,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 7.157,
+                    "forefoot_mm": 3.557
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 42,
+                    "pitch_deg": -2.88,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 17.634
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 53,
+                    "pitch_deg": 2.59,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 7.157,
+                    "forefoot_mm": 3.557
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 63,
+                    "pitch_deg": -9.32,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 44.374
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 75,
+                    "pitch_deg": 2.98,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 8.189,
+                    "forefoot_mm": 3.303
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 85,
+                    "pitch_deg": -9.34,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 44.465
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 97,
+                    "pitch_deg": 3.44,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 9.445,
+                    "forefoot_mm": 3.036
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 108,
+                    "pitch_deg": -2.03,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
+                    "heel_mm": 0.64,
+                    "forefoot_mm": 14.115
+                  }
+                ],
+                "max_pitch_step_deg": 7.916,
+                "max_pitch_acceleration_deg_per_frame2": 5.16,
+                "max_rigid_error_mm": 7e-05
+              }
             },
             ".R": {
               "low_mm": 0.6401,
@@ -2176,7 +3479,104 @@
               "max_contact_slip_mm": 0.0008,
               "worst_tick": 86,
               "slide_over_1mm": [],
-              "through_floor": []
+              "through_floor": [],
+              "roll": {
+                "transitions": [
+                  {
+                    "phase": "landing",
+                    "frame": 8,
+                    "pitch_deg": -9.3,
+                    "minimum_mm": 0.641,
+                    "support": "heel",
+                    "heel_mm": 0.641,
+                    "forefoot_mm": 44.277
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 20,
+                    "pitch_deg": 3.28,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 9.022,
+                    "forefoot_mm": 3.126
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 30,
+                    "pitch_deg": -9.19,
+                    "minimum_mm": 0.641,
+                    "support": "heel",
+                    "heel_mm": 0.641,
+                    "forefoot_mm": 43.836
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 42,
+                    "pitch_deg": 3.55,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 9.76,
+                    "forefoot_mm": 2.969
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 53,
+                    "pitch_deg": -1.91,
+                    "minimum_mm": 0.641,
+                    "support": "heel",
+                    "heel_mm": 0.641,
+                    "forefoot_mm": 13.595
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 64,
+                    "pitch_deg": 3.4,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 9.349,
+                    "forefoot_mm": 3.057
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 75,
+                    "pitch_deg": -2.33,
+                    "minimum_mm": 0.641,
+                    "support": "heel",
+                    "heel_mm": 0.641,
+                    "forefoot_mm": 15.357
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 86,
+                    "pitch_deg": 2.84,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 7.821,
+                    "forefoot_mm": 3.391
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 97,
+                    "pitch_deg": -2.85,
+                    "minimum_mm": 0.641,
+                    "support": "heel",
+                    "heel_mm": 0.641,
+                    "forefoot_mm": 17.543
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 108,
+                    "pitch_deg": 2.59,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
+                    "heel_mm": 7.157,
+                    "forefoot_mm": 3.557
+                  }
+                ],
+                "max_pitch_step_deg": 7.967,
+                "max_pitch_acceleration_deg_per_frame2": 5.339,
+                "max_rigid_error_mm": 6.2e-05
+              }
             }
           },
           "air_ticks": 0
@@ -2499,6 +3899,8 @@
                     "phase": "release",
                     "frame": 7,
                     "pitch_deg": 16.48,
+                    "minimum_mm": 0.64,
+                    "support": "forefoot",
                     "heel_mm": 60.784,
                     "forefoot_mm": 0.64
                   },
@@ -2506,6 +3908,8 @@
                     "phase": "landing",
                     "frame": 20,
                     "pitch_deg": -4.71,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
                     "heel_mm": 0.64,
                     "forefoot_mm": 23.118
                   },
@@ -2513,6 +3917,8 @@
                     "phase": "release",
                     "frame": 24,
                     "pitch_deg": 16.65,
+                    "minimum_mm": 0.64,
+                    "support": "forefoot",
                     "heel_mm": 61.456,
                     "forefoot_mm": 0.64
                   },
@@ -2520,6 +3926,8 @@
                     "phase": "landing",
                     "frame": 37,
                     "pitch_deg": -4.65,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
                     "heel_mm": 0.64,
                     "forefoot_mm": 22.852
                   },
@@ -2527,6 +3935,8 @@
                     "phase": "release",
                     "frame": 41,
                     "pitch_deg": 16.67,
+                    "minimum_mm": 0.64,
+                    "support": "forefoot",
                     "heel_mm": 61.57,
                     "forefoot_mm": 0.64
                   },
@@ -2534,6 +3944,8 @@
                     "phase": "landing",
                     "frame": 53,
                     "pitch_deg": -5.94,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
                     "heel_mm": 0.64,
                     "forefoot_mm": 28.1
                   },
@@ -2541,6 +3953,8 @@
                     "phase": "release",
                     "frame": 58,
                     "pitch_deg": 16.84,
+                    "minimum_mm": 0.64,
+                    "support": "forefoot",
                     "heel_mm": 61.691,
                     "forefoot_mm": 0.64
                   },
@@ -2548,12 +3962,15 @@
                     "phase": "landing",
                     "frame": 73,
                     "pitch_deg": -1.93,
+                    "minimum_mm": 0.64,
+                    "support": "middle",
                     "heel_mm": 2.651,
                     "forefoot_mm": 5.614
                   }
                 ],
                 "max_pitch_step_deg": 10.092,
-                "max_pitch_acceleration_deg_per_frame2": 4.341
+                "max_pitch_acceleration_deg_per_frame2": 4.341,
+                "max_rigid_error_mm": 9.1e-05
               }
             },
             ".R": {
@@ -2569,6 +3986,8 @@
                     "phase": "landing",
                     "frame": 11,
                     "pitch_deg": -5.67,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
                     "heel_mm": 0.64,
                     "forefoot_mm": 26.995
                   },
@@ -2576,6 +3995,8 @@
                     "phase": "release",
                     "frame": 16,
                     "pitch_deg": 17.0,
+                    "minimum_mm": 0.64,
+                    "support": "forefoot",
                     "heel_mm": 62.886,
                     "forefoot_mm": 0.64
                   },
@@ -2583,6 +4004,8 @@
                     "phase": "landing",
                     "frame": 28,
                     "pitch_deg": -5.28,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
                     "heel_mm": 0.64,
                     "forefoot_mm": 25.428
                   },
@@ -2590,6 +4013,8 @@
                     "phase": "release",
                     "frame": 32,
                     "pitch_deg": 16.61,
+                    "minimum_mm": 0.64,
+                    "support": "forefoot",
                     "heel_mm": 60.133,
                     "forefoot_mm": 0.64
                   },
@@ -2597,6 +4022,8 @@
                     "phase": "landing",
                     "frame": 45,
                     "pitch_deg": -5.11,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
                     "heel_mm": 0.64,
                     "forefoot_mm": 24.731
                   },
@@ -2604,6 +4031,8 @@
                     "phase": "release",
                     "frame": 49,
                     "pitch_deg": 16.61,
+                    "minimum_mm": 0.64,
+                    "support": "forefoot",
                     "heel_mm": 61.302,
                     "forefoot_mm": 0.64
                   },
@@ -2611,12 +4040,15 @@
                     "phase": "landing",
                     "frame": 62,
                     "pitch_deg": -0.29,
+                    "minimum_mm": 0.64,
+                    "support": "heel",
                     "heel_mm": 0.64,
                     "forefoot_mm": 5.1
                   }
                 ],
                 "max_pitch_step_deg": 10.461,
-                "max_pitch_acceleration_deg_per_frame2": 5.204
+                "max_pitch_acceleration_deg_per_frame2": 5.204,
+                "max_rigid_error_mm": 6.3e-05
               }
             }
           },
@@ -2649,7 +4081,122 @@
               "max_contact_slip_mm": 0.1535,
               "worst_tick": 61,
               "slide_over_1mm": [],
-              "through_floor": []
+              "through_floor": [],
+              "roll": {
+                "transitions": [
+                  {
+                    "phase": "release",
+                    "frame": 12,
+                    "pitch_deg": 2.09,
+                    "minimum_mm": 0.405,
+                    "support": "middle",
+                    "heel_mm": 6.153,
+                    "forefoot_mm": 2.355
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 25,
+                    "pitch_deg": -1.02,
+                    "minimum_mm": 0.48,
+                    "support": "heel",
+                    "heel_mm": 0.48,
+                    "forefoot_mm": 7.929
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 37,
+                    "pitch_deg": 3.69,
+                    "minimum_mm": 1.355,
+                    "support": "middle",
+                    "heel_mm": 11.82,
+                    "forefoot_mm": 2.611
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 49,
+                    "pitch_deg": -1.65,
+                    "minimum_mm": 0.416,
+                    "support": "heel",
+                    "heel_mm": 0.416,
+                    "forefoot_mm": 10.43
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 61,
+                    "pitch_deg": 2.98,
+                    "minimum_mm": 0.903,
+                    "support": "middle",
+                    "heel_mm": 9.246,
+                    "forefoot_mm": 2.436
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 73,
+                    "pitch_deg": -1.87,
+                    "minimum_mm": 0.405,
+                    "support": "heel",
+                    "heel_mm": 0.405,
+                    "forefoot_mm": 11.321
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 85,
+                    "pitch_deg": 3.05,
+                    "minimum_mm": 0.562,
+                    "support": "middle",
+                    "heel_mm": 9.123,
+                    "forefoot_mm": 2.067
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 96,
+                    "pitch_deg": -7.2,
+                    "minimum_mm": 0.387,
+                    "support": "heel",
+                    "heel_mm": 0.387,
+                    "forefoot_mm": 32.933
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 109,
+                    "pitch_deg": 3.69,
+                    "minimum_mm": 0.456,
+                    "support": "middle",
+                    "heel_mm": 10.923,
+                    "forefoot_mm": 1.712
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 120,
+                    "pitch_deg": -7.33,
+                    "minimum_mm": 0.519,
+                    "support": "heel",
+                    "heel_mm": 0.519,
+                    "forefoot_mm": 33.592
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 132,
+                    "pitch_deg": 2.2,
+                    "minimum_mm": 0.395,
+                    "support": "middle",
+                    "heel_mm": 6.462,
+                    "forefoot_mm": 2.294
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 144,
+                    "pitch_deg": -7.36,
+                    "minimum_mm": 1.46,
+                    "support": "heel",
+                    "heel_mm": 1.46,
+                    "forefoot_mm": 34.643
+                  }
+                ],
+                "max_pitch_step_deg": 7.199,
+                "max_pitch_acceleration_deg_per_frame2": 5.232,
+                "max_rigid_error_mm": 8.7e-05
+              }
             },
             ".R": {
               "low_mm": 0.2868,
@@ -2657,7 +4204,113 @@
               "max_contact_slip_mm": 0.3304,
               "worst_tick": 97,
               "slide_over_1mm": [],
-              "through_floor": []
+              "through_floor": [],
+              "roll": {
+                "transitions": [
+                  {
+                    "phase": "landing",
+                    "frame": 12,
+                    "pitch_deg": -7.03,
+                    "minimum_mm": 0.351,
+                    "support": "heel",
+                    "heel_mm": 0.351,
+                    "forefoot_mm": 32.228
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 25,
+                    "pitch_deg": 3.46,
+                    "minimum_mm": 0.518,
+                    "support": "middle",
+                    "heel_mm": 10.295,
+                    "forefoot_mm": 1.864
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 36,
+                    "pitch_deg": -7.14,
+                    "minimum_mm": 0.431,
+                    "support": "heel",
+                    "heel_mm": 0.431,
+                    "forefoot_mm": 32.76
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 48,
+                    "pitch_deg": 2.28,
+                    "minimum_mm": 0.394,
+                    "support": "middle",
+                    "heel_mm": 6.704,
+                    "forefoot_mm": 2.253
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 60,
+                    "pitch_deg": -7.28,
+                    "minimum_mm": 0.596,
+                    "support": "heel",
+                    "heel_mm": 0.596,
+                    "forefoot_mm": 33.482
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 72,
+                    "pitch_deg": 2.15,
+                    "minimum_mm": 0.386,
+                    "support": "middle",
+                    "heel_mm": 6.291,
+                    "forefoot_mm": 2.311
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 85,
+                    "pitch_deg": -0.67,
+                    "minimum_mm": 0.524,
+                    "support": "heel",
+                    "heel_mm": 0.524,
+                    "forefoot_mm": 6.541
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 97,
+                    "pitch_deg": 3.82,
+                    "minimum_mm": 1.682,
+                    "support": "middle",
+                    "heel_mm": 12.557,
+                    "forefoot_mm": 2.885
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 109,
+                    "pitch_deg": -1.48,
+                    "minimum_mm": 0.435,
+                    "support": "heel",
+                    "heel_mm": 0.435,
+                    "forefoot_mm": 9.744
+                  },
+                  {
+                    "phase": "release",
+                    "frame": 121,
+                    "pitch_deg": 3.3,
+                    "minimum_mm": 1.106,
+                    "support": "middle",
+                    "heel_mm": 10.393,
+                    "forefoot_mm": 2.516
+                  },
+                  {
+                    "phase": "landing",
+                    "frame": 133,
+                    "pitch_deg": -1.88,
+                    "minimum_mm": 0.408,
+                    "support": "heel",
+                    "heel_mm": 0.408,
+                    "forefoot_mm": 11.377
+                  }
+                ],
+                "max_pitch_step_deg": 7.197,
+                "max_pitch_acceleration_deg_per_frame2": 6.149,
+                "max_rigid_error_mm": 5.7e-05
+              }
             }
           },
           "air_ticks": 0

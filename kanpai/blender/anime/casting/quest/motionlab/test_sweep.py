@@ -257,6 +257,34 @@ class Frames(unittest.TestCase):
         with self.assertRaises(ValueError):
             edit.review_offset("03", dict(receipt, frames=249))
 
+    def test_cutaway_and_toast_compilations_require_both_timelines(self):
+        import sweep_edit as edit
+
+        for shots in (["06", "17", "18"], ["11", "28a"]):
+            starts = {k: dict(start=edit.BOUNDS[k][0], count=LENGTH[k]) for k in shots}
+            log = dict(
+                takes=shots,
+                retakes=starts,
+                languages=["ja", "zh-Hant"],
+                dimensions=[1280, 720],
+                fps=25,
+                frames=sum(LENGTH[k] for k in shots),
+                picture_spans=edit.review_spans(shots),
+            )
+            for i, shot in enumerate(shots):
+                self.assertEqual(edit.review_offset(shot, log), sum(LENGTH[k] for k in shots[:i]))
+            for key in ("review", "song"):
+                span = log["picture_spans"][1][key]
+                span[0] += 1
+                with self.assertRaisesRegex(ValueError, "edit points"):
+                    edit.review_offset(shots[0], log)
+                span[0] -= 1
+            starts[shots[-1]]["count"] -= 1
+            with self.assertRaisesRegex(ValueError, "edit points"):
+                edit.review_offset(shots[0], log)
+            with self.assertRaises(ValueError):
+                edit.review_spans(shots[::-1])
+
     def test_approved_excerpt_rejects_a_different_source(self):
         import sweep_edit as edit
         from unittest.mock import patch
@@ -471,6 +499,71 @@ class Release(unittest.TestCase):
         with self.assertRaises(ValueError):
             ledger(self.feet["updated"], self.feet["original"])
 
+    def test_first_desk_shots_keep_full_surface_checks(self):
+        from sweep_coverage import read, HERE
+
+        entries = read(HERE / "kanpai-sweep-tables.json")
+        want = set()
+        for k, label in (("03", "welcome"), ("10", "cake")):
+            cut = read(HERE / f"kanpai-sweep-{label}.json")["retakes"][k]["tables"]
+            for who in self.rig[k]["actors"]:
+                if (k, who) == ("10", "Host"):
+                    continue  # The travelling tray has a separate 61-frame test.
+                identifier = f"{k}-{who}"
+                want.add(identifier)
+                item = entries[identifier]
+                self.assertEqual((item["shot"], item["actor"], item["frames"]), (k, who, LENGTH[k]))
+                self.assertEqual(item["ticks"], list(range(1, LENGTH[k] + 1)))
+                self.assertEqual(item["through_table"], {})
+                near = []
+                for name, part in item["table"].items():
+                    self.assertEqual(part["overlaps"], [])
+                    if part["zone"]:
+                        near.append((part["closest_mm"], part["near_tick"], name))
+                actual = cut[who]
+                self.assertEqual(actual["checked"], LENGTH[k])
+                self.assertEqual(actual["touch"], [])
+                if near:
+                    self.assertEqual(min(near), (actual["mm"], actual["frame"], actual["nearest"]))
+                else:
+                    self.assertNotIn("mm", actual)
+        self.assertEqual(set(entries), want)
+
+    def test_reject_incomplete_or_stale_cuff_measurements(self):
+        from sweep_wrist import compare
+        from sweep_coverage import read, HERE
+
+        data = read(HERE / "kanpai-sweep-wrist.json")
+        a, b = data["initial"], data["revised"]
+        self.assertEqual(data, json.loads(json.dumps(compare(a, b))))
+        b["07"]["frames"] -= 1
+        with self.assertRaisesRegex(ValueError, "every cuff"):
+            compare(a, b)
+        b["07"]["frames"] += 1
+        b["17"]["intersects"] = [[74, {"edge/arm": 3}]]
+        with self.assertRaisesRegex(ValueError, "Inspect"):
+            compare(a, b)
+
+    def test_thumb_watch_and_free_hand_require_independent_samples(self):
+        from sweep_coverage import HERE, read, handoff
+
+        roll = read(HERE / "kanpai-sweep-roll.json")
+        pinch = read(HERE / "kanpai-sweep-pinch.json")
+        self.assertIn("350 格", handoff(pinch, roll))
+        for row, field, bad in (
+            (roll["17"], "thumb_gap_upper_mm", {}),
+            (roll["17"], "left_hand_against", ["Coat forepart"]),
+            (roll["12"], "obstacles", ["Lapis dial"]),
+            (roll["28b"], "max_seam_spread_mm", 2.51),
+            (pinch["07"]["revised"], "intersections", [[1, "Arm.R", 3]]),
+            (pinch["17"]["revised"], "little_finger_in_palm_deg", {}),
+        ):
+            old = row[field]
+            row[field] = bad
+            with self.assertRaises(ValueError):
+                handoff(pinch, roll)
+            row[field] = old
+
     def test_fitting_files_cover_the_film(self):
         self.assertIn("99,968", self.verify())
         self.assertEqual(self.sleeves["performances"], 83)
@@ -479,6 +572,85 @@ class Release(unittest.TestCase):
         self.takes.pop("02")
         with self.assertRaises(ValueError):
             self.verify()
+
+    def test_finger_contact_is_checked_up_to_the_change_of_prop(self):
+        for shot, key in (("07", "card"), ("17", "badge")):
+            record = self.rig[shot]["actors"]["Lead"][key]
+            record["index_tip_constrained"] = False
+            with self.assertRaisesRegex(ValueError, "index fingertip"):
+                self.verify()
+            record["index_tip_constrained"] = True
+        record["checked_through"] -= 1
+        with self.assertRaisesRegex(ValueError, "release time"):
+            self.verify()
+
+    def test_strict_readback_uses_the_report_directory_after_counting_lap_pairs(self):
+        """Simulate the mux only. Use the published cast, shirt, shoe and sleeve files."""
+        from unittest.mock import patch
+        import sweep_coverage as coverage
+        from sweep_lap import MEASURED
+        from sweep_roll import PULL_MM
+        from sweep_wrist import REVISION
+
+        movie = Path("test-feature.mp4")
+        master = coverage.read(coverage.BASE.with_suffix(".json"))
+        previous = [0] * coverage.TOTAL
+        shots = {k: coverage.BOUNDS[k] for k in self.takes}
+        edited = [int(k in shots) for k in coverage.IDS for _ in range(LENGTH[k])]
+        hashes = {k: "insert" + k for k in self.takes}
+        for k, take in self.takes.items():
+            n = LENGTH[k]
+            take.update(
+                shot=k,
+                start=shots[k][0],
+                count=n,
+                device="cpu",
+                geometry=[1280, 720],
+                fps=25,
+                sha256=hashes[k],
+                first_fitting_ticks=[],
+                lines={"all_frames": n},
+                sources=[{"lo": 1, "hi": n}],
+                settings=[dict(cuff_pull_mm=PULL_MM.get(k), right_shirt=REVISION)],
+                tables={},
+                hems={},
+            )
+            for who, entry in self.rig[k]["actors"].items():
+                take["sleeves"][who]["review"] = []
+                if "support_surface" in entry:
+                    take["tables"][who] = dict(checked=take["sleeves"][who]["checked"], touch=[])
+                if "feet" in entry and k not in ("20", "21"):
+                    take["hems"][who] = dict(checked=n, review=[])
+            if k in MEASURED:
+                take["lap"] = dict(actor="Senior", checked=n, panel_pairs=6 * n, touch=[])
+        self.takes["22"]["lines"].update(center_x=956, clear_left=704)
+        meta = dict(
+            master,
+            source_sha256=coverage.SOURCE,
+            sha256="test",
+            retakes=self.takes,
+            replaced=shots,
+            unmodified_frames=edited.count(0),
+            inserts_sha256=hashes,
+        )
+        chapters = [(k + " title", *coverage.BOUNDS[k]) for k in coverage.IDS]
+        read = coverage.read
+        files = {movie.with_suffix(".json"): meta}
+        load = lambda p: files[p] if p in files else read(p)
+        with patch.multiple(
+            coverage,
+            read=load,
+            digest=lambda p: "test" if p == movie else coverage.SOURCE,
+            sound=lambda p: meta["soundtrack"],
+            check_picture=lambda *args: range(coverage.TOTAL),
+            chapter_list=lambda _: chapters,
+            frame_hashes=lambda p: edited if p == movie else previous,
+            reviewed=lambda *args: None,
+            review_frames=lambda k, p: edited[slice(*shots[k])],
+        ):
+            result = coverage.report(movie, shots, strict=True)
+        self.assertIn("99,968", result)
+        self.assertIn(f"{sum(6*LENGTH[k] for k in MEASURED):,} 對面料", result)
 
     def test_each_side_and_each_guest_are_required(self):
         self.shirts["shots"]["11"]["sides"][".R"]["review"] = [[86, 1]]
@@ -685,6 +857,141 @@ class Soles(unittest.TestCase):
         gait.translate(t, [0, 0.02, 0.01])
         np.testing.assert_allclose(t.world, t.badge)
         np.testing.assert_allclose(t.dial, t.world[:, :3, 3])
+
+
+class WorkingSleeve(unittest.TestCase):
+    def test_roll_metadata_rejects_a_single_unmoved_sleeve(self):
+        from sweep_roll import require_pull
+
+        from sweep_wrist import REVISION
+
+        require_pull("18", [{}])
+        with self.assertRaisesRegex(ValueError, "old sleeve"):
+            require_pull("07", [{}])
+        require_pull("07", [{"right_shirt": REVISION}])
+        for shot, mm in (("17", 37.2), ("12", 58.0), ("28b", 58.0)):
+            row = {"cuff_pull_mm": mm, "right_shirt": REVISION}
+            require_pull(shot, [row, row])
+            for cfg in ([], [row, {}], [None], [row, dict(cuff_pull_mm=0.0)]):
+                with self.assertRaisesRegex(ValueError, "old sleeve"):
+                    require_pull(shot, cfg)
+
+    def test_cuff_allowance_preserves_the_slant_and_the_unequal_sides(self):
+        from sweep_wrist import measure_sectors, trim, take_in
+
+        samples = np.full((3, 4, 68), 12.0)
+        samples[2, :, [0, 1, 66, 67]] = 3.8
+        profile = measure_sectors(samples)
+        np.testing.assert_allclose(profile[:, 0], 3.8)
+        np.testing.assert_allclose(profile[:, 1:], 12.0)
+        amount = trim(profile)
+        self.assertEqual(amount.shape, (16, 68))
+        self.assertLess(amount[-1, 0], amount[-1, 34])
+        self.assertAlmostEqual(amount[-1, 0], amount[-1, -1])
+        u = np.linspace(0, np.pi * 2, 68, endpoint=False)[None]
+        h = np.linspace(310, 330, 16)[:, None]
+        grid = np.zeros((16, 68, 3))
+        grid[:, :, 0], grid[:, :, 1], grid[:, :, 2] = (
+            25 * np.sin(u),
+            29 * np.cos(u),
+            h - 3 * np.sin(u),
+        )
+        new = take_in(grid, np.array([0.0015, -0.0015, -0.0015]), amount)
+        np.testing.assert_array_equal(new[:, :, 2], grid[:, :, 2])
+        np.testing.assert_allclose(length(new - grid) * 1.5, amount)
+        with self.assertRaises(ValueError):
+            take_in(grid[:15], np.ones(3), amount)
+
+    def test_only_the_two_free_knuckles_are_exempt_from_the_prop_track(self):
+        for shot, prop, end in (("17", "badge", 42), ("07", "card", LENGTH["07"])):
+            n = LENGTH[shot]
+            base = np.repeat(np.eye(4)[None], n, axis=0)
+            coords = {name: np.zeros((n, 3)) for side in gait.SIDES for name in audit.tipkeys(side)}
+            take = SimpleNamespace(
+                shot=shot,
+                who="Lead",
+                world=base.copy(),
+                F=n,
+                at=lambda name, end=0: coords[name],
+                **{prop: base.copy()},
+            )
+            old = audit.hand_paths(take)
+            self.assertEqual(old[prop, ".R"].shape, (end, 15, 3))
+            self.assertEqual(old[prop, ".L"].shape, (end, 17, 3))
+            coords["Finger.2.1.R"][:, 0] += 0.003
+            coords["Finger.2.2.R"][:, 0] -= 0.003
+            coords["Wrist.R"][end:, 1] += 0.003
+            audit.motion_error(old, audit.hand_paths(take))
+            for name, i in (("Finger.2.3.R", end - 1), ("Wrist.R", 0), ("Finger.2.1.L", end - 1)):
+                coords[name][i, 1] += 0.0001
+                with self.assertRaisesRegex(ValueError, "Relative hand motion"):
+                    audit.motion_error(old, audit.hand_paths(take))
+                coords[name][i, 1] -= 0.0001
+
+    @staticmethod
+    def sample():
+        import sweep_foldcheck as cuff
+
+        rows = []
+        for i in range(1, LENGTH["17"] + 1):
+            u = max(0.0, min(1.0, (i - 56) / 9))
+            rise = 37.2 * u * u * (3 - 2 * u)
+            layers = dict(zip(cuff.SHELL, np.array([12.7, 12.5, 12.6, -2.1, 30.0]) + rise))
+            rows.append(dict(tick=i, shift_mm=rise, cuff_mm=layers, contacts=[], pad_mm=0.44))
+        return dict(shot="17", rows=rows, against=cuff.OPPOSITE)
+
+    def test_measure_skin_contact_and_seam_alignment_separately(self):
+        import sweep_foldcheck as cuff
+        from copy import deepcopy
+
+        base = self.sample()
+        okay = cuff.summary(base)
+        self.assertEqual(len(okay["thumb_gap_upper_mm"]), 10)
+        for reason in ("seam", "thumb", "collision", "roll", "ticks", "targets"):
+            with self.subTest(reason=reason):
+                check = deepcopy(base)
+                rows = check["rows"]
+                if reason == "seam":
+                    rows[66]["cuff_mm"][cuff.SHELL[0]] += 3
+                elif reason == "thumb":
+                    rows[55]["pad_mm"] = 1.0
+                elif reason == "collision":
+                    rows[0]["contacts"].append(["Sleeve hem.L", "Arm.R", 1])
+                elif reason == "roll":
+                    rows[-1]["cuff_mm"][cuff.SHELL[3]] -= 4
+                elif reason == "ticks":
+                    rows.pop(3)
+                else:
+                    check["against"] = check["against"][:-1]
+                with self.assertRaises(ValueError):
+                    cuff.summary(check)
+
+    def test_real_cuff_keys_must_be_additive(self):
+        from sweep_foldcheck import SHELL, require_keys
+
+        children = []
+        for name in SHELL:
+            base = object()
+            keys = SimpleNamespace(
+                key_blocks={"Gather": SimpleNamespace(relative_key=base)}, reference_key=base
+            )
+            children.append(
+                SimpleNamespace(
+                    name=name + " | Lead",
+                    type="MESH",
+                    hide_render=False,
+                    data=SimpleNamespace(shape_keys=keys),
+                )
+            )
+        actor = SimpleNamespace(rig=SimpleNamespace(children=children))
+        require_keys(actor)
+        children[-1].hide_render = True
+        with self.assertRaisesRegex(ValueError, "one sleeve part"):
+            require_keys(actor)
+        children[-1].hide_render = False
+        children[1].data.shape_keys.key_blocks["Gather"].relative_key = object()
+        with self.assertRaisesRegex(ValueError, "independent"):
+            require_keys(actor)
 
 
 class CrossSections(unittest.TestCase):

@@ -192,22 +192,45 @@ def review_paths(shots, jump=None, matches=()):
     return paths
 
 
+def review_spans(takes):
+    """Map the picture in a review reel to its original positions in the song."""
+    spans = []
+    cursor = 0
+    for key in takes:
+        start, end = BOUNDS[key]
+        if spans and start < spans[-1]["song"][1]:
+            raise ValueError("Keep each reviewed cut once in song order")
+        spans.append(dict(shot=key, review=[cursor, cursor + LENGTH[key]], song=[start, end]))
+        cursor += LENGTH[key]
+    return spans
+
+
 def review_offset(shot, info):
-    """Locate one cut in a continuous, independently published excerpt."""
+    """Locate one picture range. A compilation needs explicit edit points."""
     takes = info.get("takes")
     if (
         not isinstance(takes, list)
         or shot not in takes
         or any(k not in BOUNDS for k in takes)
-        or any(BOUNDS[a][1] != BOUNDS[b][0] for a, b in zip(takes, takes[1:]))
         or set(info.get("retakes", {})) != set(takes)
         or info.get("languages") != ["ja", "zh-Hant"]
         or info.get("dimensions") != [1280, 720]
         or info.get("fps") != FPS
         or info.get("frames") != sum(LENGTH[k] for k in takes)
     ):
-        raise ValueError((shot, "Expected a bilingual standalone excerpt with continuous cuts"))
-    return BOUNDS[shot][0] - BOUNDS[takes[0]][0]
+        raise ValueError((shot, "Expected a bilingual standalone excerpt"))
+    spans = review_spans(takes)
+    if "picture_spans" in info:
+        if info["picture_spans"] != spans or any(
+            (info["retakes"][k].get("start"), info["retakes"][k].get("count"))
+            != (BOUNDS[k][0], LENGTH[k])
+            for k in takes
+        ):
+            raise ValueError((shot, "Review edit points changed"))
+    elif any(BOUNDS[a][1] != BOUNDS[b][0] for a, b in zip(takes, takes[1:])):
+        # Only continuous reels can be read from the old metadata.
+        raise ValueError((shot, "Missing picture offsets for non-contiguous cuts"))
+    return spans[takes.index(shot)]["review"][0]
 
 
 def review_frames(shot, path):
@@ -256,6 +279,9 @@ def chapter(folder, out, shot, *, reference=None):
         clean, parts, rows = interleave(folder, shot, wd)
         clean = patch_frames(folder, shot, wd, clean, rows, parts)
         count = LENGTH[shot]
+        from sweep_roll import require_pull
+
+        require_pull(shot, [settings(row) for row in rows])
         if len({r["sha256"] for r in rows}) != count:
             raise ValueError("Duplicate render")
         lyrics = lyrics_for_edit([shot], subtitle_rows(WORDS))
@@ -387,6 +413,7 @@ def publish(work, out, shots, *, movie=False, reel=None, jump=None, matches=()):
                 dimensions=[1280, 720],
                 fps=FPS,
                 takes=list(titles),
+                picture_spans=review_spans(titles),
                 audio="source excerpts with fades at the ends of noncontiguous runs",
                 languages=["ja", "zh-Hant"],
                 retakes=info,

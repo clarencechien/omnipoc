@@ -171,7 +171,12 @@ def turn_cuff(a,weight,distance=.0372):
     f=unit(w-e)
     found=[]
     for ob in a.rig.children_recursive:
-        if ob.type!='MESH' or ob.data.shape_keys or ob.hide_render:continue
+        if ob.type!='MESH' or ob.hide_render:continue
+        # A set-in sleeve already has a shoulder key. It must travel with
+        # the seam and buttons when the character pulls up that same cuff.
+        shapes=ob.data.shape_keys
+        panel=ob.name.startswith(('Set sleeve.L','Lining | Set sleeve.L'))
+        if shapes and not panel:continue
         if ob.name.startswith(('Arm','Nail','Form','Skin','Body')):continue
         verts=ob.data.vertices
         if not verts:continue
@@ -190,10 +195,20 @@ def turn_cuff(a,weight,distance=.0372):
         gather=smooth((along-.035)/.045)*influence
         fold=gather*(.0049+.0041*wave)
         pushed=v+unit(d)*fold[:,None]-f*(distance*influence-.0021*gather*wave)[:,None]
-        ob.shape_key_add(name='Cuff at rest',from_mix=False)
+        if not shapes:
+            ob.shape_key_add(name='Cuff at rest',from_mix=False)
+        elif not shapes.use_relative or 'Gather' in shapes.key_blocks:
+            raise ValueError(('Expected a free relative sleeve key',ob.name))
         key=ob.shape_key_add(name='Gather',from_mix=False)
+        key.relative_key=ob.data.shape_keys.reference_key
         key.data.foreach_set('co',np.asarray(pushed,'f').ravel())
         keys(ob.data.shape_keys,'value',weight,'Working sleeves',key)
         found.append(ob.name)
     print('SLEEVES',found,flush=True)
-    if not any('sleeve' in n for n in found):raise ValueError('Missing sleeve mesh')
+    # Lightweight previews can omit the simulated lining.
+    labels=['Set sleeve.L','Sleeve hem.L','Barrel cuff.L']
+    if any(ob.name.startswith('Lining | Set sleeve.L') and not ob.hide_render for ob in a.rig.children_recursive):
+        labels.append('Lining | Set sleeve.L')
+    for label in labels:
+        if sum(n.startswith(label) for n in found)!=1:
+            raise ValueError(('Missing or duplicated left sleeve part',label))

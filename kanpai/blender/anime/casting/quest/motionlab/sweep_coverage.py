@@ -101,6 +101,10 @@ def check_take(k, take, sha):
         take["sha256"],
     ) != (k, BOUNDS[k][0], LENGTH[k], "cpu", [1280, 720], FPS, sha):
         raise ValueError((k, "Retake receipt mismatch"))
+    if k in ("07", "12", "17", "28b"):
+        from sweep_roll import require_pull
+
+        require_pull(k, take["settings"])
     if take["first_fitting_ticks"]:
         raise ValueError((k, "Trial shots still present"))
     if take["lines"]["all_frames"] != LENGTH[k]:
@@ -180,6 +184,15 @@ def signoff(rig, feet, fittings, shirts, takes, warnings):
                 for values in drift.values()
             ):
                 raise ValueError((k, who, "Check carried prop trajectories"))
+            if (k, who) in (("07", "Lead"), ("17", "Lead")):
+                item = actor.get("card" if k == "07" else "badge")
+                if item != dict(
+                    checked_through=42 if k == "17" else LENGTH[k],
+                    markers=15,
+                    free_joints=["Finger.2.1.R", "Finger.2.2.R"],
+                    index_tip_constrained=True,
+                ):
+                    raise ValueError((k, who, "Check the index fingertip and release time"))
             sample = record[who]
             n = 61 if (k, who) == ("10", "Host") else LENGTH[k]
             rays = n * 2 * len(STATIONS) * RAYS * 2
@@ -254,6 +267,62 @@ def signoff(rig, feet, fittings, shirts, takes, warnings):
         f"左右臂共 {sections:,} 個截面，皮膚與布面可成對量測 {paired:,} 次。"
         f"其餘 {possible-paired:,} 個方向遇到開口或沒有對應布面，不能推論整片布都沒有穿模。"
         f"[前輩的襯衫](kanpai-sweep-shirts.json)另查 {len(shirts['shots'])} 鏡、{tested:,} 格。"
+    )
+
+
+def handoff(pinch, roll):
+    """Do not drop either the fingertip test or the moving cloth when cutting."""
+    from sweep_roll import CONTACT, PULL_MM
+    from sweep_foldcheck import OPPOSITE, SHELL
+
+    if set(pinch) != {"07", "17", "24"} or set(roll) != set(PULL_MM):
+        raise ValueError("Missing pinch or rolled cuff")
+    for k, pair in pinch.items():
+        scan = pair["revised"]
+        angles = scan["index_peak_pip_deg"]
+        if (
+            scan["frames"] != LENGTH[k]
+            or scan["intersections"]
+            or set(angles) != {".L", ".R"}
+            or not all(0 <= v <= 101.001 for v in angles.values())
+        ):
+            raise ValueError((k, "Check finger self-contact"))
+    for k, scan in roll.items():
+        if (
+            scan["frames"] != LENGTH[k]
+            or tuple(scan["surfaces"]) != SHELL
+            or scan["overlaps"]
+            or not 0 <= scan["max_seam_spread_mm"] <= 2.5
+        ):
+            raise ValueError((k, "Unverified working sleeve"))
+        if k != "17":
+            for part in ("Calfskin | strap", "Brushed case", "Lapis dial"):
+                if not any(part in label for label in scan["obstacles"]):
+                    raise ValueError((k, "Missing watch part", part))
+    grab = roll["17"]
+    against = grab.get("left_hand_against", [])
+    if not set(OPPOSITE).issubset(against) or not all(
+        any(a.startswith(part) for a in against)
+        for part in ("Trouser fronts", "Coat forepart", "Pocket flap")
+    ):
+        raise ValueError("Incomplete free hand obstacles")
+    loose = pinch["17"]["revised"]["little_finger_in_palm_deg"]
+    if set(loose) != {str(i) for i in range(CONTACT[0], CONTACT[1] + 1)} or not all(
+        35 <= v <= 60 for v in loose.values()
+    ):
+        raise ValueError("Check the loose little finger during the pull")
+    gaps = grab["thumb_gap_upper_mm"]
+    if (
+        set(grab["obstacles"]) != set(OPPOSITE)
+        or grab["hands"] != {"frames": LENGTH["17"], "intersections": []}
+        or set(gaps) != {str(i) for i in range(CONTACT[0], CONTACT[1] + 1)}
+        or not all(0 <= v < 1 for v in gaps.values())
+    ):
+        raise ValueError("Verify both hands and the thumb against the sleeve")
+    return (
+        f"第 07、17、24 鏡各查兩隻手，共 {sum(LENGTH[k] for k in pinch)*2} 次[手指自交檢查](kanpai-sweep-pinch.json)。"
+        f"第 17 鏡拉袖時，第 {CONTACT[0]} 到 {CONTACT[1]} 格的拇指到外布最近距離上限為 {max(gaps.values()):.3f} 毫米。"
+        f"連同兩次看錶，共查 {sum(LENGTH[k] for k in roll)} 格[袖口和另一隻手或手錶的交界](kanpai-sweep-roll.json)。"
     )
 
 
@@ -339,7 +408,7 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
         expected = dict(actor="Senior", checked=LENGTH[k], panel_pairs=6 * LENGTH[k], touch=[])
         if takes[k].get("lap") != expected:
             raise ValueError((k, "Unverified lap during photography"))
-    checks = sum(takes[k]["lap"]["panel_pairs"] for k in measured)
+    lap_checks = sum(takes[k]["lap"]["panel_pairs"] for k in measured)
     values = sum(delta.values())
     gait = "、".join(seen) or "無"
     carried = "、".join(k for k in rig if k not in shots) or "無"
@@ -358,7 +427,20 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
             takes,
             warnings,
         )
-        receipt = [message, ""]
+        cuffs = handoff(
+            read(checks / "kanpai-sweep-pinch.json"), read(checks / "kanpai-sweep-roll.json")
+        )
+        from sweep_wrist import compare as check_wrist
+
+        wrist = read(checks / "kanpai-sweep-wrist.json")
+        if wrist != check_wrist(wrist["initial"], wrist["revised"]):
+            raise ValueError("Recheck the right wrist measurement")
+        receipt = [
+            message,
+            "",
+            cuffs + "第 07、17 鏡另查[右襯衫袖口的間距](kanpai-sweep-wrist.json)。",
+            "",
+        ]
     review_text = ""
     if references:
         names = "、".join(
@@ -385,10 +467,10 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
             "",
             *(
                 [
-                    f"另外在第 {'、'.join(measured)} 鏡量了前輩的左右外套前襟、內襯和口袋蓋與褲子的交界，合計 {checks:,} 對面料檢查，沒有偵測到這六處相交。桌板檢查另計。",
+                    f"另外在第 {'、'.join(measured)} 鏡量了前輩的左右外套前襟、內襯和口袋蓋與褲子的交界，合計 {lap_checks:,} 對面料檢查，沒有偵測到這六處相交。桌板檢查另計。",
                     "",
                 ]
-                if checks
+                if lap_checks
                 else []
             ),
             *receipt,
@@ -420,7 +502,7 @@ if __name__ == "__main__":
         "--checks",
         type=Path,
         default=HERE,
-        help="Directory of the published rig, feet, fitting and shirt reports",
+        help="Directory of the published rig, feet, fitting, shirt, pinch, wrist and cuff reports",
     )
     opts = ap.parse_args()
     text = report(

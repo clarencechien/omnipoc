@@ -574,6 +574,14 @@ def perform(t):
 def animate(t):
     if hasattr(t, "shoulders"):
         raise ValueError("Duplicate shoulder pass")
+    if (t.shot, t.who) == ("17", "Lead"):
+        from sweep_roll import hold
+
+        hold(t)
+    if (t.shot, t.who) == ("07", "Lead"):
+        from sweep_roll import index_pad
+
+        index_pad(t)
     palm_pad(t)
     pump(t)
     t.shoulders = {side(s): move(t, s) for s in (-1, 1)}

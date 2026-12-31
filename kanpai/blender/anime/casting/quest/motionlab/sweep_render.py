@@ -87,6 +87,9 @@ def resumed(info, args):
             ):
                 raise ValueError("Use --first-fitting to resume the initial jump")
             continue
+        from sweep_roll import require_pull
+
+        require_pull(args.shot, [cfg])
         if args.shot == "20" and cfg.get("board", STOCK_BOARD) != board_finish(
             "20", args.ivory_board
         ):
@@ -297,6 +300,20 @@ def run(args):
     )
     if tint is not None:
         config["board"] = tint
+    if shot in ("17", "12", "28b"):
+        from sweep_roll import PULL_MM
+        from sweep_foldcheck import require_keys
+        from sweep_probe import cast_of
+
+        require_keys(cast_of(stage)["Lead"])
+        config["cuff_pull_mm"] = PULL_MM[shot]
+    if shot in ("07", "17"):
+        from sweep_probe import cast_of
+        from sweep_wrist import REVISION
+
+        if getattr(cast_of(stage)["Lead"], "fitted_barrel", None) != REVISION:
+            raise ValueError((shot, "Unfitted right shirt cuff"))
+        config["right_shirt"] = REVISION
     print("SWEEP setup", config, flush=True)
     print(
         "SWEEP ready",

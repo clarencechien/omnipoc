@@ -96,7 +96,69 @@ def as_hands(take):
     return dict(frames=take.F, intersections=tally)
 
 
+def pinch(work, output):
+    """Rehearse the card, roll and second card in the same mesh test.
+
+    Replay the first fitting by omitting only the new pull and pad solve.
+    The two hands have the same skin and subdivision in both passes.
+    """
+    from sweep_audit import takes, hand_paths, motion_error
+    import sweep_roll
+    from joints import angle
+
+    def prepare_lead(shot):
+        lead = next(t for t in takes(work, shot) if t.who == "Lead")
+        stage.prepare(lead, work)
+        lead.audit()
+        return lead
+
+    def check(lead):
+        angles = {}
+        for side in (".L", ".R"):
+            x, y, z = [lead.at(f"Finger.2.{i}{side}") for i in (1, 2, 3)]
+            angles[side] = round(float(np.degrees(angle(y - x, z - y)).max()), 4)
+        hands = as_hands(lead)
+        hands["index_peak_pip_deg"] = angles
+        if lead.shot == "17":
+            # Absolute direction of the terminal phalanx in palm space,
+            # not the angle of a single knuckle.
+            from handpose import Hand
+            from joints import T, mul
+            from sweep_roll import CONTACT
+
+            basis = lead.R["Wrist.L"] @ T(Hand(lead.who, 1, "30b", lead.F).B)
+            local = mul(T(basis), lead.at("Finger.5.3.L", 1) - lead.at("Finger.5.3.L"))
+            pitch = np.degrees(np.arctan2(-local[:, 0], -local[:, 1]))
+            hands["little_finger_in_palm_deg"] = {
+                str(i): round(float(pitch[i - 1]), 3) for i in range(CONTACT[0], CONTACT[1] + 1)
+            }
+        print("PINCH", lead.shot, angles, len(hands["intersections"]), flush=True)
+        return hands
+
+    scans = {}
+    for shot in ("07", "17", "24"):
+        row = scans[shot] = {}
+        if shot != "24":
+            with patch.object(sweep_roll, "hold", lambda t: None), patch.object(
+                sweep_roll, "index_pad", lambda t: None
+            ):
+                before = prepare_lead(shot)
+            row["initial"] = check(before)
+        after = prepare_lead(shot)
+        if shot != "24":
+            row["world_prop_drift_mm"] = motion_error(hand_paths(before), hand_paths(after))
+        final = row["revised"] = check(after)
+        if final["intersections"] or max(final["index_peak_pip_deg"].values()) > 101.001:
+            raise ValueError(("Check pinch", shot, final))
+    with output.open("x") as f:
+        json.dump(scans, f, indent=2, allow_nan=False)
+        f.write("\n")
+
+
 def run(work, output, mode="both"):
+    if mode == "pinch":
+        return pinch(work, output)
+
     from workday import team
 
     if mode == "jump":
@@ -145,7 +207,7 @@ if __name__ == "__main__":
     p.add_argument("output", type=Path)
     p.add_argument(
         "--mode",
-        choices=["pairs", "hands", "both", "lead", "left", "right", "jump"],
+        choices=["pairs", "hands", "both", "lead", "left", "right", "jump", "pinch"],
         default="both",
     )
     args = p.parse_args(sys.argv[sys.argv.index("--") + 1 :])

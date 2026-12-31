@@ -183,6 +183,12 @@
 
 **手放下時也要看。** 前輩伸手和大家碰杯，肩膀撐得住、手指也沒滑開。再播半秒，撤回來的手肘把襯衫擠到了外套外側。從側面檢查，第 11 鏡有 8 格、第 28a 鏡有 12 格需要修。這次只調襯衫的右側接縫。把[兩次試衣](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-shirts.json)和[查找破口的方法](kanpai/blender/anime/casting/quest/motionlab/sweep.md#看完碰杯要多播半秒)留下來，下一次換動作就知道要查哪一層。
 
+**把鏡頭裡沒拿東西的手也看完。** 第 17 鏡先看右手有沒有捏住袖子，再遮住右手看左手。原本左手沿用走路時的握法，手腕抬到胸前，小指卻還往掌心勾。右手的食指在收起識別證時也摺得太深。固定捏取點，把彎曲量分給兩節指骨，左手四指依序放鬆。接著回查同樣用到捏取動作的第 07、24 鏡。[雙手逐格紀錄](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-pinch.json)保留了修正前有問題的格號，可回到那幾格看輪廓。
+
+**修好肩頭後，再看袖口整圈。** 左袖原本已有肩部變形鍵，捲袖程式碰到有變形鍵的裁片就跳過，於是袖邊和扣子在動，整片外布與裡布卻留在原處。讓[捲袖和肩頭分開控制](kanpai/blender/anime/casting/quest/stage.py)，兩者都相對於同一個基礎形狀變形。先查左袖上的手指、兩層袖管、袖邊和白襯衫，放手後再看一次。也要重查共用這段程式的兩次看錶，錶帶和錶殼都可能卡住袖口。
+
+**袖口太空，先看手背彎起來時另一側還有多少空間。** 第 17 鏡的白襯衫袖口，原本最寬的地方離手腕超過 18 毫米，最窄處卻只剩 3.5 毫米。沿圓周分 17 區，取整段動作每一區最窄的時刻決定收多少。手掌翻過去，袖口仍要貼著手腕走。這個方法也用在第 07 鏡遞卡片的特寫。[看兩個近景的量法和數據](kanpai/blender/anime/casting/quest/motionlab/sweep.md#袖口一邊很空時先量另一邊)。
+
 **交片前按人名對帳。** 用[試衣表](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fittings.json)列出哪一鏡有誰，再核對[全曲的檢查方式](kanpai/blender/anime/casting/quest/motionlab/sweep.md#逐人核對完再剪全曲)。漏掉一位配角、一隻鞋、一段試衣或一個實際鏡位，就先找出缺哪一筆。通過這些檢查之後再看正常速度的動作，留意手到位前的預備、碰杯和放回桌邊的重量。
 
 先列出所有出現同類動作的鏡頭，再決定哪些需要重拍。**骨架驗過、衣服驗過、已經剪回全曲要分開記。** [骨架紀錄](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-rig.json)涵蓋 29 鏡、83 次角色演出。另有 4 鏡外景及 3 鏡已有獨立修正版。如何判定這次換了哪些畫面，見[剪接程式](kanpai/blender/anime/casting/quest/motionlab/sweep_edit.py)產生的全曲 JSON 裡的 `replaced` 和 `retakes`。

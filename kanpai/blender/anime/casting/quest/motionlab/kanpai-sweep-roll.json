@@ -1,0 +1,139 @@
+{
+  "17": {
+    "frames": 117,
+    "surfaces": [
+      "Set sleeve.L",
+      "Lining | Set sleeve.L",
+      "Sleeve hem.L",
+      "Barrel cuff.L",
+      "Shirt sleeve lining.L"
+    ],
+    "obstacles": [
+      "Arm.R",
+      "Set sleeve.R",
+      "Barrel cuff.R",
+      "Sleeve hem.R",
+      "Lining | Set sleeve.R",
+      "Shirt sleeve lining.R"
+    ],
+    "left_hand_against": [
+      "Arm.R",
+      "Set sleeve.R",
+      "Barrel cuff.R",
+      "Sleeve hem.R",
+      "Lining | Set sleeve.R",
+      "Shirt sleeve lining.R",
+      "Trouser fronts",
+      "Coat forepart.L | Lead",
+      "Coat forepart.R | Lead",
+      "Lining | Coat forepart.L | Lead",
+      "Lining | Coat forepart.R | Lead",
+      "Pocket flap.L | Lead",
+      "Pocket flap.R | Lead"
+    ],
+    "overlaps": [],
+    "first_mm": [
+      12.8079,
+      12.5702,
+      12.6529,
+      -2.154,
+      30.0044
+    ],
+    "last_mm": [
+      50.0062,
+      49.7682,
+      49.853,
+      35.046,
+      67.2149
+    ],
+    "max_seam_spread_mm": 0.2381,
+    "thumb_gap_upper_mm": {
+      "56": 0.2934,
+      "57": 0.3625,
+      "58": 0.4492,
+      "59": 0.5045,
+      "60": 0.5496,
+      "61": 0.5849,
+      "62": 0.5476,
+      "63": 0.427,
+      "64": 0.2363,
+      "65": 0.1745
+    },
+    "hands": {
+      "frames": 117,
+      "intersections": []
+    }
+  },
+  "12": {
+    "frames": 117,
+    "surfaces": [
+      "Set sleeve.L",
+      "Lining | Set sleeve.L",
+      "Sleeve hem.L",
+      "Barrel cuff.L",
+      "Shirt sleeve lining.L"
+    ],
+    "obstacles": [
+      "Buckle strap | Calfskin | strap",
+      "Buckle strap | Rose gold",
+      "Last train | Brushed case",
+      "Last train | Enamel",
+      "Last train | Lapis dial",
+      "Last train | Rose gold",
+      "Seconds | Seconds"
+    ],
+    "overlaps": [],
+    "first_mm": [
+      70.7646,
+      70.5086,
+      70.6518,
+      55.8426,
+      88.0496
+    ],
+    "last_mm": [
+      70.7629,
+      70.4896,
+      70.6513,
+      55.8414,
+      88.0491
+    ],
+    "max_seam_spread_mm": 0.2825,
+    "thumb_gap_upper_mm": {}
+  },
+  "28b": {
+    "frames": 116,
+    "surfaces": [
+      "Set sleeve.L",
+      "Lining | Set sleeve.L",
+      "Sleeve hem.L",
+      "Barrel cuff.L",
+      "Shirt sleeve lining.L"
+    ],
+    "obstacles": [
+      "Buckle strap | Calfskin | strap",
+      "Buckle strap | Rose gold",
+      "Last train | Brushed case",
+      "Last train | Enamel",
+      "Last train | Lapis dial",
+      "Last train | Rose gold",
+      "Seconds | Seconds"
+    ],
+    "overlaps": [],
+    "first_mm": [
+      70.7623,
+      70.5087,
+      70.6501,
+      55.838,
+      88.0483
+    ],
+    "last_mm": [
+      70.7633,
+      70.4953,
+      70.6518,
+      55.8431,
+      88.0492
+    ],
+    "max_seam_spread_mm": 0.269,
+    "thumb_gap_upper_mm": {}
+  }
+}

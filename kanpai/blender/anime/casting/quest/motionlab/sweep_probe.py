@@ -29,7 +29,7 @@ from joints import zr, unit
 from sweep_table import surface, classify, crossing_mesh
 
 
-def prepare(t, work):
+def prepare(t, work, *, dress=True):
     scene = clear()
     scene.frame_end = t.F
     stage.prepare(t, work)
@@ -45,6 +45,15 @@ def prepare(t, work):
         bake(a, t, props=False)
         costume(scene, a, work)
         stage.finish(a)
+    # The shot constructors dress the working wrist after the troupe has
+    # applied its shoulder keys. Standalone fittings need the same step.
+    if dress and t.who == "Lead" and t.shot in ("17", "12", "28b"):
+        from stage import turn_cuff
+
+        if t.shot == "17":
+            turn_cuff(a, t.roll)
+        else:
+            turn_cuff(a, np.ones(t.F), distance=0.058)
     # Evaluate the beauty subdivision settings, including trims.
     for ob in a.rig.children:
         for mod in ob.modifiers:

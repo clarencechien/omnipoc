@@ -1482,6 +1482,15 @@
             ".R": 0.0
           }
         },
+        "card": {
+          "checked_through": 109,
+          "markers": 15,
+          "free_joints": [
+            "Finger.2.1.R",
+            "Finger.2.2.R"
+          ],
+          "index_tip_constrained": true
+        },
         "support_surface": {
           "axis": 1,
           "edge": -0.2045,
@@ -4473,28 +4482,28 @@
           ".R": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                9.375,
+                9.865,
                 44
               ],
               "Forearm": [
-                10.406,
+                10.257,
                 43
               ],
               "Wrist": [
-                4.565,
-                94
+                5.467,
+                47
               ]
             },
             "elbow_step_change_mm": [
-              14.771,
+              14.696,
               41
             ],
-            "lift_deg": 68.97,
-            "lift_tick": 72,
+            "lift_deg": 69.21,
+            "lift_tick": 73,
             "wrist_deg": 31.77,
             "elbow_deg": 136.44,
-            "elbow_forward_mm_at_lift": 209.17,
-            "max_collar_shift_mm": 23.64
+            "elbow_forward_mm_at_lift": 207.82,
+            "max_collar_shift_mm": 23.38
           }
         },
         "world_prop_drift_mm": {
@@ -4502,6 +4511,15 @@
             ".L": 0.0,
             ".R": 0.0
           }
+        },
+        "badge": {
+          "checked_through": 42,
+          "markers": 15,
+          "free_joints": [
+            "Finger.2.1.R",
+            "Finger.2.2.R"
+          ],
+          "index_tip_constrained": true
         },
         "feet": {
           "before": {

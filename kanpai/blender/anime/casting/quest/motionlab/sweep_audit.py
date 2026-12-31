@@ -57,8 +57,15 @@ WORLD_PROPS = {
 }
 
 
+def anchors(prop, side):
+    # The index PIP and DIP are free in the two pinch solves. Keep their
+    # fingertip, both wrist markers and all four other fingers constrained.
+    free = {"Finger.2.1.R", "Finger.2.2.R"} if prop in ("badge", "card") else set()
+    return [joint for joint in tipkeys(side) if joint not in free]
+
+
 def hand_paths(t):
-    """Both ends of the wrist and the fifteen distal joint samples per hand."""
+    """Both wrist markers, all pads, and the remaining authored joints."""
     result = {}
     for name in WORLD_PROPS.get((t.shot, t.who), ()):
         prop = getattr(t, name)
@@ -66,8 +73,13 @@ def hand_paths(t):
             raise ValueError((t.shot, t.who, name, "Incomplete prop"))
         local = np.linalg.inv(prop) @ t.world
         for side in SIDES:
-            points = [t.at("Wrist" + side)] + [t.at(k, 1) for k in tipkeys(side)]
-            result[name, side] = np.stack([point(local, p) for p in points], axis=1)
+            points = [t.at("Wrist" + side)] + [t.at(k, 1) for k in anchors(name, side)]
+            paths = np.stack([point(local, p) for p in points], axis=1)
+            if name == "badge":
+                # The badge is hidden by frame 42. The same hand then
+                # grips the left sleeve, and the offered hand relaxes.
+                paths = paths[:42]
+            result[name, side] = paths
     return result
 
 
@@ -78,7 +90,11 @@ def motion_error(before, after):
     records = {}
     for (name, side), old in before.items():
         new = after[name, side]
-        if old.shape != new.shape or old.shape[1:] != (17, 3) or not len(old):
+        if (
+            old.shape != new.shape
+            or old.shape[1:] != (1 + len(anchors(name, side)), 3)
+            or not len(old)
+        ):
             raise ValueError((name, side, "Incomplete hand path"))
         mm = 1000.0 * length(old - new)
         if not np.isfinite(mm).all() or mm.max() > 0.001:
@@ -372,6 +388,14 @@ def check(t, work):
     )
     if carried:
         result["world_prop_drift_mm"] = motion_error(carried, hand_paths(t))
+        if k in ("17", "07") and t.who == "Lead":
+            item = "badge" if k == "17" else "card"
+            result[item] = dict(
+                checked_through=len(carried[item, ".R"]),
+                markers=carried[item, ".R"].shape[1],
+                free_joints=["Finger.2.1.R", "Finger.2.2.R"],
+                index_tip_constrained=True,
+            )
     for s, control in t.shoulders.items():
         result["arms"][s]["max_collar_shift_mm"] = round(
             float(length(control.displacement).max() * 1000), 2

@@ -801,6 +801,10 @@ def pattern():
                 f = 1.0 if a.senior and name.endswith(".L") else 0.91 if a.senior else 0.856
                 center = q.mean(axis=1, keepdims=True)
                 q[..., :2] = center[..., :2] + (q[..., :2] - center[..., :2]) * f
+                if a.who == "Lead" and a.shot in ("07", "17") and name == "Barrel cuff.R":
+                    from sweep_wrist import shape
+
+                    shape(a, name, q)
         return old_face(a, name, q, *args, **kwargs)
 
     old_bones = actor.bones

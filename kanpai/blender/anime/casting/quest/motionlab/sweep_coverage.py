@@ -483,6 +483,7 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
         from sweep_collar import require as require_collars
         from sweep_barrel import require as require_barrels
         from sweep_lining import require as require_lining
+        from sweep_office import require as require_office
 
         wrist = read(checks / "kanpai-sweep-wrist.json")
         if wrist != check_wrist(wrist["initial"], wrist["revised"]):
@@ -495,6 +496,8 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
             require_barrels(takes, read(checks / "kanpai-sweep-barrel.json")),
             "",
             require_lining(takes, read(checks / "kanpai-sweep-lining.json")),
+            "",
+            require_office(takes, read(checks / "kanpai-sweep-office.json")),
             "",
             high_fives(read(checks / "kanpai-sweep-hands.json")),
             "",

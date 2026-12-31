@@ -397,6 +397,7 @@ def chapter(folder, out, shot, *, reference=None, crf=None):
         collars=collars,
         barrel_ticks=[r["index"] for r in rows if settings(r).get("clink_barrel")],
         lining_ticks=[r["index"] for r in rows if settings(r).get("elbow_backing")],
+        office_ticks=[r["index"] for r in rows if settings(r).get("right_jacket")],
         sleeves=lens_summary(rows),
         hems=lens_summary(rows, "hems"),
         device="cpu",

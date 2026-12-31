@@ -207,6 +207,8 @@
 
 **袖口太空，先看手背彎起來時另一側還有多少空間。** 第 17 鏡的白襯衫袖口，原本最寬的地方離手腕超過 18 毫米，最窄處卻只剩 3.5 毫米。沿圓周分 17 區，取整段動作每一區最窄的時刻決定收多少。手掌翻過去，袖口仍要貼著手腕走。這個方法也用在第 07 鏡遞卡片的特寫。[看兩個近景的量法和數據](kanpai/blender/anime/casting/quest/motionlab/sweep.md#袖口一邊很空時先量另一邊)。
 
+**白袖合身，外套仍會露出黑洞。** [第 17 鏡第 56 格的對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-outer.jpg)裡，手腕到白襯衫的距離已經改過，深色西裝到白袖口卻還有一邊空了 18.6 毫米。讓外套、裡布和三顆袖扣一起收，最寬處縮到 8.7 毫米，最窄處仍有 1.08 毫米。下次拍捲袖，先看被拉的那隻手，再看拉袖子那隻手的袖管。[兩個動作的整段驗證](kanpai/blender/anime/casting/quest/motionlab/sweep.md#縮小白袖口以後再看外套)
+
 **交片前按人名對帳。** 用[試衣表](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fittings.json)列出哪一鏡有誰，再核對[全曲的檢查方式](kanpai/blender/anime/casting/quest/motionlab/sweep.md#逐人核對完再剪全曲)。漏掉一位配角、一隻鞋、一段試衣或一個實際鏡位，就先找出缺哪一筆。通過這些檢查之後再看正常速度的動作，留意手到位前的預備、碰杯和放回桌邊的重量。
 
 先列出所有出現同類動作的鏡頭，再決定哪些需要重拍。**骨架驗過、衣服驗過、已經剪回全曲要分開記。** [骨架紀錄](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-rig.json)涵蓋 29 鏡、83 次角色演出。另有 4 鏡外景及 3 鏡已有獨立修正版。如何判定這次換了哪些畫面，見[剪接程式](kanpai/blender/anime/casting/quest/motionlab/sweep_edit.py)產生的全曲 JSON 裡的 `replaced` 和 `retakes`。

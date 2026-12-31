@@ -96,10 +96,13 @@ def gauge(work, k, initial=False, ticks=None):
     from sweep_probe import prepare
     from sweep_foldcheck import part
     import sweep_wrist
+    import sweep_barrel
     from izakaya_palm import read
 
     t = next(t for t in takes(work, k) if t.who == "Lead")
-    with patch.object(sweep_wrist, "shape", (lambda *a: None) if initial else sweep_wrist.shape):
+    with patch.object(
+        sweep_wrist, "shape", (lambda *a: None) if initial else sweep_wrist.shape
+    ), patch.object(sweep_barrel, "office", (lambda *a: False) if initial else sweep_barrel.office):
         a = prepare(t, work)
     if getattr(a, "fitted_barrel", None) != (None if initial else REVISION):
         raise ValueError("Check sleeve selection")

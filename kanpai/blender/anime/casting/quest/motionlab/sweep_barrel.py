@@ -111,7 +111,18 @@ def medallion_delta(c, base, delta):
     return np.array([np.interp(i, np.arange(len(v)), x) for x in delta[:, index, :].T])
 
 
+def office(shot, who):
+    return who == "Lead" and shot in ("07", "17")
+
+
 def tailor_panel(a, label, q):
+    if office(a.shot, a.who) and label == "Set sleeve.R":
+        from sweep_office import REVISION as office_pass, CLEARANCE, trim
+
+        delta = close_coat(q, a.axes, trim(CLEARANCE[a.shot]))
+        a.jacket_offset = q.copy(), delta
+        q[:] += delta
+        a.working_jacket = office_pass
     if not active(a.shot, a.who):
         return
     tag = SIDES[a.who]
@@ -129,7 +140,7 @@ def tailor_panel(a, label, q):
 def move_button(a, label, center):
     if (
         label == "Kissing button"
-        and active(a.shot, a.who)
+        and (active(a.shot, a.who) or office(a.shot, a.who))
         and (center[0] > 0) == (SIDES[a.who] == ".L")
     ):
         pos = np.asarray(center)

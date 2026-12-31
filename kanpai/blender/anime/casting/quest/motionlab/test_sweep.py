@@ -697,6 +697,11 @@ class Release(unittest.TestCase):
             )
             import sweep_lining
 
+            if k in ("07", "17"):
+                import sweep_office
+
+                take["office_ticks"] = list(range(1, n + 1))
+                take["settings"][0]["right_jacket"] = sweep_office.REVISION
             if k in sweep_lining.CUTS:
                 take["lining_ticks"] = list(range(1, n + 1))
                 take["settings"][0]["elbow_backing"] = sweep_lining.REVISION

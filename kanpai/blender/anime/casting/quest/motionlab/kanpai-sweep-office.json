@@ -1,0 +1,186 @@
+{
+  "revision": "office jacket v1",
+  "side": ".R",
+  "columns": 68,
+  "note": "Minimum, median, maximum mm. Base has the adjusted shirt. 15 pairs of surfaces tested per pose and fit. Trials calibrate the pattern, checks cover every frame.",
+  "shots": {
+    "17": {
+      "pattern_ticks": [
+        1,
+        10,
+        20,
+        30,
+        38,
+        42,
+        45,
+        48,
+        51,
+        53,
+        56,
+        59,
+        61,
+        63,
+        65,
+        66,
+        69,
+        72,
+        74,
+        76,
+        78,
+        81,
+        84,
+        89,
+        99,
+        105,
+        117
+      ],
+      "shirt_only": {
+        "ticks": [
+          1,
+          117
+        ],
+        "checked": 117,
+        "shirt_mm": [
+          3.502,
+          6.815,
+          14.308
+        ],
+        "edge_mm": [
+          3.502,
+          7.243,
+          14.308
+        ],
+        "jacket_to_shirt_mm": [
+          1.083,
+          10.704,
+          18.589
+        ],
+        "jacket_to_arm_mm": [
+          5.528,
+          17.224,
+          29.296
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      },
+      "both": {
+        "ticks": [
+          1,
+          117
+        ],
+        "checked": 117,
+        "shirt_mm": [
+          3.502,
+          6.815,
+          14.308
+        ],
+        "edge_mm": [
+          3.502,
+          7.243,
+          14.308
+        ],
+        "jacket_to_shirt_mm": [
+          1.083,
+          5.316,
+          8.705
+        ],
+        "jacket_to_arm_mm": [
+          5.528,
+          12.401,
+          19.276
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      }
+    },
+    "07": {
+      "pattern_ticks": [
+        1,
+        10,
+        20,
+        30,
+        38,
+        42,
+        45,
+        48,
+        51,
+        53,
+        56,
+        59,
+        61,
+        63,
+        65,
+        66,
+        69,
+        72,
+        74,
+        76,
+        78,
+        81,
+        84,
+        89,
+        99,
+        105,
+        109
+      ],
+      "shirt_only": {
+        "ticks": [
+          1,
+          109
+        ],
+        "checked": 109,
+        "shirt_mm": [
+          4.295,
+          6.577,
+          11.867
+        ],
+        "edge_mm": [
+          4.641,
+          6.797,
+          11.867
+        ],
+        "jacket_to_shirt_mm": [
+          0.822,
+          11.471,
+          19.427
+        ],
+        "jacket_to_arm_mm": [
+          5.166,
+          18.211,
+          29.032
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      },
+      "both": {
+        "ticks": [
+          1,
+          109
+        ],
+        "checked": 109,
+        "shirt_mm": [
+          4.295,
+          6.577,
+          11.867
+        ],
+        "edge_mm": [
+          4.641,
+          6.797,
+          11.867
+        ],
+        "jacket_to_shirt_mm": [
+          0.822,
+          6.074,
+          10.273
+        ],
+        "jacket_to_arm_mm": [
+          5.166,
+          12.852,
+          19.665
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      }
+    }
+  }
+}

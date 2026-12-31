@@ -377,6 +377,11 @@ def run(args):
         if getattr(cast_of(stage)["Lead"], "fitted_barrel", None) != REVISION:
             raise ValueError((shot, "Unfitted right shirt cuff"))
         config["right_shirt"] = REVISION
+        from sweep_office import REVISION as jacket_version
+
+        if getattr(cast_of(stage)["Lead"], "working_jacket", None) != jacket_version:
+            raise ValueError((shot, "Unfitted jacket at the working wrist"))
+        config["right_jacket"] = jacket_version
     print("SWEEP setup", config, flush=True)
     print(
         "SWEEP ready",

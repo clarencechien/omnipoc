@@ -58,7 +58,14 @@ def dress(work, shot, who, stage):
     t = next(t for t in takes(work, shot) if t.who == who)
     if isinstance(stage, str) and stage == "both":
         a = prepare(t, work)
-        if a.clink_barrel != cut.REVISION or not hasattr(a, "jacket_offset"):
+        from sweep_office import REVISION as work_jacket
+
+        valid = (
+            getattr(a, "working_jacket", None) == work_jacket
+            if cut.office(shot, who)
+            else getattr(a, "clink_barrel", None) == cut.REVISION
+        )
+        if not valid or not hasattr(a, "jacket_offset"):
             raise ValueError("The actor is wearing an earlier sleeve")
         return a
     if not isinstance(stage, np.ndarray) and stage != "stock":

@@ -73,6 +73,19 @@
 
 每格另查右臂皮膚和六片布面，再查襯衫、折回的裡布及滾邊和西裝的外布、裡布及收邊。這 226 格的 3,390 組表面檢查沒有測到相交。數字只涵蓋這兩個近景的右腕。第 17 鏡左手也逐格查過對側手臂、外套前片、口袋蓋和褲子，確定鬆開的手指還在衣服外面。
 
+### 縮小白袖口以後再看外套
+
+[第 17 鏡第 56 格的試拍](kanpai-sweep-outer.jpg)裡，兩欄的右手和白色襯衫一樣。左邊的外套開口很偏，一側快碰到襯衫，另一側能看進一大塊袖管。只量白袖口到手腕的距離會漏掉這個問題。
+
+[試穿程式](sweep_office.py)取外套收邊的一圈 68 個點，每四點一組。每鏡先挑 27 個姿勢，分別量它們到白袖口和手臂的最小距離。每區都受較緊的那一層限制。收量沿著袖管往手肘方向逐漸減小，到 117 毫米處歸零。[裁片函式](sweep_barrel.py)把扣子和扣眼跟著外布一起移，保留原本的袖長。這樣用右手拉左袖時，兩邊的工作不會混在一起。
+
+| 右袖動作 | 最緊處，毫米 | 中位數，毫米 | 最大間距，毫米 |
+| --- | ---: | ---: | ---: |
+| 第 07 鏡遞出任務卡 | 0.822 → 0.822 | 11.471 → 6.074 | 19.427 → 10.273 |
+| 第 17 鏡收證件、拉左袖 | 1.083 → 1.083 | 10.704 → 5.316 | 18.589 → 8.705 |
+
+表中是外套收邊到白袖口的距離。每鏡都用同一條白袖口比兩套外衣。兩版各驗 [226 格](kanpai-sweep-office.json)，每格查 15 對表面。判斷通過要同時滿足三件事。最窄處的活動空間要保留，另一側的大空隙要縮小，兩層袖子和手臂不能穿過彼此。第 17 鏡要跟著右腕看到第 75 格，下一格才切到白板前的全景。
+
 ### 不滑的鞋也可能踏得很僵
 
 第 22 鏡第一輪重拍，鞋底的每格最大滑移已小於 0.001 毫米。但看第 41 到 43 格，左腳幾乎水平地離地，提跟時機晚了。先把畫面中的兩隻鞋各分成鞋跟、前掌兩區，分別量到月台的距離。第 41 格腳尖還在支撐，身體應該已經往前越過它。第 43 格兩腳騰空。第 45 格右腳落地時，鞋跟要先接住重量。
@@ -135,7 +148,7 @@ export KANPAI_SWEEP="$work"
 out="$work/sweep"
 mkdir -p "$out"
 blender_run check_motion.py "$work" soles
-python3 -m unittest -v test_sweep test_sweep_titles test_sweep_lining
+python3 -m unittest -v test_sweep test_sweep_titles test_sweep_lining test_sweep_office
 blender_run sweep_audit.py "$work" "$out/rig.json"
 blender_run sweep_steps.py "$work" "$out/stock.json" --baseline
 blender_run sweep_steps.py "$work" "$out/shoes.json" --strict
@@ -148,6 +161,7 @@ blender_run sweep_foldcheck.py "$work" "$out/kanpai-sweep-roll.json" 17 12 28b
 blender_run sweep_wrist.py "$work" "$out/openings.json" 17 07 --initial
 blender_run sweep_wrist.py "$work" "$out/measured.json" 07 17
 python3 sweep_wrist.py "$out/openings.json" "$out/measured.json" "$out/kanpai-sweep-wrist.json"
+blender_run sweep_office.py "$work" "$out/kanpai-sweep-office.json"
 blender_run sweep_service.py "$work" "$out/tray.json"
 for actor in Junior Senior
 do
@@ -723,7 +737,7 @@ python3 sweep_edit.py "$out/prints" "$out/review" 06 17 18 --reel workwalk
 
 ## 防止剪回舊鏡頭
 
-交全曲時，加上 `--strict`。核對自己重建的十份檢查表時，加上 `--checks "$out"`。省略 `--checks` 會讀取本目錄隨版本保存的骨架、鞋底、試衣、襯衫、手指捏合、右手腕、捲袖、碰杯袖口、手肘裡布和擊掌紀錄。自行試穿的袖口檔要以 `kanpai-sweep-barrel.json` 為名放在 `--checks` 的目錄內。
+交全曲時，加上 `--strict`。核對自己重建的十一份檢查表時，加上 `--checks "$out"`。省略 `--checks` 會讀取本目錄隨版本保存的骨架、鞋底、試衣、襯衫、手指捏合、右手腕、捲袖、碰杯袖口、手肘裡布、工作時的右袖和擊掌紀錄。自行試穿的袖口檔要以 `kanpai-sweep-barrel.json` 為名放在 `--checks` 的目錄內。
 
 **確認短片和全曲用同一份畫面。** 同一批畫面燒字後再編碼一次，即使用相同設定，解碼結果也可能不同。先照上節輸出九秒短片。製作全曲時，在 `sweep_edit.py` 的 `--movie` 後面加上 `--match-jump "$out/review/kanpai-sweep-jump.mp4"`。程式逐批檢查來源和雜湊，複製審過的視訊，再驗兩排字幕。這一步只沿用短片的影像，聲音仍來自完整原曲。
 

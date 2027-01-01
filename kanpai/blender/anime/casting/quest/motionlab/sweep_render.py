@@ -130,7 +130,7 @@ def resumed(info, args):
 
 
 def save(folder, tmp, shot, lo, hi, spp, rows):
-    """Encode in scratch, check every decoded image, then publish to disk."""
+    """Check every decoded image and publish to disk or an active print buffer."""
     name = span(shot, lo, hi)
     dest = folder / f"{name}.mp4"
     if dest.exists() or dest.with_suffix(".json").exists():
@@ -194,9 +194,9 @@ def save(folder, tmp, shot, lo, hi, spp, rows):
     )
     preview.with_suffix(".json").write_text(json.dumps(data) + "\n")
     confirm(preview, shot, lo, hi, spp)
-    for p in (preview, preview.with_suffix(".json")):
-        with p.open("rb") as f, (folder / p.name).open("xb") as d:
-            shutil.copyfileobj(f, d)
+    from sweep_buffer import publish
+
+    publish(preview, dest, data)
     print("SWEEP saved", name, data["sha256"], flush=True)
 
 
@@ -279,6 +279,8 @@ def run(args):
     folder = args.output / "pickups" if args.only else args.output
     folder.mkdir(exist_ok=True, parents=True)
     needed = []
+    from sweep_buffer import inspect_existing
+
     groups = (
         retakes(shot, args.only, args.size)
         if args.only
@@ -286,8 +288,9 @@ def run(args):
     )
     for lo, hi in groups:
         dest = folder / (span(shot, lo, hi) + ".mp4")
-        if dest.exists():
-            resumed(confirm(dest, shot, lo, hi, args.samples), args)
+        existing = inspect_existing(dest, confirm, shot, lo, hi, args.samples)
+        if existing is not None:
+            resumed(existing, args)
         else:
             needed.append((lo, hi))
     if not needed:

@@ -209,6 +209,30 @@ blender_run sweep_cuffs.py "$work" "$out/ankles.json" 02 06 17 18 22 30b
 
 省略參數時保留原設定。無字幕分批預設 16.4，跳杯鏡頭 14。新壓的字幕段預設 16.8，跳杯鏡頭 15.5。對照影片預設 17。
 
+### 硬碟放不下分批時
+
+**保留交付檔，再考慮哪些畫面能重算。** 先量一次已定版的短片、要沿用的章節和原音軌。這些畫面要和驗收時逐格相同，全曲調高 CRF 也不會把它們壓小。再為新鏡頭、對照、Git 和檔案系統預留空間。把 EXR 放進記憶體只能省下單格算圖的暫存，不能省下後面幾千格無字幕畫面。
+
+預設每批都有 MP4 和 JSON。Linux 工作站能承擔重算風險時，可選用[記憶體暫存](sweep_buffer.py)。先開一個新的私人目錄，執行下列命令。另一個終端要在同一台主機，用相同帳號和相同的 `out` 路徑。
+
+```bash
+umask 077
+mkdir -p "$out/ram/prints/pickups" "$out/ram/prints/inserts/pickups"
+python3 sweep_buffer.py hold --mib 112 "$out/ram/prints" \
+    "$out/ram/prints/pickups" "$out/ram/prints/inserts/pickups"
+```
+
+看到 `READY` 再開始拍。第二個終端裡，讓 Blender 把分批輸出到 `"$out/ram/prints"`。每批經過解碼檢查和一次完整讀回，成功才會在 JSON 裡留下 `"scratch": "ram-v1"`。容量不足時新的一批會寫回硬碟。已經進記憶體的分批不會被擠掉。例子只取第 21 鏡，新拍和補拍都會一起取回。
+
+```bash
+export TMPDIR=/dev/shm
+take=$(mktemp -d "$TMPDIR/kanpai.XXXXXXXX")
+python3 sweep_buffer.py stage "$out/ram/prints" "$take/verified" --shots 21 &&
+    python3 sweep_edit.py "$take/verified" "$out/review" 21 --reel raise
+```
+
+剪全曲時省略 `--shots 21`。每次取回都要用新路徑。程式會核對分批編號、位元組數與 SHA-256，剪輯再查影格。準備容量要把 Blender、暫存、取回副本和編碼器的用量相加。工作站重開或第一個終端結束後，只有 JSON 的分批無法還原。要存檔就先用 `stage` 匯出到有空間的永久目錄。要重拍則另開新目錄，避免把舊紀錄當成已完成的影格。
+
 ### 如何讀拍攝紀錄
 
 每格拍攝前，程式從 Blender 取出當下攝影機和已經變形的衣服。剪接後的 JSON 會分鏡彙整下列欄位。看各人的 `checked` 才能知道實際取樣的格數。空白表示沒有做這個量測。
@@ -679,6 +703,8 @@ python3 sweep_proof.py "$out/prints" "$out/kanpai-sweep-knit.jpg" 24
 第 29a 鏡短髮女生第 89 格，第一次量到 7.104 毫米。預演時只移一側 9 毫米，手指已經相穿。保持雙掌中點不變，兩腕各內收最多 3.5 毫米，同時重解左右手肘。第 85 至 92 格以外不改。重新量到 1.251 毫米，後七拍的最近取樣值沒變。骨架表的 `pair_change_mm` 記錄兩手之間有意修正的 7 毫米，`max_relative_error_mm` 檢查扣除這段變化後剩餘的漂移。修完後，兩側蓬袖的外布和內襯都重查了 174 格。
 
 ### 黃色袖子上一閃而過的黑點
+
+[前輩拍手、兩位女生和主角回應的五組放大圖](kanpai-sweep-reply.jpg)中，第二排用初拍與修正版的第 41 格。其餘各排用上一版與修正版的同一格。看完袖子，再比兩人的手臂和身體之間有多少空隙。
 
 第 27 鏡的初拍在第 41 格切到兩位女生。黑點第 42 格已經移到黃袖之外，不能只看第 41 格就開始改袖口。用 `Party.goto` 的視角投影前輩右手小指末端，第 41 格約為 (241, 502) 像素，光軸深度 978 毫米。鏡頭從 974 毫米處開始取景，小指只穿過近裁面幾毫米。它和畫面裡的黃色布料實際隔著桌子。
 

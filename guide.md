@@ -249,9 +249,13 @@
 
 **修好肩頭後，再看袖口整圈。** 左袖原本已有肩部變形鍵，捲袖程式碰到有變形鍵的裁片就跳過，於是袖邊和扣子在動，整片外布與裡布卻留在原處。讓[捲袖和肩頭分開控制](kanpai/blender/anime/casting/quest/stage.py)，兩者都相對於同一個基礎形狀變形。先查左袖上的手指、兩層袖管、袖邊和白襯衫，放手後再看一次。也要重查共用這段程式的兩次看錶，錶帶和錶殼都可能卡住袖口。
 
+**把走路接回手上的事。** [辦公室三鏡 · 14.56 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-workwalk.mp4)把第 06、17、18 鏡排在一起。從 00:05.24 看主角收起識別證，00:07.44 看右手指腹捏住左袖，00:09.92 切到窗邊手沖咖啡，後輩抱著文件從主角面前走過。逐格看[捲袖的五個姿勢](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-workwalk.jpg)時，先找指腹和外布相遇的那格，再看袖口、襯衫和扣子有沒有一起往手肘移動。
+
 **看手錶時，分開驗兩隻手。** 第 12 鏡和第 28b 鏡都在左手戴錶。先看左邊袖管和裡布怎麼避開錶帶，再回頭看右手食指舉高、指向錶盤時，手腕有沒有落在白色袖口裡。[第 12 鏡第 89 格](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-point.json)白袖口內緣到手腕的最大取樣間距從 17.3 毫米縮到 8.8 毫米。這部分靠重裁右袖，左側維持捲袖動作。
 
 **換成棉衫，再量一遍。** [第 24 鏡第 49 和 93 格的對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-knit.jpg)裡，主角抬起來的是左手。主角把髮絲轉到眼前時，白色羅紋袖口和外層之間多了一道暗縫。直接套西裝留給厚裡布的空間，縫仍很寬。這件棉衫另外量 34 個姿勢，再驗兩版各 116 格。[第 93 格的資料](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-mirror.json)顯示，內圈到手腕的最大取樣間距從 17.0 縮到 10.7 毫米。保留袖口裡面自然形成的陰影。
+
+[看錶和高舉右手的五處對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-watch.jpg)把三個容易錯過的位置放在一起。第 42 格先看畫面左邊後輩的淺色外套，再看主角左手錶帶。第 89 和 108 格改看主角的右手和肩頭。左欄標明來源，區分上一版成片和這一輪校正前的試拍。
 
 **袖口太空，先看手背彎起來時另一側還有多少空間。** 第 17 鏡的白襯衫袖口，原本最寬的地方離手腕超過 18 毫米，最窄處卻只剩 3.5 毫米。沿圓周分 17 區，取整段動作每一區最窄的時刻決定收多少。手掌翻過去，袖口仍要貼著手腕走。這個方法也用在第 07 鏡遞卡片的特寫。[看兩個近景的量法和數據](kanpai/blender/anime/casting/quest/motionlab/sweep.md#袖口一邊很空時先量另一邊)。
 

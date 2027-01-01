@@ -1,0 +1,757 @@
+{
+  "frames": 364,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "fps": 25,
+  "takes": [
+    "06",
+    "17",
+    "18"
+  ],
+  "picture_spans": [
+    {
+      "shot": "06",
+      "review": [
+        0,
+        131
+      ],
+      "song": [
+        724,
+        855
+      ]
+    },
+    {
+      "shot": "17",
+      "review": [
+        131,
+        248
+      ],
+      "song": [
+        2236,
+        2353
+      ]
+    },
+    {
+      "shot": "18",
+      "review": [
+        248,
+        364
+      ],
+      "song": [
+        2353,
+        2469
+      ]
+    }
+  ],
+  "audio": "source excerpts with fades at the ends of noncontiguous runs",
+  "languages": [
+    "ja",
+    "zh-Hant"
+  ],
+  "retakes": {
+    "06": {
+      "shot": "06",
+      "start": 724,
+      "count": 131,
+      "windows": [
+        [
+          0,
+          9
+        ],
+        [
+          12,
+          68
+        ],
+        [
+          71,
+          127
+        ],
+        [
+          130,
+          131
+        ]
+      ],
+      "lines": {
+        "cue_frames": 10,
+        "gap_frames": 6,
+        "checked": [
+          "first",
+          "middle",
+          "last",
+          "adjacent pauses"
+        ],
+        "worst_mean_absolute_luma_error_in_pauses": 0.788,
+        "worst_mean_luma_error_over_contrast": {
+          "JP": 0.02838,
+          "TC": 0.02783
+        },
+        "all_frames": 131,
+        "captioned_frames": 122,
+        "max_error_by_line": [
+          0.02838,
+          0.02783
+        ],
+        "center_x": 640,
+        "clear_left": 60
+      },
+      "seconds": 2462.1,
+      "sources": [
+        {
+          "lo": 1,
+          "hi": 26,
+          "bytes": 626596,
+          "sha256": "2d041362723d5be0dbe5c80ac584e4e14734fa21059f6981185068dc8888bc39"
+        },
+        {
+          "lo": 27,
+          "hi": 52,
+          "bytes": 676448,
+          "sha256": "3b63e1bb56b504437868210582f727966051607fe4e4b68e128831e7ded24f75"
+        },
+        {
+          "lo": 53,
+          "hi": 78,
+          "bytes": 530286,
+          "sha256": "45e8541751f182c3504618fe53e2ed402de65398575fadf7f4823c8e8c06cdbe"
+        },
+        {
+          "lo": 79,
+          "hi": 104,
+          "bytes": 768073,
+          "sha256": "7b94fb0ee922d46ac4f0bc33cc3a2563db154d650e2b4819fd8fef4e3fa7dd03"
+        },
+        {
+          "lo": 105,
+          "hi": 131,
+          "bytes": 803118,
+          "sha256": "6ffb446866a6918d08badaede7fe29b380dc2de491de143f74224732d3039e52"
+        }
+      ],
+      "matched_excerpt": null,
+      "chapter_crf": 18.5,
+      "tables": {},
+      "lap": null,
+      "collars": null,
+      "barrel_ticks": [],
+      "lining_ticks": [],
+      "office_ticks": [],
+      "reverse_ticks": [],
+      "applause_pad_ticks": [],
+      "foreground_candidates": {},
+      "sleeves": {
+        "Lead": {
+          "checked": 131,
+          "review": []
+        }
+      },
+      "hems": {
+        "Lead": {
+          "checked": 131,
+          "review": []
+        }
+      },
+      "device": "cpu",
+      "samples": [
+        3
+      ],
+      "first_fitting_ticks": [],
+      "geometry": [
+        1280,
+        720
+      ],
+      "fps": 25,
+      "settings": [
+        {
+          "bounces": 3,
+          "diffuse": 2,
+          "first_fitting": false,
+          "glossy": 2,
+          "limit": 3,
+          "minimum": 2,
+          "spp": 3,
+          "subdivision": null,
+          "threshold": 0.18
+        }
+      ],
+      "sha256": "84a3018e0b77d9a6dceee42398adba74fc730b89bee10bf740670f164634c7ba",
+      "bytes": 2630364
+    },
+    "17": {
+      "shot": "17",
+      "start": 2236,
+      "count": 117,
+      "windows": [
+        [
+          12,
+          62
+        ],
+        [
+          67,
+          117
+        ]
+      ],
+      "lines": {
+        "cue_frames": 6,
+        "gap_frames": 3,
+        "checked": [
+          "first",
+          "middle",
+          "last",
+          "adjacent pauses"
+        ],
+        "worst_mean_absolute_luma_error_in_pauses": 3.346,
+        "worst_mean_luma_error_over_contrast": {
+          "JP": 0.02628,
+          "TC": 0.02451
+        },
+        "all_frames": 117,
+        "captioned_frames": 100,
+        "max_error_by_line": [
+          0.02667,
+          0.02607
+        ],
+        "center_x": 640,
+        "clear_left": 60
+      },
+      "seconds": 1817.0,
+      "sources": [
+        {
+          "lo": 1,
+          "hi": 23,
+          "bytes": 702052,
+          "sha256": "cdf4bd85ccafddee41b7dd958d394c69a08edfd724545d934d0c8918257a6a35"
+        },
+        {
+          "lo": 24,
+          "hi": 46,
+          "bytes": 836621,
+          "sha256": "f7564e22e9731bbee4950ea7b69b0c9360d1e79adbf8e4d7633866d4521f26ec"
+        },
+        {
+          "lo": 47,
+          "hi": 70,
+          "bytes": 614372,
+          "sha256": "500a46bfb7747ea78815bd6440332b2d8300f7b3dc7c3a23543a6eb0b14078bf"
+        },
+        {
+          "lo": 71,
+          "hi": 93,
+          "bytes": 1083235,
+          "sha256": "85ce1deddb82137edcc002a6749d031a24f4a77aeaf1fcb6c3abd77a12a2ee3a"
+        },
+        {
+          "lo": 94,
+          "hi": 117,
+          "bytes": 1108807,
+          "sha256": "b70c3d6c9aa67195f207841bacf1bbb7368524e096874b097be04636ac99f8a3"
+        },
+        {
+          "pickup": true,
+          "lo": 1,
+          "hi": 29,
+          "bytes": 592702,
+          "sha256": "233c37987a385e0e5d001721d4fe4ffad809186e919e68b7bd0eb2f05ab14af1"
+        },
+        {
+          "pickup": true,
+          "lo": 30,
+          "hi": 58,
+          "bytes": 633019,
+          "sha256": "b44082a1252be7053e652c5e3c8585166865cc92f4cdf28d7ca85a7edf99cff0"
+        },
+        {
+          "pickup": true,
+          "lo": 59,
+          "hi": 87,
+          "bytes": 768447,
+          "sha256": "e93de2e6fdbe7228db2f11f963ab33ec7bea1ad6e31ec0b64c4a0918c8878679"
+        },
+        {
+          "pickup": true,
+          "lo": 88,
+          "hi": 116,
+          "bytes": 896312,
+          "sha256": "9e6a2cb157c99d2fc74fc359f19b277c1c1f66255bfd9a4d0b8f9aeb7d5406e2"
+        },
+        {
+          "pickup": true,
+          "lo": 117,
+          "hi": 117,
+          "bytes": 51045,
+          "sha256": "4a010ef96ac107d58eb9f563f36a60cddbbcb7be81fdbc2f4ce5825e3f6c1191"
+        },
+        {
+          "pickup": true,
+          "lo": 1,
+          "hi": 29,
+          "bytes": 589868,
+          "sha256": "27b92ab27223d15f96e9b89c2dd6b8241e259c23adffa6ec03c8507c0b4e81dc",
+          "insert": true
+        },
+        {
+          "pickup": true,
+          "lo": 30,
+          "hi": 58,
+          "bytes": 631291,
+          "sha256": "1d25c616ffa5758eb48072db1eff7f0f8cc6b3d53953b5bf913155272fe538f5",
+          "insert": true
+        },
+        {
+          "pickup": true,
+          "lo": 59,
+          "hi": 87,
+          "bytes": 769258,
+          "sha256": "400726fd06f35b310c57e3b264bebd58e71d5485c577062fb83c79f2d9dd579e",
+          "insert": true
+        },
+        {
+          "pickup": true,
+          "lo": 88,
+          "hi": 116,
+          "bytes": 896187,
+          "sha256": "5d0d74587770cdd5680da647e1143edd0a46384da09b2e1df8c541fe2232e99d",
+          "insert": true
+        },
+        {
+          "pickup": true,
+          "lo": 117,
+          "hi": 117,
+          "bytes": 50754,
+          "sha256": "dd4024f379e3b0f092a77d8cc7486915ab1751ce7ca17486abd702684d758801",
+          "insert": true
+        }
+      ],
+      "matched_excerpt": null,
+      "chapter_crf": 18.5,
+      "tables": {},
+      "lap": null,
+      "collars": null,
+      "barrel_ticks": [],
+      "lining_ticks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117
+      ],
+      "office_ticks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117
+      ],
+      "reverse_ticks": [],
+      "applause_pad_ticks": [],
+      "foreground_candidates": {},
+      "sleeves": {
+        "Lead": {
+          "checked": 117,
+          "review": []
+        },
+        "Junior": {
+          "checked": 117,
+          "review": []
+        },
+        "Pony": {
+          "checked": 117,
+          "review": []
+        }
+      },
+      "hems": {
+        "Lead": {
+          "checked": 117,
+          "review": []
+        }
+      },
+      "device": "cpu",
+      "samples": [
+        3
+      ],
+      "first_fitting_ticks": [],
+      "geometry": [
+        1280,
+        720
+      ],
+      "fps": 25,
+      "settings": [
+        {
+          "bounces": 3,
+          "cuff_pull_mm": 37.2,
+          "diffuse": 2,
+          "elbow_backing": "elbow lining v1",
+          "first_fitting": false,
+          "glossy": 2,
+          "limit": 3,
+          "minimum": 2,
+          "print_crf": 18.5,
+          "right_jacket": "office jacket v1",
+          "right_shirt": "fitted right barrel v1",
+          "spp": 3,
+          "subdivision": null,
+          "threshold": 0.18
+        }
+      ],
+      "sha256": "e5a10f7b142ce685b044bc2673049a92ea6ba1275136ea4b9c417b3d115671b2",
+      "bytes": 2722506
+    },
+    "18": {
+      "shot": "18",
+      "start": 2353,
+      "count": 116,
+      "windows": [
+        [
+          0,
+          2
+        ],
+        [
+          8,
+          54
+        ],
+        [
+          63,
+          115
+        ]
+      ],
+      "lines": {
+        "cue_frames": 8,
+        "gap_frames": 5,
+        "checked": [
+          "first",
+          "middle",
+          "last",
+          "adjacent pauses"
+        ],
+        "worst_mean_absolute_luma_error_in_pauses": 1.023,
+        "worst_mean_luma_error_over_contrast": {
+          "JP": 0.03383,
+          "TC": 0.02549
+        },
+        "all_frames": 116,
+        "captioned_frames": 100,
+        "max_error_by_line": [
+          0.03383,
+          0.02549
+        ],
+        "center_x": 640,
+        "clear_left": 60
+      },
+      "seconds": 2098.7,
+      "sources": [
+        {
+          "lo": 1,
+          "hi": 29,
+          "bytes": 837263,
+          "sha256": "2f2e4cc6e7c35e84639197423fbe9e604df5f65c8e6961c2ac59316d974b6f9a"
+        },
+        {
+          "lo": 30,
+          "hi": 58,
+          "bytes": 773337,
+          "sha256": "1a18a4ff8863274ac2966795adfb51eb38a6c8a0a9fafd0468f39e82c17d5553"
+        },
+        {
+          "lo": 59,
+          "hi": 87,
+          "bytes": 673717,
+          "sha256": "2a8e63efd697aef7ecdc1bbd4c4efcb0d02bc3d104ce40287c1831c9b0caa539"
+        },
+        {
+          "lo": 88,
+          "hi": 116,
+          "bytes": 676349,
+          "sha256": "1931ee520d045245f99f7bc53a4a2eeb22dc292e62aae1806b75b8a3d68c6583"
+        }
+      ],
+      "matched_excerpt": null,
+      "chapter_crf": 18.5,
+      "tables": {
+        "Lead": {
+          "checked": 116,
+          "touch": []
+        },
+        "Junior": {
+          "checked": 116,
+          "touch": []
+        }
+      },
+      "lap": null,
+      "collars": null,
+      "barrel_ticks": [],
+      "lining_ticks": [],
+      "office_ticks": [],
+      "reverse_ticks": [],
+      "applause_pad_ticks": [],
+      "foreground_candidates": {},
+      "sleeves": {
+        "Lead": {
+          "checked": 116,
+          "review": []
+        },
+        "Junior": {
+          "checked": 116,
+          "review": []
+        }
+      },
+      "hems": {
+        "Junior": {
+          "checked": 116,
+          "review": []
+        }
+      },
+      "device": "cpu",
+      "samples": [
+        3
+      ],
+      "first_fitting_ticks": [],
+      "geometry": [
+        1280,
+        720
+      ],
+      "fps": 25,
+      "settings": [
+        {
+          "bounces": 3,
+          "diffuse": 2,
+          "first_fitting": false,
+          "glossy": 2,
+          "limit": 3,
+          "minimum": 2,
+          "spp": 3,
+          "subdivision": null,
+          "threshold": 0.18
+        }
+      ],
+      "sha256": "42ce16f43f7141629ffe130d28284932b9313d8c753d7f1466312f78520897bb",
+      "bytes": 2130264
+    }
+  },
+  "sha256": "20db5c6a51cbdb60039ebeeb1b51cc015ee9eb93160d9789770f592a06d13d23",
+  "bytes": 7912197
+}

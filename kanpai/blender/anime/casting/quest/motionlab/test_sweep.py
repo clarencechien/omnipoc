@@ -257,6 +257,25 @@ class Frames(unittest.TestCase):
             self.assertTrue(1 <= lo <= hi <= LENGTH[k])
             compare.crop(x, y, size)
 
+    def test_six_people_share_the_airborne_frame_and_fitting(self):
+        from sweep_proof import lineup
+        from sweep_gesture import REVISION
+        from sweep_compare import CAST
+
+        rows = [dict(index=i) for i in range(1, LENGTH["21"] + 1)]
+        with self.assertRaisesRegex(ValueError, "revised airborne"):
+            lineup("21", "clean", rows)
+        rows[55]["config"] = dict(free_hand=REVISION, lantern_load=True, raised_pad=True)
+        plates = lineup("21", "clean", rows)
+        self.assertEqual([p[0] for p in plates], [56] * 6)
+        self.assertEqual([p[1:] for p in plates], [r[3:] for r in CAST])
+        for k, ref in [("27", "clean"), ("21", None)]:
+            with self.assertRaisesRegex(ValueError, "--clean-base"):
+                lineup(k, ref, rows)
+        rows[55]["config"]["lantern_load"] = False
+        with self.assertRaisesRegex(ValueError, "revised airborne"):
+            lineup("21", "clean", rows)
+
     def test_platform_proof_requires_uncaptioned_reference(self):
         import sweep_compare as compare
         import sweep_proof as proof

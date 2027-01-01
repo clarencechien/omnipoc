@@ -12,6 +12,7 @@ from pathlib import Path
 
 from sweep_compare import BASE, SOURCE, BOUNDS, card, clean_reference, digest, run
 from sweep_edit import interleave, patch_frames
+from score import LENGTH
 
 FRAMES = {
     "03": [
@@ -244,7 +245,34 @@ FRAMES = {
 }
 
 
-def make(prints, dest, shot, *, clean_base=None):
+def lineup(shot, clean_base, rows):
+    """Require six current closeups of the same pose used in the viewer."""
+    from sweep_compare import CAST
+    from sweep_gesture import REVISION
+
+    if shot != "21" or clean_base is None:
+        raise ValueError("Use --six with 21 and --clean-base")
+    moment = 56
+    if len(rows) != LENGTH[shot] or rows[moment - 1]["index"] != moment:
+        raise ValueError("Incomplete 21 print")
+    cfg = rows[moment - 1].get("config", {})
+    if (
+        cfg.get("free_hand") != REVISION
+        or cfg.get("lantern_load") is not True
+        or cfg.get("raised_pad") is not True
+    ):
+        raise ValueError("Need the revised airborne toast")
+    plates = [
+        (moment, x, y, size, title, hint)
+        for k, lo, hi, x, y, size, title, hint in CAST
+        if k == shot and lo <= moment <= hi
+    ]
+    if len(plates) != 6 or len({p[-2] for p in plates}) != 6:
+        raise ValueError("Compare the same six performers in the airborne toast")
+    return plates
+
+
+def make(prints, dest, shot, *, clean_base=None, six=False):
     if digest(BASE) != SOURCE or dest.exists():
         raise ValueError("Check reference and write to a fresh file")
     reference = BASE if clean_base is None else clean_reference(clean_base, [shot])
@@ -256,9 +284,10 @@ def make(prints, dest, shot, *, clean_base=None):
         first = clip
         clip = patch_frames(prints, shot, wd, first, rows, parts)
         entries = []
-        for index, (frame, x, y, size, title, hint) in enumerate(FRAMES[shot]):
+        views = lineup(shot, clean_base, rows) if six else FRAMES[shot]
+        for index, (frame, x, y, size, title, hint) in enumerate(views):
             row = (shot, frame, frame, x, y, size, f"{title}　·　第 {frame} 格", hint)
-            fitting = (
+            fitting = not six and (
                 shot in ("17", "21", "24", "26")
                 or (shot == "11" and frame in (30, 31, 96))
                 or (shot == "12" and title in ("後輩的左肩", "舉高後的右袖口"))
@@ -267,7 +296,7 @@ def make(prints, dest, shot, *, clean_base=None):
                 or (shot == "20" and frame in (90, 98, 106))
                 or (shot == "27" and frame == 41)
             )
-            if fitting and not any(
+            if (fitting or six) and not any(
                 src.get("pickup") and src["lo"] <= frame <= src["hi"] for src in parts
             ):
                 raise ValueError(
@@ -301,13 +330,17 @@ def make(prints, dest, shot, *, clean_base=None):
                 "-filter_threads",
                 "1",
                 "-vf",
-                f"tile=1x{len(entries)}:padding=3:color=0x45434A",
+                (
+                    "tile=2x3:padding=3:color=0x45434A"
+                    if six
+                    else f"tile=1x{len(entries)}:padding=3:color=0x45434A"
+                ),
                 "-frames:v",
                 "1",
                 "-threads",
                 "1",
                 "-q:v",
-                "1",
+                "2" if six else "1",
                 "-pix_fmt",
                 "yuvj444p",
                 str(image),
@@ -327,8 +360,15 @@ if __name__ == "__main__":
     ap.add_argument("destination", type=Path)
     ap.add_argument("shot", choices=FRAMES)
     ap.add_argument("--clean-base", type=Path, help="Verified Performance picture before lyrics")
+    ap.add_argument(
+        "--six", action="store_true", help="Shot 21, six crops at frame 56 with --clean-base"
+    )
     opts = ap.parse_args()
     result = make(
-        opts.prints.resolve(), opts.destination.resolve(), opts.shot, clean_base=opts.clean_base
+        opts.prints.resolve(),
+        opts.destination.resolve(),
+        opts.shot,
+        clean_base=opts.clean_base,
+        six=opts.six,
     )
     print(json.dumps(result, ensure_ascii=False))

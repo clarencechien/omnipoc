@@ -247,14 +247,34 @@ def move(t, s):
     e = strike_elbow(t, s, sh, e, w)
     flow = t.shot == "21" and tag in t.props
     dest = w
+    unfold = False
+    if t.shot == "21" and t.who == "Senior" and tag == ".R":
+        import sweep_sleeve
+
+        unfold = not sweep_sleeve.first_fitting
+        if tag in t.props:
+            raise ValueError("Do not ease a hand holding the beer")
     if flow:
         e, dest, turn = reach(t, c, sh, e, w, tip)
+        tip = mul(turn, tip)
+    elif unfold:
+        from sweep_gesture import landing_angle
+
+        # Only the free hand can move. Increase the shoulder-to-wrist
+        # chord along the existing line and re-solve the two real bones
+        # with the original elbow pole. Match the palm to the forearm.
+        flexion = np.degrees(angle(e - sh, w - e))
+        target = np.radians(landing_angle(flexion))
+        span = np.sqrt(a * a + b * b + 2 * a * b * np.cos(target))
+        dest = sh + axis * span[:, None]
+        e = hinge(sh, dest, a, b, pole)
+        turn = aim(w - el, dest - e)
         tip = mul(turn, tip)
     t.place(upper, aim(el - old, e - sh) @ t.R[upper])
     motion = aim(w - el, dest - e)
     for key in (fore, twist):
         t.place(key, motion @ t.R[key])
-    if flow:
+    if flow or unfold:
         for key in t.parents:
             if key.endswith(tag) and key.startswith(("Wrist", "Finger")):
                 t.place(key, turn @ t.R[key])
@@ -371,8 +391,22 @@ def clap_path(shot, who, mid, width):
     return go, (target - mid) * go[:, None], radius * 0.001
 
 
+def first_clap_trim(t):
+    """Pair the palms on Bob's first soft clap at the cash desk.
+
+    The first approach runs across two exposures. The rest of the phrase
+    is already calibrated. Shift the complete hands as rigid bodies on
+    the source lateral axis and let the existing elbow solve follow them.
+    """
+    if (t.shot, t.who) != ("29a", "Bob"):
+        return None
+    tick = np.arange(1, t.F + 1)
+    amount = 0.0035 * smooth((tick - 84) / 4) * smooth((93 - tick) / 4)
+    return np.stack([amount, np.zeros_like(amount), np.zeros_like(amount)], axis=1)
+
+
 def applause(t):
-    """Translate the hand pair together, keeping all relative finger keys."""
+    """Reset elbow clearance, preserving the individual hand shapes."""
     if (t.shot, t.who) not in APPLAUSE:
         return
     if not hasattr(t, "clap_gap"):
@@ -384,6 +418,9 @@ def applause(t):
     mid = mul(T(chest), 0.5 * (a + b) - center)
     go, offset, radius = clap_path(t.shot, t.who, mid, length(a - b))
     travel = mul(chest, offset)
+    trim = first_clap_trim(t)
+    if trim is not None:
+        t.clap_trim = 2 * length(trim)
     for s in (-1, 1):
         tag = side(s)
         clav, upper, fore, twist, wrist = [
@@ -391,6 +428,8 @@ def applause(t):
         ]
         pivot, p, e, w = [t.at(n) for n in (clav, upper, fore, wrist)]
         dest = w + travel
+        if trim is not None:
+            dest -= s * trim
         tip = mul(t.R[wrist], t.bone(wrist))
         shoulder = mul(chest, go[:, None] * ([0, -0.046, 0.015] if heavy else [0, -0.012, 0.008]))
         forward = aim(p - pivot, p - pivot + shoulder)
@@ -600,9 +639,18 @@ def animate(t):
         index_pad(t)
     palm_pad(t)
     pump(t)
+    if t.shot == "26":
+        import sweep_waiting
+
+        sweep_waiting.perform(t)
     t.shoulders = {side(s): move(t, s) for s in (-1, 1)}
     applause(t)
     release(t)
+    if t.shot == "21":
+        import sweep_sleeve, sweep_gesture
+
+        if not sweep_sleeve.first_fitting:
+            sweep_gesture.play(t)
     for s in (-1, 1):
         key, p, q, parent = helper(t.who, s)
         c = CHART[t.who]

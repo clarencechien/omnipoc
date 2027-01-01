@@ -314,6 +314,9 @@ def chapter(folder, out, shot, *, reference=None, crf=None):
         from sweep_roll import require_pull
 
         require_pull(shot, [settings(row) for row in rows])
+        from sweep_reverse import ticks as reverse_ticks
+
+        held = reverse_ticks(shot, rows) if shot == "27" else []
         tables, lap = seating_checks(rows)
         import sweep_collar
 
@@ -398,6 +401,9 @@ def chapter(folder, out, shot, *, reference=None, crf=None):
         barrel_ticks=[r["index"] for r in rows if settings(r).get("clink_barrel")],
         lining_ticks=[r["index"] for r in rows if settings(r).get("elbow_backing")],
         office_ticks=[r["index"] for r in rows if settings(r).get("right_jacket")],
+        reverse_ticks=held,
+        applause_pad_ticks=[r["index"] for r in rows if r.get("applause_pad") is True],
+        foreground_candidates={r["index"]: r["blocked"] for r in rows if r.get("blocked")},
         sleeves=lens_summary(rows),
         hems=lens_summary(rows, "hems"),
         device="cpu",

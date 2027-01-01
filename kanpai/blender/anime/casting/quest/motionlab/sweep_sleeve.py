@@ -346,6 +346,100 @@ def flexion(a):
             )
             key.relative_key = obj.data.shape_keys.key_blocks[-2]
 
+    if first_fitting:
+        return
+    # A contact on a bent upper arm need not move the wrist, cuff or
+    # breast panel. Add *basis-relative* keys after the elbow correctives.
+    if (t.shot, t.who) == ("21", "Senior"):
+        load = 0.85 + 0.15 * t.shoulders[".L"].load
+        local_fold(a, "Raise | front of shoulder", lambda q, axis: shoulder_pad(q), load)
+        a.raised_pad = True
+    if (t.shot, t.who) == ("21", "Bob"):
+        ticks = np.arange(1, t.F + 1)
+        local_fold(a, "Landing | lantern sleeve", triceps_pad, landing_load(ticks))
+        local_fold(a, "Rise | gathered sleeve", gathered_pad, gathered_load(ticks))
+        a.lantern_load = True
+    if (t.shot, t.who) == ("27", "Junior"):
+        load = applause_load(np.arange(1, t.F + 1))
+        local_fold(a, "Applause | upper arm fold", lambda q, axis: applause_pad(q), load)
+        a.applause_pad = (np.flatnonzero(load > 0) + 1).tolist()
+
+
+def local_fold(a, label, displacement, load):
+    from performer import keys
+
+    arm = a.surfaces["Arm.L"]
+    if not arm.data.shape_keys:
+        arm.shape_key_add(name="Basis", from_mix=False)
+    key = arm.shape_key_add(name=label, from_mix=False)
+    key.relative_key = arm.data.shape_keys.reference_key
+    p, tip = a.take.rest["Arm.L"][:2]
+    base = np.array([v.co[:] for v in arm.data.vertices])
+    q = base + displacement(base - p, tip - p)
+    key.data.foreach_set("co", q.astype("f").ravel())
+    keys(arm.data.shape_keys, "value", load, "Sleeve pressure", key)
+
+
+def gathered_load(tick):
+    """The highest bounce catches the cloth on both sides of the arm."""
+    return smooth((tick - 40) / 10.0) * smooth((68 - tick) / 10.0)
+
+
+def gathered_pad(local, axis):
+    inside = fold_normal(local, axis, np.array([0.0028, -0.0065, -0.1368]))
+    outside = fold_normal(local, axis, np.array([0.05438, -0.00616, -0.12392]))
+    return -0.006 * (inside + outside)
+
+
+def applause_pad(local):
+    """Ease the inner upper arm under the sleeve as the palms meet."""
+    delta = (local - [-0.027, 0.0, -0.056]) / [0.022, 0.026, 0.033]
+    weight = np.exp(-np.sum(delta**2, axis=1))
+    weight *= smooth((local[:, 2] + 0.155) / 0.035)
+    return 0.0065 * weight[:, None] * np.array([0.984, 0.0, 0.178])
+
+
+def applause_load(tick):
+    """Junior's three tightest applause phrases on the birthday edit clock."""
+    return (
+        smooth((tick - 94) / 6.0) * smooth((108 - tick) / 6.0)
+        + smooth((tick - 209) / 6.0) * smooth((223 - tick) / 6.0)
+        + smooth((tick - 252) / 7.0)
+    )
+
+
+def landing_load(tick):
+    """Ease pressure in before the short contact on the way down."""
+    return smooth((tick - 154) / 12.0) * smooth((190 - tick) / 12.0)
+
+
+def triceps_pad(local, axis):
+    """Compress under the gathered fold, orthogonal to the humerus.
+
+    The contact centre is the centroid of the two sets of intersecting
+    triangles, transferred back to Bob's left arm in the rest pose.
+    """
+    return -0.00275 * fold_normal(local, axis, np.array([0.05438, -0.00616, -0.12392]))
+
+
+def fold_normal(local, axis, center):
+    axis = unit(axis)
+    outward = unit(center - axis * (axis @ center))
+    d = local - center
+    h = d @ axis
+    v = d - h[:, None] * axis
+    falloff = np.exp(-np.sum((v / 0.025) ** 2, axis=1) - (h / 0.035) ** 2)
+    falloff *= smooth((0.065 - abs(h)) / 0.020)
+    return falloff[:, None] * outward
+
+
+def shoulder_pad(local):
+    """Small anterior compression in shoulder rest space. Units are metres."""
+    offset = (local - [-0.015, -0.040, -0.028]) / [0.029, 0.021, 0.035]
+    pad = np.exp(-np.sum(offset**2, axis=1))
+    pad *= smooth((local[:, 2] + 0.134) / 0.04)
+    return pad[:, None] * 0.006 * np.array([0.33, 0.94, 0.0])
+
 
 def deltoid_slide(q, height, axis, root, distance, compression=0.10):
     """Roll the proximal muscle along the humerus without shortening the arm.
@@ -400,8 +494,12 @@ def tuck(a, amount=0.036):
         if junior:
             chest = t.rest["Chest"][0]
             base = left_yoke(base, chest) if clink else left_yoke(base, chest, resting=True)
-        elif forward:
+        elif forward or (
+            t.shot in ("26", "27") and ob.name.removeprefix("Lining | ").startswith("Shirt front.R")
+        ):
             base = right_tuck(base, t.rest["Chest"][0], clink=clink)
+            if t.shot in ("26", "27"):
+                a.tucked_for_clap = True
         else:
             base[:, 0] -= np.sign(x) * amount * mask
         key.data.foreach_set("co", base.ravel())
@@ -735,6 +833,10 @@ SEAM_CLEARANCE = {
     ("09", "Junior", ".L"): (0.0075, 0.026),
     ("09", "Junior", ".R"): (0.005, 0.023),
     ("26", "Junior", ".L"): (0.005, 0.022),
+    # The left wrist wears the watch. The inside elbow folds farther
+    # into its lining as the guest brings the hands together in 195.
+    ("26", "Senior", ".L"): (0.010, 0.036),
+    ("26", "Senior", ".R"): (0.0085, 0.032),
     ("27", "Junior", ".L"): (0.011, 0.030),
     ("29a", "Junior", ".R"): (0.012, 0.032),
     ("21", "Senior", ".R"): (0.0095, 0.023),
@@ -774,6 +876,8 @@ LINING_CLEARANCE = {
     ("11", "Junior", ".L"): 0.0055,
     ("28a", "Junior", ".L"): 0.0055,
     ("21", "Bob", ".L"): 0.0052,
+    ("26", "Senior", ".L"): 0.0065,
+    ("26", "Senior", ".R"): 0.0055,
     ("27", "Junior", ".L"): 0.0052,
     ("27", "Bob", ".R"): 0.0050,
     ("29a", "Junior", ".R"): 0.0062,
@@ -789,6 +893,30 @@ def ease_inset(a):
 
     final = FINISHED_FIT.get((a.take.shot, a.who))
     return final.copy() if final is not None else fit(a)
+
+
+def contact_recheck(ob, arm, gap, *, refine=False):
+    """Reproject a tight reverse fold after smoothing the sleeve.
+
+    A point projected off the inside biceps can be pushed into a second
+    triangle on the armpit. A short second search avoids jumping across
+    the fold. Subdivide the remaining chords only on the reaching side.
+    Work before the solid seam so its thickness is retained.
+    """
+    from contact import clear_surface
+
+    for split in ([False, True] if refine else [False]):
+        after = max(i for i, m in enumerate(ob.modifiers) if m.name.startswith("Contact | ")) + 1
+        if split:
+            sub = ob.modifiers.new("Armpit | chord midpoints", "SUBSURF")
+            sub.subdivision_type = "SIMPLE"
+            sub.levels = sub.render_levels = 1
+            ob.modifiers.move(len(ob.modifiers) - 1, after)
+            after += 1
+        old = {m.as_pointer() for m in ob.modifiers}
+        clear_surface(ob, arm, gap, 0.014)
+        new = next(i for i, m in enumerate(ob.modifiers) if m.as_pointer() not in old)
+        ob.modifiers.move(new, after)
 
 
 def relax(a):
@@ -878,7 +1006,10 @@ def relax(a):
                 padding = clink or LINING_CLEARANCE.get((a.take.shot, a.who, p.name[-2:]), base)
                 if bent_lining:
                     padding, limits = 0.0055, (0.0074, 0.029)
-                clear_surface(under, arm, padding, 0.032 if padding > 0.004 else 0.029)
+                width = 0.032 if padding > 0.004 else 0.029
+                if (a.take.shot, a.who) == ("26", "Senior"):
+                    width = limits[1]
+                clear_surface(under, arm, padding, width)
                 under.modifiers.move(len(under.modifiers) - 2, len(under.modifiers) - 1)
             if (a.take.shot, a.who, p.name[-2:]) == ("29a", "Pony", ".L"):
                 # A long chord at 33% of the upper arm crosses the lining
@@ -895,6 +1026,12 @@ def relax(a):
                 if not ob.modifiers[after - 1].name.startswith("Contact | "):
                     raise ValueError("Expected a final contact before subdivision")
                 ob.modifiers.move(after - 1, after)
+            till = (a.take.shot, a.who) == ("29a", "Junior")
+            waiting = (a.take.shot, a.who, p.name[-2:]) == ("26", "Junior", ".L")
+            if till or waiting:
+                reach = waiting or (till and p.name.endswith(".R"))
+                contact_recheck(ob, arm, 0.0053, refine=reach)
+                contact_recheck(under, arm, 0.0029, refine=reach)
 
 
 @contextmanager

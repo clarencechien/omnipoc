@@ -117,16 +117,51 @@ def linings(actor, pair):
     }
 
 
+def lantern_contacts(skin, outer, lining, graph):
+    """Test both complete layers between the armhole and elbow on Bob's left.
+
+    The last section stops at .55. The folds behind it can cross the
+    upper arm with no change in those ray lengths. Exclude the gathered
+    turnback on the forearm from this upper-arm test.
+    """
+    from mathutils.bvhtree import BVHTree
+
+    tree = BVHTree.FromObject(skin, graph)
+    mesh = skin.evaluated_get(graph).data
+    height = mesh.attributes["cut_height"].data
+    result = {}
+    for name, ob in (("outer", outer), ("lining", lining)):
+        hits = tree.overlap(BVHTree.FromObject(ob, graph))
+        result[name] = sum(
+            any(0.1 < height[ix].value < 1 for ix in mesh.polygons[f].vertices) for f, _ in hits
+        )
+    return result
+
+
+def lantern_review(rows):
+    flagged = []
+    for row in rows:
+        item = row.get("lantern", {})
+        if set(item) != {"outer", "lining"} or any(type(v) != int or v < 0 for v in item.values()):
+            raise ValueError("Missing upper arm contact count for the left lantern sleeve")
+        if any(item.values()):
+            flagged.append([row["tick"], item])
+    return flagged
+
+
 def frame(actor, pair, layers, graph, i):
     from sweep_probe import sight
 
     data = {s: list(sections(*objs, graph, layers[s])) for s, objs in pair.items()}
     views = list(sight(actor, pair, graph, i, True))
-    return dict(
+    row = dict(
         tick=i,
         arms=data,
         view_rays={s: sum(a["view_rays"] for a in views if a["side"] == s) for s in pair},
     )
+    if (actor.take.shot, actor.who) == ("21", "Bob") and getattr(actor, "lantern_load", False):
+        row["lantern"] = lantern_contacts(*pair[".L"], layers[".L"], graph)
+    return row
 
 
 def summary(rows):
@@ -283,6 +318,9 @@ def inspect(args):
     if args.strict:
         # Preserve individual ticks for inspection even if a fit fails.
         require_fit(result["sections"], len(results))
+        if (args.shot, args.who) == ("21", "Bob") and not args.original_fit:
+            if flags := lantern_review(results):
+                raise ValueError(("Check the left lantern sleeve", flags[:6]))
         if args.shirt and any(v["uncovered"] for row in results for v in row["shirt"].values()):
             raise ValueError("A shirt triangle sticks out at the side seam")
 

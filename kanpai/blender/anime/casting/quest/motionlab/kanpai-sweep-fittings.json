@@ -14,8 +14,8 @@
     "sections": 99968,
     "extra_view_frames": 0,
     "layer_rays": 6397952,
-    "paired": 6160008,
-    "open_directions": 237944,
+    "paired": 6161816,
+    "open_directions": 236136,
     "missing_skin": 0,
     "inward_rays": 0
   },
@@ -362,14 +362,15 @@
       "Senior": {
         "frames": 225,
         "keys": 225,
-        "paired": 109747,
+        "paired": 109218,
         "review": {}
       },
       "Bob": {
         "frames": 225,
         "keys": 225,
         "paired": 115200,
-        "review": {}
+        "review": {},
+        "upper_left_layers": 450
       },
       "Pony": {
         "frames": 225,
@@ -380,7 +381,7 @@
       "Host": {
         "frames": 225,
         "keys": 225,
-        "paired": 104293,
+        "paired": 104290,
         "review": {}
       }
     },
@@ -412,19 +413,19 @@
       "Lead": {
         "frames": 233,
         "keys": 233,
-        "paired": 117812,
+        "paired": 117813,
         "review": {}
       },
       "Junior": {
         "frames": 233,
         "keys": 233,
-        "paired": 116070,
+        "paired": 115647,
         "review": {}
       },
       "Senior": {
         "frames": 233,
         "keys": 233,
-        "paired": 101151,
+        "paired": 103836,
         "review": {}
       }
     },
@@ -432,19 +433,19 @@
       "Lead": {
         "frames": 290,
         "keys": 290,
-        "paired": 146477,
+        "paired": 146478,
         "review": {}
       },
       "Junior": {
         "frames": 290,
         "keys": 290,
-        "paired": 147146,
+        "paired": 147224,
         "review": {}
       },
       "Senior": {
         "frames": 290,
         "keys": 290,
-        "paired": 134440,
+        "paired": 134434,
         "review": {}
       },
       "Bob": {
@@ -548,7 +549,7 @@
       "Junior": {
         "frames": 174,
         "keys": 174,
-        "paired": 87729,
+        "paired": 87733,
         "review": {}
       },
       "Bob": {

@@ -145,6 +145,14 @@ def office(shot, who):
 
 
 def tailor_panel(a, label, q):
+    import sweep_pair_cuffs as pairs
+
+    if a.who in pairs.CAST.get(a.shot, ()):
+        import sweep_sleeve
+
+        if a.shot == "21" and sweep_sleeve.first_fitting:
+            return
+        return pairs.panel(a, label, q)
     if office(a.shot, a.who) and label == "Set sleeve.R":
         from sweep_office import REVISION as office_pass, CLEARANCE, trim
 
@@ -168,6 +176,10 @@ def tailor_panel(a, label, q):
 
 
 def move_button(a, label, center):
+    if label == "Kissing button" and hasattr(a, "sleeve_deltas"):
+        pos = np.asarray(center)
+        tag = ".L" if center[0] > 0 else ".R"
+        return pos + medallion_delta(pos, *a.sleeve_deltas[tag])
     if (
         label == "Kissing button"
         and (active(a.shot, a.who) or office(a.shot, a.who))

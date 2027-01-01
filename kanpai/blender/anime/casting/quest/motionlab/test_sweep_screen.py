@@ -29,7 +29,8 @@ class Screen(unittest.TestCase):
                 if r["new"]:
                     cards.append((r["k"], p["lo"], p["hi"], p["title"]))
         self.assertEqual(source, cards)
-        self.assertEqual(len(cards), 47)
+        self.assertEqual(len(cards), 50)
+        self.assertEqual(sum(hi - lo + 1 for _, lo, hi, _ in cards), 2275)
 
     def test_same_pose_before_and_after(self):
         scenes = {r["k"]: r for r in desk.chapters()}
@@ -37,7 +38,8 @@ class Screen(unittest.TestCase):
         def ticks(k):
             return [p["tick"] for p in scenes[k]["points"]]
 
-        self.assertEqual(ticks("21"), [56] * 6)
+        self.assertEqual(ticks("21"), [56] * 6 + [124])
+        self.assertEqual(ticks("26"), [24, 24, 67, 207])
         self.assertEqual(ticks("20")[1:], [99, 105])
         self.assertEqual(ticks("11"), [30, 59, 105, 96])
         self.assertEqual(ticks("12"), [89])
@@ -45,7 +47,7 @@ class Screen(unittest.TestCase):
         self.assertEqual(ticks("24"), [93])
         self.assertEqual(ticks("28b"), [69])
         self.assertEqual(ticks("17")[0], 56)
-        self.assertEqual(len(desk.readings([scenes["21"]], True)), 1)
+        self.assertEqual(len(desk.readings([scenes["21"]], True)), 2)
         self.assertEqual(len(desk.readings(list(scenes.values()), False)), 7)
 
     def test_standalone_document_no_external_resources(self):
@@ -59,7 +61,7 @@ class Screen(unittest.TestCase):
             with self.assertRaises(ValueError):
                 desk.write_screen(target, rows, new, {}, file, desk.digest(file))
             result = desk.write_screen(target, rows, new, old, file, desk.digest(file))
-            self.assertEqual(result["stills"], 87)
+            self.assertEqual(result["stills"], 91)
             page = target.read_text()
             self.assertNotIn("{{SCREEN}}", page)
             self.assertNotIn("</script><b>title", page)
@@ -72,7 +74,7 @@ class Screen(unittest.TestCase):
             data = json.loads(payload)
             self.assertEqual(data["scenes"], rows)
             self.assertEqual(data["sha"], desk.digest(file))
-            self.assertEqual(len(data["images"]), 47)
+            self.assertEqual(len(data["images"]), 49)
             self.assertEqual(data["total"], 4940)
 
 

@@ -1,0 +1,223 @@
+{
+  "shot": "21",
+  "revision": "two working cuffs v1",
+  "people": {
+    "Senior": {
+      ".R": {
+        "ticks": [
+          1,
+          225
+        ],
+        "checked": 225,
+        "shirt_mm": [
+          4.896,
+          7.024,
+          12.339
+        ],
+        "edge_mm": [
+          5.448,
+          8.273,
+          12.339
+        ],
+        "jacket_to_shirt_mm": [
+          3.899,
+          7.609,
+          14.903
+        ],
+        "jacket_to_arm_mm": [
+          10.088,
+          14.287,
+          22.641
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      },
+      ".L": {
+        "ticks": [
+          1,
+          225
+        ],
+        "checked": 225,
+        "shirt_mm": [
+          4.363,
+          5.011,
+          9.154
+        ],
+        "edge_mm": [
+          4.412,
+          6.519,
+          9.154
+        ],
+        "jacket_to_shirt_mm": [
+          2.57,
+          6.007,
+          14.276
+        ],
+        "jacket_to_arm_mm": [
+          7.016,
+          10.459,
+          20.066
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null,
+        "watch": {
+          "revision": "senior wristwatch v1",
+          "pull_mm": 32.0,
+          "parts": [
+            "Watch back.L",
+            "Watch band.L",
+            "Watch case.L",
+            "Watch dial.L",
+            "Watch hand 0.L",
+            "Watch hand 1.L",
+            "Watch hour 00.L",
+            "Watch hour 01.L",
+            "Watch hour 02.L",
+            "Watch hour 03.L",
+            "Watch hour 04.L",
+            "Watch hour 05.L",
+            "Watch hour 06.L",
+            "Watch hour 07.L",
+            "Watch hour 08.L",
+            "Watch hour 09.L",
+            "Watch hour 10.L",
+            "Watch hour 11.L",
+            "Watch pivot.L"
+          ],
+          "layers": [
+            "arm",
+            "edge",
+            "facing",
+            "hem",
+            "inside",
+            "shirt",
+            "sleeve"
+          ],
+          "checked": 225,
+          "tests": 29925
+        }
+      }
+    },
+    "Lead": {
+      ".R": {
+        "ticks": [
+          1,
+          225
+        ],
+        "checked": 225,
+        "shirt_mm": [
+          4.211,
+          6.597,
+          13.17
+        ],
+        "edge_mm": [
+          4.211,
+          7.829,
+          12.555
+        ],
+        "jacket_to_shirt_mm": [
+          0.873,
+          5.099,
+          7.326
+        ],
+        "jacket_to_arm_mm": [
+          5.315,
+          11.933,
+          18.373
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      },
+      ".L": {
+        "ticks": [
+          1,
+          225
+        ],
+        "checked": 225,
+        "shirt_mm": [
+          4.369,
+          6.347,
+          10.472
+        ],
+        "edge_mm": [
+          4.369,
+          7.726,
+          10.472
+        ],
+        "jacket_to_shirt_mm": [
+          1.457,
+          5.242,
+          8.099
+        ],
+        "jacket_to_arm_mm": [
+          5.872,
+          11.736,
+          17.872
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      }
+    },
+    "Junior": {
+      ".R": {
+        "ticks": [
+          1,
+          225
+        ],
+        "checked": 225,
+        "shirt_mm": [
+          4.191,
+          6.093,
+          13.224
+        ],
+        "edge_mm": [
+          4.191,
+          7.126,
+          12.137
+        ],
+        "jacket_to_shirt_mm": [
+          1.67,
+          4.454,
+          6.062
+        ],
+        "jacket_to_arm_mm": [
+          6.077,
+          10.835,
+          17.004
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      },
+      ".L": {
+        "ticks": [
+          1,
+          225
+        ],
+        "checked": 225,
+        "shirt_mm": [
+          4.377,
+          5.929,
+          9.543
+        ],
+        "edge_mm": [
+          4.377,
+          6.665,
+          9.543
+        ],
+        "jacket_to_shirt_mm": [
+          2.056,
+          4.758,
+          6.212
+        ],
+        "jacket_to_arm_mm": [
+          6.503,
+          10.838,
+          13.909
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      }
+    }
+  },
+  "place_setting": {}
+}

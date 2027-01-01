@@ -1,0 +1,236 @@
+{
+  "shot": "27",
+  "revision": "two working cuffs v1",
+  "people": {
+    "Lead": {
+      ".R": {
+        "ticks": [
+          1,
+          290
+        ],
+        "checked": 290,
+        "shirt_mm": [
+          4.304,
+          6.266,
+          12.908
+        ],
+        "edge_mm": [
+          4.304,
+          6.934,
+          11.685
+        ],
+        "jacket_to_shirt_mm": [
+          1.133,
+          5.0,
+          9.022
+        ],
+        "jacket_to_arm_mm": [
+          5.575,
+          11.448,
+          21.729
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      },
+      ".L": {
+        "ticks": [
+          1,
+          290
+        ],
+        "checked": 290,
+        "shirt_mm": [
+          4.36,
+          6.322,
+          11.838
+        ],
+        "edge_mm": [
+          4.748,
+          6.493,
+          11.038
+        ],
+        "jacket_to_shirt_mm": [
+          1.218,
+          5.062,
+          8.566
+        ],
+        "jacket_to_arm_mm": [
+          5.638,
+          11.563,
+          19.976
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      }
+    },
+    "Junior": {
+      ".R": {
+        "ticks": [
+          1,
+          290
+        ],
+        "checked": 290,
+        "shirt_mm": [
+          4.365,
+          5.797,
+          11.376
+        ],
+        "edge_mm": [
+          4.381,
+          5.978,
+          10.351
+        ],
+        "jacket_to_shirt_mm": [
+          1.935,
+          4.665,
+          6.627
+        ],
+        "jacket_to_arm_mm": [
+          6.373,
+          10.681,
+          16.898
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      },
+      ".L": {
+        "ticks": [
+          1,
+          290
+        ],
+        "checked": 290,
+        "shirt_mm": [
+          4.378,
+          5.682,
+          8.798
+        ],
+        "edge_mm": [
+          4.39,
+          5.877,
+          8.798
+        ],
+        "jacket_to_shirt_mm": [
+          2.387,
+          4.716,
+          6.618
+        ],
+        "jacket_to_arm_mm": [
+          6.825,
+          10.602,
+          14.136
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      }
+    },
+    "Senior": {
+      ".R": {
+        "ticks": [
+          1,
+          290
+        ],
+        "checked": 290,
+        "shirt_mm": [
+          3.976,
+          7.018,
+          14.599
+        ],
+        "edge_mm": [
+          3.976,
+          8.038,
+          14.599
+        ],
+        "jacket_to_shirt_mm": [
+          3.895,
+          7.246,
+          14.657
+        ],
+        "jacket_to_arm_mm": [
+          9.742,
+          13.926,
+          22.883
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      },
+      ".L": {
+        "ticks": [
+          1,
+          290
+        ],
+        "checked": 290,
+        "shirt_mm": [
+          4.355,
+          5.159,
+          10.005
+        ],
+        "edge_mm": [
+          4.388,
+          7.15,
+          10.005
+        ],
+        "jacket_to_shirt_mm": [
+          2.673,
+          6.166,
+          14.285
+        ],
+        "jacket_to_arm_mm": [
+          7.379,
+          10.602,
+          20.564
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null,
+        "watch": {
+          "revision": "senior wristwatch v1",
+          "pull_mm": 32.0,
+          "parts": [
+            "Watch back.L",
+            "Watch band.L",
+            "Watch case.L",
+            "Watch dial.L",
+            "Watch hand 0.L",
+            "Watch hand 1.L",
+            "Watch hour 00.L",
+            "Watch hour 01.L",
+            "Watch hour 02.L",
+            "Watch hour 03.L",
+            "Watch hour 04.L",
+            "Watch hour 05.L",
+            "Watch hour 06.L",
+            "Watch hour 07.L",
+            "Watch hour 08.L",
+            "Watch hour 09.L",
+            "Watch hour 10.L",
+            "Watch hour 11.L",
+            "Watch pivot.L"
+          ],
+          "layers": [
+            "arm",
+            "edge",
+            "facing",
+            "hem",
+            "inside",
+            "shirt",
+            "sleeve"
+          ],
+          "checked": 290,
+          "tests": 38570
+        }
+      }
+    }
+  },
+  "place_setting": {},
+  "shirt": {
+    "frames": 290,
+    "sides": {
+      ".R": {
+        "tested": 79733,
+        "review": []
+      },
+      ".L": {
+        "tested": 192228,
+        "review": []
+      }
+    }
+  }
+}

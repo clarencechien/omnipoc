@@ -727,6 +727,34 @@ class Release(unittest.TestCase):
 
                 take["office_ticks"] = list(range(1, n + 1))
                 take["settings"][0]["right_jacket"] = sweep_office.REVISION
+            import sweep_pair_cuffs
+            import sweep_waiting
+
+            if k in sweep_pair_cuffs.CAST:
+                take["settings"][0]["paired_cuffs"] = sweep_pair_cuffs.REVISION
+                if "Senior" in sweep_pair_cuffs.CAST[k]:
+                    import sweep_watchseat
+
+                    take["settings"][0]["watch_seat"] = sweep_watchseat.REVISION
+            if k == "21":
+                import sweep_gesture
+
+                take["settings"][0].update(
+                    free_hand=sweep_gesture.REVISION, raised_pad=True, lantern_load=True
+                )
+            if k == "27":
+                take["reverse_ticks"] = list(range(41, 109))
+                take["applause_pad_ticks"] = [
+                    *range(95, 108),
+                    *range(210, 223),
+                    *range(253, 291),
+                ]
+            if k == "29a":
+                take["settings"][0]["first_clap_mm"] = 7.0
+            if k in ("26", "27"):
+                take["settings"][0]["tucked_for_clap"] = True
+            if k == "26":
+                take["settings"][0]["waiting"] = sweep_waiting.REVISION
             if k in sweep_lining.CUTS:
                 take["lining_ticks"] = list(range(1, n + 1))
                 take["settings"][0]["elbow_backing"] = sweep_lining.REVISION
@@ -785,7 +813,15 @@ class Release(unittest.TestCase):
             result = coverage.report(movie, shots, strict=True)
         self.assertIn("99,968", result)
         self.assertIn("380 個角色影格", result)
+        self.assertIn("33,075", result)
+        self.assertIn("86,625", result)
+        self.assertIn("3,223", result)
         self.assertIn(f"{sum(6*LENGTH[k] for k in MEASURED):,} 對面料", result)
+
+    def test_section_rays_do_not_replace_the_lantern_surface_test(self):
+        self.sleeves["shots"]["21"]["Bob"]["upper_left_layers"] -= 1
+        with self.assertRaisesRegex(ValueError, "left lantern sleeve"):
+            self.verify()
 
     def test_each_side_and_each_guest_are_required(self):
         self.shirts["shots"]["11"]["sides"][".R"]["review"] = [[86, 1]]

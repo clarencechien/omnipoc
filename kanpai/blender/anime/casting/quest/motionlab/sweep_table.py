@@ -224,6 +224,26 @@ def behind_bar(t):
         t.counter[tag] = round(float(np.rad2deg(lift.max())), 3)
 
 
+def table_arm(t):
+    """Carry the resting elbow into the reach without folding the forearm back.
+
+    In 10 the two hands are about to clap. In 26 the elbow has much
+    longer to travel. Unload it over the last breath of the wish, while
+    the wrist is still turning. Directions are in world coordinates.
+    """
+    from joints import smooth
+    from players import sweep
+
+    if t.shot == "26":
+        progress = (np.arange(1, t.F + 1) - 172) / 28.0
+        return [0.51, -0.29, -0.76], 1 - smooth(progress)
+    if t.shot != "10":
+        raise ValueError("Unexpected elbow rest")
+    dt = 0.069 if t.index % 2 else 0.123
+    lift = sweep(t.u, dt * 0.49, dt + 0.137)
+    return [0.626, -0.004, -0.811], 1 - smooth((lift - 0.31) / 0.54)
+
+
 def park_elbow(t):
     """Give the forearm a place to rest on the rear edge of the table.
 
@@ -232,18 +252,11 @@ def park_elbow(t):
     two-palm contact stays at its authored location.
     """
     from joints import T, mul, unit, aim, smooth
-    from players import sweep
 
-    dt = 0.069 if t.index % 2 else 0.123
-    lift = (
-        sweep(t.u, dt * 0.49, dt + 0.137)
-        if t.shot == "10"
-        else sweep(t.u, 0.717 + dt * 0.4, 0.837 + dt * 0.41)
-    )
-    rest = 1 - smooth((lift - 0.31) / 0.54)
+    support, rest = table_arm(t)
     shoulder = t.at("Arm.L")
     before = unit(t.at("Forearm.L") - shoulder)
-    side = mul(T(t.world[:, :3, :3]), unit([0.626, -0.004, -0.811]))
+    side = mul(T(t.world[:, :3, :3]), unit(support))
     lift_back = before + rest[:, None] * (side - before)
     if t.shot == "10":
         # Follow the *outside* of the rear tabletop corner on the way

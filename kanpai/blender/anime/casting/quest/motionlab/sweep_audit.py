@@ -386,6 +386,8 @@ def check(t, work):
         original=original,
         arms={s: arm(t, s) for s in SIDES},
     )
+    if k == "21":
+        result["free_hand"] = t.finger_release
     if carried:
         result["world_prop_drift_mm"] = motion_error(carried, hand_paths(t))
         if k in ("17", "07") and t.who == "Lead":
@@ -435,15 +437,38 @@ def check(t, work):
         # A shared shift changes the world position of both wrists. Check
         # the complete hand pair in one wrist frame, including the other
         # hand's fingertips and all intermediate joints.
-        first = {("10", "Senior"): 48, ("10", "Junior"): 32, ("26", "Senior"): 206}.get(
-            (k, t.who), 1
-        )
+        first = {("10", "Senior"): 48, ("10", "Junior"): 32}.get((k, t.who), 1)
+        if k == "26":
+            import sweep_waiting as waiting
+
+            result["waiting"] = waiting.review(t, hands, fingers)
+            # Senior's parked left elbow carries that hand on its own
+            # arc until frame 200. Both guests hit after the handover.
+            first = 200 if t.who == "Senior" else waiting.RETURN[t.who]
+            if first >= result["waiting"]["first_clap_tick"]:
+                raise ValueError("Compare both hands before the first clap")
         envelope_after = {s: envelope(s) for s in SIDES}
         if any(row[0] < 50 for row in envelope_after.values()):
             raise ValueError(("Elbow inside coat", k, t.who, envelope_after))
         shift = point(t.world, t.at("Wrist.R")) - hands[".R"]
+        expected = {s: shift for s in SIDES}
+        trim = stage.motion.first_clap_trim(t)
+        if trim is not None:
+            delta = -2 * mul(t.world[:, :3, :3], trim)
+            expected[".L"] = shift + delta
+            actual = point(t.world, t.at("Wrist.L")) - hands[".L"]
+            if length(actual - expected[".L"]).max() > 1e-6:
+                raise ValueError("Asymmetric clap correction")
+            result["clap_trim"] = {
+                "ticks": (np.flatnonzero(length(delta) > 0) + 1).tolist(),
+                "pair_change_mm": round(float(1000 * length(delta).max()), 3),
+            }
         drift = max(
-            float(length((point(t.world, t.at(key, 1)) - before - shift)[first - 1 :]).max())
+            float(
+                length(
+                    (point(t.world, t.at(key, 1)) - before - expected[key[-2:]])[first - 1 :]
+                ).max()
+            )
             for key, before in fingers.items()
         )
         if drift > 1e-6 or len(fingers) != 30:

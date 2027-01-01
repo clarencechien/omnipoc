@@ -302,6 +302,13 @@ def run(args):
         compact_pages(14)
     tint = board_finish(shot, args.ivory_board)
     stage = build(args.work, shot)
+    reverse = None
+    if shot == "27":
+        from sweep_reverse import Reverse
+        from sweep_probe import cast_of
+
+        reverse = Reverse(cast_of(stage))
+        pad_ticks = cast_of(stage)["Junior"].applause_pad
     if tint is not None:
         enamel(tint)
     from sweep_probe import (
@@ -355,6 +362,40 @@ def run(args):
 
         sweep_lining.confirm(cast_of(stage), shot)
         config["elbow_backing"] = sweep_lining.REVISION
+    import sweep_pair_cuffs as pairs
+
+    if shot in pairs.CAST and not args.first_fitting:
+        from sweep_probe import cast_of
+
+        config["paired_cuffs"] = pairs.confirm(cast_of(stage), shot)
+        if shot == "29a":
+            config["first_clap_mm"] = round(
+                1000.0 * float(max(cast_of(stage)["Bob"].take.clap_trim)), 3
+            )
+        if shot == "21":
+            import sweep_gesture
+
+            if not getattr(cast_of(stage)["Senior"], "raised_pad", False):
+                raise ValueError("Check the carrying shoulder in the toast")
+            config["raised_pad"] = True
+            if not getattr(cast_of(stage)["Bob"], "lantern_load", False):
+                raise ValueError("Check triceps under the lantern sleeve")
+            config["lantern_load"] = True
+            config["free_hand"] = sweep_gesture.check(
+                {who: a.take.finger_release for who, a in cast_of(stage).items()}
+            )
+        if "Senior" in pairs.CAST[shot]:
+            import sweep_watchseat
+
+            config["watch_seat"] = sweep_watchseat.confirm(cast_of(stage)["Senior"])
+        if shot in ("26", "27"):
+            if not getattr(cast_of(stage)["Senior"], "tucked_for_clap", False):
+                raise ValueError("Missing underarm allowance for applause")
+            config["tucked_for_clap"] = True
+        if shot == "26":
+            import sweep_waiting
+
+            config["waiting"] = sweep_waiting.confirm(cast_of(stage))
     if shot in ("11", "12", "13", "24", "28a", "28b"):
         from sweep_probe import cast_of
         import sweep_barrel
@@ -398,11 +439,13 @@ def run(args):
                 for i in range(lo, hi + 1):
                     start = time.monotonic()
                     stage.goto(i, (i - 1) / (LENGTH[shot] - 1))
+                    held = reverse.show(i) if reverse is not None else None
                     bpy.context.view_layer.update()
                     checks = frame_contacts(stations, i)
                     visibility = lens_contacts(rays, s, i)
                     hems = hem_contacts(feet, i)
                     neckline = sweep_collar.read(collars, s, shot, i)
+                    blocked = reverse.foreground(s) if held else None
                     pose = time.monotonic() - start
                     dest = tmp / f"{i:04d}.png"
                     with quiet():
@@ -426,6 +469,11 @@ def run(args):
                         bytes=dest.stat().st_size,
                         sha256=spool.digest(dest),
                     )
+                    if shot == "27" and i in pad_ticks:
+                        row["applause_pad"] = True
+                    if held:
+                        row["reverse"] = held
+                        row["blocked"] = blocked
                     if neckline:
                         row["collar"] = neckline
                     rows.append(row)

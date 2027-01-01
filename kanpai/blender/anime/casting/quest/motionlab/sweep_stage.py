@@ -100,6 +100,10 @@ def finish(a):
         from izakaya_watch import fit_watch
 
         fit_watch(a)
+        if getattr(a, "fitted_cuffs", None):
+            from sweep_watchseat import fit
+
+            fit(a)
     table.guard(a)
     import sweep_lining
 

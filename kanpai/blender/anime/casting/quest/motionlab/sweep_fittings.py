@@ -62,7 +62,14 @@ def assess(scan, keys, *, diagnostic=False):
                 }
     if not issues:
         require_fit(arms, n)
-    return dict(frames=n, keys=keys, paired=totals["paired"], review=issues), totals
+    detail = dict(frames=n, keys=keys, paired=totals["paired"], review=issues)
+    if (shot, who) == ("21", "Bob"):
+        from sweep_sections import lantern_review
+
+        if flags := lantern_review(scan["results"][:n]):
+            issues["lantern"] = flags
+        detail["upper_left_layers"] = 2 * n
+    return detail, totals
 
 
 def publish(rigs, scans, shots=SHOTS, *, strict=False, diagnostic=False):

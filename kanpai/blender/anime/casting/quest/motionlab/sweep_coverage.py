@@ -205,6 +205,8 @@ def signoff(rig, feet, fittings, shirts, takes, warnings):
                 raise ValueError((k, who, "Sleeve coverage mismatch"))
             artists += 1
             frames += n
+            if (k, who) == ("21", "Bob") and sample.get("upper_left_layers") != 2 * n:
+                raise ValueError("Check both layers of the left lantern sleeve")
             paired += sample["paired"]
             if "feet" in actor:
                 gait.setdefault(k, set()).add(who)
@@ -316,6 +318,23 @@ def high_fives(checks):
     return (
         f"第 20 鏡兩組擊掌共查了 {sum(totals):,} 對手臂與袖子表面，包含長袖裡布。"
         f"兩組[掌面最短距離的上界](kanpai-sweep-hands.json)在接觸格分別不超過 {gaps[0]:.3f}、{gaps[1]:.3f} 毫米。"
+    )
+
+
+def raised_glasses(hands, cups):
+    """Keep the finger self-check and the test against the solid prop separate."""
+    import sweep_tankard as jug
+
+    n = LENGTH["21"]
+    people = set(jug.CARRY) | {"Host"}
+    if hands["21"] != {who: dict(frames=n, intersections=[]) for who in people}:
+        raise ValueError("Check all twelve hands in the airborne toast")
+    count = jug.check(cups)
+    return (
+        f"第 21 鏡逐格查了六人共 {2*n*len(people):,} 個[手部姿勢](kanpai-sweep-hands.json)。"
+        f"五個實際拿杯的人另做 {count:,} 次[網格相交檢查](kanpai-sweep-tankard.json)，"
+        "雙臂、拿杯側的袖子和前輩的手錶都沒有穿入七件硬質杯體。"
+        "指尖到把手的取樣距離是上界，無法由此判定握力。"
     )
 
 
@@ -489,6 +508,10 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
         )
         from sweep_lining import require as require_lining
         from sweep_office import require as require_office
+        import sweep_pair_cuffs as pairs
+        import sweep_flanks, sweep_claps
+
+        between = sweep_flanks.check(read(checks / "kanpai-sweep-flanks.json"))
 
         wrist = read(checks / "kanpai-sweep-wrist.json")
         if wrist != check_wrist(wrist["initial"], wrist["revised"]):
@@ -511,6 +534,18 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
             require_lining(takes, read(checks / "kanpai-sweep-lining.json")),
             "",
             require_office(takes, read(checks / "kanpai-sweep-office.json")),
+            "",
+            pairs.require(
+                takes, {k: read(checks / f"kanpai-sweep-cuffs-{k}.json") for k in pairs.CAST}, rig
+            ),
+            "",
+            raised_glasses(
+                read(checks / "kanpai-sweep-hands.json"), read(checks / "kanpai-sweep-tankard.json")
+            ),
+            "",
+            f"主角空手一側對前輩，持杯一側對後輩，逐格完成 {between:,} 次[相鄰手臂與酒杯的網格檢查](kanpai-sweep-flanks.json)。",
+            "",
+            sweep_claps.describe(read(checks / "kanpai-sweep-claps.json")),
             "",
             high_fives(read(checks / "kanpai-sweep-hands.json")),
             "",

@@ -1,0 +1,90 @@
+{
+  "Junior": {
+    "arms": [
+      ".R",
+      ".L"
+    ],
+    "layers": [
+      [
+        "Arm",
+        "Set sleeve",
+        "Sleeve hem",
+        "Barrel cuff",
+        "Shirt sleeve lining",
+        "inside",
+        "edge",
+        "Tankard | foot",
+        "Tankard | flutes",
+        "Rim | rolled",
+        "Rim | heavy base",
+        "Tankard | handle",
+        "Handle seat",
+        "Handle seat"
+      ],
+      [
+        "Arm",
+        "Set sleeve",
+        "Sleeve hem",
+        "Barrel cuff",
+        "Shirt sleeve lining",
+        "inside",
+        "edge"
+      ]
+    ],
+    "frames": 225,
+    "ticks": [
+      1,
+      225
+    ],
+    "tests": 22050,
+    "overlap": [],
+    "outer_near_mm": []
+  },
+  "Senior": {
+    "arms": [
+      ".L",
+      ".R"
+    ],
+    "layers": [
+      [
+        "Arm",
+        "Set sleeve",
+        "Sleeve hem",
+        "Barrel cuff",
+        "Shirt sleeve lining",
+        "inside",
+        "edge"
+      ],
+      [
+        "Arm",
+        "Set sleeve",
+        "Sleeve hem",
+        "Barrel cuff",
+        "Shirt sleeve lining",
+        "inside",
+        "edge"
+      ]
+    ],
+    "frames": 225,
+    "ticks": [
+      1,
+      225
+    ],
+    "tests": 11025,
+    "overlap": [],
+    "outer_near_mm": [
+      [
+        73,
+        15.023
+      ],
+      [
+        74,
+        12.76
+      ],
+      [
+        75,
+        15.253
+      ]
+    ]
+  }
+}

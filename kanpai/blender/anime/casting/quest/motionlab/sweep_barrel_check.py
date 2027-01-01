@@ -82,14 +82,15 @@ def dress(work, shot, who, stage):
         return prepare(t, work)
 
 
-def measure(work, shot, who, ticks, stage):
-    import bpy
+def gauge(a, tag):
+    """Cache the named meshes. Re-evaluate once per pose for both wrists."""
     from mathutils.bvhtree import BVHTree
     from sweep_foldcheck import part
     from izakaya_palm import read
 
-    a = dress(work, shot, who, stage)
-    tag = cut.side(shot, who)
+    if tag not in (".R", ".L"):
+        raise ValueError("Unknown cuff side")
+    shot, who = a.shot, a.who
     arm = a.surfaces["Arm" + tag]
     shirt = a.surfaces["Barrel cuff" + tag]
     pieces = dict(
@@ -103,11 +104,8 @@ def measure(work, shot, who, ticks, stage):
     pairs = [(p, "arm") for p in pieces] + [
         (p, q) for p in ("shirt", "facing", "edge") for q in ("sleeve", "inside", "hem")
     ]
-    data = []
-    for i in ticks:
-        now = source_time(i, a.take.F, LENGTH[shot])
-        bpy.context.scene.frame_set(int(now), subframe=now - int(now))
-        graph = bpy.context.evaluated_depsgraph_get()
+
+    def sample(i, graph):
         forearm = arm.evaluated_get(graph)
         pose = np.asarray(forearm.matrix_world)
         trees = {"arm": BVHTree.FromObject(arm, graph)}
@@ -115,6 +113,11 @@ def measure(work, shot, who, ticks, stage):
             if not np.allclose(ob.evaluated_get(graph).matrix_world, pose, atol=1e-6):
                 raise ValueError((shot, who, i, name, "Not in the wrist's coordinate system"))
             trees[name] = BVHTree.FromObject(ob, graph)
+        watch = None
+        if who == "Senior" and tag == ".L" and hasattr(a, "watch_seat"):
+            from sweep_watchseat import contacts as measure_watch
+
+            watch = measure_watch(a, graph, trees, pose, i)
         contacts = {}
         centers = []
         for p, q in pairs:
@@ -133,18 +136,32 @@ def measure(work, shot, who, ticks, stage):
         center = points[-1].mean(axis=0)
         span = np.linalg.norm(np.asarray(centers) - center, axis=1) * 1000 if centers else None
         nearest = [round(float(v), 1) for v in (span.min(), span.max())] if centers else []
-        data.append(
-            dict(
-                tick=i,
-                d=[distance("arm", row) for row in points],
-                nearest=nearest,
-                touch=contacts,
-                under=distance("arm", hem),
-                lip=distance("shirt", hem),
-            )
+        return dict(
+            tick=i,
+            d=[distance("arm", row) for row in points],
+            nearest=nearest,
+            touch=contacts,
+            under=distance("arm", hem),
+            lip=distance("shirt", hem),
+            **({"watch": watch} if watch is not None else {}),
         )
+
+    return sample
+
+
+def measure(work, shot, who, ticks, stage):
+    import bpy
+
+    a = dress(work, shot, who, stage)
+    probe = gauge(a, cut.side(shot, who))
+    data = []
+    for i in ticks:
+        now = source_time(i, a.take.F, LENGTH[shot])
+        bpy.context.scene.frame_set(int(now), subframe=now - int(now))
+        row = probe(i, bpy.context.evaluated_depsgraph_get())
+        data.append(row)
         if i % 25 == 0:
-            print("BARREL", who, shot, i, contacts, nearest, flush=True)
+            print("BARREL", who, shot, i, row["touch"], row["nearest"], flush=True)
     return dict(shot=shot, who=who, readings=data)
 
 

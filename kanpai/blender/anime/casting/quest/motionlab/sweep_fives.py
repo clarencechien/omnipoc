@@ -64,7 +64,7 @@ def bind(work, scene, take):
     return group
 
 
-def as_hands(take):
+def as_hands(take, *, both=None):
     scene = clear()
     scene.frame_end = take.F
     with stage.sleeve.pattern():
@@ -84,6 +84,8 @@ def as_hands(take):
     for i in range(1, take.F + 1):
         scene.frame_set(i)
         graph = bpy.context.evaluated_depsgraph_get()
+        if both is not None:
+            both(i, actor, graph)
         for name in ["Arm.L", "Arm.R"]:
             ob = actor.surfaces[name]
             mesh = ob.evaluated_get(graph).data

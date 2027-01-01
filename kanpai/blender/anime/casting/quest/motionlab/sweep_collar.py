@@ -24,10 +24,15 @@ SIDE = ("12", "13", "28b", "28c")
 
 
 def subjects(shot):
+    if shot == "15":
+        return ("Senior",)
     return MEN if shot in SHOTS else ("Junior",) if shot in SIDE else ()
 
 
 def forward(shot, tick):
+    if shot == "15":
+        # The inserts isolate the report and the patient's face.
+        return not 25 <= tick <= 73
     if shot in SIDE:
         return not (shot == "28b" and 28 <= tick <= 53)
     return shot in SHOTS and not (shot == "11" and tick >= 74)
@@ -91,7 +96,10 @@ def reference(a, ob, tag):
         # Behind the shoulder seam. Exclude the intentionally exposed shirt
         # at the centre of the V and the open tail below the jacket.
         x, _, z = (points - a.take.rest["Chest"][0]).T
-        field = np.minimum(x - 0.107, z - 0.060)
+        if a.take.shot == "15" and a.who == "Senior":
+            field = np.minimum.reduce([np.abs(x) - 0.108, z - 0.016, 0.276 - z])
+        else:
+            field = np.minimum(x - 0.107, z - 0.060)
     if REFERENCE in q.attributes:
         raise ValueError("Inspect a fresh actor")
     ref = q.attributes.new(REFERENCE, "FLOAT", "POINT")
@@ -100,17 +108,31 @@ def reference(a, ob, tag):
 
 
 def mark(a):
+    doctor = (a.take.shot, a.who) == ("15", "Senior")
     parts = []
     for ob in a.rig.children:
         if ob.type != "MESH" or ob.hide_render:
             continue
         tag = label(ob.name, a.who)
+        if doctor and ob.name.removeprefix("Lining | ").startswith("Shirt front."):
+            tag = SHIRT
         if tag in (THROAT, SHIRT):
             reference(a, ob, tag)
         if tag:
             parts.append((tag, ob))
+    if doctor:
+        # The top of the shirt passes behind his chin. Include only his
+        # own facial surface in addition to the clothing. Tables, paper
+        # and the other performer must never hide a bad shoulder.
+        (jaw,) = [
+            ob
+            for ob in a.anchor.children
+            if ob.name.startswith("Face | orbital") and not ob.hide_render
+        ]
+        parts.append((COVER, jaw))
     tags = [tag for tag, ob in parts]
-    if tags.count(THROAT) != 1 or tags.count(SHIRT) != (2 if a.who == "Junior" else 0):
+    expected = 4 if doctor else (2 if a.who == "Junior" else 0)
+    if tags.count(THROAT) != 1 or tags.count(SHIRT) != expected:
         raise ValueError((a.who, "Missing skin or shirt panel"))
     return parts
 
@@ -266,6 +288,19 @@ def checked_views(takes, shots):
                 raise ValueError((shot, who, "Check neckline or armhole", note))
             checked += expected
     return checked
+
+
+def require_coat(takes):
+    from sweep_shirt import LAB_REVISION
+
+    settings = takes["15"].get("settings")
+    if not settings or any(cfg.get("doctor_yoke") != LAB_REVISION for cfg in settings):
+        raise ValueError("Use both fitted shirt fronts under the white coat")
+    n = checked_views(takes, ("15",))
+    return (
+        f"第 15 鏡拍到醫師上身的 {n} 格，逐格以原機位投影兩邊的襯衫和裡布，"
+        "檢查白袍袖窿與領口。另在全鏡檢查[醫師的兩側袖口與襯衫](kanpai-sweep-cuffs-15.json)。"
+    )
 
 
 def require_sides(takes):

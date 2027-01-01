@@ -19,6 +19,46 @@ HERE = Path(__file__).resolve().parent
 
 
 class Clink(unittest.TestCase):
+    def test_white_coat_excludes_the_two_inserts_only(self):
+        from sweep_shirt import LAB_REVISION
+
+        self.assertEqual(view.subjects("15"), ("Senior",))
+        self.assertEqual(
+            [i for i in range(1, 117) if not view.forward("15", i)], list(range(25, 74))
+        )
+        note = dict(checked=67, visible=67, review=[])
+        take = dict(settings=[dict(doctor_yoke=LAB_REVISION)], collars={"Senior": note})
+        self.assertIn("67", view.require_coat({"15": take}))
+        note["review"].append([1, 0, 37])
+        with self.assertRaises(ValueError):
+            view.require_coat({"15": take})
+        note["review"].clear()
+        take["settings"].append({})
+        with self.assertRaises(ValueError):
+            view.require_coat({"15": take})
+
+    def test_poplin_moves_with_the_lining_without_widening_the_neck(self):
+        from sweep_shirt import lab_yoke
+
+        pivot = np.array([0.0, 0.06, 0.89])
+        cloth = (
+            np.array(
+                [
+                    [0.194, -0.101, 0.148],
+                    [-0.194, -0.101, 0.148],
+                    [0.0, -0.11, 0.142],
+                    [0.164, -0.055, 0.293],
+                    [0.176, -0.08, 0.015],
+                ]
+            )
+            + pivot
+        )
+        moved = lab_yoke(cloth, pivot)
+        np.testing.assert_array_equal(moved[2:], cloth[2:])
+        np.testing.assert_allclose(moved[:2, 0], [0.180, -0.180])
+        self.assertTrue(np.all(moved[:2, 1] > cloth[:2, 1]))
+        np.testing.assert_allclose(moved[:, 2], cloth[:, 2])
+
     def test_collar_skin_and_trim_travel_with_the_correct_layer(self):
         for shot in view.SHOTS:
             for who in view.MEN:

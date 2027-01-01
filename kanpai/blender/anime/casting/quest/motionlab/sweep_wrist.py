@@ -28,12 +28,12 @@ SECTORS={
     "07": [
         [6.2, 5.81, 4.65, 4.3, 4.37, 4.42, 4.43, 5.1, 7.71, 10.92, 13.16, 12.91, 11.08, 9.11, 7.8, 6.92, 6.51],
         [7.11, 6.37, 4.99, 4.34, 4.37, 4.48, 5.0, 6.3, 8.76, 11.95, 14.85, 15.7, 13.93, 11.71, 9.82, 8.43, 7.73],
-        [7.33, 6.46, 5.01, 4.64, 4.77, 5.2, 5.98, 7.38, 9.64, 12.13, 14.47, 17.29, 16.32, 14.15, 11.81, 9.9, 8.4],
-        [6.57, 5.84, 4.9, 4.97, 5.83, 6.62, 7.43, 6.92, 4.8, 4.88, 6.79, 10.19, 13.7, 16.13, 13.62, 11.06, 8.08],
+        [7.33, 6.46, 5.01, 4.64, 4.77, 5.2, 5.99, 7.38, 9.65, 12.13, 14.44, 17.28, 16.32, 14.15, 11.81, 9.9, 8.4],
+        [6.57, 5.84, 4.9, 4.97, 5.83, 6.62, 7.46, 6.92, 4.8, 4.88, 6.79, 10.08, 13.63, 16.13, 13.62, 11.06, 8.08],
     ],
 }
 # fmt: on
-REVISION = "fitted right barrel v1"
+REVISION = "fitted right barrel v2"
 
 
 def measure_sectors(samples):
@@ -68,12 +68,14 @@ def take_in(q, axes, amount):
     return q - radial * (amount / radius)[..., None]
 
 
-def trim(stations):
+def trim(stations, *, limit=9.3):
     """Fair the 17 sectors around each row and interpolate down the sleeve."""
     s = np.asarray(stations)
     if s.shape != (len(ROWS), 17) or not np.isfinite(s).all() or s.min() < 0:
         raise ValueError("Expected four complete rings")
-    cut = np.clip((s - 4.9) * 0.89, 0.0, 9.3)
+    if not np.isfinite(limit) or not 0 < limit <= 15:
+        raise ValueError("Check cuff allowance")
+    cut = np.clip((s - 4.9) * 0.89, 0.0, limit)
     around = np.stack([periodic(v) for v in cut])
     along = np.column_stack([np.interp(np.arange(16), ROWS, r) for r in around.T])
     # Let the cuff taper progressively, with no crease at a sampling ring.

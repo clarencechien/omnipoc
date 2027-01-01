@@ -1,0 +1,85 @@
+"""Step from the old fitting notes to the exact 25 fps movie time.
+
+Keep the joint clock out of the landing markers. The measurements here
+come from the evaluated shoes at the actual edit times.
+"""
+
+from pathlib import Path
+import json
+import math
+
+from sweep_peaks import NAMES, SIDES
+from score import LENGTH
+
+WALKS = {"02", "06", "17", "18", "22", "30b"}
+REGIONS = {"heel": "鞋跟", "middle": "中段", "forefoot": "前掌"}
+PHASES = {"landing": "落地", "release": "最後承重"}
+# Include exits and cuts after the action that first called attention to the joint.
+EXTRA = {
+    "07": [(55, "放開紙邊前"), (56, "任務卡換手")],
+    "15": [(30, "醫師捏住報告")],
+    "17": [(30, "看向同事"), (41, "證件在畫面下方"), (42, "收證件後眨眼")],
+    "19": [(97, "回到桌前的肘彎"), (116, "最後一格的袖口")],
+    "21": [(26, "準備舉杯"), (72, "前輩的空手"), (77, "落地後的肩線")],
+    "27": [(95, "後輩左袖內側"), (216, "再次拍手時的左臂")],
+    "28b": [(56, "兩手錯開"), (81, "收手時的間距"), (86, "手腕回到桌邊")],
+}
+
+
+def read():
+    return json.loads(Path(__file__).with_name("kanpai-sweep-feet.json").read_bytes())["updated"]
+
+
+def steps(shot, article):
+    if shot not in WALKS:
+        return []
+    who = "Junior" if shot == "18" else "Lead"
+    if set(article["actors"]) != {who}:
+        raise ValueError(("Wrong walker", shot))
+    actor = article["actors"][who]
+    if actor["frames"] != LENGTH[shot] or set(actor["sides"]) != set(SIDES):
+        raise ValueError("Match the edit length and both shoes")
+    events = []
+    for tag, label in SIDES.items():
+        transitions = actor["sides"][tag]["roll"]["transitions"]
+        if not transitions:
+            raise ValueError("Missing a leg")
+        last = 0
+        phase = None
+        for row in transitions:
+            n = row["frame"]
+            if type(n) != int or not last < n < LENGTH[shot] or n == 1 or phase == row["phase"]:
+                raise ValueError(("Contact sequence", shot, tag, n))
+            last = n
+            phase = row["phase"]
+            heel, front, low = [row[k] for k in ("heel_mm", "forefoot_mm", "minimum_mm")]
+            if (
+                not all(math.isfinite(v) for v in [heel, front, low])
+                or not 0 <= low < 2.001
+                or low > min(heel, front)
+            ):
+                raise ValueError(("Shoe margin", shot, tag, n))
+            title = f"{NAMES[who]}{label}腳{PHASES[phase]}"
+            note = (
+                f"鞋跟 {heel:.2f} 毫米，前掌 {front:.2f} 毫米。最低處在{REGIONS[row['support']]}。"
+            )
+            events.append(dict(tick=n, name=title, sole=note))
+    return events
+
+
+def positions(k, points, feet):
+    from sweep_proof import FRAMES
+
+    items = [(r[0], r[4]) for r in FRAMES.get(k, ())]
+    if not items:
+        items = [(row["tick"], row["title"]) for row in points]
+    items.extend(EXTRA.get(k, []))
+    unique = {}
+    for n, title in items:
+        if not (type(n) == int and 1 <= n <= LENGTH[k] and title):
+            raise ValueError(("Pose outside picture", k, n, title))
+        unique.setdefault(n, []).append(title)
+    selected = [dict(tick=n, name="、".join(titles)) for n, titles in unique.items()]
+    if k in WALKS:
+        selected.extend(steps(k, feet[k]))
+    return sorted(selected, key=lambda item: item["tick"])

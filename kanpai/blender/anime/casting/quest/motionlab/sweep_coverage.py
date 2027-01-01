@@ -509,9 +509,13 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
         from sweep_lining import require as require_lining
         from sweep_office import require as require_office
         import sweep_pair_cuffs as pairs
-        import sweep_flanks, sweep_claps
+        import sweep_flanks, sweep_claps, sweep_contact, sweep_desk, sweep_clinic, sweep_scope, sweep_sight
+        import sweep_pocket_check, sweep_collar, sweep_stationery_check, sweep_stock, sweep_seam
+        import sweep_wave_check, sweep_reaction, sweep_thumb_check
+        import sweep_dial_check, sweep_dial_exit
 
         between = sweep_flanks.check(read(checks / "kanpai-sweep-flanks.json"))
+        sweep_clinic.check_coat(read(checks / "kanpai-sweep-yoke.json"))
 
         wrist = read(checks / "kanpai-sweep-wrist.json")
         if wrist != check_wrist(wrist["initial"], wrist["revised"]):
@@ -523,9 +527,15 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
             "",
             require_sides(takes),
             "",
+            sweep_collar.require_coat(takes),
+            "",
             require_barrels(takes, read(checks / "kanpai-sweep-barrel.json")),
             "",
             require_sip(takes["13"], read(checks / "kanpai-sweep-sip.json")),
+            "",
+            sweep_dial_check.require(takes["28b"], read(checks / "kanpai-sweep-dial.json"), rig),
+            "",
+            sweep_dial_exit.require(read(checks / "kanpai-sweep-lower.json")),
             "",
             require_watch(takes, read(checks / "kanpai-sweep-point.json")),
             "",
@@ -533,7 +543,41 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
             "",
             require_lining(takes, read(checks / "kanpai-sweep-lining.json")),
             "",
+            sweep_wave_check.require(takes["19"], read(checks / "kanpai-sweep-wave.json")),
+            "",
+            sweep_thumb_check.require(read(checks / "kanpai-sweep-thumb.json"), rig),
+            "",
             require_office(takes, read(checks / "kanpai-sweep-office.json")),
+            "",
+            sweep_stationery_check.require(
+                takes, read(checks / "kanpai-sweep-stationery.json"), rig
+            ),
+            "",
+            sweep_stock.require(takes, read(checks / "kanpai-sweep-stock.json")),
+            "",
+            sweep_reaction.require(takes["17"], read(checks / "kanpai-sweep-reaction.json")),
+            "",
+            sweep_pocket_check.require(takes, read(checks / "kanpai-sweep-pockets.json")),
+            "",
+            sweep_desk.require(takes["04"], read(checks / "kanpai-sweep-desk.json"), rig),
+            "",
+            sweep_clinic.require(takes["15"], read(checks / "kanpai-sweep-clinic.json"), rig),
+            "",
+            sweep_scope.require(takes["15"], read(checks / "kanpai-sweep-scope.json")),
+            "",
+            sweep_sight.require(takes["15"], read(checks / "kanpai-sweep-sight.json")),
+            "",
+            sweep_seam.require(
+                takes["15"],
+                read(checks / "kanpai-sweep-seam.json"),
+                read(checks / "kanpai-sweep-sight.json"),
+            ),
+            "",
+            sweep_contact.require(
+                takes,
+                {k: read(checks / f"kanpai-sweep-contact-{k}.json") for k in sweep_contact.CAST},
+                rig,
+            ),
             "",
             pairs.require(
                 takes, {k: read(checks / f"kanpai-sweep-cuffs-{k}.json") for k in pairs.CAST}, rig
@@ -558,6 +602,9 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
             f"[第 {k} 鏡]({references[k].name})（{LENGTH[k]} 格）" for k in sorted(references)
         )
         review_text = f"{names}的畫面也與已發出的短片逐格相同。"
+    import sweep_peaks
+
+    keyframes = sweep_peaks.table(rig, shots, LENGTH, BOUNDS, stamp) if strict else []
     return "\n".join(
         [
             "# 逐鏡交片紀錄",
@@ -584,6 +631,7 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
                 if lap_checks
                 else []
             ),
+            *keyframes,
             *receipt,
             *["- " + msg for msg in warnings],
             "",

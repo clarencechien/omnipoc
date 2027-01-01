@@ -182,13 +182,57 @@ class Readback(unittest.TestCase):
                         raised_pad=True,
                         lantern_load=True,
                         free_hand=gesture.REVISION,
-                        watch_seat=strap.REVISION,
                         tucked_for_clap=True,
+                        **({"watch_seat": strap.REVISION} if pair.has_watch(k) else {}),
                     )
                 ],
             )
             for k in pair.CAST
         }
+
+    def test_shirt_visibility_on_the_other_side_of_the_chart(self):
+        for tag in [".L", ".R"]:
+            altered = deepcopy(self.reports["15"])
+            altered["shirt"]["sides"][tag]["review"].append([74, 1])
+            with self.assertRaisesRegex(ValueError, "armholes"):
+                pair.check(altered, "15")
+        missing = deepcopy(self.reports["15"])
+        del missing["shirt"]
+        with self.assertRaisesRegex(ValueError, "both shirt fronts"):
+            pair.check(missing, "15")
+
+    def test_doctor_does_not_wear_the_watch_from_the_party(self):
+        self.assertTrue(pair.has_watch("21"))
+        self.assertIn("Senior", pair.CAST["15"])
+        self.assertFalse(pair.has_watch("15"))
+        side = self.reports["15"]["people"]["Senior"][".L"]
+        self.assertNotIn("watch", side)
+        bad = deepcopy(self.takes)
+        bad["15"]["settings"][0]["watch_seat"] = strap.REVISION
+        with self.assertRaisesRegex(ValueError, "watch"):
+            pair.require(bad, self.reports, self.rig)
+        side["watch"] = {}
+        with self.assertRaisesRegex(ValueError, "watch"):
+            pair.check(self.reports["15"], "15")
+
+    def test_desk_report_and_pour_cover_both_wrists(self):
+        for k in ("04", "15", "25"):
+            draft = json.loads(pair.pattern_path(k).read_text())
+            self.assertEqual(pair.check(self.reports[k], k), 2 * len(pair.CAST[k]) * LENGTH[k])
+            for name, sides in self.reports[k]["people"].items():
+                for tag, d in sides.items():
+                    initial = draft["people"][name][tag]["initial_max_mm"]
+                    self.assertLess(d["edge_mm"][2], initial[0], (k, name, tag))
+                    self.assertLess(d["jacket_to_shirt_mm"][2], initial[1], (k, name, tag))
+                    self.assertEqual(d["upper_contact_ticks"], [])
+        # The poured sake is in the right hand. The left wrist hangs
+        # nearly 10 cm behind the lip. It must stay inside the cuff.
+        from sweep_table import ARM_SUPPORT, arm_support
+
+        self.assertEqual(arm_support("26", "Senior"), "resting")
+        self.assertEqual(arm_support("05", "Host"), "arm")
+        self.assertLess(ARM_SUPPORT[arm_support("25", "Lead")][0], 0.04)
+        self.assertLess(self.reports["25"]["people"]["Lead"][".L"]["edge_mm"][2], 12.0)
 
     def test_one_old_frame_or_missed_cue_is_rejected(self):
         pair.require(self.takes, self.reports, self.rig)
@@ -372,14 +416,18 @@ class Readback(unittest.TestCase):
                 dict(upper_contact_ticks=[3], closest_upper_contact_mm=149),
                 dict(upper_contact_ticks=[-2], closest_upper_contact_mm=212),
             ):
+                for who in pair.CAST[k]:
+                    for side in (".R", ".L"):
+                        bad = deepcopy(report)
+                        bad["people"][who][side].update(patch)
+                        with self.subTest(shot=k, actor=who, side=side, patch=patch):
+                            with self.assertRaises(ValueError):
+                                pair.check(bad, k)
+            for who in pair.CAST[k]:
                 bad = deepcopy(report)
-                bad["people"]["Junior"][".R"].update(patch)
+                del bad["people"][who][".L"]
                 with self.assertRaises(ValueError):
                     pair.check(bad, k)
-            bad = deepcopy(report)
-            del bad["people"]["Junior"][".L"]
-            with self.assertRaises(ValueError):
-                pair.check(bad, k)
 
     def test_bilateral_claps_and_props_are_independent(self):
         wait = self.reports["26"]["place_setting"]

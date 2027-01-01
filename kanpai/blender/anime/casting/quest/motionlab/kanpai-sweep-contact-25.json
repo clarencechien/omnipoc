@@ -1,0 +1,48 @@
+{
+  "shot": "25",
+  "actor": "Lead",
+  "side": ".R",
+  "ticks": [
+    1,
+    116
+  ],
+  "checked": 116,
+  "parts": [
+    "Porcelain flask | Arita white",
+    "Porcelain flask | Cobalt glaze",
+    "Porcelain flask | Lampblack and gold",
+    "Porcelain flask | Seals"
+  ],
+  "samples": 96,
+  "before_intersections": null,
+  "intersects": [],
+  "digit_pairs": [],
+  "upper_mm": [
+    [
+      0.5311,
+      0.6287,
+      0.6447
+    ],
+    [
+      0.5798,
+      0.8044,
+      2.4519
+    ],
+    [
+      0.6807,
+      0.6839,
+      0.711
+    ],
+    [
+      1.2552,
+      1.4951,
+      3.1354
+    ],
+    [
+      1.6624,
+      1.853,
+      3.0397
+    ]
+  ],
+  "largest_nearest_mm": 0.6447
+}

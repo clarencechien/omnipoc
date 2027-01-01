@@ -113,6 +113,36 @@ def motion_error(before, after):
     return records
 
 
+def watch_offset(initial, final):
+    """The free hand is intentionally re-posed after solving the shoulders.
+
+    Both hands must follow the original watch space up to that solve.
+    Keep testing the watch arm through the final pose as well. Report
+    the free gesture separately, with both rest windows and no dropped pad.
+    """
+    name, free = "watch", ".R"
+    raw = initial[name, free]
+    if raw.shape != (116, 17, 3) or final[name, free].shape != raw.shape:
+        raise ValueError("Track all 17 markers through the cue")
+    wrist = motion_error({(name, ".L"): initial[name, ".L"]}, {(name, ".L"): final[name, ".L"]})
+    delta = 1000.0 * length(final[name, free] - raw)
+    peak_at = np.unravel_index(delta.argmax(), delta.shape)
+    peak = float(delta.max())
+    rest = float(np.max(np.r_[delta[:27], delta[107:]]))
+    if not np.isfinite(delta).all() or rest > 0.001 or not 120.0 < peak < 325.0:
+        raise ValueError(("Unexpected motion outside the pointing cue", rest, peak))
+    return dict(
+        hand=free,
+        ticks=len(raw),
+        markers=raw.shape[1],
+        max_repose_mm=round(peak, 3),
+        marker=int(peak_at[1]),
+        tick=int(peak_at[0]) + 1,
+        rest_mm=round(rest, 6),
+        watch_drift_mm=wrist[name][".L"],
+    )
+
+
 def joins(t):
     maxima = {}
     for name, parent in t.parents.items():
@@ -352,7 +382,15 @@ def strike_report(previous, current, work):
 
 
 def check(t, work):
+    import sweep_prop_grip
+
     k = t.shot
+    # Log the authored finger adjustment separately. Anchor every marker
+    # of that grip, even those fingers, during the shoulder solve.
+    import sweep_stationery
+
+    note = sweep_stationery.fit(t)
+    regrip = sweep_prop_grip.fit(t)
     old = grip(t)
     carried = hand_paths(t)
     original = {s: arm(t, s) for s in SIDES}
@@ -376,7 +414,13 @@ def check(t, work):
     )
     if test_feet:
         before = supports(t, work)
-    stage.prepare(t, work)
+    dial_base = {}
+    if (k, t.who) == ("28b", "Lead"):
+        stage.prepare(t, work, before_dial=lambda pose: dial_base.update(hand_paths(pose)))
+        if not dial_base or not hasattr(t, "dial_cue"):
+            raise ValueError("Missing the second watch cue")
+    else:
+        stage.prepare(t, work)
     if hasattr(t, "audit"):
         t.audit()
     result = dict(
@@ -386,10 +430,25 @@ def check(t, work):
         original=original,
         arms={s: arm(t, s) for s in SIDES},
     )
+    if note:
+        result["stationery"] = note
+    if regrip:
+        result["prop_fitting"] = regrip
+    if hasattr(t, "wave_thumb"):
+        result["wave_thumb"] = t.wave_thumb
+    if hasattr(t, "dial_cue"):
+        result["dial_cue"] = t.dial_cue
     if k == "21":
         result["free_hand"] = t.finger_release
+    if k == "15" and t.who == "Lead":
+        result["reaction"] = t.consultation
+    if k == "15" and t.who == "Senior":
+        result["explanation"] = t.explanation
     if carried:
-        result["world_prop_drift_mm"] = motion_error(carried, hand_paths(t))
+        final = hand_paths(t)
+        if dial_base:
+            result["dial_offset"] = watch_offset(dial_base, final)
+        result["world_prop_drift_mm"] = motion_error(carried, dial_base or final)
         if k in ("17", "07") and t.who == "Lead":
             item = "badge" if k == "17" else "card"
             result[item] = dict(

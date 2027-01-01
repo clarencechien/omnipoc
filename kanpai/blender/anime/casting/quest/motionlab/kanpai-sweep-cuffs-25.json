@@ -1,0 +1,67 @@
+{
+  "shot": "25",
+  "revision": "two working cuffs v1",
+  "people": {
+    "Lead": {
+      ".R": {
+        "ticks": [
+          1,
+          116
+        ],
+        "checked": 116,
+        "shirt_mm": [
+          4.378,
+          6.047,
+          8.805
+        ],
+        "edge_mm": [
+          4.378,
+          6.828,
+          8.805
+        ],
+        "jacket_to_shirt_mm": [
+          1.18,
+          5.247,
+          7.833
+        ],
+        "jacket_to_arm_mm": [
+          5.842,
+          11.471,
+          14.285
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      },
+      ".L": {
+        "ticks": [
+          1,
+          116
+        ],
+        "checked": 116,
+        "shirt_mm": [
+          4.409,
+          5.854,
+          8.014
+        ],
+        "edge_mm": [
+          4.942,
+          5.93,
+          8.014
+        ],
+        "jacket_to_shirt_mm": [
+          1.655,
+          5.226,
+          9.766
+        ],
+        "jacket_to_arm_mm": [
+          6.3,
+          11.439,
+          17.149
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      }
+    }
+  },
+  "place_setting": {}
+}

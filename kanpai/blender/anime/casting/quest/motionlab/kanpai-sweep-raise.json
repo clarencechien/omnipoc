@@ -1,0 +1,295 @@
+{
+  "frames": 225,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "fps": 25,
+  "takes": [
+    "21"
+  ],
+  "picture_spans": [
+    {
+      "shot": "21",
+      "review": [
+        0,
+        225
+      ],
+      "song": [
+        2709,
+        2934
+      ]
+    }
+  ],
+  "audio": "source excerpts with fades at the ends of noncontiguous runs",
+  "languages": [
+    "ja",
+    "zh-Hant"
+  ],
+  "retakes": {
+    "21": {
+      "shot": "21",
+      "start": 2709,
+      "count": 225,
+      "windows": [
+        [
+          3,
+          28
+        ],
+        [
+          28,
+          55
+        ],
+        [
+          55,
+          216
+        ]
+      ],
+      "lines": {
+        "cue_frames": 9,
+        "gap_frames": 2,
+        "checked": [
+          "first",
+          "middle",
+          "last",
+          "adjacent pauses"
+        ],
+        "worst_mean_absolute_luma_error_in_pauses": 6.392,
+        "worst_mean_luma_error_over_contrast": {
+          "JP": 0.02863,
+          "TC": 0.02835
+        },
+        "all_frames": 225,
+        "captioned_frames": 213,
+        "max_error_by_line": [
+          0.02948,
+          0.03168
+        ],
+        "center_x": 640,
+        "clear_left": 60
+      },
+      "seconds": 9449.1,
+      "sources": [
+        {
+          "lo": 1,
+          "hi": 25,
+          "bytes": 1235182,
+          "sha256": "4df7df81171ac57bdcc2b0978efe9abd2037c709548c5ce1767cfa94d726b3db"
+        },
+        {
+          "lo": 26,
+          "hi": 50,
+          "bytes": 1302004,
+          "sha256": "a33972bc807ea977e75136854e339b2218ba8562cda9fc466d48d6311d186287"
+        },
+        {
+          "lo": 51,
+          "hi": 75,
+          "bytes": 1297412,
+          "sha256": "ce5175d218ed68595858a4ceeae139f1bf697de71b61b6cfb052fcc769a939f7"
+        },
+        {
+          "lo": 76,
+          "hi": 100,
+          "bytes": 1283917,
+          "sha256": "e83126d35f7ff2cc0eca35bb4e263450eb55ff5eebf2ecb741ec8bd5b659b2e0"
+        },
+        {
+          "lo": 101,
+          "hi": 125,
+          "bytes": 1246179,
+          "sha256": "92aa4bb5aa990f7f23f74cb28f9ea3bbd8dc064d41724cde899c303a9a0a9748"
+        },
+        {
+          "lo": 126,
+          "hi": 150,
+          "bytes": 1344039,
+          "sha256": "e4b919253e824a3200254a6705bb437b5c1129e01938f0d75cf6207d8c08d427"
+        },
+        {
+          "lo": 151,
+          "hi": 175,
+          "bytes": 1249747,
+          "sha256": "cd4f3ae83760ceb9f5da59ec39432e6375156345fa4ebdabe7545041b177b0e2"
+        },
+        {
+          "lo": 176,
+          "hi": 200,
+          "bytes": 1237220,
+          "sha256": "74d89f3f94bd38b73029b28fc565d073dc240ee15f331ca2f05ca51345da1460"
+        },
+        {
+          "lo": 201,
+          "hi": 225,
+          "bytes": 1199434,
+          "sha256": "a84e902e618f96423891eba30bb2fd4242ff7adcc9a3774ba9245513efb5ad92"
+        },
+        {
+          "pickup": true,
+          "lo": 1,
+          "hi": 25,
+          "bytes": 1190034,
+          "sha256": "a33bd2478e4e82cc19051975e73ded83c8339cd7fddbba6b49e8eb9343182553"
+        },
+        {
+          "pickup": true,
+          "lo": 26,
+          "hi": 50,
+          "bytes": 1302120,
+          "sha256": "d68158d8845c41da119bd8805918148daa91eaf659a81c33e791b041f55269e8"
+        },
+        {
+          "pickup": true,
+          "lo": 51,
+          "hi": 75,
+          "bytes": 1251604,
+          "sha256": "41f71fdf9c8585c73888c27a64e02e2bb1da2d40a3aff3a455ac03ff287bacf0"
+        },
+        {
+          "pickup": true,
+          "lo": 76,
+          "hi": 100,
+          "bytes": 1285879,
+          "sha256": "1cd3a0e676ebf7c40bba24f0ad679800f37fb5b020dd5deaf0b962e426359602"
+        },
+        {
+          "pickup": true,
+          "lo": 101,
+          "hi": 125,
+          "bytes": 1225495,
+          "sha256": "1a859114f2b51d7747286636869a9a79d282dcb6968e9c784bc21276f8397bec"
+        },
+        {
+          "pickup": true,
+          "lo": 126,
+          "hi": 150,
+          "bytes": 1338992,
+          "sha256": "c846a60ac058fd7a4a6f50376ee1bbbe15417961f90fc9d2a325b391bc2be194"
+        },
+        {
+          "pickup": true,
+          "lo": 151,
+          "hi": 175,
+          "bytes": 1216066,
+          "sha256": "e60c608606eff0254a85bce171eb2381d23102beb3413d31d60c890321136876"
+        },
+        {
+          "pickup": true,
+          "lo": 176,
+          "hi": 200,
+          "bytes": 1201273,
+          "sha256": "aa5a750bb9d866e7fe0da7e872fe63b3fcb4d23131a1ea96dfe744b0f4b7be83"
+        },
+        {
+          "pickup": true,
+          "lo": 201,
+          "hi": 225,
+          "bytes": 1157250,
+          "sha256": "cc9090ac0cb1907c49e0e54d55d5bed625604eac4d696657f0bc694a24579544"
+        }
+      ],
+      "matched_excerpt": null,
+      "chapter_crf": 20.25,
+      "tables": {
+        "Lead": {
+          "checked": 225,
+          "touch": []
+        },
+        "Senior": {
+          "checked": 225,
+          "touch": []
+        },
+        "Junior": {
+          "checked": 225,
+          "touch": []
+        },
+        "Bob": {
+          "checked": 225,
+          "touch": [],
+          "mm": 18.0403,
+          "nearest": "Eight gore skirt | Bob",
+          "frame": 148
+        },
+        "Pony": {
+          "checked": 225,
+          "touch": []
+        },
+        "Host": {
+          "checked": 225,
+          "touch": [],
+          "mm": 4.3926,
+          "nearest": "Kitchen cuff.R | Host",
+          "frame": 65
+        }
+      },
+      "lap": null,
+      "collars": null,
+      "barrel_ticks": [],
+      "lining_ticks": [],
+      "office_ticks": [],
+      "reverse_ticks": [],
+      "applause_pad_ticks": [],
+      "foreground_candidates": {},
+      "sleeves": {
+        "Lead": {
+          "checked": 225,
+          "review": []
+        },
+        "Senior": {
+          "checked": 225,
+          "review": []
+        },
+        "Junior": {
+          "checked": 225,
+          "review": []
+        },
+        "Bob": {
+          "checked": 225,
+          "review": []
+        },
+        "Pony": {
+          "checked": 225,
+          "review": []
+        },
+        "Host": {
+          "checked": 225,
+          "review": []
+        }
+      },
+      "hems": {},
+      "device": "cpu",
+      "samples": [
+        6
+      ],
+      "first_fitting_ticks": [],
+      "geometry": [
+        1280,
+        720
+      ],
+      "fps": 25,
+      "settings": [
+        {
+          "bounces": 5,
+          "diffuse": 2,
+          "first_fitting": false,
+          "free_hand": "toast fingers v2",
+          "glossy": 2,
+          "lantern_load": true,
+          "limit": 5,
+          "minimum": 3,
+          "paired_cuffs": "two working cuffs v1",
+          "print_crf": 15.5,
+          "raised_pad": true,
+          "spp": 6,
+          "subdivision": null,
+          "threshold": 0.116,
+          "watch_seat": "senior wristwatch v1"
+        }
+      ],
+      "sha256": "32fef9e7887ea4c9c5cc32c656139082c8e2108b05512127a2df2d1f4b345de7",
+      "bytes": 7671475
+    }
+  },
+  "sha256": "e1342c02b25397de91f3189eade951323a7472d9c89b64416f187b39d4b71716",
+  "bytes": 7931691
+}

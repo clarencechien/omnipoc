@@ -28,12 +28,22 @@ def lift_rail(original):
     return lens
 
 
-def prepare(t, work):
-    import sweep_gait
+def prepare(t, work, *, before_dial=None):
+    import sweep_gait, sweep_prop_grip
 
+    import sweep_stationery
+
+    sweep_stationery.fit(t)
+    sweep_prop_grip.fit(t)
     table.plan(t)
     sweep_gait.perform(t, work)
     motion.perform(t)
+    if t.shot == "28b":
+        import sweep_dial
+
+        if before_dial is not None and t.who == "Lead":
+            before_dial(t)
+        sweep_dial.cue(t)
     t.fit_sleeve = sleeve.crown
     original = getattr(t, "finish_hem", None)
 
@@ -44,6 +54,14 @@ def prepare(t, work):
         from sweep_lap import settle
 
         settle(a, panels, outer, inner)
+        if t.shot == "19":
+            import sweep_dart
+
+            sweep_dart.anchors(a, panels, outer)
+        if t.shot in ("04", "15"):
+            import sweep_pocket
+
+            sweep_pocket.lay(a, panels, outer, inner)
 
     t.finish_hem = finish
     return t
@@ -84,6 +102,10 @@ def leg_layers(a):
 
 
 def finish(a):
+    if a.take.shot in ("04", "15"):
+        import sweep_pocket
+
+        sweep_pocket.bind(a)
     if a.who in walkers(a.take.shot):
         ankles = [
             o
@@ -96,7 +118,11 @@ def finish(a):
             a.ankle_bridges = ankles
             hem_contact(*leg_layers(a), ankles)
     sleeve.relax(a)
-    if a.senior:
+    # A hidden watch still shortened the doctor's left cuff during dressing.
+    # Leave the wrist unaltered beneath the lab coat.
+    from sweep_pair_cuffs import wears_watch
+
+    if a.senior and wears_watch(a.shot):
         from izakaya_watch import fit_watch
 
         fit_watch(a)
@@ -108,6 +134,14 @@ def finish(a):
     import sweep_lining
 
     sweep_lining.attach(a)
+    if a.take.shot == "17" and a.who == "Lead":
+        import sweep_stationery
+
+        sweep_stationery.fold_collar(a)
+    if a.take.shot == "19":
+        import sweep_wave
+
+        sweep_wave.fit(a)
     return a
 
 

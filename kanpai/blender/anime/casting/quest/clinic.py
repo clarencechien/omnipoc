@@ -196,7 +196,7 @@ def dispensary(s):
 
 
 class Clinic:
-    def __init__(self,shot,work,preview=False):
+    def __init__(self,shot,work,preview=False,*,instrument=None):
         import tailor
         self.s,self.cam=studio(False,shot)
         dispensary(self.s)
@@ -215,7 +215,8 @@ class Clinic:
                     for ob in doctor.rig.children_recursive:
                         if ob.name.startswith("Watch"):ob.hide_render=True
                 finally:tailor.STYLE[who]=old
-                self.drivers=[(chart(),t.report),(stethoscope(),t.scope)]
+                scope=stethoscope() if instrument is None else instrument.create()
+                self.drivers=[(chart(),t.report),(scope,t.scope)]
                 self.paper=t.report[:,:3,3]
             else:
                 self.players.add(t,detail=.951)

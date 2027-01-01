@@ -463,12 +463,16 @@ def tuck(a, amount=0.036):
 
     clink = a.take.shot in ("11", "28a")
     forward = clink or a.take.shot in SEATED_REST
+    doctor = (a.take.shot, a.who) == ("15", "Senior")
+    panels = []
 
     junior = a.who == "Junior" and (clink or a.take.shot in SIDE)
     if junior:
         under_yoke(a)
-    if not junior and (
-        a.who != "Senior" or (not forward and a.take.shot not in ("10", "26", "27"))
+    if (
+        not junior
+        and not doctor
+        and (a.who != "Senior" or (not forward and a.take.shot not in ("10", "26", "27")))
     ):
         return
     t = a.take
@@ -494,6 +498,11 @@ def tuck(a, amount=0.036):
         if junior:
             chest = t.rest["Chest"][0]
             base = left_yoke(base, chest) if clink else left_yoke(base, chest, resting=True)
+        elif doctor:
+            from sweep_shirt import lab_yoke
+
+            base = lab_yoke(base, t.rest["Chest"][0])
+            panels.append(ob.name)
         elif forward or (
             t.shot in ("26", "27") and ob.name.removeprefix("Lining | ").startswith("Shirt front.R")
         ):
@@ -505,6 +514,12 @@ def tuck(a, amount=0.036):
         key.data.foreach_set("co", base.ravel())
         key.value = 1.0
         ob.data.update()
+    if doctor:
+        from sweep_shirt import LAB_REVISION
+
+        if len(panels) != 4:
+            raise ValueError("Check both layers of both shirt fronts")
+        a.doctor_yoke = LAB_REVISION
 
 
 def inner_roll(q, height, start, end):

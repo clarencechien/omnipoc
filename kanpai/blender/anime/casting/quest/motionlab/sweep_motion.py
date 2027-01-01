@@ -646,6 +646,14 @@ def animate(t):
     t.shoulders = {side(s): move(t, s) for s in (-1, 1)}
     applause(t)
     release(t)
+    if (t.shot, t.who) == ("15", "Lead"):
+        import sweep_clinic
+
+        sweep_clinic.respond(t)
+    if t.shot == "19":
+        import sweep_wave
+
+        sweep_wave.adjust(t)
     if t.shot == "21":
         import sweep_sleeve, sweep_gesture
 

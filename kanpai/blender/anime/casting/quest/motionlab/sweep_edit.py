@@ -321,6 +321,9 @@ def chapter(folder, out, shot, *, reference=None, crf=None):
         import sweep_collar
 
         collars = sweep_collar.summary(rows)
+        import sweep_stock
+
+        stock = sweep_stock.summary(shot, rows)
         if len({r["sha256"] for r in rows}) != count:
             raise ValueError("Duplicate render")
         lyrics = lyrics_for_edit([shot], subtitle_rows(WORDS))
@@ -388,6 +391,7 @@ def chapter(folder, out, shot, *, reference=None, crf=None):
         dest,
         shot=shot,
         start=BOUNDS[shot][0],
+        **({"keyboard_mm": [r.get("keyboard_mm") for r in rows]} if shot == "04" else {}),
         count=count,
         windows=windows,
         lines=proof,
@@ -398,6 +402,12 @@ def chapter(folder, out, shot, *, reference=None, crf=None):
         tables=tables,
         lap=lap,
         collars=collars,
+        **stock,
+        **(
+            {"wave_ticks": [r["index"] for r in rows if settings(r).get("wave")]}
+            if shot == "19"
+            else {}
+        ),
         barrel_ticks=[r["index"] for r in rows if settings(r).get("clink_barrel")],
         lining_ticks=[r["index"] for r in rows if settings(r).get("elbow_backing")],
         office_ticks=[r["index"] for r in rows if settings(r).get("right_jacket")],

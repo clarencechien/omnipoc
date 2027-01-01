@@ -14,8 +14,8 @@
     "sections": 99968,
     "extra_view_frames": 0,
     "layer_rays": 6397952,
-    "paired": 6161816,
-    "open_directions": 236136,
+    "paired": 6161937,
+    "open_directions": 236015,
     "missing_skin": 0,
     "inward_rays": 0
   },
@@ -66,7 +66,7 @@
       "Lead": {
         "frames": 117,
         "keys": 117,
-        "paired": 58646,
+        "paired": 59025,
         "review": {}
       }
     },
@@ -230,13 +230,13 @@
       "Lead": {
         "frames": 116,
         "keys": 116,
-        "paired": 59220,
+        "paired": 59219,
         "review": {}
       },
       "Senior": {
         "frames": 116,
         "keys": 116,
-        "paired": 51922,
+        "paired": 51920,
         "review": {}
       }
     },
@@ -503,7 +503,7 @@
       "Lead": {
         "frames": 116,
         "keys": 116,
-        "paired": 59392,
+        "paired": 59137,
         "review": {}
       },
       "Junior": {

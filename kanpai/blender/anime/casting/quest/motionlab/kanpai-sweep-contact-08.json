@@ -1,0 +1,48 @@
+{
+  "shot": "08",
+  "actor": "Host",
+  "side": ".L",
+  "ticks": [
+    1,
+    124
+  ],
+  "checked": 124,
+  "parts": [
+    "Folded tenugui"
+  ],
+  "samples": 96,
+  "before_intersections": 124,
+  "intersects": [],
+  "digit_pairs": [],
+  "upper_mm": [
+    [
+      0.4843,
+      0.5867,
+      0.8289
+    ],
+    [
+      1.2797,
+      1.5802,
+      1.8507
+    ],
+    [
+      3.5934,
+      4.0102,
+      5.2167
+    ],
+    [
+      3.6756,
+      3.9759,
+      4.2708
+    ],
+    [
+      3.449,
+      3.7201,
+      3.9821
+    ]
+  ],
+  "largest_nearest_mm": 0.8289,
+  "orders": 14640,
+  "cotton_or_glass": [],
+  "wood_mm": 0.32
+}

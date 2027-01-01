@@ -1,0 +1,241 @@
+{
+  "projection": [
+    1280,
+    720
+  ],
+  "shot": "15",
+  "actor": "Senior",
+  "revision": "coat over poplin v1",
+  "rows": [
+    {
+      "tick": 1,
+      "retracted_without_jaw": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 10,
+        "neck": 6689
+      },
+      "retracted": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 0,
+        "neck": 665
+      },
+      "initial_without_jaw": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 1562,
+        "neck": 6689
+      },
+      "initial": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 1552,
+        "neck": 665
+      }
+    },
+    {
+      "tick": 8,
+      "retracted_without_jaw": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 15,
+        "neck": 6641
+      },
+      "retracted": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 0,
+        "neck": 511
+      },
+      "initial_without_jaw": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 1540,
+        "neck": 6641
+      },
+      "initial": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 1525,
+        "neck": 511
+      }
+    },
+    {
+      "tick": 16,
+      "retracted_without_jaw": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 25,
+        "neck": 6626
+      },
+      "retracted": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 0,
+        "neck": 622
+      },
+      "initial_without_jaw": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 1294,
+        "neck": 6626
+      },
+      "initial": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 1268,
+        "neck": 622
+      }
+    },
+    {
+      "tick": 24,
+      "retracted_without_jaw": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 28,
+        "neck": 6669
+      },
+      "retracted": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 0,
+        "neck": 208
+      },
+      "initial_without_jaw": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 880,
+        "neck": 6669
+      },
+      "initial": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 852,
+        "neck": 208
+      }
+    },
+    {
+      "tick": 74,
+      "retracted_without_jaw": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 17,
+        "neck": 6939
+      },
+      "retracted": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 0,
+        "neck": 850
+      },
+      "initial_without_jaw": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 436,
+        "neck": 6939
+      },
+      "initial": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 419,
+        "neck": 850
+      }
+    },
+    {
+      "tick": 81,
+      "retracted_without_jaw": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 17,
+        "neck": 6806
+      },
+      "retracted": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 0,
+        "neck": 894
+      },
+      "initial_without_jaw": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 400,
+        "neck": 6806
+      },
+      "initial": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 383,
+        "neck": 894
+      }
+    },
+    {
+      "tick": 89,
+      "retracted_without_jaw": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 20,
+        "neck": 6609
+      },
+      "retracted": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 0,
+        "neck": 894
+      },
+      "initial_without_jaw": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 426,
+        "neck": 6609
+      },
+      "initial": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 406,
+        "neck": 894
+      }
+    },
+    {
+      "tick": 97,
+      "retracted_without_jaw": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 21,
+        "neck": 6495
+      },
+      "retracted": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 0,
+        "neck": 1223
+      },
+      "initial_without_jaw": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 466,
+        "neck": 6495
+      },
+      "initial": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 445,
+        "neck": 1223
+      }
+    },
+    {
+      "tick": 104,
+      "retracted_without_jaw": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 23,
+        "neck": 6603
+      },
+      "retracted": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 0,
+        "neck": 1262
+      },
+      "initial_without_jaw": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 484,
+        "neck": 6603
+      },
+      "initial": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 461,
+        "neck": 1262
+      }
+    },
+    {
+      "tick": 116,
+      "retracted_without_jaw": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 20,
+        "neck": 6772
+      },
+      "retracted": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 0,
+        "neck": 1044
+      },
+      "initial_without_jaw": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 464,
+        "neck": 6772
+      },
+      "initial": {
+        "lower_neck": 0,
+        "shirt_at_armhole": 444,
+        "neck": 1044
+      }
+    }
+  ]
+}

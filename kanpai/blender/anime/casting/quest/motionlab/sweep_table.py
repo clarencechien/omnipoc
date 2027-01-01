@@ -337,6 +337,11 @@ def serve(t):
 
 def plan(t):
     """Re-seat the diners before building chairs, lighting or camera marks."""
+    if t.shot == "04" and t.who == "Lead":
+        from sweep_desk import release
+
+        release(t)
+        return
     if t.shot == "10" and t.who == "Host":
         serve(t)
         return
@@ -509,6 +514,20 @@ def classify(name, who, shot):
     return None
 
 
+# Reach behind a bar or desk and the distance of full support, in metres.
+# A pouring arm crosses over the counter, the other hangs down behind
+# the lip. The old 129 mm field lifted the idle cuff off the wrist.
+ARM_SUPPORT = {"arm": (0.129, 0.021), "resting": (0.061, 0.006), "pour": (0.028, 0.004)}
+
+
+def arm_support(shot, who):
+    if shot in ("10", "26") and who == "Senior":
+        return "resting"
+    if shot == "25" and who == "Lead":
+        return "pour"
+    return "arm"
+
+
 def group(facing, zone, lining, bench=PUB_TABLE, *, over_lap=False, pre_lift=False):
     """Same post-thickness constraint for shell, lining, stitch and trim."""
     import bpy
@@ -607,12 +626,12 @@ def group(facing, zone, lining, bench=PUB_TABLE, *, over_lap=False, pre_lift=Fal
     width = sub(1.0, horizontal)
     dy = dz = 0.0
     pad = 0.0027 if lining else 0.0
-    if zone in ("arm", "resting"):
+    if zone in ARM_SUPPORT:
         # Horizontal load from the tabletop into the fabric. Fade to zero
         # clear of the corner. The elbow IK limits pressure before this.
         # A resting elbow behind the actual edge has room to round
         # underneath. A broad stop pushes the back of a sleeve through it.
-        near = ramp(distance, 0.061, 0.006) if zone == "resting" else ramp(distance, 0.129, 0.021)
+        near = ramp(distance, *ARM_SUPPORT[zone])
         over = ramp(z, bottom - 0.228, bottom - 0.033)
         dz = mul(mul(near, over), positive(sub(top + 0.0047 + pad, z), 0.007))
     elif zone == "lap":
@@ -676,8 +695,8 @@ def guard(a):
             continue
         if t.shot == "21" and t.who not in ("Pony", "Bob"):
             continue
-        if zone == "arm" and t.shot in ("10", "26") and t.who == "Senior":
-            zone = "resting"
+        if zone == "arm":
+            zone = arm_support(t.shot, t.who)
         if t.shot == "21" and zone == "lap":
             zone = "chest"
         mod = ob.modifiers.new("Izakaya | table clearance", "NODES")

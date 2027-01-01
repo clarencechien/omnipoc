@@ -77,6 +77,36 @@ class LocalPrints(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             buffer.stage(self.root, dest, extra, ["21"])
 
+    def test_whole_retake_cannot_inherit_old_inserts(self):
+        for sub in buffer.PATHS:
+            folder = self.root / sub
+            folder.mkdir(exist_ok=True, parents=True)
+            buffer.publish(self.pic, folder / self.pic.name, self.info)
+        newer = self.tmp / "revision"
+        newer.mkdir(mode=0o700)
+
+        def put(first, last):
+            name = f"21-{first:03}-{last:03}"
+            buffer.publish(
+                self.pic, newer / (name + ".mp4"), dict(self.info, id=name, lo=first, hi=last)
+            )
+
+        put(1, 98)
+        dest = self.tmp / "final"
+        with self.assertRaises(ValueError):
+            buffer.stage(self.root, dest, retakes=newer, replace=["21"])
+        self.assertFalse(dest.exists())
+        put(99, 225)
+        buffer.stage(self.root, dest, retakes=newer, replace=["21"])
+        self.assertEqual(
+            sorted(p.name for p in dest.rglob("*.mp4")), ["21-001-098.mp4", "21-099-225.mp4"]
+        )
+        put(56, 66)
+        with self.assertRaises(ValueError):
+            buffer.full_take(newer, "21", 225)
+        with self.assertRaises(ValueError):
+            buffer.stage(self.root, self.tmp / "empty", replace=["21"])
+
     def test_unknown_receipt_and_unsafe_channel_rejected(self):
         receipt = self.dest.with_suffix(".json")
         receipt.write_text(json.dumps(dict(self.info, shot="25")))

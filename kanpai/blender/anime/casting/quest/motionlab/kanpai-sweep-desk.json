@@ -1,0 +1,1749 @@
+{
+  "initial": {
+    "shot": "04",
+    "revision": "initial",
+    "ticks": [
+      1,
+      117
+    ],
+    "checked": 117,
+    "parts": {
+      "Terminals": 4,
+      "Night table | reports": 6,
+      "Swivel": 3,
+      "Trouser fronts": 1
+    },
+    "pairs": 936,
+    "hands": {
+      ".R": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      ".L": [
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ]
+    },
+    "solid": [
+      [
+        48,
+        "Arm.R | Lead"
+      ],
+      [
+        49,
+        "Arm.R | Lead"
+      ],
+      [
+        49,
+        "Nail Finger.3.3.R"
+      ],
+      [
+        49,
+        "Nail Finger.4.3.R"
+      ],
+      [
+        49,
+        "Nail Finger.5.3.R"
+      ],
+      [
+        50,
+        "Arm.R | Lead"
+      ],
+      [
+        50,
+        "Nail Finger.2.3.R"
+      ],
+      [
+        50,
+        "Nail Finger.3.3.R"
+      ],
+      [
+        50,
+        "Nail Finger.4.3.R"
+      ],
+      [
+        50,
+        "Nail Finger.5.3.R"
+      ],
+      [
+        51,
+        "Arm.R | Lead"
+      ],
+      [
+        51,
+        "Nail Finger.2.3.R"
+      ],
+      [
+        51,
+        "Nail Finger.3.3.R"
+      ],
+      [
+        51,
+        "Nail Finger.4.3.R"
+      ],
+      [
+        51,
+        "Nail Finger.5.3.R"
+      ],
+      [
+        52,
+        "Arm.R | Lead"
+      ],
+      [
+        52,
+        "Nail Finger.2.3.R"
+      ],
+      [
+        52,
+        "Nail Finger.3.3.R"
+      ],
+      [
+        52,
+        "Nail Finger.4.3.R"
+      ],
+      [
+        52,
+        "Nail Finger.5.3.R"
+      ],
+      [
+        53,
+        "Arm.R | Lead"
+      ],
+      [
+        53,
+        "Nail Finger.2.3.R"
+      ],
+      [
+        53,
+        "Nail Finger.3.3.R"
+      ],
+      [
+        53,
+        "Nail Finger.4.3.R"
+      ],
+      [
+        53,
+        "Nail Finger.5.3.R"
+      ],
+      [
+        54,
+        "Arm.R | Lead"
+      ],
+      [
+        54,
+        "Nail Finger.2.3.R"
+      ],
+      [
+        54,
+        "Nail Finger.3.3.R"
+      ],
+      [
+        55,
+        "Arm.R | Lead"
+      ],
+      [
+        55,
+        "Nail Finger.1.3.R"
+      ],
+      [
+        55,
+        "Nail Finger.2.3.R"
+      ],
+      [
+        56,
+        "Arm.R | Lead"
+      ],
+      [
+        56,
+        "Nail Finger.1.3.R"
+      ],
+      [
+        56,
+        "Nail Finger.2.3.R"
+      ],
+      [
+        57,
+        "Arm.L | Lead"
+      ],
+      [
+        57,
+        "Arm.R | Lead"
+      ],
+      [
+        57,
+        "Nail Finger.1.3.R"
+      ],
+      [
+        58,
+        "Arm.L | Lead"
+      ],
+      [
+        58,
+        "Arm.R | Lead"
+      ],
+      [
+        58,
+        "Nail Finger.1.3.R"
+      ],
+      [
+        58,
+        "Nail Finger.3.3.L"
+      ],
+      [
+        58,
+        "Nail Finger.4.3.L"
+      ],
+      [
+        58,
+        "Nail Finger.5.3.L"
+      ],
+      [
+        59,
+        "Arm.L | Lead"
+      ],
+      [
+        59,
+        "Nail Finger.2.3.L"
+      ],
+      [
+        59,
+        "Nail Finger.3.3.L"
+      ],
+      [
+        59,
+        "Nail Finger.4.3.L"
+      ],
+      [
+        59,
+        "Nail Finger.5.3.L"
+      ],
+      [
+        60,
+        "Arm.L | Lead"
+      ],
+      [
+        60,
+        "Nail Finger.2.3.L"
+      ],
+      [
+        60,
+        "Nail Finger.3.3.L"
+      ],
+      [
+        60,
+        "Nail Finger.4.3.L"
+      ],
+      [
+        60,
+        "Nail Finger.5.3.L"
+      ],
+      [
+        61,
+        "Arm.L | Lead"
+      ],
+      [
+        61,
+        "Nail Finger.2.3.L"
+      ],
+      [
+        61,
+        "Nail Finger.3.3.L"
+      ],
+      [
+        61,
+        "Nail Finger.4.3.L"
+      ],
+      [
+        61,
+        "Nail Finger.5.3.L"
+      ],
+      [
+        62,
+        "Arm.L | Lead"
+      ],
+      [
+        62,
+        "Nail Finger.2.3.L"
+      ],
+      [
+        62,
+        "Nail Finger.3.3.L"
+      ],
+      [
+        63,
+        "Arm.L | Lead"
+      ],
+      [
+        63,
+        "Nail Finger.1.3.L"
+      ],
+      [
+        63,
+        "Nail Finger.2.3.L"
+      ],
+      [
+        64,
+        "Arm.L | Lead"
+      ],
+      [
+        64,
+        "Nail Finger.1.3.L"
+      ],
+      [
+        64,
+        "Nail Finger.2.3.L"
+      ],
+      [
+        65,
+        "Arm.L | Lead"
+      ],
+      [
+        65,
+        "Nail Finger.1.3.L"
+      ],
+      [
+        66,
+        "Arm.L | Lead"
+      ],
+      [
+        66,
+        "Nail Finger.1.3.L"
+      ]
+    ],
+    "other": [
+      [
+        5,
+        ".L",
+        "Terminals"
+      ],
+      [
+        10,
+        ".L",
+        "Terminals"
+      ],
+      [
+        11,
+        ".L",
+        "Terminals"
+      ],
+      [
+        14,
+        ".L",
+        "Terminals"
+      ],
+      [
+        15,
+        ".L",
+        "Terminals"
+      ],
+      [
+        18,
+        ".L",
+        "Terminals"
+      ],
+      [
+        19,
+        ".L",
+        "Terminals"
+      ],
+      [
+        22,
+        ".L",
+        "Terminals"
+      ],
+      [
+        27,
+        ".L",
+        "Terminals"
+      ],
+      [
+        28,
+        ".L",
+        "Terminals"
+      ],
+      [
+        29,
+        ".L",
+        "Terminals"
+      ],
+      [
+        32,
+        ".R",
+        "Terminals"
+      ],
+      [
+        32,
+        ".L",
+        "Terminals"
+      ],
+      [
+        36,
+        ".L",
+        "Terminals"
+      ],
+      [
+        40,
+        ".L",
+        "Terminals"
+      ],
+      [
+        45,
+        ".R",
+        "Terminals"
+      ],
+      [
+        46,
+        ".R",
+        "Terminals"
+      ],
+      [
+        47,
+        ".R",
+        "Terminals"
+      ],
+      [
+        48,
+        ".R",
+        "Terminals"
+      ],
+      [
+        49,
+        ".R",
+        "Terminals"
+      ],
+      [
+        50,
+        ".R",
+        "Terminals"
+      ],
+      [
+        51,
+        ".R",
+        "Terminals"
+      ],
+      [
+        52,
+        ".R",
+        "Terminals"
+      ],
+      [
+        55,
+        ".L",
+        "Terminals"
+      ],
+      [
+        56,
+        ".L",
+        "Terminals"
+      ],
+      [
+        57,
+        ".L",
+        "Terminals"
+      ],
+      [
+        58,
+        ".L",
+        "Terminals"
+      ],
+      [
+        59,
+        ".L",
+        "Terminals"
+      ],
+      [
+        60,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        60,
+        ".L",
+        "Terminals"
+      ],
+      [
+        61,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        61,
+        ".L",
+        "Terminals"
+      ],
+      [
+        62,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        63,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        64,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        65,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        66,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        67,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        68,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        68,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        69,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        69,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        70,
+        ".R",
+        "Swivel"
+      ],
+      [
+        70,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        70,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        71,
+        ".R",
+        "Swivel"
+      ],
+      [
+        71,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        71,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        72,
+        ".R",
+        "Swivel"
+      ],
+      [
+        72,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        72,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        73,
+        ".R",
+        "Swivel"
+      ],
+      [
+        73,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        73,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        74,
+        ".R",
+        "Swivel"
+      ],
+      [
+        74,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        74,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        75,
+        ".R",
+        "Swivel"
+      ],
+      [
+        75,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        75,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        76,
+        ".R",
+        "Swivel"
+      ],
+      [
+        76,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        76,
+        ".L",
+        "Swivel"
+      ],
+      [
+        76,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        77,
+        ".R",
+        "Swivel"
+      ],
+      [
+        77,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        77,
+        ".L",
+        "Swivel"
+      ],
+      [
+        77,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        78,
+        ".R",
+        "Swivel"
+      ],
+      [
+        78,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        78,
+        ".L",
+        "Swivel"
+      ],
+      [
+        78,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        79,
+        ".R",
+        "Swivel"
+      ],
+      [
+        79,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        79,
+        ".L",
+        "Swivel"
+      ],
+      [
+        79,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        80,
+        ".R",
+        "Swivel"
+      ],
+      [
+        80,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        80,
+        ".L",
+        "Swivel"
+      ],
+      [
+        80,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        81,
+        ".R",
+        "Swivel"
+      ],
+      [
+        81,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        81,
+        ".L",
+        "Swivel"
+      ],
+      [
+        81,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        82,
+        ".R",
+        "Swivel"
+      ],
+      [
+        82,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        82,
+        ".L",
+        "Swivel"
+      ],
+      [
+        82,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        83,
+        ".R",
+        "Swivel"
+      ],
+      [
+        83,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        83,
+        ".L",
+        "Swivel"
+      ],
+      [
+        83,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        84,
+        ".R",
+        "Swivel"
+      ],
+      [
+        84,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        84,
+        ".L",
+        "Swivel"
+      ],
+      [
+        84,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        85,
+        ".R",
+        "Swivel"
+      ],
+      [
+        85,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        85,
+        ".L",
+        "Swivel"
+      ],
+      [
+        85,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        86,
+        ".R",
+        "Swivel"
+      ],
+      [
+        86,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        86,
+        ".L",
+        "Swivel"
+      ],
+      [
+        86,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        87,
+        ".R",
+        "Swivel"
+      ],
+      [
+        87,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        87,
+        ".L",
+        "Swivel"
+      ],
+      [
+        87,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        88,
+        ".R",
+        "Swivel"
+      ],
+      [
+        88,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        88,
+        ".L",
+        "Swivel"
+      ],
+      [
+        88,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        89,
+        ".R",
+        "Swivel"
+      ],
+      [
+        89,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        89,
+        ".L",
+        "Swivel"
+      ],
+      [
+        89,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        90,
+        ".R",
+        "Swivel"
+      ],
+      [
+        90,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        90,
+        ".L",
+        "Swivel"
+      ],
+      [
+        90,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        91,
+        ".R",
+        "Swivel"
+      ],
+      [
+        91,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        91,
+        ".L",
+        "Swivel"
+      ],
+      [
+        91,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        92,
+        ".R",
+        "Swivel"
+      ],
+      [
+        92,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        92,
+        ".L",
+        "Swivel"
+      ],
+      [
+        92,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        93,
+        ".R",
+        "Swivel"
+      ],
+      [
+        93,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        93,
+        ".L",
+        "Swivel"
+      ],
+      [
+        93,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        94,
+        ".R",
+        "Swivel"
+      ],
+      [
+        94,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        94,
+        ".L",
+        "Swivel"
+      ],
+      [
+        94,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        95,
+        ".R",
+        "Swivel"
+      ],
+      [
+        95,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        95,
+        ".L",
+        "Swivel"
+      ],
+      [
+        95,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        96,
+        ".R",
+        "Swivel"
+      ],
+      [
+        96,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        96,
+        ".L",
+        "Swivel"
+      ],
+      [
+        96,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        97,
+        ".R",
+        "Swivel"
+      ],
+      [
+        97,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        97,
+        ".L",
+        "Swivel"
+      ],
+      [
+        97,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        98,
+        ".R",
+        "Swivel"
+      ],
+      [
+        98,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        98,
+        ".L",
+        "Swivel"
+      ],
+      [
+        98,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        99,
+        ".R",
+        "Swivel"
+      ],
+      [
+        99,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        99,
+        ".L",
+        "Swivel"
+      ],
+      [
+        99,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        100,
+        ".R",
+        "Swivel"
+      ],
+      [
+        100,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        100,
+        ".L",
+        "Swivel"
+      ],
+      [
+        100,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        101,
+        ".R",
+        "Swivel"
+      ],
+      [
+        101,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        101,
+        ".L",
+        "Swivel"
+      ],
+      [
+        101,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        102,
+        ".R",
+        "Swivel"
+      ],
+      [
+        102,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        102,
+        ".L",
+        "Swivel"
+      ],
+      [
+        102,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        103,
+        ".R",
+        "Swivel"
+      ],
+      [
+        103,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        103,
+        ".L",
+        "Swivel"
+      ],
+      [
+        103,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        104,
+        ".R",
+        "Swivel"
+      ],
+      [
+        104,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        104,
+        ".L",
+        "Swivel"
+      ],
+      [
+        104,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        105,
+        ".R",
+        "Swivel"
+      ],
+      [
+        105,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        105,
+        ".L",
+        "Swivel"
+      ],
+      [
+        105,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        106,
+        ".R",
+        "Swivel"
+      ],
+      [
+        106,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        106,
+        ".L",
+        "Swivel"
+      ],
+      [
+        106,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        107,
+        ".R",
+        "Swivel"
+      ],
+      [
+        107,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        107,
+        ".L",
+        "Swivel"
+      ],
+      [
+        107,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        108,
+        ".R",
+        "Swivel"
+      ],
+      [
+        108,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        108,
+        ".L",
+        "Swivel"
+      ],
+      [
+        108,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        109,
+        ".R",
+        "Swivel"
+      ],
+      [
+        109,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        109,
+        ".L",
+        "Swivel"
+      ],
+      [
+        109,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        110,
+        ".R",
+        "Swivel"
+      ],
+      [
+        110,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        110,
+        ".L",
+        "Swivel"
+      ],
+      [
+        110,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        111,
+        ".R",
+        "Swivel"
+      ],
+      [
+        111,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        111,
+        ".L",
+        "Swivel"
+      ],
+      [
+        111,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        112,
+        ".R",
+        "Swivel"
+      ],
+      [
+        112,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        112,
+        ".L",
+        "Swivel"
+      ],
+      [
+        112,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        113,
+        ".R",
+        "Swivel"
+      ],
+      [
+        113,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        113,
+        ".L",
+        "Swivel"
+      ],
+      [
+        113,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        114,
+        ".R",
+        "Swivel"
+      ],
+      [
+        114,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        114,
+        ".L",
+        "Swivel"
+      ],
+      [
+        114,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        115,
+        ".R",
+        "Swivel"
+      ],
+      [
+        115,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        115,
+        ".L",
+        "Swivel"
+      ],
+      [
+        115,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        116,
+        ".R",
+        "Swivel"
+      ],
+      [
+        116,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        116,
+        ".L",
+        "Swivel"
+      ],
+      [
+        116,
+        ".L",
+        "Trouser fronts"
+      ],
+      [
+        117,
+        ".R",
+        "Swivel"
+      ],
+      [
+        117,
+        ".R",
+        "Trouser fronts"
+      ],
+      [
+        117,
+        ".L",
+        "Swivel"
+      ],
+      [
+        117,
+        ".L",
+        "Trouser fronts"
+      ]
+    ],
+    "nearest_mm_at_tick": {
+      ".R": [
+        -72.7208,
+        54
+      ],
+      ".L": [
+        -71.3517,
+        62
+      ]
+    }
+  },
+  "final": {
+    "shot": "04",
+    "revision": "withdraw before lowering v2",
+    "ticks": [
+      1,
+      117
+    ],
+    "checked": 117,
+    "parts": {
+      "Terminals": 4,
+      "Night table | reports": 6,
+      "Swivel": 3,
+      "Trouser fronts": 1
+    },
+    "pairs": 936,
+    "hands": {
+      ".R": [],
+      ".L": []
+    },
+    "solid": [],
+    "other": [],
+    "nearest_mm_at_tick": {
+      ".R": [
+        14.3496,
+        53
+      ],
+      ".L": [
+        16.774,
+        11
+      ]
+    },
+    "keyboard_mm": [
+      [
+        [
+          4,
+          10,
+          0.0511
+        ]
+      ],
+      [
+        [
+          3,
+          1,
+          0.1203
+        ]
+      ],
+      [],
+      [],
+      [
+        [
+          3,
+          9,
+          1.9471
+        ]
+      ],
+      [],
+      [],
+      [],
+      [],
+      [
+        [
+          3,
+          13,
+          1.0115
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          3.726
+        ]
+      ],
+      [],
+      [],
+      [
+        [
+          4,
+          12,
+          1.2955
+        ]
+      ],
+      [
+        [
+          3,
+          12,
+          0.4583
+        ],
+        [
+          4,
+          12,
+          3.28
+        ]
+      ],
+      [],
+      [],
+      [
+        [
+          4,
+          10,
+          2.2181
+        ],
+        [
+          4,
+          11,
+          3.0105
+        ]
+      ],
+      [
+        [
+          4,
+          10,
+          0.1235
+        ],
+        [
+          4,
+          11,
+          0.9049
+        ]
+      ],
+      [],
+      [],
+      [
+        [
+          3,
+          9,
+          1.4965
+        ]
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [
+        [
+          3,
+          13,
+          3.1941
+        ]
+      ],
+      [
+        [
+          3,
+          13,
+          1.3682
+        ]
+      ],
+      [],
+      [],
+      [
+        [
+          3,
+          5,
+          0.3387
+        ],
+        [
+          4,
+          11,
+          1.6765
+        ],
+        [
+          4,
+          12,
+          0.7521
+        ]
+      ],
+      [],
+      [],
+      [],
+      [
+        [
+          4,
+          10,
+          1.3898
+        ]
+      ],
+      [],
+      [],
+      [],
+      [
+        [
+          3,
+          9,
+          1.0814
+        ]
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ]
+  }
+}

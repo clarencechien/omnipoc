@@ -106,6 +106,29 @@ def birthday_mats():
     return p.bake("Birthday setting")
 
 
+def watch_view(cam, shot, u, *, cue=False):
+    """Shared view for the performance and the finger silhouette check."""
+    cam.data.clip_start = 0.043
+    push = 0.0 if shot == "12" else u
+    eye, aim, lens = 1.332, 1.19, 61.2
+    if cue and shot == "28b" and u * 115 > 52.5:
+        # Back from the dial insert. Keep the whole index and the
+        # pointing hand above the two lines of lyrics through the hold.
+        t = np.clip((u * 115 - 73.0) / 38.0, 0.0, 1.0)
+        ease = t * t * (3.0 - 2.0 * t)
+        eye = 1.20 + 0.066 * ease
+        aim = 1.075 + 0.052 * ease
+        lens = 50.5 + 4.8 * ease
+    point_camera(
+        cam,
+        (-0.117 + 0.16 * push, -1.716, eye),
+        (-0.021, 0.661, aim),
+        lens + 3.16 * push,
+        4.183,
+        (0.0, 0.697, 1.264),
+    )
+
+
 class Party:
     def __init__(self, shot, work, preview=False):
         self.shot = shot
@@ -288,16 +311,7 @@ class Party:
                 basis = np.stack((np.cross(y, axis), y, axis), -1)
                 cam.rotation_quaternion = Matrix(basis.tolist()).to_quaternion()
             else:
-                cam.data.clip_start = 0.043
-                push = 0.0 if shot == "12" else u
-                point_camera(
-                    cam,
-                    (-0.117 + 0.16 * push, -1.716, 1.332),
-                    (-0.021, 0.661, 1.19),
-                    61.2 + 3.16 * push,
-                    4.183,
-                    (0.0, 0.697, 1.264),
-                )
+                watch_view(cam, shot, u, cue=hasattr(self.lead, "dial_cue"))
         if shot in ("13", "28c"):
             if shot == "13" and i <= 140:
                 v = (i - 1) / 139.0

@@ -207,7 +207,38 @@ def restore(receipt, dest):
     return len(data)
 
 
-def stage(folder, dest, extra=None, shots=None):
+def full_take(folder, shot, length):
+    """Reject missing or overlapping pieces before replacing an entire cut."""
+    paths = sorted(folder.glob(f"{shot}-???-???.json"))
+    last = 0
+    for path in paths:
+        row = json.loads(path.read_bytes())
+        lo, hi = row["lo"], row["hi"]
+        if (
+            row["shot"] != shot
+            or row["id"] != f"{shot}-{lo:03}-{hi:03}"
+            or row["id"] != path.stem
+            or not last + 1 == lo <= hi <= length
+        ):
+            raise ValueError((shot, "Check the complete replacement"))
+        last = hi
+    if last != length:
+        raise ValueError((shot, "Incomplete replacement"))
+    return paths
+
+
+def stage(folder, dest, extra=None, shots=None, *, retakes=None, replace=()):
+    if bool(retakes) != bool(replace):
+        raise ValueError("Name the replacement takes and their source together")
+    revised = {}
+    if replace:
+        from cut_motion import LENGTH
+
+        revised = {
+            key: full_take(retakes, key, LENGTH[key])
+            for key in replace
+            if not shots or key in shots
+        }
     if dest.exists():
         raise FileExistsError(dest)
     dest.mkdir(parents=True, mode=0o700)
@@ -217,6 +248,10 @@ def stage(folder, dest, extra=None, shots=None):
         if extra and not sub:
             # A separate renderer may keep only new, unedited native takes.
             sources += sorted(p for p in extra.glob(PATTERN) if not (folder / p.name).exists())
+        if revised:
+            sources = [p for p in sources if p.stem.split("-")[0] not in revised]
+            if not sub:
+                sources.extend(p for batch in revised.values() for p in batch)
         for src in sources:
             if shots and src.stem.split("-")[0] not in shots:
                 continue
@@ -236,9 +271,11 @@ if __name__ == "__main__":
     copy.add_argument("dest", type=Path)
     copy.add_argument("--extra", type=Path)
     copy.add_argument("--shots", nargs="+")
+    copy.add_argument("--retakes", type=Path)
+    copy.add_argument("--replace", nargs="+", default=[])
     a = ap.parse_args()
     if a.mode == "stage":
-        stage(a.folder, a.dest, a.extra, a.shots)
+        stage(a.folder, a.dest, a.extra, a.shots, retakes=a.retakes, replace=a.replace)
     else:
         try:
             hold(a.folders, a.mib * 1024**2)

@@ -14,12 +14,47 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sweep_wrist import measure_sectors, periodic, trim, take_in
 
 CAST = {
+    "04": ("Lead",),
+    "15": ("Lead", "Senior"),
     "21": ("Lead", "Junior", "Senior"),
+    "25": ("Lead",),
     "26": ("Lead", "Junior", "Senior"),
     "27": ("Lead", "Junior", "Senior"),
     "29a": ("Lead", "Junior"),
 }
 TRIAL = {
+    "04": (1, 5, 9, 13, 16, 19, 23, 26, 30, 35, 41, 48, 54, 58, 61, 68, 73, 82, 93, 106, 117),
+    "15": (
+        1,
+        6,
+        12,
+        18,
+        24,
+        26,
+        31,
+        35,
+        38,
+        43,
+        46,
+        49,
+        52,
+        54,
+        56,
+        58,
+        60,
+        63,
+        64,
+        66,
+        68,
+        70,
+        73,
+        80,
+        88,
+        93,
+        100,
+        112,
+        116,
+    ),
     "21": (
         1,
         8,
@@ -53,6 +88,61 @@ TRIAL = {
         212,
         225,
     ),
+    "25": (
+        1,
+        4,
+        7,
+        10,
+        13,
+        16,
+        19,
+        22,
+        26,
+        29,
+        31,
+        35,
+        42,
+        51,
+        62,
+        70,
+        78,
+        83,
+        88,
+        91,
+        95,
+        99,
+        103,
+        106,
+        109,
+        112,
+        116,
+    ),
+    "26": (
+        1,
+        15,
+        27,
+        41,
+        57,
+        68,
+        99,
+        113,
+        129,
+        145,
+        162,
+        172,
+        183,
+        186,
+        189,
+        192,
+        195,
+        198,
+        201,
+        207,
+        213,
+        219,
+        225,
+        233,
+    ),
     "27": (
         1,
         11,
@@ -83,32 +173,6 @@ TRIAL = {
         281,
         290,
     ),
-    "26": (
-        1,
-        15,
-        27,
-        41,
-        57,
-        68,
-        99,
-        113,
-        129,
-        145,
-        162,
-        172,
-        183,
-        186,
-        189,
-        192,
-        195,
-        198,
-        201,
-        207,
-        213,
-        219,
-        225,
-        233,
-    ),
     "29a": (
         1,
         8,
@@ -138,6 +202,15 @@ TRIAL = {
 }
 TAGS = (".R", ".L")
 REVISION = "two working cuffs v1"
+
+
+def wears_watch(shot):
+    """Senior also plays the doctor, who wears a lab coat without a watch."""
+    return shot != "15"
+
+
+def has_watch(shot):
+    return wears_watch(shot) and "Senior" in CAST.get(shot, ())
 
 
 def pattern_path(shot):
@@ -171,13 +244,25 @@ def calibrate(shot, raw, dressed):
     return dict(shot=shot, revision=REVISION, poses=list(TRIAL[shot]), people=result)
 
 
-def draft(record):
+def bare_wrist(shot, who, tag):
+    # The standard left sleeve is drafted to clear Senior's watch case.
+    # The doctor has the same wrist, but the extra fabric now hangs loose.
+    return who == "Senior" and not wears_watch(shot) and tag == ".L"
+
+
+def shirt_cut(sectors, bare):
+    return trim(sectors, limit=14.8 if bare else 9.3)
+
+
+def draft(record, *, bare=False):
     allowance = np.asarray([record["coat_to_shirt_mm"], record["coat_to_arm_mm"]], float)
     if allowance.shape != (2, 17) or not np.isfinite(allowance).all() or allowance.min() < 0:
         raise ValueError("Invalid jacket seam")
     # Leave room for the folded edge and a second layer inside the sleeve.
     room = np.minimum(allowance[0] - 3.4, allowance[1] - 7.4)
-    return trim(record["shirt_mm"]), periodic(np.clip(0.89 * room, 0, 9.6))
+    return shirt_cut(record["shirt_mm"], bare), periodic(
+        np.clip(0.89 * room, 0, 13.4 if bare else 9.6)
+    )
 
 
 @lru_cache(maxsize=4)
@@ -190,8 +275,12 @@ def patterns(shot):
         or set(record["people"]) != set(CAST[shot])
     ):
         raise ValueError("Wrong fitting clock or cast")
-    pieces = {(who, tag): draft(record["people"][who][tag]) for who in CAST[shot] for tag in TAGS}
-    if "Senior" in CAST[shot]:
+    pieces = {
+        (who, tag): draft(record["people"][who][tag], bare=bare_wrist(shot, who, tag))
+        for who in CAST[shot]
+        for tag in TAGS
+    }
+    if has_watch(shot):
         # The left cuff now sits farther up the thicker forearm.
         shirt, coat = pieces["Senior", ".L"]
         pieces["Senior", ".L"] = shirt * 0.85, coat * 0.64
@@ -274,7 +363,9 @@ def dress(work, shot, who, stage):
     def bandfit(actor, label, q):
         if stage is not None and label.startswith("Barrel cuff"):
             tag = label[-2:]
-            allowance = trim(measure_sectors([r["d"] for r in stage[tag]]))
+            allowance = shirt_cut(
+                measure_sectors([r["d"] for r in stage[tag]]), bare_wrist(shot, who, tag)
+            )
             q[:] = take_in(q, actor.axes, allowance)
 
     with patch.object(sweep_barrel, "tailor_panel", bandfit), patch.object(
@@ -328,13 +419,13 @@ def inspect(work, shot, ticks=None, scans=None):
         if rehearsal:
             if contact := rehearsal.save(scans):
                 table[who] = contact
-            if who == "Senior" and shot in ("26", "27"):
+            if who == "Senior" and shot in ("15", "26", "27"):
                 shirt = rehearsal.front
         pair = results[who] = {}
         for tag in TAGS:
             item = dict(shot=shot, who=who, readings=samples[tag])
             summary = pair[tag] = summarize(item, ticks)
-            if who == "Senior" and tag == ".L":
+            if who == "Senior" and tag == ".L" and has_watch(shot):
                 from sweep_watchseat import receipt
 
                 summary["watch"] = receipt(samples[tag], ticks)
@@ -373,10 +464,12 @@ def check(report, shot):
                 raise ValueError((shot, who, tag, "Incomplete gesture"))
             for name in ("shirt_mm", "edge_mm", "jacket_to_shirt_mm", "jacket_to_arm_mm"):
                 verify_range(fitted[name])
-            if who == "Senior" and tag == ".L":
+            if who == "Senior" and tag == ".L" and has_watch(shot):
                 from sweep_watchseat import check as watch_check
 
                 watch_check(fitted.get("watch", {}), LENGTH[shot])
+            elif "watch" in fitted:
+                raise ValueError("Unexpected watch in the fitting")
             contact = fitted["upper_contact_ticks"]
             nearest = fitted["closest_upper_contact_mm"]
             if (
@@ -386,8 +479,10 @@ def check(report, shot):
                 or (contact and not (np.isfinite(nearest) and nearest > 150))
             ):
                 raise ValueError("Check wrist contacts")
-    if shot in ("26", "27"):
-        shirt = report["shirt"]
+    if shot in ("15", "26", "27"):
+        shirt = report.get("shirt")
+        if not shirt:
+            raise ValueError("Inspect both shirt fronts under the outer layer")
         if (
             shirt["frames"] != LENGTH[shot]
             or set(shirt["sides"]) != set(TAGS)
@@ -417,11 +512,13 @@ def require(takes, reports, rig):
             or take["count"] != LENGTH[shot]
         ):
             raise ValueError((shot, "The full gesture must wear the fitted sleeves"))
-        if "Senior" in CAST[shot]:
+        if has_watch(shot):
             import sweep_watchseat
 
             if {r.get("watch_seat") for r in take["settings"]} != {sweep_watchseat.REVISION}:
                 raise ValueError((shot, "Check Senior's watch in every print"))
+        elif any("watch_seat" in r for r in take["settings"]):
+            raise ValueError((shot, "Unexpected watch in the print"))
         if shot in ("26", "27") and any(
             r.get("tucked_for_clap") is not True for r in take["settings"]
         ):
@@ -499,7 +596,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--scans",
         type=Path,
-        help="Also retain the section scans. Required for shots 26 and 27.",
+        help="Also retain the section scans. Required for shots 15, 26 and 27.",
     )
     opts = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :])
     if opts.shot == "27":
@@ -509,7 +606,7 @@ if __name__ == "__main__":
     if opts.redraft:
         data = redraft(opts.work, opts.shot)
     else:
-        if opts.shot in ("26", "27") and not opts.scans:
+        if opts.shot in ("15", "26", "27") and not opts.scans:
             parser.error("Use --scans to check the place setting or shirt")
         data = inspect(opts.work, opts.shot, scans=opts.scans)
         check(data, opts.shot)

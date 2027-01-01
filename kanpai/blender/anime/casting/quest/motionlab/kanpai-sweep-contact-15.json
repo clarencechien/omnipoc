@@ -1,0 +1,54 @@
+{
+  "shot": "15",
+  "actor": "Senior",
+  "side": ".L",
+  "ticks": [
+    1,
+    116
+  ],
+  "checked": 116,
+  "parts": [
+    "Panel | clinical report | Line",
+    "Panel | clinical report | Measured",
+    "Panel | clinical report | Report ink",
+    "Panel | clinical report | Report paper",
+    "Panel | clinical report | Review"
+  ],
+  "samples": 96,
+  "before_intersections": null,
+  "intersects": [],
+  "digit_pairs": [],
+  "upper_mm": [
+    [
+      0.3755,
+      0.3758,
+      0.3761
+    ],
+    [
+      0.3672,
+      0.3674,
+      0.3676
+    ],
+    [
+      9.4359,
+      9.4362,
+      9.4364
+    ],
+    [
+      14.2513,
+      14.2516,
+      14.2517
+    ],
+    [
+      16.6773,
+      16.6775,
+      16.6777
+    ]
+  ],
+  "largest_nearest_mm": 0.3676,
+  "other_hands": {
+    "Senior.R": [],
+    "Lead.L": [],
+    "Lead.R": []
+  }
+}

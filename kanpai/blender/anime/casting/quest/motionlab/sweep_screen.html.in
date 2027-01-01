@@ -72,6 +72,15 @@ aside strong{font-size:16px}
 .tool[aria-pressed=true]{border-color:#a58144;background:var(--on);color:var(--warm)}
 .transport .row{gap:7px}
 .guide{margin-top:16px;min-height:90px}
+#limbs{margin-top:14px;border-block:1px solid var(--edge);padding:10px 0}
+#limbs>summary{color:var(--warm);cursor:pointer;font-weight:600;font-size:14px}
+#limbs>summary span{font:13px system-ui,sans-serif;color:var(--dim);margin-left:10px}
+#limbs select{padding:4px 8px;margin:10px 0 0}
+#limbList{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;align-items:center;margin:10px 0 4px}
+#limbList>strong{font-size:14px;padding-right:6px}
+#limbList .tool{padding:5px;font-variant-numeric:tabular-nums;white-space:normal;line-height:1.4}
+#limbList .unit{margin-left:.55em;color:var(--dim);white-space:nowrap;font-size:12px}
+@media(max-width:555px){#limbList .unit{display:block;margin:1px 0 0}#limbList>strong{font-size:13px;padding:0}}
 #take{display:flex;flex-wrap:wrap;gap:8px}
 #take button{border:1px solid var(--edge);border-radius:20px;min-height:36px;padding:6px 14px;font-size:14px}
 #take button[aria-pressed=true]{color:var(--warm);border-color:#8f6d37;background:var(--on)}
@@ -105,6 +114,15 @@ kbd{font:12px monospace;border:1px solid #424b58;border-radius:4px;padding:2px 5
 #pairPlay{min-width:68px}
 #pairMain{color:var(--warm);margin-left:auto}
 @media(max-width:550px){#player{padding:11px 10px 14px}#pairHeading{font-size:16px}.duetHead>div{gap:6px}#player .tool{font-size:13px;padding-inline:8px}#player .videoControls{gap:5px}.duetHead #angles{width:100%}#pairMain{margin-left:0}}
+#watchList{margin-top:12px;border-top:1px solid var(--edge);padding:11px 0 2px}
+#watchList summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--warm)}
+#watchCount{color:var(--dim);margin-inline-start:.7em;font-size:13px;font-weight:400}
+#moments{width:100%;margin-top:11px;text-overflow:ellipsis;overflow:hidden}
+#marksJump{display:flex;align-items:stretch;gap:6px;margin-top:9px}
+#marksJump button{flex:1;padding-inline:6px;font-size:13px;font-variant-numeric:tabular-nums}
+#marksJump button:disabled{opacity:.38}
+#marksJump [data-shift="0"]{flex:1.35}
+#watchCaption{margin:.6em 0 .25em;line-height:1.6}
 </style>
 </head>
 <body>
@@ -152,6 +170,20 @@ kbd{font:12px monospace;border:1px solid #424b58;border-radius:4px;padding:2px 5
 <div class="guide">
 <div id="take" role="group" aria-label="檢查位置"></div>
 <p id="note"></p><p class="tip" id="hint"></p>
+<details id="watchList" hidden>
+<summary>定位動作細節<span id="watchCount"></span></summary>
+<select id="moments" aria-label="依分鏡格號選擇動作" class="tool"></select>
+<div id="marksJump" role="group" aria-label="定位前後兩格">
+<button class="tool" data-shift="-2">前 2 格</button><button class="tool" data-shift="0">定位</button><button class="tool" data-shift="2">後 2 格</button>
+</div>
+<p class="tip" id="watchCaption" aria-live="polite"></p>
+</details>
+<details id="limbs" hidden>
+<summary>逐人看抬臂與轉腕<span id="ncast"></span></summary>
+<select id="action" class="tool" aria-label="選擇動作"><option value="0">上臂抬得最高</option><option value="1">前臂轉得最快</option><option value="2">手腕轉得最快</option></select>
+<div id="limbList"></div>
+<p class="tip" id="limbTip"></p>
+</details>
 <div class="duet" id="angleBar" hidden><button class="tool" id="pairButton">載入對照影片</button>
 <span id="pairInfo"></span><input id="pairFile" type="file" accept="video/mp4,.mp4" hidden></div>
 </div>
@@ -241,11 +273,88 @@ function reveal(){
   const item=row.getBoundingClientRect(),area=list.getBoundingClientRect();
   if(item.top<area.top || item.bottom>area.bottom)list.scrollTop+=item.top-area.top-(area.height-item.height)/2;
 }
+const stops=()=>by("marksJump").querySelectorAll("button");
+function lightStop(){
+  if(mode!=="movie" || !by("watchList").open)return;
+  for(const b of stops())press(b,!b.disabled && frame===Number(b.dataset.frame));
+}
+function positionStop(){
+  const s=scene(), select=by("moments");
+  if(!s.marks.length)return;
+  const e=s.marks[select.selectedIndex], origin=s.start+e.tick-1;
+  for(const b of stops()){
+    const shift=Number(b.dataset.shift), n=e.tick+shift;
+    b.dataset.frame=origin+shift;
+    b.disabled=n<1 || n>s.n;
+    b.title=b.disabled?"超出這一鏡":"本鏡第 "+n+" 格 · "+stamp(origin+shift);
+    if(shift===0)b.textContent="第 "+n+" 格";
+  }
+  by("watchCaption").textContent=e.sole?e.sole+" 左右依角色本人，鞋子可能在畫面外。":
+    "按前後兩格，看動作怎麼接起來。時間依交付影片計算。";
+  lightStop();
+}
+function fillStops(){
+  const s=scene(), select=by("moments");
+  select.replaceChildren();
+  const soles=s.marks.filter(p=>p.sole).length;
+  by("watchCount").textContent=s.marks.length+" 處"+(soles?" · 含 "+soles+" 個落腳與離地時刻":"");
+  const summary=by("watchList").querySelector("summary");
+  summary.firstChild.textContent=soles?"看動作與腳步":"定位動作細節";
+  for(const e of s.marks){
+    const option=elem("option","第 "+e.tick+" 格　"+e.name);
+    option.value=select.options.length;
+    select.append(option);
+  }
+  const atPoint=s.marks.findIndex(e=>e.tick===selected().tick);
+  if(atPoint>=0)select.selectedIndex=atPoint;
+  positionStop();
+}
+function goStop(b){
+  if(mode!=="movie" || !scene().marks.length || b.disabled)return;
+  video.pause();
+  seek(Number(b.dataset.frame));
+}
+by("watchList").ontoggle=lightStop;
+by("moments").onchange=()=>{positionStop();goStop(stops()[1]);};
+for(const b of stops())b.onclick=()=>goStop(b);
+function markLimb(){
+  if(mode!=="movie"||!by("limbs").open)return;
+  for(const b of by("limbList").querySelectorAll("button")){
+    press(b,Number(b.dataset.tick)===frame-scene().start+1);
+  }
+}
+function limbs(){
+  const s=scene(), action=Number(by("action").value);
+  const list=by("limbList");
+  list.replaceChildren();
+  by("ncast").textContent=s.arms.length+" 人";
+  by("limbTip").textContent=(action?"數字是相鄰兩個骨架姿勢相對胸廓的轉角。":"上臂跟著胸廓自然垂下時是 0°。")+
+    " 左右以角色本人為準。點一下停在最接近的正片格，插鏡或前景可能擋住手臂。";
+  for(const pose of s.arms){
+    list.append(elem("strong",pose.label));
+    for(const key of [".R",".L"]){
+      const [n,degrees,source]=pose[key][action];
+      const side=key===".R"?"右":"左";
+      const b=elem("button",side+" · 第 "+n+" 格","tool");
+      const angle=degrees.toFixed(1)+"°";
+      b.append(elem("span",angle,"unit"));
+      b.title=stamp(s.start+n-1)+"　骨架第 "+source+" 格";
+      b.setAttribute("aria-label",pose.label+" "+side+"手 第 "+n+" 格 "+angle);
+      b.dataset.tick=n;
+      b.onclick=()=>{video.pause();seek(s.start+n-1);};
+      list.append(b);
+    }
+  }
+  markLimb();
+}
+by("action").onchange=limbs;
+by("limbs").ontoggle=markLimb;
 function clock(f){
   frame=f;
   by("stamp").textContent=stamp(f);
   by("position").textContent="第 "+(f-scene().start+1)+" / "+scene().n+" 格";
   by("progress").value=f;
+  markLimb();lightStop();
 }
 function zoomToPoint(){
   const p=selected();
@@ -266,6 +375,8 @@ function showMode(){
   by("photos").hidden=moving;
   by("detail").hidden=moving||!s.new;
   by("angleBar").hidden=!book.angles||!s.new;
+  by("limbs").hidden=!moving||!s.arms.length;
+  by("watchList").hidden=!moving||!s.marks.length;
   by("previous").parentNode.hidden=mode==="now";
   by("earlier").style.clipPath=mode==="old"?"none":"";
   for(const name of ["split","drag","leftLabel","rightLabel"])by(name).hidden=mode!=="wipe";
@@ -282,6 +393,7 @@ function showMode(){
 }
 function marks(){
   const s=scene();
+  limbs();fillStops();
   by("number").textContent=s.k;
   by("title").textContent=s.name;
   by("back").disabled=at===0;
@@ -293,7 +405,7 @@ function marks(){
     press(button,j===point);button.title="第 "+p.tick+" 格";
     button.onclick=()=>{
       if(mode==="movie")video.pause();
-      point=j;
+      point=j;fillStops();
       Array.from(by("take").children).forEach((b,index)=>press(b,j===index));
       by("note").textContent=p.hint;
       if(mode==="movie")seek(still());else showMode();
@@ -544,7 +656,7 @@ if(book.angles){
       e.preventDefault();
       advance(e.key==="ArrowLeft"?-1:1);
     }
-    if(e.key===" "&&!e.target.matches("button")){e.preventDefault();toggle();}
+    if(e.key===" "&&!e.target.matches("button,summary")){e.preventDefault();toggle();}
   };
 }
 document.addEventListener("keydown",e=>{
@@ -557,7 +669,7 @@ document.addEventListener("keydown",e=>{
   }
   if(e.key.toLowerCase()==="d")change(mode==="wipe"?"now":"wipe");
   if(e.key.toLowerCase()==="z"&&!by("detail").hidden)by("detail").click();
-  if(e.key===" "&&mode==="movie"&&!e.target.matches("button")){e.preventDefault();play();}
+  if(e.key===" "&&mode==="movie"&&!e.target.matches("button,summary")){e.preventDefault();play();}
 });
 showGroup();
 select(at);

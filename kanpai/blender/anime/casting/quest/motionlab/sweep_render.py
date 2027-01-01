@@ -108,8 +108,40 @@ def resumed(info, args):
                 raise ValueError("Use --first-fitting to resume the initial jump")
             continue
         from sweep_roll import require_pull
+        import sweep_prop_grip
 
         require_pull(args.shot, [cfg])
+        sweep_prop_grip.require_settings(args.shot, cfg)
+        import sweep_stationery
+
+        sweep_stationery.require_settings(args.shot, [cfg])
+        if args.shot in ("07", "17"):
+            import sweep_stock
+
+            sweep_stock.require_frame(args.shot, row)
+        import sweep_pocket
+
+        sweep_pocket.require_settings(args.shot, [cfg])
+        if args.shot == "28b":
+            import sweep_dial
+
+            sweep_dial.confirm(cfg.get("dial_cue"))
+        if args.shot == "19":
+            import sweep_wave
+
+            if cfg.get("wave") != sweep_wave.REVISION:
+                raise ValueError("Use a new print directory for the two waves")
+        if args.shot == "04":
+            import sweep_desk
+
+            sweep_desk.profile(cfg)
+        if args.shot == "15":
+            import sweep_clinic, sweep_shirt
+
+            if cfg.get("doctor_yoke") != sweep_shirt.LAB_REVISION:
+                raise ValueError("Missing both sides of the lab coat")
+            if cfg.get("reaction") != sweep_clinic.settings():
+                raise ValueError("Cannot resume the earlier clinic gesture")
         if (
             args.shot in sweep_lining.CUTS
             and (args.shot != "11" or row.get("index", 74) >= 74)
@@ -247,7 +279,28 @@ def build(work, shot):
     import shoot
 
     sweep_stage.install(shot, work)
-    return shoot.make(shot, work, False)
+    if shot == "15":
+        import sweep_clinic
+
+        return sweep_clinic.build(work)
+    stage = shoot.make(shot, work, False)
+    if shot == "17":
+        import sweep_stationery
+
+        sweep_stationery.install(stage)
+    if shot == "04":
+        import sweep_keys
+
+        sweep_keys.install(stage)
+    if shot == "05":
+        import sweep_prop_grip
+
+        sweep_prop_grip.fit_lever(stage)
+    if shot == "08":
+        import sweep_towel
+
+        sweep_towel.install(stage)
+    return stage
 
 
 def temporary_passes(scene, tmp):
@@ -365,6 +418,10 @@ def run(args):
 
         sweep_lining.confirm(cast_of(stage), shot)
         config["elbow_backing"] = sweep_lining.REVISION
+        if shot == "19":
+            import sweep_wave
+
+            config["wave"] = sweep_wave.confirm(cast_of(stage))
     import sweep_pair_cuffs as pairs
 
     if shot in pairs.CAST and not args.first_fitting:
@@ -387,7 +444,7 @@ def run(args):
             config["free_hand"] = sweep_gesture.check(
                 {who: a.take.finger_release for who, a in cast_of(stage).items()}
             )
-        if "Senior" in pairs.CAST[shot]:
+        if pairs.has_watch(shot):
             import sweep_watchseat
 
             config["watch_seat"] = sweep_watchseat.confirm(cast_of(stage)["Senior"])
@@ -399,12 +456,50 @@ def run(args):
             import sweep_waiting
 
             config["waiting"] = sweep_waiting.confirm(cast_of(stage))
+    import sweep_prop_grip
+
+    for k, name in sweep_prop_grip.POSES:
+        if k == shot:
+            from sweep_probe import cast_of
+
+            if not hasattr(cast_of(stage)[name].take, "prop_fitting"):
+                raise ValueError("Object grip was not calibrated")
+            config["prop_grip"] = sweep_prop_grip.REVISION[shot]
+    if shot == "04":
+        import sweep_desk
+        from sweep_probe import cast_of
+
+        if getattr(cast_of(stage)["Lead"].take, "desk_release", None) != sweep_desk.REVISION:
+            raise ValueError("Missing desk clearance motion")
+        config["desk_release"] = sweep_desk.REVISION
+        config["keycaps"] = stage.key_revision
+        sweep_desk.profile(config)
+    if shot == "05":
+        config["tap"] = stage.valve_revision
+    if shot in ("04", "15"):
+        import sweep_pocket
+        from sweep_probe import cast_of
+
+        config["pockets"] = sweep_pocket.verify(shot, cast_of(stage))
+    if shot == "15":
+        import sweep_shirt
+
+        config["doctor_yoke"] = cast_of(stage)["Senior"].doctor_yoke
+        if config["doctor_yoke"] != sweep_shirt.LAB_REVISION:
+            raise ValueError("Check the lab coat")
+        config["reaction"] = stage.reaction
+    if shot == "08":
+        config["towel"] = stage.towel_revision
     if shot in ("11", "12", "13", "24", "28a", "28b"):
         from sweep_probe import cast_of
         import sweep_barrel
 
         sweep_barrel.confirm(cast_of(stage), shot)
         config["clink_barrel"] = sweep_barrel.version(shot)
+    if shot == "28b":
+        import sweep_dial
+
+        config["dial_cue"] = sweep_dial.confirm(cast_of(stage)["Lead"].take.dial_cue)
     if shot in ("17", "12", "28b"):
         from sweep_roll import PULL_MM
         from sweep_foldcheck import require_keys
@@ -424,6 +519,18 @@ def run(args):
         if getattr(cast_of(stage)["Lead"], "working_jacket", None) != jacket_version:
             raise ValueError((shot, "Unfitted jacket at the working wrist"))
         config["right_jacket"] = jacket_version
+        import sweep_stationery
+
+        import sweep_stock
+
+        lead = cast_of(stage)["Lead"]
+        config["stationery"] = sweep_stationery.config(lead.take)
+        if (
+            shot == "17"
+            and getattr(lead, "badge_collar", None) != config["stationery"]["collar_tuck_mm"]
+        ):
+            raise ValueError("Missing shirt correction in the badge reaction")
+    sweep_prop_grip.require_settings(shot, config)
     print("SWEEP setup", config, flush=True)
     print(
         "SWEEP ready",
@@ -442,12 +549,25 @@ def run(args):
                 for i in range(lo, hi + 1):
                     start = time.monotonic()
                     stage.goto(i, (i - 1) / (LENGTH[shot] - 1))
+                    if shot == "17" and stage.badge_tick != i:
+                        raise ValueError("Check badge timing")
+                    if shot == "15" and (
+                        stage.reaction_tick != i or stage.scope.tick != i or stage.seam.tick != i
+                    ):
+                        raise ValueError("Missing clinic reaction")
+                    if shot == "04" and stage.keyboard_tick != i:
+                        raise ValueError("Missing key travel")
+                    if shot == "08" and stage.pressed_tick != i:
+                        raise ValueError("Check folded towel against this pose")
                     held = reverse.show(i) if reverse is not None else None
                     bpy.context.view_layer.update()
                     checks = frame_contacts(stations, i)
                     visibility = lens_contacts(rays, s, i)
                     hems = hem_contacts(feet, i)
                     neckline = sweep_collar.read(collars, s, shot, i)
+                    if shot in ("07", "17"):
+                        stock = sweep_stock.inspect(stage, shot, i)
+                        sweep_stock.require_frame(shot, {"index": i, "stock": stock})
                     blocked = reverse.foreground(s) if held else None
                     pose = time.monotonic() - start
                     dest = tmp / f"{i:04d}.png"
@@ -472,11 +592,15 @@ def run(args):
                         bytes=dest.stat().st_size,
                         sha256=spool.digest(dest),
                     )
+                    if shot == "04":
+                        row["keyboard_mm"] = stage.depressed
                     if shot == "27" and i in pad_ticks:
                         row["applause_pad"] = True
                     if held:
                         row["reverse"] = held
                         row["blocked"] = blocked
+                    if shot in ("07", "17"):
+                        row["stock"] = stock
                     if neckline:
                         row["collar"] = neckline
                     rows.append(row)

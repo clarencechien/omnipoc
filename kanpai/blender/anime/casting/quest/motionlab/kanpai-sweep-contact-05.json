@@ -1,0 +1,48 @@
+{
+  "shot": "05",
+  "actor": "Host",
+  "side": ".R",
+  "ticks": [
+    1,
+    116
+  ],
+  "checked": 116,
+  "parts": [
+    "Valve | Beer tap | chrome",
+    "Valve | Brass ferrule",
+    "Valve | Handle | ebony",
+    "Valve | Porcelain finial"
+  ],
+  "samples": 96,
+  "before_intersections": 116,
+  "intersects": [],
+  "digit_pairs": [],
+  "upper_mm": [
+    [
+      3.0865,
+      3.1057,
+      3.1193
+    ],
+    [
+      0.3465,
+      0.604,
+      1.993
+    ],
+    [
+      1.0447,
+      1.5388,
+      3.3765
+    ],
+    [
+      0.383,
+      0.6586,
+      2.2144
+    ],
+    [
+      0.3056,
+      0.402,
+      0.9289
+    ]
+  ],
+  "largest_nearest_mm": 0.9289
+}

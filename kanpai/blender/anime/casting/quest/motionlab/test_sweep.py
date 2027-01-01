@@ -316,7 +316,7 @@ class Frames(unittest.TestCase):
         import sweep_proof as proof
         from unittest.mock import patch
 
-        for shot in ("11", "28a"):
+        for shot in ("11", "19", "28a"):
             rows = proof.FRAMES[shot]
             self.assertTrue(any(item[0] < 62 for item in rows))
             self.assertTrue(any(item[0] > 84 for item in rows))
@@ -766,12 +766,39 @@ class Release(unittest.TestCase):
 
                 take["office_ticks"] = list(range(1, n + 1))
                 take["settings"][0]["right_jacket"] = sweep_office.REVISION
+                import sweep_stationery
+
+                take["settings"][0]["stationery"] = sweep_stationery.profile(k)
+                take["stock"] = coverage.read(coverage.HERE / "kanpai-sweep-stock.json")[k]
+            if k == "19":
+                import sweep_wave
+
+                take["wave_ticks"] = list(range(1, n + 1))
+                take["settings"][0]["wave"] = sweep_wave.REVISION
             import sweep_pair_cuffs
-            import sweep_waiting
+            import sweep_waiting, sweep_prop_grip
+
+            take["settings"][0].update(sweep_prop_grip.settings(k))
+            if k == "15":
+                import sweep_clinic
+
+                take["settings"][0]["reaction"] = sweep_clinic.settings()
+            if k in ("04", "15"):
+                import sweep_pocket
+
+                take["settings"][0]["pockets"] = sweep_pocket.REVISION
+            if k == "04":
+                import sweep_desk, sweep_keys
+
+                take["settings"][0].update(
+                    desk_release=sweep_desk.REVISION, keycaps=sweep_keys.REVISION
+                )
+                sample = coverage.read(coverage.HERE / "kanpai-sweep-desk.json")
+                take["keyboard_mm"] = sample["final"]["keyboard_mm"]
 
             if k in sweep_pair_cuffs.CAST:
                 take["settings"][0]["paired_cuffs"] = sweep_pair_cuffs.REVISION
-                if "Senior" in sweep_pair_cuffs.CAST[k]:
+                if sweep_pair_cuffs.has_watch(k):
                     import sweep_watchseat
 
                     take["settings"][0]["watch_seat"] = sweep_watchseat.REVISION
@@ -804,6 +831,9 @@ class Release(unittest.TestCase):
                     range(1, n + 1) if k in sweep_barrel.POSES else sweep_barrel.needed(k)
                 )
                 take["settings"][0]["clink_barrel"] = sweep_barrel.version(k)
+            if k == "28b":
+                log = coverage.read(Path(__file__).with_name("kanpai-sweep-rig.json"))
+                take["settings"][0]["dial_cue"] = log[k]["actors"]["Lead"]["dial_cue"]
             if k in ("11", "28a"):
                 frontal = 73 if k == "11" else n
                 take["collars"] = {
@@ -812,6 +842,11 @@ class Release(unittest.TestCase):
                 }
             import sweep_collar
 
+            if k == "15":
+                import sweep_shirt
+
+                take["settings"][0]["doctor_yoke"] = sweep_shirt.LAB_REVISION
+                take["collars"] = dict(Senior=dict(checked=67, visible=67, review=[]))
             if k in sweep_collar.SIDE:
                 take["collars"] = dict(
                     Junior=dict(checked=n - (26 if k == "28b" else 0), visible=1, review=[])

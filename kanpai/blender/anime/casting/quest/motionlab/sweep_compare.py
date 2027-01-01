@@ -26,10 +26,10 @@ BEFORE = [
     ("02", 102, 146, 622, 374, 137, "掀暖簾", "看右肩帶起上臂，手肘在門口彎曲"),
     ("03", 19, 71, 367, 397, 119, "入座前招手", "看短髮女生抬手，後輩在她身後回應"),
     ("04", 9, 49, 618, 370, 138, "辦公桌前", "看主角從書桌轉身時的肩背和領口"),
-    ("05", 6, 46, 405, 279, 110, "拉下酒栓", "看店長握住拉桿時的手肘和袖口"),
+    ("05", 1, 20, 422, 259, 128, "拉下酒栓", "看手指扣住木柄，前臂怎麼跟著拉桿轉動"),
     ("06", 13, 60, 626, 350, 135, "抱著文件走", "重心左右交替，手臂跟著文件一起晃動"),
     ("07", 31, 75, 662, 362, 134, "交出任務卡", "看手臂往前伸時的袖山和肘彎"),
-    ("08", 35, 83, 389, 357, 132, "櫃檯前", "看店長袖口與手掌離桌的高度"),
+    ("08", 1, 49, 405, 422, 90, "擦吧檯", "先看手指壓住毛巾，再看第 36 格滑過折角的杯底"),
     ("09", 14, 60, 566, 335, 125, "舉起團扇", "看袖根和腋下的輪廓"),
     ("10", 62, 111, 1018, 423, 102, "靠近桌邊", "看前輩的外套下襬和桌面的交界"),
     ("10", 164, 208, 1033, 391, 91, "拍手", "留意前輩從手肘到袖口的輪廓，合掌時手臂要留在外套前方"),
@@ -48,12 +48,13 @@ BEFORE = [
     ("11", 74, 116, 994, 470, 96, "短髮女生收杯", "看畫面右側手肘外緣，注意粉色布面上的深色三角形"),
     ("12", 76, 117, 645, 367, 140, "伸手指向上方", "看右肩和手肘依序抬高"),
     ("13", 58, 105, 492, 402, 95, "喝一口", "看白襯衫和手腕間的三角形空隙"),
-    ("15", 57, 104, 641, 361, 141, "健檢報告", "看兩人轉身和伸手的動作"),
+    ("15", 25, 45, 280, 377, 78, "遞出報告", "看醫師左手拿著報告，淺藍襯衫和白袍的袖口分開移動"),
+    ("15", 57, 104, 641, 361, 141, "聽到結果", "看主角兩手抬到臉旁，轉身時袖口跟著手腕走"),
     ("16", 14, 59, 745, 321, 128, "抓吊環", "看肩膀往上旋轉，袖根跟著伸長"),
     ("17", 41, 75, 610, 388, 103, "捲起袖口", "拇指先碰到左袖，外套、裡布和袖扣一起往手肘移動"),
     ("17", 76, 117, 760, 360, 142, "轉身走向同事", "轉身的重量從支撐腿轉到跨出的腳"),
     ("18", 10, 48, 605, 360, 142, "從窗邊走過", "看後輩走過鏡頭時的重心起伏"),
-    ("19", 29, 73, 563, 360, 144, "會議室招手", "看兩位女生的上臂和淺色上衣的接縫"),
+    ("19", 29, 73, 448, 360, 144, "會議室招手", "看粉色和黃色衣袖的肘彎，還有兩人轉掌時的拇指"),
     ("20", 73, 116, 645, 346, 99, "轉身歡呼", "主角的左右手先後發力，舉過頭再落下"),
     ("20", 83, 120, 319, 400, 83, "左側擊掌", "短髮女生和後輩對掌時，留意袖根和肘部"),
     ("20", 83, 120, 954, 403, 86, "右側擊掌", "馬尾女生和前輩兩手在最高點相遇"),
@@ -72,6 +73,7 @@ AFTER = [
     ("22", 8, 58, 509, 371, 138, "趕車", "看落地、屈膝、蹬地與騰空"),
     ("24", 42, 95, 762, 330, 116, "鏡前整理", "看左手離開頭髮時，棉衫袖口如何跟著手腕轉動"),
     ("25", 20, 63, 783, 243, 96, "倒酒", "沿著手指看到袖口，留意手掌翻轉時的手腕"),
+    ("25", 92, 116, 945, 170, 92, "轉回酒壺", "看手掌下方白襯衫和手腕間的暗縫怎麼變化"),
     (
         "26",
         1,
@@ -100,7 +102,7 @@ AFTER = [
     ("28a", 8, 43, 258, 443, 86, "後輩碰杯", "看左肩的縫線、淺色西裝上緣和領口"),
     ("28a", 8, 43, 1026, 446, 88, "前輩碰杯", "看舉杯時的右袖和領帶，注意肩膀接到頸部的位置"),
     ("28a", 49, 94, 644, 352, 139, "舉杯", "保留酒杯的接觸點，身體從腰部前傾"),
-    ("28b", 54, 100, 636, 428, 116, "抬腕", "看主角放下手錶時，袖口和手背怎麼帶動手肘"),
+    ("28b", 54, 100, 636, 428, 116, "指向手錶", "看右手食指如何避開左掌，再沿弧線放下"),
     ("28c", 50, 93, 657, 424, 115, "回頭看前輩", "看轉身時肩頭和衣領的連接"),
     ("29a", 89, 138, 384, 353, 124, "結帳", "留意店長抬手遞出帳單時露出的前臂"),
     ("29a", 97, 147, 899, 355, 117, "站著拍手", "看後輩與兩位女生站立時的肩線、手臂和肘部"),
@@ -113,7 +115,7 @@ def clock(frame):
     return f"{seconds//60:02d}:{seconds%60:02d}.{ix*4:02d}"
 
 
-def labels(path, k, stamp, title, hint, earlier="前一版", *, ticks=None):
+def labels(path, k, stamp, title, hint, earlier="前一版", *, ticks=None, caption_y=639):
     # Libass resolves the TC typeface within the CJK font collection.
     styles = [
         ("Title", 36, "FAFCFF", -1, 7),
@@ -150,7 +152,7 @@ def labels(path, k, stamp, title, hint, earlier="前一版", *, ticks=None):
         ("Right", 1248, 23, f"第 {k} 鏡     {stamp}"),
         ("Before", 32, 66, earlier),
         ("After", 648, 66, "修正版"),
-        ("Info", 32, 639, hint),
+        ("Info", 32, caption_y, hint),
     ]:
         if face == "Right" and ticks is not None:
             # Frame-aligned ASS events at 25 fps, with an exclusive end. The
@@ -171,6 +173,24 @@ def crop(x, y, size):
         raise ValueError("Frame too small")
     l, t = (max(0, min(m - d, int(v - 0.5 * d))) for m, d, v in [(1280, w, x), (720, h, y)])
     return [w, h, l, t]
+
+
+def reframe(shot, first, last):
+    """One angle contains two different close-ups. Cut on the reverse."""
+    if (shot, first, last) == ("19", 29, 73):
+        return {"reverse": {"tick": 54, "crop": crop(796, 360, 144)}}
+    return {}
+
+
+def crop_filter(dims, first, second):
+    width, height, left, top = dims
+    if not second:
+        return ":".join(map(str, dims))
+    w, h, x, y = second["crop"]
+    if (w, h, y) != (width, height, top) or second["tick"] <= first:
+        raise ValueError("Match the comparison frame at the office cut")
+    index = second["tick"] - first
+    return f"{width}:{height}:'if(lt(n,{index}),{left},{x})':{top}"
 
 
 def card(wd, reference, new, row, offset, dest, *, still=False, fitting=False, crf=17):
@@ -196,7 +216,8 @@ def card(wd, reference, new, row, offset, dest, *, still=False, fitting=False, c
         ticks=None if still else range(start, last + 1),
     )
     dims = crop(x, y, size)
-    c = ":".join(map(str, dims))
+    framing = reframe(k, start, last)
+    c = crop_filter(dims, start, framing.get("reverse"))
     filters = []
     for j in (0, 1):
         filters.append(
@@ -265,7 +286,9 @@ def card(wd, reference, new, row, offset, dest, *, still=False, fitting=False, c
     run(cmd + [str(dest)], cwd=wd)
     if not still:
         video_check(dest, n)
-    return dict(shot=k, who=title, first=start, last=last, source=source, count=n, crop=dims)
+    return dict(
+        shot=k, who=title, first=start, last=last, source=source, count=n, crop=dims, **framing
+    )
 
 
 def clean_jump(prints, wd, source):

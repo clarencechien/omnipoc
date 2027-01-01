@@ -13,6 +13,10 @@ def pose_between(obj,p,q):
     obj.scale.z=v.length
 
 
+def closing(index,jaw):
+    return (2*index-1)*(.00179+.007*jaw)
+
+
 class Lantern:
     def __init__(self,s):
         self.s=s
@@ -114,7 +118,7 @@ class Lantern:
             elbow.location=mid
             pin.matrix_world=Matrix(rigid(r,end).tolist())
             for index,pad0 in enumerate(pads):
-                pad0.location.y=(2*index-1)*(.00179+.007*(jaw if sign<0 else .588))
+                pad0.location.y=closing(index,jaw if sign<0 else .588)
 
 
 def laptop(at,yaw):
@@ -157,7 +161,25 @@ def handoff(t):
     touch=point(card,pivot)
     idle=pos+vec(-.214,-.097,-.128+.041*np.sin(17*u))
     pin=rigid(card[:,:3,:3],cross(idle,touch,near))
+    if hasattr(t,'transfer'):card,pin=t.transfer(card,pin)
     return pos,card,pin
+
+
+def task_grip(t,u):
+    return 1.-ease(u,.384,.475)+getattr(t,"claw_allowance",0.)/.007
+
+
+def request_card():
+    p=Parts()
+    note=mat('Request | ochre','ffc849',.628)
+    ink=mat('Request | ink','42251e',.553)
+    memo=blank('Request')
+    pad(p,note,(.057,0.,0.),(.153,.089,.0012),.004,.00045,xr(pi/2))
+    p.box(ink,(.068,-.0009,-.008),(.087,.0005,.003))
+    p.box(ink,(.048,-.0009,-.019),(.047,.0005,.003))
+    label('本日の依頼',ink,(.063,-.0012,.012),.037,parent=memo,serif=True)
+    p.bake('Task',memo)
+    return memo
 
 
 class Transfer:
@@ -189,15 +211,7 @@ class Transfer:
             shelf.box(d.paper,(x,.852,.67+.5*h),(.064,.007,.117))
             shelf.box(d.brass,(x,.851,.651),(.045,.004,.021))
         shelf.bake('Accounting',edge=.0023)
-        p=Parts()
-        note=mat('Request | ochre','ffc849',.628)
-        ink=mat('Request | ink','42251e',.553)
-        self.memo=blank('Request')
-        pad(p,note,(.057,0.,0.),(.153,.089,.0012),.004,.00045,xr(pi/2))
-        p.box(ink,(.068,-.0009,-.008),(.087,.0005,.003))
-        p.box(ink,(.048,-.0009,-.019),(.047,.0005,.003))
-        label('本日の依頼',ink,(.063,-.0012,.012),.037,parent=self.memo,serif=True)
-        p.bake('Task',self.memo)
+        self.memo=request_card()
         lamp(self.s,'Soft key',(.757,-.886,1.95),(-.246,-.039,1.245),48,.769,(1.,.766,.511))
         lamp(self.s,'Lift',(-1.31,-.687,1.671),(-.287,-.077,1.104),18,.779,(1.,.549,.172))
         lamp(self.s,'Fluorescent',(-.713,.617,1.687),(-.413,-.078,1.312),43,(.247,.678),(.454,.683,1.))
@@ -209,7 +223,7 @@ class Transfer:
         self.memo.matrix_world=Matrix(self.card[k].tolist())
         self.lamp.place(self.pos[k],-.59+.33*ease(u,.516,.777),
                         .08+.08*sin(u*16.813),-.073*cos(u*17.4)-.21*self.salute[k],
-                        self.shut[k],self.t.t[k],self.grip[k],1.-ease(u,.384,.475),self.salute[k])
+                        self.shut[k],self.t.t[k],self.grip[k],task_grip(self.t,u),self.salute[k])
         if i<40 or i>=67:
             point_camera(self.cam,lerp([-.169,-2.061,1.37],[.097,-1.988,1.43],u),
                          [.079,-.092,1.136+.058*u],40.67+u*1.64,4.38,lerp(self.face[k],self.pos[k],ease(u,.289,.804)))

@@ -15,6 +15,21 @@ from sweep_edit import interleave, patch_frames
 from score import LENGTH
 
 FRAMES = {
+    "15": [
+        (1, 269, 417, 64, "醫師的右肩", "淺藍襯衫從白袍領口露出，順著肩線往下看袖窿"),
+        (24, 467, 383, 95, "把報告往前送", "左手拿紙張，往上看白袍袖山會不會被襯衫頂開"),
+        (55, 561, 392, 108, "食指還在指", "看主角右手從握指到張開的過渡，留意拇指到中指之間的空隙"),
+        (64, 562, 401, 110, "聽懂了", "保留腕骨位置，讓前臂轉出掌心，再比較指尖和眼鏡的輪廓"),
+        (74, 500, 471, 89, "再解釋一次", "醫師空著的右手接著說明，四指彎曲的時間稍微錯開"),
+        (
+            116,
+            345,
+            345,
+            66,
+            "笑著收尾",
+            "看下巴和領口之間的藍點。機位移到側面後，再看聽診器怎麼落在肩上",
+        ),
+    ],
     "03": [
         (7, 778, 329, 75, "前輩轉身", "看紫色外套的左右袖窿，抬手時前襟留在桌沿後方"),
         (41, 278, 239, 94, "店長和後輩回應", "從兩隻抬高的手往回看，寬袖和西裝袖的彎曲位置不同"),
@@ -71,8 +86,18 @@ FRAMES = {
         (117, 445, 543, 64, "喝完放下杯子", "手腕角度改變時，白色袖口與深色外套要跟著手一起轉"),
     ],
     "19": [
-        (42, 422, 425, 111, "短髮女生招手", "看粉色上衣從肩頭到肘彎，靠袖口的布摺怎麼跟著手腕轉"),
+        (
+            29,
+            519,
+            430,
+            51,
+            "短髮女生抬手",
+            "沿著食指往手腕看，拇指從手掌側邊伸出來，袖口還留有空間",
+        ),
+        (42, 422, 425, 111, "短髮女生招手", "看粉色上衣從肩頭到肘彎，布摺如何跟著袖口轉"),
+        (46, 530, 371, 73, "手掌轉向燈籠", "手掌轉到最側面，注意拇指、前臂的厚度和肘彎的摺痕"),
         (55, 679, 399, 103, "馬尾女生回應", "手掌舉高時，留意黃色針織袖的外輪廓和腋下"),
+        (68, 941, 373, 70, "五指張開", "看掌邊的拇指，以及手腕到針織袖口的弧線"),
         (
             115,
             664,
@@ -85,6 +110,26 @@ FRAMES = {
     "24": [
         (49, 693, 296, 48, "棉衫抬手", "手碰到頭髮時，留意白色袖管和內圈之間的空隙"),
         (93, 932, 508, 47, "左手轉向鏡子", "同一角度比較手腕內側和棉衫下緣的距離"),
+    ],
+    "28b": [
+        (
+            54,
+            655,
+            508,
+            92,
+            "從錶面切回三人",
+            "主角右手從左掌下方抬起。看手腕、袖口和食指的相對位置",
+        ),
+        (
+            66,
+            667,
+            464,
+            63,
+            "兩手的輪廓",
+            "左圖兩手相隔數公分，從鏡頭看卻疊在一起。右圖把手勢移到歌詞上方",
+        ),
+        (69, 659, 474, 92, "示意時間", "從食指根部順著指尖看，留意錶面位置和右肘的高度"),
+        (84, 651, 579, 93, "手掌分開", "留意食指收回來的路線和袖口的方向"),
     ],
     "28a": [
         (
@@ -181,6 +226,22 @@ FRAMES = {
             84,
             "主角空著的手",
             "主角把掌心轉開，食指比小指早伸直。比較袖口和後輩的手勢",
+        ),
+        (
+            172,
+            244,
+            492,
+            65,
+            "短髮女生第二次抬手",
+            "舊版肘部擋住肩頭，新版機位較高。從粉色袖根看到手肘的弧線",
+        ),
+        (
+            172,
+            1006,
+            510,
+            65,
+            "馬尾女生第二次抬手",
+            "從肩膀看到手肘和袖口。這兩格來自前版和新版全景，機位也有調整",
         ),
     ],
     "26": [
@@ -281,12 +342,126 @@ def jpeg_scale(value, six=False):
     return value
 
 
+PAPER = {
+    "07": [
+        (
+            51,
+            588,
+            444,
+            83,
+            "任務卡交給燈籠",
+            "看中指末節。左圖指尖被紙截斷，右圖食指和中指在卡片前側",
+        ),
+        (56, 805, 165, 51, "夾穩才放手", "注意右上角的金屬接頭，兩個深色夾尖從紙邊兩側靠攏"),
+        (63, 537, 437, 105, "鬆開手指", "看整張紙離開手掌的方向，再沿著無名指看回手腕"),
+    ],
+    "17": [
+        (
+            24,
+            754,
+            437,
+            92,
+            "同一隻手換拿識別證",
+            "卡片更厚。看中指和無名指的輪廓，留意食指和證件上的金屬夾",
+        ),
+        (
+            39,
+            638,
+            367,
+            142,
+            "準備捲袖",
+            "左圖原來的識別證在畫面內縮扁，右圖保留卡片大小，鏡頭轉到表情",
+        ),
+        (56, 592, 386, 90, "手指接著抓左袖", "看伸過來的拇指和左腕接觸，抓住以後袖子才跟著動"),
+    ],
+}
+
+
+def cards(prints, dest, clean_base, scale):
+    """Check the physical handoff and its continuity into the sleeve roll."""
+    from sweep_stationery import require_settings
+
+    if not clean_base:
+        raise ValueError("Compare both props to the clean performance")
+    reference = clean_reference(clean_base, list(PAPER))
+    with tempfile.TemporaryDirectory() as tmp:
+        wd = Path(tmp)
+        entries = []
+        clips = {}
+        for shot, views in PAPER.items():
+            folder = wd / shot
+            folder.mkdir()
+            source, parts, rows = interleave(prints, shot, folder)
+            clip = patch_frames(prints, shot, folder, source, rows, parts)
+            require_settings(shot, [r["config"] for r in rows])
+            clips[shot] = parts
+            for tick, x, y, size, title, hint in views:
+                row = (shot, tick, tick, x, y, size, f"{title}　·　第 {tick} 格", hint)
+                item = card(
+                    folder,
+                    reference,
+                    clip,
+                    row,
+                    BOUNDS[shot][0],
+                    wd / f"{len(entries)}.png",
+                    still=True,
+                )
+                item["source_pair"] = "previous clean picture and print"
+                entries.append(item)
+        tiled(wd, dest, scale, False, len(entries))
+        return dict(
+            shot="cards",
+            sha256=digest(dest),
+            earlier=digest(reference),
+            clips=clips,
+            stills=entries,
+            jpeg_q=scale,
+        )
+
+
+def tiled(wd, dest, scale, six, count):
+    image = wd / dest.name
+    run(
+        [
+            "-i",
+            "%d.png",
+            "-filter_threads",
+            "1",
+            "-vf",
+            (
+                "tile=2x3:padding=3:color=0x45434A"
+                if six
+                else f"tile=1x{count}:padding=3:color=0x45434A"
+            ),
+            "-frames:v",
+            "1",
+            "-threads",
+            "1",
+            "-q:v",
+            str(scale),
+            "-pix_fmt",
+            "yuvj444p",
+            str(image),
+        ],
+        cwd=wd,
+    )
+    with image.open("rb") as src, dest.open("xb") as output:
+        shutil.copyfileobj(src, output)
+
+
 def make(prints, dest, shot, *, clean_base=None, six=False, jpeg_q=None):
     scale = jpeg_scale(jpeg_q, six)
     if digest(BASE) != SOURCE or dest.exists():
         raise ValueError("Check reference and write to a fresh file")
+    if shot == "cards":
+        if six:
+            raise ValueError("Use --six with 21")
+        return cards(prints, dest, clean_base, scale)
     reference = BASE if clean_base is None else clean_reference(clean_base, [shot])
-    if shot in {"11", "12", "13", "19", "22", "27", "28a", "29a"} and clean_base is None:
+    if (
+        shot in {"11", "12", "13", "15", "19", "22", "27", "28a", "28b", "29a"}
+        and clean_base is None
+    ):
         raise ValueError("Use --clean-base to keep the lyrics clear of the comparison")
     with tempfile.TemporaryDirectory() as tmp:
         wd = Path(tmp)
@@ -298,11 +473,13 @@ def make(prints, dest, shot, *, clean_base=None, six=False, jpeg_q=None):
         for index, (frame, x, y, size, title, hint) in enumerate(views):
             row = (shot, frame, frame, x, y, size, f"{title}　·　第 {frame} 格", hint)
             fitting = not six and (
-                shot in ("17", "21", "24", "26")
+                shot in ("17", "24", "26", "28b")
+                or (shot == "21" and frame in (56, 124))
                 or (shot == "11" and frame in (30, 31, 96))
                 or (shot == "12" and title in ("後輩的左肩", "舉高後的右袖口"))
                 or (shot == "28a" and frame == 17)
                 or (shot == "10" and frame in (41, 68, 186))
+                or (shot == "19" and frame in (29, 46, 68))
                 or (shot == "20" and frame in (90, 98, 106))
                 or (shot == "27" and frame == 41)
             )
@@ -332,33 +509,7 @@ def make(prints, dest, shot, *, clean_base=None, six=False, jpeg_q=None):
                 )
             )
             entries.append(item)
-        image = wd / dest.name
-        run(
-            [
-                "-i",
-                "%d.png",
-                "-filter_threads",
-                "1",
-                "-vf",
-                (
-                    "tile=2x3:padding=3:color=0x45434A"
-                    if six
-                    else f"tile=1x{len(entries)}:padding=3:color=0x45434A"
-                ),
-                "-frames:v",
-                "1",
-                "-threads",
-                "1",
-                "-q:v",
-                str(scale),
-                "-pix_fmt",
-                "yuvj444p",
-                str(image),
-            ],
-            cwd=wd,
-        )
-        with image.open("rb") as src, dest.open("xb") as output:
-            shutil.copyfileobj(src, output)
+        tiled(wd, dest, scale, six, len(entries))
         return dict(
             shot=shot,
             sha256=digest(dest),
@@ -373,7 +524,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("prints", type=Path)
     ap.add_argument("destination", type=Path)
-    ap.add_argument("shot", choices=FRAMES)
+    ap.add_argument("shot", choices=[*FRAMES, "cards"])
     ap.add_argument("--clean-base", type=Path, help="Verified Performance picture before lyrics")
     ap.add_argument(
         "--six", action="store_true", help="Shot 21, six crops at frame 56 with --clean-base"

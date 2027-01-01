@@ -1,0 +1,140 @@
+{
+  "shot": "15",
+  "revision": "two working cuffs v1",
+  "people": {
+    "Lead": {
+      ".R": {
+        "ticks": [
+          1,
+          116
+        ],
+        "checked": 116,
+        "shirt_mm": [
+          4.399,
+          6.244,
+          12.266
+        ],
+        "edge_mm": [
+          4.938,
+          6.437,
+          12.266
+        ],
+        "jacket_to_shirt_mm": [
+          0.887,
+          5.216,
+          11.007
+        ],
+        "jacket_to_arm_mm": [
+          5.26,
+          11.632,
+          20.976
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      },
+      ".L": {
+        "ticks": [
+          1,
+          116
+        ],
+        "checked": 116,
+        "shirt_mm": [
+          4.398,
+          6.099,
+          9.992
+        ],
+        "edge_mm": [
+          4.398,
+          6.608,
+          9.992
+        ],
+        "jacket_to_shirt_mm": [
+          1.532,
+          5.226,
+          10.39
+        ],
+        "jacket_to_arm_mm": [
+          6.02,
+          11.487,
+          19.521
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      }
+    },
+    "Senior": {
+      ".R": {
+        "ticks": [
+          1,
+          116
+        ],
+        "checked": 116,
+        "shirt_mm": [
+          4.215,
+          6.95,
+          14.213
+        ],
+        "edge_mm": [
+          4.215,
+          7.703,
+          14.213
+        ],
+        "jacket_to_shirt_mm": [
+          3.877,
+          7.575,
+          12.669
+        ],
+        "jacket_to_arm_mm": [
+          9.742,
+          14.152,
+          22.66
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      },
+      ".L": {
+        "ticks": [
+          1,
+          116
+        ],
+        "checked": 116,
+        "shirt_mm": [
+          5.652,
+          7.472,
+          9.641
+        ],
+        "edge_mm": [
+          7.215,
+          8.276,
+          9.641
+        ],
+        "jacket_to_shirt_mm": [
+          3.739,
+          5.546,
+          10.55
+        ],
+        "jacket_to_arm_mm": [
+          11.044,
+          12.961,
+          18.534
+        ],
+        "upper_contact_ticks": [],
+        "closest_upper_contact_mm": null
+      }
+    }
+  },
+  "place_setting": {},
+  "shirt": {
+    "frames": 116,
+    "sides": {
+      ".R": {
+        "tested": 6843,
+        "review": []
+      },
+      ".L": {
+        "tested": 2401,
+        "review": []
+      }
+    }
+  }
+}

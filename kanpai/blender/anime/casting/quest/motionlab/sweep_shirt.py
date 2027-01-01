@@ -100,6 +100,29 @@ def left_yoke(base, chest, *, resting=False):
     return base + ease[:, None] * offsets
 
 
+LAB_REVISION = "coat over poplin v1"
+
+
+def lab_yoke(base, chest):
+    """Gently take in both front armscyes underneath the white coat.
+
+    The right palm turns upward while the other arm carries the paper.
+    Hold the placket, collar and sides of the hem. Move the facing and
+    lining together before the shoulder joints take the new shape.
+    """
+    x, y, z = (base - chest).T
+    fold = (
+        smooth((np.abs(x) - 0.062) / 0.109)
+        * smooth((0.224 - np.abs(y)) / 0.085)
+        * smooth((z - 0.016) / 0.086)
+        * smooth((0.29 - z) / 0.082)
+    )
+    p = base.copy()
+    p[:, 0] -= np.sign(x) * fold * 0.014
+    p[:, 1] -= np.tanh(y / 0.081) * fold * 0.016
+    return p
+
+
 def right_tuck(base, chest, *, clink=False):
     """Take in the shirt around the rear of the right lapel only.
 

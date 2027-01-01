@@ -14,7 +14,7 @@ import subprocess
 import tempfile
 
 from score import BOUNDS, IDS, NAMES, TOTAL, LENGTH, FPS
-from sweep_compare import BEFORE, AFTER, CAST, crop
+from sweep_compare import BEFORE, AFTER, CAST, crop, reframe
 from sweep_coverage import PRIOR, ESTABLISHING
 from sweep_edit import BASE, SOURCE, digest
 
@@ -25,17 +25,23 @@ TEMPLATE = HOME / "sweep_screen.html.in"
 MOMENTS = {
     "02": [126],
     "03": [41],
+    "05": [5],
+    "07": [51],
+    "08": [1],
     "09": [48],
     "10": [82, 183],
     "11": [30, 59, 105, 96],
     "12": [89],
     "13": [86],
+    "15": [30, 64],
     "16": [41],
     "17": [56, 97],
+    "19": [46],
     "20": [95, 99, 105],
     "21": [56] * 6 + [124],
     "26": [24, 24, 67, 207],
     "24": [93],
+    "25": [62, 107],
     "28a": [17, 17, 87],
     "28b": [69],
     "30b": [32],
@@ -53,6 +59,10 @@ WALK = {"02", "06", "17", "18", "20", "21", "22", "23", "30a", "30b"}
 
 
 def chapters():
+    import sweep_peaks, sweep_marks
+
+    rig = sweep_peaks.load()
+    feet = sweep_marks.read()
     changes = {s: [] for s in IDS}
     for k, lo, hi, x, y, size, title, hint in BEFORE + CAST + AFTER:
         if k in KEEP or not 1 <= lo <= hi <= LENGTH[k]:
@@ -95,6 +105,8 @@ def chapters():
                 new=k not in KEEP,
                 walk=k in WALK,
                 points=changes[k],
+                marks=sweep_marks.positions(k, changes[k], feet) if k not in KEEP else [],
+                arms=sweep_peaks.arms(k, rig[k], end - first) if k not in KEEP else [],
             )
         )
     return out
@@ -186,6 +198,7 @@ def comparison_index(path, movie_sha, rows):
             source=scene["start"] + pt["lo"] - 1,
             count=pt["hi"] - pt["lo"] + 1,
             crop=list(crop(pt["x"], pt["y"], pt["size"])),
+            **reframe(scene["k"], pt["lo"], pt["hi"]),
         )
         if card != expected:
             raise ValueError(("Mismatched comparison angle", expected))
@@ -195,9 +208,7 @@ def comparison_index(path, movie_sha, rows):
     return dict(filename=path.name, bytes=info["bytes"], sha=info["sha256"], offsets=offsets)
 
 
-def publish(movie, out, quality=84, *, comparison=None):
-    if out.suffix != ".html" or out.exists() or not 65 <= quality <= 100:
-        raise ValueError("Use a fresh .html and a WebP quality from 65 to 100")
+def edition(movie, comparison):
     rows = chapters()
     meta = json.loads(movie.with_suffix(".json").read_text())
     if (
@@ -215,6 +226,90 @@ def publish(movie, out, quality=84, *, comparison=None):
         if (take["start"], take["count"], take["shot"]) != (BOUNDS[k][0], LENGTH[k], k):
             raise ValueError(("Wrong chapter clock", k))
     angles = comparison_index(comparison, meta["sha256"], rows) if comparison else None
+    return rows, meta["sha256"], angles
+
+
+def sheet_frames(rows, offsets, shots):
+    """Translate each selected pose into a decoded frame of the comparison."""
+    requested = set(shots)
+    available = {r["k"] for r in rows if r["new"]}
+    if not requested or len(requested) != len(shots) or not requested <= available:
+        raise ValueError("Pick distinct chapters with a comparison")
+    actions = [(r["k"], p) for r in rows if r["new"] for p in r["points"]]
+    frames = []
+    for (shot, p), start, stop in zip(actions, offsets[:-1], offsets[1:], strict=True):
+        if stop - start != p["hi"] - p["lo"] + 1 or not p["lo"] <= p["tick"] <= p["hi"]:
+            raise ValueError("Check comparison time ranges")
+        if shot in requested:
+            frames.append(start + p["tick"] - p["lo"])
+    if len(frames) > 12:
+        raise ValueError("Split a long sheet into groups of up to twelve poses")
+    return frames
+
+
+def sheet(movie, out, comparison, shots):
+    """Keep the labels, crops and timecodes of the actual comparison MP4."""
+    from cut_motion import run
+
+    if not comparison or out.suffix != ".jpg" or out.exists():
+        raise ValueError("Provide the comparison and a fresh .jpg")
+    rows, _, angles = edition(movie, comparison)
+    frames = sheet_frames(rows, angles["offsets"], shots)
+    select = "+".join(f"eq(n\\,{n})" for n in frames)
+    with tempfile.TemporaryDirectory(prefix="poses-") as d:
+        directory = Path(d)
+        run(
+            [
+                "-threads",
+                "1",
+                "-i",
+                str(comparison.resolve()),
+                "-map",
+                "0:v:0",
+                "-an",
+                "-filter_threads",
+                "1",
+                "-vf",
+                "select=" + select,
+                "-fps_mode",
+                "passthrough",
+                "-threads",
+                "1",
+                "%03d.png",
+            ],
+            cwd=directory,
+        )
+        if len(list(directory.glob("*.png"))) != len(frames):
+            raise ValueError("Missing comparison frames")
+        run(
+            [
+                "-i",
+                "%03d.png",
+                "-filter_threads",
+                "1",
+                "-vf",
+                f"tile=1x{len(frames)}:padding=3:color=0x45434A",
+                "-frames:v",
+                "1",
+                "-threads",
+                "1",
+                "-pix_fmt",
+                "yuvj444p",
+                "-q:v",
+                "3",
+                "plate.jpg",
+            ],
+            cwd=directory,
+        )
+        with out.open("xb") as dst:
+            dst.write((directory / "plate.jpg").read_bytes())
+    return dict(indices=frames, sha256=digest(out), bytes=out.stat().st_size)
+
+
+def publish(movie, out, quality=84, *, comparison=None):
+    if out.suffix != ".html" or out.exists() or not 65 <= quality <= 100:
+        raise ValueError("Use a fresh .html and a WebP quality from 65 to 100")
+    rows, sha, angles = edition(movie, comparison)
     new = readings(rows, True)
     same = readings(rows, False)
     with tempfile.TemporaryDirectory(prefix="screen-") as d:
@@ -222,9 +317,7 @@ def publish(movie, out, quality=84, *, comparison=None):
         earlier = capture(BASE, new | same, Path(d) / "prior", quality)
     if any(current[i] != earlier[i] for i in same):
         raise ValueError("Unchanged chapter preview is not identical")
-    return write_screen(
-        out, rows, current, {i: earlier[i] for i in new}, movie, meta["sha256"], angles=angles
-    )
+    return write_screen(out, rows, current, {i: earlier[i] for i in new}, movie, sha, angles=angles)
 
 
 def write_screen(out, rows, current, earlier, movie, sha, *, angles=None):
@@ -265,5 +358,11 @@ if __name__ == "__main__":
     cli.add_argument("out", type=Path)
     cli.add_argument("--quality", type=int, default=84)
     cli.add_argument("--comparison", type=Path, help="Silent comparison MP4 and adjacent JSON")
+    cli.add_argument("--sheet", nargs="+", metavar="SHOT", help="Extract labelled poses to a JPEG")
     args = cli.parse_args()
-    print(json.dumps(publish(args.movie, args.out, args.quality, comparison=args.comparison)))
+    result = (
+        sheet(args.movie, args.out, args.comparison, args.sheet)
+        if args.sheet
+        else publish(args.movie, args.out, args.quality, comparison=args.comparison)
+    )
+    print(json.dumps(result))

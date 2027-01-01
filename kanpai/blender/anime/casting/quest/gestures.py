@@ -86,8 +86,8 @@ def delegate(w):
     return t
 
 
-def number_one(t,s,reach,dir_,weight=1.,pole=None,twist=0.,roll=0.,*,relaxed=False):
-    """Curl three fingers sequentially around the thumb, leaving a readable index."""
+def pointing_pose(t,s,weight=1.,*,relaxed=False):
+    """Return the local finger pose independently of wrist placement."""
     u=t.u
     h=Hand(t.who,s,'order',t.F).perform(gesture=True)
     w=np.broadcast_to(weight,(t.F,))
@@ -115,8 +115,15 @@ def number_one(t,s,reach,dir_,weight=1.,pole=None,twist=0.,roll=0.,*,relaxed=Fal
                 bend=base+(a-base)*w
                 ray=unit(vec(-s*np.sin(bend),-np.cos(bend),rest[:,2]*(1.-w)+w*fwd[:,2]))
             path[:,j+1]=path[:,j]+L*ray
+    return h.rotations()
+
+
+def number_one(t,s,reach,dir_,weight=1.,pole=None,twist=0.,roll=0.,*,relaxed=False):
+    """Curl three fingers sequentially around the thumb, leaving a readable index."""
+    w=np.broadcast_to(weight,(t.F,))
+    fingers=pointing_pose(t,s,w,relaxed=relaxed)
     B=frame(-unit(dir_),np.array([.0,.772,.84]))@yr(deg(roll))
-    hands={k:B@r for k,r in h.rotations().items()}
+    hands={k:B@r for k,r in fingers.items()}
     t.solve_arm(s,reach,pole=pole,twirl=twist,palm=hands['Wrist'+side(s)],hand_map=hands,
                 shoulder=yr(-s*.146*w)@zr(-s*.104*w))
     # Transport all phalanges after the arm solution to keep the wrist relaxed.

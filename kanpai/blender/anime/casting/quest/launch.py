@@ -58,6 +58,15 @@ def board(center=(0.,1.821,1.394),wide=False):
     return root
 
 
+def badge_path(t):
+    return t.pass_path(t.badge) if hasattr(t,'pass_path') else t.badge
+
+
+def badge_height(u,rigid=False):
+    if rigid:return float(u<40.5/116.)
+    return 1.-ease(u,.293,.347)
+
+
 def pass_card():
     root=blank('Office badge')
     p=Parts()
@@ -95,14 +104,15 @@ class Badge:
         actor=self.players.add(t,detail=.883)
         turn_cuff(actor,t.roll)
         self.badge=pass_card()
+        self.path=badge_path(t)
         for name in ('Junior','Pony'):
             self.players.add(workday.partner(w,name),detail=.667)
     def goto(self,i,u):
         self.players.pose(i)
         t=self.lead
         cam=self.cam
-        self.badge.matrix_world=Matrix(t.badge[i-1].tolist())
-        amount=1.-ease(u,.293,.347)
+        self.badge.matrix_world=Matrix(self.path[i-1].tolist())
+        amount=badge_height(u,hasattr(t,"stationery"))
         for o in self.badge.children:o.hide_render=amount<.002
         self.badge.scale.z=max(.001,amount)
         face=t.world_at('Skull',1)[i-1]

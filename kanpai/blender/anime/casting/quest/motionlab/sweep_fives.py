@@ -111,11 +111,12 @@ def as_hands(take, *, both=None):
 def pinch(work, output):
     """Rehearse the card, roll and second card in the same mesh test.
 
-    Replay the first fitting by omitting only the new pull and pad solve.
-    The two hands have the same skin and subdivision in both passes.
+    Replay the first fitting before the pull, index and stock adjustments.
+    Measure shoulder drift from a separate copy after the stock adjustment.
+    The two hands use the same skin and subdivision in both passes.
     """
     from sweep_audit import takes, hand_paths, motion_error
-    import sweep_roll
+    import sweep_roll, sweep_stationery
     from joints import angle
 
     def prepare_lead(shot):
@@ -154,8 +155,11 @@ def pinch(work, output):
             with patch.object(sweep_roll, "hold", lambda t: None), patch.object(
                 sweep_roll, "index_pad", lambda t: None
             ):
+                with patch.object(sweep_stationery, "fit", lambda t: None):
+                    control = prepare_lead(shot)
                 before = prepare_lead(shot)
-            row["initial"] = check(before)
+            row["initial"] = check(control)
+            row["stationery"] = before.stationery
         after = prepare_lead(shot)
         if shot != "24":
             row["world_prop_drift_mm"] = motion_error(hand_paths(before), hand_paths(after))

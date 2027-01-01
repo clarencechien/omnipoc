@@ -1,0 +1,845 @@
+{
+  "frames": 233,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "fps": 25,
+  "takes": [
+    "11",
+    "28a"
+  ],
+  "picture_spans": [
+    {
+      "shot": "11",
+      "review": [
+        0,
+        116
+      ],
+      "song": [
+        1422,
+        1538
+      ]
+    },
+    {
+      "shot": "28a",
+      "review": [
+        116,
+        233
+      ],
+      "song": [
+        3922,
+        4039
+      ]
+    }
+  ],
+  "audio": "source excerpts with fades at the ends of noncontiguous runs",
+  "languages": [
+    "ja",
+    "zh-Hant"
+  ],
+  "retakes": {
+    "11": {
+      "shot": "11",
+      "start": 1422,
+      "count": 116,
+      "windows": [
+        [
+          2,
+          58
+        ],
+        [
+          64,
+          114
+        ]
+      ],
+      "lines": {
+        "cue_frames": 6,
+        "gap_frames": 4,
+        "checked": [
+          "first",
+          "middle",
+          "last",
+          "adjacent pauses"
+        ],
+        "worst_mean_absolute_luma_error_in_pauses": 7.444,
+        "worst_mean_luma_error_over_contrast": {
+          "JP": 0.02617,
+          "TC": 0.03585
+        },
+        "all_frames": 116,
+        "captioned_frames": 106,
+        "max_error_by_line": [
+          0.02751,
+          0.03681
+        ],
+        "center_x": 640,
+        "clear_left": 60
+      },
+      "seconds": 4638.7,
+      "sources": [
+        {
+          "lo": 1,
+          "hi": 29,
+          "bytes": 1120943,
+          "sha256": "a6e60ae5ded0ee1b45004488dafb14665f85fed888bb6cd3b238e5551be578f3"
+        },
+        {
+          "lo": 30,
+          "hi": 58,
+          "bytes": 1330689,
+          "sha256": "8e26d99ecfd86fdaea876dddaa67c2affdf021b48e835f5d7625dfac61d226e6"
+        },
+        {
+          "lo": 59,
+          "hi": 87,
+          "bytes": 1449117,
+          "sha256": "aab78c2b2229e976d571a96229f589c150ef12ba0bf782928735875f47c139ac"
+        },
+        {
+          "lo": 88,
+          "hi": 116,
+          "bytes": 1484149,
+          "sha256": "a83d5a917eb74ed494179efcf94d451724f38629970f84df4378eaaaba96d0da"
+        },
+        {
+          "pickup": true,
+          "lo": 1,
+          "hi": 29,
+          "bytes": 784052,
+          "sha256": "a156e2f65d9c54e2a4edbcac0f67e3e77172317218d2d9f16ee12171e2421269"
+        },
+        {
+          "pickup": true,
+          "lo": 30,
+          "hi": 58,
+          "bytes": 1344872,
+          "sha256": "879e72881ff0effff4268112a1215d060f0af146a5d75d66460d9d57dec72632"
+        },
+        {
+          "pickup": true,
+          "lo": 59,
+          "hi": 87,
+          "bytes": 1256353,
+          "sha256": "c76b7b71de8deb7ab082af757b400d59a9cd4a82d55bb99fbd06c90870bc434d"
+        },
+        {
+          "pickup": true,
+          "lo": 88,
+          "hi": 116,
+          "bytes": 1105832,
+          "sha256": "bfdfbf11142cecc2471d4e0e5489805d7a6fdd8c989900d6c3743be01da45737"
+        },
+        {
+          "pickup": true,
+          "lo": 23,
+          "hi": 51,
+          "bytes": 1238896,
+          "sha256": "a459df2ba995c547e41afac2be98514ce007ed1e94d5ce49741502fed5353b45",
+          "insert": true
+        },
+        {
+          "pickup": true,
+          "lo": 52,
+          "hi": 80,
+          "bytes": 1312775,
+          "sha256": "d7cc9a4b57c06fd1816bcf5adece3c8807c91b581ef8e968dc4749da03036188",
+          "insert": true
+        },
+        {
+          "pickup": true,
+          "lo": 81,
+          "hi": 109,
+          "bytes": 1114435,
+          "sha256": "7301435a42347b73df1a991174a493f252913b4dfb6c6429bbb29cc1bb2afea9",
+          "insert": true
+        },
+        {
+          "pickup": true,
+          "lo": 110,
+          "hi": 116,
+          "bytes": 274511,
+          "sha256": "0e29100bb2a4003215103ba74e72ea067902565ef18014ce003f4ef5844f616f",
+          "insert": true
+        }
+      ],
+      "matched_excerpt": null,
+      "chapter_crf": 21.25,
+      "tables": {
+        "Lead": {
+          "checked": 116,
+          "touch": [],
+          "mm": 7.8417,
+          "nearest": "Coat forepart.R | Lead",
+          "frame": 65
+        },
+        "Junior": {
+          "checked": 116,
+          "touch": [],
+          "mm": 5.9515,
+          "nearest": "Trouser fronts and backs | Junior",
+          "frame": 54
+        },
+        "Senior": {
+          "checked": 116,
+          "touch": [],
+          "mm": 4.8445,
+          "nearest": "Fold.005",
+          "frame": 51
+        },
+        "Bob": {
+          "checked": 116,
+          "touch": [],
+          "mm": 5.6693,
+          "nearest": "Eight gore skirt | Bob",
+          "frame": 55
+        },
+        "Pony": {
+          "checked": 116,
+          "touch": [],
+          "mm": 5.9648,
+          "nearest": "Trouser fronts and backs | Pony",
+          "frame": 63
+        },
+        "Host": {
+          "checked": 116,
+          "touch": [],
+          "mm": 6.7303,
+          "nearest": "Kitchen cuff.R | Host",
+          "frame": 35
+        }
+      },
+      "lap": {
+        "actor": "Senior",
+        "checked": 116,
+        "panel_pairs": 696,
+        "touch": []
+      },
+      "collars": {
+        "Junior": {
+          "checked": 73,
+          "visible": 48,
+          "review": []
+        },
+        "Senior": {
+          "checked": 73,
+          "visible": 41,
+          "review": []
+        }
+      },
+      "barrel_ticks": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116
+      ],
+      "lining_ticks": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116
+      ],
+      "office_ticks": [],
+      "reverse_ticks": [],
+      "applause_pad_ticks": [],
+      "foreground_candidates": {},
+      "sleeves": {
+        "Lead": {
+          "checked": 116,
+          "review": []
+        },
+        "Junior": {
+          "checked": 116,
+          "review": []
+        },
+        "Senior": {
+          "checked": 116,
+          "review": []
+        },
+        "Bob": {
+          "checked": 116,
+          "review": []
+        },
+        "Pony": {
+          "checked": 116,
+          "review": []
+        },
+        "Host": {
+          "checked": 116,
+          "review": []
+        }
+      },
+      "hems": {},
+      "device": "cpu",
+      "samples": [
+        3
+      ],
+      "first_fitting_ticks": [],
+      "geometry": [
+        1280,
+        720
+      ],
+      "fps": 25,
+      "settings": [
+        {
+          "bounces": 3,
+          "clink_barrel": "barrel and jacket v1",
+          "diffuse": 2,
+          "elbow_backing": "elbow lining v1",
+          "first_fitting": false,
+          "glossy": 2,
+          "limit": 3,
+          "minimum": 2,
+          "print_crf": 18.5,
+          "spp": 3,
+          "subdivision": null,
+          "threshold": 0.18
+        },
+        {
+          "bounces": 3,
+          "diffuse": 2,
+          "first_fitting": false,
+          "glossy": 2,
+          "limit": 3,
+          "minimum": 2,
+          "print_crf": 18.5,
+          "spp": 3,
+          "subdivision": null,
+          "threshold": 0.18
+        }
+      ],
+      "sha256": "f8f7b0d76de09b4a5ba667e889f4f9e5588c8241f1b7e5831cf6a7480529e3c8",
+      "bytes": 2736231
+    },
+    "28a": {
+      "shot": "28a",
+      "start": 3922,
+      "count": 117,
+      "windows": [
+        [
+          2,
+          60
+        ],
+        [
+          65,
+          114
+        ]
+      ],
+      "lines": {
+        "cue_frames": 6,
+        "gap_frames": 4,
+        "checked": [
+          "first",
+          "middle",
+          "last",
+          "adjacent pauses"
+        ],
+        "worst_mean_absolute_luma_error_in_pauses": 6.236,
+        "worst_mean_luma_error_over_contrast": {
+          "JP": 0.02794,
+          "TC": 0.02477
+        },
+        "all_frames": 117,
+        "captioned_frames": 107,
+        "max_error_by_line": [
+          0.03036,
+          0.02547
+        ],
+        "center_x": 640,
+        "clear_left": 60
+      },
+      "seconds": 4962.3,
+      "sources": [
+        {
+          "lo": 1,
+          "hi": 23,
+          "bytes": 1241302,
+          "sha256": "2e7d6bec30ed8e9d092c3a8fe3c4667643bf4cb8a9fd180165d17b6716fb5f4d"
+        },
+        {
+          "lo": 24,
+          "hi": 46,
+          "bytes": 1161752,
+          "sha256": "5e5764a4242f9b8fb278b80a9b208a4d3e89d12d17e0415b540e927b0afde6a6"
+        },
+        {
+          "lo": 47,
+          "hi": 70,
+          "bytes": 993376,
+          "sha256": "fbb81b03d2b474b92031d51c3c40f10533c9d74dc0deb216d89f888e36d7376b"
+        },
+        {
+          "lo": 71,
+          "hi": 93,
+          "bytes": 1028145,
+          "sha256": "e4d9318943c0dba49858e5063ef27227da4d7105da7911bee2ad534f8c1ef52f"
+        },
+        {
+          "lo": 94,
+          "hi": 117,
+          "bytes": 1088980,
+          "sha256": "5052a9454b98daa559af479171637e95e9ca1535e821bf28f9cc4ccb8fcb7dea"
+        },
+        {
+          "pickup": true,
+          "lo": 1,
+          "hi": 29,
+          "bytes": 1418840,
+          "sha256": "4a7484629636f66114e3efad1891345783c3ba82d2aebc482cd722184c97d1e0"
+        },
+        {
+          "pickup": true,
+          "lo": 30,
+          "hi": 58,
+          "bytes": 1233465,
+          "sha256": "e611953add8cf68db8fa2f45ac5a1442a7d7eddec09ca6d29ac4a4784810aa79"
+        },
+        {
+          "pickup": true,
+          "lo": 59,
+          "hi": 87,
+          "bytes": 1071134,
+          "sha256": "bf735c867b2cf164c24497c43ddb7a2dfc43e0e462ec8c561f4955f65bbae8a9"
+        },
+        {
+          "pickup": true,
+          "lo": 88,
+          "hi": 116,
+          "bytes": 1224634,
+          "sha256": "0f2ddff87b3f4e549720ed6bd29d073197bd389c1eb7590b3aa49c6b93c5dbf8"
+        },
+        {
+          "pickup": true,
+          "lo": 117,
+          "hi": 117,
+          "bytes": 83349,
+          "sha256": "8bcb14dd611d8fadf85b275c4f70c40a5aa0fec5401c35d4b4f5a3ac3ace4e4d"
+        }
+      ],
+      "matched_excerpt": null,
+      "chapter_crf": 21.25,
+      "tables": {
+        "Lead": {
+          "checked": 117,
+          "touch": [],
+          "mm": 7.8842,
+          "nearest": "Coat forepart.R | Lead",
+          "frame": 49
+        },
+        "Senior": {
+          "checked": 117,
+          "touch": [],
+          "mm": 4.8445,
+          "nearest": "Fold.003",
+          "frame": 19
+        },
+        "Junior": {
+          "checked": 117,
+          "touch": [],
+          "mm": 5.9517,
+          "nearest": "Trouser fronts and backs | Junior",
+          "frame": 21
+        },
+        "Bob": {
+          "checked": 117,
+          "touch": [],
+          "mm": 5.6682,
+          "nearest": "Eight gore skirt | Bob",
+          "frame": 25
+        },
+        "Pony": {
+          "checked": 117,
+          "touch": [],
+          "mm": 5.9618,
+          "nearest": "Trouser fronts and backs | Pony",
+          "frame": 43
+        },
+        "Host": {
+          "checked": 117,
+          "touch": [],
+          "mm": 6.7105,
+          "nearest": "Kitchen cuff.R | Host",
+          "frame": 9
+        }
+      },
+      "lap": {
+        "actor": "Senior",
+        "checked": 117,
+        "panel_pairs": 702,
+        "touch": []
+      },
+      "collars": {
+        "Junior": {
+          "checked": 117,
+          "visible": 117,
+          "review": []
+        },
+        "Senior": {
+          "checked": 117,
+          "visible": 117,
+          "review": []
+        }
+      },
+      "barrel_ticks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117
+      ],
+      "lining_ticks": [],
+      "office_ticks": [],
+      "reverse_ticks": [],
+      "applause_pad_ticks": [],
+      "foreground_candidates": {},
+      "sleeves": {
+        "Lead": {
+          "checked": 117,
+          "review": []
+        },
+        "Senior": {
+          "checked": 117,
+          "review": []
+        },
+        "Junior": {
+          "checked": 117,
+          "review": []
+        },
+        "Bob": {
+          "checked": 117,
+          "review": []
+        },
+        "Pony": {
+          "checked": 117,
+          "review": []
+        },
+        "Host": {
+          "checked": 117,
+          "review": []
+        }
+      },
+      "hems": {},
+      "device": "cpu",
+      "samples": [
+        3
+      ],
+      "first_fitting_ticks": [],
+      "geometry": [
+        1280,
+        720
+      ],
+      "fps": 25,
+      "settings": [
+        {
+          "bounces": 3,
+          "clink_barrel": "barrel and jacket v1",
+          "diffuse": 2,
+          "first_fitting": false,
+          "glossy": 2,
+          "limit": 3,
+          "minimum": 2,
+          "print_crf": 18.5,
+          "spp": 3,
+          "subdivision": null,
+          "threshold": 0.18
+        }
+      ],
+      "sha256": "5936a8849df4d1366c193a58837cfec603967dd3f23557364dac34672cf436ee",
+      "bytes": 3061917
+    }
+  },
+  "sha256": "6a1c3694a56128be16ee5670ae3c34536f06694426f7b6e4dc0856ecca81b1e8",
+  "bytes": 6064934
+}

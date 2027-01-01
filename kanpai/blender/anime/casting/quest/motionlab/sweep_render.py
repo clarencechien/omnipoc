@@ -122,6 +122,9 @@ def resumed(info, args):
         import sweep_pocket
 
         sweep_pocket.require_settings(args.shot, [cfg])
+        import sweep_listener
+
+        sweep_listener.require_settings(args.shot, [cfg])
         if args.shot == "28b":
             import sweep_dial
 
@@ -531,6 +534,12 @@ def run(args):
         ):
             raise ValueError("Missing shirt correction in the badge reaction")
     sweep_prop_grip.require_settings(shot, config)
+    import sweep_listener
+
+    if shot in sweep_listener.ACTORS:
+        from sweep_probe import cast_of
+
+        config["listeners"] = sweep_listener.check_cast(shot, cast_of(stage))
     print("SWEEP setup", config, flush=True)
     print(
         "SWEEP ready",

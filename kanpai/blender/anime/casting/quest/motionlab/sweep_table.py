@@ -521,7 +521,9 @@ ARM_SUPPORT = {"arm": (0.129, 0.021), "resting": (0.061, 0.006), "pour": (0.028,
 
 
 def arm_support(shot, who):
-    if shot in ("10", "26") and who == "Senior":
+    from sweep_listener import ACTORS
+
+    if who == "Senior" and (shot in ("10", "26") or who in ACTORS.get(shot, ())):
         return "resting"
     if shot == "25" and who == "Lead":
         return "pour"

@@ -831,6 +831,10 @@ class Release(unittest.TestCase):
                     range(1, n + 1) if k in sweep_barrel.POSES else sweep_barrel.needed(k)
                 )
                 take["settings"][0]["clink_barrel"] = sweep_barrel.version(k)
+            import sweep_listener
+
+            if k in sweep_listener.ACTORS:
+                take["settings"][0]["listeners"] = sweep_listener.REVISION
             if k == "28b":
                 log = coverage.read(Path(__file__).with_name("kanpai-sweep-rig.json"))
                 take["settings"][0]["dial_cue"] = log[k]["actors"]["Lead"]["dial_cue"]

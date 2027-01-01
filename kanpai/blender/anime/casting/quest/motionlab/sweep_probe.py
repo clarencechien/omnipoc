@@ -29,8 +29,11 @@ from joints import zr, unit
 from sweep_table import surface, classify, crossing_mesh, may_cross
 
 
-def prepare(t, work, *, dress=True):
-    scene = clear()
+def prepare(t, work, *, dress=True, scene=None):
+    if scene is None:
+        scene = clear()
+    elif scene.frame_end != t.F:
+        raise ValueError("Use the same edit clock for both performers")
     scene.frame_end = t.F
     stage.prepare(t, work)
     with stage.sleeve.pattern():

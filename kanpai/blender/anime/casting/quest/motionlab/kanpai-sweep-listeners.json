@@ -1,0 +1,5234 @@
+{
+  "09": {
+    "Senior": {
+      "shot": "09",
+      "actor": "Senior",
+      "frames": 116,
+      "revision": "listener palms v1",
+      "rest": {
+        "arm": "Arm.L",
+        "hold": [
+          1,
+          116
+        ],
+        "frames": 116,
+        "minimum_at_start_mm": 0.722,
+        "minimum_at_release_mm": 0.887,
+        "finger_height_mm": [
+          [
+            20.949,
+            25.871
+          ],
+          [
+            4.097,
+            12.695
+          ],
+          [
+            0.721,
+            0.992
+          ],
+          [
+            0.778,
+            0.947
+          ],
+          [
+            3.238,
+            3.873
+          ]
+        ],
+        "pad_drift_mm": [
+          0.395,
+          0.395
+        ]
+      },
+      "wrists": {
+        ".R": {
+          "ticks": [
+            1,
+            116
+          ],
+          "checked": 116,
+          "shirt_mm": [
+            5.369,
+            7.632,
+            15.265
+          ],
+          "edge_mm": [
+            7.032,
+            8.981,
+            15.265
+          ],
+          "jacket_to_shirt_mm": [
+            3.901,
+            7.079,
+            14.125
+          ],
+          "jacket_to_arm_mm": [
+            10.231,
+            14.532,
+            23.166
+          ],
+          "upper_contact_ticks": [],
+          "closest_upper_contact_mm": null
+        },
+        ".L": {
+          "ticks": [
+            1,
+            116
+          ],
+          "checked": 116,
+          "shirt_mm": [
+            3.938,
+            4.981,
+            8.762
+          ],
+          "edge_mm": [
+            4.315,
+            6.941,
+            8.762
+          ],
+          "jacket_to_shirt_mm": [
+            2.576,
+            6.065,
+            14.276
+          ],
+          "jacket_to_arm_mm": [
+            6.775,
+            10.499,
+            19.749
+          ],
+          "upper_contact_ticks": [],
+          "closest_upper_contact_mm": null
+        }
+      },
+      "checks": 45936,
+      "against_lead": 16704,
+      "touch": [],
+      "reply": {
+        "hand": ".R",
+        "travel_z_mm": 78.57,
+        "max_step_mm": 4.851,
+        "cue": 35,
+        "palm_z": [
+          -0.8827,
+          0.0787,
+          -0.8196
+        ]
+      },
+      "watch": {
+        "revision": "senior wristwatch v1",
+        "pull_mm": 32.0,
+        "parts": [
+          "Watch back.L",
+          "Watch band.L",
+          "Watch case.L",
+          "Watch dial.L",
+          "Watch hand 0.L",
+          "Watch hand 1.L",
+          "Watch hour 00.L",
+          "Watch hour 01.L",
+          "Watch hour 02.L",
+          "Watch hour 03.L",
+          "Watch hour 04.L",
+          "Watch hour 05.L",
+          "Watch hour 06.L",
+          "Watch hour 07.L",
+          "Watch hour 08.L",
+          "Watch hour 09.L",
+          "Watch hour 10.L",
+          "Watch hour 11.L",
+          "Watch pivot.L"
+        ],
+        "layers": [
+          "arm",
+          "edge",
+          "facing",
+          "hem",
+          "inside",
+          "shirt",
+          "sleeve"
+        ],
+        "checked": 116,
+        "tests": 15428
+      },
+      "before_separation": {
+        "frames": 116,
+        "pairs": 16704,
+        "ticks": [
+          78,
+          79,
+          80,
+          81,
+          82
+        ],
+        "contacts": [
+          [
+            78,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            18
+          ],
+          [
+            79,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            24
+          ],
+          [
+            80,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            27
+          ],
+          [
+            81,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            24
+          ],
+          [
+            82,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            15
+          ]
+        ]
+      }
+    }
+  },
+  "12": {
+    "Junior": {
+      "shot": "12",
+      "actor": "Junior",
+      "frames": 117,
+      "revision": "listener palms v1",
+      "rest": {
+        "arm": "Arm.R",
+        "hold": [
+          1,
+          117
+        ],
+        "frames": 117,
+        "minimum_at_start_mm": 0.713,
+        "minimum_at_release_mm": 0.732,
+        "finger_height_mm": [
+          [
+            18.924,
+            23.297
+          ],
+          [
+            4.02,
+            11.407
+          ],
+          [
+            0.701,
+            0.819
+          ],
+          [
+            0.723,
+            0.808
+          ],
+          [
+            3.73,
+            4.146
+          ]
+        ],
+        "pad_drift_mm": [
+          0.129,
+          0.129
+        ]
+      },
+      "wrists": {
+        ".R": {
+          "ticks": [
+            1,
+            117
+          ],
+          "checked": 117,
+          "shirt_mm": [
+            3.896,
+            5.634,
+            11.775
+          ],
+          "edge_mm": [
+            4.137,
+            6.213,
+            11.775
+          ],
+          "jacket_to_shirt_mm": [
+            2.558,
+            4.625,
+            6.168
+          ],
+          "jacket_to_arm_mm": [
+            6.58,
+            10.313,
+            15.237
+          ],
+          "upper_contact_ticks": [],
+          "closest_upper_contact_mm": null
+        },
+        ".L": {
+          "ticks": [
+            1,
+            117
+          ],
+          "checked": 117,
+          "shirt_mm": [
+            4.323,
+            5.893,
+            12.65
+          ],
+          "edge_mm": [
+            4.323,
+            6.353,
+            12.65
+          ],
+          "jacket_to_shirt_mm": [
+            2.146,
+            4.656,
+            6.141
+          ],
+          "jacket_to_arm_mm": [
+            6.661,
+            10.587,
+            15.233
+          ],
+          "upper_contact_ticks": [],
+          "closest_upper_contact_mm": null
+        }
+      },
+      "checks": 36504,
+      "against_lead": 16848,
+      "touch": [],
+      "reply": {
+        "hand": ".L",
+        "travel_z_mm": 51.086,
+        "max_step_mm": 3.677,
+        "cue": 54,
+        "palm_z": [
+          -0.2117,
+          0.5887,
+          -0.6122
+        ]
+      }
+    },
+    "Senior": {
+      "shot": "12",
+      "actor": "Senior",
+      "frames": 117,
+      "revision": "listener palms v1",
+      "rest": {
+        "arm": "Arm.L",
+        "hold": [
+          1,
+          117
+        ],
+        "frames": 117,
+        "minimum_at_start_mm": 0.722,
+        "minimum_at_release_mm": 0.887,
+        "finger_height_mm": [
+          [
+            20.949,
+            25.877
+          ],
+          [
+            4.097,
+            12.708
+          ],
+          [
+            0.721,
+            0.993
+          ],
+          [
+            0.778,
+            0.947
+          ],
+          [
+            3.238,
+            3.874
+          ]
+        ],
+        "pad_drift_mm": [
+          0.396,
+          0.396
+        ]
+      },
+      "wrists": {
+        ".R": {
+          "ticks": [
+            1,
+            117
+          ],
+          "checked": 117,
+          "shirt_mm": [
+            5.307,
+            7.618,
+            15.058
+          ],
+          "edge_mm": [
+            6.91,
+            9.075,
+            15.058
+          ],
+          "jacket_to_shirt_mm": [
+            3.901,
+            7.079,
+            14.125
+          ],
+          "jacket_to_arm_mm": [
+            10.174,
+            14.541,
+            23.121
+          ],
+          "upper_contact_ticks": [],
+          "closest_upper_contact_mm": null
+        },
+        ".L": {
+          "ticks": [
+            1,
+            117
+          ],
+          "checked": 117,
+          "shirt_mm": [
+            3.94,
+            4.948,
+            8.662
+          ],
+          "edge_mm": [
+            4.323,
+            6.823,
+            8.662
+          ],
+          "jacket_to_shirt_mm": [
+            2.569,
+            6.042,
+            14.276
+          ],
+          "jacket_to_arm_mm": [
+            6.751,
+            10.491,
+            19.615
+          ],
+          "upper_contact_ticks": [],
+          "closest_upper_contact_mm": null
+        }
+      },
+      "checks": 36504,
+      "against_lead": 16848,
+      "touch": [],
+      "reply": {
+        "hand": ".R",
+        "travel_z_mm": 82.165,
+        "max_step_mm": 5.676,
+        "cue": 90,
+        "palm_z": [
+          -0.8832,
+          -0.0483,
+          -0.8318
+        ]
+      },
+      "watch": {
+        "revision": "senior wristwatch v1",
+        "pull_mm": 32.0,
+        "parts": [
+          "Watch back.L",
+          "Watch band.L",
+          "Watch case.L",
+          "Watch dial.L",
+          "Watch hand 0.L",
+          "Watch hand 1.L",
+          "Watch hour 00.L",
+          "Watch hour 01.L",
+          "Watch hour 02.L",
+          "Watch hour 03.L",
+          "Watch hour 04.L",
+          "Watch hour 05.L",
+          "Watch hour 06.L",
+          "Watch hour 07.L",
+          "Watch hour 08.L",
+          "Watch hour 09.L",
+          "Watch hour 10.L",
+          "Watch hour 11.L",
+          "Watch pivot.L"
+        ],
+        "layers": [
+          "arm",
+          "edge",
+          "facing",
+          "hem",
+          "inside",
+          "shirt",
+          "sleeve"
+        ],
+        "checked": 117,
+        "tests": 15561
+      }
+    }
+  },
+  "13": {
+    "Junior": {
+      "shot": "13",
+      "actor": "Junior",
+      "frames": 247,
+      "revision": "listener palms v1",
+      "rest": {
+        "arm": "Arm.R",
+        "hold": [
+          1,
+          247
+        ],
+        "frames": 247,
+        "minimum_at_start_mm": 0.713,
+        "minimum_at_release_mm": 0.732,
+        "finger_height_mm": [
+          [
+            18.924,
+            23.297
+          ],
+          [
+            4.019,
+            11.408
+          ],
+          [
+            0.701,
+            0.819
+          ],
+          [
+            0.723,
+            0.808
+          ],
+          [
+            3.73,
+            4.146
+          ]
+        ],
+        "pad_drift_mm": [
+          0.129,
+          0.129
+        ]
+      },
+      "wrists": {
+        ".R": {
+          "ticks": [
+            1,
+            247
+          ],
+          "checked": 247,
+          "shirt_mm": [
+            3.891,
+            5.636,
+            11.825
+          ],
+          "edge_mm": [
+            4.134,
+            6.214,
+            11.825
+          ],
+          "jacket_to_shirt_mm": [
+            2.549,
+            4.626,
+            6.168
+          ],
+          "jacket_to_arm_mm": [
+            6.575,
+            10.312,
+            15.276
+          ],
+          "upper_contact_ticks": [],
+          "closest_upper_contact_mm": null
+        },
+        ".L": {
+          "ticks": [
+            1,
+            247
+          ],
+          "checked": 247,
+          "shirt_mm": [
+            4.348,
+            5.873,
+            12.477
+          ],
+          "edge_mm": [
+            4.414,
+            6.321,
+            12.477
+          ],
+          "jacket_to_shirt_mm": [
+            2.264,
+            4.657,
+            6.141
+          ],
+          "jacket_to_arm_mm": [
+            6.698,
+            10.587,
+            15.115
+          ],
+          "upper_contact_ticks": [],
+          "closest_upper_contact_mm": null
+        }
+      },
+      "checks": 77064,
+      "against_lead": 35568,
+      "touch": [],
+      "reply": {
+        "hand": ".L",
+        "travel_z_mm": 46.935,
+        "max_step_mm": 2.971,
+        "cue": 66,
+        "palm_z": [
+          -0.31,
+          0.6292,
+          -0.6065
+        ]
+      }
+    },
+    "Senior": {
+      "shot": "13",
+      "actor": "Senior",
+      "frames": 247,
+      "revision": "listener palms v1",
+      "rest": {
+        "arm": "Arm.L",
+        "hold": [
+          1,
+          247
+        ],
+        "frames": 247,
+        "minimum_at_start_mm": 0.721,
+        "minimum_at_release_mm": 0.887,
+        "finger_height_mm": [
+          [
+            20.949,
+            25.878
+          ],
+          [
+            4.097,
+            12.709
+          ],
+          [
+            0.721,
+            0.993
+          ],
+          [
+            0.778,
+            0.948
+          ],
+          [
+            3.238,
+            3.874
+          ]
+        ],
+        "pad_drift_mm": [
+          0.396,
+          0.396
+        ]
+      },
+      "wrists": {
+        ".R": {
+          "ticks": [
+            1,
+            247
+          ],
+          "checked": 247,
+          "shirt_mm": [
+            5.262,
+            7.624,
+            15.454
+          ],
+          "edge_mm": [
+            7.075,
+            9.092,
+            15.454
+          ],
+          "jacket_to_shirt_mm": [
+            3.901,
+            7.079,
+            14.125
+          ],
+          "jacket_to_arm_mm": [
+            10.177,
+            14.534,
+            23.052
+          ],
+          "upper_contact_ticks": [],
+          "closest_upper_contact_mm": null
+        },
+        ".L": {
+          "ticks": [
+            1,
+            247
+          ],
+          "checked": 247,
+          "shirt_mm": [
+            3.926,
+            4.95,
+            8.643
+          ],
+          "edge_mm": [
+            4.336,
+            6.823,
+            8.643
+          ],
+          "jacket_to_shirt_mm": [
+            2.565,
+            6.037,
+            14.276
+          ],
+          "jacket_to_arm_mm": [
+            6.736,
+            10.486,
+            19.58
+          ],
+          "upper_contact_ticks": [],
+          "closest_upper_contact_mm": null
+        }
+      },
+      "checks": 77064,
+      "against_lead": 35568,
+      "touch": [],
+      "reply": {
+        "hand": ".R",
+        "travel_z_mm": 66.236,
+        "max_step_mm": 3.66,
+        "cue": 111,
+        "palm_z": [
+          -0.8768,
+          0.1866,
+          -0.8369
+        ]
+      },
+      "watch": {
+        "revision": "senior wristwatch v1",
+        "pull_mm": 32.0,
+        "parts": [
+          "Watch back.L",
+          "Watch band.L",
+          "Watch case.L",
+          "Watch dial.L",
+          "Watch hand 0.L",
+          "Watch hand 1.L",
+          "Watch hour 00.L",
+          "Watch hour 01.L",
+          "Watch hour 02.L",
+          "Watch hour 03.L",
+          "Watch hour 04.L",
+          "Watch hour 05.L",
+          "Watch hour 06.L",
+          "Watch hour 07.L",
+          "Watch hour 08.L",
+          "Watch hour 09.L",
+          "Watch hour 10.L",
+          "Watch hour 11.L",
+          "Watch pivot.L"
+        ],
+        "layers": [
+          "arm",
+          "edge",
+          "facing",
+          "hem",
+          "inside",
+          "shirt",
+          "sleeve"
+        ],
+        "checked": 247,
+        "tests": 32851
+      }
+    }
+  },
+  "28b": {
+    "Junior": {
+      "shot": "28b",
+      "actor": "Junior",
+      "frames": 116,
+      "revision": "listener palms v1",
+      "rest": {
+        "arm": "Arm.R",
+        "hold": [
+          1,
+          116
+        ],
+        "frames": 116,
+        "minimum_at_start_mm": 0.713,
+        "minimum_at_release_mm": 0.732,
+        "finger_height_mm": [
+          [
+            18.924,
+            23.296
+          ],
+          [
+            4.019,
+            11.406
+          ],
+          [
+            0.701,
+            0.819
+          ],
+          [
+            0.723,
+            0.808
+          ],
+          [
+            3.73,
+            4.145
+          ]
+        ],
+        "pad_drift_mm": [
+          0.129,
+          0.129
+        ]
+      },
+      "wrists": {
+        ".R": {
+          "ticks": [
+            1,
+            116
+          ],
+          "checked": 116,
+          "shirt_mm": [
+            3.9,
+            5.634,
+            11.77
+          ],
+          "edge_mm": [
+            4.139,
+            6.214,
+            11.77
+          ],
+          "jacket_to_shirt_mm": [
+            2.558,
+            4.625,
+            6.168
+          ],
+          "jacket_to_arm_mm": [
+            6.58,
+            10.312,
+            15.238
+          ],
+          "upper_contact_ticks": [],
+          "closest_upper_contact_mm": null
+        },
+        ".L": {
+          "ticks": [
+            1,
+            116
+          ],
+          "checked": 116,
+          "shirt_mm": [
+            4.358,
+            5.875,
+            12.555
+          ],
+          "edge_mm": [
+            4.411,
+            6.347,
+            12.555
+          ],
+          "jacket_to_shirt_mm": [
+            2.246,
+            4.656,
+            6.141
+          ],
+          "jacket_to_arm_mm": [
+            6.677,
+            10.573,
+            15.4
+          ],
+          "upper_contact_ticks": [],
+          "closest_upper_contact_mm": null
+        }
+      },
+      "checks": 36192,
+      "against_lead": 16704,
+      "touch": [],
+      "reply": {
+        "hand": ".L",
+        "travel_z_mm": 40.869,
+        "max_step_mm": 4.081,
+        "cue": 62,
+        "palm_z": [
+          -0.2318,
+          0.6253,
+          -0.5223
+        ]
+      },
+      "before_separation": {
+        "frames": 116,
+        "pairs": 16704,
+        "ticks": [
+          12,
+          13,
+          14,
+          15,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "contacts": [
+          [
+            12,
+            "Set sleeve.L",
+            "Lead/Set sleeve.R",
+            70
+          ],
+          [
+            13,
+            "Set sleeve.L",
+            "Lead/Set sleeve.R",
+            148
+          ],
+          [
+            14,
+            "Set sleeve.L",
+            "Lead/Set sleeve.R",
+            160
+          ],
+          [
+            15,
+            "Set sleeve.L",
+            "Lead/Set sleeve.R",
+            120
+          ],
+          [
+            22,
+            "Set sleeve.L",
+            "Lead/Set sleeve.R",
+            134
+          ],
+          [
+            23,
+            "Set sleeve.L",
+            "Lead/Set sleeve.R",
+            168
+          ],
+          [
+            24,
+            "Set sleeve.L",
+            "Lead/Set sleeve.R",
+            158
+          ],
+          [
+            25,
+            "Set sleeve.L",
+            "Lead/Set sleeve.R",
+            120
+          ],
+          [
+            26,
+            "Set sleeve.L",
+            "Lead/Set sleeve.R",
+            76
+          ],
+          [
+            27,
+            "Set sleeve.L",
+            "Lead/Set sleeve.R",
+            90
+          ],
+          [
+            28,
+            "Set sleeve.L",
+            "Lead/Set sleeve.R",
+            166
+          ],
+          [
+            29,
+            "Set sleeve.L",
+            "Lead/Set sleeve.R",
+            616
+          ],
+          [
+            29,
+            "Set sleeve.L",
+            "Lead/lining.R",
+            88
+          ],
+          [
+            29,
+            "lining.L",
+            "Lead/Set sleeve.R",
+            142
+          ],
+          [
+            30,
+            "Set sleeve.L",
+            "Lead/Set sleeve.R",
+            1104
+          ],
+          [
+            30,
+            "Set sleeve.L",
+            "Lead/lining.R",
+            298
+          ],
+          [
+            30,
+            "lining.L",
+            "Lead/Set sleeve.R",
+            432
+          ],
+          [
+            30,
+            "lining.L",
+            "Lead/lining.R",
+            92
+          ],
+          [
+            31,
+            "Set sleeve.L",
+            "Lead/Arm.R",
+            80
+          ],
+          [
+            31,
+            "Set sleeve.L",
+            "Lead/Set sleeve.R",
+            1380
+          ],
+          [
+            31,
+            "Set sleeve.L",
+            "Lead/lining.R",
+            432
+          ],
+          [
+            31,
+            "lining.L",
+            "Lead/Set sleeve.R",
+            600
+          ],
+          [
+            31,
+            "lining.L",
+            "Lead/lining.R",
+            176
+          ],
+          [
+            32,
+            "Set sleeve.L",
+            "Lead/Arm.R",
+            190
+          ],
+          [
+            32,
+            "Set sleeve.L",
+            "Lead/Set sleeve.R",
+            1512
+          ],
+          [
+            32,
+            "Set sleeve.L",
+            "Lead/lining.R",
+            492
+          ],
+          [
+            32,
+            "lining.L",
+            "Lead/Arm.R",
+            18
+          ],
+          [
+            32,
+            "lining.L",
+            "Lead/Set sleeve.R",
+            664
+          ],
+          [
+            32,
+            "lining.L",
+            "Lead/lining.R",
+            208
+          ],
+          [
+            33,
+            "Set sleeve.L",
+            "Lead/Arm.R",
+            172
+          ],
+          [
+            33,
+            "Set sleeve.L",
+            "Lead/Set sleeve.R",
+            1492
+          ],
+          [
+            33,
+            "Set sleeve.L",
+            "Lead/lining.R",
+            480
+          ],
+          [
+            33,
+            "lining.L",
+            "Lead/Set sleeve.R",
+            662
+          ],
+          [
+            33,
+            "lining.L",
+            "Lead/lining.R",
+            198
+          ],
+          [
+            34,
+            "Set sleeve.L",
+            "Lead/Arm.R",
+            36
+          ],
+          [
+            34,
+            "Set sleeve.L",
+            "Lead/Set sleeve.R",
+            1302
+          ],
+          [
+            34,
+            "Set sleeve.L",
+            "Lead/lining.R",
+            394
+          ],
+          [
+            34,
+            "lining.L",
+            "Lead/Set sleeve.R",
+            552
+          ],
+          [
+            34,
+            "lining.L",
+            "Lead/lining.R",
+            148
+          ],
+          [
+            35,
+            "Set sleeve.L",
+            "Lead/Set sleeve.R",
+            826
+          ],
+          [
+            35,
+            "Set sleeve.L",
+            "Lead/lining.R",
+            120
+          ],
+          [
+            35,
+            "lining.L",
+            "Lead/Set sleeve.R",
+            218
+          ],
+          [
+            36,
+            "Set sleeve.L",
+            "Lead/Set sleeve.R",
+            28
+          ]
+        ]
+      }
+    },
+    "Senior": {
+      "shot": "28b",
+      "actor": "Senior",
+      "frames": 116,
+      "revision": "listener palms v1",
+      "rest": {
+        "arm": "Arm.L",
+        "hold": [
+          1,
+          116
+        ],
+        "frames": 116,
+        "minimum_at_start_mm": 0.722,
+        "minimum_at_release_mm": 0.887,
+        "finger_height_mm": [
+          [
+            20.949,
+            25.871
+          ],
+          [
+            4.097,
+            12.695
+          ],
+          [
+            0.721,
+            0.992
+          ],
+          [
+            0.778,
+            0.947
+          ],
+          [
+            3.238,
+            3.873
+          ]
+        ],
+        "pad_drift_mm": [
+          0.395,
+          0.395
+        ]
+      },
+      "wrists": {
+        ".R": {
+          "ticks": [
+            1,
+            116
+          ],
+          "checked": 116,
+          "shirt_mm": [
+            5.367,
+            7.628,
+            15.045
+          ],
+          "edge_mm": [
+            6.994,
+            9.009,
+            15.045
+          ],
+          "jacket_to_shirt_mm": [
+            3.901,
+            7.079,
+            14.125
+          ],
+          "jacket_to_arm_mm": [
+            10.202,
+            14.563,
+            23.061
+          ],
+          "upper_contact_ticks": [],
+          "closest_upper_contact_mm": null
+        },
+        ".L": {
+          "ticks": [
+            1,
+            116
+          ],
+          "checked": 116,
+          "shirt_mm": [
+            3.941,
+            4.949,
+            8.658
+          ],
+          "edge_mm": [
+            4.324,
+            6.824,
+            8.658
+          ],
+          "jacket_to_shirt_mm": [
+            2.569,
+            6.043,
+            14.277
+          ],
+          "jacket_to_arm_mm": [
+            6.751,
+            10.491,
+            19.616
+          ],
+          "upper_contact_ticks": [],
+          "closest_upper_contact_mm": null
+        }
+      },
+      "checks": 36192,
+      "against_lead": 16704,
+      "touch": [],
+      "reply": {
+        "hand": ".R",
+        "travel_z_mm": 80.314,
+        "max_step_mm": 4.611,
+        "cue": 86,
+        "palm_z": [
+          -0.8661,
+          -0.0544,
+          -0.8167
+        ]
+      },
+      "watch": {
+        "revision": "senior wristwatch v1",
+        "pull_mm": 32.0,
+        "parts": [
+          "Watch back.L",
+          "Watch band.L",
+          "Watch case.L",
+          "Watch dial.L",
+          "Watch hand 0.L",
+          "Watch hand 1.L",
+          "Watch hour 00.L",
+          "Watch hour 01.L",
+          "Watch hour 02.L",
+          "Watch hour 03.L",
+          "Watch hour 04.L",
+          "Watch hour 05.L",
+          "Watch hour 06.L",
+          "Watch hour 07.L",
+          "Watch hour 08.L",
+          "Watch hour 09.L",
+          "Watch hour 10.L",
+          "Watch hour 11.L",
+          "Watch pivot.L"
+        ],
+        "layers": [
+          "arm",
+          "edge",
+          "facing",
+          "hem",
+          "inside",
+          "shirt",
+          "sleeve"
+        ],
+        "checked": 116,
+        "tests": 15428
+      },
+      "before_separation": {
+        "frames": 116,
+        "pairs": 16704,
+        "ticks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116
+        ],
+        "contacts": [
+          [
+            1,
+            "Arm.R",
+            "Lead/Arm.L",
+            88
+          ],
+          [
+            1,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            454
+          ],
+          [
+            1,
+            "Arm.R",
+            "Lead/lining.L",
+            128
+          ],
+          [
+            1,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            720
+          ],
+          [
+            1,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2380
+          ],
+          [
+            1,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            812
+          ],
+          [
+            1,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            258
+          ],
+          [
+            1,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            58
+          ],
+          [
+            1,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            370
+          ],
+          [
+            1,
+            "lining.R",
+            "Lead/Arm.L",
+            336
+          ],
+          [
+            1,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1086
+          ],
+          [
+            1,
+            "lining.R",
+            "Lead/lining.L",
+            391
+          ],
+          [
+            2,
+            "Arm.R",
+            "Lead/Arm.L",
+            84
+          ],
+          [
+            2,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            434
+          ],
+          [
+            2,
+            "Arm.R",
+            "Lead/lining.L",
+            120
+          ],
+          [
+            2,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            692
+          ],
+          [
+            2,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2259
+          ],
+          [
+            2,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            786
+          ],
+          [
+            2,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            410
+          ],
+          [
+            2,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            28
+          ],
+          [
+            2,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            118
+          ],
+          [
+            2,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            549
+          ],
+          [
+            2,
+            "Shirt sleeve lining.R",
+            "Lead/lining.L",
+            112
+          ],
+          [
+            2,
+            "lining.R",
+            "Lead/Arm.L",
+            326
+          ],
+          [
+            2,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1021
+          ],
+          [
+            2,
+            "lining.R",
+            "Lead/lining.L",
+            361
+          ],
+          [
+            3,
+            "Arm.R",
+            "Lead/Arm.L",
+            80
+          ],
+          [
+            3,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            410
+          ],
+          [
+            3,
+            "Arm.R",
+            "Lead/lining.L",
+            116
+          ],
+          [
+            3,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            652
+          ],
+          [
+            3,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2118
+          ],
+          [
+            3,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            760
+          ],
+          [
+            3,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            568
+          ],
+          [
+            3,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            132
+          ],
+          [
+            3,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            266
+          ],
+          [
+            3,
+            "Barrel cuff.R",
+            "Lead/lining.L",
+            38
+          ],
+          [
+            3,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            654
+          ],
+          [
+            3,
+            "Shirt sleeve lining.R",
+            "Lead/lining.L",
+            254
+          ],
+          [
+            3,
+            "lining.R",
+            "Lead/Arm.L",
+            294
+          ],
+          [
+            3,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            933
+          ],
+          [
+            3,
+            "lining.R",
+            "Lead/lining.L",
+            329
+          ],
+          [
+            4,
+            "Arm.R",
+            "Lead/Arm.L",
+            76
+          ],
+          [
+            4,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            372
+          ],
+          [
+            4,
+            "Arm.R",
+            "Lead/lining.L",
+            104
+          ],
+          [
+            4,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            592
+          ],
+          [
+            4,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            1870
+          ],
+          [
+            4,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            686
+          ],
+          [
+            4,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            678
+          ],
+          [
+            4,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            285
+          ],
+          [
+            4,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            364
+          ],
+          [
+            4,
+            "Barrel cuff.R",
+            "Lead/lining.L",
+            104
+          ],
+          [
+            4,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            610
+          ],
+          [
+            4,
+            "Shirt sleeve lining.R",
+            "Lead/lining.L",
+            308
+          ],
+          [
+            4,
+            "lining.R",
+            "Lead/Arm.L",
+            274
+          ],
+          [
+            4,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            844
+          ],
+          [
+            4,
+            "lining.R",
+            "Lead/lining.L",
+            300
+          ],
+          [
+            5,
+            "Arm.R",
+            "Lead/Arm.L",
+            70
+          ],
+          [
+            5,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            336
+          ],
+          [
+            5,
+            "Arm.R",
+            "Lead/lining.L",
+            92
+          ],
+          [
+            5,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            544
+          ],
+          [
+            5,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            1644
+          ],
+          [
+            5,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            584
+          ],
+          [
+            5,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            614
+          ],
+          [
+            5,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            294
+          ],
+          [
+            5,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            454
+          ],
+          [
+            5,
+            "Barrel cuff.R",
+            "Lead/lining.L",
+            136
+          ],
+          [
+            5,
+            "Shirt sleeve lining.R",
+            "Lead/Arm.L",
+            130
+          ],
+          [
+            5,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            588
+          ],
+          [
+            5,
+            "Shirt sleeve lining.R",
+            "Lead/lining.L",
+            282
+          ],
+          [
+            5,
+            "lining.R",
+            "Lead/Arm.L",
+            266
+          ],
+          [
+            5,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            742
+          ],
+          [
+            5,
+            "lining.R",
+            "Lead/lining.L",
+            267
+          ],
+          [
+            6,
+            "Arm.R",
+            "Lead/Arm.L",
+            54
+          ],
+          [
+            6,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            294
+          ],
+          [
+            6,
+            "Arm.R",
+            "Lead/lining.L",
+            74
+          ],
+          [
+            6,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            502
+          ],
+          [
+            6,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            1428
+          ],
+          [
+            6,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            502
+          ],
+          [
+            6,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            602
+          ],
+          [
+            6,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            282
+          ],
+          [
+            6,
+            "Barrel cuff.R",
+            "Lead/Arm.L",
+            68
+          ],
+          [
+            6,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            538
+          ],
+          [
+            6,
+            "Barrel cuff.R",
+            "Lead/lining.L",
+            164
+          ],
+          [
+            6,
+            "Shirt sleeve lining.R",
+            "Lead/Arm.L",
+            290
+          ],
+          [
+            6,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            572
+          ],
+          [
+            6,
+            "Shirt sleeve lining.R",
+            "Lead/lining.L",
+            280
+          ],
+          [
+            6,
+            "lining.R",
+            "Lead/Arm.L",
+            231
+          ],
+          [
+            6,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            645
+          ],
+          [
+            6,
+            "lining.R",
+            "Lead/lining.L",
+            228
+          ],
+          [
+            7,
+            "Arm.R",
+            "Lead/Arm.L",
+            28
+          ],
+          [
+            7,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            228
+          ],
+          [
+            7,
+            "Arm.R",
+            "Lead/lining.L",
+            56
+          ],
+          [
+            7,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            420
+          ],
+          [
+            7,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            1204
+          ],
+          [
+            7,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            430
+          ],
+          [
+            7,
+            "Sleeve hem.R",
+            "Lead/Arm.L",
+            286
+          ],
+          [
+            7,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            590
+          ],
+          [
+            7,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            284
+          ],
+          [
+            7,
+            "Barrel cuff.R",
+            "Lead/Arm.L",
+            110
+          ],
+          [
+            7,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            570
+          ],
+          [
+            7,
+            "Barrel cuff.R",
+            "Lead/lining.L",
+            170
+          ],
+          [
+            7,
+            "Shirt sleeve lining.R",
+            "Lead/Arm.L",
+            274
+          ],
+          [
+            7,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            566
+          ],
+          [
+            7,
+            "Shirt sleeve lining.R",
+            "Lead/lining.L",
+            266
+          ],
+          [
+            7,
+            "lining.R",
+            "Lead/Arm.L",
+            180
+          ],
+          [
+            7,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            549
+          ],
+          [
+            7,
+            "lining.R",
+            "Lead/lining.L",
+            190
+          ],
+          [
+            8,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            122
+          ],
+          [
+            8,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            308
+          ],
+          [
+            8,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            968
+          ],
+          [
+            8,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            340
+          ],
+          [
+            8,
+            "Sleeve hem.R",
+            "Lead/Arm.L",
+            276
+          ],
+          [
+            8,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            584
+          ],
+          [
+            8,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            276
+          ],
+          [
+            8,
+            "Barrel cuff.R",
+            "Lead/Arm.L",
+            86
+          ],
+          [
+            8,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            546
+          ],
+          [
+            8,
+            "Barrel cuff.R",
+            "Lead/lining.L",
+            158
+          ],
+          [
+            8,
+            "Shirt sleeve lining.R",
+            "Lead/Arm.L",
+            182
+          ],
+          [
+            8,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            568
+          ],
+          [
+            8,
+            "Shirt sleeve lining.R",
+            "Lead/lining.L",
+            286
+          ],
+          [
+            8,
+            "lining.R",
+            "Lead/Arm.L",
+            134
+          ],
+          [
+            8,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            454
+          ],
+          [
+            8,
+            "lining.R",
+            "Lead/lining.L",
+            158
+          ],
+          [
+            9,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            206
+          ],
+          [
+            9,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            758
+          ],
+          [
+            9,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            254
+          ],
+          [
+            9,
+            "Sleeve hem.R",
+            "Lead/Arm.L",
+            274
+          ],
+          [
+            9,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            582
+          ],
+          [
+            9,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            276
+          ],
+          [
+            9,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            404
+          ],
+          [
+            9,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            304
+          ],
+          [
+            9,
+            "lining.R",
+            "Lead/Arm.L",
+            92
+          ],
+          [
+            9,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            352
+          ],
+          [
+            9,
+            "lining.R",
+            "Lead/lining.L",
+            120
+          ],
+          [
+            10,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            116
+          ],
+          [
+            10,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            518
+          ],
+          [
+            10,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            162
+          ],
+          [
+            10,
+            "Sleeve hem.R",
+            "Lead/Arm.L",
+            288
+          ],
+          [
+            10,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            602
+          ],
+          [
+            10,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            284
+          ],
+          [
+            10,
+            "lining.R",
+            "Lead/Arm.L",
+            65
+          ],
+          [
+            10,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            255
+          ],
+          [
+            10,
+            "lining.R",
+            "Lead/lining.L",
+            83
+          ],
+          [
+            11,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            288
+          ],
+          [
+            11,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            70
+          ],
+          [
+            11,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            570
+          ],
+          [
+            11,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            138
+          ],
+          [
+            11,
+            "lining.R",
+            "Lead/Arm.L",
+            36
+          ],
+          [
+            11,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            175
+          ],
+          [
+            11,
+            "lining.R",
+            "Lead/lining.L",
+            49
+          ],
+          [
+            12,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            23
+          ],
+          [
+            73,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            74
+          ],
+          [
+            74,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            230
+          ],
+          [
+            74,
+            "Arm.R",
+            "Lead/lining.L",
+            34
+          ],
+          [
+            74,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            36
+          ],
+          [
+            75,
+            "Arm.R",
+            "Lead/Arm.L",
+            45
+          ],
+          [
+            75,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            294
+          ],
+          [
+            75,
+            "Arm.R",
+            "Lead/lining.L",
+            72
+          ],
+          [
+            75,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            222
+          ],
+          [
+            75,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            28
+          ],
+          [
+            75,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            376
+          ],
+          [
+            75,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            30
+          ],
+          [
+            75,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            58
+          ],
+          [
+            75,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            161
+          ],
+          [
+            75,
+            "lining.R",
+            "Lead/lining.L",
+            44
+          ],
+          [
+            76,
+            "Arm.R",
+            "Lead/Arm.L",
+            37
+          ],
+          [
+            76,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            298
+          ],
+          [
+            76,
+            "Arm.R",
+            "Lead/lining.L",
+            73
+          ],
+          [
+            76,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            80
+          ],
+          [
+            76,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            434
+          ],
+          [
+            76,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            132
+          ],
+          [
+            76,
+            "Sleeve hem.R",
+            "Lead/Arm.L",
+            198
+          ],
+          [
+            76,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            632
+          ],
+          [
+            76,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            302
+          ],
+          [
+            76,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            302
+          ],
+          [
+            76,
+            "Barrel cuff.R",
+            "Lead/lining.L",
+            64
+          ],
+          [
+            76,
+            "lining.R",
+            "Lead/Arm.L",
+            52
+          ],
+          [
+            76,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            241
+          ],
+          [
+            76,
+            "lining.R",
+            "Lead/lining.L",
+            76
+          ],
+          [
+            77,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            273
+          ],
+          [
+            77,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            150
+          ],
+          [
+            77,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            600
+          ],
+          [
+            77,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            198
+          ],
+          [
+            77,
+            "Sleeve hem.R",
+            "Lead/Arm.L",
+            276
+          ],
+          [
+            77,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            592
+          ],
+          [
+            77,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            280
+          ],
+          [
+            77,
+            "Barrel cuff.R",
+            "Lead/Arm.L",
+            76
+          ],
+          [
+            77,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            542
+          ],
+          [
+            77,
+            "Barrel cuff.R",
+            "Lead/lining.L",
+            150
+          ],
+          [
+            77,
+            "lining.R",
+            "Lead/Arm.L",
+            79
+          ],
+          [
+            77,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            298
+          ],
+          [
+            77,
+            "lining.R",
+            "Lead/lining.L",
+            99
+          ],
+          [
+            78,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            199
+          ],
+          [
+            78,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            196
+          ],
+          [
+            78,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            758
+          ],
+          [
+            78,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            258
+          ],
+          [
+            78,
+            "Sleeve hem.R",
+            "Lead/Arm.L",
+            276
+          ],
+          [
+            78,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            572
+          ],
+          [
+            78,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            268
+          ],
+          [
+            78,
+            "Barrel cuff.R",
+            "Lead/Arm.L",
+            122
+          ],
+          [
+            78,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            802
+          ],
+          [
+            78,
+            "Barrel cuff.R",
+            "Lead/lining.L",
+            280
+          ],
+          [
+            78,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            173
+          ],
+          [
+            78,
+            "lining.R",
+            "Lead/Arm.L",
+            105
+          ],
+          [
+            78,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            360
+          ],
+          [
+            78,
+            "lining.R",
+            "Lead/lining.L",
+            125
+          ],
+          [
+            79,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            140
+          ],
+          [
+            79,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            272
+          ],
+          [
+            79,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            914
+          ],
+          [
+            79,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            318
+          ],
+          [
+            79,
+            "Sleeve hem.R",
+            "Lead/Arm.L",
+            278
+          ],
+          [
+            79,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            560
+          ],
+          [
+            79,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            274
+          ],
+          [
+            79,
+            "Barrel cuff.R",
+            "Lead/Arm.L",
+            192
+          ],
+          [
+            79,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            770
+          ],
+          [
+            79,
+            "Barrel cuff.R",
+            "Lead/lining.L",
+            363
+          ],
+          [
+            79,
+            "Shirt sleeve lining.R",
+            "Lead/Arm.L",
+            102
+          ],
+          [
+            79,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            654
+          ],
+          [
+            79,
+            "Shirt sleeve lining.R",
+            "Lead/lining.L",
+            262
+          ],
+          [
+            79,
+            "lining.R",
+            "Lead/Arm.L",
+            126
+          ],
+          [
+            79,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            429
+          ],
+          [
+            79,
+            "lining.R",
+            "Lead/lining.L",
+            147
+          ],
+          [
+            80,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            238
+          ],
+          [
+            80,
+            "Arm.R",
+            "Lead/lining.L",
+            40
+          ],
+          [
+            80,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            358
+          ],
+          [
+            80,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            1084
+          ],
+          [
+            80,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            386
+          ],
+          [
+            80,
+            "Sleeve hem.R",
+            "Lead/Arm.L",
+            270
+          ],
+          [
+            80,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            562
+          ],
+          [
+            80,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            270
+          ],
+          [
+            80,
+            "Barrel cuff.R",
+            "Lead/Arm.L",
+            158
+          ],
+          [
+            80,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            872
+          ],
+          [
+            80,
+            "Barrel cuff.R",
+            "Lead/lining.L",
+            350
+          ],
+          [
+            80,
+            "Shirt sleeve lining.R",
+            "Lead/Arm.L",
+            280
+          ],
+          [
+            80,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            592
+          ],
+          [
+            80,
+            "Shirt sleeve lining.R",
+            "Lead/lining.L",
+            286
+          ],
+          [
+            80,
+            "lining.R",
+            "Lead/Arm.L",
+            154
+          ],
+          [
+            80,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            509
+          ],
+          [
+            80,
+            "lining.R",
+            "Lead/lining.L",
+            183
+          ],
+          [
+            81,
+            "Arm.R",
+            "Lead/Arm.L",
+            34
+          ],
+          [
+            81,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            298
+          ],
+          [
+            81,
+            "Arm.R",
+            "Lead/lining.L",
+            70
+          ],
+          [
+            81,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            478
+          ],
+          [
+            81,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            1360
+          ],
+          [
+            81,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            472
+          ],
+          [
+            81,
+            "Sleeve hem.R",
+            "Lead/Arm.L",
+            314
+          ],
+          [
+            81,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            626
+          ],
+          [
+            81,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            280
+          ],
+          [
+            81,
+            "Barrel cuff.R",
+            "Lead/Arm.L",
+            100
+          ],
+          [
+            81,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            863
+          ],
+          [
+            81,
+            "Barrel cuff.R",
+            "Lead/lining.L",
+            286
+          ],
+          [
+            81,
+            "Shirt sleeve lining.R",
+            "Lead/Arm.L",
+            276
+          ],
+          [
+            81,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            560
+          ],
+          [
+            81,
+            "Shirt sleeve lining.R",
+            "Lead/lining.L",
+            272
+          ],
+          [
+            81,
+            "lining.R",
+            "Lead/Arm.L",
+            200
+          ],
+          [
+            81,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            608
+          ],
+          [
+            81,
+            "lining.R",
+            "Lead/lining.L",
+            218
+          ],
+          [
+            82,
+            "Arm.R",
+            "Lead/Arm.L",
+            46
+          ],
+          [
+            82,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            326
+          ],
+          [
+            82,
+            "Arm.R",
+            "Lead/lining.L",
+            80
+          ],
+          [
+            82,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            564
+          ],
+          [
+            82,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            1618
+          ],
+          [
+            82,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            568
+          ],
+          [
+            82,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            584
+          ],
+          [
+            82,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            274
+          ],
+          [
+            82,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            676
+          ],
+          [
+            82,
+            "Barrel cuff.R",
+            "Lead/lining.L",
+            208
+          ],
+          [
+            82,
+            "Shirt sleeve lining.R",
+            "Lead/Arm.L",
+            132
+          ],
+          [
+            82,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            586
+          ],
+          [
+            82,
+            "Shirt sleeve lining.R",
+            "Lead/lining.L",
+            282
+          ],
+          [
+            82,
+            "lining.R",
+            "Lead/Arm.L",
+            265
+          ],
+          [
+            82,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            765
+          ],
+          [
+            82,
+            "lining.R",
+            "Lead/lining.L",
+            260
+          ],
+          [
+            83,
+            "Arm.R",
+            "Lead/Arm.L",
+            44
+          ],
+          [
+            83,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            348
+          ],
+          [
+            83,
+            "Arm.R",
+            "Lead/lining.L",
+            88
+          ],
+          [
+            83,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            600
+          ],
+          [
+            83,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            1814
+          ],
+          [
+            83,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            642
+          ],
+          [
+            83,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            590
+          ],
+          [
+            83,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            284
+          ],
+          [
+            83,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            446
+          ],
+          [
+            83,
+            "Barrel cuff.R",
+            "Lead/lining.L",
+            126
+          ],
+          [
+            83,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            607
+          ],
+          [
+            83,
+            "Shirt sleeve lining.R",
+            "Lead/lining.L",
+            282
+          ],
+          [
+            83,
+            "lining.R",
+            "Lead/Arm.L",
+            272
+          ],
+          [
+            83,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            843
+          ],
+          [
+            83,
+            "lining.R",
+            "Lead/lining.L",
+            296
+          ],
+          [
+            84,
+            "Arm.R",
+            "Lead/Arm.L",
+            36
+          ],
+          [
+            84,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            350
+          ],
+          [
+            84,
+            "Arm.R",
+            "Lead/lining.L",
+            88
+          ],
+          [
+            84,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            624
+          ],
+          [
+            84,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2032
+          ],
+          [
+            84,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            746
+          ],
+          [
+            84,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            610
+          ],
+          [
+            84,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            224
+          ],
+          [
+            84,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            258
+          ],
+          [
+            84,
+            "Barrel cuff.R",
+            "Lead/lining.L",
+            52
+          ],
+          [
+            84,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            622
+          ],
+          [
+            84,
+            "Shirt sleeve lining.R",
+            "Lead/lining.L",
+            286
+          ],
+          [
+            84,
+            "lining.R",
+            "Lead/Arm.L",
+            284
+          ],
+          [
+            84,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            928
+          ],
+          [
+            84,
+            "lining.R",
+            "Lead/lining.L",
+            331
+          ],
+          [
+            85,
+            "Arm.R",
+            "Lead/Arm.L",
+            38
+          ],
+          [
+            85,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            346
+          ],
+          [
+            85,
+            "Arm.R",
+            "Lead/lining.L",
+            88
+          ],
+          [
+            85,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            634
+          ],
+          [
+            85,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2195
+          ],
+          [
+            85,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            750
+          ],
+          [
+            85,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            266
+          ],
+          [
+            85,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            62
+          ],
+          [
+            85,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            384
+          ],
+          [
+            85,
+            "lining.R",
+            "Lead/Arm.L",
+            292
+          ],
+          [
+            85,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1008
+          ],
+          [
+            85,
+            "lining.R",
+            "Lead/lining.L",
+            361
+          ],
+          [
+            86,
+            "Arm.R",
+            "Lead/Arm.L",
+            34
+          ],
+          [
+            86,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            342
+          ],
+          [
+            86,
+            "Arm.R",
+            "Lead/lining.L",
+            86
+          ],
+          [
+            86,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            646
+          ],
+          [
+            86,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2226
+          ],
+          [
+            86,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            766
+          ],
+          [
+            86,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            26
+          ],
+          [
+            86,
+            "lining.R",
+            "Lead/Arm.L",
+            294
+          ],
+          [
+            86,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1067
+          ],
+          [
+            86,
+            "lining.R",
+            "Lead/lining.L",
+            360
+          ],
+          [
+            87,
+            "Arm.R",
+            "Lead/Arm.L",
+            40
+          ],
+          [
+            87,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            354
+          ],
+          [
+            87,
+            "Arm.R",
+            "Lead/lining.L",
+            86
+          ],
+          [
+            87,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            654
+          ],
+          [
+            87,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2268
+          ],
+          [
+            87,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            780
+          ],
+          [
+            87,
+            "lining.R",
+            "Lead/Arm.L",
+            298
+          ],
+          [
+            87,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1077
+          ],
+          [
+            87,
+            "lining.R",
+            "Lead/lining.L",
+            370
+          ],
+          [
+            88,
+            "Arm.R",
+            "Lead/Arm.L",
+            38
+          ],
+          [
+            88,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            352
+          ],
+          [
+            88,
+            "Arm.R",
+            "Lead/lining.L",
+            90
+          ],
+          [
+            88,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            662
+          ],
+          [
+            88,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2324
+          ],
+          [
+            88,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            794
+          ],
+          [
+            88,
+            "lining.R",
+            "Lead/Arm.L",
+            304
+          ],
+          [
+            88,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1103
+          ],
+          [
+            88,
+            "lining.R",
+            "Lead/lining.L",
+            378
+          ],
+          [
+            89,
+            "Arm.R",
+            "Lead/Arm.L",
+            44
+          ],
+          [
+            89,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            366
+          ],
+          [
+            89,
+            "Arm.R",
+            "Lead/lining.L",
+            96
+          ],
+          [
+            89,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            668
+          ],
+          [
+            89,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2374
+          ],
+          [
+            89,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            816
+          ],
+          [
+            89,
+            "lining.R",
+            "Lead/Arm.L",
+            306
+          ],
+          [
+            89,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1125
+          ],
+          [
+            89,
+            "lining.R",
+            "Lead/lining.L",
+            390
+          ],
+          [
+            90,
+            "Arm.R",
+            "Lead/Arm.L",
+            48
+          ],
+          [
+            90,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            368
+          ],
+          [
+            90,
+            "Arm.R",
+            "Lead/lining.L",
+            94
+          ],
+          [
+            90,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            652
+          ],
+          [
+            90,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2436
+          ],
+          [
+            90,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            830
+          ],
+          [
+            90,
+            "lining.R",
+            "Lead/Arm.L",
+            302
+          ],
+          [
+            90,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1144
+          ],
+          [
+            90,
+            "lining.R",
+            "Lead/lining.L",
+            390
+          ],
+          [
+            91,
+            "Arm.R",
+            "Lead/Arm.L",
+            44
+          ],
+          [
+            91,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            352
+          ],
+          [
+            91,
+            "Arm.R",
+            "Lead/lining.L",
+            90
+          ],
+          [
+            91,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            622
+          ],
+          [
+            91,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2447
+          ],
+          [
+            91,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            826
+          ],
+          [
+            91,
+            "lining.R",
+            "Lead/Arm.L",
+            292
+          ],
+          [
+            91,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1142
+          ],
+          [
+            91,
+            "lining.R",
+            "Lead/lining.L",
+            388
+          ],
+          [
+            92,
+            "Arm.R",
+            "Lead/Arm.L",
+            20
+          ],
+          [
+            92,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            312
+          ],
+          [
+            92,
+            "Arm.R",
+            "Lead/lining.L",
+            72
+          ],
+          [
+            92,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            584
+          ],
+          [
+            92,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2421
+          ],
+          [
+            92,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            812
+          ],
+          [
+            92,
+            "lining.R",
+            "Lead/Arm.L",
+            270
+          ],
+          [
+            92,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1123
+          ],
+          [
+            92,
+            "lining.R",
+            "Lead/lining.L",
+            382
+          ],
+          [
+            93,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            240
+          ],
+          [
+            93,
+            "Arm.R",
+            "Lead/lining.L",
+            36
+          ],
+          [
+            93,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            538
+          ],
+          [
+            93,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2365
+          ],
+          [
+            93,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            784
+          ],
+          [
+            93,
+            "lining.R",
+            "Lead/Arm.L",
+            246
+          ],
+          [
+            93,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1078
+          ],
+          [
+            93,
+            "lining.R",
+            "Lead/lining.L",
+            368
+          ],
+          [
+            94,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            88
+          ],
+          [
+            94,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            486
+          ],
+          [
+            94,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2237
+          ],
+          [
+            94,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            742
+          ],
+          [
+            94,
+            "lining.R",
+            "Lead/Arm.L",
+            220
+          ],
+          [
+            94,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1020
+          ],
+          [
+            94,
+            "lining.R",
+            "Lead/lining.L",
+            346
+          ],
+          [
+            95,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            444
+          ],
+          [
+            95,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2104
+          ],
+          [
+            95,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            706
+          ],
+          [
+            95,
+            "lining.R",
+            "Lead/Arm.L",
+            196
+          ],
+          [
+            95,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            952
+          ],
+          [
+            95,
+            "lining.R",
+            "Lead/lining.L",
+            322
+          ],
+          [
+            96,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            408
+          ],
+          [
+            96,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2022
+          ],
+          [
+            96,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            680
+          ],
+          [
+            96,
+            "lining.R",
+            "Lead/Arm.L",
+            180
+          ],
+          [
+            96,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            910
+          ],
+          [
+            96,
+            "lining.R",
+            "Lead/lining.L",
+            304
+          ],
+          [
+            97,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            396
+          ],
+          [
+            97,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2008
+          ],
+          [
+            97,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            664
+          ],
+          [
+            97,
+            "lining.R",
+            "Lead/Arm.L",
+            172
+          ],
+          [
+            97,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            896
+          ],
+          [
+            97,
+            "lining.R",
+            "Lead/lining.L",
+            300
+          ],
+          [
+            98,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            402
+          ],
+          [
+            98,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2050
+          ],
+          [
+            98,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            684
+          ],
+          [
+            98,
+            "lining.R",
+            "Lead/Arm.L",
+            174
+          ],
+          [
+            98,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            909
+          ],
+          [
+            98,
+            "lining.R",
+            "Lead/lining.L",
+            308
+          ],
+          [
+            99,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            416
+          ],
+          [
+            99,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2160
+          ],
+          [
+            99,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            706
+          ],
+          [
+            99,
+            "lining.R",
+            "Lead/Arm.L",
+            184
+          ],
+          [
+            99,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            938
+          ],
+          [
+            99,
+            "lining.R",
+            "Lead/lining.L",
+            314
+          ],
+          [
+            100,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            444
+          ],
+          [
+            100,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2206
+          ],
+          [
+            100,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            728
+          ],
+          [
+            100,
+            "lining.R",
+            "Lead/Arm.L",
+            194
+          ],
+          [
+            100,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            976
+          ],
+          [
+            100,
+            "lining.R",
+            "Lead/lining.L",
+            328
+          ],
+          [
+            101,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            458
+          ],
+          [
+            101,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2248
+          ],
+          [
+            101,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            738
+          ],
+          [
+            101,
+            "lining.R",
+            "Lead/Arm.L",
+            204
+          ],
+          [
+            101,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1068
+          ],
+          [
+            101,
+            "lining.R",
+            "Lead/lining.L",
+            336
+          ],
+          [
+            102,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            466
+          ],
+          [
+            102,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2340
+          ],
+          [
+            102,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            752
+          ],
+          [
+            102,
+            "lining.R",
+            "Lead/Arm.L",
+            204
+          ],
+          [
+            102,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1120
+          ],
+          [
+            102,
+            "lining.R",
+            "Lead/lining.L",
+            338
+          ],
+          [
+            103,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            466
+          ],
+          [
+            103,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2442
+          ],
+          [
+            103,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            764
+          ],
+          [
+            103,
+            "lining.R",
+            "Lead/Arm.L",
+            210
+          ],
+          [
+            103,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1220
+          ],
+          [
+            103,
+            "lining.R",
+            "Lead/lining.L",
+            364
+          ],
+          [
+            104,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            468
+          ],
+          [
+            104,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2474
+          ],
+          [
+            104,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            800
+          ],
+          [
+            104,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            148
+          ],
+          [
+            104,
+            "lining.R",
+            "Lead/Arm.L",
+            212
+          ],
+          [
+            104,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1232
+          ],
+          [
+            104,
+            "lining.R",
+            "Lead/lining.L",
+            402
+          ],
+          [
+            105,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            28
+          ],
+          [
+            105,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            476
+          ],
+          [
+            105,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2452
+          ],
+          [
+            105,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            818
+          ],
+          [
+            105,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            394
+          ],
+          [
+            105,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            62
+          ],
+          [
+            105,
+            "lining.R",
+            "Lead/Arm.L",
+            214
+          ],
+          [
+            105,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1237
+          ],
+          [
+            105,
+            "lining.R",
+            "Lead/lining.L",
+            400
+          ],
+          [
+            106,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            94
+          ],
+          [
+            106,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            484
+          ],
+          [
+            106,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2452
+          ],
+          [
+            106,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            826
+          ],
+          [
+            106,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            478
+          ],
+          [
+            106,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            146
+          ],
+          [
+            106,
+            "lining.R",
+            "Lead/Arm.L",
+            224
+          ],
+          [
+            106,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1271
+          ],
+          [
+            106,
+            "lining.R",
+            "Lead/lining.L",
+            444
+          ],
+          [
+            107,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            136
+          ],
+          [
+            107,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            502
+          ],
+          [
+            107,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2470
+          ],
+          [
+            107,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            858
+          ],
+          [
+            107,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            580
+          ],
+          [
+            107,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            188
+          ],
+          [
+            107,
+            "lining.R",
+            "Lead/Arm.L",
+            236
+          ],
+          [
+            107,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1216
+          ],
+          [
+            107,
+            "lining.R",
+            "Lead/lining.L",
+            461
+          ],
+          [
+            108,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            276
+          ],
+          [
+            108,
+            "Arm.R",
+            "Lead/lining.L",
+            46
+          ],
+          [
+            108,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            532
+          ],
+          [
+            108,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2477
+          ],
+          [
+            108,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            880
+          ],
+          [
+            108,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            626
+          ],
+          [
+            108,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            232
+          ],
+          [
+            108,
+            "lining.R",
+            "Lead/Arm.L",
+            250
+          ],
+          [
+            108,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1220
+          ],
+          [
+            108,
+            "lining.R",
+            "Lead/lining.L",
+            441
+          ],
+          [
+            109,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            336
+          ],
+          [
+            109,
+            "Arm.R",
+            "Lead/lining.L",
+            80
+          ],
+          [
+            109,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            552
+          ],
+          [
+            109,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2468
+          ],
+          [
+            109,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            884
+          ],
+          [
+            109,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            658
+          ],
+          [
+            109,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            276
+          ],
+          [
+            109,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            60
+          ],
+          [
+            109,
+            "lining.R",
+            "Lead/Arm.L",
+            260
+          ],
+          [
+            109,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1201
+          ],
+          [
+            109,
+            "lining.R",
+            "Lead/lining.L",
+            431
+          ],
+          [
+            110,
+            "Arm.R",
+            "Lead/Arm.L",
+            28
+          ],
+          [
+            110,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            382
+          ],
+          [
+            110,
+            "Arm.R",
+            "Lead/lining.L",
+            96
+          ],
+          [
+            110,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            576
+          ],
+          [
+            110,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2473
+          ],
+          [
+            110,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            874
+          ],
+          [
+            110,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            642
+          ],
+          [
+            110,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            300
+          ],
+          [
+            110,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            56
+          ],
+          [
+            110,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            210
+          ],
+          [
+            110,
+            "lining.R",
+            "Lead/Arm.L",
+            270
+          ],
+          [
+            110,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1207
+          ],
+          [
+            110,
+            "lining.R",
+            "Lead/lining.L",
+            433
+          ],
+          [
+            111,
+            "Arm.R",
+            "Lead/Arm.L",
+            30
+          ],
+          [
+            111,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            398
+          ],
+          [
+            111,
+            "Arm.R",
+            "Lead/lining.L",
+            102
+          ],
+          [
+            111,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            588
+          ],
+          [
+            111,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2463
+          ],
+          [
+            111,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            866
+          ],
+          [
+            111,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            630
+          ],
+          [
+            111,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            300
+          ],
+          [
+            111,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            98
+          ],
+          [
+            111,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            356
+          ],
+          [
+            111,
+            "lining.R",
+            "Lead/Arm.L",
+            276
+          ],
+          [
+            111,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1187
+          ],
+          [
+            111,
+            "lining.R",
+            "Lead/lining.L",
+            421
+          ],
+          [
+            112,
+            "Arm.R",
+            "Lead/Arm.L",
+            34
+          ],
+          [
+            112,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            414
+          ],
+          [
+            112,
+            "Arm.R",
+            "Lead/lining.L",
+            104
+          ],
+          [
+            112,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            584
+          ],
+          [
+            112,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2406
+          ],
+          [
+            112,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            854
+          ],
+          [
+            112,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            620
+          ],
+          [
+            112,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            304
+          ],
+          [
+            112,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            132
+          ],
+          [
+            112,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            452
+          ],
+          [
+            112,
+            "lining.R",
+            "Lead/Arm.L",
+            276
+          ],
+          [
+            112,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1161
+          ],
+          [
+            112,
+            "lining.R",
+            "Lead/lining.L",
+            418
+          ],
+          [
+            113,
+            "Arm.R",
+            "Lead/Arm.L",
+            28
+          ],
+          [
+            113,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            406
+          ],
+          [
+            113,
+            "Arm.R",
+            "Lead/lining.L",
+            106
+          ],
+          [
+            113,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            582
+          ],
+          [
+            113,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2348
+          ],
+          [
+            113,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            830
+          ],
+          [
+            113,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            646
+          ],
+          [
+            113,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            290
+          ],
+          [
+            113,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            210
+          ],
+          [
+            113,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            506
+          ],
+          [
+            113,
+            "Shirt sleeve lining.R",
+            "Lead/lining.L",
+            54
+          ],
+          [
+            113,
+            "lining.R",
+            "Lead/Arm.L",
+            272
+          ],
+          [
+            113,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1133
+          ],
+          [
+            113,
+            "lining.R",
+            "Lead/lining.L",
+            397
+          ],
+          [
+            114,
+            "Arm.R",
+            "Lead/Arm.L",
+            22
+          ],
+          [
+            114,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            400
+          ],
+          [
+            114,
+            "Arm.R",
+            "Lead/lining.L",
+            104
+          ],
+          [
+            114,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            580
+          ],
+          [
+            114,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2272
+          ],
+          [
+            114,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            802
+          ],
+          [
+            114,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            612
+          ],
+          [
+            114,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            290
+          ],
+          [
+            114,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            256
+          ],
+          [
+            114,
+            "Barrel cuff.R",
+            "Lead/lining.L",
+            14
+          ],
+          [
+            114,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            536
+          ],
+          [
+            114,
+            "Shirt sleeve lining.R",
+            "Lead/lining.L",
+            162
+          ],
+          [
+            114,
+            "lining.R",
+            "Lead/Arm.L",
+            272
+          ],
+          [
+            114,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1098
+          ],
+          [
+            114,
+            "lining.R",
+            "Lead/lining.L",
+            391
+          ],
+          [
+            115,
+            "Arm.R",
+            "Lead/Arm.L",
+            20
+          ],
+          [
+            115,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            398
+          ],
+          [
+            115,
+            "Arm.R",
+            "Lead/lining.L",
+            102
+          ],
+          [
+            115,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            578
+          ],
+          [
+            115,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2248
+          ],
+          [
+            115,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            792
+          ],
+          [
+            115,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            602
+          ],
+          [
+            115,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            296
+          ],
+          [
+            115,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            318
+          ],
+          [
+            115,
+            "Barrel cuff.R",
+            "Lead/lining.L",
+            46
+          ],
+          [
+            115,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            582
+          ],
+          [
+            115,
+            "Shirt sleeve lining.R",
+            "Lead/lining.L",
+            182
+          ],
+          [
+            115,
+            "lining.R",
+            "Lead/Arm.L",
+            268
+          ],
+          [
+            115,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1072
+          ],
+          [
+            115,
+            "lining.R",
+            "Lead/lining.L",
+            389
+          ],
+          [
+            116,
+            "Arm.R",
+            "Lead/Arm.L",
+            20
+          ],
+          [
+            116,
+            "Arm.R",
+            "Lead/Set sleeve.L",
+            416
+          ],
+          [
+            116,
+            "Arm.R",
+            "Lead/lining.L",
+            110
+          ],
+          [
+            116,
+            "Set sleeve.R",
+            "Lead/Arm.L",
+            586
+          ],
+          [
+            116,
+            "Set sleeve.R",
+            "Lead/Set sleeve.L",
+            2228
+          ],
+          [
+            116,
+            "Set sleeve.R",
+            "Lead/lining.L",
+            788
+          ],
+          [
+            116,
+            "Sleeve hem.R",
+            "Lead/Set sleeve.L",
+            608
+          ],
+          [
+            116,
+            "Sleeve hem.R",
+            "Lead/lining.L",
+            288
+          ],
+          [
+            116,
+            "Barrel cuff.R",
+            "Lead/Set sleeve.L",
+            399
+          ],
+          [
+            116,
+            "Barrel cuff.R",
+            "Lead/lining.L",
+            68
+          ],
+          [
+            116,
+            "Shirt sleeve lining.R",
+            "Lead/Set sleeve.L",
+            614
+          ],
+          [
+            116,
+            "Shirt sleeve lining.R",
+            "Lead/lining.L",
+            228
+          ],
+          [
+            116,
+            "lining.R",
+            "Lead/Arm.L",
+            274
+          ],
+          [
+            116,
+            "lining.R",
+            "Lead/Set sleeve.L",
+            1064
+          ],
+          [
+            116,
+            "lining.R",
+            "Lead/lining.L",
+            377
+          ]
+        ]
+      }
+    }
+  },
+  "28c": {
+    "Junior": {
+      "shot": "28c",
+      "actor": "Junior",
+      "frames": 116,
+      "revision": "listener palms v1",
+      "rest": {
+        "arm": "Arm.R",
+        "hold": [
+          1,
+          116
+        ],
+        "frames": 116,
+        "minimum_at_start_mm": 0.713,
+        "minimum_at_release_mm": 0.732,
+        "finger_height_mm": [
+          [
+            18.924,
+            23.296
+          ],
+          [
+            4.019,
+            11.406
+          ],
+          [
+            0.701,
+            0.819
+          ],
+          [
+            0.723,
+            0.808
+          ],
+          [
+            3.73,
+            4.145
+          ]
+        ],
+        "pad_drift_mm": [
+          0.129,
+          0.129
+        ]
+      },
+      "wrists": {
+        ".R": {
+          "ticks": [
+            1,
+            116
+          ],
+          "checked": 116,
+          "shirt_mm": [
+            3.9,
+            5.634,
+            11.77
+          ],
+          "edge_mm": [
+            4.139,
+            6.214,
+            11.77
+          ],
+          "jacket_to_shirt_mm": [
+            2.558,
+            4.625,
+            6.168
+          ],
+          "jacket_to_arm_mm": [
+            6.58,
+            10.312,
+            15.238
+          ],
+          "upper_contact_ticks": [],
+          "closest_upper_contact_mm": null
+        },
+        ".L": {
+          "ticks": [
+            1,
+            116
+          ],
+          "checked": 116,
+          "shirt_mm": [
+            4.344,
+            5.869,
+            12.65
+          ],
+          "edge_mm": [
+            4.344,
+            6.306,
+            12.65
+          ],
+          "jacket_to_shirt_mm": [
+            2.152,
+            4.657,
+            6.14
+          ],
+          "jacket_to_arm_mm": [
+            6.667,
+            10.559,
+            15.242
+          ],
+          "upper_contact_ticks": [],
+          "closest_upper_contact_mm": null
+        }
+      },
+      "checks": 36192,
+      "against_lead": 16704,
+      "touch": [],
+      "reply": {
+        "hand": ".L",
+        "travel_z_mm": 58.733,
+        "max_step_mm": 4.161,
+        "cue": 39,
+        "palm_z": [
+          -0.3058,
+          0.5809,
+          -0.6031
+        ]
+      }
+    },
+    "Senior": {
+      "shot": "28c",
+      "actor": "Senior",
+      "frames": 116,
+      "revision": "listener palms v1",
+      "rest": {
+        "arm": "Arm.L",
+        "hold": [
+          1,
+          116
+        ],
+        "frames": 116,
+        "minimum_at_start_mm": 0.722,
+        "minimum_at_release_mm": 0.887,
+        "finger_height_mm": [
+          [
+            20.949,
+            25.871
+          ],
+          [
+            4.097,
+            12.695
+          ],
+          [
+            0.721,
+            0.992
+          ],
+          [
+            0.778,
+            0.947
+          ],
+          [
+            3.238,
+            3.873
+          ]
+        ],
+        "pad_drift_mm": [
+          0.395,
+          0.395
+        ]
+      },
+      "wrists": {
+        ".R": {
+          "ticks": [
+            1,
+            116
+          ],
+          "checked": 116,
+          "shirt_mm": [
+            5.434,
+            7.637,
+            15.072
+          ],
+          "edge_mm": [
+            7.204,
+            9.032,
+            15.072
+          ],
+          "jacket_to_shirt_mm": [
+            3.901,
+            7.079,
+            14.125
+          ],
+          "jacket_to_arm_mm": [
+            10.284,
+            14.572,
+            22.915
+          ],
+          "upper_contact_ticks": [],
+          "closest_upper_contact_mm": null
+        },
+        ".L": {
+          "ticks": [
+            1,
+            116
+          ],
+          "checked": 116,
+          "shirt_mm": [
+            3.941,
+            4.949,
+            8.658
+          ],
+          "edge_mm": [
+            4.324,
+            6.824,
+            8.658
+          ],
+          "jacket_to_shirt_mm": [
+            2.569,
+            6.043,
+            14.277
+          ],
+          "jacket_to_arm_mm": [
+            6.751,
+            10.491,
+            19.616
+          ],
+          "upper_contact_ticks": [],
+          "closest_upper_contact_mm": null
+        }
+      },
+      "checks": 36192,
+      "against_lead": 16704,
+      "touch": [],
+      "reply": {
+        "hand": ".R",
+        "travel_z_mm": 78.077,
+        "max_step_mm": 4.467,
+        "cue": 75,
+        "palm_z": [
+          -0.8089,
+          -0.0873,
+          -0.8367
+        ]
+      },
+      "watch": {
+        "revision": "senior wristwatch v1",
+        "pull_mm": 32.0,
+        "parts": [
+          "Watch back.L",
+          "Watch band.L",
+          "Watch case.L",
+          "Watch dial.L",
+          "Watch hand 0.L",
+          "Watch hand 1.L",
+          "Watch hour 00.L",
+          "Watch hour 01.L",
+          "Watch hour 02.L",
+          "Watch hour 03.L",
+          "Watch hour 04.L",
+          "Watch hour 05.L",
+          "Watch hour 06.L",
+          "Watch hour 07.L",
+          "Watch hour 08.L",
+          "Watch hour 09.L",
+          "Watch hour 10.L",
+          "Watch hour 11.L",
+          "Watch pivot.L"
+        ],
+        "layers": [
+          "arm",
+          "edge",
+          "facing",
+          "hem",
+          "inside",
+          "shirt",
+          "sleeve"
+        ],
+        "checked": 116,
+        "tests": 15428
+      }
+    }
+  }
+}

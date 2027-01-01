@@ -287,13 +287,13 @@ def patterns(shot):
     return pieces
 
 
-def panel(a, label, q):
+def panel(a, label, q, *, stock=None):
     from sweep_barrel import close_coat
 
     tag = label[-2:]
     if tag not in TAGS or label[:-2] not in ("Set sleeve", "Barrel cuff"):
         return
-    band, outer = patterns(a.shot)[a.who, tag]
+    band, outer = patterns(stock or a.shot)[a.who, tag]
     if label.startswith("Set sleeve"):
         delta = close_coat(q, a.axes, outer)
         if not hasattr(a, "sleeve_deltas"):

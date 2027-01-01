@@ -14,8 +14,8 @@
     "sections": 99968,
     "extra_view_frames": 0,
     "layer_rays": 6397952,
-    "paired": 6162062,
-    "open_directions": 235890,
+    "paired": 6151350,
+    "open_directions": 246602,
     "missing_skin": 0,
     "inward_rays": 0
   },
@@ -118,7 +118,7 @@
       "Senior": {
         "frames": 116,
         "keys": 116,
-        "paired": 51034,
+        "paired": 50717,
         "review": {}
       }
     },
@@ -196,13 +196,13 @@
       "Junior": {
         "frames": 117,
         "keys": 117,
-        "paired": 59857,
+        "paired": 58624,
         "review": {}
       },
       "Senior": {
         "frames": 117,
         "keys": 117,
-        "paired": 51479,
+        "paired": 50629,
         "review": {}
       }
     },
@@ -216,13 +216,13 @@
       "Junior": {
         "frames": 247,
         "keys": 247,
-        "paired": 126360,
+        "paired": 123838,
         "review": {}
       },
       "Senior": {
         "frames": 247,
         "keys": 247,
-        "paired": 108501,
+        "paired": 106846,
         "review": {}
       }
     },
@@ -509,13 +509,13 @@
       "Junior": {
         "frames": 116,
         "keys": 116,
-        "paired": 59354,
+        "paired": 58136,
         "review": {}
       },
       "Senior": {
         "frames": 116,
         "keys": 116,
-        "paired": 51034,
+        "paired": 50162,
         "review": {}
       }
     },
@@ -529,13 +529,13 @@
       "Junior": {
         "frames": 116,
         "keys": 116,
-        "paired": 59351,
+        "paired": 58136,
         "review": {}
       },
       "Senior": {
         "frames": 116,
         "keys": 116,
-        "paired": 51034,
+        "paired": 50204,
         "review": {}
       }
     },

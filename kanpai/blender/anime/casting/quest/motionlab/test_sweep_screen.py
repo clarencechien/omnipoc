@@ -62,7 +62,7 @@ class Screen(unittest.TestCase):
         chapters = {row["k"]: row for row in desk.chapters()}
         entries = [e for row in chapters.values() for e in row["marks"]]
         steps = [e for e in entries if "sole" in e]
-        self.assertEqual(len(entries), 217)
+        self.assertEqual(len(entries), 227)
         self.assertEqual(
             [e["tick"] for e in chapters["26"]["marks"]],
             [21, 24, 27, 67, 83, 132, 141, 170, 177, 203, 207],
@@ -75,7 +75,9 @@ class Screen(unittest.TestCase):
             self.assertEqual(bool(ticks), row["new"])
             self.assertTrue(all(1 <= n <= row["n"] for n in ticks))
         self.assertTrue(
-            {54, 56, 66, 69, 81, 84, 86}.issubset({q["tick"] for q in chapters["28b"]["marks"]})
+            {1, 12, 54, 56, 62, 66, 69, 81, 84, 86}.issubset(
+                {q["tick"] for q in chapters["28b"]["marks"]}
+            )
         )
         self.assertTrue(
             {29, 46, 68, 97, 115, 116}.issubset({q["tick"] for q in chapters["19"]["marks"]})

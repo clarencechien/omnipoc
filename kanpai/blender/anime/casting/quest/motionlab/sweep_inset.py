@@ -95,11 +95,14 @@ def fit(a):
         angle, extent, width = 0.38, (0.115, 0.114, 0.093), 0.072
         limits[".L"] = (0.006, 0.027)
     elif senior and (a.take.shot in ("15", "19") or a.take.shot in SEATED_REST):
-        # Typing brings both elbows forward. At the pub only his right
-        # arm turns under the armhole and we keep the original left drape.
+        # Typing brings both elbows forward. At the pub the right arm
+        # turns under the armhole. Keep the left pattern in place.
         angle, extent, width = 0.55, (0.147, 0.114, 0.093), 0.074
         if a.take.shot in SEATED_REST:
-            limits[".L"] = (0.006, 0.026)
+            # Resting on the left pads brings the inner upper arm under
+            # the jacket. Allow the same outer clearance as the birthday
+            # fitting, including the return from the table edge.
+            limits[".L"] = (0.010, 0.036)
     elif a.take.shot in ("11", "28a") or (not senior and a.take.shot in SEATED_REST[1:]):
         # The glasses meet across the table. The fold now starts at a
         # different notch around the seam from a two-handed clap.

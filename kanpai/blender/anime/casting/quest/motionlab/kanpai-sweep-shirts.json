@@ -43,11 +43,11 @@
       "frames": 116,
       "sides": {
         ".R": {
-          "tested": 1202,
+          "tested": 7383,
           "review": []
         },
         ".L": {
-          "tested": 16790,
+          "tested": 18509,
           "review": []
         }
       }
@@ -57,11 +57,11 @@
       "frames": 117,
       "sides": {
         ".R": {
-          "tested": 1223,
+          "tested": 22925,
           "review": []
         },
         ".L": {
-          "tested": 16829,
+          "tested": 23003,
           "review": []
         }
       }
@@ -71,11 +71,11 @@
       "frames": 247,
       "sides": {
         ".R": {
-          "tested": 2662,
+          "tested": 50144,
           "review": []
         },
         ".L": {
-          "tested": 34703,
+          "tested": 48808,
           "review": []
         }
       }
@@ -85,11 +85,11 @@
       "frames": 116,
       "sides": {
         ".R": {
-          "tested": 1202,
+          "tested": 22506,
           "review": []
         },
         ".L": {
-          "tested": 16790,
+          "tested": 22861,
           "review": []
         }
       }
@@ -99,11 +99,11 @@
       "frames": 116,
       "sides": {
         ".R": {
-          "tested": 1202,
+          "tested": 21851,
           "review": []
         },
         ".L": {
-          "tested": 16790,
+          "tested": 22861,
           "review": []
         }
       }

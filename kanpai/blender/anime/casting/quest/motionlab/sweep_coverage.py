@@ -510,6 +510,7 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
         from sweep_office import require as require_office
         import sweep_pair_cuffs as pairs
         import sweep_flanks, sweep_claps, sweep_contact, sweep_desk, sweep_clinic, sweep_scope, sweep_sight
+        import sweep_listener_check
         import sweep_pocket_check, sweep_collar, sweep_stationery_check, sweep_stock, sweep_seam
         import sweep_wave_check, sweep_reaction, sweep_thumb_check
         import sweep_dial_check, sweep_dial_exit
@@ -532,6 +533,8 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
             require_barrels(takes, read(checks / "kanpai-sweep-barrel.json")),
             "",
             require_sip(takes["13"], read(checks / "kanpai-sweep-sip.json")),
+            "",
+            sweep_listener_check.require(takes, read(checks / "kanpai-sweep-listeners.json")),
             "",
             sweep_dial_check.require(takes["28b"], read(checks / "kanpai-sweep-dial.json"), rig),
             "",

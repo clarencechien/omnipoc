@@ -37,6 +37,9 @@ def prepare(t, work, *, before_dial=None):
     sweep_prop_grip.fit(t)
     table.plan(t)
     sweep_gait.perform(t, work)
+    import sweep_listener
+
+    sweep_listener.pose(t, work)
     motion.perform(t)
     if t.shot == "28b":
         import sweep_dial

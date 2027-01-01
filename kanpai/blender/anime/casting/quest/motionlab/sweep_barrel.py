@@ -147,6 +147,10 @@ def office(shot, who):
 def tailor_panel(a, label, q):
     import sweep_pair_cuffs as pairs
 
+    import sweep_listener
+
+    if a.who in sweep_listener.ACTORS.get(a.shot, ()):
+        return pairs.panel(a, label, q, stock="26")
     if a.who in pairs.CAST.get(a.shot, ()):
         import sweep_sleeve
 

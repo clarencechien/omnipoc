@@ -78,6 +78,14 @@ def uchiwa():
 
 BIRTHDAY_MUGS = ((-0.436, 0.266, 3.0), (0.434, 0.256, 0.06))
 LAST_SERVICE_FRAME = 61
+# The collision rehearsal uses these same glass positions and handle turns.
+LISTENER_MUGS = {
+    "09": [(-0.421, 0.243, 3.0), (0.426, 0.227, 0.11), (-0.012, 0.332, 0.11)],
+    "12": [(-0.452, 0.213, 3.11), (0.457, 0.241, -0.03)],
+    "13": [(-0.47, 0.218, 3.094), (0.474, 0.255, 0.11)],
+}
+LISTENER_MUGS["28b"] = LISTENER_MUGS["12"]
+LISTENER_MUGS["28c"] = LISTENER_MUGS["13"]
 
 
 def service_lens(i, pos):
@@ -148,13 +156,13 @@ class Party:
         if shot == "09":
             lead = cast.captain(work)
             self.drivers.append((uchiwa(), lead.fan))
-            self.mugs = [(-0.421, 0.243, 3.0), (0.426, 0.227, 0.11), (-0.012, 0.332, 0.11)]
+            self.mugs = LISTENER_MUGS[shot]
         elif shot in ("12", "28b"):
             lead = cast.encore(work, shot)
-            self.mugs = [(-0.452, 0.213, 3.11), (0.457, 0.241, -0.03)]
+            self.mugs = LISTENER_MUGS[shot]
         elif shot in ("13", "28c"):
             lead = cast.sip(work, shot)
-            self.mugs = [(-0.47, 0.218, 3.094), (0.474, 0.255, 0.11)]
+            self.mugs = LISTENER_MUGS[shot]
         elif self.birthday_service:
             lead = cast.birthday(work, shot)
             if shot == "27":
@@ -345,6 +353,11 @@ class Party:
                     3.74,
                     self.head["Lead"][i - 1],
                 )
+
+        if shot in LISTENER_MUGS:
+            adjust = getattr(self.actors["Senior"].take, "listener_lens", None)
+            if adjust is not None:
+                cam.data.lens *= adjust(shot, i)
 
     def close(self):
         self.players.close()

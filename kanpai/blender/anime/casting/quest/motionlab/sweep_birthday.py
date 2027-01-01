@@ -13,10 +13,12 @@ import numpy as np
 class Pads:
     """Track the palm support on the actual skin before translating it to cake space."""
 
-    def __init__(self, who):
+    def __init__(self, who, *, through=None):
         from sweep_waiting import LAND
 
         self.tag, _, _, _, self.down, self.up, self.free = LAND[who]
+        if through is not None:
+            self.down, self.up, self.free = 1, through, through
         self.arm = "Arm" + self.tag
         self.groups = None
         self.heights = []
@@ -76,6 +78,12 @@ def require_rest(who, report):
         or report.get("frames") != pose.up - pose.down + 1
     ):
         raise ValueError("Missing the full pause before applause")
+    if not 5 < report["minimum_at_start_mm"] < 60 or not 8 < report["minimum_at_release_mm"] < 200:
+        raise ValueError(("Check the arrival and release", who))
+    check_pads(who, report)
+
+
+def check_pads(who, report):
     spans = np.asarray(report["finger_height_mm"], float)
     drift = np.asarray(report["pad_drift_mm"], float)
     if (
@@ -89,8 +97,6 @@ def require_rest(who, report):
         or not np.isfinite(drift).all()
         or (drift < 0).any()
         or drift.max() > 0.6
-        or not 5 < report["minimum_at_start_mm"] < 60
-        or not 8 < report["minimum_at_release_mm"] < 200
     ):
         raise ValueError(("Check finger support and release", who, report))
 

@@ -9085,14 +9085,14 @@
           "height": 0.72
         },
         "waiting": {
-          "revision": "cake anticipation v2",
+          "revision": "cake support v3",
           "return_tick": 180,
           "first_clap_tick": 203,
           "arms": {
             ".R": {
               "peak_tip_step_mm": 19.68,
-              "peak_extra_step_mm": 5.28,
-              "wrist_height_change_range_mm": 42.48
+              "peak_extra_step_mm": 7.98,
+              "wrist_height_change_range_mm": 83.29
             },
             ".L": {
               "peak_tip_step_mm": 21.48,
@@ -9245,7 +9245,7 @@
           "height": 0.72
         },
         "waiting": {
-          "revision": "cake anticipation v2",
+          "revision": "cake support v3",
           "return_tick": 190,
           "first_clap_tick": 207,
           "arms": {
@@ -9256,8 +9256,8 @@
             },
             ".L": {
               "peak_tip_step_mm": 24.8,
-              "peak_extra_step_mm": 6.0,
-              "wrist_height_change_range_mm": 25.4
+              "peak_extra_step_mm": 8.7,
+              "wrist_height_change_range_mm": 70.04
             }
           }
         },

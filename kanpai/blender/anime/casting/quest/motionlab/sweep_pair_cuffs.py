@@ -577,10 +577,12 @@ def require(takes, reports, rig):
             or any(not 0 < row["peak_extra_step_mm"] <= 9 for row in rest["arms"].values())
         ):
             raise ValueError((who, "Check the handover to the first clap"))
+    pauses = sum(record["rest"]["frames"] for record in reports["26"]["place_setting"].values())
     links = "、".join(f"[{k}](kanpai-sweep-cuffs-{k}.json)" for k in sorted(CAST))
     return (
         f"第 {links} 鏡共查 {count:,} 個單側腕部影格，分開量左右兩手的襯衫與外套。"
-        "另檢查許願時前輩、後輩的餐具與手部間距，並核對兩人第一次拍手前後的指節位置。"
+        f"許願時另查左右手與餐具。前輩和後輩共 {pauses} 個靠桌影格，"
+        "逐格追蹤中指和無名指的高度與水平位移，再核對第一次拍手的時機。"
         "第 27 鏡第 41 至 108 格的反打已逐格確認前景三人的攝影機可見性。"
     )
 

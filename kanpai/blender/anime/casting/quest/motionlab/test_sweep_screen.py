@@ -62,7 +62,11 @@ class Screen(unittest.TestCase):
         chapters = {row["k"]: row for row in desk.chapters()}
         entries = [e for row in chapters.values() for e in row["marks"]]
         steps = [e for e in entries if "sole" in e]
-        self.assertEqual(len(entries), 210)
+        self.assertEqual(len(entries), 217)
+        self.assertEqual(
+            [e["tick"] for e in chapters["26"]["marks"]],
+            [21, 24, 27, 67, 83, 132, 141, 170, 177, 203, 207],
+        )
         self.assertEqual(len(steps), 101)
         self.assertEqual(sum("落地" in e["name"] for e in steps), 51)
         for key, row in chapters.items():

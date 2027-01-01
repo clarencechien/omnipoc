@@ -7,7 +7,7 @@ performer's rig. End the new pose before any paired-clap constraints engage.
 import numpy as np
 from joints import T, aim, around, bell, length, mul, partial, smooth, unit, vec
 
-REVISION = "cake anticipation v2"
+REVISION = "cake support v3"
 RETURN = {"Junior": 180, "Senior": 190}
 
 # (turn palm down, settle, move back, move across, onset of release,
@@ -38,6 +38,80 @@ def action(who, tag, ticks):
         rotation,
         weight * (0.94 + 0.16 * settle - 0.48 * lift),
     )
+
+
+# The middle and ring pads carry a little of the weight. Use the free
+# pose at frame 83 to set the spacing. Roll, pitch and wrist clearance
+# (degrees, degrees, mm) are fitted to the evaluated hand, not the bones.
+REFERENCE = 83
+LAND = {
+    "Junior": (".R", -21.6, 5.0, 59.82, 27, 132, 170),
+    "Senior": (".L", 31.6, 7.5, 71.53, 21, 141, 177),
+}
+
+
+def envelope(who, ticks):
+    *_, down, up, free = LAND[who]
+    return smooth((ticks + 8) / (down + 8)) * smooth((free - ticks) / (free - up))
+
+
+def rest_hand(t):
+    from joints import point
+    from sweep_table import PUB_TABLE
+    from sweep_motion import hinge
+
+    tag, roll, pitch, height = LAND[t.who][:4]
+    upper, fore, twist, wrist = [key + tag for key in ("Arm", "Forearm", "Twist", "Wrist")]
+    frames = np.arange(1, t.F + 1)
+    weight = envelope(t.who, frames)
+    look, listen = REST[t.who, tag][-2:]
+    glance = bell(frames - look, 14)
+    inhale = bell(frames - listen, 20)
+
+    ref = REFERENCE - 1
+    basis = t.world[:, :3, :3]
+    shoulder, before, w = [t.at(k) for k in (upper, fore, wrist)]
+    raw = basis @ t.R[wrist]
+    forward = unit(mul(raw[ref], t.bone(wrist)))
+    across = unit(np.cross([0, 0, 1], forward))
+    turn = around(across, np.radians(pitch)) @ around(forward, np.radians(roll))
+    # Park between the chopstick rest and the left beer glass. Bring the
+    # other guest closer to the cake and inside the moving frame.
+    shift = [34, 3, 0] if tag == ".R" else [-44, -8, 0]
+    target = point(t.world, w)[ref] + 0.001 * np.array(shift)
+    target[2] = PUB_TABLE.top + height * 0.001
+    # Roll slightly about the line through the two supporting pads. The
+    # wrist follows the breath, while the index and thumb can move freely.
+    pads = np.array(
+        [mul(turn @ basis[ref], t.at(f"Finger.{i}.3" + tag, 1)[ref] - w[ref]) for i in (3, 4)]
+    )
+    pads[:, 2] = -0.001 * (height - 0.7)
+    rocker = around(
+        unit(pads[1] - pads[0]) * np.sign(roll), np.radians(1.96 * glance + 1.27 * inhale)
+    )
+    pivot = pads.mean(0)
+    landing = target + pivot - mul(rocker, pivot)
+    dest = w + weight[:, None] * (t.tolocal(landing) - w)
+    elbow = hinge(shoulder, dest, t.L(upper), length(w - before), before - shoulder)
+    t.place(upper, aim(before - shoulder, elbow - shoulder) @ t.R[upper])
+    for key, share in ((fore, 0.29), (twist, 0.74)):
+        t.place(
+            key,
+            around(dest - elbow, np.radians(roll * weight * share))
+            @ aim(w - before, dest - elbow)
+            @ t.R[key],
+        )
+    seated = rocker @ turn @ raw[ref]
+    hand = partial(seated @ T(raw), weight) @ raw
+    t.place(wrist, T(basis) @ hand)
+    for digit in range(1, 6):
+        extra = {1: -3.0 * inhale, 2: -5.8 * glance - 2.6 * inhale}.get(digit, 0.0)
+        lift = around(across, np.radians(extra * weight))
+        for joint in range(1, 4):
+            key = f"Finger.{digit}.{joint}" + tag
+            pose = T(raw) @ basis @ t.R[key]
+            quiet = partial(pose[ref] @ T(pose), weight) @ pose
+            t.place(key, T(basis) @ lift @ hand @ quiet)
 
 
 def perform(t):
@@ -80,6 +154,8 @@ def perform(t):
             quiet = partial(pose[0] @ T(pose), hold) @ pose
             bend = (3.0, 10.0, 17.0)[joint - 1] * (0.77 + 0.17 * (digit - 2)) if digit != 1 else 0
             t.place(key, hand_turn @ around(axis, np.deg2rad(bend * curl)) @ hand @ quiet)
+
+    rest_hand(t)
 
 
 def review(t, hands, fingers):

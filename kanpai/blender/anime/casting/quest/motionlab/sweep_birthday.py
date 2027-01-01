@@ -10,6 +10,91 @@ import gzip, json
 import numpy as np
 
 
+class Pads:
+    """Track the palm support on the actual skin before translating it to cake space."""
+
+    def __init__(self, who):
+        from sweep_waiting import LAND
+
+        self.tag, _, _, _, self.down, self.up, self.free = LAND[who]
+        self.arm = "Arm" + self.tag
+        self.groups = None
+        self.heights = []
+        self.track = []
+
+    def read(self, tick, ob, graph, skin):
+        from sweep_tankard import sample_groups
+        from sweep_table import PUB_TABLE as top
+
+        if tick > self.free:
+            return
+        if tick != 1 + len(self.heights):
+            raise ValueError("Missing frame in the supported hand")
+        if self.groups is None:
+            self.groups = sample_groups(ob, ob.evaluated_get(graph).data, self.tag)
+        low = [ids[skin[ids, 2].argmin()] for ids in self.groups]
+        self.heights.append(1000 * (skin[low, 2] - top.top))
+        if self.down <= tick <= self.up:
+            # Re-selecting the nearest point each frame could conceal a
+            # sliding pad. Follow the same two material points throughout.
+            if tick == self.down:
+                self.lock = low[2:4]
+            points = skin[self.lock]
+            if not (
+                np.all(points[:, :2] > [top.left, top.low])
+                and np.all(points[:, :2] < [top.right, top.high])
+            ):
+                raise ValueError("Resting hand missed the table")
+            self.track.append(points[:, :2].copy())
+
+    def report(self):
+        if len(self.heights) != self.free or len(self.track) != self.up - self.down + 1:
+            raise ValueError("Incomplete resting hand")
+
+        def bounds(values):
+            return [round(float(v), 3) for v in (np.min(values), np.max(values))]
+
+        heights = np.array(self.heights)
+        hold = heights[self.down - 1 : self.up]
+        travel = 1000 * np.linalg.norm(np.array(self.track) - self.track[0], axis=-1)
+        return dict(
+            arm=self.arm,
+            hold=[self.down, self.up],
+            frames=len(hold),
+            minimum_at_start_mm=round(float(heights[0].min()), 3),
+            minimum_at_release_mm=round(float(heights[-1].min()), 3),
+            finger_height_mm=[bounds(finger) for finger in hold.T],
+            pad_drift_mm=np.round(travel.max(0), 3).tolist(),
+        )
+
+
+def require_rest(who, report):
+    pose = Pads(who)
+    if (
+        report.get("arm") != pose.arm
+        or report.get("hold") != [pose.down, pose.up]
+        or report.get("frames") != pose.up - pose.down + 1
+    ):
+        raise ValueError("Missing the full pause before applause")
+    spans = np.asarray(report["finger_height_mm"], float)
+    drift = np.asarray(report["pad_drift_mm"], float)
+    if (
+        spans.shape != (5, 2)
+        or not np.isfinite(spans).all()
+        or (spans[:, 0] <= 0).any()
+        or (spans[:, 1] < spans[:, 0]).any()
+        or spans[2:4, 1].max() > 1.2
+        or spans[1, 1] - spans[1, 0] < 3
+        or drift.shape != (2,)
+        or not np.isfinite(drift).all()
+        or (drift < 0).any()
+        or drift.max() > 0.6
+        or not 5 < report["minimum_at_start_mm"] < 60
+        or not 8 < report["minimum_at_release_mm"] < 200
+    ):
+        raise ValueError(("Check finger support and release", who, report))
+
+
 class Rehearsal:
     def __init__(self, actor):
         from sweep_probe import arm_grain
@@ -36,6 +121,7 @@ class Rehearsal:
             )
             if [len(x) for x in (*self.settings, self.pieces)] != [27, 14, 10]:
                 raise ValueError("Incomplete birthday table")
+            self.pads = Pads(actor.who)
             self.contact = dict(
                 trials=0, bilateral=0, touch=[], near_mm={}, min_skin_height_mm=None
             )
@@ -57,6 +143,8 @@ class Rehearsal:
         from sweep_table import PUB_TABLE
 
         placed = {name: Surface(*v, graph) for name, v in self.pieces.items()}
+        arm = self.pads.arm
+        self.pads.read(tick, self.pieces[arm][0], graph, placed[arm].vertices)
         log = self.contact
         for first, second in product(
             [n for n in placed if n.endswith(".L")], [n for n in placed if n.endswith(".R")]
@@ -107,6 +195,7 @@ class Rehearsal:
             print("SHIRT", shot, who, shirt, flush=True)
         print("ARMFIT", shot, who, detail, flush=True)
         if self.settings:
+            self.contact["rest"] = self.pads.report()
             print("DINING", shot, who, self.contact, flush=True)
             return self.contact
 
@@ -120,6 +209,7 @@ def check(wait):
     for who, record in wait.items():
         if (record["trials"], record["bilateral"]) != (410 * n, 25 * n) or record["touch"]:
             raise ValueError(("Check cake, glasses, dishes or opposite wrist", who))
+        require_rest(who, record.get("rest", {}))
         h = record["min_skin_height_mm"]
         if h is None or not np.isfinite(h) or h <= 0:
             raise ValueError(("Check hand above the wood", who))

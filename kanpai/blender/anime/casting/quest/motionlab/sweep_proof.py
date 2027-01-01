@@ -419,6 +419,48 @@ def cards(prints, dest, clean_base, scale):
         )
 
 
+SUPPORTED = [
+    (21, 1130, 548, 64, "前輩的左手落桌", "手腕放低時，留意錶帶和袖口之間的距離"),
+    (27, 190, 563, 56, "後輩的右手避開筷架", "看小指和筷架之間的空隙，還有中指下方的影子"),
+    (47, 167, 575, 55, "等候時輕抬食指", "食指可以動，中指和無名指仍留在桌面附近"),
+    (83, 1168, 555, 59, "前輩等壽星許願", "右圖的手靠近蛋糕，指尖放下來後，看看袖子裡的前臂厚度"),
+]
+
+
+def support_sheet(prints, dest, scale):
+    """Show the raised-hand rehearsal next to the supported performance."""
+    from sweep_waiting import REVISION
+
+    with tempfile.TemporaryDirectory() as tmp:
+        wd = Path(tmp)
+        sources = []
+        clips = {}
+        for path, revision in ((prints, "cake anticipation v2"), (prints / "pickups", REVISION)):
+            folder = wd / str(len(sources))
+            folder.mkdir()
+            movie, parts, rows = interleave(path, "26", folder)
+            if {r["config"].get("waiting") for r in rows} != {revision}:
+                raise ValueError(("Expected the two waiting poses in order", revision))
+            clips[revision] = parts
+            sources.append(movie)
+        entries = []
+        for tick, x, y, size, title, hint in SUPPORTED:
+            row = ("26", tick, tick, x, y, size, f"{title}　·　第 {tick} 格", hint)
+            entry = card(
+                wd,
+                *sources,
+                row,
+                BOUNDS["26"][0],
+                wd / f"{len(entries)}.png",
+                still=True,
+                fitting=True,
+            )
+            entry["source_pair"] = "suspended and supported"
+            entries.append(entry)
+        tiled(wd, dest, scale, False, len(entries))
+        return dict(shot="26", sha256=digest(dest), clips=clips, stills=entries, jpeg_q=scale)
+
+
 def tiled(wd, dest, scale, six, count):
     image = wd / dest.name
     run(
@@ -453,6 +495,10 @@ def make(prints, dest, shot, *, clean_base=None, six=False, jpeg_q=None):
     scale = jpeg_scale(jpeg_q, six)
     if digest(BASE) != SOURCE or dest.exists():
         raise ValueError("Check reference and write to a fresh file")
+    if shot == "rest":
+        if six or clean_base is not None:
+            raise ValueError("Use two uncropped birthday takes")
+        return support_sheet(prints, dest, scale)
     if shot == "cards":
         if six:
             raise ValueError("Use --six with 21")
@@ -524,7 +570,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("prints", type=Path)
     ap.add_argument("destination", type=Path)
-    ap.add_argument("shot", choices=[*FRAMES, "cards"])
+    ap.add_argument("shot", choices=[*FRAMES, "cards", "rest"])
     ap.add_argument("--clean-base", type=Path, help="Verified Performance picture before lyrics")
     ap.add_argument(
         "--six", action="store_true", help="Shot 21, six crops at frame 56 with --clean-base"

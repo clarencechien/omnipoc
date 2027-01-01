@@ -33,6 +33,107 @@ class WaitingHands(unittest.TestCase):
             shapes.append(tuple(np.round(roll, 3)))
         self.assertEqual(len(set(shapes)), 4)
 
+    def test_resting_hand_holds_then_leaves_before_applause(self):
+        ticks = np.arange(1, LENGTH["26"] + 1)
+        for who, (tag, _, _, _, down, up, free) in waiting.LAND.items():
+            self.assertEqual(tag, {"Junior": ".R", "Senior": ".L"}[who])
+            self.assertLess(down, waiting.REFERENCE)
+            self.assertLess(waiting.REFERENCE, up)
+            self.assertLess(up, free)
+            self.assertLess(free, waiting.RETURN[who])
+            weights = waiting.envelope(who, ticks)
+            self.assertTrue((np.diff(weights[:down]) > 0).all())
+            np.testing.assert_array_equal(weights[down - 1 : up], 1)
+            self.assertTrue((np.diff(weights[up - 1 : free]) < 0).all())
+            np.testing.assert_array_equal(weights[free - 1 :], 0)
+
+    def test_support_plate_keeps_earlier_motion_on_the_left(self):
+        from unittest.mock import patch
+        import sweep_proof as proof
+
+        def movie(label):
+            return (Path("source.mp4"), [], [dict(config=dict(waiting=label))])
+
+        source = Path("plates")
+        revised = movie(waiting.REVISION)
+        suspended = movie("cake anticipation v2")
+        for sides in ([revised], [suspended, suspended]):
+            with patch.object(proof, "interleave", side_effect=sides), self.assertRaises(
+                ValueError
+            ):
+                proof.support_sheet(source, source, 3)
+        with patch.object(proof, "interleave", side_effect=[suspended, revised]), patch.object(
+            proof, "tiled"
+        ), patch.object(proof, "digest", return_value="verified"), patch.object(
+            proof, "card", side_effect=lambda *a, **k: dict(tick=a[3][1])
+        ):
+            rows = proof.support_sheet(source, source, 3)["stills"]
+        self.assertEqual([item["tick"] for item in rows], [21, 27, 47, 83])
+
+    def test_forearm_support_changes_sides_without_stacking(self):
+        import sweep_sleeve as tailoring
+
+        for shot in ("26", "10"):
+            t = SimpleNamespace(who="Senior", shot=shot, F=LENGTH[shot])
+            loose, seated = tailoring.contact_load(t)
+            np.testing.assert_allclose(loose + seated, tailoring.rest_pressure(t))
+            self.assertGreaterEqual(np.min([loose, seated]), 0)
+            if shot == "10":
+                np.testing.assert_array_equal(seated, 0)
+                continue
+            self.assertEqual((loose[82], seated[82]), (0, 1))
+            self.assertEqual((loose[178], seated[178]), (1, 0))
+            np.testing.assert_array_equal((loose + seated)[192:], 0)
+        # Inside of the elbow, outer radius and a point on the ulna.
+        base = np.array(
+            [
+                [0.0, 0.0, 0.0],
+                [0.0, 0.0, -0.22],
+                [0.04, -0.04, -0.065],
+                [-0.03, 0.04, -0.065],
+                [0.0, 0.0, -0.065],
+            ]
+        )
+        inside = tailoring.forearm_pad(base, base[0], base[1])
+        outside = tailoring.forearm_pad(base, base[0], base[1], depth=0.0068, palm_down=True)
+        np.testing.assert_allclose(inside[[0, 1, 3, 4]], 0)
+        np.testing.assert_allclose(outside[[0, 1, 2, 4]], 0)
+        self.assertAlmostEqual(np.linalg.norm(outside[3]), 0.0068)
+        self.assertLess(np.dot(outside[3], base[3]), 0)
+        np.testing.assert_allclose(outside[:, 2], 0)
+
+    def test_same_material_points_must_stay_on_wood(self):
+        from sweep_table import PUB_TABLE
+
+        pads = meal.Pads("Junior")
+        pads.groups = np.arange(10).reshape(5, 2)
+        vertices = np.zeros((10, 3))
+        with self.assertRaises(ValueError):
+            pads.read(2, None, None, vertices)
+        for tick in range(1, pads.free + 1):
+            resting = pads.down <= tick <= pads.up
+            vertices[:, 2] = PUB_TABLE.top + 0.024
+            if resting:
+                vertices[2, 2] = PUB_TABLE.top + (0.005 if tick % 2 else 0.011)
+                vertices[4:8, 2] = PUB_TABLE.top + 0.0008
+                if tick == pads.up:
+                    # A second sample under the finger stays in place while
+                    # the original point slides. Checking only Z misses it.
+                    vertices[4, 0] = 0.012
+                    vertices[4, 2] += 0.0001
+            pads.read(tick, None, None, vertices)
+        report = pads.report()
+        self.assertEqual(report["pad_drift_mm"], [12, 0])
+        with self.assertRaises(ValueError):
+            meal.require_rest("Junior", report)
+        report["pad_drift_mm"] = [0, 0]
+        meal.require_rest("Junior", report)
+        for finger, span in ((1, [5, 5]), (2, [0.6, 4.7]), (3, [-1, 0.3])):
+            other = deepcopy(report)
+            other["finger_height_mm"][finger] = span
+            with self.assertRaises(ValueError):
+                meal.require_rest("Junior", other)
+
     def test_do_not_open_a_held_prayer_or_move_a_prop(self):
         for name, shot in [("Lead", "26"), ("Senior", "10"), ("Junior", "29a")]:
             a = SimpleNamespace(shot=shot, who=name)

@@ -552,7 +552,7 @@ def arm_pressure(active, chest_axis):
     return active * (1.0 - across), active * across
 
 
-def forearm_pad(base, elbow, wrist, approach=0.142, depth=0.012):
+def forearm_pad(base, elbow, wrist, approach=0.142, depth=0.012, *, palm_down=False):
     """Flatten the diagonal pad pressed against the left sleeve in the low pose.
 
     Restrict load to the proximal forearm, perpendicular to its long axis.
@@ -562,13 +562,22 @@ def forearm_pad(base, elbow, wrist, approach=0.142, depth=0.012):
     p = base - elbow
     fraction = (p @ axis) / (axis @ axis)
     radial = p - fraction[:, None] * axis
-    direction = unit([1.0, -1.0, 0.0])
+    # The loaded surface turns over when the fingertips touch the wood.
+    # These directions are measured in the bind pose, before pronation.
+    direction = unit([-0.74, 1.0, 0.0] if palm_down else [1.0, -1.0, 0.0])
     direction = unit(direction - unit(axis) * np.dot(unit(axis), direction))
-    patch = (
-        smooth((radial @ direction - 0.004) / 0.034)
-        * smooth((fraction - approach) / 0.16)
-        * smooth((0.55 - fraction) / 0.161)
-    )
+    if palm_down:
+        patch = (
+            smooth((radial @ direction - 0.009) / 0.031)
+            * smooth((fraction - 0.035) / 0.14)
+            * smooth((0.596 - fraction) / 0.167)
+        )
+    else:
+        patch = (
+            smooth((radial @ direction - 0.004) / 0.034)
+            * smooth((fraction - approach) / 0.16)
+            * smooth((0.55 - fraction) / 0.161)
+        )
     return -depth * patch[:, None] * direction
 
 
@@ -579,6 +588,16 @@ def rest_pressure(t):
     start, *_ = APPLAUSE[t.shot, t.who]
     advance, span = (11, 10.0) if t.shot == "26" else (16, 14.0)
     return 1.0 - smooth((np.arange(t.F) + 1 - (start - advance)) / span)
+
+
+def contact_load(t):
+    from sweep_waiting import envelope
+
+    amount = rest_pressure(t)
+    seated = (
+        amount * envelope(t.who, np.arange(1, t.F + 1)) if t.shot == "26" else np.zeros_like(amount)
+    )
+    return amount - seated, seated
 
 
 def low_pose(a):
@@ -604,8 +623,17 @@ def low_pose(a):
         skin.shape_key_add(name="Basis", from_mix=False)
     key = skin.shape_key_add(name="Forearm | low pose", from_mix=False)
     key.data.foreach_set("co", (base + delta).astype("f").ravel())
-    amount = rest_pressure(t)
+    # Transfer the load between the two sides instead of reducing the
+    # width of the whole arm. Both keys release before the first clap.
+    amount, seated = contact_load(t)
     keys(skin.data.shape_keys, "value", amount, "Forearm", key)
+    if seated.any():
+        rest = forearm_pad(
+            base, t.rest["Forearm.L"][0], t.rest["Wrist.L"][0], depth=0.0068, palm_down=True
+        )
+        outer = skin.shape_key_add(name="Forearm | supported palm", from_mix=False)
+        outer.data.foreach_set("co", (base + rest).astype("f").ravel())
+        keys(skin.data.shape_keys, "value", seated, "Forearm", outer)
 
 
 def cuff_pressure(points, arc, start, end):

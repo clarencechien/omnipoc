@@ -1,0 +1,998 @@
+{
+  "frames": 523,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "fps": 25,
+  "takes": [
+    "26",
+    "27"
+  ],
+  "picture_spans": [
+    {
+      "shot": "26",
+      "review": [
+        0,
+        233
+      ],
+      "song": [
+        3399,
+        3632
+      ]
+    },
+    {
+      "shot": "27",
+      "review": [
+        233,
+        523
+      ],
+      "song": [
+        3632,
+        3922
+      ]
+    }
+  ],
+  "audio": "source excerpts with fades at the ends of noncontiguous runs",
+  "languages": [
+    "ja",
+    "zh-Hant"
+  ],
+  "retakes": {
+    "26": {
+      "shot": "26",
+      "start": 3399,
+      "count": 233,
+      "windows": [
+        [
+          12,
+          99
+        ],
+        [
+          118,
+          201
+        ]
+      ],
+      "lines": {
+        "cue_frames": 6,
+        "gap_frames": 4,
+        "checked": [
+          "first",
+          "middle",
+          "last",
+          "adjacent pauses"
+        ],
+        "worst_mean_absolute_luma_error_in_pauses": 6.188,
+        "worst_mean_luma_error_over_contrast": {
+          "JP": 0.02821,
+          "TC": 0.03362
+        },
+        "all_frames": 233,
+        "captioned_frames": 170,
+        "max_error_by_line": [
+          0.03078,
+          0.03564
+        ],
+        "center_x": 640,
+        "clear_left": 60
+      },
+      "seconds": 5267.1,
+      "sources": [
+        {
+          "lo": 1,
+          "hi": 25,
+          "bytes": 630803,
+          "sha256": "5ded7ef2110392cbf96145649e18406b1a8dc50b4d3bfe5231d31c005e830977"
+        },
+        {
+          "lo": 26,
+          "hi": 51,
+          "bytes": 749093,
+          "sha256": "ceb755b3537a6235813436b8c8a3bd919e1c83f1d18c382737fd48aa87d27a3f"
+        },
+        {
+          "lo": 52,
+          "hi": 77,
+          "bytes": 1176526,
+          "sha256": "52f73ffe47530193cc44cfa18623d3abc28ad5f78b8b2fc4911f1ff1acf5f208"
+        },
+        {
+          "lo": 78,
+          "hi": 103,
+          "bytes": 1232701,
+          "sha256": "8fe941efd287466917ba07027925ffa232f0083d8cfa3354013a1c688636ef33"
+        },
+        {
+          "lo": 104,
+          "hi": 129,
+          "bytes": 1248995,
+          "sha256": "4a3141f72b5b2b9232d255e35b56dab7b90c7eab2379b8ee1040b5aed1994c60"
+        },
+        {
+          "lo": 130,
+          "hi": 155,
+          "bytes": 1211660,
+          "sha256": "c879daa145209ae505c92c253288d97d748e61c7627a7ac8af82a3d431ae71b9"
+        },
+        {
+          "lo": 156,
+          "hi": 181,
+          "bytes": 942347,
+          "sha256": "cb617b3b8e76c4ebc672c65163b1d946341dfe90b61bd42dc7869f000c987e63"
+        },
+        {
+          "lo": 182,
+          "hi": 207,
+          "bytes": 870237,
+          "sha256": "63d8b70c35ff9c576edac6f45c2a1b7320f0dd474d880a79e79546aa516e4270"
+        },
+        {
+          "lo": 208,
+          "hi": 233,
+          "bytes": 879732,
+          "sha256": "15f64d73f49bcb7b69c9d4968cd1db01c9d0c228b1771881061dd66cfacad471"
+        },
+        {
+          "pickup": true,
+          "lo": 1,
+          "hi": 29,
+          "bytes": 696669,
+          "sha256": "c7d709cff31504b0b43668d28aae1ad019699dd1f82d2e993196cb789fd51f8a"
+        },
+        {
+          "pickup": true,
+          "lo": 30,
+          "hi": 58,
+          "bytes": 905761,
+          "sha256": "ec7b9802c2b4397e3f006a5ae8f951681a46ea1d94ebbffab3d1c9520df1cbe0"
+        },
+        {
+          "pickup": true,
+          "lo": 59,
+          "hi": 87,
+          "bytes": 1273030,
+          "sha256": "0b248a8c60de23bbfabc83c0b2d4a3bb3f7f179eaf4821ad90f6998953def916"
+        },
+        {
+          "pickup": true,
+          "lo": 88,
+          "hi": 116,
+          "bytes": 1342599,
+          "sha256": "be9c0d798ba0aee0f06a009a798f64af9e1204825ec410a92f5aec526f10c26a"
+        },
+        {
+          "pickup": true,
+          "lo": 117,
+          "hi": 145,
+          "bytes": 1322660,
+          "sha256": "fb9c9237936c6f25ab66882962da40cbbc1a2e9c022d4c42d747b64853f8a971"
+        },
+        {
+          "pickup": true,
+          "lo": 146,
+          "hi": 174,
+          "bytes": 1136224,
+          "sha256": "018dcd5f393c863554aee6e3b9e14569b40c7a305c1a15b96512089ea6fd87a3"
+        },
+        {
+          "pickup": true,
+          "lo": 175,
+          "hi": 203,
+          "bytes": 919186,
+          "sha256": "a81c6dfa976d35e8e29b2f0bbd85eca8e42ce3c4a1625e66f452fc6bf363d01b"
+        },
+        {
+          "pickup": true,
+          "lo": 204,
+          "hi": 232,
+          "bytes": 967914,
+          "sha256": "4d836ecbb2953276d49434681de37df8b63f20083fd71fe3f1ec49c960d4665c"
+        },
+        {
+          "pickup": true,
+          "lo": 233,
+          "hi": 233,
+          "bytes": 78647,
+          "sha256": "afafe050521cd0d4f89c180d20166f961d12ba8dee33167c08b2d1707228ca40"
+        }
+      ],
+      "matched_excerpt": null,
+      "chapter_crf": 21.25,
+      "tables": {
+        "Lead": {
+          "checked": 233,
+          "touch": []
+        },
+        "Junior": {
+          "checked": 233,
+          "touch": [],
+          "mm": 6.4583,
+          "nearest": "Set sleeve.R | Junior",
+          "frame": 161
+        },
+        "Senior": {
+          "checked": 233,
+          "touch": [],
+          "mm": 5.2762,
+          "nearest": "Set sleeve.L | Senior",
+          "frame": 40
+        }
+      },
+      "lap": {
+        "actor": "Senior",
+        "checked": 233,
+        "panel_pairs": 1398,
+        "touch": []
+      },
+      "collars": null,
+      "barrel_ticks": [],
+      "lining_ticks": [],
+      "office_ticks": [],
+      "reverse_ticks": [],
+      "applause_pad_ticks": [],
+      "foreground_candidates": {},
+      "sleeves": {
+        "Lead": {
+          "checked": 233,
+          "review": []
+        },
+        "Junior": {
+          "checked": 233,
+          "review": []
+        },
+        "Senior": {
+          "checked": 233,
+          "review": []
+        }
+      },
+      "hems": {},
+      "device": "cpu",
+      "samples": [
+        3
+      ],
+      "first_fitting_ticks": [],
+      "geometry": [
+        1280,
+        720
+      ],
+      "fps": 25,
+      "settings": [
+        {
+          "bounces": 3,
+          "diffuse": 2,
+          "first_fitting": false,
+          "glossy": 2,
+          "limit": 3,
+          "minimum": 2,
+          "paired_cuffs": "two working cuffs v1",
+          "print_crf": 18.5,
+          "spp": 3,
+          "subdivision": null,
+          "threshold": 0.18,
+          "tucked_for_clap": true,
+          "waiting": "cake anticipation v2",
+          "watch_seat": "senior wristwatch v1"
+        }
+      ],
+      "sha256": "2e64e2f1c782f73df9978de094cce9e66794923fc9616f112d592160287739df",
+      "bytes": 5355433
+    },
+    "27": {
+      "shot": "27",
+      "start": 3632,
+      "count": 290,
+      "windows": [
+        [
+          34,
+          104
+        ],
+        [
+          118,
+          212
+        ]
+      ],
+      "lines": {
+        "cue_frames": 6,
+        "gap_frames": 4,
+        "checked": [
+          "first",
+          "middle",
+          "last",
+          "adjacent pauses"
+        ],
+        "worst_mean_absolute_luma_error_in_pauses": 6.182,
+        "worst_mean_luma_error_over_contrast": {
+          "JP": 0.02823,
+          "TC": 0.03358
+        },
+        "all_frames": 290,
+        "captioned_frames": 164,
+        "max_error_by_line": [
+          0.02905,
+          0.03766
+        ],
+        "center_x": 640,
+        "clear_left": 60
+      },
+      "seconds": 10072.5,
+      "sources": [
+        {
+          "lo": 1,
+          "hi": 29,
+          "bytes": 1177479,
+          "sha256": "a9d5eaddda24c07d325582a873cf2d09c6088f55ab420fc58a315bed3a162a6b"
+        },
+        {
+          "lo": 30,
+          "hi": 58,
+          "bytes": 1407831,
+          "sha256": "6cbb2e6acd1420231a9ee54a350adfcb6f8f359d248355f4f50e3e0c0ee163e5"
+        },
+        {
+          "lo": 59,
+          "hi": 87,
+          "bytes": 1391963,
+          "sha256": "d6a3db48d8b2d17322a3d5cc7b5c370b4d04778695026f11ea69927d5b2d76a4"
+        },
+        {
+          "lo": 88,
+          "hi": 116,
+          "bytes": 1427361,
+          "sha256": "b3296f82e78eba35bcefd74a0ae51854883d4b9030c15b4ea28c0f4118f34e4a"
+        },
+        {
+          "lo": 117,
+          "hi": 145,
+          "bytes": 1209243,
+          "sha256": "2917a0f742e863e70146cfa1810cbaeda875e53a164bec18af6bbca050649990"
+        },
+        {
+          "lo": 146,
+          "hi": 174,
+          "bytes": 1193833,
+          "sha256": "89ae9a540a04b3ce32d343faf4822d28bcb71b58f4b7edff9eb9a4020bb66eca"
+        },
+        {
+          "lo": 175,
+          "hi": 203,
+          "bytes": 1166528,
+          "sha256": "b49340a41d7b71b3580e6cf414c86c19aa622d6954fdf38aa975835b56e3b18b"
+        },
+        {
+          "lo": 204,
+          "hi": 232,
+          "bytes": 1242443,
+          "sha256": "e28e7d428f6ef3af463f88c0f166b055f7af11ae445b8c516192387ad74855ce"
+        },
+        {
+          "lo": 233,
+          "hi": 261,
+          "bytes": 1100552,
+          "sha256": "2b5fb5c83a6ccaf15b49fed2cd47e010945ca11c1073cf7657710ccbe30d06bf"
+        },
+        {
+          "lo": 262,
+          "hi": 290,
+          "bytes": 1053340,
+          "sha256": "a9aaf075dfc0bea97118117721a8fbcdaeef6b09bed9b74a291ad182e15c93cf"
+        },
+        {
+          "pickup": true,
+          "lo": 41,
+          "hi": 69,
+          "bytes": 1332419,
+          "sha256": "377c5deaa47e2e9f9fe8d8667d0cdcf747e7a0c2d6394454a6c046dec41b73a6"
+        },
+        {
+          "pickup": true,
+          "lo": 70,
+          "hi": 98,
+          "bytes": 1362036,
+          "sha256": "3536e10915f8c2ea0ffee8e7f7719b18d15949aefe49e1a10ddb8e60afdb7a6b"
+        },
+        {
+          "pickup": true,
+          "lo": 99,
+          "hi": 108,
+          "bytes": 484202,
+          "sha256": "0cede49d789cccf656dbe52c85416ad3553b4b135a84f6c9df95ee1837410df1"
+        },
+        {
+          "pickup": true,
+          "lo": 210,
+          "hi": 222,
+          "bytes": 614853,
+          "sha256": "b6c962a64e3523bc2d371f40eb459c46a77aa4d82d2b4fa246b6cfc8802500aa"
+        },
+        {
+          "pickup": true,
+          "lo": 253,
+          "hi": 281,
+          "bytes": 1002903,
+          "sha256": "0a887f9a751f00b77dc7c2eab2e95e466b5aacc1295ae2e2b81e6b4c7ad2c0e2"
+        },
+        {
+          "pickup": true,
+          "lo": 282,
+          "hi": 290,
+          "bytes": 371446,
+          "sha256": "5086336d701fdb4f39d7ed72db0165c573611adae165ba8d628db18f060ba2f9"
+        }
+      ],
+      "matched_excerpt": null,
+      "chapter_crf": 21.25,
+      "tables": {
+        "Lead": {
+          "checked": 290,
+          "touch": []
+        },
+        "Junior": {
+          "checked": 290,
+          "touch": [],
+          "mm": 6.8441,
+          "nearest": "Coat forepart.R | Junior",
+          "frame": 141
+        },
+        "Senior": {
+          "checked": 290,
+          "touch": [],
+          "mm": 5.8423,
+          "nearest": "Trouser fronts and backs | Senior",
+          "frame": 290
+        },
+        "Bob": {
+          "checked": 290,
+          "touch": []
+        },
+        "Pony": {
+          "checked": 290,
+          "touch": []
+        }
+      },
+      "lap": {
+        "actor": "Senior",
+        "checked": 290,
+        "panel_pairs": 1740,
+        "touch": []
+      },
+      "collars": null,
+      "barrel_ticks": [],
+      "lining_ticks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290
+      ],
+      "office_ticks": [],
+      "reverse_ticks": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108
+      ],
+      "applause_pad_ticks": [
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290
+      ],
+      "foreground_candidates": {
+        "41": {
+          "Senior.R": {
+            "vertices": 128,
+            "bounds": [
+              233,
+              501,
+              247,
+              527
+            ]
+          }
+        },
+        "42": {
+          "Senior.R": {
+            "vertices": 289,
+            "bounds": [
+              204,
+              488,
+              223,
+              526
+            ]
+          }
+        },
+        "43": {
+          "Senior.R": {
+            "vertices": 5,
+            "bounds": [
+              230,
+              498,
+              234,
+              502
+            ]
+          }
+        }
+      },
+      "sleeves": {
+        "Lead": {
+          "checked": 290,
+          "review": []
+        },
+        "Junior": {
+          "checked": 290,
+          "review": []
+        },
+        "Senior": {
+          "checked": 290,
+          "review": []
+        },
+        "Bob": {
+          "checked": 290,
+          "review": []
+        },
+        "Pony": {
+          "checked": 290,
+          "review": []
+        }
+      },
+      "hems": {},
+      "device": "cpu",
+      "samples": [
+        2,
+        3
+      ],
+      "first_fitting_ticks": [],
+      "geometry": [
+        1280,
+        720
+      ],
+      "fps": 25,
+      "settings": [
+        {
+          "bounces": 3,
+          "diffuse": 2,
+          "elbow_backing": "elbow lining v1",
+          "first_fitting": false,
+          "glossy": 2,
+          "limit": 3,
+          "minimum": 2,
+          "paired_cuffs": "two working cuffs v1",
+          "print_crf": 18.5,
+          "spp": 2,
+          "subdivision": null,
+          "threshold": 0.18,
+          "tucked_for_clap": true,
+          "watch_seat": "senior wristwatch v1"
+        },
+        {
+          "bounces": 3,
+          "diffuse": 2,
+          "elbow_backing": "elbow lining v1",
+          "first_fitting": false,
+          "glossy": 2,
+          "limit": 3,
+          "minimum": 2,
+          "paired_cuffs": "two working cuffs v1",
+          "print_crf": 18.5,
+          "spp": 3,
+          "subdivision": null,
+          "threshold": 0.18,
+          "tucked_for_clap": true,
+          "watch_seat": "senior wristwatch v1"
+        }
+      ],
+      "sha256": "88d5113b7ebd46c441e657123056c4ef3a86d8a85d008ab82650665bb237c203",
+      "bytes": 7703644
+    }
+  },
+  "sha256": "332dd0d50cb185b41dd654f62dcd00226eb7a4d67a1beddec4df5ff21248dc88",
+  "bytes": 13661918
+}

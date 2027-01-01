@@ -229,6 +229,16 @@ class Frames(unittest.TestCase):
                 ]
                 self.assertEqual(seeks, [item["source"], row[1] - 1])
                 self.assertEqual(item["count"], 52)
+                clocks = [
+                    ln
+                    for ln in (wd / "card.ass").read_text().splitlines()
+                    if ln.startswith("Dialogue:") and ",Right," in ln
+                ]
+                self.assertEqual(len(clocks), 52)
+                for i, line in enumerate(clocks):
+                    self.assertIn(f"第 {i+row[1]:03d} 格", line)
+                    self.assertTrue(line.endswith(compare.clock(item["source"] + i)))
+                    self.assertIn(f",0:{compare.clock(i)},0:{compare.clock(i+1)},", line)
                 self.assertEqual(cmd[cmd.index("-map_chapters") + 1], "-1")
                 self.assertEqual(cmd[cmd.index("-fps_mode") + 1], "cfr")
                 self.assertEqual(cmd[cmd.index("-r") + 1], "25")

@@ -2,6 +2,7 @@
 
 The stills are native-size WebP previews. They contain no music. An optional
 file input opens the user's local MP4 only after checking its exact SHA-256.
+An optional clean comparison enables action loops for individual actors.
 Run sweep_coverage --strict before publishing the review.
 """
 
@@ -13,7 +14,7 @@ import subprocess
 import tempfile
 
 from score import BOUNDS, IDS, NAMES, TOTAL, LENGTH, FPS
-from sweep_compare import BEFORE, AFTER, CAST
+from sweep_compare import BEFORE, AFTER, CAST, crop
 from sweep_coverage import PRIOR, ESTABLISHING
 from sweep_edit import BASE, SOURCE, digest
 
@@ -159,7 +160,42 @@ def readings(rows, edited):
     return {r["start"] + p["tick"] - 1 for r in rows if r["new"] == edited for p in r["points"]}
 
 
-def publish(movie, out, quality=84):
+def comparison_index(path, movie_sha, rows):
+    """Bind each action to a verified interval of the silent comparison reel."""
+    info = json.loads(path.with_suffix(".json").read_bytes())
+    if (
+        info.get("sources") != [SOURCE, movie_sha]
+        or info.get("sha256") != digest(path)
+        or info.get("bytes") != path.stat().st_size
+        or info.get("dimensions") != [1280, 720]
+        or info.get("fps") != FPS
+        or info.get("audio") is not False
+        or not info.get("all_before_lyrics")
+    ):
+        raise ValueError("Use the verified clean comparison from this edit")
+    # Walk the ordered cards, not just a shot-to-range dictionary. The six
+    # jump angles are independent even when shot, pose and duration coincide.
+    actions = [(r, p) for r in rows if r["new"] for p in r["points"]]
+    offsets = [0]
+    for (scene, pt), card in zip(actions, info["cards"], strict=True):
+        expected = dict(
+            shot=scene["k"],
+            who=pt["title"],
+            first=pt["lo"],
+            last=pt["hi"],
+            source=scene["start"] + pt["lo"] - 1,
+            count=pt["hi"] - pt["lo"] + 1,
+            crop=list(crop(pt["x"], pt["y"], pt["size"])),
+        )
+        if card != expected:
+            raise ValueError(("Mismatched comparison angle", expected))
+        offsets.append(offsets[-1] + card["count"])
+    if offsets[-1] != info["frames"]:
+        raise ValueError("Incomplete comparison reel")
+    return dict(filename=path.name, bytes=info["bytes"], sha=info["sha256"], offsets=offsets)
+
+
+def publish(movie, out, quality=84, *, comparison=None):
     if out.suffix != ".html" or out.exists() or not 65 <= quality <= 100:
         raise ValueError("Use a fresh .html and a WebP quality from 65 to 100")
     rows = chapters()
@@ -178,6 +214,7 @@ def publish(movie, out, quality=84):
     for k, take in meta["retakes"].items():
         if (take["start"], take["count"], take["shot"]) != (BOUNDS[k][0], LENGTH[k], k):
             raise ValueError(("Wrong chapter clock", k))
+    angles = comparison_index(comparison, meta["sha256"], rows) if comparison else None
     new = readings(rows, True)
     same = readings(rows, False)
     with tempfile.TemporaryDirectory(prefix="screen-") as d:
@@ -185,10 +222,12 @@ def publish(movie, out, quality=84):
         earlier = capture(BASE, new | same, Path(d) / "prior", quality)
     if any(current[i] != earlier[i] for i in same):
         raise ValueError("Unchanged chapter preview is not identical")
-    return write_screen(out, rows, current, {i: earlier[i] for i in new}, movie, meta["sha256"])
+    return write_screen(
+        out, rows, current, {i: earlier[i] for i in new}, movie, meta["sha256"], angles=angles
+    )
 
 
-def write_screen(out, rows, current, earlier, movie, sha):
+def write_screen(out, rows, current, earlier, movie, sha, *, angles=None):
     new = readings(rows, True)
     if set(current) != new | readings(rows, False) or set(earlier) != new:
         raise ValueError("Incomplete film previews")
@@ -201,6 +240,7 @@ def write_screen(out, rows, current, earlier, movie, sha):
         bytes=movie.stat().st_size,
         fps=FPS,
         total=TOTAL,
+        angles=angles,
     )
     template = TEMPLATE.read_text()
     if template.count("{{SCREEN}}") != 1:
@@ -224,5 +264,6 @@ if __name__ == "__main__":
     cli.add_argument("movie", type=Path)
     cli.add_argument("out", type=Path)
     cli.add_argument("--quality", type=int, default=84)
+    cli.add_argument("--comparison", type=Path, help="Silent comparison MP4 and adjacent JSON")
     args = cli.parse_args()
-    print(json.dumps(publish(args.movie, args.out, args.quality)))
+    print(json.dumps(publish(args.movie, args.out, args.quality, comparison=args.comparison)))

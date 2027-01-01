@@ -50,6 +50,79 @@ class Screen(unittest.TestCase):
         self.assertEqual(len(desk.readings([scenes["21"]], True)), 2)
         self.assertEqual(len(desk.readings(list(scenes.values()), False)), 7)
 
+    def test_bind_clean_reel_to_this_edit_and_the_requested_actor(self):
+        from copy import deepcopy
+
+        rows = desk.chapters()
+        with tempfile.TemporaryDirectory() as d:
+            movie = Path(d) / "compare.mp4"
+            movie.write_bytes(b"test comparison")
+            cards = []
+            for k, lo, hi, x, y, size, title, _ in BEFORE + CAST + AFTER:
+                cards.append(
+                    dict(
+                        shot=k,
+                        who=title,
+                        first=lo,
+                        last=hi,
+                        source=desk.BOUNDS[k][0] + lo - 1,
+                        count=hi - lo + 1,
+                        crop=desk.crop(x, y, size),
+                    )
+                )
+            meta = dict(
+                sha256=desk.digest(movie),
+                bytes=movie.stat().st_size,
+                sources=[desk.SOURCE, "edit"],
+                all_before_lyrics={"reference": "clean"},
+                dimensions=[1280, 720],
+                fps=25,
+                frames=2275,
+                audio=False,
+                cards=cards,
+            )
+
+            def read(value):
+                movie.with_suffix(".json").write_text(json.dumps(value))
+                return desk.comparison_index(movie, "edit", rows)
+
+            index = read(meta)
+            self.assertEqual(index["sha"], desk.digest(movie))
+            self.assertEqual(len(index["offsets"]), 51)
+            self.assertEqual(index["offsets"][0], 0)
+            self.assertEqual(index["offsets"][-1], 2275)
+            for lo, hi, card in zip(
+                index["offsets"][:-1], index["offsets"][1:], cards, strict=True
+            ):
+                self.assertEqual(hi - lo, card["count"])
+            for change in (
+                dict(frames=2276),
+                dict(fps=24),
+                dict(audio=True),
+                dict(cards=cards[:-1]),
+                dict(sha256="other"),
+                dict(sources=[desk.SOURCE, "rehearsal"]),
+                dict(all_before_lyrics=None),
+            ):
+                with self.assertRaises(ValueError):
+                    read(dict(meta, **change))
+            for key, value in (
+                ("who", "wrong"),
+                ("crop", [0, 0, 0, 0]),
+                ("source", 0),
+                ("count", 53),
+            ):
+                bad = deepcopy(meta)
+                bad["cards"][len(BEFORE)][key] = value
+                with self.assertRaises(ValueError):
+                    read(bad)
+            # Different jump participants can share both a length and a start frame.
+            swapped = deepcopy(cards)
+            idx = len(BEFORE)
+            swapped[idx], swapped[idx + 3] = swapped[idx + 3], swapped[idx]
+            with self.assertRaises(ValueError):
+                read(dict(meta, cards=swapped))
+
     def test_standalone_document_no_external_resources(self):
         rows = desk.chapters()
         old = {i: "test-a" for i in desk.readings(rows, True)}

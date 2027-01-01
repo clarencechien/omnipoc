@@ -92,6 +92,19 @@ kbd{font:12px monospace;border:1px solid #424b58;border-radius:4px;padding:2px 5
 @media(max-width:1050px){.page{padding:0 18px}.files>span{display:none}.pic{width:57px}.pick{gap:8px}.brand small{font-size:14px}main{grid-template-columns:minmax(0,1fr) 270px}.stage{border-radius:8px}}
 @media(max-width:820px){main{display:block;padding-top:15px}aside{margin-top:22px}.list{height:360px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}.headline{margin-bottom:10px}.pick{min-height:63px}.guide{min-height:0}#note{font-size:15px}.tools{gap:4px}.files{gap:0}header{padding:13px 0}.page{padding:0 14px}h1{font-size:20px}.brand{gap:9px}.brand svg{width:34px;height:34px}.brand small{display:none}.load{padding:8px 12px}h2{font-size:18px}.chip{top:7px;left:8px}.chip.next{right:8px}.modes button{font-size:13px;padding:6px 10px}.transport{padding:10px 0}.shortcut{display:none}.tip{font-size:12px}}
 @media(max-width:550px){.list{display:block}.pic{width:82px}.page{padding-inline:12px}.headline{gap:7px}.modes{width:100%;justify-content:space-between}.modes button{flex:1}.transport .row{gap:4px}.transport .tool{font-size:13px;padding:5px 9px}.meta{gap:7px}.guide{margin-top:12px}#take{gap:6px}#take button{padding:5px 10px;font-size:13px}#note{font-size:14px;margin-top:9px}.brand svg{width:30px}.load{font-size:13px;padding:7px 10px}#stamp{font-size:15px}.chip{padding:2px 6px;font-size:11px}#drag:after{width:28px;height:28px;font:700 17px/26px sans-serif}}
+.duet,.duetHead,.duetHead>div{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.duet{margin-top:12px;color:var(--dim);font-size:13px;gap:9px}
+.duet .tool{color:var(--warm);border-color:#786344;font-size:13px}
+#player{padding:16px 18px 18px;background:#171b23;color:var(--fg);width:min(1120px,96vw);max-width:96vw;max-height:95dvh;border:1px solid #404654;border-radius:16px;overscroll-behavior:contain}
+#player::backdrop{background:#07090ee6}
+.duetHead{justify-content:space-between;gap:8px}
+#pairImage{display:block;width:100%;margin:12px 0;aspect-ratio:16/9;max-height:58dvh;object-fit:contain;background:#171920;border-radius:7px}
+#pairTime{font-size:16px;color:var(--warm)}
+#pairScrub{width:100%;margin:13px 0 0;accent-color:var(--warm);cursor:pointer}
+#angles{max-width:100%;font-size:14px;text-overflow:ellipsis}
+#pairPlay{min-width:68px}
+#pairMain{color:var(--warm);margin-left:auto}
+@media(max-width:550px){#player{padding:11px 10px 14px}#pairHeading{font-size:16px}.duetHead>div{gap:6px}#player .tool{font-size:13px;padding-inline:8px}#player .videoControls{gap:5px}.duetHead #angles{width:100%}#pairMain{margin-left:0}}
 </style>
 </head>
 <body>
@@ -139,6 +152,8 @@ kbd{font:12px monospace;border:1px solid #424b58;border-radius:4px;padding:2px 5
 <div class="guide">
 <div id="take" role="group" aria-label="檢查位置"></div>
 <p id="note"></p><p class="tip" id="hint"></p>
+<div class="duet" id="angleBar" hidden><button class="tool" id="pairButton">載入對照影片</button>
+<span id="pairInfo"></span><input id="pairFile" type="file" accept="video/mp4,.mp4" hidden></div>
 </div>
 </section>
 <aside>
@@ -150,6 +165,26 @@ kbd{font:12px monospace;border:1px solid #424b58;border-radius:4px;padding:2px 5
 <footer><span>乾杯クエスト　·　1280 × 720　·　日文與正體中文</span>
 <span class="shortcut"><kbd>←</kbd> <kbd>→</kbd> 換鏡，播放模式逐格　<kbd>Z</kbd> 局部　<kbd>D</kbd> 滑動對照</span></footer>
 </div>
+<dialog id="player" aria-labelledby="pairHeading">
+<div class="duetHead"><div><small class="key mono" id="angleId"></small><h2 id="pairHeading">動作對照</h2></div>
+<button class="tool" id="done">關閉</button></div>
+<video id="rawPair" playsinline muted preload="auto" hidden></video>
+<canvas id="pairImage" width="1280" height="720" aria-label="左邊是前版，右邊是新版的同一個動作"></canvas>
+<div class="duetHead">
+<select id="angles" class="tool" aria-label="選擇對照動作"></select>
+<div class="meta"><time id="pairTime"></time><span id="pairTick"></span></div>
+</div>
+<input id="pairScrub" type="range" min="0" step="1" aria-label="動作格號">
+<div class="videoControls">
+<button id="pairPlay" class="primary">播放</button>
+<button id="pairMinus" class="tool" aria-label="對照前一格">−1 格</button>
+<button id="pairPlus" class="tool" aria-label="對照後一格">+1 格</button>
+<select id="pairRate" class="tool" aria-label="動作速度"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option></select>
+<button id="pairPose" class="tool">回到檢查格</button>
+<button id="pairMain" class="tool" hidden>全曲看這一格</button>
+</div>
+<p class="tip" id="pairHelp">自動循環選取的動作。畫面下方的時間對應全曲，按左右鍵可逐格檢查。</p>
+</dialog>
 <script id="film-data" type="application/json">{{SCREEN}}</script>
 <script>
 "use strict";
@@ -230,6 +265,7 @@ function showMode(){
   by("clipTools").hidden=video.hidden=!moving;
   by("photos").hidden=moving;
   by("detail").hidden=moving||!s.new;
+  by("angleBar").hidden=!book.angles||!s.new;
   by("previous").parentNode.hidden=mode==="now";
   by("earlier").style.clipPath=mode==="old"?"none":"";
   for(const name of ["split","drag","leftLabel","rightLabel"])by(name).hidden=mode!=="wipe";
@@ -341,11 +377,7 @@ by("file").onchange=async event=>{
   by("open").disabled=true;
   message("正在本機核對影片版本…");
   try{
-    if(file.size!==book.bytes)throw Error("請選擇這版的 "+book.filename+"，檔案大小與交付版不同。");
-    if(!window.crypto?.subtle)throw Error("此瀏覽器無法在本機驗證檔案，請用新版 Chrome、Edge 或 Safari 開啟。");
-    const hash=await crypto.subtle.digest("SHA-256",await file.arrayBuffer());
-    const sha=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("");
-    if(sha!==book.sha)throw Error("這是另一版影片，請選擇和本頁一起交付的 MP4。");
+    await verifyLocal(file,book);
     video.pause();
     if(movieURL)URL.revokeObjectURL(movieURL);
     movieURL=URL.createObjectURL(file);
@@ -367,7 +399,156 @@ by("file").onchange=async event=>{
     message(e.message,true);
   }finally{by("open").disabled=false;}
 };
+async function verifyLocal(file,expected){
+  if(file.size!==expected.bytes)throw Error("請選擇這版的 "+expected.filename+"，檔案大小與交付版不同。");
+  if(!window.crypto?.subtle)throw Error("此瀏覽器無法在本機驗證檔案，請用新版 Chrome、Edge 或 Safari 開啟。");
+  const hash=await crypto.subtle.digest("SHA-256",await file.arrayBuffer());
+  const sha=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("");
+  if(sha!==expected.sha)throw Error("這是另一版影片，請選擇和本頁一起交付的 "+expected.filename+"。");
+}
+// Use a separate silent player. Only draw the selected interval so a dropped
+// browser callback cannot flash another actor while crossing the cut.
+if(book.angles){
+  const popup=by("player"), source=by("rawPair"), pic=by("pairImage").getContext("2d");
+  const menu=by("angles"), data=book.angles, actions=[];
+  let url="", current, absolute=0, running=false, raf=0;
+  scenes.forEach((s,i)=>{
+    if(!s.new)return;
+    const group=elem("optgroup","");
+    group.label=s.k+"　"+s.name;
+    menu.append(group);
+    s.points.forEach((p,j)=>{
+      const n=actions.length;
+      const start=data.offsets[n],end=data.offsets[n+1];
+      actions.push({i,j,n,p,start,end,master:s.start+p.lo-1});
+      const option=elem("option",pad(n+1)+"　"+s.k+" · "+p.title);
+      option.value=n;
+      group.append(option);
+    });
+  });
+  const frameNo=()=>Math.floor(source.currentTime*fps+.0001);
+  const masterNo=()=>current.master+absolute-current.start;
+  function draw(){
+    if(!popup.open || source.seeking || source.readyState<2)return;
+    const f=frameNo();
+    if(f<current.start || f>=current.end)return;
+    absolute=f;
+    pic.drawImage(source,0,0,1280,720);
+    by("pairTime").textContent=stamp(masterNo());
+    by("pairTick").textContent="本鏡第 "+(f-current.start+current.p.lo)+" 格";
+    by("pairScrub").value=f-current.start;
+    by("pairMinus").disabled=f===current.start;
+    by("pairPlus").disabled=f+1===current.end;
+  }
+  function go(f){
+    absolute=Math.max(current.start,Math.min(current.end-1,f));
+    source.currentTime=(absolute+.25)/fps;
+  }
+  function stop(){
+    running=false;
+    source.pause();
+    cancelAnimationFrame(raf);
+    by("pairPlay").textContent="播放";
+  }
+  function step(){
+    if(!running || !popup.open)return;
+    if(!source.seeking){
+      if(frameNo()>=current.end){go(current.start);}
+      else draw();
+    }
+    raf=requestAnimationFrame(step);
+  }
+  async function start(){
+    if(running || !popup.open)return;
+    if(source.ended)go(current.start);
+    running=true;
+    by("pairPlay").textContent="暫停";
+    raf=requestAnimationFrame(step);
+    try{await source.play();}catch(e){if(e.name!=="AbortError")stop();}
+  }
+  source.onseeked=draw;
+  source.onended=()=>{if(running){stop();go(current.start);start();}};
+  function pick(card){
+    stop();
+    current=card;
+    menu.value=card.n;
+    by("angleId").textContent=pad(card.n+1)+" / "+actions.length;
+    by("pairHeading").textContent=card.p.title;
+    by("pairScrub").max=card.end-card.start-1;
+    by("pairMain").hidden=!isReady;
+    by("pairHelp").textContent=card.p.hint.replace(/。$/,"")+"。循環播放中可按左右鍵逐格檢查。";
+    pic.clearRect(0,0,1280,720);
+    if(!popup.open)popup.showModal();
+    source.playbackRate=Number(by("pairRate").value);
+    go(card.start);
+    start();
+  }
+  function openPair(){
+    const card=actions.find(a=>a.i===at&&a.j===point);
+    if(!card)return;
+    video.pause();
+    pick(card);
+  }
+  by("pairButton").onclick=()=>{
+    if(url)openPair();else by("pairFile").click();
+  };
+  by("pairFile").onchange=async event=>{
+    const file=event.target.files[0];
+    event.target.value="";
+    if(!file)return;
+    by("pairButton").disabled=true;
+    message("正在本機核對對照影片…");
+    try{
+      await verifyLocal(file,data);
+      url=URL.createObjectURL(file);
+      await new Promise((resolve,reject)=>{
+        source.onloadedmetadata=resolve;
+        source.onerror=()=>reject(Error("瀏覽器無法解碼這支對照影片。"));
+        source.src=url;
+      });
+      if(source.videoWidth!==1280 || source.videoHeight!==720 || Math.abs(source.duration-data.offsets.at(-1)/fps)>.02)
+        throw Error("請核對對照影片的時間與尺寸。");
+      message();
+      by("pairButton").textContent="循環看這個動作";
+      by("pairInfo").textContent=actions.length+" 組左右對照 · 無聲";
+      openPair();
+    }catch(e){
+      if(url)URL.revokeObjectURL(url);
+      url="";
+      message(e.message,true);
+    }finally{by("pairButton").disabled=false;}
+  };
+  by("pairInfo").textContent=data.filename;
+  const advance=d=>{stop();go(absolute+d);};
+  const toggle=()=>running?stop():start();
+  menu.onchange=()=>pick(actions[Number(menu.value)]);
+  by("pairPlay").onclick=toggle;
+  by("pairRate").onchange=e=>{source.playbackRate=Number(e.target.value);};
+  by("pairScrub").oninput=e=>{stop();go(current.start+Number(e.target.value));};
+  by("pairMinus").onclick=()=>advance(-1);
+  by("pairPlus").onclick=()=>advance(1);
+  by("pairPose").onclick=()=>{stop();go(current.start+current.p.tick-current.p.lo);};
+  by("pairMain").onclick=()=>{
+    const f=masterNo();
+    stop();
+    popup.close();
+    select(current.i,current.j);
+    change("movie");
+    seek(f);
+  };
+  by("done").onclick=()=>popup.close();
+  popup.onclose=stop;
+  popup.onkeydown=e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches("input,select"))return;
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+      e.preventDefault();
+      advance(e.key==="ArrowLeft"?-1:1);
+    }
+    if(e.key===" "&&!e.target.matches("button")){e.preventDefault();toggle();}
+  };
+}
 document.addEventListener("keydown",e=>{
+  if(by("player").open)return;
   if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches("input,select"))return;
   if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
     e.preventDefault();

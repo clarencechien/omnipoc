@@ -125,6 +125,16 @@ def resumed(info, args):
         import sweep_listener
 
         sweep_listener.require_settings(args.shot, [cfg])
+        import sweep_spacing
+
+        sweep_spacing.require_settings(args.shot, [cfg])
+        import sweep_place
+
+        sweep_place.require_settings(args.shot, [cfg])
+        sweep_place.require_frame(args.shot, row)
+        import sweep_greeting
+
+        sweep_greeting.require_settings(args.shot, [cfg])
         if args.shot == "28b":
             import sweep_dial
 
@@ -303,6 +313,10 @@ def build(work, shot):
         import sweep_towel
 
         sweep_towel.install(stage)
+    import sweep_place
+
+    if shot in sweep_place.GLASSES:
+        stage.setting = sweep_place.register(stage)
     return stage
 
 
@@ -540,6 +554,22 @@ def run(args):
         from sweep_probe import cast_of
 
         config["listeners"] = sweep_listener.check_cast(shot, cast_of(stage))
+    import sweep_spacing
+
+    if shot in sweep_spacing.REVISED:
+        from sweep_probe import cast_of
+
+        config["spacing"] = sweep_spacing.check_cast(shot, cast_of(stage))
+    import sweep_place
+
+    cork = None
+    if shot in sweep_place.GLASSES:
+        config["setting"] = stage.setting
+        cork = sweep_place.Coasters(stage)
+    if shot == "03":
+        import sweep_greeting
+
+        config["greeting"] = sweep_greeting.check_stage(stage)
     print("SWEEP setup", config, flush=True)
     print(
         "SWEEP ready",
@@ -570,7 +600,8 @@ def run(args):
                         raise ValueError("Check folded towel against this pose")
                     held = reverse.show(i) if reverse is not None else None
                     bpy.context.view_layer.update()
-                    checks = frame_contacts(stations, i)
+                    checks = frame_contacts(stations, i, cork=cork)
+                    sweep_place.require_frame(shot, dict(index=i, clearances=checks))
                     visibility = lens_contacts(rays, s, i)
                     hems = hem_contacts(feet, i)
                     neckline = sweep_collar.read(collars, s, shot, i)

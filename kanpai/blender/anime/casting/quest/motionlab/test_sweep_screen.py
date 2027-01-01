@@ -29,8 +29,8 @@ class Screen(unittest.TestCase):
                 if r["new"]:
                     cards.append((r["k"], p["lo"], p["hi"], p["title"]))
         self.assertEqual(source, cards)
-        self.assertEqual(len(cards), 52)
-        self.assertEqual(sum(hi - lo + 1 for _, lo, hi, _ in cards), 2300)
+        self.assertEqual(len(cards), 58)
+        self.assertEqual(sum(hi - lo + 1 for _, lo, hi, _ in cards), 2525)
 
     def test_same_pose_before_and_after(self):
         scenes = {r["k"]: r for r in desk.chapters()}
@@ -38,9 +38,11 @@ class Screen(unittest.TestCase):
         def ticks(k):
             return [p["tick"] for p in scenes[k]["points"]]
 
+        self.assertEqual(ticks("03"), [19, 41, 51, 38, 87])
         self.assertEqual(ticks("21"), [56] * 6 + [124])
         self.assertEqual(ticks("26"), [24, 24, 67, 207])
-        self.assertEqual(ticks("20")[1:], [99, 105])
+        self.assertEqual(ticks("10"), [82, 152, 183])
+        self.assertEqual(ticks("20"), [63, 95, 99, 105])
         self.assertEqual(ticks("11"), [30, 59, 105, 96])
         self.assertEqual(ticks("12"), [89])
         self.assertEqual(ticks("13"), [86])
@@ -62,7 +64,7 @@ class Screen(unittest.TestCase):
         chapters = {row["k"]: row for row in desk.chapters()}
         entries = [e for row in chapters.values() for e in row["marks"]]
         steps = [e for e in entries if "sole" in e]
-        self.assertEqual(len(entries), 227)
+        self.assertEqual(len(entries), 231)
         self.assertEqual(
             [e["tick"] for e in chapters["26"]["marks"]],
             [21, 24, 27, 67, 83, 132, 141, 170, 177, 203, 207],
@@ -135,7 +137,7 @@ class Screen(unittest.TestCase):
                 all_before_lyrics={"reference": "clean"},
                 dimensions=[1280, 720],
                 fps=25,
-                frames=2300,
+                frames=2525,
                 audio=False,
                 cards=cards,
             )
@@ -146,14 +148,14 @@ class Screen(unittest.TestCase):
 
             index = read(meta)
             self.assertEqual(index["sha"], desk.digest(movie))
-            self.assertEqual(len(index["offsets"]), 53)
+            self.assertEqual(len(index["offsets"]), 59)
             self.assertEqual(index["offsets"][0], 0)
-            self.assertEqual(index["offsets"][-1], 2300)
+            self.assertEqual(index["offsets"][-1], 2525)
             frames = desk.sheet_frames(rows, index["offsets"], ["05", "08", "15", "25"])
-            self.assertEqual(frames, [143, 252, 692, 715, 1587, 1604])
+            self.assertEqual(frames, [293, 402, 881, 904, 1812, 1829])
             self.assertEqual(
                 desk.sheet_frames(rows, index["offsets"], ["21"]),
-                [1112, 1166, 1210, 1268, 1320, 1355, 1421],
+                [1337, 1391, 1435, 1493, 1545, 1580, 1646],
             )
             for shots in ([], ["30a"], ["15", "15"], ["21", "05", "08", "15", "25"]):
                 with self.assertRaises(ValueError):
@@ -243,7 +245,7 @@ class Screen(unittest.TestCase):
             with self.assertRaises(ValueError):
                 desk.write_screen(target, rows, new, {}, file, desk.digest(file))
             result = desk.write_screen(target, rows, new, old, file, desk.digest(file))
-            self.assertEqual(result["stills"], 95)
+            self.assertEqual(result["stills"], 107)
             page = target.read_text()
             self.assertNotIn("{{SCREEN}}", page)
             self.assertNotIn("</script><b>title", page)
@@ -256,7 +258,7 @@ class Screen(unittest.TestCase):
             data = json.loads(payload)
             self.assertEqual(data["scenes"], rows)
             self.assertEqual(data["sha"], desk.digest(file))
-            self.assertEqual(len(data["images"]), 51)
+            self.assertEqual(len(data["images"]), 57)
             self.assertEqual(data["total"], 4940)
 
 

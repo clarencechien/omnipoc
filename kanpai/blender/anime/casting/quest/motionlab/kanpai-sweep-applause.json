@@ -279,12 +279,12 @@
         "exposure": [],
         "outer": {
           "rays": 27904,
-          "paired": 27598,
+          "paired": 27604,
           "least_paired": 26,
           "skin_missing": 0,
-          "fabric_missing": 306,
+          "fabric_missing": 300,
           "closest_mm_tick_station": [
-            2.36,
+            2.364,
             182,
             0.35
           ],
@@ -293,12 +293,12 @@
         },
         "lining": {
           "rays": 27904,
-          "paired": 27594,
+          "paired": 27592,
           "least_paired": 27,
           "skin_missing": 0,
-          "fabric_missing": 310,
+          "fabric_missing": 312,
           "closest_mm_tick_station": [
-            0.769,
+            0.787,
             181,
             0.35
           ],
@@ -310,12 +310,12 @@
         "exposure": [],
         "outer": {
           "rays": 27904,
-          "paired": 27648,
+          "paired": 27644,
           "least_paired": 25,
           "skin_missing": 0,
-          "fabric_missing": 256,
+          "fabric_missing": 260,
           "closest_mm_tick_station": [
-            2.573,
+            2.578,
             204,
             0.25
           ],
@@ -324,12 +324,12 @@
         },
         "lining": {
           "rays": 27904,
-          "paired": 27698,
+          "paired": 27701,
           "least_paired": 26,
           "skin_missing": 0,
-          "fabric_missing": 206,
+          "fabric_missing": 203,
           "closest_mm_tick_station": [
-            3.257,
+            3.261,
             202,
             0.35
           ],
@@ -580,10 +580,11 @@
     "arm_rays": [],
     "desk": [],
     "shirt": {
-      "Set sleeve.L | Senior": 388,
-      "Sleeve seam.L": 10,
-      "Sleeve insertion.L": 29,
-      "Coat forepart.L | Senior": 182
+      "Set sleeve.L | Senior": 354,
+      "Sleeve seam.L": 11,
+      "Coat forepart.L | Senior": 195,
+      "Background": 25,
+      "Sleeve insertion.L": 24
     },
     "nearest_mm": {
       "53": 2.868,
@@ -678,6 +679,19 @@
             0.45
           ],
           "cloth_before_skin": 0,
+          "review": []
+        }
+      }
+    },
+    "armholes": {
+      "frames": 218,
+      "sides": {
+        ".R": {
+          "tested": 64494,
+          "review": []
+        },
+        ".L": {
+          "tested": 70623,
           "review": []
         }
       }

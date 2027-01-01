@@ -29,12 +29,10 @@ TITLES = {
 
 
 def capture(work, folder, before=False, only=None):
-    import bpy
     import sweep_stage  # Add paths to the Casting and Quest modules.
-    from studio import point, shoot
     from sequence import compact_pages
     from score import LENGTH
-    from sweep_render import build, quiet, temporary_passes
+    from sweep_render import build
     from sweep_probe import desks, frame_contacts
 
     compact_pages(14)
@@ -45,6 +43,22 @@ def capture(work, folder, before=False, only=None):
         stage = build(work, "04")
     stations = desks(stage, None)
     s = stage.s
+    lighting(s, folder)
+    for tick, side, at, az, elev, width in VIEWS:
+        if only and tick not in only:
+            continue
+        stage.goto(tick, (tick - 1) / (LENGTH["04"] - 1))
+        direct(s, at, az, elev, width)
+        near = frame_contacts(stations, tick)["Lead"].get("touch", [])
+        hits = [k for k in near if k[0].startswith("Arm." + side)]
+        if bool(hits) != (before and tick in (54, 62)) or (not before and near):
+            raise ValueError(("Check the uncut scene", tick, near))
+        name = expose(s, folder, before, tick)
+        print("SIDE", name, "table", hits, "keys", getattr(stage, "depressed", None), flush=True)
+    stage.close()
+
+
+def lighting(s, folder):
     s.cycles.device = "CPU"
     s.cycles.samples = 7
     s.cycles.max_bounces = 4
@@ -54,41 +68,44 @@ def capture(work, folder, before=False, only=None):
     if s.render.engine != "CYCLES":
         raise ValueError("Use CPU Cycles")
     folder.mkdir(parents=True, exist_ok=True)
-    for tick, side, at, az, elev, width in VIEWS:
-        if only and tick not in only:
-            continue
-        stage.goto(tick, (tick - 1) / (LENGTH["04"] - 1))
-        s.camera.data.type = "ORTHO"
-        s.camera.data.dof.use_dof = False
-        # Protect the working volume (at least 1.3 m before target),
-        # but stay inside the office windows when shooting from the side.
-        s.camera.data.clip_start = 2.15
-        point(s, *at, az=az, elev=elev, scale=width)
-        # Studio.point writes Euler angles. Quest uses a quaternion camera.
-        s.camera.rotation_quaternion = s.camera.rotation_euler.to_quaternion()
-        bpy.context.view_layer.update()
-        from mathutils import Vector
-
-        where = s.camera.matrix_world.inverted() @ Vector(at)
-        if abs(where.x) + abs(where.y) + abs(where.z + 3.45) > 1.0e-4:
-            raise ValueError("The side view no longer looks at the wrist")
-        near = frame_contacts(stations, tick)["Lead"].get("touch", [])
-        hits = [k for k in near if k[0].startswith("Arm." + side)]
-        if bool(hits) != (before and tick in (54, 62)) or (not before and near):
-            raise ValueError(("Check the uncut scene", tick, near))
-        name = f"{'first' if before else 'clear'}-{tick}.jpg"
-        target = folder / name
-        if target.exists():
-            raise FileExistsError(target)
-        with tempfile.TemporaryDirectory() as d:
-            temporary_passes(s, Path(d))
-            with quiet():
-                shoot(s, target, 960, 540, quality=96)
-        print("SIDE", name, "table", hits, "keys", getattr(stage, "depressed", None), flush=True)
-    stage.close()
 
 
-def sheet(folder, out):
+def direct(s, at, az, elev, width):
+    import bpy
+    from studio import point
+
+    s.camera.data.type = "ORTHO"
+    s.camera.data.dof.use_dof = False
+    # Protect the working volume (at least 1.3 m before target),
+    # but stay inside the set when shooting from the side.
+    s.camera.data.clip_start = 2.15
+    point(s, *at, az=az, elev=elev, scale=width)
+    # Studio.point writes Euler angles. Quest uses a quaternion camera.
+    s.camera.rotation_quaternion = s.camera.rotation_euler.to_quaternion()
+    bpy.context.view_layer.update()
+    from mathutils import Vector
+
+    where = s.camera.matrix_world.inverted() @ Vector(at)
+    if abs(where.x) + abs(where.y) + abs(where.z + 3.45) > 1.0e-4:
+        raise ValueError("The side view no longer looks at the wrist")
+
+
+def expose(s, folder, before, tick):
+    from studio import shoot
+    from sweep_render import quiet, temporary_passes
+
+    name = f"{'first' if before else 'clear'}-{tick}.jpg"
+    target = folder / name
+    if target.exists():
+        raise FileExistsError(target)
+    with tempfile.TemporaryDirectory() as d:
+        temporary_passes(s, Path(d))
+        with quiet():
+            shoot(s, target, 960, 540, quality=96)
+    return name
+
+
+def sheet(folder, out, *, views=VIEWS, titles=TITLES, shot="04", original="原收手動作"):
     from sweep_compare import BOUNDS, labels, clock, run
 
     if out.exists() or out.suffix.lower() != ".jpg":
@@ -96,16 +113,16 @@ def sheet(folder, out):
     with tempfile.TemporaryDirectory() as d:
         wd = Path(d)
         inputs = []
-        for tick, *_ in VIEWS:
-            title, hint = TITLES[tick]
-            stamp = clock(BOUNDS["04"][0] + tick - 1)
+        for tick, *_ in views:
+            title, hint = titles[tick]
+            stamp = clock(BOUNDS[shot][0] + tick - 1)
             labels(
                 wd / "card.ass",
-                "04",
+                shot,
                 stamp,
                 f"{title}　·　第 {tick} 格",
                 hint,
-                "原收手動作",
+                original,
                 caption_y=464,
             )
             names = [str((folder / f"{p}-{tick}.jpg").resolve()) for p in ("first", "clear")]
@@ -141,7 +158,7 @@ def sheet(folder, out):
                 "-filter_complex_threads",
                 "1",
                 "-filter_complex",
-                f"vstack=inputs={len(VIEWS)}",
+                f"vstack=inputs={len(views)}",
                 "-q:v",
                 "2",
                 "-threads",

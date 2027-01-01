@@ -270,11 +270,17 @@ def move(t, s):
         e = hinge(sh, dest, a, b, pole)
         turn = aim(w - el, dest - e)
         tip = mul(turn, tip)
+    from sweep_spacing import pass_by
+
+    passing = pass_by(t, tag, sh, e, w)
+    if passing is not None:
+        e, dest, turn = passing
+        tip = mul(turn, tip)
     t.place(upper, aim(el - old, e - sh) @ t.R[upper])
     motion = aim(w - el, dest - e)
     for key in (fore, twist):
         t.place(key, motion @ t.R[key])
-    if flow or unfold:
+    if flow or unfold or passing is not None:
         for key in t.parents:
             if key.endswith(tag) and key.startswith(("Wrist", "Finger")):
                 t.place(key, turn @ t.R[key])
@@ -646,6 +652,10 @@ def animate(t):
     t.shoulders = {side(s): move(t, s) for s in (-1, 1)}
     applause(t)
     release(t)
+    if t.shot == "03":
+        from sweep_greeting import settle_fingers
+
+        settle_fingers(t)
     if (t.shot, t.who) == ("15", "Lead"):
         import sweep_clinic
 

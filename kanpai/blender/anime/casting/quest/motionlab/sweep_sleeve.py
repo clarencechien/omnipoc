@@ -464,6 +464,9 @@ def tuck(a, amount=0.036):
     clink = a.take.shot in ("11", "28a")
     forward = clink or a.take.shot in SEATED_REST
     doctor = (a.take.shot, a.who) == ("15", "Senior")
+    # The right lapel has to clear the same forward reach on all three
+    # applause takes. Keep a control for the first birthday fitting.
+    clapping = a.take.shot in ("10", "26", "27") and not getattr(a.take, "before_cake_tuck", False)
     panels = []
 
     junior = a.who == "Junior" and (clink or a.take.shot in SIDE)
@@ -504,11 +507,12 @@ def tuck(a, amount=0.036):
             base = lab_yoke(base, t.rest["Chest"][0])
             panels.append(ob.name)
         elif forward or (
-            t.shot in ("26", "27") and ob.name.removeprefix("Lining | ").startswith("Shirt front.R")
+            clapping and ob.name.removeprefix("Lining | ").startswith("Shirt front.R")
         ):
             base = right_tuck(base, t.rest["Chest"][0], clink=clink)
-            if t.shot in ("26", "27"):
+            if clapping:
                 a.tucked_for_clap = True
+                a.clap_layers = getattr(a, "clap_layers", 0) + 1
         else:
             base[:, 0] -= np.sign(x) * amount * mask
         key.data.foreach_set("co", base.ravel())
@@ -1032,7 +1036,13 @@ def relax(a):
                 sub = under.modifiers.new("Lining | limit surface", "SUBSURF")
                 # The last open pose in 09 runs a deep diagonal across
                 # the sparse lining. Subdivide before projecting it.
-                bent_lining = a.take.shot == "09" and a.who == "Junior" and p.name.endswith(".L")
+                # The invitation at the start also opens the left elbow.
+                # Its inner fold crosses the upper arm in the middle of
+                # the reach, while the outer sleeve still clears the skin.
+                offered = a.take.shot == "03" and hasattr(a.take, "greeting")
+                bent_lining = (
+                    (a.take.shot == "09" or offered) and a.who == "Junior" and p.name.endswith(".L")
+                )
                 # At the top of the toast, the pink sleeve bends over a
                 # short patch of the triceps. At one level the vertices
                 # clear the arm but a chord between them crosses it.
@@ -1048,7 +1058,9 @@ def relax(a):
                 base = 0.0046 if a.who == "Junior" and p.name.endswith(".L") else 0.0038
                 padding = clink or LINING_CLEARANCE.get((a.take.shot, a.who, p.name[-2:]), base)
                 if bent_lining:
-                    padding, limits = 0.0055, (0.0074, 0.029)
+                    padding = 0.0055
+                    if not offered:
+                        limits = (0.0074, 0.029)
                 width = 0.032 if padding > 0.004 else 0.029
                 if (a.take.shot, a.who) == ("26", "Senior"):
                     width = limits[1]

@@ -304,7 +304,7 @@ def caption_layout(shot):
     return (956, 704) if shot == "22" else (640, 60)
 
 
-def chapter(folder, out, shot, *, reference=None, crf=None):
+def chapter(folder, out, shot, *, reference=None, crf=None, preset="medium"):
     dest = out / (shot + ".mp4")
     with tempfile.TemporaryDirectory(prefix="sweep-cut-") as tmp:
         wd = Path(tmp)
@@ -317,6 +317,12 @@ def chapter(folder, out, shot, *, reference=None, crf=None):
         from sweep_reverse import ticks as reverse_ticks
 
         held = reverse_ticks(shot, rows) if shot == "27" else []
+        import sweep_place
+
+        if shot in sweep_place.GLASSES:
+            sweep_place.require_settings(shot, [settings(row) for row in rows])
+            for row in rows:
+                sweep_place.require_frame(shot, row)
         tables, lap = seating_checks(rows)
         import sweep_collar
 
@@ -336,7 +342,9 @@ def chapter(folder, out, shot, *, reference=None, crf=None):
         encoded_crf = None
         if reference:
             matched = match_review(shot, reference, parts, picture)
-        elif windows or clean.suffix == ".y4m":
+        elif windows or clean.suffix == ".y4m" or crf is not None:
+            # An explicit delivery budget also covers shots without subtitles.
+            # Matched excerpts and the other seven chapters stay byte copies.
             encoded_crf = compression(crf) if crf is not None else (15.5 if shot == "21" else 16.8)
             run(
                 [
@@ -352,7 +360,7 @@ def chapter(folder, out, shot, *, reference=None, crf=None):
                     "-c:v",
                     "libx264",
                     "-preset",
-                    "medium",
+                    preset,
                     "-threads",
                     "3",
                     "-crf",
@@ -399,7 +407,9 @@ def chapter(folder, out, shot, *, reference=None, crf=None):
         sources=parts,
         matched_excerpt=matched,
         chapter_crf=encoded_crf,
+        chapter_preset=preset if encoded_crf is not None else None,
         tables=tables,
+        **({"coaster_frames": count} if shot in sweep_place.GLASSES else {}),
         lap=lap,
         collars=collars,
         **stock,
@@ -428,7 +438,9 @@ def chapter(folder, out, shot, *, reference=None, crf=None):
     return dest
 
 
-def publish(work, out, shots, *, movie=False, reel=None, jump=None, matches=(), crf=None):
+def publish(
+    work, out, shots, *, movie=False, reel=None, jump=None, matches=(), crf=None, preset="medium"
+):
     references = review_paths(shots, jump, matches)
     if digest(BASE) != SOURCE:
         raise ValueError("Wrong master")
@@ -446,7 +458,7 @@ def publish(work, out, shots, *, movie=False, reel=None, jump=None, matches=(), 
         for shot in sorted(shots, key=lambda k: BOUNDS[k]):
             print("VERIFY", shot, flush=True)
             title = titles[shot] = chapter(
-                work, temp, shot, reference=references.get(shot), crf=crf
+                work, temp, shot, reference=references.get(shot), crf=crf, preset=preset
             )
             info[shot] = json.loads(title.with_suffix(".json").read_bytes())
         if movie:
@@ -492,6 +504,12 @@ if __name__ == "__main__":
         type=compression,
         help="x264 quality for new encodes only. Matched excerpts are copied.",
     )
+    p.add_argument(
+        "--preset",
+        choices=["medium", "slow", "slower"],
+        default="medium",
+        help="x264 preset for newly encoded chapters",
+    )
     p.add_argument("--movie", action="store_true")
     p.add_argument("--reel")
     p.add_argument(
@@ -515,4 +533,5 @@ if __name__ == "__main__":
         jump=args.match_jump,
         matches=args.match,
         crf=args.crf,
+        preset=args.preset,
     )

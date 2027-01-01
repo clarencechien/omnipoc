@@ -105,6 +105,17 @@ def check_take(k, take, sha):
         from sweep_roll import require_pull
 
         require_pull(k, take["settings"])
+    import sweep_spacing
+
+    sweep_spacing.require_settings(k, take.get("settings", []))
+    import sweep_greeting
+
+    sweep_greeting.require_settings(k, take.get("settings", []))
+    import sweep_place
+
+    sweep_place.require_settings(k, take.get("settings", []))
+    if k in sweep_place.GLASSES and take.get("coaster_frames") != LENGTH[k]:
+        raise ValueError((k, "Missing cork checks"))
     if take["first_fitting_ticks"]:
         raise ValueError((k, "Trial shots still present"))
     if take["lines"]["all_frames"] != LENGTH[k]:
@@ -510,7 +521,7 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
         from sweep_office import require as require_office
         import sweep_pair_cuffs as pairs
         import sweep_flanks, sweep_claps, sweep_contact, sweep_desk, sweep_clinic, sweep_scope, sweep_sight
-        import sweep_listener_check
+        import sweep_listener_check, sweep_nearby, sweep_greeters
         import sweep_pocket_check, sweep_collar, sweep_stationery_check, sweep_stock, sweep_seam
         import sweep_wave_check, sweep_reaction, sweep_thumb_check
         import sweep_dial_check, sweep_dial_exit
@@ -535,6 +546,13 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
             require_sip(takes["13"], read(checks / "kanpai-sweep-sip.json")),
             "",
             sweep_listener_check.require(takes, read(checks / "kanpai-sweep-listeners.json")),
+            sweep_greeters.require(takes, read(checks / "kanpai-sweep-greeters.json")),
+            "",
+            sweep_nearby.require(
+                takes,
+                read(checks / "kanpai-sweep-nearby.json"),
+                read(checks / "kanpai-sweep-applause.json"),
+            ),
             "",
             sweep_dial_check.require(takes["28b"], read(checks / "kanpai-sweep-dial.json"), rig),
             "",

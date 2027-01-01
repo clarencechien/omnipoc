@@ -265,6 +265,14 @@ def inspect(args):
         finale, "applaud", controller
     ):
         t = next(t for t in probe.takes(args.work, args.shot) if t.who == args.who)
+    if getattr(args, "before_cake_tuck", False):
+        if (args.shot, args.who) != ("10", "Senior") or args.original_fit or not args.shirt:
+            raise ValueError("The shirt control applies only to the birthday applause")
+        t.before_cake_tuck = True
+    if getattr(args, "before_board_tuck", False):
+        if (args.shot, args.who) != ("20", "Senior") or args.original_fit or not args.shirt:
+            raise ValueError("The shirt control applies only to the turn at the board")
+        t.before_board_tuck = True
     if args.original_fit:
         with patch.object(probe.stage.sleeve, "ease_inset", lambda actor: {}):
             actor = probe.prepare(t, args.work)
@@ -334,6 +342,16 @@ if __name__ == "__main__":
     parser.add_argument("who")
     parser.add_argument("--ticks", type=int, nargs="+")
     parser.add_argument("--original-fit", action="store_true")
+    parser.add_argument(
+        "--before-cake-tuck",
+        action="store_true",
+        help="Compare the right shirt front at the birthday table",
+    )
+    parser.add_argument(
+        "--before-board-tuck",
+        action="store_true",
+        help="Compare the original left shirt seam in the revised turn",
+    )
     parser.add_argument(
         "--shirt", action="store_true", help="Check Senior's shirt against the jacket"
     )

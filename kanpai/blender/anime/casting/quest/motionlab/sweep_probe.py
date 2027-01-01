@@ -224,7 +224,7 @@ def face_candidates(mesh, points, lower, upper):
     return may_cross(points, lower, upper, ids, starts)
 
 
-def clearance(a, graph, b, solid):
+def clearance(a, graph, b, solid, *, cork=None):
     for ob in a.rig.children:
         if ob.type != "MESH" or ob.hide_render:
             continue
@@ -258,6 +258,13 @@ def clearance(a, graph, b, solid):
             if len(possible):
                 mesh = BVHTree.FromPolygons(vertices, possible, all_triangles=True)
                 faces = len(mesh.overlap(solid))
+        # All the coasters lie within the original 18 mm search band.
+        if cork is not None:
+            hits = cork.contacts(q, points)
+            if hits:
+                yield name + " | cork", classify(name, a.who, a.take.shot), round(
+                    1000 * distance, 4
+                ), 0, hits
         if distance > 0.02 and not faces:
             continue
         zone = classify(name, a.who, a.take.shot)
@@ -441,7 +448,7 @@ def desks(stage, subdivision=None):
     return stations
 
 
-def frame_contacts(stations, tick):
+def frame_contacts(stations, tick, *, cork=None):
     if not stations:
         return {}
     graph = bpy.context.evaluated_depsgraph_get()
@@ -450,8 +457,11 @@ def frame_contacts(stations, tick):
         # The tray insert only builds hands and sleeves, and exits on 61.
         if a.take.shot == "10" and who == "Host" and tick > 61:
             continue
-        near = {}
-        for name, zone, mm, n, faces in clearance(a, graph, bench, solid):
+        from sweep_table import PUB_TABLE
+
+        pads = cork if bench == PUB_TABLE else None
+        near = {"cork": True} if pads is not None else {}
+        for name, zone, mm, n, faces in clearance(a, graph, bench, solid, cork=pads):
             if zone is not None and ("mm" not in near or mm < near["mm"]):
                 near.update(mm=mm, nearest=name)
             if n or faces:

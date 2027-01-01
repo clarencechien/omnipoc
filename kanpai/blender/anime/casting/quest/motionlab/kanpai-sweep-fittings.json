@@ -14,8 +14,8 @@
     "sections": 99968,
     "extra_view_frames": 0,
     "layer_rays": 6397952,
-    "paired": 6151350,
-    "open_directions": 246602,
+    "paired": 6151239,
+    "open_directions": 246713,
     "missing_skin": 0,
     "inward_rays": 0
   },
@@ -34,7 +34,7 @@
       "Bob": {
         "frames": 102,
         "keys": 102,
-        "paired": 51522,
+        "paired": 51923,
         "review": {}
       },
       "Pony": {
@@ -46,7 +46,7 @@
       "Junior": {
         "frames": 102,
         "keys": 102,
-        "paired": 52091,
+        "paired": 52046,
         "review": {}
       },
       "Senior": {
@@ -132,7 +132,7 @@
       "Junior": {
         "frames": 218,
         "keys": 218,
-        "paired": 110540,
+        "paired": 110541,
         "review": {}
       },
       "Senior": {
@@ -342,7 +342,7 @@
       "Senior": {
         "frames": 124,
         "keys": 124,
-        "paired": 57584,
+        "paired": 57116,
         "review": {}
       }
     },

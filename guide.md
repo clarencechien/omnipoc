@@ -1,10 +1,10 @@
 # 乾杯クエスト｜從一隻手到六位角色的 3D 動畫製作指南
 
-**從第一個抬手動作看起**　[掀暖簾接五人招手 · 9.92 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-welcome.mp4) · [主角肩線](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-door.jpg) · [店內五處放大](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-welcome.jpg) · [辦公室擊掌 · 4.96 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fives.mp4)
+**從第一個抬手動作看起**　[掀暖簾接五人招手試拍 · 9.92 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-welcome.mp4) · [主角肩線](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-door.jpg) · [店內五處放大](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-welcome.jpg) · [辦公室擊掌初拍 · 4.96 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fives.mp4)
 
 **中段跳起來乾杯**　[九秒雙語片段](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-raise.mp4) · [六人同格比較](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-six.jpg) · [雙手與落地](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-raise.jpg) · [肩膀、袖管、穿桌和步態的教訓](#這一輪學到的事) · [逐鏡檢查順序](#把修正帶回其他鏡頭)
 
-**其他檢查位置**　[團扇旁的白邊](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fan.jpg) · [生日蛋糕與拍手](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cake.mp4) · [月台跑步](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-sprint.mp4) · [放大看腳跟和腳尖](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-sprint.jpg) · [雪夜步行 · 5.80 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-snowwalk.mp4) · [踩雪時的四處對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-snowwalk.jpg)
+**其他檢查位置**　[團扇旁的白邊](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fan.jpg) · [生日蛋糕與拍手試拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cake.mp4) · [月台跑步](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-sprint.mp4) · [放大看腳跟和腳尖](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-sprint.jpg) · [雪夜步行 · 5.80 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-snowwalk.mp4) · [踩雪時的四處對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-snowwalk.jpg)
 
 以下第 28d 鏡的全曲是這次比對的前一版。上方片段分開驗收，完整替換範圍以全曲逐格比對為準。
 
@@ -120,9 +120,23 @@
 
 ### 修完主角，還要回頭查誰
 
+**手舉起來前，先看手原本放在哪裡。** 第 03 鏡 00:15.56，前排的頭髮擋住了後輩右手。看正面會以為他順利舉手，從側面才看到杯子穿進白袖口。沿原來的揮手路徑檢查，從第 1 格到第 20 格都碰到杯子，放下時第 102 格又碰一次。保留揮手，挪動後排那只杯子並轉開杯把。另一隻手也要有動機，等鏡頭靠近那杯預留的酒，左手再攤開招呼新來的人。[五格側拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-greet.jpg) · [四位客人的逐格檢查](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-greeters.json) · [怎麼從旁邊看](kanpai/blender/anime/casting/quest/motionlab/sweep.md#從前排頭髮後面看舉手)
+
+**讓兩個人用不同的方式轉身。** 短髮女生先把左手放到裙旁，再抬右手。馬尾女生先翻右掌，頭轉過來，手才跟著放低。把兩人各自的手腕綁在同一個大腿偏移量上，鏡頭一轉就會看到兩隻手懸在半空。要量的是指腹和正在變形的裙子、長褲之間的距離，並回看附近幾格有沒有突然彈起來。
+
+**手腕放好了，再看每根手指。** 把手放回腿上時，五指一起攤平，看起來就像在按一塊板。第 03 鏡保留手腕的路徑，讓小指先收，無名指、中指、食指分別晚一點，拇指跟著手掌轉。先用側拍看指尖與裙褲之間的陰影，再從手心往上查。這次在兩位女生的袖子裡，都找到肘窩皮膚折進自己的地方。把平滑變形限制在肘彎，保留兩端的肩膀和手腕，最後連同裡布一起檢查。
+
+**外觀沒露餡，也要驗裡布。** 第 03 鏡後輩伸左手招呼人時，外袖和上臂還有空間，裡布卻穿進皮膚。增加細分之後，截面先過關，整件裡布卻碰到外袖。改用上臂到外袖內面的實際距離限制裡布厚度，再逐格檢查皮膚、裡布、外袖三組表面。布料變形時也要重讀每格的三角形。第一格的網格一直套到底，會把後面幾格的摺線接錯。
+
+**碰撞面要對到手摸得到的那層木板。** 桌板上緣是 720 mm，十條木板的表面原先在 721 mm。手指離碰撞面 0.7 mm，仍可能進入木頭 0.3 mm。先量拍攝場景，再用同一個高度擺放杯墊、杯子並試手指。最後重查桌下的袖口和褲子，桌面高度對了，桌底也要留在原處。
+
 **一個人演完了，旁邊的人還在演。** 第 09 鏡先看團扇，再把視線移到右邊前輩的兩隻手。之前我追著主角的袖根和後輩的拍手看，漏了前輩兩手一直浮在桌面上。同一個待機動作還用在第 12、13、28b、28c 鏡。現在每次開鏡前，先在分鏡表為每隻手寫一句動詞，像「中指靠桌，食指在動」或「轉掌回應同事」。說不出在做什麼，就把那隻手列入試拍。
 
 **兩個人各自試衣過關，還可能撞在一起。** 第 28b 鏡第一輪試拍，前輩右臂在第 1 格碰到主角左袖。第 12 格換成後輩的左袖碰到主角右袖。兩隻手的腕角都已經改善，袖子依然相交。後來先拉開座位，保留桌上兩根手指的位置，再繞著肩到腕的軸線收肘。手臂要用同一個場景、同一個時間點的外布和裡布互比。只看各自的骨架或正面合照，都可能漏判。
+
+**擊掌前，先看沒擊掌的手。** 第 20 鏡 01:45.88，馬尾女生沿白板轉身。兩人的擊掌原本已經對準，但她的右袖會掃過前輩的左臂。實際查到的 26 格全發生在擊掌之前。先讓前輩繞肩到腕的連線收肘，手指離開白板後才帶著前臂一起轉。驗收時倒回第 1 格，再播放到第 105、106 格確認另一隻手仍碰得到。只剪高潮附近的兩秒，開頭 13 格的問題會整段漏掉。
+
+**換座位，檢查位置也要跟著換。** 第 10 鏡 00:54.20，主角放下右手，後輩同時拍手。兩人各自的手腕角度正常，還是會擠到同一個地方。先保留端蛋糕的路徑和鼓掌節奏，讓兩邊的人坐開一點。切到三人全景時，把鏡頭拉開，再找到前輩左腋下的接縫重測。要同時看得到衣身、縫線和袖子，才能拿這一塊判斷襯衫有沒有露出來。如果取樣區移到空背景，即使整條縫都破了，檢查也會回報零個白點。[相鄰手臂的檢查方法](kanpai/blender/anime/casting/quest/motionlab/sweep.md#擊掌前誰要先讓手)
 
 **動作和視線有先後。** [第 28b 鏡主角示意時間的對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-signal.jpg)先看中央的兩隻手，再看兩側。後輩在第 62 格翻左掌，前輩到第 86 格才用右手回應，中間相隔 0.96 秒。對照[五鏡試衣紀錄](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-listeners.json)時，把視線停在同一個人的另一隻手，再播一次。剪接切到手錶特寫時，角色的手仍要留在桌邊。
 
@@ -242,7 +256,7 @@
 
 **站著拍手和坐著拍手，要分開試衣。** 結帳時，後輩雙手張開，右腋下露出一點皮膚。把整段上臂往外挪，正面看起來好了，側面卻穿得更多。單修內側也會漏掉合掌前後三格的外側破口。現在用手肘相對胸口的方向切換內外兩個修正形狀。[結帳的試衣紀錄](kanpai/blender/anime/casting/quest/motionlab/sweep.md#拍手時要看兩邊受力)說明如何驗這兩個極端和中間的過渡。
 
-**調過手臂角度，量顏色的位置也要跟著換。** [五人轉身擊掌的新版](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-pairs.mp4)重調了兩位女生轉身時的肩膀和袖管，也改了後輩接掌的方向。看[六個位置的對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-pairs.jpg)，第 90 格白袖口下方只差幾個像素就會量到背景。從新動作重算材質遮罩，在同一批像素量原生影格和有歌詞的短片。袖口與板面的平均亮度差從 22.71 到 21.95，壓縮後仍能分辨。[編碼前後的取樣位置和數據](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-pairs-contrast.json)
+**調過手臂角度，量顏色的位置也要跟著換。** [五人轉身擊掌的第二次試拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-pairs.mp4)重調了兩位女生轉身時的肩膀和袖管，也改了後輩接掌的方向。看[六個位置的對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-pairs.jpg)，第 90 格白袖口下方只差幾個像素就會量到背景。從新動作重算材質遮罩，在同一批像素量原生影格和有歌詞的短片。袖口與板面的平均亮度差從 22.71 到 21.95，壓縮後仍能分辨。[編碼前後的取樣位置和數據](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-pairs-contrast.json)
 
 **把圖縮回播放大小再看一次。** [辦公室第 20 鏡](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fives.mp4)第 90 格，後輩的右手像是懸在袖口上。[四組對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fives.jpg)第一排看袖口，第二排看主角的雙肩和手肘，最後兩排看左右兩組擊掌。用原攝影機沿八條直線看，手腕、襯衫袖口和西裝袖子連續接在一起，沒有看到背景。問題出在顏色。初拍時，白襯衫袖口和白板在 0 到 255 的亮度範圍裡只差 1.55。保留手勢和衣服，把白板換成偏冷的琺瑯板，重算後在同一批像素[量到的亮度差](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cuff.json)是 29.46。這類問題要先看[材質與畫面對比](kanpai/blender/anime/casting/quest/motionlab/sweep.md#手腕接著袖口卻像斷掉)，避免誤調手臂長度。
 
@@ -269,7 +283,7 @@
 
 **桌面沒有穿模，衣服仍可能穿進褲子。** 前輩外套有一塊從酒杯後面凸出來。用拍攝機位追到網格，發現是右側前襟、口袋蓋和下襬堆在大腿上。另一側衣角剛好在桌下與褲面相交。兩邊需要不同做法。右邊讓原本撐起來的布角垂下來，左邊保留前襟在褲面上方的次序。試穿時多收一點雖然輪廓變窄，卻又穿進大腿。以後拍坐姿，同時檢查[桌板、外套和長褲](kanpai/blender/anime/casting/quest/motionlab/sweep.md#桌子上衣長褲要分開檢查)，並在近景切回全景的第一格看衣襬。
 
-[**看第 10 鏡的 8.72 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cake.mp4) · [六個位置的放大對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cake.jpg)。先看第 41 格前輩杯後的衣角，第 68 格後輩的腋下，再看第 115 格主角抬手。對照圖區分了上一版與這一輪的初拍，右邊是重拍後的同一格。
+[**看調整座位前第 10 鏡的 8.72 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cake.mp4) · [六個位置的放大對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cake.jpg)。先看第 41 格前輩杯後的衣角，第 68 格後輩的腋下，再看第 115 格主角抬手。對照圖區分了上一版與這一輪的初拍，右邊是重拍後的同一格。
 
 **肩膀會抬兩次。** 主角碰杯時，原動作已經抬高鎖骨。再加通用抬肩控制，袖山的接縫也會一起頂起來。第 11 鏡近景先保留杯子和手腕的位置，減少重複的上提，重算手肘，最後才把袖山和接縫收順。第 30 格肩頭高出靠領口那一側的幅度從 16.46 像素降到 5.00 像素。換機位要重新量，不能沿用這個數字當作所有角色的標準。[近景肩線怎麼量](kanpai/blender/anime/casting/quest/motionlab/sweep.md#肩線從哪裡折起來)
 
@@ -318,6 +332,8 @@
 ### 把修正帶回其他鏡頭
 
 **手放下時也要看。** 前輩伸手和大家碰杯，肩膀撐得住、手指也沒滑開。再播半秒，撤回來的手肘把襯衫擠到了外套外側。從側面檢查，第 11 鏡有 8 格、第 28a 鏡有 12 格需要修。這次只調襯衫的右側接縫。把[兩次試衣](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-shirts.json)和[查找破口的方法](kanpai/blender/anime/casting/quest/motionlab/sweep.md#看完碰杯要多播半秒)留下來，下一次換動作就知道要查哪一層。
+
+**卡片離手的時候**　[任務卡和識別證 · 雙語 9.04 秒](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-pass.mp4) · [六個位置新舊對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-pass.jpg) · [原生影格與剪接紀錄](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-pass.json)
 
 **卡住同一個指尖，仍可能穿過整張紙。** 第 07 鏡停在第 51 格，主角中指的末端原本像被削平。先把手指自交、指甲穿卡、交接時夾爪穿紙分成三項。第一項通過後，後兩項仍可能失敗。檢查[手與道具的三角形](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-stationery.json)時要把浮字、金屬夾和指甲放回去。同一套捏取動作也用在第 17 鏡，兩張卡片有不同厚度，握法得各自試。只算皮膚穿卡，修前分別有 68 和 39 格，修後兩鏡都為零。這裡查的是離散影格上的三角形交叉，沒有測量手指施力。
 

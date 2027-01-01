@@ -441,11 +441,31 @@ REPLIES = {
 }
 
 
-def support_sheet(prints, dest, scale, *, reply=False):
+SPACES = {
+    "10": [
+        (8, 378, 261, 88, "接蛋糕", "看主角向前伸手時，兩側手臂和鄰座的距離"),
+        (152, 359, 381, 79, "揮手落下", "主角的深色袖口要從後輩的淺色袖子旁邊經過"),
+        (186, 1026, 395, 105, "前輩合掌", "看前輩左肩外側和桌邊，合掌的拍點不變"),
+    ],
+    "20": [
+        (6, 935, 402, 76, "取下便條", "前輩手還在白板前，左肘先收進來"),
+        (63, 950, 379, 72, "兩人轉身", "看馬尾女生右手和前輩左手交錯的位置"),
+        (105, 960, 370, 94, "右側擊掌", "再看另一隻手，兩人要在原來的時間碰到手掌"),
+    ],
+}
+
+
+def support_sheet(prints, dest, scale, *, reply=False, spacing=False):
     """Compare the same native frame before and after seating the hands."""
     import sweep_listener, sweep_waiting
 
-    if reply:
+    if spacing:
+        import sweep_spacing
+
+        cues = SPACES
+        field = "spacing"
+        versions = (None, "separated")
+    elif reply:
         cues = REPLIES
         field = "listeners"
         versions = (None, sweep_listener.REVISION)
@@ -465,8 +485,9 @@ def support_sheet(prints, dest, scale, *, reply=False):
                 folder = wd / f"{shot}-{len(sources)}"
                 folder.mkdir()
                 movie, parts, rows = interleave(path, shot, folder)
-                if {r["config"].get(field) for r in rows} != {revision}:
-                    raise ValueError(("Expected the two waiting poses in order", shot, revision))
+                target = sweep_spacing.settings(shot) if spacing and revision else revision
+                if not rows or any(r["config"].get(field) != target for r in rows):
+                    raise ValueError(("Expected the two poses in order", shot, revision))
                 clips[shot][revision or "first"] = parts
                 sources.append(movie)
             for tick, x, y, size, title, hint in views:
@@ -480,13 +501,15 @@ def support_sheet(prints, dest, scale, *, reply=False):
                     still=True,
                     fitting=True,
                 )
-                entry["source_pair"] = "suspended and supported"
+                entry["source_pair"] = (
+                    "adjacent and separated" if spacing else "suspended and supported"
+                )
                 entries.append(entry)
         tiled(wd, dest, scale, False, len(entries))
         return dict(
-            shot="reply" if reply else "26",
+            shot="space" if spacing else "reply" if reply else "26",
             sha256=digest(dest),
-            clips=clips if reply else clips["26"],
+            clips=clips if reply or spacing else clips["26"],
             stills=entries,
             jpeg_q=scale,
         )
@@ -526,10 +549,10 @@ def make(prints, dest, shot, *, clean_base=None, six=False, jpeg_q=None):
     scale = jpeg_scale(jpeg_q, six)
     if digest(BASE) != SOURCE or dest.exists():
         raise ValueError("Check reference and write to a fresh file")
-    if shot in ("rest", "reply"):
+    if shot in ("rest", "reply", "space"):
         if six or clean_base is not None:
             raise ValueError("Use uncropped takes before and after seating the hands")
-        return support_sheet(prints, dest, scale, reply=shot == "reply")
+        return support_sheet(prints, dest, scale, reply=shot == "reply", spacing=shot == "space")
     if shot == "cards":
         if six:
             raise ValueError("Use --six with 21")
@@ -601,7 +624,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("prints", type=Path)
     ap.add_argument("destination", type=Path)
-    ap.add_argument("shot", choices=[*FRAMES, "cards", "rest", "reply"])
+    ap.add_argument("shot", choices=[*FRAMES, "cards", "rest", "reply", "space"])
     ap.add_argument("--clean-base", type=Path, help="Verified Performance picture before lyrics")
     ap.add_argument(
         "--six", action="store_true", help="Shot 21, six crops at frame 56 with --clean-base"

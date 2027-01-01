@@ -24,7 +24,11 @@ CAST = [
 ]
 BEFORE = [
     ("02", 102, 146, 622, 374, 137, "掀暖簾", "看右肩帶起上臂，手肘在門口彎曲"),
+    ("03", 1, 27, 398, 337, 83, "後排的酒杯", "看後輩右手從前排頭髮後面抬起，留意酒杯的位置"),
     ("03", 19, 71, 367, 397, 119, "入座前招手", "看短髮女生抬手，後輩在她身後回應"),
+    ("03", 17, 60, 432, 595, 66, "放在裙旁的手", "看短髮女生左手放低，桌沿從手肘後方經過"),
+    ("03", 20, 68, 876, 597, 69, "馬尾女生轉身", "看右手翻過來靠近褲面，再看左手抬起的時間"),
+    ("03", 73, 102, 352, 405, 114, "把位子留給主角", "看後輩左手向中間那杯啤酒示意，然後收回"),
     ("04", 9, 49, 618, 370, 138, "辦公桌前", "看主角從書桌轉身時的肩背和領口"),
     ("05", 1, 20, 422, 259, 128, "拉下酒栓", "看手指扣住木柄，前臂怎麼跟著拉桿轉動"),
     ("06", 13, 60, 626, 350, 135, "抱著文件走", "重心左右交替，手臂跟著文件一起晃動"),
@@ -32,6 +36,16 @@ BEFORE = [
     ("08", 1, 49, 405, 422, 90, "擦吧檯", "先看手指壓住毛巾，再看第 36 格滑過折角的杯底"),
     ("09", 14, 60, 566, 335, 125, "舉起團扇", "看袖根和腋下的輪廓"),
     ("10", 62, 111, 1018, 423, 102, "靠近桌邊", "看前輩的外套下襬和桌面的交界"),
+    (
+        "10",
+        125,
+        163,
+        357,
+        375,
+        89,
+        "揮手和拍手",
+        "看主角放下的右手跟後輩鼓掌的左手，兩人之間要留空間",
+    ),
     ("10", 164, 208, 1033, 391, 91, "拍手", "留意前輩從手肘到袖口的輪廓，合掌時手臂要留在外套前方"),
     ("11", 6, 32, 555, 485, 100, "主角右肩特寫", "沿著肩線看到手臂，注意最後十格從下方入鏡的袖口"),
     ("11", 33, 73, 644, 364, 139, "伸手碰杯", "看兩側靠桌的角度和手腕"),
@@ -55,6 +69,7 @@ BEFORE = [
     ("17", 76, 117, 760, 360, 142, "轉身走向同事", "轉身的重量從支撐腿轉到跨出的腳"),
     ("18", 10, 48, 605, 360, 142, "從窗邊走過", "看後輩走過鏡頭時的重心起伏"),
     ("19", 29, 73, 448, 360, 144, "會議室招手", "看粉色和黃色衣袖的肘彎，還有兩人轉掌時的拇指"),
+    ("20", 40, 75, 944, 356, 84, "轉身讓手", "馬尾女生轉身，前輩先收左肘，再轉前臂讓黃袖通過"),
     ("20", 73, 116, 645, 346, 99, "轉身歡呼", "主角的左右手先後發力，舉過頭再落下"),
     ("20", 83, 120, 319, 400, 83, "左側擊掌", "短髮女生和後輩對掌時，留意袖根和肘部"),
     ("20", 83, 120, 954, 403, 86, "右側擊掌", "馬尾女生和前輩兩手在最高點相遇"),
@@ -193,7 +208,9 @@ def crop_filter(dims, first, second):
     return f"{width}:{height}:'if(lt(n,{index}),{left},{x})':{top}"
 
 
-def card(wd, reference, new, row, offset, dest, *, still=False, fitting=False, crf=17):
+def card(
+    wd, reference, new, row, offset, dest, *, still=False, fitting=False, crf=17, preset="fast"
+):
     k, start, last, x, y, size, title, hint = row
     if not 1 <= start <= last <= LENGTH[k]:
         raise ValueError(row)
@@ -272,7 +289,7 @@ def card(wd, reference, new, row, offset, dest, *, still=False, fitting=False, c
             "-crf",
             str(compression(crf)),
             "-preset",
-            "fast",
+            preset,
             "-pix_fmt",
             "yuv420p",
             "-level:v",
@@ -344,7 +361,7 @@ def clean_reference(path, shots):
     return path
 
 
-def publish(new, output, *, jump_only=False, prints=None, clean_base=None, crf=17):
+def publish(new, output, *, jump_only=False, prints=None, clean_base=None, crf=17, preset="fast"):
     meta = json.loads(new.with_suffix(".json").read_bytes())
     if digest(new) != meta["sha256"] or digest(BASE) != SOURCE:
         raise ValueError("Recheck sources")
@@ -383,7 +400,7 @@ def publish(new, output, *, jump_only=False, prints=None, clean_base=None, crf=1
                 left, right = BASE, new
                 start = offset
             path = wd / f"part-{i:02d}.mp4"
-            cards.append(card(wd, left, right, row, start, path, crf=crf))
+            cards.append(card(wd, left, right, row, start, path, crf=crf, preset=preset))
             parts.append(f'file {path.name}\nduration {cards[-1]["count"]/FPS:.4f}\n')
             if jump_only:
                 card(wd, left, right, row, start, wd / f"cast-{CAST.index(row)}.jpg", still=True)
@@ -419,6 +436,7 @@ def publish(new, output, *, jump_only=False, prints=None, clean_base=None, crf=1
             fps=FPS,
             audio=False,
             crf=crf,
+            preset=preset,
             cards=cards,
             sources=[SOURCE, meta["sha256"]],
             jump_before_lyrics=[digest(p) for p in jump] if jump else None,
@@ -465,12 +483,19 @@ if __name__ == "__main__":
     )
     a.add_argument("--prints", type=Path, help="Native renders for the pre-lyric jump comparison")
     a.add_argument("--clean-base", type=Path, help="Use pre-lyric images for every chapter")
+    a.add_argument(
+        "--preset",
+        choices=["fast", "medium", "slow", "slower"],
+        default="fast",
+        help="x264 preset for the comparison reel",
+    )
     args = a.parse_args()
     publish(
         args.video.resolve(),
         args.out.resolve(),
         jump_only=args.jump_only,
         crf=args.crf,
+        preset=args.preset,
         prints=args.prints,
         clean_base=args.clean_base.resolve() if args.clean_base else None,
     )

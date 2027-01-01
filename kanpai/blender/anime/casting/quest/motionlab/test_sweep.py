@@ -158,6 +158,11 @@ class Frames(unittest.TestCase):
             elbow_backing=sweep_lining.REVISION,
         )
         receipt = dict(frames=[dict(threshold=0.157, config=config)])
+        import sweep_spacing
+
+        with self.assertRaisesRegex(ValueError, "neighbour spacing"):
+            render.resumed(receipt, args)
+        config["spacing"] = sweep_spacing.settings("20")
         with self.assertRaises(ValueError):
             render.resumed(receipt, args)
         args.ivory_board = True
@@ -832,7 +837,15 @@ class Release(unittest.TestCase):
                 )
                 take["settings"][0]["clink_barrel"] = sweep_barrel.version(k)
             import sweep_listener
+            import sweep_spacing, sweep_greeting, sweep_place
 
+            if k == "03":
+                take["settings"][0]["greeting"] = sweep_greeting.profile()
+            if k in sweep_place.GLASSES:
+                take["settings"][0]["setting"] = sweep_place.profile(k)
+                take["coaster_frames"] = n
+            if k in sweep_spacing.REVISED:
+                take["settings"][0]["spacing"] = sweep_spacing.settings(k)
             if k in sweep_listener.ACTORS:
                 take["settings"][0]["listeners"] = sweep_listener.REVISION
             if k == "28b":

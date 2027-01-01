@@ -35,10 +35,17 @@ def prepare(t, work, *, before_dial=None):
 
     sweep_stationery.fit(t)
     sweep_prop_grip.fit(t)
+    import sweep_place
+
+    if t.shot in sweep_place.CAKE:
+        t.pub_surface = table.PUB_TABLE.top
     table.plan(t)
     sweep_gait.perform(t, work)
     import sweep_listener
 
+    import sweep_greeting
+
+    sweep_greeting.act(t)
     sweep_listener.pose(t, work)
     motion.perform(t)
     if t.shot == "28b":
@@ -137,6 +144,10 @@ def finish(a):
     import sweep_lining
 
     sweep_lining.attach(a)
+    if a.take.shot == "03" and a.who == "Junior" and hasattr(a.take, "greeting"):
+        from sweep_greeting import reach_liner
+
+        reach_liner(a)
     if a.take.shot == "17" and a.who == "Lead":
         import sweep_stationery
 

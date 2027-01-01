@@ -16,6 +16,12 @@ REGIONS = {"heel": "鞋跟", "middle": "中段", "forefoot": "前掌"}
 PHASES = {"landing": "落地", "release": "最後承重"}
 # Include exits and cuts after the action that first called attention to the joint.
 EXTRA = {
+    "03": [
+        (1, "後輩袖子後方的杯子"),
+        (19, "右手經過杯把"),
+        (38, "馬尾女生放下右手"),
+        (51, "短髮女生裙旁的左手"),
+    ],
     "07": [(55, "放開紙邊前"), (56, "任務卡換手")],
     "09": [(35, "前輩用右手回應團扇"), (82, "前輩左手靠桌")],
     "12": [(54, "後輩轉左手，留意袖根"), (90, "前輩回應抬手")],

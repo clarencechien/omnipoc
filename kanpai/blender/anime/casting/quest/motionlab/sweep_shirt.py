@@ -152,6 +152,22 @@ def right_tuck(base, chest, *, clink=False):
     return p
 
 
+BOARD_MM = 1.0
+BOARD_CENTER = np.array([0.21663, -0.03208, 0.11807])
+
+
+def board_tuck(base, chest):
+    """Draw both layers in at the free arm's seam during the turn.
+
+    The exposed shirt sample at frame 84 is on the side of the chest.
+    Taper the intake in pattern space so the collar, tie and raised
+    right arm do not follow it. No frame switch at the target pose.
+    """
+    rel = base - chest - BOARD_CENTER
+    radial = np.linalg.norm(rel / [0.052, 0.062, 0.051], axis=1)
+    return (BOARD_MM * 0.001) * smooth(1.0 - radial)
+
+
 def mark(actor):
     if actor.who != "Senior":
         raise ValueError("This shirt region is calibrated on Senior")

@@ -11,6 +11,7 @@ from handpose import Hand
 from glassware import Stein
 
 RECIPES={'03':['Bob','Pony','Junior','Senior','Host']}
+WELCOME_MUGS=((0,.32,.1),(-.645,.359,.54),(.713,.269,-.4),(-.484,-.263,.176),(.558,-.344,2.36))
 
 
 def head_pos(t):
@@ -151,8 +152,9 @@ class Meal:
                     for obj,arm,e in light.boxes:
                         arm[:]=zr(sign*.46-light.yaw)@arm*.957
                         obj.data.energy=e*.812
-            for x,y,a in [(0,.32,.1),(-.645,.359,.54),(.713,.269,-.4),(-.484,-.263,.176),(.558,-.344,2.36)]:
-                pour((x,y,.817),a)
+            self.welcome_mugs=next((a.take.welcome_mugs for a in self.actors.values()
+                                    if hasattr(a.take,'welcome_mugs')),WELCOME_MUGS)
+            self.beers=[pour((x,y,.817),a) for x,y,a in self.welcome_mugs]
         s.render.image_settings.compression=12
         s.cycles.diffuse_bounces=2
         s.cycles.max_bounces=5

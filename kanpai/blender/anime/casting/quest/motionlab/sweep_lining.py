@@ -60,7 +60,7 @@ def elbow(a, skin):
     skin.modifiers.move(len(skin.modifiers) - 1, slot)
 
 
-def ease_liner(a, skin, shell, under, fraction=0.41, limit=0.006):
+def ease_liner(a, skin, shell, under, fraction=0.41, limit=0.006, *, rows=77):
     """The independent inner solve supplies the desired gap, in metres.
 
     End the fitted portion short of the turned cuff. A point-to-nearest-arm
@@ -70,7 +70,7 @@ def ease_liner(a, skin, shell, under, fraction=0.41, limit=0.006):
     """
     import bpy
 
-    grid = station(a, under).reshape(77, -1)
+    grid = station(a, under).reshape(rows, -1)
     edge = grid[-1].mean()
     key = "lining_grain"
     attr = skin.data.attributes.new(key, "FLOAT", "POINT")
@@ -151,7 +151,10 @@ def ease_liner(a, skin, shell, under, fraction=0.41, limit=0.006):
 
 
 def attach(a):
-    if a.who not in CUTS.get(a.take.shot, ()):
+    # The wave uses a separate full-scene report for both sleeves
+    # and the hand on the lap. Keep the older checks independent.
+    seated = a.take.shot == "03" and a.who in ("Bob", "Pony") and hasattr(a.take, "rest_fingers")
+    if not seated and a.who not in CUTS.get(a.take.shot, ()):
         return
     from blocks import panels
 

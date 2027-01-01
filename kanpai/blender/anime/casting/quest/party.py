@@ -98,20 +98,24 @@ def service_lens(i, pos):
     return eye, target, 61.43 + 7.61 * v, near
 
 
-def birthday_mats():
+def birthday_mats(bottom=0.721):
     """Seat the serving stand and beer glasses on thin round wood mats."""
+    return place_mats("Birthday setting", BIRTHDAY_MUGS, bottom, cake=True)
+
+
+def place_mats(name, mugs, bottom, *, cake=False):
     p = Parts()
     cork = wood("Toasted cork", "773d28", "cc925c", (61.0, 35.0, 14.0), 0.61)
-    for x, y, height, r in [(*cast.CAKE_POSITION, 0.104)] + [
-        (x, y, 0.728, 0.069) for x, y, _ in BIRTHDAY_MUGS
-    ]:
+    locations = [(*cast.CAKE_POSITION, 0.104)] if cake else []
+    locations.extend((x, y, 0.728, 0.069) for x, y, _ in mugs)
+    for x, y, height, r in locations:
         p.lathe(
             cork,
-            [(0.721, r - 0.001), (0.722, r), (height - 0.001, r), (height, r - 0.001)],
+            [(bottom, r - 0.001), (bottom + 0.001, r), (height - 0.001, r), (height, r - 0.001)],
             (x, y, 0.0),
             n=84,
         )
-    return p.bake("Birthday setting")
+    return p.bake(name)
 
 
 def watch_view(cam, shot, u, *, cue=False):
@@ -187,12 +191,11 @@ class Party:
         if shot == "27":
             clear_reverse(s)
         self.head = {k: head_pos(a.take) for k, a in self.actors.items()}
-        for x, y, a in self.mugs:
-            pour((x, y, 0.817), a)
+        self.beers = [pour((x, y, 0.817), a) for x, y, a in self.mugs]
         if self.birthday_service:
             from confection import Cake
 
-            birthday_mats()
+            self.mats = birthday_mats(getattr(lead, "pub_surface", 0.721))
 
             positions = None
             if shot == "10":
@@ -353,6 +356,11 @@ class Party:
                     3.74,
                     self.head["Lead"][i - 1],
                 )
+
+        if shot == "10":
+            widen = getattr(self.actors["Senior"].take, "cake_lens", None)
+            if widen is not None:
+                cam.data.lens *= widen(i)
 
         if shot in LISTENER_MUGS:
             adjust = getattr(self.actors["Senior"].take, "listener_lens", None)

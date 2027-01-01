@@ -378,6 +378,10 @@ def plan(t):
     if t.seated and gap:
         t.world = t.world.copy()
         t.world[:, 1, 3] += gap * SIDES[t.who]
+    if t.shot == "10":
+        from sweep_spacing import seat
+
+        seat(t)
 
 
 def neckline_piece(key, who, shot):

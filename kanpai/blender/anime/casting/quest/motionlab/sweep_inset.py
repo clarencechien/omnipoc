@@ -137,6 +137,20 @@ def fit(a):
             ob.data.vertices.foreach_get("co", base.ravel())
             if under:
                 change = 0.030 * shirt(base, head, sign, span)
+                if (
+                    senior
+                    and a.take.shot == "20"
+                    and tag == ".L"
+                    and label.startswith("Shirt front.L")
+                    and not getattr(a.take, "before_board_tuck", False)
+                ):
+                    from sweep_shirt import board_tuck
+
+                    extra = board_tuck(base, a.take.rest["Chest"][0])
+                    if not np.any(extra > 0.0):
+                        raise ValueError("Check the shirt block at the board")
+                    change = change + extra
+                    a.board_tuck = getattr(a, "board_tuck", 0) + 1
             else:
                 change = amount * armpit(base, center, sign, seam_extent, seam_width, span)
             if not np.any(change > 0.000001):

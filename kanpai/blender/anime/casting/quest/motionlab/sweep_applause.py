@@ -19,6 +19,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sweep_probe import prepare, costume_rays, lens_contacts, desks, frame_contacts
 from sweep_audit import takes, impact_bounds
+import sweep_spacing
 from inspect_service import delivery, still_life, surfaces, Surface, compare, service_lens
 from inspect_fives import near_contact
 from location import camera, point_camera
@@ -45,6 +46,8 @@ def frame_camera(cam, i, platter):
             (0.0, 0.713, 1.24),
         )
 
+    cam.data.lens *= sweep_spacing.reverse(i)
+
 
 def armpit(scene, graph):
     """Check the left suit seam on Senior at frame 186 in camera pixels."""
@@ -53,8 +56,10 @@ def armpit(scene, graph):
     clip = eye.calc_matrix_camera(graph, x=1280, y=720) @ eye.matrix_world.inverted()
     inverse = clip.inverted()
     hits = {}
-    for y in range(455, 497, 2):
-        for x in range(1126, 1184, 2):
+    # Follow the seat and the lens on the reverse. Keep the same area
+    # and resolution. The seam and both panels must be visible here.
+    for y in range(442, 484, 2):
+        for x in range(1123, 1181, 2):
             point = inverse @ Vector([x / 640 - 1, 1 - y / 360, 0, 1])
             ray = (point.xyz / point.w - origin).normalized()
             result = scene.ray_cast(graph, origin, ray)
@@ -83,6 +88,9 @@ def inspect(work, who, ticks, sections=None):
 
         pair = rays[who][1]
         layers = gauge.linings(a, pair)
+        import sweep_shirt
+
+        shirt_fronts = sweep_shirt.mark(a) if who == "Senior" else None
         rows = []
     stations = desks(crew, None)
     arms = surfaces(
@@ -114,7 +122,11 @@ def inspect(work, who, ticks, sections=None):
         bpy.context.view_layer.update()
         graph = bpy.context.evaluated_depsgraph_get()
         if sections is not None:
-            rows.append(gauge.frame(a, pair, layers, graph, i))
+            # This chapter uses the camera's integer ticks. Keep the clock
+            # so the same run can feed the all-cast sleeve report.
+            rows.append(dict(gauge.frame(a, pair, layers, graph, i), source_time=float(i)))
+            if shirt_fronts:
+                rows[-1]["shirt"] = sweep_shirt.inspect(a, shirt_fronts, graph, i)
         if who == "Senior" and i == 186:
             report["shirt"] = armpit(scene, graph)
         hits = lens_contacts(rays, scene, i)[who]
@@ -149,10 +161,21 @@ def inspect(work, who, ticks, sections=None):
             )
     if sections is not None:
         report["sections"] = gauge.summary(rows)
+        if shirt_fronts and ticks == list(range(1, t.F + 1)):
+            report["armholes"] = sweep_shirt.summary(rows, t.F)
         with sections.open("x", encoding="utf-8") as f:
             f.write(
                 json.dumps(
-                    dict(shot="10", actor=who, results=rows), separators=(",", ":"), allow_nan=False
+                    dict(
+                        shot="10",
+                        actor=who,
+                        results=rows,
+                        frames=t.F,
+                        samples=t.F,
+                        original_fit=False,
+                    ),
+                    separators=(",", ":"),
+                    allow_nan=False,
                 )
                 + "\n"
             )
@@ -183,8 +206,10 @@ if __name__ == "__main__":
         require_fit(report["sections"], len(report["ticks"]))
     if args.all or args.impacts:
         impact_bounds(report["nearest_mm"])
-    if args.all and args.who == "Senior" and sum(report["shirt"].values()) != 609:
-        raise ValueError("Missed the left underarm")
+    if args.all and args.who == "Senior":
+        sweep_spacing.check_seam(report["shirt"])
+        if args.sections and any(row["review"] for row in report["armholes"]["sides"].values()):
+            raise ValueError("Check both sides of the shirt at the cake")
     if (
         report["intersections"]
         or report["arm_rays"]

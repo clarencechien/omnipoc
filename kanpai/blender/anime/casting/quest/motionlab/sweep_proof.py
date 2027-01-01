@@ -272,7 +272,17 @@ def lineup(shot, clean_base, rows):
     return plates
 
 
-def make(prints, dest, shot, *, clean_base=None, six=False):
+def jpeg_scale(value, six=False):
+    """Only the final inspection sheet is lossy. Never subsample the source crops."""
+    if value is None:
+        return 2 if six else 1
+    if type(value) is not int or not 1 <= value <= 31:
+        raise ValueError("JPEG qscale must be an integer between 1 and 31")
+    return value
+
+
+def make(prints, dest, shot, *, clean_base=None, six=False, jpeg_q=None):
+    scale = jpeg_scale(jpeg_q, six)
     if digest(BASE) != SOURCE or dest.exists():
         raise ValueError("Check reference and write to a fresh file")
     reference = BASE if clean_base is None else clean_reference(clean_base, [shot])
@@ -340,7 +350,7 @@ def make(prints, dest, shot, *, clean_base=None, six=False):
                 "-threads",
                 "1",
                 "-q:v",
-                "2" if six else "1",
+                str(scale),
                 "-pix_fmt",
                 "yuvj444p",
                 str(image),
@@ -350,7 +360,12 @@ def make(prints, dest, shot, *, clean_base=None, six=False):
         with image.open("rb") as src, dest.open("xb") as output:
             shutil.copyfileobj(src, output)
         return dict(
-            shot=shot, sha256=digest(dest), earlier=digest(reference), clips=parts, stills=entries
+            shot=shot,
+            sha256=digest(dest),
+            earlier=digest(reference),
+            clips=parts,
+            stills=entries,
+            jpeg_q=scale,
         )
 
 
@@ -363,6 +378,9 @@ if __name__ == "__main__":
     ap.add_argument(
         "--six", action="store_true", help="Shot 21, six crops at frame 56 with --clean-base"
     )
+    ap.add_argument(
+        "--jpeg-q", type=int, help="Final contact sheet MJPEG qscale (1 to 31, lower is finer)"
+    )
     opts = ap.parse_args()
     result = make(
         opts.prints.resolve(),
@@ -370,5 +388,6 @@ if __name__ == "__main__":
         opts.shot,
         clean_base=opts.clean_base,
         six=opts.six,
+        jpeg_q=opts.jpeg_q,
     )
     print(json.dumps(result, ensure_ascii=False))

@@ -257,6 +257,16 @@ class Frames(unittest.TestCase):
             self.assertTrue(1 <= lo <= hi <= LENGTH[k])
             compare.crop(x, y, size)
 
+    def test_final_jpeg_scale_preserves_defaults_and_rejects_invalid_values(self):
+        from sweep_proof import jpeg_scale
+
+        self.assertEqual([jpeg_scale(None), jpeg_scale(None, True)], [1, 2])
+        for n in (1, 3, 31):
+            self.assertEqual(jpeg_scale(n, True), n)
+        for n in (0, -1, 32, 3.1, "4", True):
+            with self.assertRaises(ValueError):
+                jpeg_scale(n)
+
     def test_six_people_share_the_airborne_frame_and_fitting(self):
         from sweep_proof import lineup
         from sweep_gesture import REVISION

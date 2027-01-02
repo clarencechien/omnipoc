@@ -443,7 +443,7 @@ REPLIES = {
 
 SPACES = {
     "10": [
-        (8, 378, 261, 88, "接蛋糕", "看主角向前伸手時，兩側手臂和鄰座的距離"),
+        (8, 310, 203, 98, "接蛋糕", "後輩的左掌微轉，留意指尖、腕邊的白袖口和旁邊的酒杯"),
         (152, 359, 381, 79, "揮手落下", "主角的深色袖口要從後輩的淺色袖子旁邊經過"),
         (186, 1026, 395, 105, "前輩合掌", "看前輩左肩外側和桌邊，合掌的拍點不變"),
     ],
@@ -485,6 +485,15 @@ def support_sheet(prints, dest, scale, *, reply=False, spacing=False):
                 folder = wd / f"{shot}-{len(sources)}"
                 folder.mkdir()
                 movie, parts, rows = interleave(path, shot, folder)
+                if spacing and revision:
+                    if shot == "10":
+                        import sweep_platter
+
+                        sweep_platter.ticks(rows)
+                    if shot == "20":
+                        import sweep_notices
+
+                        sweep_notices.require(shot, [r["config"] for r in rows])
                 target = sweep_spacing.settings(shot) if spacing and revision else revision
                 if not rows or any(r["config"].get(field) != target for r in rows):
                     raise ValueError(("Expected the two poses in order", shot, revision))

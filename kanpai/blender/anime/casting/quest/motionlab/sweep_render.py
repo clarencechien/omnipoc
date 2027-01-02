@@ -128,6 +128,10 @@ def resumed(info, args):
         import sweep_spacing
 
         sweep_spacing.require_settings(args.shot, [cfg])
+        if args.shot == "10":
+            import sweep_platter
+
+            sweep_platter.check_frame(row)
         if args.shot == "20":
             import sweep_notices
 
@@ -300,7 +304,20 @@ def build(work, shot):
         import sweep_clinic
 
         return sweep_clinic.build(work)
-    stage = shoot.make(shot, work, False)
+    if shot == "10":
+        import sweep_platter
+
+        with sweep_platter.dressing():
+            stage = shoot.make(shot, work, False)
+        pose = stage.goto
+
+        def birthday_camera(i, u):
+            pose(i, u)
+            sweep_platter.lens(stage.cam, i)
+
+        stage.goto = birthday_camera
+    else:
+        stage = shoot.make(shot, work, False)
     if shot == "20":
         import sweep_notices
         from sweep_probe import cast_of
@@ -353,6 +370,9 @@ def run(args):
     from studio import shoot
 
     shot = args.shot
+    import sweep_platter
+
+    birthday = shot == "10"
     if args.samples < 1 or args.minimum < 1 or not 0 <= args.threshold <= 1:
         raise ValueError("Invalid path sampling settings")
     if args.only and (args.first != 1 or args.last is not None):
@@ -571,6 +591,10 @@ def run(args):
         from sweep_probe import cast_of
 
         config["spacing"] = sweep_spacing.check_cast(shot, cast_of(stage))
+    if birthday:
+        from sweep_probe import cast_of
+
+        config["platter"] = sweep_platter.confirm(cast_of(stage))
     if shot == "20":
         import sweep_notices
 

@@ -68,12 +68,12 @@ def armpit(scene, graph):
     return hits
 
 
-def inspect(work, who, ticks, sections=None):
+def inspect(work, who, ticks, sections=None, *, observe=None):
     platter = delivery(work).platter
     t = next(t for t in takes(work, "10") if t.who == who)
     # The controller already includes 8–11 mm for the thickness of the
     # palms. Its gap proposes times only. Measure the actual hand surfaces.
-    impacts = set((np.flatnonzero(t.clap_gap < 0.014) + 1).tolist())
+    impacts = set() if who == "Lead" else set((np.flatnonzero(t.clap_gap < 0.014) + 1).tolist())
     if ticks is None:
         ticks = sorted(impacts)
         if not ticks:
@@ -129,6 +129,8 @@ def inspect(work, who, ticks, sections=None):
                 rows[-1]["shirt"] = sweep_shirt.inspect(a, shirt_fronts, graph, i)
         if who == "Senior" and i == 186:
             report["shirt"] = armpit(scene, graph)
+        if observe is not None:
+            observe(a, cam, graph, i)
         hits = lens_contacts(rays, scene, i)[who]
         if hits:
             report["arm_rays"].append([i, hits])

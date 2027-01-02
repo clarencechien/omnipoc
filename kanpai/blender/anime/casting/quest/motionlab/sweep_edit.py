@@ -314,6 +314,10 @@ def chapter(folder, out, shot, *, reference=None, crf=None, preset="medium"):
         from sweep_roll import require_pull
 
         require_pull(shot, [settings(row) for row in rows])
+        if shot == "10":
+            import sweep_platter
+
+            platter_ticks = sweep_platter.ticks(rows)
         if shot == "20":
             import sweep_notices
 
@@ -414,6 +418,7 @@ def chapter(folder, out, shot, *, reference=None, crf=None, preset="medium"):
         chapter_preset=preset if encoded_crf is not None else None,
         tables=tables,
         **({"coaster_frames": count} if shot in sweep_place.GLASSES else {}),
+        **({"platter_ticks": platter_ticks} if shot == "10" else {}),
         lap=lap,
         collars=collars,
         **stock,

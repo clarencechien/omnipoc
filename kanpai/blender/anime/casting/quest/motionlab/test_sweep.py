@@ -855,6 +855,11 @@ class Release(unittest.TestCase):
                 take["settings"][0]["notices"] = sweep_notices.profile()
             if k in sweep_spacing.REVISED:
                 take["settings"][0]["spacing"] = sweep_spacing.settings(k)
+            if k == "10":
+                import sweep_platter
+
+                take["settings"][0]["platter"] = sweep_platter.profile()
+                take["platter_ticks"] = list(range(1, sweep_platter.COUNT + 1))
             if k in sweep_listener.ACTORS:
                 take["settings"][0]["listeners"] = sweep_listener.REVISION
             if k == "28b":

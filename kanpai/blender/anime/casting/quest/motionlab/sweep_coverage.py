@@ -108,6 +108,10 @@ def check_take(k, take, sha):
     import sweep_spacing
 
     sweep_spacing.require_settings(k, take.get("settings", []))
+    if k == "10":
+        import sweep_platter
+
+        sweep_platter.check_take(take)
     if k == "20":
         import sweep_notices
 
@@ -576,6 +580,7 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE,
         import sweep_pair_cuffs as pairs
         import sweep_flanks, sweep_claps, sweep_contact, sweep_desk, sweep_clinic, sweep_scope, sweep_sight
         import sweep_listener_check, sweep_nearby, sweep_greeters, sweep_notice_check
+        import sweep_platter_check
         import sweep_pocket_check, sweep_collar, sweep_stationery_check, sweep_stock, sweep_seam
         import sweep_wave_check, sweep_reaction, sweep_thumb_check
         import sweep_dial_check, sweep_dial_exit
@@ -608,6 +613,12 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE,
             sweep_nearby.require(
                 takes,
                 vicinity,
+                read(checks / "kanpai-sweep-applause.json"),
+            ),
+            "",
+            sweep_platter_check.require(
+                takes["10"],
+                read(checks / "kanpai-sweep-platter.json"),
                 read(checks / "kanpai-sweep-applause.json"),
             ),
             "",

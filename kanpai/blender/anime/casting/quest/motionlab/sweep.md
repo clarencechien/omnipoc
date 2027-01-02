@@ -6,7 +6,9 @@
 2. **穿上衣服後的網格**　比較細分後的表面。腋下內摺可能有接觸，鏡頭仍看不到皮膚。反過來，桌沿穿過裁片三角形，所有頂點仍可能在桌外。需要分別驗遮擋、邊面相交與桌內頂點。
 3. **剪回去的成片**　每對比較取相同的全曲格號。重拍過的章節跟新成片比，沿用的章節跟前版比，另外比對 AAC、章節時間和兩排歌詞。
 
-[**開場進門與招手試拍 · 9.92 秒**](kanpai-sweep-welcome.mp4) · [掀簾肩線](kanpai-sweep-door.jpg) · [店內五處放大](kanpai-sweep-welcome.jpg) · [兩鏡紀錄](kanpai-sweep-welcome.json)
+[**開場掀簾與早期招手試拍 · 9.92 秒**](kanpai-sweep-welcome.mp4) · [掀簾肩線](kanpai-sweep-door.jpg) · [店內五處放大](kanpai-sweep-welcome.jpg) · [兩鏡紀錄](kanpai-sweep-welcome.json)
+
+要看放鬆手指和移開杯子後的第 03 鏡，請看[五人招手重拍版](kanpai-sweep-greet.mp4)。上面的早期試拍用來比較兩次轉身的差異。
 
 第 02、03 鏡在全曲 **00:09.72 至 00:19.64**。主角的背面先看鎖骨和袖山怎麼抬起。進門後，先看店長、後輩和前輩，再看前排兩人。粉紅色上衣的右袖向外展開，黃色上衣的左手晚幾拍才揮起來。最後在啤酒近景左側看後輩的手腕。第一次試拍的第 03 鏡有 14 格在攝影機方向測到上臂皮膚，其中後輩 13 格、馬尾女生 1 格。這支試拍中五人各 102 格，共 510 個角色影格，袖管、桌板和吧檯檢查都沒再標出這類問題。
 
@@ -418,7 +420,9 @@ python3 sweep_edit.py "$out/prints" "$out/review" 10 --reel cake
 
 ### 從前排頭髮後面看舉手
 
-[五格側拍與斜俯拍](kanpai-sweep-greet.jpg)
+[**店裡五人轉身招手 · 第 03 鏡重拍 · 4.08 秒**](kanpai-sweep-greet.mp4) · [五格側拍與斜俯拍](kanpai-sweep-greet.jpg) · [原生批次和剪接格號](kanpai-sweep-greet.json)
+
+先播完整鏡頭。在第 19 格，前排兩人的手還在轉方向，後輩已要舉起右手。第 50、51 格比較放在腿上的兩隻手。鏡頭推近時改看後排的後輩，第 87 格左手打開，讓出預留的酒。短片首格對應全曲第 390 格。全曲 00:15.56 到 00:19.64 這一段沒有歌詞，保留原曲同時段的音訊。
 
 第 03 鏡從 **00:15.56** 開始。桌邊坐了四位客人，店長在另一張吧檯後面。正片看得到表情、抬手次序和轉身的幅度。手被頭髮擋住時，改用[側拍程式](sweep_greet_views.py)保留同一格動作，把其他演員移出檢查畫面。側拍只供檢查，正片保留五個人和原來的透視鏡頭。
 
@@ -457,6 +461,7 @@ for actor in Junior Bob Pony; do
     blender_run sweep_greet_views.py "$work" "$wave/views" --actor "$actor"
 done
 python3 sweep_greet_views.py --sheet "$wave/views" "$out/kanpai-sweep-greet.jpg"
+python3 sweep_edit.py "$out/prints" "$out/review" 03 --reel greet --crf 25 --preset slow
 ```
 
 ### 先找杯墊底面，再量指尖

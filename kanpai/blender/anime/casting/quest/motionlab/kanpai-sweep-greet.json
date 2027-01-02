@@ -1,0 +1,236 @@
+{
+  "frames": 102,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "fps": 25,
+  "takes": [
+    "03"
+  ],
+  "picture_spans": [
+    {
+      "shot": "03",
+      "review": [
+        0,
+        102
+      ],
+      "song": [
+        389,
+        491
+      ]
+    }
+  ],
+  "audio": "source excerpts with fades at the ends of noncontiguous runs",
+  "languages": [
+    "ja",
+    "zh-Hant"
+  ],
+  "retakes": {
+    "03": {
+      "shot": "03",
+      "start": 389,
+      "count": 102,
+      "windows": [],
+      "lines": {
+        "cue_frames": 0,
+        "gap_frames": 0,
+        "checked": [
+          "first",
+          "middle",
+          "last",
+          "adjacent pauses"
+        ],
+        "worst_mean_absolute_luma_error_in_pauses": 0.0,
+        "worst_mean_luma_error_over_contrast": {
+          "JP": 0.0,
+          "TC": 0.0
+        },
+        "all_frames": 102,
+        "captioned_frames": 0,
+        "max_error_by_line": [
+          0.0,
+          0.0
+        ],
+        "center_x": 640,
+        "clear_left": 60
+      },
+      "seconds": 3914.2,
+      "sources": [
+        {
+          "lo": 1,
+          "hi": 25,
+          "bytes": 927130,
+          "sha256": "9ef7cda10dbe331edfd7844e6b39bd26b173a2238e3adad4702e2f940df16423"
+        },
+        {
+          "lo": 26,
+          "hi": 51,
+          "bytes": 978200,
+          "sha256": "ae40829df0055b6548ecb03e9867fadb1ea4511887f0573e166643f2acf747d9"
+        },
+        {
+          "lo": 52,
+          "hi": 76,
+          "bytes": 936432,
+          "sha256": "42bd1b418bf73f2f9925c40f1671048d13bc1b0f0578b40cbc747ea3a3abbbdb"
+        },
+        {
+          "lo": 77,
+          "hi": 102,
+          "bytes": 575047,
+          "sha256": "c7c02c9ca4afff7e93aa2f63f3ab8c6506abd6a9087b66d6f72b091422479ba0"
+        }
+      ],
+      "matched_excerpt": null,
+      "chapter_crf": 25.0,
+      "chapter_preset": "slow",
+      "tables": {
+        "Bob": {
+          "checked": 102,
+          "touch": []
+        },
+        "Pony": {
+          "checked": 102,
+          "touch": []
+        },
+        "Junior": {
+          "checked": 102,
+          "touch": [],
+          "mm": 6.8446,
+          "nearest": "Coat forepart.R | Junior",
+          "frame": 46
+        },
+        "Senior": {
+          "checked": 102,
+          "touch": [],
+          "mm": 5.5904,
+          "nearest": "Set sleeve.L | Senior",
+          "frame": 58
+        },
+        "Host": {
+          "checked": 102,
+          "touch": [],
+          "mm": 10.104,
+          "nearest": "Kitchen cuff.R | Host",
+          "frame": 102
+        }
+      },
+      "coaster_frames": 102,
+      "lap": {
+        "actor": "Senior",
+        "checked": 102,
+        "panel_pairs": 612,
+        "touch": []
+      },
+      "collars": null,
+      "barrel_ticks": [],
+      "lining_ticks": [],
+      "office_ticks": [],
+      "reverse_ticks": [],
+      "applause_pad_ticks": [],
+      "foreground_candidates": {},
+      "sleeves": {
+        "Bob": {
+          "checked": 102,
+          "review": []
+        },
+        "Pony": {
+          "checked": 102,
+          "review": []
+        },
+        "Junior": {
+          "checked": 102,
+          "review": []
+        },
+        "Senior": {
+          "checked": 102,
+          "review": []
+        },
+        "Host": {
+          "checked": 102,
+          "review": []
+        }
+      },
+      "hems": {},
+      "device": "cpu",
+      "samples": [
+        6
+      ],
+      "first_fitting_ticks": [],
+      "geometry": [
+        1280,
+        720
+      ],
+      "fps": 25,
+      "settings": [
+        {
+          "bounces": 4,
+          "diffuse": 2,
+          "first_fitting": false,
+          "glossy": 2,
+          "greeting": {
+            "blocking": "greeting | turn on stool v3",
+            "fingers": "finger pads | resting turn v1",
+            "lining": {
+              "arm": "Junior.L",
+              "fraction": 0.44,
+              "limit_mm": 4,
+              "rows": 81
+            },
+            "mugs": [
+              [
+                0,
+                0.32,
+                0.1
+              ],
+              [
+                -0.57,
+                0.45,
+                2.08
+              ],
+              [
+                0.713,
+                0.269,
+                -0.4
+              ],
+              [
+                -0.484,
+                -0.263,
+                0.176
+              ],
+              [
+                0.558,
+                -0.344,
+                2.36
+              ]
+            ],
+            "seats": {
+              "Bob": 1,
+              "Junior": 1,
+              "Pony": -1
+            }
+          },
+          "limit": 4,
+          "minimum": 2,
+          "print_crf": 18.5,
+          "setting": {
+            "boards": 10,
+            "coasters": 5,
+            "glass_mm": 728,
+            "stand": false,
+            "top_mm": 720,
+            "underside_mm": 660
+          },
+          "spp": 6,
+          "subdivision": null,
+          "threshold": 0.13
+        }
+      ],
+      "sha256": "4d2b9a2cf8219b3a3560804b74b42ab1b9f5832c405e4f939aa20e2a7cdcb9f4",
+      "bytes": 1160697
+    }
+  },
+  "sha256": "02361a8a85d5d242f44f212b0683b02e98fea038d5e892f11c9915712063b044",
+  "bytes": 1278091
+}

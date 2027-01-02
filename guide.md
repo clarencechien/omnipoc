@@ -120,6 +120,8 @@
 
 ### 修完主角，還要回頭查誰
 
+[**店裡五人轉身招手 · 第 03 鏡重拍 · 4.08 秒**](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-greet.mp4)
+
 **手舉起來前，先看手原本放在哪裡。** 第 03 鏡 00:15.56，前排的頭髮擋住了後輩右手。看正面會以為他順利舉手，從側面才看到杯子穿進白袖口。沿原來的揮手路徑檢查，從第 1 格到第 20 格都碰到杯子，放下時第 102 格又碰一次。保留揮手，挪動後排那只杯子並轉開杯把。另一隻手也要有動機，等鏡頭靠近那杯預留的酒，左手再攤開招呼新來的人。[五格側拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-greet.jpg) · [四位客人的逐格檢查](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-greeters.json) · [怎麼從旁邊看](kanpai/blender/anime/casting/quest/motionlab/sweep.md#從前排頭髮後面看舉手)
 
 **讓兩個人用不同的方式轉身。** 短髮女生先把左手放到裙旁，再抬右手。馬尾女生先翻右掌，頭轉過來，手才跟著放低。把兩人各自的手腕綁在同一個大腿偏移量上，鏡頭一轉就會看到兩隻手懸在半空。要量的是指腹和正在變形的裙子、長褲之間的距離，並回看附近幾格有沒有突然彈起來。

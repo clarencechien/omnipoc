@@ -152,7 +152,9 @@ def clock(frame):
     return f"{seconds//60:02d}:{seconds%60:02d}.{ix*4:02d}"
 
 
-def labels(path, k, stamp, title, hint, earlier="前一版", *, ticks=None, caption_y=639):
+def labels(
+    path, k, stamp, title, hint, earlier="前一版", *, later="修正版", ticks=None, caption_y=639
+):
     # Libass resolves the TC typeface within the CJK font collection.
     styles = [
         ("Title", 36, "FAFCFF", -1, 7),
@@ -188,7 +190,7 @@ def labels(path, k, stamp, title, hint, earlier="前一版", *, ticks=None, capt
         ("Title", 32, 12, title),
         ("Right", 1248, 23, f"第 {k} 鏡     {stamp}"),
         ("Before", 32, 66, earlier),
-        ("After", 648, 66, "修正版"),
+        ("After", 648, 66, later),
         ("Info", 32, caption_y, hint),
     ]:
         if face == "Right" and ticks is not None:

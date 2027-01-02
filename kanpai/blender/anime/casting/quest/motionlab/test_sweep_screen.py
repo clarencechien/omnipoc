@@ -64,7 +64,10 @@ class Screen(unittest.TestCase):
         chapters = {row["k"]: row for row in desk.chapters()}
         entries = [e for row in chapters.values() for e in row["marks"]]
         steps = [e for e in entries if "sole" in e]
-        self.assertEqual(len(entries), 239)
+        self.assertEqual(len(entries), 240)
+        self.assertIn(
+            (54, "草莓旁露出的右手小指"), [(m["tick"], m["name"]) for m in chapters["10"]["marks"]]
+        )
         self.assertEqual(
             [e["tick"] for e in chapters["26"]["marks"]],
             [21, 24, 27, 67, 83, 132, 141, 170, 177, 203, 207],

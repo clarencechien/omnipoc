@@ -11,6 +11,41 @@ from score import LENGTH
 
 
 class Cake(unittest.TestCase):
+    def test_camera_masking_is_separate_from_mesh_contacts(self):
+        from copy import deepcopy
+        import sweep_cake_depth as occlusion
+        from sweep_compare import digest
+
+        file = Path(__file__).with_name("kanpai-sweep-depth.json")
+        proof = json.loads(file.read_bytes())
+        self.assertEqual(proof["sheet_sha256"], digest(file.with_suffix(".jpg")))
+        self.assertEqual(proof["critical"], occlusion.TICK)
+        stats = occlusion.check(proof)
+        self.assertEqual(stats[".R"]["hits"], 280)
+        self.assertEqual(stats[".L"]["hits"], 298)
+        self.assertEqual(stats[".R"]["tick"], 54)
+        self.assertAlmostEqual(stats[".R"]["mm"], 15.26, places=2)
+        bad = deepcopy(proof)
+        bad["frames"].pop(2)
+        with self.assertRaises(ValueError):
+            occlusion.check(bad)
+        for key, val in (
+            ("separation_mm", float("nan")),
+            ("separation_mm", -0.001),
+            ("rays", [None] * 4),
+            ("rays", [[1, 2]] * 5),
+            ("rays", [[14, 489]] * 5),
+        ):
+            with self.subTest(key=key, value=val):
+                bad = deepcopy(proof)
+                bad["frames"][53][".L"][key] = val
+                with self.assertRaises(ValueError):
+                    occlusion.check(bad)
+        bad = deepcopy(proof)
+        bad["frames"][53][".R"]["rays"][4] = [1, 105.0]
+        with self.assertRaises(ValueError):
+            occlusion.check(bad)
+
     def test_both_cameras_required(self):
         self.assertEqual(plate.COUNT, LENGTH["10"])
         ticks = list(range(1, 219))

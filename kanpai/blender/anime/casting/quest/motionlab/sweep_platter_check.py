@@ -151,7 +151,9 @@ def analyse(work, part):
 
     if plate.LAST != LAST_SERVICE_FRAME or plate.COUNT != len(TICKS):
         raise ValueError("Check the service and reverse camera clocks")
-    with plate.dressing(), tempfile.TemporaryDirectory(prefix="birthday-") as tmp:
+    from sweep_stage import fitting
+
+    with fitting("10"), tempfile.TemporaryDirectory(prefix="birthday-") as tmp:
         if part == "neighbours":
             return nearby.inspect(work, "10", TICKS)
         mark = Inspection()

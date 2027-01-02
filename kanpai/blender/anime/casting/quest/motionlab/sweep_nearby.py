@@ -311,7 +311,7 @@ if __name__ == "__main__":
     k = opts.shot
     if opts.before and k not in sweep_spacing.REVISED:
         p.error("No earlier spacing control for this shot")
-    with before(k) if opts.before else nullcontext():
+    with before(k) if opts.before else sweep_stage.fitting(k):
         row = inspect(opts.work, k, opts.ticks or range(1, LENGTH[k] + 1))
     with opts.output.open("x") as f:
         json.dump(row, f, indent=2)

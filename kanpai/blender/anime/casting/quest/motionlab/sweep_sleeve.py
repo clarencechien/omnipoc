@@ -1134,7 +1134,7 @@ def relax(a):
             till = (a.take.shot, a.who) == ("29a", "Junior")
             waiting = (a.take.shot, a.who, p.name[-2:]) == ("26", "Junior", ".L")
             if (
-                a.take.shot in ("09", "27")
+                a.take.shot in ("09", "10", "27")
                 and a.who == "Junior"
                 and p.name == "Set sleeve.L"
                 and sweep_axis.pattern(a)
@@ -1142,6 +1142,16 @@ def relax(a):
                 # A short second projection at the stretched inside fold.
                 contact_recheck(under, arm, 0.0031, refine=a.take.shot == "27")
                 a.invite_liner = True
+            if (
+                a.take.shot == "20"
+                and a.who == "Junior"
+                and p.name == "Set sleeve.R"
+                and hasattr(a, "cheer_folds")
+            ):
+                # Check the short chord over the lifted inner elbow after
+                # its self-contact corrective, not only the control vertices.
+                contact_recheck(ob, arm, 0.0051, refine=True)
+                a.cheer_shell = True
             if till or waiting:
                 reach = waiting or (till and p.name.endswith(".R"))
                 contact_recheck(ob, arm, 0.0053, refine=reach)

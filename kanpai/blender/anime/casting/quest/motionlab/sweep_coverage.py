@@ -587,6 +587,7 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE,
         import sweep_pocket_check, sweep_collar, sweep_stationery_check, sweep_stock, sweep_seam
         import sweep_wave_check, sweep_reaction, sweep_thumb_check
         import sweep_dial_check, sweep_dial_exit
+        import sweep_axis_check, sweep_armhole
 
         between = sweep_flanks.check(read(checks / "kanpai-sweep-flanks.json"))
         sweep_clinic.check_coat(read(checks / "kanpai-sweep-yoke.json"))
@@ -596,8 +597,11 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE,
             raise ValueError("Recheck the right wrist measurement")
         vicinity = read(checks / "kanpai-sweep-nearby.json")
         mutual = neighbours(vicinity)
+        sweep_armhole.check(read(checks / "kanpai-sweep-armhole.json"))
         receipt = [
             message,
+            "",
+            sweep_axis_check.require(takes, read(checks / "kanpai-sweep-axis.json")),
             "",
             require_collars(takes),
             "",

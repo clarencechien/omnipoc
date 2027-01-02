@@ -176,7 +176,12 @@ def inner_left(q):
 
 
 def guest(a):
-    if a.who != "Junior" or a.shot != "20" or getattr(a, "cheer_folds", None) != GUEST_FOLDS:
+    if (
+        a.who != "Junior"
+        or a.shot != "20"
+        or getattr(a, "cheer_folds", None) != GUEST_FOLDS
+        or not getattr(a, "cheer_shell", False)
+    ):
         raise ValueError("Check the retreat from the second palm contact")
     return a.cheer_folds.copy()
 

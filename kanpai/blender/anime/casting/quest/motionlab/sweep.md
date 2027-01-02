@@ -37,12 +37,17 @@
 
 ### 依骨架重配上臂與袖山
 
-第 09、10、26、27、29a 鏡都會拍到後輩的手臂。第 26、27 鏡也檢查壽星本人的左右手。先看[袖窿的同機位試衣](kanpai-sweep-armhole.jpg)，再重做其中一人。這裡的 `$work` 是本頁建立好動作、身體和服裝快取的工作目錄，輸出要用新的檔名。
+第 09、10、26、27、29a 鏡都會拍到後輩的手臂。第 26、27 鏡也檢查壽星本人的左右手。第 20 鏡另外檢查後輩擊掌後的肘窩。先看[袖窿的同機位試衣](kanpai-sweep-armhole.jpg)，再選一人重做，或用下面的指令跑完八組檢查。這裡的 `$work` 是本頁建立好動作、身體和服裝快取的工作目錄，輸出要用新的檔名。
 
 ```bash
-mkdir -p "$out/shoulder"
-blender --factory-startup -b -t 2 --python-exit-code 18 -P sweep_axis_check.py -- \
-  "$work" "$out/shoulder/10-Junior.json" 10:Junior
+mkdir -p "$out/shoulder/actors"
+for pair in 09:Junior 10:Junior 26:Junior 26:Lead 27:Junior 27:Lead 29a:Junior 20:Junior
+do
+  blender --factory-startup -b -t 2 --python-exit-code 18 -P sweep_axis_check.py -- \
+    "$work" "$out/shoulder/actors/${pair%:*}-${pair#*:}.json" "$pair" || exit 1
+done
+python3 sweep_axis_check.py --assemble "$out/shoulder/kanpai-sweep-axis.json" \
+  "$out/shoulder/actors/"*.json
 blender --factory-startup -b -t 2 --python-exit-code 18 -P sweep_armhole.py -- \
   "$work" "$out/shoulder" --photo
 ```
@@ -51,6 +56,20 @@ blender --factory-startup -b -t 2 --python-exit-code 18 -P sweep_armhole.py -- \
 - [試衣](sweep_axis_check.py)先在相同格號抽取先前配重，再逐格量新版。在上臂蒙皮的原始高度處插值，將截面轉到世界座標，讀取已套完約束的肩、肘骨頭位置。每臂每格共 11 處。表中 `beyond` 是中心距離比該圈最遠皮膚點還大的次數，能抓到嚴重偏移。即使為零，仍需看輪廓。22 毫米是這兩套西裝的複查門檻，不能拿來當其他角色的通則。
 - 另在 25%、35%、45%、55% 四個位置各向外測 32 條射線，分別記錄兩層布料。袖窿開口處量不到布會單獨計數。再檢查細分後的皮膚三角形有沒有折進自己或碰到布。[左腋下的機位檢查](sweep_armhole.py)另取第 74 格的 30 × 32 像素看裡布背面。原先 960 條射線有 37 條先遇到袖子裡布，其中 30 條打在背面。沿腋下補完縫份後，同一區域先遇到裡布的射線降到 0 條。可查[格號、相機取樣區域與命中位置](kanpai-sweep-armhole.json)。
 - 重拍一鏡時用新的分批目錄。[攝影](sweep_render.py)把兩臂的最大偏移和截面位置寫進每格紀錄，[剪接](sweep_edit.py)再核對格號、版本、左右手與角色名。先放大袖山，回到正常播放速度再看一次。手掌合起來時看肩側的外輪廓，手分開時看腋下。
+
+[五鏡試衣數據](kanpai-sweep-axis.json)量的是兩臂截面中心到肩肘連線的最遠距離，單位為毫米。前三個數字欄用相同格號。最後一欄檢查新版的每一格。左右手按角色本人區分。
+
+| 鏡號 | 角色 | 抽查格數 | 舊版抽查 | 新版同格 | 新版全段最大值及所在格 |
+| --- | --- | ---: | ---: | ---: | --- |
+| 09 | 後輩 | 12 | 68.10 | 10.66 | 12.79　右臂第 61 格 |
+| 10 | 後輩 | 18 | 67.42 | 12.51 | 12.98　右臂第 38 格 |
+| 26 | 後輩 | 12 | 67.64 | 12.19 | 12.19　右臂第 208 格 |
+| 26 | 主角 | 12 | 44.30 | 9.80 | 10.42　左臂第 88 格 |
+| 27 | 後輩 | 15 | 62.55 | 13.91 | 15.57　右臂第 74 格 |
+| 27 | 主角 | 15 | 53.89 | 12.98 | 13.09　左臂第 176 格 |
+| 29a | 後輩 | 12 | 67.91 | 12.59 | 12.95　左臂第 161 格 |
+
+兩層共量 795,648 次。有 2,446 次射線碰到皮膚後量不到對應的布面，每圈 32 條至少 27 條能配對。開口附近可能發生這種情形。保留缺值，再看局部攝影和三角面相交。這次所查的上臂沒有折進自己、撞到裡布或穿出外布。第 20 鏡的 124 格另記在 `recoil`，只算擊掌後輩的肘窩和兩層袖子，沒有加入上表。
 
 ## 實測過哪些動作
 

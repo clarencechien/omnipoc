@@ -861,6 +861,23 @@ class Release(unittest.TestCase):
 
                 take["settings"][0]["notices"] = sweep_notices.profile()
                 take["settings"][0]["rally"] = sweep_rally.profile()
+                take["settings"][0]["rally_elbows"] = sweep_rally.GUEST_FOLDS.copy()
+            import sweep_axis
+
+            if k in sweep_axis.FITS:
+                take["settings"][0]["humerus"] = sweep_axis.profile(k)
+                take["upper_arm"] = {}
+                records = coverage.read(coverage.HERE / "kanpai-sweep-axis.json")["fits"]
+                for who in sweep_axis.FITS[k]:
+                    for tag, data in records[k + ":" + who]["arms"].items():
+                        fit = data["fitted"]
+                        take["upper_arm"][who + tag] = dict(
+                            frames=n,
+                            rings=fit["rings"],
+                            station=fit["station"],
+                            peak_mm=fit["max_offset_mm"],
+                            tick=fit["frame"],
+                        )
             if k in sweep_spacing.REVISED:
                 take["settings"][0]["spacing"] = sweep_spacing.settings(k)
             if k == "10":
@@ -924,6 +941,11 @@ class Release(unittest.TestCase):
             review_frames=lambda k, p: edited[slice(*shots[k])],
         ):
             result = coverage.report(movie, shots, strict=True)
+            take = self.takes["27"]["upper_arm"]["Lead.L"]
+            take["peak_mm"] += 2
+            with self.assertRaisesRegex(ValueError, "photographed and measured arms"):
+                coverage.report(movie, shots, strict=True)
+        self.assertIn("1,554 個角色影格", result)
         self.assertIn("99,968", result)
         self.assertIn("380 個角色影格", result)
         self.assertIn("33,075", result)

@@ -208,6 +208,7 @@ def check_arm(k, name, tag, x):
             or not 1 <= group["frame"] <= LENGTH[k]
             or group["station"] not in axis.STATIONS
             or not np.isfinite(group["max_offset_mm"])
+            or not 0 <= group["max_offset_mm"]
             or [p[0] for p in matches] != ticks
             or any(not 0 <= at30 <= top <= group["max_offset_mm"] for _, at30, top in matches)
             or group["beyond"] < 0
@@ -239,7 +240,14 @@ def check_arm(k, name, tag, x):
             checks["rays"] != LENGTH[k] * RAYS * len(STATIONS)
             or checks["paired"] + checks["fabric_missing"] != checks["rays"]
             or checks["fabric_missing"] < 0
-            or not 0 < checks["least_paired"] <= RAYS
+            # This cast has a measured opening of up to five directions.
+            # Check the total against the worst ring, not just both sums.
+            or not RAYS - 5 <= checks["least_paired"] <= RAYS
+            or not (
+                RAYS - checks["least_paired"]
+                <= checks["fabric_missing"]
+                <= (RAYS - checks["least_paired"]) * LENGTH[k] * len(STATIONS)
+            )
             or not 1 <= tick <= LENGTH[k]
             or station not in STATIONS
             or checks["skin_missing"]
@@ -391,4 +399,4 @@ def main(args):
 
 
 if __name__ == "__main__":
-    main(sys.argv[sys.argv.index("--") + 1 :])
+    main(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else sys.argv[1:])

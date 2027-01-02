@@ -87,11 +87,12 @@ class Humerus(unittest.TestCase):
             who=who,
             axis_inset=p.allowance(),
             axis_skin=p.yoke(),
+            invite_liner=True,
             turned_root=set(axis.SIDES),
             take=t,
         )
         self.assertEqual(axis.confirm(k, {who: a}), axis.profile(k))
-        for name in ("turned_root", "axis_inset", "axis_skin"):
+        for name in ("turned_root", "axis_inset", "axis_skin", "invite_liner"):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 bad = deepcopy(a)
                 setattr(bad, name, None)
@@ -167,12 +168,33 @@ class Armhole(unittest.TestCase):
             with self.assertRaises(ValueError):
                 seam.check(broken)
 
+    def test_review_table_uses_the_emitted_peak_and_complete_ranges(self):
+        import json
+        from pathlib import Path
+        import sweep_axis_check as audit
+
+        record = json.loads(Path(__file__).with_name("kanpai-sweep-axis.json").read_bytes())
+        items = [record["recoil"], *record["fits"].values()]
+        self.assertEqual(audit.assemble(items), record)
+        with self.assertRaises(ValueError):
+            audit.assemble(items + items[:1])
+        wrong = deepcopy(record)
+        wrong["recoil"]["checked"]["ticks"].pop()
+        with self.assertRaises(ValueError):
+            audit.require(None, wrong)
+        bad = deepcopy(record)
+        bad["fits"]["29a:Junior"]["profile"]["cast"]["Junior"][".R"][1] = 0.082
+        with self.assertRaises(ValueError):
+            audit.require(None, bad)
+
     def test_both_inner_elbows_on_recoil(self):
         import sweep_rally as rally
 
         inner = np.array([[-0.029, -0.012, 0], [0.029, 0.012, 0], [-0.029, -0.012, 0.11]])
         np.testing.assert_allclose(rally.inner_left(inner), [1, 0, 0])
-        actor = SimpleNamespace(shot="20", who="Junior", cheer_folds=rally.GUEST_FOLDS.copy())
+        actor = SimpleNamespace(
+            shot="20", who="Junior", cheer_folds=rally.GUEST_FOLDS.copy(), cheer_shell=True
+        )
         self.assertEqual(rally.guest(actor), rally.GUEST_FOLDS)
         actor.cheer_folds.pop(".L")
         with self.assertRaises(ValueError):
@@ -230,6 +252,13 @@ class Armhole(unittest.TestCase):
         ):
             broken = deepcopy(record)
             broken["fitted"].update(problem)
+            with self.assertRaises(ValueError):
+                verify(broken)
+        for paired, misses in ((26, 6), (30, 1), (32, 2)):
+            broken = deepcopy(record)
+            broken["fitted"]["layers"]["outer"].update(
+                least_paired=paired, fabric_missing=misses, paired=128 * n - misses
+            )
             with self.assertRaises(ValueError):
                 verify(broken)
         for field in ("skin_missing", "fabric_missing", "cloth_before_skin", "review"):

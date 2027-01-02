@@ -50,6 +50,9 @@ class Pair:
 APPLAUD = Sleeve(0.06, 0.082, 1.0)
 REACH = Sleeve(0.062, 0.077, 0.93)
 FITS = {k: {"Junior": Pair(APPLAUD, APPLAUD)} for k in ("09", "10", "26", "27", "29a")}
+# At the till the last clap crosses the chest. Carry the medial edge
+# farther under the right arm before projecting either side of that fold.
+FITS["29a"]["Junior"] = Pair(Sleeve(0.06, 0.100, 1.0), APPLAUD)
 FITS["26"]["Lead"] = Pair(REACH, Sleeve(0.0, 0.024, 0.0))
 FITS["27"]["Lead"] = Pair(REACH, Sleeve(0.105, 0.024, 0.0))
 _ACTIVE = ContextVar("upper_arm_fitting", default=None)
@@ -72,6 +75,7 @@ def profile(shot):
     return dict(
         revision=REVISION,
         turn_mm=8,
+        **({"lining_mm": 3.1} if shot == "10" else {}),
         **({"invite_fold": 4, "lining_mm": 3.1} if shot in ("09", "27") else {}),
         cast={who: part.recipe() for who, part in FITS[shot].items()}
     )
@@ -79,6 +83,8 @@ def profile(shot):
 
 def confirm_actor(shot, who, a):
     part = FITS[shot][who]
+    if shot == "10" and who == "Junior" and not getattr(a, "invite_liner", False):
+        raise ValueError("Inspect the upper sleeve lining on the last three claps")
     if (
         shot in ("09", "27")
         and who == "Junior"

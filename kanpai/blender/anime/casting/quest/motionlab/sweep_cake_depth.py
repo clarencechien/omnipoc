@@ -25,7 +25,9 @@ def probe(work):
     from mathutils import Vector
     import sweep_applause as a
 
-    with sweep_platter.dressing():
+    from sweep_stage import fitting
+
+    with fitting("10"):
         platter = a.delivery(work).platter
         t = next(x for x in a.takes(work, "10") if x.who == "Lead")
         hero = a.prepare(t, work)
@@ -148,7 +150,9 @@ def overhead(work, dest, tick=TICK, spp=18, size=(960, 696)):
     from dining import pour
     from sweep_table import PUB_TABLE
 
-    with sweep_platter.dressing():
+    from sweep_stage import fitting
+
+    with fitting("10"):
         platter = a.delivery(work).platter
         t = next(x for x in a.takes(work, "10") if x.who == "Lead")
         s, cam = setup("10", (0.117, 0.142, 0.192), -1.08)

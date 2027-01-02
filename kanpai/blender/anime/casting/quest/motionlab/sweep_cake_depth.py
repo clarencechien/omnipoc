@@ -211,7 +211,7 @@ def print_at(folder):
 
 
 def sheet(photo, movie, part, dest, summary):
-    from sweep_compare import clock, labels, run
+    from sweep_compare import clock, labels, second_view
 
     wd = photo.parent
     mm = summary[".R"]["mm"]
@@ -225,38 +225,7 @@ def sheet(photo, movie, part, dest, summary):
         later="正上方　·　只留主角和桌上物件",
         caption_y=610,
     )
-    filt = (
-        f"[0:v]trim=start_frame={TICK-part['lo']}:end_frame={TICK-part['lo']+1},setpts=PTS-STARTPTS,"
-        "crop=992:720:144:0,scale=600:436:flags=lanczos,setsar=1[l];"
-        "[1:v]scale=600:436:flags=lanczos,setsar=1[r];"
-        "[l]pad=1280:720:32:119:color=0x19191F[x];[x][r]overlay=x=648:y=119:shortest=1,ass=titles.ass[v]"
-    )
-    run(
-        [
-            "-threads",
-            "1",
-            "-i",
-            str(movie.resolve()),
-            "-i",
-            str(photo.resolve()),
-            "-filter_complex_threads",
-            "1",
-            "-filter_complex",
-            filt,
-            "-map",
-            "[v]",
-            "-frames:v",
-            "1",
-            "-threads",
-            "1",
-            "-q:v",
-            "3",
-            "-pix_fmt",
-            "yuvj444p",
-            str(dest.resolve()),
-        ],
-        cwd=wd,
-    )
+    second_view(photo, movie, part, dest, TICK, "992:720:144:0")
 
 
 def main(argv):

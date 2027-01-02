@@ -147,6 +147,45 @@ AFTER = [
 ]
 
 
+def second_view(photo, movie, part, dest, tick, crop):
+    """Place the matching print and alternate camera under the local ASS labels."""
+    wd = photo.parent
+    if not part["lo"] <= tick <= part["hi"] or not (wd / "titles.ass").exists():
+        raise ValueError("Missing photograph, caption or selected frame")
+    filt = (
+        f"[0:v]trim=start_frame={tick-part['lo']}:end_frame={tick-part['lo']+1},setpts=PTS-STARTPTS,"
+        f"crop={crop},scale=600:436:flags=lanczos,setsar=1[l];"
+        "[1:v]scale=600:436:flags=lanczos,setsar=1[r];"
+        "[l]pad=1280:720:32:119:color=0x19191F[x];[x][r]overlay=x=648:y=119:shortest=1,ass=titles.ass[v]"
+    )
+    run(
+        [
+            "-threads",
+            "1",
+            "-i",
+            str(movie.resolve()),
+            "-i",
+            str(photo.resolve()),
+            "-filter_complex_threads",
+            "1",
+            "-filter_complex",
+            filt,
+            "-map",
+            "[v]",
+            "-frames:v",
+            "1",
+            "-threads",
+            "1",
+            "-q:v",
+            "3",
+            "-pix_fmt",
+            "yuvj444p",
+            str(dest.resolve()),
+        ],
+        cwd=wd,
+    )
+
+
 def clock(frame):
     seconds, ix = divmod(frame, FPS)
     return f"{seconds//60:02d}:{seconds%60:02d}.{ix*4:02d}"

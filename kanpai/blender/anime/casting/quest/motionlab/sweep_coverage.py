@@ -587,7 +587,7 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE,
         import sweep_pocket_check, sweep_collar, sweep_stationery_check, sweep_stock, sweep_seam
         import sweep_wave_check, sweep_reaction, sweep_thumb_check
         import sweep_dial_check, sweep_dial_exit
-        import sweep_axis_check, sweep_armhole
+        import sweep_axis_check, sweep_armhole, sweep_handle
 
         between = sweep_flanks.check(read(checks / "kanpai-sweep-flanks.json"))
         sweep_clinic.check_coat(read(checks / "kanpai-sweep-yoke.json"))
@@ -612,6 +612,8 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE,
             require_barrels(takes, read(checks / "kanpai-sweep-barrel.json")),
             "",
             require_sip(takes["13"], read(checks / "kanpai-sweep-sip.json")),
+            "",
+            sweep_handle.require(takes["13"], checks),
             "",
             sweep_listener_check.require(takes, read(checks / "kanpai-sweep-listeners.json")),
             "",

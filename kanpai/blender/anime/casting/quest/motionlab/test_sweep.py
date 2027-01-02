@@ -776,6 +776,9 @@ class Release(unittest.TestCase):
             )
             import sweep_lining
 
+            if k == "13":
+                proof = coverage.read(coverage.HERE / "kanpai-sweep-handle.json")
+                take["sources"][0]["sha256"] = proof["print_sha256"]
             if k in ("07", "17"):
                 import sweep_office
 

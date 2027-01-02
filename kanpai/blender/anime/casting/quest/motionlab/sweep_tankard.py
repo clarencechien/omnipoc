@@ -97,17 +97,19 @@ def distances(rows):
     return np.percentile(a, [0, 50, 100], axis=0).T.round(4).tolist()
 
 
-def inspect(work, who, ticks):
+def inspect(work, who, ticks, *, shot="21"):
+    if shot != "21" and (shot, who) != ("13", "Lead"):
+        raise ValueError("Check how the guest holds this mug")
     import bpy
     from inspect_hands import Triangles
     from sweep_probe import takes, prepare
     from glassware import Stein
     from joints import point
 
-    t = next(t for t in takes(work, "21") if t.who == who)
+    t = next(t for t in takes(work, shot) if t.who == who)
     a = prepare(t, work)
     tag = CARRY[who]
-    if set(a.drinks) != {tag} or t.F != LENGTH["21"]:
+    if set(a.drinks) != {tag} or t.F != LENGTH[shot]:
         raise ValueError("Check drink and edit frame")
     parent = a.drinks[tag]
     glass = Stein(a, t, tag, parent)
@@ -191,6 +193,34 @@ def layer_names(who):
     return required
 
 
+def confirm_hold(who, tag, row, n):
+    """Validate hand and clothing coverage against the seven solids on the take clock."""
+    layers = set(row["layers"])
+    expected = len(layer_names(who))
+    if (
+        row["tag"] != tag
+        or row["frames"] != n
+        or row["ticks"] != [1, n]
+        or layers != layer_names(who)
+        or len(row["layers"]) != expected
+        or row["overlap"]
+        or row["tests"] != n * len(PARTS) * expected
+    ):
+        raise ValueError((who, "Check the hands against the glass"))
+    if set(row["upper_mm"]) != set(TARGETS):
+        raise ValueError("Missing finger samples")
+    for series in row["upper_mm"].values():
+        p = np.asarray(series)
+        if (
+            p.shape != (5, 3)
+            or not np.isfinite(p).all()
+            or p.min() < 0
+            or np.any(np.diff(p, axis=1) < 0)
+        ):
+            raise ValueError("Check five finger distances")
+    return row["tests"]
+
+
 def check(report):
     if (
         report["shot"] != "21"
@@ -202,31 +232,7 @@ def check(report):
     n = LENGTH["21"]
     count = 0
     for who, tag in CARRY.items():
-        row = report["actors"][who]
-        layers = set(row["layers"])
-        expected = len(layer_names(who))
-        if (
-            row["tag"] != tag
-            or row["frames"] != n
-            or row["ticks"] != [1, n]
-            or layers != layer_names(who)
-            or len(row["layers"]) != expected
-            or row["overlap"]
-            or row["tests"] != n * len(PARTS) * expected
-        ):
-            raise ValueError((who, "Check the hands against the glass"))
-        if set(row["upper_mm"]) != set(TARGETS):
-            raise ValueError("Missing finger samples")
-        for series in row["upper_mm"].values():
-            p = np.asarray(series)
-            if (
-                p.shape != (5, 3)
-                or not np.isfinite(p).all()
-                or p.min() < 0
-                or np.any(np.diff(p, axis=1) < 0)
-            ):
-                raise ValueError("Check five finger distances")
-        count += row["tests"]
+        count += confirm_hold(who, tag, report["actors"][who], n)
     return count
 
 

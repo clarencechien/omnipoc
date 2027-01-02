@@ -195,6 +195,59 @@ class Neighbours(unittest.TestCase):
             with self.assertRaises(ValueError):
                 spacing.check_seam(altered)
 
+    def test_short_reel_is_bound_to_the_full_captionless_take_not_just_the_card(self):
+        import sweep_quality as quality
+        from score import BOUNDS
+
+        keys = ["03", "21"]
+        master = dict(
+            sha256="current", source_sha256="old", replaced=keys, retakes={k: {} for k in keys}
+        )
+        clips = {"03": "a" * 64, "21": "b" * 64}
+        reel = dict(
+            all_before_lyrics=dict(prints=clips),
+            cards=[dict(shot=k) for k in [*keys, "21"]],
+            sources=["old", "current"],
+        )
+        data = {
+            k: dict(
+                start=BOUNDS[k][0],
+                count=LENGTH[k],
+                raw_sha256=sig,
+                minimum=0.91,
+                mean=0.95,
+                lowest_tick=LENGTH[k],
+            )
+            for k, sig in clips.items()
+        }
+        data["21"].update(minimum=0.90, mean=0.97)
+        n = sum(LENGTH[k] for k in keys)
+        metrics = dict(
+            metric=quality.METRIC,
+            movie_sha256="current",
+            frames=n,
+            shots=data,
+            mean=round((0.95 * 102 + 0.97 * 225) / n, 5),
+        )
+        self.assertEqual(quality.crosscheck(metrics, reel, master), "21")
+        for mutate in [
+            lambda info, cut: cut["cards"].pop(0),
+            lambda info, cut: cut["sources"].reverse(),
+            lambda info, cut: cut["all_before_lyrics"]["prints"].update({"21": "a" * 64}),
+            lambda info, cut: info.update(movie_sha256="old"),
+            lambda info, cut: info.update(frames=n - 1),
+            lambda info, cut: info.update(mean=0.96),
+            lambda info, cut: info["shots"]["03"].update(start=390),
+            lambda info, cut: info["shots"]["03"].update(lowest_tick=103),
+            lambda info, cut: info["shots"]["03"].update(mean=float("nan")),
+            lambda info, cut: info["shots"]["21"].update(count=224),
+        ]:
+            info = copy.deepcopy(metrics)
+            cut = copy.deepcopy(reel)
+            mutate(info, cut)
+            with self.assertRaises(ValueError):
+                quality.crosscheck(info, cut, master)
+
     def test_decode_comparison_measures_only_consecutive_frame_pairs(self):
         from sweep_quality import summary
 

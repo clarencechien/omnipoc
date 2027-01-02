@@ -108,6 +108,10 @@ def check_take(k, take, sha):
     import sweep_spacing
 
     sweep_spacing.require_settings(k, take.get("settings", []))
+    if k == "20":
+        import sweep_notices
+
+        sweep_notices.require(k, take.get("settings", []))
     import sweep_greeting
 
     sweep_greeting.require_settings(k, take.get("settings", []))
@@ -454,7 +458,7 @@ def neighbours(data):
     return result
 
 
-def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE):
+def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE, print_check=None):
     previous = read(BASE.with_suffix(".json"))
     meta = read(movie.with_suffix(".json"))
     if digest(movie) != meta["sha256"] or digest(BASE) != SOURCE or meta["source_sha256"] != SOURCE:
@@ -571,7 +575,7 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
         from sweep_office import require as require_office
         import sweep_pair_cuffs as pairs
         import sweep_flanks, sweep_claps, sweep_contact, sweep_desk, sweep_clinic, sweep_scope, sweep_sight
-        import sweep_listener_check, sweep_nearby, sweep_greeters
+        import sweep_listener_check, sweep_nearby, sweep_greeters, sweep_notice_check
         import sweep_pocket_check, sweep_collar, sweep_stationery_check, sweep_stock, sweep_seam
         import sweep_wave_check, sweep_reaction, sweep_thumb_check
         import sweep_dial_check, sweep_dial_exit
@@ -606,6 +610,8 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
                 vicinity,
                 read(checks / "kanpai-sweep-applause.json"),
             ),
+            "",
+            sweep_notice_check.require(takes["20"], read(checks / "kanpai-sweep-notices.json")),
             "",
             sweep_dial_check.require(takes["28b"], read(checks / "kanpai-sweep-dial.json"), rig),
             "",
@@ -670,6 +676,11 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
             cuffs + "第 07、17 鏡另查[右襯衫袖口的間距](kanpai-sweep-wrist.json)。",
             "",
         ]
+    evidence = []
+    if print_check is not None:
+        from sweep_quality import proof
+
+        evidence = proof(movie, meta, *print_check)
     review_text = ""
     if references:
         names = "、".join(
@@ -685,6 +696,7 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
             "",
             f"[新版全曲]({movie.name}) 與[前一版]({BASE.name})的解碼畫面逐格比對，共 **{len(takes)} 鏡、{values:,} 格**換成重拍畫面。其餘 {TOTAL-values:,} 格完全相同。{review_text}兩版的 AAC、36 章標題及時間相同。歌詞保留日文、正體中文兩排。",
             "",
+            *evidence,
             f"**這次剪入步態修正的鏡頭**　{gait}。河堤和五人離店沿用已修過的第 23、30a 鏡。第 28d 鏡沿用上一次的碰杯。",
             "",
             f"**做過骨架檢查但畫面沿用前版**　{carried}。",
@@ -726,6 +738,13 @@ if __name__ == "__main__":
     ap.add_argument("report", type=Path)
     ap.add_argument("--require", nargs="+", choices=IDS, default=[])
     ap.add_argument("--jump", type=Path)
+    ap.add_argument(
+        "--print-check",
+        type=Path,
+        nargs=2,
+        metavar=("QUALITY_JSON", "COMPARISON_MP4"),
+        help="Cross-check all clean chapter hashes and report compression losses",
+    )
     ap.add_argument("--match", action="append", nargs=2, metavar=("SHOT", "CLIP"), default=[])
     ap.add_argument(
         "--strict",
@@ -740,7 +759,13 @@ if __name__ == "__main__":
     )
     opts = ap.parse_args()
     text = report(
-        opts.movie, opts.require, opts.jump, opts.match, strict=opts.strict, checks=opts.checks
+        opts.movie,
+        opts.require,
+        opts.jump,
+        opts.match,
+        strict=opts.strict,
+        checks=opts.checks,
+        print_check=opts.print_check,
     )
     with opts.report.open("x", encoding="utf-8") as out:
         out.write(text)

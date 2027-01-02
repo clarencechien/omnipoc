@@ -314,6 +314,10 @@ def chapter(folder, out, shot, *, reference=None, crf=None, preset="medium"):
         from sweep_roll import require_pull
 
         require_pull(shot, [settings(row) for row in rows])
+        if shot == "20":
+            import sweep_notices
+
+            sweep_notices.require(shot, [settings(row) for row in rows])
         from sweep_reverse import ticks as reverse_ticks
 
         held = reverse_ticks(shot, rows) if shot == "27" else []

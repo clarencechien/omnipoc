@@ -128,6 +128,10 @@ def resumed(info, args):
         import sweep_spacing
 
         sweep_spacing.require_settings(args.shot, [cfg])
+        if args.shot == "20":
+            import sweep_notices
+
+            sweep_notices.require(args.shot, [cfg])
         import sweep_place
 
         sweep_place.require_settings(args.shot, [cfg])
@@ -297,6 +301,13 @@ def build(work, shot):
 
         return sweep_clinic.build(work)
     stage = shoot.make(shot, work, False)
+    if shot == "20":
+        import sweep_notices
+        from sweep_probe import cast_of
+
+        stage.notices = sweep_notices.mount(
+            stage.s, stage.notes, {who: a.take for who, a in cast_of(stage).items()}
+        )
     if shot == "17":
         import sweep_stationery
 
@@ -560,6 +571,11 @@ def run(args):
         from sweep_probe import cast_of
 
         config["spacing"] = sweep_spacing.check_cast(shot, cast_of(stage))
+    if shot == "20":
+        import sweep_notices
+
+        config["notices"] = stage.notices
+        sweep_notices.require(shot, [config])
     import sweep_place
 
     cork = None
@@ -588,6 +604,10 @@ def run(args):
                 for i in range(lo, hi + 1):
                     start = time.monotonic()
                     stage.goto(i, (i - 1) / (LENGTH[shot] - 1))
+                    if shot == "20":
+                        if stage.notes.tick != i:
+                            raise ValueError("Out-of-sync paper fall")
+                        sweep_notices.compose(stage, i)
                     if shot == "17" and stage.badge_tick != i:
                         raise ValueError("Check badge timing")
                     if shot == "15" and (

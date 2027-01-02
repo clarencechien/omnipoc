@@ -14,6 +14,8 @@ from sweep_edit import review_offset, caption_layout
 from sweep_compare import clean_chapter
 from burn_lyrics import WORDS, require_fonts, typeset
 
+METRIC = "FFmpeg SSIM All, YUV420p"
+
 
 def summary(lines, n):
     values = []
@@ -99,11 +101,75 @@ def compare(prints, movie, shots=None):
     count = sum(r["count"] for r in rows.values())
     return dict(
         movie_sha256=info["sha256"],
-        metric="FFmpeg SSIM All, YUV420p",
+        metric=METRIC,
         frames=count,
         mean=round(sum(r["count"] * r["mean"] for r in rows.values()) / count, 5),
         shots=rows,
     )
+
+
+def crosscheck(quality, reference, master):
+    """Make sure the uncaptioned right half uses the whole master take.
+
+    Hash the complete edit before adding type, including pickups that
+    replace only a few frames. One chapter can drive several crops.
+    """
+    keys = set(master["retakes"])
+    native = reference["all_before_lyrics"]["prints"]
+    rows = quality["shots"]
+    if (
+        not keys
+        or set(master["replaced"]) != keys
+        or set(rows) != keys
+        or set(native) != keys
+        or {r["shot"] for r in reference["cards"]} != keys
+        or reference["sources"] != [master["source_sha256"], master["sha256"]]
+        or quality["movie_sha256"] != master["sha256"]
+        or quality["metric"] != METRIC
+    ):
+        raise ValueError("Use the same master, comparison and measurement run")
+    frames = 0
+    value = 0
+    for k in sorted(keys):
+        r = rows[k]
+        n = LENGTH[k]
+        sig = native[k]
+        if (
+            (r["start"], r["count"]) != (BOUNDS[k][0], n)
+            or type(r["lowest_tick"]) is not int
+            or not 1 <= r["lowest_tick"] <= n
+            or not -1 <= r["minimum"] <= r["mean"] <= 1
+            or not isinstance(sig, str)
+            or len(sig) != 64
+            or any(ch not in "0123456789abcdef" for ch in sig)
+            or r["raw_sha256"] != sig
+        ):
+            raise ValueError((k, "Recheck prints, measured range and lowest-scoring frame"))
+        frames += n
+        value += r["mean"] * n
+    if frames != quality["frames"] or round(value / frames, 5) != quality["mean"]:
+        raise ValueError("Incomplete quality report or incorrect weighted mean")
+    return min(keys, key=lambda k: (rows[k]["minimum"], BOUNDS[k][0]))
+
+
+def proof(movie, master, encoding, comparison):
+    """Editorial summary reproducible from released files without Blender."""
+    from sweep_screen import edition
+    from sweep_coverage import stamp
+
+    _, _, timeline = edition(movie, comparison)
+    quality = json.loads(encoding.read_bytes())
+    reel = json.loads(comparison.with_suffix(".json").read_bytes())
+    k = crosscheck(quality, reel, master)
+    row = quality["shots"][k]
+    tick = row["lowest_tick"]
+    at = stamp(row["start"] + tick - 1)
+    return [
+        f"**確認對照右欄和全曲用同一批畫面**　[無聲對照]({comparison.name})的 {len(timeline['offsets'])-1} 段都按鏡號、格號和取景範圍核對過。先將重拍與補拍按順序接好，再比對燒字前的 SHA-256。共 {len(quality['shots'])} 鏡相符。",
+        "",
+        f"**壓縮後的細節**　將相同歌詞放回原生影格，再與交付的全曲比對。[逐鏡量測]({encoding.name})共 {quality['frames']:,} 格，平均 SSIM 為 {quality['mean']:.5f}。全片重拍段最低值 {row['minimum']:.5f} 出現在第 {k} 鏡第 {tick} 格（{at}）。這項數值用來找壓縮影響較大的位置。肩膀和步態仍需看前後幾格。",
+        "",
+    ]
 
 
 if __name__ == "__main__":

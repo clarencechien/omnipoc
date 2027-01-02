@@ -405,6 +405,55 @@ def handoff(pinch, roll):
     )
 
 
+def neighbours(data):
+    """Give each pair its own row, but count simultaneous hits once per shot."""
+    from sweep_nearby import check
+
+    prior, pairs = check(data)
+
+    def arm(label):
+        key, side = label.split(".")
+        return ROLE[key] + {"L": "左臂", "R": "右臂"}[side]
+
+    result = [
+        "**兩人靠近時，先查哪隻手**",
+        "",
+        "左右以角色自己為準。調整前取第 10 鏡換座位前與第 20 鏡改肘部路徑前的試演。調整前欄的破折號表示沒有還原該鏡，0 格表示查過且沒測到相交。時間按全曲換算，方便在正片找到修後的同一格。擊掌時要相碰的兩隻手另驗。",
+        "",
+        "| 鏡號 | 檢查哪一對 | 逐格檢查 | 調整前相交 | 最早一格 | 修後相交 |",
+        "| --- | --- | ---: | ---: | ---: | ---: |",
+    ]
+    controls = data["before"]
+    items = data["dressed"]
+    counted = 0
+    evaluated = 0
+    for k in sorted(items, key=lambda shot: BOUNDS[shot]):
+        entry = items[k]
+        old = controls.get(k)
+        n = len(entry["ticks"])
+        for label, (a, b) in entry["coverage"].items():
+            left, right = label.split("/")
+            times = {f for f, x, y, *_ in old["hits"] if (x, y) == (left, right)} if old else set()
+            counted += len(times)
+            evaluated += a * b * n
+            start = stamp(BOUNDS[k][0] + min(times) - 1) if times else "—"
+            was = f"{len(times)} 格" if old else "—"
+            now = len({f for f, x, y, *_ in entry["hits"] if (x, y) == (left, right)})
+            result.append(
+                f"| {k} | {arm(left)}、{arm(right)} | {n} 格 | {was} | {start} | {now} 格 |"
+            )
+    if evaluated != pairs or counted < prior:
+        raise ValueError("Check the pair breakdown")
+    result.extend(
+        [
+            "",
+            f"調整前逐對加總有 {counted} 格。同一格可能兩側同時相交，按鏡內格號合併後共 {prior} 格。表中只列[這次檢查的同場組合](sweep.md#擊掌前誰要先讓手)。",
+            "",
+        ]
+    )
+    return result
+
+
 def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE):
     previous = read(BASE.with_suffix(".json"))
     meta = read(movie.with_suffix(".json"))
@@ -497,6 +546,7 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
         else "這批已記錄的檢查沒有標出待覆核的格號。"
     )
     receipt = []
+    mutual = []
     if strict:
         message = signoff(
             rig,
@@ -532,6 +582,8 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
         wrist = read(checks / "kanpai-sweep-wrist.json")
         if wrist != check_wrist(wrist["initial"], wrist["revised"]):
             raise ValueError("Recheck the right wrist measurement")
+        vicinity = read(checks / "kanpai-sweep-nearby.json")
+        mutual = neighbours(vicinity)
         receipt = [
             message,
             "",
@@ -546,11 +598,12 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
             require_sip(takes["13"], read(checks / "kanpai-sweep-sip.json")),
             "",
             sweep_listener_check.require(takes, read(checks / "kanpai-sweep-listeners.json")),
+            "",
             sweep_greeters.require(takes, read(checks / "kanpai-sweep-greeters.json")),
             "",
             sweep_nearby.require(
                 takes,
-                read(checks / "kanpai-sweep-nearby.json"),
+                vicinity,
                 read(checks / "kanpai-sweep-applause.json"),
             ),
             "",
@@ -653,6 +706,7 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE)
                 else []
             ),
             *keyframes,
+            *mutual,
             *receipt,
             *["- " + msg for msg in warnings],
             "",

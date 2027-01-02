@@ -114,6 +114,23 @@ class Neighbours(unittest.TestCase):
             with self.assertRaises(ValueError):
                 nearby.total(row, k, before=True)
 
+    def test_crowd_report_keeps_both_sides_and_distinguishes_untested_from_zero(self):
+        from sweep_coverage import neighbours
+
+        data = json.loads(Path(__file__).with_name("kanpai-sweep-nearby.json").read_bytes())
+        result = neighbours(data)
+        self.assertEqual(sum(line.startswith("| ") for line in result), 11)
+        self.assertIn("| 10 | 男主角右臂、後輩左臂 | 218 格 | 25 格 | 00:48.48 | 0 格 |", result)
+        self.assertIn("| 10 | 男主角左臂、前輩右臂 | 218 格 | 103 格 | 00:48.16 | 0 格 |", result)
+        self.assertIn("| 20 | 馬尾女生右臂、前輩左臂 | 124 格 | 26 格 | 01:43.40 | 0 格 |", result)
+        self.assertIn("| 20 | 短髮女生右臂、後輩左臂 | 124 格 | 0 格 | — | 0 格 |", result)
+        self.assertIn("| 11 | 男主角右臂、後輩左臂 | 116 格 | — | — | 0 格 |", result)
+        self.assertIn("逐對加總有 154 格", result[-2])
+        self.assertIn("合併後共 142 格", result[-2])
+        data["dressed"]["10"]["ticks"].pop()
+        with self.assertRaises(ValueError):
+            neighbours(data)
+
     def test_control_cannot_count_a_hit_twice_or_put_it_on_the_striking_hand(self):
         row = dict(
             shot="20", ticks=list(range(1, LENGTH["20"] + 1)), coverage=nearby.expected("20")

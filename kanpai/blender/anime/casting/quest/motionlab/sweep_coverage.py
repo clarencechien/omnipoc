@@ -115,7 +115,10 @@ def check_take(k, take, sha):
     if k == "20":
         import sweep_notices
 
+        import sweep_rally
+
         sweep_notices.require(k, take.get("settings", []))
+        sweep_rally.require(take.get("settings", []))
     import sweep_greeting
 
     sweep_greeting.require_settings(k, take.get("settings", []))
@@ -580,7 +583,7 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE,
         import sweep_pair_cuffs as pairs
         import sweep_flanks, sweep_claps, sweep_contact, sweep_desk, sweep_clinic, sweep_scope, sweep_sight
         import sweep_listener_check, sweep_nearby, sweep_greeters, sweep_notice_check
-        import sweep_platter_check
+        import sweep_platter_check, sweep_rally_check
         import sweep_pocket_check, sweep_collar, sweep_stationery_check, sweep_stock, sweep_seam
         import sweep_wave_check, sweep_reaction, sweep_thumb_check
         import sweep_dial_check, sweep_dial_exit
@@ -623,6 +626,8 @@ def report(movie, required, jump=None, matches=(), *, strict=False, checks=HERE,
             ),
             "",
             sweep_notice_check.require(takes["20"], read(checks / "kanpai-sweep-notices.json")),
+            "",
+            sweep_rally_check.require(takes["20"], read(checks / "kanpai-sweep-rally.json"), rig),
             "",
             sweep_dial_check.require(takes["28b"], read(checks / "kanpai-sweep-dial.json"), rig),
             "",

@@ -148,6 +148,12 @@
 
 **切回全景，再試一次兩隻袖子。** 第 10 鏡端盤時看得到前輩的右手，切到三人全景才看清腕邊的黑縫。收窄兩袖之後，戴錶的左手離開桌沿時又把襯衫擠進外套。讓手肘沿弧線抬起，前臂和手一起走，第一次拍掌前回到原動作。主角揮手時也讓小指稍晚彎起，保留手腕原來的路徑。試衣要從端盤一路看到最後一次拍手，連同換鏡後露出的那側袖口一起看。[三人六袖的 218 格檢查](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-platter.json) · [重做手勢和袖口檢查](kanpai/blender/anime/casting/quest/motionlab/sweep.md#蛋糕兩旁的手為什麼像尖角)
 
+**兩組擊掌都對準了，還有一雙手要看。** 第 20 鏡的主角站在兩組人中間，自己沒有擊掌。試拍時他轉身的 0.12 秒裡，左手連續三格穿過同事的馬尾。在全曲 **01:46.48** 停住，再前後各移一格。看左手拐回胸前時，指尖和頭髮之間能不能看見白板。下一拍換右手領著歡呼。先看四指怎麼收，再看拇指有沒有穿過食指。
+
+**沒有穿模也可能看起來怪。** 試拍第二次時，指頭都避開了，放大看卻像是主角對同事比讚。把畫面退回全景，遮住其他人，只盯著手的外輪廓。保留右腕的路徑，讓前臂也參與翻掌，露出四個指節。小指先收、拇指最後貼近食指，左手晚一點跟上。再看一次全速的 **01:47.32**，確認一眼能認出握拳。
+
+**手改了，跟著手動的東西也要重查。** 便條紙會避開附近的手。主角收手後有 6 格的紙張跟著移位，最多約 16 毫米，最早一格甚至發生在抬臂修正開始之前。這是因為決定翻起角度時會向前、向後各看兩格。重拍要從第一格查五個人的兩手、紙與白板，再看完兩側的擊掌。[這次逐格量到的結果](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-rally.json) · [怎麼重做這項檢查](kanpai/blender/anime/casting/quest/motionlab/sweep.md#轉身時手指和馬尾之間的空隙)
+
 **動作和視線有先後。** [第 28b 鏡主角示意時間的對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-signal.jpg)先看中央的兩隻手，再看兩側。後輩在第 62 格翻左掌，前輩到第 86 格才用右手回應，中間相隔 0.96 秒。比較[兩次試拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-guests.jpg)時，把視線停在同一個人的另一隻手，再播一次。剪接切到手錶特寫時，角色的手仍要留在桌邊。
 
 **先把交叉點換回角色綁定時的座標。** 第 28b 鏡前輩右手回應同事時，靠桌的左臂有 9 格頂到自己的外套。看正面會以為是手肘在擠衣服。把第 87 格相交的皮膚頂點標回綁定姿勢，位置集中在上臂內側。試著讓前臂多壓扁 6.8 或 10 毫米，仍然有同樣的 35 個頂點牽涉其中。最後保留手臂厚度，只調整[左袖的布面間距](kanpai/blender/anime/casting/quest/motionlab/sweep_inset.py)。追錯部位時，再擰手腕也消不掉那個鼓包。
@@ -238,7 +244,7 @@
 
 **為什麼要看拍手前一刻。** 生日鏡頭中，後輩的雙手往胸前合攏，淺色外套的袖山還跟著胸口，裡面的上臂卻整塊往前轉，從第 32 格開始偶爾露出一小片皮膚。第一步改靠近肩頭的蒙皮權重，讓一部分跟著胸廓走，沿著上臂逐漸減少。手肘到手指保留原來的控制。試著縮細整條手臂仍會穿出來，還會讓袖口顯得更空。
 
-第一輪試衣時，前輩左肘在第 40、41 格經過桌沿，剛好落在兩個常用的檢查姿勢之間。讓肘先繞到桌角外面，接近拍掌時解除偏移。檢查兩件事，先看[記錄裡第 10 鏡前輩的 `applause`](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-rig.json)，第 48 格以後兩腕的相對位置應保持不變。再查細分後的衣袖和手臂有沒有真的碰桌，肘關節中心到桌邊的距離只用來追蹤姿勢。最後一版配合新袖口調整了抬肘的弧線，改在第 49 格回到原動作。
+第一輪試衣時，前輩左肘在第 40、41 格經過桌沿，剛好落在兩個常用的檢查姿勢之間。讓手肘從桌沿上方通過後，檢查三個時刻。先查[第 10 鏡前輩的 `applause`](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-rig.json)。第 40、41 格，左肘中心比桌面高 111.0、112.5 毫米，還要拿細分後的袖子和手臂實測有沒有碰桌。第 49 格兩腕回到原來的相對位置，兩手共 30 節指骨從這格起一路核對到這個鏡頭結束。第 53 格第一次拍合，再看兩手真正的間距。調整動作後要重算看片頁的骨架資料，否則跳轉會指向舊姿勢。
 
 **從袖子裡往外看。** 第 10 鏡後輩拍手的第 68 格，正面看不到皮膚穿出來，袖管卻扁了。回到三維模型，在肩膀到手肘的四分之一處切一圈。手臂還在，外套的一道摺痕卻深到接近手臂中心。只讓每個布料頂點找最近的皮膚，兩個相鄰頂點有機會被推到手臂的兩側，中間那片布就穿了過去。
 
@@ -268,7 +274,7 @@
 
 **調過手臂角度，量顏色的位置也要跟著換。** [五人轉身擊掌的第二次試拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-pairs.mp4)重調了兩位女生轉身時的肩膀和袖管，也改了後輩接掌的方向。看[六個位置的對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-pairs.jpg)，第 90 格白袖口下方只差幾個像素就會量到背景。從新動作重算材質遮罩，在同一批像素量原生影格和有歌詞的短片。袖口與板面的平均亮度差從 22.71 到 21.95，壓縮後仍能分辨。[編碼前後的取樣位置和數據](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-pairs-contrast.json)
 
-**把圖縮回播放大小再看一次。** [辦公室第 20 鏡](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fives.mp4)第 90 格，後輩的右手像是懸在袖口上。[四組對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fives.jpg)第一排看袖口，第二排看主角的雙肩和手肘，最後兩排看左右兩組擊掌。用原攝影機沿八條直線看，手腕、襯衫袖口和西裝袖子連續接在一起，沒有看到背景。問題出在顏色。初拍時，白襯衫袖口和白板在 0 到 255 的亮度範圍裡只差 1.55。保留手勢和衣服，把白板換成偏冷的琺瑯板，重算後在同一批像素[量到的亮度差](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cuff.json)是 29.46。這類問題要先看[材質與畫面對比](kanpai/blender/anime/casting/quest/motionlab/sweep.md#手腕接著袖口卻像斷掉)，避免誤調手臂長度。
+**把圖縮回播放大小再看一次。** [辦公室第 20 鏡的早期試拍](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fives.mp4)第 90 格，後輩的右手像是懸在袖口上。[四組對照](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-fives.jpg)第一排看袖口，第二排看主角的雙肩和手肘，最後兩排看左右兩組擊掌。用原攝影機沿八條直線看，手腕、襯衫袖口和西裝袖子連續接在一起，沒有看到背景。問題出在顏色。初拍時，白襯衫袖口和白板在 0 到 255 的亮度範圍裡只差 1.55。保留手勢和衣服，把白板換成偏冷的琺瑯板，重算後在同一批像素[量到的亮度差](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-cuff.json)是 29.46。這類問題要先看[材質與畫面對比](kanpai/blender/anime/casting/quest/motionlab/sweep.md#手腕接著袖口卻像斷掉)，避免誤調手臂長度。
 
 **手掌碰到了，也要看肩膀和手肘在畫面上有多遠。** 辦公室擊掌初拍的第 98 格，短髮女生的肩和肘在 720p 畫面只隔 2.4 像素，袖子像一顆球。讓她在轉身時向外踏一步，等雙手要拍合再把掌心帶回原位。重新投影後肩和肘相距 42.4 像素，拍合時手指位置不變。換站位後，前輩腋下反而多出一條白邊。沿攝影機射線查到是外套側邊收太深，襯衫露了出來。修正後把腳、掌心、兩層袖子都重驗一遍。[四位演員的站位和肩肘對照](kanpai/blender/anime/casting/quest/motionlab/sweep.md#手掌接住了肩膀和手肘卻疊在一起) · [白邊來自哪一層](kanpai/blender/anime/casting/quest/motionlab/kanpai-sweep-jacket.json)
 

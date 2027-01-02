@@ -28,6 +28,25 @@ def lift_rail(original):
     return lens
 
 
+def fitting(shot):
+    """Use the final take for both rendering and the viewer's joint index.
+
+    Scope these changes to the two affected shots. Earlier fittings are
+    still needed for the clothing and choreography comparisons.
+    """
+    from contextlib import nullcontext
+
+    if shot == "10":
+        import sweep_platter
+
+        return sweep_platter.dressing()
+    if shot == "20":
+        import sweep_rally
+
+        return sweep_rally.posing()
+    return nullcontext()
+
+
 def prepare(t, work, *, before_dial=None):
     import sweep_gait, sweep_prop_grip
 

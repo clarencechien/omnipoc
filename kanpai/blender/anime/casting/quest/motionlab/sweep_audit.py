@@ -238,6 +238,30 @@ def applause_edge(elbow, before, after, rear):
     )
 
 
+def applause_above(elbow, before, after, top, arc):
+    """The elbow now passes over the table. Check Z from the upper face.
+
+    Both wrists must recover their relative vector on frame 49, four
+    ticks before the first clap. Dressed surface tests cover the move.
+    """
+    ticks = (40, 41)
+    rise = (elbow[np.array(ticks) - 1, 2] - top) * 1000
+    slip = float(length((after - before)[48:]).max()) * 1000
+    if (
+        arc["return_tick"] != 49
+        or not np.isfinite([*rise, slip]).all()
+        or rise.min() < 90.0
+        or abs(rise[1] - arc["elbow_41_mm"][1]) > 0.001
+        or slip > 0.001
+    ):
+        raise ValueError(("Senior", "10", "lift over table or return", rise, slip))
+    return dict(
+        ticks=list(ticks),
+        elbow_above_table_mm=rise.round(4).tolist(),
+        max_wrist_vector_error_from_tick_49_mm=round(slip, 6),
+    )
+
+
 def impact_bounds(nearest, expected=16):
     """One smallest vertex-to-surface distance per distinct clap in shot 10."""
     groups = []
@@ -486,17 +510,24 @@ def check(t, work):
             raise ValueError("Lost the platter while carrying")
         entry["wrist_shift_mm"] = round(miss * 1.0e3, 6)
     if k == "10" and t.who == "Senior":
-        result["applause"] = applause_edge(
+        arms = (
             point(t.world, t.at("Forearm.L")),
             hands[".L"] - hands[".R"],
             point(t.world, t.at("Wrist.L")) - point(t.world, t.at("Wrist.R")),
-            stage.table.PUB_TABLE.high,
         )
+        table = stage.table.PUB_TABLE
+        if hasattr(t, "platter_arc"):
+            result["applause"] = applause_above(*arms, table.top, t.platter_arc)
+        else:
+            result["applause"] = applause_edge(*arms, table.high)
     if applause:
         # A shared shift changes the world position of both wrists. Check
         # the complete hand pair in one wrist frame, including the other
         # hand's fingertips and all intermediate joints.
-        first = {("10", "Senior"): 48, ("10", "Junior"): 32}.get((k, t.who), 1)
+        first = {
+            ("10", "Senior"): 49 if hasattr(t, "platter_arc") else 48,
+            ("10", "Junior"): 32,
+        }.get((k, t.who), 1)
         if k == "26":
             import sweep_waiting as waiting
 
@@ -572,9 +603,10 @@ def run(work, shots):
             sightlines(actors, base)
             scene["original_projection"] = base
         scene["actors"] = {}
-        for n, t in actors.items():
-            scene["actors"][n] = check(t, work)
-            print("CHECK", k, n, flush=True)
+        with stage.fitting(k):
+            for n, t in actors.items():
+                scene["actors"][n] = check(t, work)
+                print("CHECK", k, n, flush=True)
         if k == "20":
             lens = wall_projection()
             for previous in takes(work, k):

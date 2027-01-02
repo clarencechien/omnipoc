@@ -286,6 +286,23 @@ def finish(a, panels, outer, inner):
         inner[:, p.assign] += shift
 
 
+def soften_elbow(arm, w, passes, name, tag):
+    """Ease the inner bend on the dressed pose, before final subdivision."""
+    group = arm.vertex_groups.new(name=name + " | elbow" + tag)
+    for i in np.flatnonzero(w > 0):
+        group.add([int(i)], float(w[i]), "REPLACE")
+    limit = next(i for i, m in enumerate(arm.modifiers) if m.type == "SUBSURF")
+    if not any(m.type == "ARMATURE" for m in list(arm.modifiers)[:limit]):
+        raise ValueError("Fit the bent elbow on the deformed skin")
+    m = arm.modifiers.new(name + " | ease elbow", "CORRECTIVE_SMOOTH")
+    m.use_only_smooth = True
+    m.factor = 0.81
+    m.iterations = passes
+    m.vertex_group = group.name
+    arm.modifiers.move(len(arm.modifiers) - 1, limit)
+    return m.iterations
+
+
 def flexion(a):
     """Let the biceps and forearm compress each other in deep elbow flexion.
 

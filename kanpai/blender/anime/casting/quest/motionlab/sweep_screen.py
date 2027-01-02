@@ -37,7 +37,7 @@ MOMENTS = {
     "16": [41],
     "17": [56, 97],
     "19": [46],
-    "20": [63, 95, 99, 105],
+    "20": [44, 63, 78, 95, 99, 105],
     "21": [56] * 6 + [124],
     "26": [24, 24, 67, 207],
     "24": [93],
@@ -229,6 +229,66 @@ def edition(movie, comparison):
     return rows, meta["sha256"], angles
 
 
+def same_edit(primary, master):
+    """Allow a second encode only when the entire editorial plan matches.
+
+    The two files have different SHA-256s. Titles, raw print hashes, frame
+    ranges, matched excerpts, audio and camera settings must be the same.
+    No partial or alternate action takes may share this timeline.
+    """
+    if primary["sha256"] == master["sha256"] or any(
+        primary[key] != master[key]
+        for key in (
+            "frames",
+            "fps",
+            "chapters",
+            "source_sha256",
+            "mode",
+            "soundtrack",
+            "replaced",
+            "unmodified_frames",
+            "lyric_frames",
+            "lyrics_sha256",
+            "cues",
+            "languages",
+            "subtitle_streams",
+        )
+    ):
+        raise ValueError("Use two encodes of the same edit")
+    a, b = primary["retakes"], master["retakes"]
+    if set(a) != set(b) or set(a) != set(primary["replaced"]) or not a:
+        raise ValueError("Check both shot lists")
+    for k, take in a.items():
+        if not take["sources"] or any(
+            take[key] != b[k][key]
+            for key in (
+                "sources",
+                "shot",
+                "start",
+                "count",
+                "fps",
+                "geometry",
+                "windows",
+                "settings",
+                "matched_excerpt",
+            )
+        ):
+            raise ValueError((k, "Different print, fitting, lyric window or cut"))
+        if take["matched_excerpt"] and take["sha256"] != b[k]["sha256"]:
+            raise ValueError((k, "Keep the matched excerpt unchanged"))
+
+
+def second_edition(movie, alternate):
+    if alternate is None:
+        return None
+    _, sha, _ = edition(alternate, None)
+    first, second = (json.loads(p.with_suffix(".json").read_bytes()) for p in (movie, alternate))
+    same_edit(first, second)
+    if alternate.stat().st_size != second["bytes"] or movie.stat().st_size != first["bytes"]:
+        raise ValueError("Check the two encodes on disk")
+    return dict(filename=alternate.name, bytes=second["bytes"], sha=sha)
+
+
 def sheet_frames(rows, offsets, shots):
     """Translate each selected pose into a decoded frame of the comparison."""
     requested = set(shots)
@@ -306,10 +366,11 @@ def sheet(movie, out, comparison, shots):
     return dict(indices=frames, sha256=digest(out), bytes=out.stat().st_size)
 
 
-def publish(movie, out, quality=84, *, comparison=None):
+def publish(movie, out, quality=84, *, comparison=None, alternate=None):
     if out.suffix != ".html" or out.exists() or not 65 <= quality <= 100:
         raise ValueError("Use a fresh .html and a WebP quality from 65 to 100")
     rows, sha, angles = edition(movie, comparison)
+    second = second_edition(movie, alternate)
     new = readings(rows, True)
     same = readings(rows, False)
     with tempfile.TemporaryDirectory(prefix="screen-") as d:
@@ -317,10 +378,19 @@ def publish(movie, out, quality=84, *, comparison=None):
         earlier = capture(BASE, new | same, Path(d) / "prior", quality)
     if any(current[i] != earlier[i] for i in same):
         raise ValueError("Unchanged chapter preview is not identical")
-    return write_screen(out, rows, current, {i: earlier[i] for i in new}, movie, sha, angles=angles)
+    return write_screen(
+        out,
+        rows,
+        current,
+        {i: earlier[i] for i in new},
+        movie,
+        sha,
+        angles=angles,
+        alternate=second,
+    )
 
 
-def write_screen(out, rows, current, earlier, movie, sha, *, angles=None):
+def write_screen(out, rows, current, earlier, movie, sha, *, angles=None, alternate=None):
     new = readings(rows, True)
     if set(current) != new | readings(rows, False) or set(earlier) != new:
         raise ValueError("Incomplete film previews")
@@ -334,6 +404,7 @@ def write_screen(out, rows, current, earlier, movie, sha, *, angles=None):
         fps=FPS,
         total=TOTAL,
         angles=angles,
+        alternate=alternate,
     )
     template = TEMPLATE.read_text()
     if template.count("{{SCREEN}}") != 1:
@@ -358,11 +429,16 @@ if __name__ == "__main__":
     cli.add_argument("out", type=Path)
     cli.add_argument("--quality", type=int, default=84)
     cli.add_argument("--comparison", type=Path, help="Silent comparison MP4 and adjacent JSON")
+    cli.add_argument("--alternate", type=Path, help="Second MP4 encode of the same whole film")
     cli.add_argument("--sheet", nargs="+", metavar="SHOT", help="Extract labelled poses to a JPEG")
     args = cli.parse_args()
+    if args.sheet and args.alternate:
+        cli.error("The alternate encode is for the HTML player")
     result = (
         sheet(args.movie, args.out, args.comparison, args.sheet)
         if args.sheet
-        else publish(args.movie, args.out, args.quality, comparison=args.comparison)
+        else publish(
+            args.movie, args.out, args.quality, comparison=args.comparison, alternate=args.alternate
+        )
     )
     print(json.dumps(result))

@@ -116,19 +116,9 @@ def ease_elbow(a):
         arm = a.surfaces["Arm" + tag]
         base = np.asarray([u.co[:] for u in arm.data.vertices])
         w = fold_mask(base - a.take.rest["Arm" + tag][1], a.who, tag)
-        group = arm.vertex_groups.new(name="Clap | elbow" + tag)
-        for i in np.flatnonzero(w > 0):
-            group.add([int(i)], float(w[i]), "REPLACE")
-        limit = next(i for i, m in enumerate(arm.modifiers) if m.type == "SUBSURF")
-        if not any(m.type == "ARMATURE" for m in list(arm.modifiers)[:limit]):
-            raise ValueError("Fit the bent elbow on the deformed skin")
-        m = arm.modifiers.new("Clap | ease elbow", "CORRECTIVE_SMOOTH")
-        m.use_only_smooth = True
-        m.factor = 0.81
-        m.iterations = passes
-        m.vertex_group = group.name
-        arm.modifiers.move(len(arm.modifiers) - 1, limit)
-        a.platter_folds[tag] = m.iterations
+        from sweep_sleeve import soften_elbow
+
+        a.platter_folds[tag] = soften_elbow(arm, w, passes, "Clap", tag)
 
 
 def reply_curve(f):

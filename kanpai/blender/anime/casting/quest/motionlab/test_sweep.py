@@ -168,6 +168,11 @@ class Frames(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "hand clearance"):
             render.resumed(receipt, args)
         config["notices"] = sweep_notices.profile()
+        import sweep_rally
+
+        with self.assertRaisesRegex(ValueError, "ponytail"):
+            render.resumed(receipt, args)
+        config["rally"] = sweep_rally.profile()
         with self.assertRaises(ValueError):
             render.resumed(receipt, args)
         args.ivory_board = True
@@ -852,7 +857,10 @@ class Release(unittest.TestCase):
             if k == "20":
                 import sweep_notices
 
+                import sweep_rally
+
                 take["settings"][0]["notices"] = sweep_notices.profile()
+                take["settings"][0]["rally"] = sweep_rally.profile()
             if k in sweep_spacing.REVISED:
                 take["settings"][0]["spacing"] = sweep_spacing.settings(k)
             if k == "10":

@@ -389,7 +389,7 @@ function showMode(){
   }
   const note=moving?"點選動作可跳到檢查格，循環播放會重播這個分鏡。":
     (!s.new?"本鏡沿用前版。":mode==="wipe"?"拖動分界線，左邊是前版，右邊是新版。":"選擇「滑動對照」查看同一時間的前後變化。");
-  by("hint").textContent=moving?note:note+(isReady?"　按「影片」回到這一格。":"　載入 "+book.filename+" 可逐格播放。");
+  by("hint").textContent=moving?note:note+(isReady?"　按「影片」回到這一格。":"　載入 "+book.filename+(book.alternate?" 或 "+book.alternate.filename:"")+" 可逐格播放。");
 }
 function marks(){
   const s=scene();
@@ -489,7 +489,8 @@ by("file").onchange=async event=>{
   by("open").disabled=true;
   message("正在本機核對影片版本…");
   try{
-    await verifyLocal(file,book);
+    const signed=await verifyLocal(file,book);
+    const resume=isReady&&mode==="movie"?frame:still();
     video.pause();
     if(movieURL)URL.revokeObjectURL(movieURL);
     movieURL=URL.createObjectURL(file);
@@ -502,21 +503,27 @@ by("file").onchange=async event=>{
     if(video.videoWidth!==1280||video.videoHeight!==720||Math.abs(video.duration-total/fps)>.08)throw Error("這支影片的時間軸或尺寸與交付紀錄不同。");
     video.playbackRate=Number(by("rate").value);
     isReady=true;
-    by("openText").textContent="全曲已載入";
+    by("openText").textContent=book.alternate?(signed===book.alternate?"高畫質已載入":"輕量版已載入"):"全曲已載入";
+    by("open").title="切換全曲版本，目前為 "+signed.filename;
     message();
     change("movie");
-    if (frame!==still() || video.currentTime===0)seek(still());
+    if (frame!==resume || video.currentTime===0)seek(resume);
   }catch(e){
     if(!isReady){change("now");by("openText").textContent="載入全曲";}
     message(e.message,true);
   }finally{by("open").disabled=false;}
 };
 async function verifyLocal(file,expected){
-  if(file.size!==expected.bytes)throw Error("請選擇這版的 "+expected.filename+"，檔案大小與交付版不同。");
+  const allowed=expected.alternate?[expected,expected.alternate]:[expected];
+  const filenames=allowed.map(item=>item.filename).join(" 或 ");
+  const choices=allowed.filter(item=>item.bytes===file.size);
+  if(!choices.length)throw Error("請選擇這版的 "+filenames+"，檔案大小與交付版不同。");
   if(!window.crypto?.subtle)throw Error("此瀏覽器無法在本機驗證檔案，請用新版 Chrome、Edge 或 Safari 開啟。");
   const hash=await crypto.subtle.digest("SHA-256",await file.arrayBuffer());
   const sha=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("");
-  if(sha!==expected.sha)throw Error("這是另一版影片，請選擇和本頁一起交付的 "+expected.filename+"。");
+  const match=choices.find(item=>item.sha===sha);
+  if(!match)throw Error("這是另一版影片，請選擇和本頁一起交付的 "+filenames+"。");
+  return match;
 }
 // Use a separate silent player. Only draw the selected interval so a dropped
 // browser callback cannot flash another actor while crossing the cut.

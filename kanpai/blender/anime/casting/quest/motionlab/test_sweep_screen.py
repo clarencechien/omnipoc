@@ -29,8 +29,8 @@ class Screen(unittest.TestCase):
                 if r["new"]:
                     cards.append((r["k"], p["lo"], p["hi"], p["title"]))
         self.assertEqual(source, cards)
-        self.assertEqual(len(cards), 60)
-        self.assertEqual(sum(hi - lo + 1 for _, lo, hi, _ in cards), 2600)
+        self.assertEqual(len(cards), 62)
+        self.assertEqual(sum(hi - lo + 1 for _, lo, hi, _ in cards), 2643)
 
     def test_same_pose_before_and_after(self):
         scenes = {r["k"]: r for r in desk.chapters()}
@@ -42,7 +42,7 @@ class Screen(unittest.TestCase):
         self.assertEqual(ticks("21"), [56] * 6 + [124])
         self.assertEqual(ticks("26"), [24, 24, 67, 207])
         self.assertEqual(ticks("10"), [8, 19, 82, 152, 183])
-        self.assertEqual(ticks("20"), [63, 95, 99, 105])
+        self.assertEqual(ticks("20"), [44, 63, 78, 95, 99, 105])
         self.assertEqual(ticks("11"), [30, 59, 105, 96])
         self.assertEqual(ticks("12"), [89])
         self.assertEqual(ticks("13"), [86])
@@ -64,7 +64,7 @@ class Screen(unittest.TestCase):
         chapters = {row["k"]: row for row in desk.chapters()}
         entries = [e for row in chapters.values() for e in row["marks"]]
         steps = [e for e in entries if "sole" in e]
-        self.assertEqual(len(entries), 237)
+        self.assertEqual(len(entries), 239)
         self.assertEqual(
             [e["tick"] for e in chapters["26"]["marks"]],
             [21, 24, 27, 67, 83, 132, 141, 170, 177, 203, 207],
@@ -137,7 +137,7 @@ class Screen(unittest.TestCase):
                 all_before_lyrics={"reference": "clean"},
                 dimensions=[1280, 720],
                 fps=25,
-                frames=2600,
+                frames=2643,
                 audio=False,
                 cards=cards,
             )
@@ -148,14 +148,14 @@ class Screen(unittest.TestCase):
 
             index = read(meta)
             self.assertEqual(index["sha"], desk.digest(movie))
-            self.assertEqual(len(index["offsets"]), 61)
+            self.assertEqual(len(index["offsets"]), 63)
             self.assertEqual(index["offsets"][0], 0)
-            self.assertEqual(index["offsets"][-1], 2600)
+            self.assertEqual(index["offsets"][-1], 2643)
             frames = desk.sheet_frames(rows, index["offsets"], ["05", "08", "15", "25"])
-            self.assertEqual(frames, [293, 402, 956, 979, 1887, 1904])
+            self.assertEqual(frames, [293, 402, 956, 979, 1930, 1947])
             self.assertEqual(
                 desk.sheet_frames(rows, index["offsets"], ["21"]),
-                [1412, 1466, 1510, 1568, 1620, 1655, 1721],
+                [1455, 1509, 1553, 1611, 1663, 1698, 1764],
             )
             for shots in ([], ["30a"], ["15", "15"], ["21", "05", "08", "15", "25"]):
                 with self.assertRaises(ValueError):
@@ -234,6 +234,52 @@ class Screen(unittest.TestCase):
         with self.assertRaises(ValueError):
             peaks.arms("11", rig["11"], 127)
 
+    def test_encodes_can_share_timeline_but_not_different_takes(self):
+        from copy import deepcopy
+
+        root = Path(__file__).resolve().parent
+        a = json.loads((root / "kanpai-lift-mv.json").read_bytes())
+        part = json.loads((root / "kanpai-sweep-raise.json").read_bytes())["retakes"]["21"]
+        a["retakes"] = {"21": part}
+        a["replaced"] = {"21": [desk.BOUNDS["21"][0], desk.BOUNDS["21"][1]]}
+        b = deepcopy(a)
+        b["sha256"] = "0" * 64
+        b["retakes"]["21"].update(chapter_crf=19, bytes=200000, sha256="2" * 64)
+        desk.same_edit(a, b)
+        with self.assertRaises(ValueError):
+            desk.same_edit(a, a)
+        for key in (
+            "soundtrack",
+            "unmodified_frames",
+            "source_sha256",
+            "lyrics_sha256",
+            "replaced",
+            "fps",
+            "languages",
+            "subtitle_streams",
+        ):
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                desk.same_edit(a, dict(b, **{key: None}))
+        for key in (
+            "sources",
+            "windows",
+            "settings",
+            "geometry",
+            "count",
+            "start",
+            "matched_excerpt",
+        ):
+            c = deepcopy(b)
+            c["retakes"]["21"][key] = "stale"
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                desk.same_edit(a, c)
+        a["retakes"]["21"]["matched_excerpt"] = b["retakes"]["21"]["matched_excerpt"] = "4" * 64
+        with self.assertRaises(ValueError):
+            desk.same_edit(a, b)
+        b["retakes"]["21"]["sha256"] = part["sha256"]
+        desk.same_edit(a, b)
+        self.assertIsNone(desk.second_edition(Path("nothing"), None))
+
     def test_standalone_document_no_external_resources(self):
         rows = desk.chapters()
         old = {i: "test-a" for i in desk.readings(rows, True)}
@@ -244,8 +290,11 @@ class Screen(unittest.TestCase):
             file = Path(__file__)
             with self.assertRaises(ValueError):
                 desk.write_screen(target, rows, new, {}, file, desk.digest(file))
-            result = desk.write_screen(target, rows, new, old, file, desk.digest(file))
-            self.assertEqual(result["stills"], 111)
+            alt = dict(filename="hq.mp4", bytes=123, sha="3" * 64)
+            result = desk.write_screen(
+                target, rows, new, old, file, desk.digest(file), alternate=alt
+            )
+            self.assertEqual(result["stills"], 115)
             page = target.read_text()
             self.assertNotIn("{{SCREEN}}", page)
             self.assertNotIn("</script><b>title", page)
@@ -258,7 +307,8 @@ class Screen(unittest.TestCase):
             data = json.loads(payload)
             self.assertEqual(data["scenes"], rows)
             self.assertEqual(data["sha"], desk.digest(file))
-            self.assertEqual(len(data["images"]), 59)
+            self.assertEqual(data["alternate"], alt)
+            self.assertEqual(len(data["images"]), 61)
             self.assertEqual(data["total"], 4940)
 
 

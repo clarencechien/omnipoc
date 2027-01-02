@@ -2219,8 +2219,8 @@
                 135
               ],
               "Wrist": [
-                4.971,
-                149
+                8.347,
+                28
               ]
             },
             "elbow_step_change_mm": [
@@ -2373,7 +2373,7 @@
             "lift_deg": 64.78,
             "lift_tick": 64,
             "wrist_deg": 39.33,
-            "elbow_deg": 142.62,
+            "elbow_deg": 114.81,
             "elbow_forward_mm_at_lift": 189.99,
             "max_collar_shift_mm": 48.28
           },
@@ -2388,8 +2388,8 @@
                 68
               ],
               "Wrist": [
-                6.516,
-                74
+                6.783,
+                40
               ]
             },
             "elbow_step_change_mm": [
@@ -2414,13 +2414,13 @@
             40,
             41
           ],
-          "elbow_centre_past_edge_mm": [
-            67.3977,
-            55.7617
+          "elbow_above_table_mm": [
+            110.9929,
+            112.4828
           ],
-          "max_wrist_vector_error_from_tick_48_mm": 0.0,
+          "max_wrist_vector_error_from_tick_49_mm": 0.0,
           "finger_keys": 30,
-          "from_tick": 48,
+          "from_tick": 49,
           "max_relative_error_mm": 0.0,
           "full_lift_elbow_margin_mm_at_tick": {
             "before": {
@@ -6492,16 +6492,16 @@
           ".L": {
             "peak_step_deg_at_tick": {
               "Arm": [
-                8.467,
-                43
-              ],
-              "Forearm": [
-                16.202,
+                8.632,
                 106
               ],
+              "Forearm": [
+                15.99,
+                105
+              ],
               "Wrist": [
-                3.548,
-                109
+                7.043,
+                75
               ]
             },
             "elbow_step_change_mm": [
@@ -6511,7 +6511,7 @@
             "lift_deg": 97.09,
             "lift_tick": 48,
             "wrist_deg": 27.95,
-            "elbow_deg": 124.52,
+            "elbow_deg": 125.23,
             "elbow_forward_mm_at_lift": 188.07,
             "max_collar_shift_mm": 41.61
           },
@@ -6522,11 +6522,11 @@
                 109
               ],
               "Forearm": [
-                15.922,
-                106
+                15.577,
+                105
               ],
               "Wrist": [
-                4.525,
+                8.127,
                 109
               ]
             },

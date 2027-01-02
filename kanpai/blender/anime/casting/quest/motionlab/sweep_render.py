@@ -136,6 +136,9 @@ def resumed(info, args):
             import sweep_notices
 
             sweep_notices.require(args.shot, [cfg])
+            import sweep_rally
+
+            sweep_rally.require([cfg])
         import sweep_place
 
         sweep_place.require_settings(args.shot, [cfg])
@@ -304,11 +307,11 @@ def build(work, shot):
         import sweep_clinic
 
         return sweep_clinic.build(work)
+    with sweep_stage.fitting(shot):
+        stage = shoot.make(shot, work, False)
     if shot == "10":
         import sweep_platter
 
-        with sweep_platter.dressing():
-            stage = shoot.make(shot, work, False)
         pose = stage.goto
 
         def birthday_camera(i, u):
@@ -316,8 +319,6 @@ def build(work, shot):
             sweep_platter.lens(stage.cam, i)
 
         stage.goto = birthday_camera
-    else:
-        stage = shoot.make(shot, work, False)
     if shot == "20":
         import sweep_notices
         from sweep_probe import cast_of
@@ -598,6 +599,10 @@ def run(args):
     if shot == "20":
         import sweep_notices
 
+        import sweep_rally
+        from sweep_probe import cast_of
+
+        config["rally"] = sweep_rally.confirm(cast_of(stage))
         config["notices"] = stage.notices
         sweep_notices.require(shot, [config])
     import sweep_place

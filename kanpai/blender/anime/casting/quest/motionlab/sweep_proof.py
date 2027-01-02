@@ -493,7 +493,11 @@ def support_sheet(prints, dest, scale, *, reply=False, spacing=False):
                     if shot == "20":
                         import sweep_notices
 
-                        sweep_notices.require(shot, [r["config"] for r in rows])
+                        import sweep_rally
+
+                        turn = [r["config"] for r in rows]
+                        sweep_notices.require(shot, turn)
+                        sweep_rally.require(turn)
                 target = sweep_spacing.settings(shot) if spacing and revision else revision
                 if not rows or any(r["config"].get(field) != target for r in rows):
                     raise ValueError(("Expected the two poses in order", shot, revision))

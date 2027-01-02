@@ -321,7 +321,11 @@ def chapter(folder, out, shot, *, reference=None, crf=None, preset="medium"):
         if shot == "20":
             import sweep_notices
 
-            sweep_notices.require(shot, [settings(row) for row in rows])
+            import sweep_rally
+
+            turn = [settings(row) for row in rows]
+            sweep_notices.require(shot, turn)
+            sweep_rally.require(turn)
         from sweep_reverse import ticks as reverse_ticks
 
         held = reverse_ticks(shot, rows) if shot == "27" else []

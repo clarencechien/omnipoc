@@ -29,11 +29,20 @@ def lift_rail(original):
 
 
 def fitting(shot):
-    """Use the final take for both rendering and the viewer's joint index.
+    """Keep the selected armhole, hands and clothing scoped to one stage."""
+    from contextlib import contextmanager
+    import sweep_axis
 
-    Scope these changes to the two affected shots. Earlier fittings are
-    still needed for the clothing and choreography comparisons.
-    """
+    @contextmanager
+    def costume():
+        with sweep_axis.fitting(shot), performance(shot):
+            yield
+
+    return costume()
+
+
+def performance(shot):
+    """Retain access to the earlier costume for comparison tests."""
     from contextlib import nullcontext
 
     if shot == "10":

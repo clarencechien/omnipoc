@@ -335,6 +335,9 @@ def chapter(folder, out, shot, *, reference=None, crf=None, preset="medium"):
             sweep_place.require_settings(shot, [settings(row) for row in rows])
             for row in rows:
                 sweep_place.require_frame(shot, row)
+        import sweep_axis
+
+        axis_review = sweep_axis.summary(shot, rows)
         tables, lap = seating_checks(rows)
         import sweep_collar
 
@@ -417,6 +420,7 @@ def chapter(folder, out, shot, *, reference=None, crf=None, preset="medium"):
         lines=proof,
         seconds=round(sum(r["seconds"] for r in rows), 1),
         sources=parts,
+        **({"upper_arm": axis_review} if axis_review else {}),
         matched_excerpt=matched,
         chapter_crf=encoded_crf,
         chapter_preset=preset if encoded_crf is not None else None,

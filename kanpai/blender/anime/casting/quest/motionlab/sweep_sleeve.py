@@ -80,6 +80,11 @@ def fit_arm(a, q, visible, hand, groups):
     q += (unit(rad) * (compressed - radius)[:, None]) * blend[:, None]
     # Keep the deltoid high in its socket. Weights from a hanging arm
     # would drag the inner border down against the lifting sleeve.
+    import sweep_axis
+
+    part = sweep_axis.pattern(a)
+    if part:
+        a.axis_skin = part.yoke()
     for sign in (-1, 1):
         carried = (fill & (sx == sign)) * smooth((0.52 - t) / 0.26)
         for k in groups:
@@ -89,8 +94,8 @@ def fit_arm(a, q, visible, hand, groups):
         # The yoke moves with the thorax while the hand crosses
         # the chest. Carry the proximal flesh with it, easing out above
         # the elbow. Keep the original cross section and all hand weights.
-        if (a.shot, a.who) in YOKE:
-            left, right, end, width = YOKE[a.shot, a.who]
+        if part or (a.shot, a.who) in YOKE:
+            left, right, end, width = a.axis_skin if part else YOKE[a.shot, a.who]
             gain = left if sign == 1 else right
             load = gain * smooth((end - t) / width) * groups[upper] * (sx == sign)
             groups[upper] -= load
@@ -185,6 +190,15 @@ def crown(t, p, raw):
     anchor = np.argmin(abs(u - 0.65))
     original = fair(p, raw, np.interp(1.0, u, p.rows / (len(p.q) - 1)))
     blend = smooth((control.angle - 19.0) / 47.0)
+    import sweep_axis
+
+    part = sweep_axis.pattern(t)
+    if part:
+        # Keep following the humerus even when it swings forward at a low
+        # elevation. Preserve the original seam and forearm transition.
+        gain = part.side(tag).cap
+        t.axis_cap = {**getattr(t, "axis_cap", {}), tag: gain}
+        blend = gain + (1.0 - gain) * blend
     elbow = smooth((np.degrees(angle(e - sh, w - e)) - 27.0) / 68.0)
     # A little compression is intentional at the inside elbow. Smooth
     # the large pinches without ironing away the smaller bias folds.
@@ -990,6 +1004,15 @@ def relax(a):
     allowances = {}
     if not cheer:
         flexion(a)
+        import sweep_axis
+
+        # This clap puts the same fold just below the elbow as at the cake.
+        if a.take.shot in ("09", "27") and sweep_axis.pattern(a) and a.who == "Junior":
+            from sweep_platter import fold_mask
+
+            arm = a.surfaces["Arm.R"]
+            rest = np.asarray([u.co[:] for u in arm.data.vertices]) - a.take.rest["Arm.R"][1]
+            a.invite_fold = soften_elbow(arm, fold_mask(rest, "Junior", ".R"), 4, "Invite", ".R")
         low_pose(a)
         reach_fold(a)
         cup_pressure(a)
@@ -1016,6 +1039,16 @@ def relax(a):
                 from sweep_shirt import turn_edge
 
                 turn_edge(ob, (n, m))
+            import sweep_axis
+
+            if ob == p.ob and sweep_axis.pattern(a):
+                # After projecting the two layers the inside of the lining
+                # may show through at the armhole. Extend only the outside
+                # cloth along its own tangent under the yoke.
+                from sweep_shirt import turn_edge
+
+                turn_edge(ob, (n, m), inside=True)
+                a.turned_root = getattr(a, "turned_root", set()) | {p.name[-2:]}
             area = ob.vertex_groups.new(name="Set-in | tension")
             for i, v in enumerate(band):
                 if v > 0:
@@ -1100,6 +1133,15 @@ def relax(a):
                 ob.modifiers.move(after - 1, after)
             till = (a.take.shot, a.who) == ("29a", "Junior")
             waiting = (a.take.shot, a.who, p.name[-2:]) == ("26", "Junior", ".L")
+            if (
+                a.take.shot in ("09", "27")
+                and a.who == "Junior"
+                and p.name == "Set sleeve.L"
+                and sweep_axis.pattern(a)
+            ):
+                # A short second projection at the stretched inside fold.
+                contact_recheck(under, arm, 0.0031, refine=a.take.shot == "27")
+                a.invite_liner = True
             if till or waiting:
                 reach = waiting or (till and p.name.endswith(".R"))
                 contact_recheck(ob, arm, 0.0053, refine=reach)

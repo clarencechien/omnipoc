@@ -151,6 +151,36 @@ def salute(t):
     t.celebration_roll = REVISION
 
 
+GUEST_FOLDS = {".R": 4, ".L": 6}
+
+
+def inner_elbows(a):
+    """Protect both elbows during Junior's recoil after the double high five."""
+    if a.shot != "20" or a.who != "Junior":
+        return
+    from sweep_platter import fold_mask
+    from sweep_sleeve import soften_elbow
+
+    a.cheer_folds = {}
+    for side, passes in GUEST_FOLDS.items():
+        key = "Arm" + side
+        arm = a.surfaces[key]
+        q = np.asarray([v.co[:] for v in arm.data.vertices]) - a.take.rest[key][1]
+        weight = fold_mask(q, a.who, side) if side == ".R" else inner_left(q)
+        a.cheer_folds[side] = soften_elbow(arm, weight, passes, "Cheer", side)
+
+
+def inner_left(q):
+    toward = -0.91 * q[:, 0] - 0.41 * q[:, 1]
+    return smooth((0.082 - np.abs(q[:, 2] + 0.003)) / 0.061) * smooth((toward + 0.014) / 0.034)
+
+
+def guest(a):
+    if a.who != "Junior" or a.shot != "20" or getattr(a, "cheer_folds", None) != GUEST_FOLDS:
+        raise ValueError("Check the retreat from the second palm contact")
+    return a.cheer_folds.copy()
+
+
 def ease(a):
     if a.who != "Lead" or a.shot != "20":
         return
@@ -183,6 +213,7 @@ def posing():
     def bend(a):
         flex(a)
         ease(a)
+        inner_elbows(a)
 
     with patch.object(motion, "pump", pump), patch.object(sleeve, "flexion", bend):
         yield

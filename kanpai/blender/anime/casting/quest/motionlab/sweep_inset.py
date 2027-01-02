@@ -73,7 +73,13 @@ def sleeve_names(parts):
 
 
 def fit(a):
-    values = ALLOWANCE.get((a.take.shot, a.who))
+    import sweep_axis
+
+    part = sweep_axis.pattern(a)
+    if part:
+        a.axis_inset = values = part.allowance()
+    else:
+        values = ALLOWANCE.get((a.take.shot, a.who))
     if values is None:
         return {}
     from blocks import panels

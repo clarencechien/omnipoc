@@ -58,7 +58,7 @@ def under_yoke(a):
     ob.data.update()
 
 
-def underlap(base):
+def underlap(base, *, inside=False):
     """Turn 8 mm of the leading sleeve edge under the jacket opening.
 
     The two independently smoothed edges can part in projection even
@@ -71,16 +71,22 @@ def underlap(base):
     if np.any(np.linalg.norm(axis, axis=1) < 1.0e-6):
         raise ValueError("Collapsed sleeve columns")
     fade = smooth(1.0 - np.arange(len(base)) / 4.0)
-    return base + 0.008 * fade[:, None, None] * unit(axis)
+    move = 0.008 * fade[:, None, None] * unit(axis)
+    if inside:
+        # The sleeve is laid out from -pi in equal angular steps. Keep
+        # the crown flush on the silhouette when both palms come together.
+        phi = np.arange(base.shape[1]) * (2 * np.pi / base.shape[1]) - np.pi
+        move *= smooth((0.65 - np.sin(phi)) / 0.77)[None, :, None]
+    return base + move
 
 
-def turn_edge(ob, grid):
+def turn_edge(ob, grid, *, inside=False):
     q = np.empty((len(ob.data.vertices), 3), "f")
     ob.data.vertices.foreach_get("co", q.ravel())
     if not ob.data.shape_keys:
         ob.shape_key_add(name="Basis", from_mix=False)
     key = ob.shape_key_add(name="Turned allowance", from_mix=False)
-    key.data.foreach_set("co", underlap(q.reshape(*grid, 3)).astype("f").ravel())
+    key.data.foreach_set("co", underlap(q.reshape(*grid, 3), inside=inside).astype("f").ravel())
     key.value = 1.0
     ob.data.update()
 

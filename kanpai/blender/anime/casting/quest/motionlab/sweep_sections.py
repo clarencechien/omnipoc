@@ -164,7 +164,7 @@ def frame(actor, pair, layers, graph, i):
     return row
 
 
-def summary(rows):
+def summary(rows, *, camera=True):
     if not rows or len({row["tick"] for row in rows}) != len(rows):
         raise ValueError("Missing or repeated observations")
     result = {}
@@ -172,9 +172,11 @@ def summary(rows):
         flat = [(r["tick"], s) for r in rows for s in r["arms"][side]]
         if any(tuple(s["station"] for s in r["arms"][side]) != STATIONS for r in rows):
             raise ValueError("Incomplete section sample")
-        item = result[side] = {
-            "exposure": [[r["tick"], r["view_rays"][side]] for r in rows if r["view_rays"][side]]
-        }
+        item = result[side] = {}
+        if camera:
+            item["exposure"] = [
+                [r["tick"], r["view_rays"][side]] for r in rows if r["view_rays"][side]
+            ]
         for layer in ("outer", "lining"):
             records = [(i, s["station"], s[layer]) for i, s in flat]
             # The armhole is open. Require at least one actual measurement

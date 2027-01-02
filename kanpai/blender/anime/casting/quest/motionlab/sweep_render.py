@@ -110,6 +110,10 @@ def resumed(info, args):
         from sweep_roll import require_pull
         import sweep_prop_grip
 
+        import sweep_axis
+
+        if args.shot in sweep_axis.FITS:
+            sweep_axis.check_frame(args.shot, row)
         require_pull(args.shot, [cfg])
         sweep_prop_grip.require_settings(args.shot, cfg)
         import sweep_stationery
@@ -603,6 +607,7 @@ def run(args):
         from sweep_probe import cast_of
 
         config["rally"] = sweep_rally.confirm(cast_of(stage))
+        config["rally_elbows"] = sweep_rally.guest(cast_of(stage)["Junior"])
         config["notices"] = stage.notices
         sweep_notices.require(shot, [config])
     import sweep_place
@@ -615,6 +620,12 @@ def run(args):
         import sweep_greeting
 
         config["greeting"] = sweep_greeting.check_stage(stage)
+    import sweep_axis
+
+    if shot in sweep_axis.FITS:
+        from sweep_probe import cast_of
+
+        config["humerus"] = sweep_axis.confirm(shot, cast_of(stage))
     print("SWEEP setup", config, flush=True)
     print(
         "SWEEP ready",
@@ -652,6 +663,11 @@ def run(args):
                     checks = frame_contacts(stations, i, cork=cork)
                     sweep_place.require_frame(shot, dict(index=i, clearances=checks))
                     visibility = lens_contacts(rays, s, i)
+                    axes = (
+                        sweep_axis.measure(shot, rays, bpy.context.evaluated_depsgraph_get())
+                        if shot in sweep_axis.FITS
+                        else None
+                    )
                     hems = hem_contacts(feet, i)
                     neckline = sweep_collar.read(collars, s, shot, i)
                     if shot in ("07", "17"):
@@ -681,6 +697,9 @@ def run(args):
                         bytes=dest.stat().st_size,
                         sha256=spool.digest(dest),
                     )
+                    if axes is not None:
+                        row["upper_arm"] = axes
+                        sweep_axis.check_frame(shot, row)
                     if shot == "04":
                         row["keyboard_mm"] = stage.depressed
                     if shot == "27" and i in pad_ticks:
